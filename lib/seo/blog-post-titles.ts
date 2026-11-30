@@ -5,8 +5,8 @@ import { excerptToMetaDescription } from "@/lib/seo/meta-description";
 const MAX_BLOG_META_TITLE = 60;
 
 export const BLOG_POST_SEO_ABSOLUTE_TITLE: Record<string, string> = {
-  "shift-start-die-casting-margins": "Shift-start max demand (MD) charges in die casting | Stamped",
-  "why-shift-start-kills-die-casting-margins": "Shift-start max demand (MD) charges in die casting | Stamped",
+  "shift-start-die-casting-margins": "Shift-start maximum demand charges in die casting | Stamped",
+  "why-shift-start-kills-die-casting-margins": "Shift-start maximum demand charges in die casting | Stamped",
   "faridabad-precision-plant-floor-lessons":
     "Energy efficiency on a precision plant floor | Stamped",
   "weekend-furnace-holding-heat-treatment-cost":
