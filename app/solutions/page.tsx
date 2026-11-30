@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { SolutionsHub } from "@/components/solutions/SolutionsHub";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { BEFORE_YOU_BOOK } from "@/lib/content/engagement";
+import { BEFORE_YOU_BOOK_FAQ_ITEMS } from "@/lib/content/engagement";
 import { solutionsContent } from "@/lib/content/solutions";
 import { breadcrumbHome, generateBreadcrumbSchema } from "@/lib/seo/breadcrumbs";
 import { buildPageMetadataFromConfig } from "@/lib/seo/metadata";
@@ -27,12 +27,7 @@ const collectionSchema = buildWebPageSchema(PAGE_SEO.solutions, {
   })),
 } as Partial<WebPage>);
 
-const solutionsHubFaqSchema = buildFaqSchema(
-  BEFORE_YOU_BOOK.items.map((item) => ({
-    question: item.question,
-    answer: item.answer,
-  })),
-);
+const solutionsHubFaqSchema = buildFaqSchema(BEFORE_YOU_BOOK_FAQ_ITEMS);
 
 export default function SolutionsPage() {
   return (
