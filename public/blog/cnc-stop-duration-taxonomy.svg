@@ -1,0 +1,18 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="920" height="420" viewBox="0 0 920 420">
+  <rect width="920" height="420" fill="#ffffff"/>
+  <text x="40" y="42" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#191c1a">CNC stop pattern: short pauses are not the waste pool</text>
+  <text x="40" y="68" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#5a403c">Illustrative pattern language from machining-cell analysis.</text>
+  <!-- stacked bars -->
+  <rect x="120" y="120" width="160" height="200" rx="8" fill="#A8C5B8"/>
+  <rect x="360" y="180" width="160" height="140" rx="8" fill="#F7C4B8"/>
+  <rect x="600" y="190" width="160" height="130" rx="8" fill="#F75440"/>
+  <text x="200" y="340" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#191c1a">Under ~5 min</text>
+  <text x="200" y="360" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#5a403c">Process</text>
+  <text x="440" y="340" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#191c1a">5-30 min</text>
+  <text x="440" y="360" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#5a403c">Setup / short wait</text>
+  <text x="680" y="340" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#191c1a">Over 30 min</text>
+  <text x="680" y="360" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#5a403c">Own and clear</text>
+  <text x="200" y="230" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#051F13">Leave alone</text>
+  <text x="680" y="255" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff">Walk</text>
+  <text x="40" y="400" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#5a403c">Long stops accumulate powered time and lost hours. Sub-five-minute stops are usually the process doing its job.</text>
+</svg>
