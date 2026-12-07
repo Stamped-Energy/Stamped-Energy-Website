@@ -91,15 +91,15 @@ Hub: [What we improve](https://stamped.work/solutions)
 - [Stamped Quality | Catch drift before a batch is rejected](https://stamped.work/solutions/quality): Cut rejections by catching process drift early: Stamped warns while the lot or batch can still be saved when conditions match past rejection patterns.
 - [Stamped Production | Production planning AI for plants](https://stamped.work/solutions/planning): Plan around how your plant really runs. Stamped warns when the plan is about to slip and suggests a better order of work for your planner.
 - [Stamped Maintenance | Predictive maintenance, coming soon](https://stamped.work/solutions/maintenance): Coming soon. Stamped will spot which machine is starting to wear and suggest the best window to fix it, planned around production.
-- [Industries | Stamped](https://stamped.work/industries): Stamped improves process, quality, planning and maintenance in auto-component, steel, cement, pharma and chemical plants.
+- [Industries | Stamped](https://stamped.work/industries): Built for auto-component, steel and cement plants in India, with the same four improvement areas in pharma and chemical plants.
 - [Forging & auto-component plants: fewer OEM rejects | Stamped](https://stamped.work/industries/automotive): For auto-component plants in forging, heat treatment and machining that supply OEMs: fewer rejections reach your customer, from data you already record.
 - [Steel plant operations | Stamped](https://stamped.work/industries/steel): For induction and arc furnace melt shops and rolling mills: power per tonne, heat chemistry, yield and cobbles, improved from the data your plant records.
 - [Cement plant operations | Stamped](https://stamped.work/industries/cement): For cement plants: kiln stability, free lime, heat and power per tonne, mill throughput and kiln stops, improved from the data your plant already records.
-- [Pharmaceutical manufacturing operations | Stamped](https://stamped.work/industries/pharma): For pharma plants: batches right the first time, deviations and batch records, campaign planning and HVAC and utilities, with QA keeping every release decision.
+- [Pharmaceutical manufacturing operations | Stamped](https://stamped.work/industries/pharma): For pharma plants: right-first-time batches, deviations and batch records, campaign planning and HVAC utilities, with QA keeping every release decision.
 - [Chemical plant operations | Stamped](https://stamped.work/industries/chemical): For batch and specialty chemical plants: reactor yield, cycle time, off-spec batches, steam and cooling, improved from the data your plant already records.
 - [Notes from the plant floor | Stamped](https://stamped.work/case-studies): Notes from the plant floor on rejections, restarts, heat treatment, machining and maintenance, written for plant heads and the engineers who run the lines.
-- [About Stamped | Built by IIT Roorkee engineers](https://stamped.work/about): Stamped is built by IIT Roorkee engineers Vinayak Raizada and Utso Sarkar. We turn plant data into actions across process, quality, planning and maintenance.
-- [Book a site survey | Stamped](https://stamped.work/contact): We spend a few days on your floor with your plant head and quality and maintenance teams, then send a written read-out of where efficiency is lost and what we would change first.
+- [About Stamped | Built by IIT Roorkee engineers](https://stamped.work/about): Stamped is built by IIT Roorkee engineers Vinayak Raizada and Utso Sarkar. We turn plant data into actions across process, quality and planning.
+- [Book a site survey | Stamped](https://stamped.work/contact): A few days on your floor with your plant head, quality and maintenance teams, then a written read-out of where efficiency is lost and what to change first.
 
 ## Homepage snapshot
 
@@ -271,6 +271,10 @@ Mid-market manufacturers in India, from a few hundred crore rupees of revenue up
 - IIT Roorkee engineers
 - Founded: 2026
 - Do not invent additional executives, offices, or funding rounds
+
+## Press and third-party mentions
+
+- [IIT Roorkee's Stamped wants to help factories reduce scrap and electricity bills using AI](https://www.indiatoday.in/education-today/news/story/iit-roorkees-stamped-wants-to-help-factories-reduce-scrap-and-electricity-bills-using-ai-3052243-2026-12-02) (India Today, 2026-12-02)
 
 ## Off-site GEO status
 

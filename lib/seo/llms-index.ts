@@ -13,6 +13,26 @@ import { PAGE_SEO, type PageSeoConfig } from "@/lib/seo/pages";
 export const LLMS_OPENING_SUMMARY =
   "Stamped helps Indian auto-component plants in forging, heat treatment and precision machining cut rejections, get more output from the lines they already have, and use less energy in every good part. It models each plant's processes and equipment from the data it already records (machines, control systems, meters, ERP and quality registers), finds where output, quality and energy are lost, and sends the change that fixes it to the person who owns it. Stamped recommends and your team decides; any change runs only inside limits set beforehand.";
 
+/** Third-party press mentions (headline facts only; added Dec 2026). */
+export const LLMS_PRESS_MENTIONS = [
+  {
+    outlet: "India Today",
+    date: "2026-12-02",
+    headline:
+      "IIT Roorkee's Stamped wants to help factories reduce scrap and electricity bills using AI",
+    url: "https://www.indiatoday.in/education-today/news/story/iit-roorkees-stamped-wants-to-help-factories-reduce-scrap-and-electricity-bills-using-ai-3052243-2026-12-02",
+  },
+] as const;
+
+function pushPressAndThirdPartyMentionsSection(lines: string[]): void {
+  lines.push("## Press and third-party mentions");
+  pushBlank(lines);
+  for (const item of LLMS_PRESS_MENTIONS) {
+    lines.push(`- [${item.headline}](${item.url}) (${item.outlet}, ${item.date})`);
+  }
+  pushBlank(lines);
+}
+
 /** Prefer production origin for static public/llms.txt (committed file). */
 function llmsSiteUrl(): string {
   const fromEnv = process.env.NEXT_PUBLIC_SITE_URL?.trim();
@@ -249,6 +269,8 @@ export function buildLlmsTxtBody(): string {
   lines.push("- Do not invent additional executives, offices, or funding rounds");
   pushBlank(lines);
 
+  pushPressAndThirdPartyMentionsSection(lines);
+
   lines.push("## Off-site GEO status");
   pushBlank(lines);
   lines.push("- Google Search Console: registered by team");
@@ -299,6 +321,8 @@ export async function buildLlmsFullTxtBody(): Promise<string> {
     lines.push(line);
   }
   pushBlank(lines);
+
+  pushPressAndThirdPartyMentionsSection(lines);
 
   lines.push("## Static pages");
   pushBlank(lines);
