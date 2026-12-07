@@ -137,7 +137,7 @@ export function HeroPlantFlow() {
                 src="/hero-plant-flow/logo.png"
                 width={128}
                 height={128}
-                alt=""
+                alt="Stamped logo"
                 priority
               />
               <div className="hpf-logo-caption">

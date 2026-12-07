@@ -34,6 +34,7 @@ export const PAGE_SEO = {
     path: "/",
     keywords: [
       "AI for plant operations",
+      "industrial AI companies in India",
       "manufacturing operational efficiency India",
       "reduce rejection manufacturing",
       "predictive quality manufacturing India",
@@ -123,7 +124,7 @@ export const PAGE_SEO = {
   about: {
     absoluteTitle: "About Stamped | Built by IIT Roorkee engineers",
     description:
-      "Stamped is built by IIT Roorkee engineers Vinayak Raizada and Utso Sarkar. We turn plant data into actions across process, quality, planning and maintenance.",
+      "Stamped is built by IIT Roorkee engineers Vinayak Raizada and Utso Sarkar. We turn plant data into actions across process, quality and planning.",
     path: "/about",
     keywords: ["Stamped founders", "IIT Roorkee manufacturing software", "AI for plant operations"],
   },
@@ -144,16 +145,17 @@ export const PAGE_SEO = {
   contact: {
     absoluteTitle: "Book a site survey | Stamped",
     description:
-      "We spend a few days on your floor with your plant head and quality and maintenance teams, then send a written read-out of where efficiency is lost and what we would change first.",
+      "A few days on your floor with your plant head, quality and maintenance teams, then a written read-out of where efficiency is lost and what to change first.",
     path: "/contact",
     keywords: ["book a site survey", "manufacturing efficiency survey India", "AI for plant operations"],
   },
   industries: {
     absoluteTitle: "Industries | Stamped",
     description:
-      "Stamped improves process, quality, planning and maintenance in auto-component, steel, cement, pharma and chemical plants.",
+      "Built for auto-component, steel and cement plants in India, with the same four improvement areas in pharma and chemical plants.",
     path: "/industries",
     keywords: [
+      "industrial AI companies in India",
       "auto component manufacturing software",
       "forging plant software India",
       "heat treatment software India",
@@ -202,7 +204,7 @@ export const PAGE_SEO = {
   industriesPharma: {
     absoluteTitle: "Pharmaceutical manufacturing operations | Stamped",
     description:
-      "For pharma plants: batches right the first time, deviations and batch records, campaign planning and HVAC and utilities, with QA keeping every release decision.",
+      "For pharma plants: right-first-time batches, deviations and batch records, campaign planning and HVAC utilities, with QA keeping every release decision.",
     path: "/industries/pharma",
     keywords: [
       "pharma manufacturing software India",
