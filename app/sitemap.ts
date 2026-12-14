@@ -3,6 +3,7 @@ import type { MetadataRoute } from "next";
 import { listPublishedPostsForSitemap } from "@/lib/blog/posts";
 import { listPublishedCaseStudiesForSitemap } from "@/lib/case-studies/studies";
 import { safeDbQuery } from "@/lib/db/safe-query";
+import { resolveBlogPostSitemapLastModified } from "@/lib/seo/blog-post-titles";
 import { absoluteUrl } from "@/lib/seo/metadata";
 import { getStaticPageLastModified } from "@/lib/seo/sitemap-lastmod";
 
@@ -77,7 +78,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const blogEntries: MetadataRoute.Sitemap = postsResult.data.map((post) => ({
     url: absoluteUrl(`/blog/${post.slug}`),
-    lastModified: safeLastModified(post.updatedAt),
+    lastModified: resolveBlogPostSitemapLastModified(post.slug, post.updatedAt),
     changeFrequency: "weekly",
     priority: 0.7,
   }));

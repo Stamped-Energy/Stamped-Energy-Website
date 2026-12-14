@@ -7,11 +7,32 @@ import { solutionsContent } from "@/lib/content/solutions";
 import { VERTICAL_SLUGS, getVerticalPage } from "@/lib/content/vertical-pages";
 import { formatLlmsProductsSection, STAMPED_SUITE_NAME } from "@/lib/seo/brand";
 import { COMPANY_LINKEDIN_URL, SEO_KEYWORDS, SHOWCASE_URL } from "@/lib/seo/constants";
+import { BLOG_POST_SEO_META_DESCRIPTION } from "@/lib/seo/blog-post-titles";
 import { PAGE_SEO, type PageSeoConfig } from "@/lib/seo/pages";
 
 /** Opening summary for llms.txt and llms-full.txt (metadata / AEO; not on-page body copy). */
 export const LLMS_OPENING_SUMMARY =
-  "Stamped helps Indian auto-component plants in forging, heat treatment and precision machining cut rejections, get more output from the lines they already have, and use less energy in every good part. It models each plant's processes and equipment from the data it already records (machines, control systems, meters, ERP and quality registers), finds where output, quality and energy are lost, and sends the change that fixes it to the person who owns it. Stamped recommends and your team decides; any change runs only inside limits set beforehand.";
+  "Stamped connects the data a plant already records, finds where output, quality and energy are lost, and recommends the change that fixes it. The plant team sets the limits and decides.";
+
+/** Third-party press mentions (headline facts only; added Dec 2026). */
+export const LLMS_PRESS_MENTIONS = [
+  {
+    outlet: "India Today",
+    date: "2026-12-02",
+    headline:
+      "IIT Roorkee's Stamped wants to help factories reduce scrap and electricity bills using AI",
+    url: "https://www.indiatoday.in/education-today/news/story/iit-roorkees-stamped-wants-to-help-factories-reduce-scrap-and-electricity-bills-using-ai-3052243-2026-12-02",
+  },
+] as const;
+
+function pushPressAndThirdPartyMentionsSection(lines: string[]): void {
+  lines.push("## Press and third-party mentions");
+  pushBlank(lines);
+  for (const item of LLMS_PRESS_MENTIONS) {
+    lines.push(`- [${item.headline}](${item.url}) (${item.outlet}, ${item.date})`);
+  }
+  pushBlank(lines);
+}
 
 /** Prefer production origin for static public/llms.txt (committed file). */
 function llmsSiteUrl(): string {
@@ -249,6 +270,8 @@ export function buildLlmsTxtBody(): string {
   lines.push("- Do not invent additional executives, offices, or funding rounds");
   pushBlank(lines);
 
+  pushPressAndThirdPartyMentionsSection(lines);
+
   lines.push("## Off-site GEO status");
   pushBlank(lines);
   lines.push("- Google Search Console: registered by team");
@@ -299,6 +322,32 @@ export async function buildLlmsFullTxtBody(): Promise<string> {
     lines.push(line);
   }
   pushBlank(lines);
+
+  lines.push("## Pages by plant question");
+  pushBlank(lines);
+  lines.push(
+    `- Rejection rate / process drift → [${PAGE_SEO.solutionsQuality.absoluteTitle}](${SITE_URL}${PAGE_SEO.solutionsQuality.path}): ${PAGE_SEO.solutionsQuality.description}`,
+  );
+  lines.push(
+    `- Process drift / set-point optimisation → [${PAGE_SEO.solutionsProcess.absoluteTitle}](${SITE_URL}${PAGE_SEO.solutionsProcess.path}): ${PAGE_SEO.solutionsProcess.description}`,
+  );
+  lines.push(
+    `- Furnace idle / weekend holding energy → [Weekend furnace holding: the silent cost in heat treatment](${SITE_URL}/blog/weekend-furnace-holding-heat-treatment-cost): ${BLOG_POST_SEO_META_DESCRIPTION["weekend-furnace-holding-heat-treatment-cost"]}`,
+  );
+  lines.push(
+    `- Maximum demand (MD) charges → [Why shift-start kills die casting margins](${SITE_URL}/blog/shift-start-die-casting-margins): ${BLOG_POST_SEO_META_DESCRIPTION["shift-start-die-casting-margins"]}`,
+  );
+  lines.push(
+    `- Using existing ERP / SCADA / quality data (no new hardware) → [${PAGE_SEO.platform.absoluteTitle}](${SITE_URL}${PAGE_SEO.platform.path}): ${PAGE_SEO.platform.description}`,
+  );
+  lines.push(
+    `- Forging and auto-component plants → [${PAGE_SEO.industriesAutomotive.absoluteTitle}](${SITE_URL}${PAGE_SEO.industriesAutomotive.path}): ${PAGE_SEO.industriesAutomotive.description}`,
+  );
+  lines.push(
+    `- Is Stamped an MES? → [${PAGE_SEO.platform.absoluteTitle}](${SITE_URL}${PAGE_SEO.platform.path}): ${PAGE_SEO.platform.description}`,
+  );
+  pushBlank(lines);
+  pushPressAndThirdPartyMentionsSection(lines);
 
   lines.push("## Static pages");
   pushBlank(lines);

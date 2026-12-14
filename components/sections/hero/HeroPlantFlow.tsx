@@ -137,7 +137,7 @@ export function HeroPlantFlow() {
                 src="/hero-plant-flow/logo.png"
                 width={128}
                 height={128}
-                alt=""
+                alt="Stamped mark at the center of the plant data flow, where quality records, machines and meters, and ERP plans come in and example actions go out."
                 priority
               />
               <div className="hpf-logo-caption">
