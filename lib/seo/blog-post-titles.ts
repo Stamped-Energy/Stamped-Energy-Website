@@ -28,9 +28,9 @@ export const BLOG_POST_SEO_META_DESCRIPTION: Record<string, string> = {
   "why-shift-start-kills-die-casting-margins":
     "Billed maximum demand (MD) charges from shift-start overlap: furnace pre-heat, holding loads and the incomer spike before the first pour, in rupees.",
   "weekend-furnace-holding-heat-treatment-cost":
-    "Batch furnaces held temperature over empty weekends, 15-25% of furnace energy with no parts scheduled.",
+    "Heat treatment furnace energy saving: idle weekend holding at soak with no parts scheduled can burn 15-25% of furnace energy on empty weekends.",
   "weekend-furnace-holding-silent-cost":
-    "Batch furnaces held temperature over empty weekends, 15-25% of furnace energy with no parts scheduled.",
+    "Heat treatment furnace energy saving: idle weekend holding at soak with no parts scheduled can burn 15-25% of furnace energy on empty weekends.",
   "2025-energy-reality-check-indian-manufacturers":
     "Tariffs, demand charges, and SEC pressure are reshaping unit economics. What plant heads should plan for in 2026.",
   "metering-to-prescriptions-intelligence-gap":
@@ -38,6 +38,25 @@ export const BLOG_POST_SEO_META_DESCRIPTION: Record<string, string> = {
   "from-metering-to-prescriptions-intelligence-gap":
     "Most plants have meters. Few have intelligence that tells a shift supervisor what to do tomorrow morning.",
 };
+
+/** Fallback sitemap lastmod when metadata overrides change (ISO date, UTC). */
+export const BLOG_POST_SITEMAP_LASTMOD: Record<string, string> = {
+  "weekend-furnace-holding-heat-treatment-cost": "2026-11-30",
+  "weekend-furnace-holding-silent-cost": "2026-11-30",
+  "shift-start-die-casting-margins": "2026-11-30",
+  "why-shift-start-kills-die-casting-margins": "2026-11-30",
+};
+
+export function resolveBlogPostSitemapLastModified(slug: string, updatedAt: string | null | undefined): Date {
+  const parsedDb = updatedAt ? new Date(updatedAt) : new Date();
+  const dbTime = Number.isNaN(parsedDb.getTime()) ? new Date() : parsedDb;
+  const override = BLOG_POST_SITEMAP_LASTMOD[slug];
+  if (!override) {
+    return dbTime;
+  }
+  const forced = new Date(`${override}T12:00:00.000Z`);
+  return forced > dbTime ? forced : dbTime;
+}
 
 export function buildBlogPostMetaDescription(slug: string, excerpt: string): string {
   const override = BLOG_POST_SEO_META_DESCRIPTION[slug];

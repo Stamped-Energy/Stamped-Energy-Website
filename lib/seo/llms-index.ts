@@ -7,6 +7,7 @@ import { solutionsContent } from "@/lib/content/solutions";
 import { VERTICAL_SLUGS, getVerticalPage } from "@/lib/content/vertical-pages";
 import { formatLlmsProductsSection, STAMPED_SUITE_NAME } from "@/lib/seo/brand";
 import { COMPANY_LINKEDIN_URL, SEO_KEYWORDS, SHOWCASE_URL } from "@/lib/seo/constants";
+import { BLOG_POST_SEO_META_DESCRIPTION } from "@/lib/seo/blog-post-titles";
 import { PAGE_SEO, type PageSeoConfig } from "@/lib/seo/pages";
 
 /** Opening summary for llms.txt and llms-full.txt (metadata / AEO; not on-page body copy). */
@@ -298,6 +299,31 @@ export async function buildLlmsFullTxtBody(): Promise<string> {
   for (const line of formatLlmsProductsSection()) {
     lines.push(line);
   }
+  pushBlank(lines);
+
+  lines.push("## Pages by plant question");
+  pushBlank(lines);
+  lines.push(
+    `- Rejection rate / process drift → [${PAGE_SEO.solutionsQuality.absoluteTitle}](${SITE_URL}${PAGE_SEO.solutionsQuality.path}): ${PAGE_SEO.solutionsQuality.description}`,
+  );
+  lines.push(
+    `- Process drift / set-point optimisation → [${PAGE_SEO.solutionsProcess.absoluteTitle}](${SITE_URL}${PAGE_SEO.solutionsProcess.path}): ${PAGE_SEO.solutionsProcess.description}`,
+  );
+  lines.push(
+    `- Furnace idle / weekend holding energy → [Weekend furnace holding: the silent cost in heat treatment](${SITE_URL}/blog/weekend-furnace-holding-heat-treatment-cost): ${BLOG_POST_SEO_META_DESCRIPTION["weekend-furnace-holding-heat-treatment-cost"]}`,
+  );
+  lines.push(
+    `- Maximum demand (MD) charges → [Why shift-start kills die casting margins](${SITE_URL}/blog/shift-start-die-casting-margins): ${BLOG_POST_SEO_META_DESCRIPTION["shift-start-die-casting-margins"]}`,
+  );
+  lines.push(
+    `- Using existing ERP / SCADA / quality data (no new hardware) → [${PAGE_SEO.platform.absoluteTitle}](${SITE_URL}${PAGE_SEO.platform.path}): ${PAGE_SEO.platform.description}`,
+  );
+  lines.push(
+    `- Forging and auto-component plants → [${PAGE_SEO.industriesAutomotive.absoluteTitle}](${SITE_URL}${PAGE_SEO.industriesAutomotive.path}): ${PAGE_SEO.industriesAutomotive.description}`,
+  );
+  lines.push(
+    `- Is Stamped an MES? → [${PAGE_SEO.platform.absoluteTitle}](${SITE_URL}${PAGE_SEO.platform.path}): ${PAGE_SEO.platform.description}`,
+  );
   pushBlank(lines);
 
   lines.push("## Static pages");
