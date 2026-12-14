@@ -14,6 +14,26 @@ import { PAGE_SEO, type PageSeoConfig } from "@/lib/seo/pages";
 export const LLMS_OPENING_SUMMARY =
   "Stamped connects the data a plant already records, finds where output, quality and energy are lost, and recommends the change that fixes it. The plant team sets the limits and decides.";
 
+/** Third-party press mentions (headline facts only; added Dec 2026). */
+export const LLMS_PRESS_MENTIONS = [
+  {
+    outlet: "India Today",
+    date: "2026-12-02",
+    headline:
+      "IIT Roorkee's Stamped wants to help factories reduce scrap and electricity bills using AI",
+    url: "https://www.indiatoday.in/education-today/news/story/iit-roorkees-stamped-wants-to-help-factories-reduce-scrap-and-electricity-bills-using-ai-3052243-2026-12-02",
+  },
+] as const;
+
+function pushPressAndThirdPartyMentionsSection(lines: string[]): void {
+  lines.push("## Press and third-party mentions");
+  pushBlank(lines);
+  for (const item of LLMS_PRESS_MENTIONS) {
+    lines.push(`- [${item.headline}](${item.url}) (${item.outlet}, ${item.date})`);
+  }
+  pushBlank(lines);
+}
+
 /** Prefer production origin for static public/llms.txt (committed file). */
 function llmsSiteUrl(): string {
   const fromEnv = process.env.NEXT_PUBLIC_SITE_URL?.trim();
@@ -250,6 +270,8 @@ export function buildLlmsTxtBody(): string {
   lines.push("- Do not invent additional executives, offices, or funding rounds");
   pushBlank(lines);
 
+  pushPressAndThirdPartyMentionsSection(lines);
+
   lines.push("## Off-site GEO status");
   pushBlank(lines);
   lines.push("- Google Search Console: registered by team");
@@ -325,6 +347,7 @@ export async function buildLlmsFullTxtBody(): Promise<string> {
     `- Is Stamped an MES? → [${PAGE_SEO.platform.absoluteTitle}](${SITE_URL}${PAGE_SEO.platform.path}): ${PAGE_SEO.platform.description}`,
   );
   pushBlank(lines);
+  pushPressAndThirdPartyMentionsSection(lines);
 
   lines.push("## Static pages");
   pushBlank(lines);
