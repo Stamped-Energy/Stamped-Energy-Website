@@ -2,21 +2,21 @@ import { execSync } from "node:child_process";
 
 /** ISO date fallback when git file history is unavailable at build (e.g. shallow Vercel clone). */
 export const STATIC_PAGE_LAST_MODIFIED_FALLBACK: Record<string, string> = {
-  "/": "2026-10-26",
+  "/": "2026-12-14",
   "/platform": "2026-11-04",
   "/solutions": "2026-11-04",
-  "/solutions/process": "2026-11-16",
-  "/solutions/quality": "2026-11-04",
+  "/solutions/process": "2026-12-14",
+  "/solutions/quality": "2026-12-14",
   "/solutions/planning": "2026-11-02",
   "/solutions/maintenance": "2026-10-21",
-  "/about": "2026-12-07",
-  "/case-studies": "2026-11-16",
-  "/contact": "2026-12-07",
-  "/industries": "2026-12-07",
+  "/about": "2026-12-14",
+  "/case-studies": "2026-12-14",
+  "/contact": "2026-12-14",
+  "/industries": "2026-12-14",
   "/industries/automotive": "2026-11-04",
   "/industries/steel": "2026-10-03",
   "/industries/cement": "2026-10-03",
-  "/industries/pharma": "2026-12-07",
+  "/industries/pharma": "2026-12-14",
   "/industries/chemical": "2026-10-03",
 };
 
@@ -24,7 +24,7 @@ const PAGE_SEO_SOURCE = "lib/seo/pages.ts";
 
 /** Source files used to derive git last-modified for static marketing routes. */
 const STATIC_PAGE_SOURCES: Record<string, string[]> = {
-  "/": ["app/page.tsx", "lib/content/landing.ts", PAGE_SEO_SOURCE],
+  "/": ["app/page.tsx", "lib/content/landing.ts", "components/sections/hero/HeroPlantFlow.tsx", PAGE_SEO_SOURCE],
   "/platform": ["app/platform/page.tsx", "lib/content/platform.ts", PAGE_SEO_SOURCE],
   "/solutions": ["app/solutions/page.tsx", "lib/content/solutions.ts", PAGE_SEO_SOURCE],
   "/solutions/process": ["app/solutions/[slug]/page.tsx", "lib/content/solutions.ts", PAGE_SEO_SOURCE],

@@ -41,10 +41,10 @@ export const BLOG_POST_SEO_META_DESCRIPTION: Record<string, string> = {
 
 /** Fallback sitemap lastmod when metadata overrides change (ISO date, UTC). */
 export const BLOG_POST_SITEMAP_LASTMOD: Record<string, string> = {
-  "weekend-furnace-holding-heat-treatment-cost": "2026-11-30",
-  "weekend-furnace-holding-silent-cost": "2026-11-30",
-  "shift-start-die-casting-margins": "2026-11-30",
-  "why-shift-start-kills-die-casting-margins": "2026-11-30",
+  "weekend-furnace-holding-heat-treatment-cost": "2026-12-14",
+  "weekend-furnace-holding-silent-cost": "2026-12-14",
+  "shift-start-die-casting-margins": "2026-12-14",
+  "why-shift-start-kills-die-casting-margins": "2026-12-14",
 };
 
 export function resolveBlogPostSitemapLastModified(slug: string, updatedAt: string | null | undefined): Date {
