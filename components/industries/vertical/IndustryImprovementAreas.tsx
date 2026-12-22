@@ -8,7 +8,7 @@ type IndustryImprovementAreasProps = {
   slug: VerticalSlug;
 };
 
-/** The four improvement areas for one industry, with energy counted inside each. */
+/** Open 2x2 architectural hairline grid for one industry's four improvement areas. */
 export function IndustryImprovementAreas({ slug }: IndustryImprovementAreasProps) {
   const page = getVerticalPage(slug);
   const areas = page?.improvementAreas;
@@ -25,45 +25,46 @@ export function IndustryImprovementAreas({ slug }: IndustryImprovementAreasProps
             {areas.title}
           </h2>
           {areas.description ? (
-            <p className="mt-4 text-[0.98rem] leading-8 text-on-surface-variant">
+            <p className="mt-4 text-[0.98rem] leading-7 text-on-surface-variant">
               {areas.description}
             </p>
           ) : null}
         </div>
 
-        <ol className="mt-12 grid gap-5 md:grid-cols-2">
+        <ol className="mt-14 grid gap-x-14 gap-y-12 md:grid-cols-2">
           {areas.items.map((item, index) => {
             const meta = IMPROVEMENT_AREA_LABELS[item.area];
             return (
               <li key={item.area} className="h-full">
                 <ScrollDriftCard
-                  yFrom={14 + (index % 2) * 10}
+                  yFrom={12 + (index % 2) * 8}
                   yTo={0}
-                  className="flex h-full flex-col rounded-3xl bg-white p-7 shadow-[0_1px_3px_rgba(11,14,17,0.03)] md:p-8"
+                  className="flex h-full flex-col border-t border-outline-variant pt-7"
                 >
                   <div className="flex items-center justify-between gap-3">
-                    <span className="inline-flex items-center gap-2 rounded-full bg-[#FFF2F0] px-3 py-1 font-mono text-[0.6rem] font-semibold uppercase tracking-[0.14em] text-primary">
+                    <span className="inline-flex items-center gap-2 font-mono text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-primary">
+                      <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden />
                       {meta.label}
                     </span>
                     <Link
                       href={meta.href}
-                      className="font-mono text-[0.62rem] font-semibold uppercase tracking-[0.12em] text-on-surface-variant transition-colors hover:text-primary"
+                      className="font-mono text-[0.6rem] font-semibold uppercase tracking-[0.12em] text-on-surface-variant transition-colors hover:text-primary"
                       aria-label={`Learn more about ${meta.label}`}
                     >
                       Explore →
                     </Link>
                   </div>
-                  <h3 className="mt-5 font-display text-[1.45rem] font-medium leading-snug tracking-[-0.02em] text-on-surface">
+                  <h3 className="mt-5 font-display text-[1.45rem] font-medium leading-snug tracking-[-0.022em] text-on-surface">
                     {item.title}
                   </h3>
-                  <p className="mt-3 flex-1 text-[0.94rem] leading-7 text-on-surface-variant">
+                  <p className="mt-3 flex-1 max-w-lg text-[0.95rem] leading-7 text-on-surface-variant">
                     {item.description}
                   </p>
-                  <p className="mt-6 flex gap-2.5 border-t border-outline-variant pt-4 text-[0.9rem] leading-6 text-on-surface">
-                    <span className="shrink-0 font-mono text-[0.6rem] font-semibold uppercase tracking-[0.14em] text-primary pt-0.5">
+                  <p className="mt-6 flex items-baseline gap-2.5 text-[0.88rem] leading-6 text-on-surface-variant">
+                    <span className="shrink-0 font-mono text-[0.58rem] font-semibold uppercase tracking-[0.14em] text-primary">
                       Energy
                     </span>
-                    <span className="text-on-surface/82">{item.energy}</span>
+                    <span>{item.energy}</span>
                   </p>
                 </ScrollDriftCard>
               </li>

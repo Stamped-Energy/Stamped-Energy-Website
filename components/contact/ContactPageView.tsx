@@ -1,5 +1,6 @@
 import { ContactForm } from "@/components/ui/ContactForm";
 import { ContactConnectionSchematic } from "@/components/v2/contact/ContactConnectionSchematic";
+import { StampedMascot } from "@/components/v2/mascot/StampedMascot";
 import { EditorialPageHero } from "@/components/v2/pages/EditorialPageHero";
 import { ScrollDriftCard } from "@/components/v2/shared/ScrollMotion";
 import { siteConfig } from "@/lib/content/site";
@@ -23,35 +24,50 @@ export function ContactPageView() {
             <h2 className="text-balance font-display text-[clamp(1.9rem,3.3vw,2.85rem)] font-medium leading-[1.06] tracking-[-0.03em] text-on-surface">
               Three steps, and you decide at each one.
             </h2>
-            <p className="mt-4 text-[0.98rem] leading-8 text-on-surface-variant">
-              During the site survey we agree only the price of the pilot. Annual terms come later, once you have seen what the pilot did on your baseline.
+            <p className="mt-4 max-w-md text-[0.98rem] leading-7 text-on-surface-variant">
+              During the site survey we agree only the price of the pilot. Annual terms follow once you see results on your baseline.
             </p>
 
-            <div className="mt-9">
+            <div className="mt-10">
               <ContactConnectionSchematic />
             </div>
 
-            <div className="mt-9 rounded-2xl border border-[#0B0E11]/[0.06] bg-[#F6F6F7] p-6">
-              <p className="font-mono text-[0.6rem] font-semibold uppercase tracking-[0.16em] text-on-surface-variant">
-                Direct inbox
-              </p>
-              <a
-                href={`mailto:${siteConfig.contactEmail}`}
-                className="mt-2 inline-block font-display text-xl font-medium text-on-surface transition-colors hover:text-primary"
-              >
-                {siteConfig.contactEmail}
-              </a>
+            <div className="mt-10 flex items-center justify-between gap-4 border-t border-outline-variant pt-7">
+              <div>
+                <p className="font-mono text-[0.6rem] font-semibold uppercase tracking-[0.16em] text-on-surface-variant">
+                  Direct inbox
+                </p>
+                <a
+                  href={`mailto:${siteConfig.contactEmail}`}
+                  className="mt-1.5 inline-block font-display text-xl font-medium text-on-surface transition-colors hover:text-primary"
+                >
+                  {siteConfig.contactEmail}
+                </a>
+              </div>
+              <span className="h-2 w-2 rounded-full bg-primary" aria-hidden />
             </div>
           </div>
 
           <ScrollDriftCard yFrom={20} yTo={0} className="rounded-[28px] border border-[#0B0E11]/[0.07] bg-[#FBFBFA] p-7 shadow-[0_20px_56px_-24px_rgba(11,14,17,0.1)] sm:p-10 lg:sticky lg:top-28 lg:self-start lg:p-12">
-            <div className="mb-8 border-b border-outline-variant pb-5">
-              <h3 className="font-display text-[1.45rem] font-medium tracking-[-0.02em] text-on-surface">
-                Site survey request
-              </h3>
-              <p className="mt-2 text-sm leading-6 text-on-surface-variant">
-                Share a few lines about your plant and main processes. We reply directly.
-              </p>
+            <div className="mb-8 flex items-center justify-between gap-4 border-b border-outline-variant pb-6">
+              <div>
+                <h3 className="font-display text-[1.45rem] font-medium tracking-[-0.02em] text-on-surface">
+                  Site survey request
+                </h3>
+                <p className="mt-1.5 text-sm leading-6 text-on-surface-variant">
+                  Share a few lines about your plant and main processes. We reply directly.
+                </p>
+              </div>
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white shadow-[0_6px_18px_-4px_rgba(11,14,17,0.12)] ring-1 ring-[#0B0E11]/[0.06]">
+                <StampedMascot
+                  mode="ambient"
+                  size={34}
+                  seed={1402}
+                  small
+                  trackPointer={false}
+                  label="Stamped mascot"
+                />
+              </div>
             </div>
             <ContactForm />
           </ScrollDriftCard>

@@ -33,32 +33,32 @@ export function SolutionsHub() {
                 <article
                   key={area.slug}
                   id={area.slug}
-                  className="scroll-mt-28 py-14 md:py-20"
+                  className="scroll-mt-28 py-12 md:py-16"
                 >
                   <ScrollDriftCard
-                    yFrom={18}
+                    yFrom={16}
                     yTo={0}
-                    className="grid gap-8 lg:grid-cols-[12rem_minmax(0,1fr)_auto] lg:items-start lg:gap-12"
+                    className="grid gap-6 lg:grid-cols-[12rem_minmax(0,1fr)_auto] lg:items-start lg:gap-12"
                   >
-                    <div className="flex items-center gap-3">
-                      <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#F6F6F7] font-mono text-[0.62rem] font-semibold text-primary">
+                    <div className="flex items-center gap-3 pt-1">
+                      <span className="font-mono text-[0.68rem] font-semibold tracking-[0.14em] text-primary">
                         {number}
                       </span>
-                      <span className="font-mono text-[0.66rem] font-semibold uppercase tracking-[0.16em] text-on-surface-variant">
+                      <span className="font-mono text-[0.64rem] font-semibold uppercase tracking-[0.16em] text-on-surface-variant">
                         {area.title}
                       </span>
                     </div>
 
                     <div className="min-w-0">
-                      <h2 className="max-w-xl text-balance font-display text-[clamp(1.75rem,3vw,2.55rem)] font-medium leading-[1.08] tracking-[-0.028em] text-on-surface">
+                      <h2 className="max-w-xl text-balance font-display text-[clamp(1.7rem,2.8vw,2.45rem)] font-medium leading-[1.08] tracking-[-0.028em] text-on-surface">
                         {area.heading}
                       </h2>
-                      <p className="mt-4 max-w-2xl text-[0.98rem] leading-8 text-on-surface-variant">
+                      <p className="mt-3 max-w-2xl text-[0.96rem] leading-7 text-on-surface-variant">
                         {area.intro}
                       </p>
                     </div>
 
-                    <div className="lg:pt-2">
+                    <div className="lg:pt-1">
                       <Link
                         href={area.href}
                         className="v2-cta-pill inline-flex h-11 items-center gap-2 border border-outline-variant bg-white px-6 font-display text-[0.86rem] font-medium text-on-surface transition-colors hover:border-primary hover:bg-primary hover:text-white"
@@ -76,10 +76,11 @@ export function SolutionsHub() {
         </div>
       </section>
 
+      {/* Unified dark obsidian energy spread (eliminates choppy extra white band) */}
       <section
         id="energy"
         data-nav-theme="dark"
-        className="mx-2 rounded-[28px] bg-secondary py-20 text-white sm:mx-3 md:mx-4 md:rounded-[36px] md:py-28"
+        className="mx-2 rounded-[28px] bg-secondary py-24 text-white sm:mx-3 md:mx-4 md:rounded-[36px] md:py-32"
       >
         <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
           <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
@@ -91,13 +92,8 @@ export function SolutionsHub() {
             </p>
           </div>
           <ScrollRuleDraw className="mt-14 bg-white/[0.14]" />
-        </div>
-      </section>
-
-      <section data-nav-theme="light" className="bg-white py-20 md:py-28">
-        <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
-          <SolutionExampleCards label="Example" items={energy.examples} />
-          <p className="mt-5 max-w-3xl text-xs leading-6 text-on-surface-variant">{examplesNote}</p>
+          <SolutionExampleCards label="Example" items={energy.examples} tone="dark" className="mt-12" />
+          <p className="mt-10 max-w-3xl text-xs leading-6 text-white/45">{examplesNote}</p>
         </div>
       </section>
 

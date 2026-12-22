@@ -9,6 +9,7 @@ import { V2ImprovementRows } from "@/components/v2/home/V2ImprovementRows";
 import { V2IndustriesMatrix } from "@/components/v2/home/V2IndustriesMatrix";
 import { V2VerificationBand } from "@/components/v2/home/V2VerificationBand";
 import { V2WorldModelScroll } from "@/components/v2/home/V2WorldModelScroll";
+import { AskAiShowcase } from "@/components/v2/shared/AskAiShowcase";
 import { ExplodedMachineStage } from "@/components/v2/shared/ExplodedMachineStage";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbHome, generateBreadcrumbSchema } from "@/lib/seo/breadcrumbs";
@@ -49,6 +50,7 @@ export default function HomePage() {
       />
       <V2ImprovementRows />
       <V2VerificationBand />
+      <AskAiShowcase surface="muted" />
       <V2IndustriesMatrix />
       <V2FieldNotesBento />
       <V2HomeFaq />

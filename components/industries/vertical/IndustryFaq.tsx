@@ -6,5 +6,5 @@ type IndustryFaqProps = {
 };
 
 export function IndustryFaq({ slug }: IndustryFaqProps) {
-  return <FaqSection items={getVerticalPage(slug)?.faq ?? []} />;
+  return <FaqSection className="bg-[#F6F6F7]" items={getVerticalPage(slug)?.faq ?? []} />;
 }

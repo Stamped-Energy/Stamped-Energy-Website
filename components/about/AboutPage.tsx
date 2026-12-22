@@ -37,11 +37,11 @@ export function AboutPageView() {
 
           <ScrollRuleDraw className="mt-12" />
 
-          <div className="mt-12 grid gap-12 md:grid-cols-2 md:gap-14">
+          <div className="mt-12 grid gap-12 md:grid-cols-2 md:gap-16">
             {aboutContent.team.members.map((member, idx) => (
-              <ScrollDriftCard key={member.id} yFrom={18 + idx * 12} yTo={0}>
+              <ScrollDriftCard key={member.id} yFrom={18 + idx * 10} yTo={0}>
                 <article className="group">
-                  <ScrollParallax className="relative aspect-[4/4.1] w-full max-w-md rounded-3xl bg-[#F6F6F7]" yFrom={-3} yTo={3} scaleFrom={1.03} scaleTo={1.07}>
+                  <ScrollParallax className="relative aspect-[4/4.1] w-full max-w-md rounded-3xl bg-[#F6F6F7]" yFrom={-3} yTo={3} scaleFrom={1.03} scaleTo={1.06}>
                     <Image
                       src={member.imageSrc}
                       alt={member.imageAlt}
@@ -73,22 +73,24 @@ export function AboutPageView() {
         </div>
       </section>
 
-      {/* Commitments + quiet hiring line */}
+      {/* Open hairline principles + quiet hiring line */}
       <section data-nav-theme="light" className="bg-[#F6F6F7] py-24 md:py-28">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
-          <div className="grid gap-8 md:grid-cols-3 md:gap-10">
+          <div className="grid gap-12 md:grid-cols-3 md:gap-14">
             {aboutContent.values.items.map((item, i) => (
               <ScrollDriftCard
                 key={item.id}
-                yFrom={14 + i * 8}
+                yFrom={12 + i * 6}
                 yTo={0}
-                className="rounded-2xl bg-white p-7 shadow-[0_1px_2px_rgba(11,14,17,0.03)]"
+                className="flex flex-col border-t border-outline-variant pt-7"
               >
-                <span className="block h-2 w-2 rounded-full bg-primary" aria-hidden />
-                <h3 className="mt-5 font-display text-[1.35rem] font-medium tracking-[-0.02em] text-on-surface">
+                <span className="font-mono text-[0.66rem] font-semibold tracking-[0.14em] text-primary">
+                  0{i + 1}
+                </span>
+                <h3 className="mt-4 font-display text-[1.35rem] font-medium tracking-[-0.02em] text-on-surface">
                   {item.title}
                 </h3>
-                <p className="mt-2.5 text-[0.92rem] leading-7 text-on-surface-variant">
+                <p className="mt-2.5 max-w-sm text-[0.93rem] leading-7 text-on-surface-variant">
                   {item.description}
                 </p>
               </ScrollDriftCard>
