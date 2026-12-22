@@ -10,6 +10,7 @@ import { useMotion } from "@/components/motion/MotionProvider";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { SectionBadge } from "@/components/ui/SectionBadge";
+import { VernierRuler } from "@/components/v2/shared/VernierRuler";
 import type { CaseStudyDTO } from "@/lib/case-studies/studies";
 import { formatBlogDate } from "@/lib/blog/utils";
 import { scrollTriggerDefaults } from "@/lib/motion/config";
@@ -44,53 +45,44 @@ export function CaseStudyDetailView({ study }: CaseStudyDetailViewProps) {
 
   return (
     <>
-      <section className="page-hero relative overflow-hidden bg-secondary">
-        <div className="absolute inset-0">
-          <ContentImage
-            src={coverImage}
-            alt={study.coverImageAlt || study.title}
-            fill
-            priority
-            className="object-cover object-center opacity-25"
-            sizes="100vw"
-          />
-          <div className="absolute inset-0 bg-secondary/70" />
-        </div>
-
-        <Container className="relative z-10">
+      <section className="border-b border-outline-variant bg-white pt-24 md:pt-28">
+        <VernierRuler className="px-4 pb-2" />
+        <Container className="pb-10 md:pb-14">
           <Link
             href="/case-studies"
-            className="inline-flex items-center text-xs font-semibold uppercase tracking-[0.12em] text-inverse-primary hover:text-inverse-primary/80"
+            className="inline-flex font-mono text-xs font-semibold uppercase tracking-[0.14em] text-on-surface-variant hover:text-primary"
           >
-            ← All case studies
+            ← Field notes
           </Link>
-          <div className="mt-5">
-            <SectionBadge
-              label={study.tag ? `${study.categoryLabel} · ${study.tag}` : study.categoryLabel}
-              alternate
-            />
-          </div>
-          <h1 className="mt-5 max-w-3xl font-display text-3xl font-extrabold leading-tight tracking-tight text-on-secondary md:text-4xl lg:text-[2.5rem]">
+          <p className="mt-5 font-mono text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-on-surface-variant">
+            {study.tag ? `${study.categoryLabel} · ${study.tag}` : study.categoryLabel}
+          </p>
+          <h1 className="mt-4 max-w-3xl font-display text-[clamp(1.75rem,4vw,2.5rem)] font-medium leading-[1.08] tracking-[-0.03em] text-on-surface">
             {study.title}
           </h1>
-          <p className="mt-4 max-w-2xl text-sm leading-7 text-on-secondary/85 md:text-base">
-            {study.excerpt}
-          </p>
+          <p className="mt-4 max-w-2xl text-base leading-7 text-on-surface-variant">{study.excerpt}</p>
           {study.metrics.length > 0 ? (
-            <div className="mt-6 grid max-w-xl grid-cols-3 gap-3">
+            <div className="mt-8 grid max-w-xl grid-cols-3 gap-px border border-outline-variant bg-outline-variant">
               {study.metrics.map((metric) => (
-                <div
-                  key={metric.label}
-                  className="rounded-xl border border-on-secondary/15 bg-on-secondary/5 px-3 py-3 text-center"
-                >
-                  <p className="font-display text-lg font-extrabold text-inverse-primary md:text-xl">
-                    {metric.value}
+                <div key={metric.label} className="bg-white px-3 py-4 text-center">
+                  <p className="font-display text-lg font-medium text-on-surface md:text-xl">{metric.value}</p>
+                  <p className="mt-1 font-mono text-[0.6rem] uppercase tracking-[0.08em] text-on-surface-variant">
+                    {metric.label}
                   </p>
-                  <p className="mt-1 text-[10px] leading-tight text-on-secondary/75">{metric.label}</p>
                 </div>
               ))}
             </div>
           ) : null}
+          <div className="relative mt-8 aspect-[16/9] w-full max-w-4xl overflow-hidden bg-surface-low">
+            <ContentImage
+              src={coverImage}
+              alt={study.coverImageAlt || study.title}
+              fill
+              priority
+              className="object-cover object-center"
+              sizes="(min-width: 1024px) 896px, 100vw"
+            />
+          </div>
         </Container>
       </section>
 
@@ -141,7 +133,7 @@ export function CaseStudyDetailView({ study }: CaseStudyDetailViewProps) {
               ) : null}
             </div>
 
-            <aside data-cs-detail className="space-y-5 lg:sticky lg:top-28 lg:self-start">
+            <aside data-cs-detail className="space-y-5 lg:sticky lg:top-36 lg:self-start">
               <div className="rounded-2xl border border-outline-variant/50 bg-surface-low p-5">
                 <p className="text-xs font-semibold uppercase tracking-[0.12em] text-on-surface-variant">
                   Industry
