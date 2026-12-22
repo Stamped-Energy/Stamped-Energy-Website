@@ -5,57 +5,56 @@
  * To re-theme the entire website, change values HERE only.
  *
  * Design doc: docs/design/brand-tokens.md
- * Surface ladder aligned to stamped-external demo-decks (--surface #f7faf5).
- * Secondary is near-black green (#000a07).
+ * Locked editorial system: docs/design/v2-handoff/STAMPED_WEBSITE_DESIGN_SYSTEM.md (22 Dec 2026)
  */
 
 :root {
-  /* --- Surfaces (demo-deck beige / warm green-greys) --- */
-  --brand-surface: #f7faf5;
-  --brand-surface-dim: #d8dbd6;
-  --brand-surface-bright: #f7faf5;
+  /* --- Surfaces (editorial cool white / plate) --- */
+  --brand-surface: #ffffff;
+  --brand-surface-dim: #e5e7eb;
+  --brand-surface-bright: #ffffff;
   --brand-surface-container-lowest: #ffffff;
-  --brand-surface-container-low: #f1f4f0;
-  --brand-surface-container: #ecefea;
-  --brand-surface-container-high: #e6e9e4;
-  --brand-surface-container-highest: #e0e3df;
-  --brand-surface-variant: #e0e3df;
+  --brand-surface-container-low: #f6f6f7;
+  --brand-surface-container: #f6f6f7;
+  --brand-surface-container-high: #f6f6f7;
+  --brand-surface-container-highest: #e5e7eb;
+  --brand-surface-variant: #f6f6f7;
 
-  /* --- Foreground / text --- */
-  --brand-on-surface: #191c1a;
-  --brand-on-surface-variant: #5c5f5b;
+  /* --- Foreground / text (obsidian + brushed steel) --- */
+  --brand-on-surface: #0b0e11;
+  --brand-on-surface-variant: #475569;
 
-  /* --- Inverse --- */
-  --brand-inverse-surface: #252926;
-  --brand-inverse-on-surface: #e9ece7;
+  /* --- Inverse (obsidian chapters) --- */
+  --brand-inverse-surface: #0b0e11;
+  --brand-inverse-on-surface: #ffffff;
 
   /* --- Outlines / borders --- */
-  --brand-outline: #8a8d88;
-  --brand-outline-variant: #d5d8d3;
+  --brand-outline: #334155;
+  --brand-outline-variant: #e5e7eb;
 
-  /* --- Primary (coral-orange) --- */
-  --brand-primary: #F75440;
+  /* --- Primary (signal orange) --- */
+  --brand-primary: #f75440;
   --brand-on-primary: #ffffff;
-  --brand-primary-container: #F75440;
-  --brand-on-primary-container: #fffbff;
+  --brand-primary-container: #f75440;
+  --brand-on-primary-container: #ffffff;
   --brand-inverse-primary: #ffb4a8;
-  --brand-surface-tint: #F75440;
+  --brand-surface-tint: #f75440;
   --brand-primary-fixed: #ffdad4;
   --brand-primary-fixed-dim: #ffb4a8;
   --brand-on-primary-fixed: #410000;
   --brand-on-primary-fixed-variant: #920401;
 
-  /* --- Secondary (near-black green) --- */
-  --brand-secondary: #000a07;
+  /* --- Secondary (obsidian anchor) --- */
+  --brand-secondary: #0b0e11;
   --brand-on-secondary: #ffffff;
-  --brand-secondary-container: #bdd9c8;
-  --brand-on-secondary-container: #2a4034;
-  --brand-secondary-fixed: #000a07;
-  --brand-secondary-fixed-dim: #a3c0ad;
+  --brand-secondary-container: #e5e7eb;
+  --brand-on-secondary-container: #334155;
+  --brand-secondary-fixed: #0b0e11;
+  --brand-secondary-fixed-dim: #475569;
   --brand-on-secondary-fixed: #ffffff;
-  --brand-on-secondary-fixed-variant: #2a4034;
+  --brand-on-secondary-fixed-variant: #334155;
 
-  /* --- Tertiary (teal) --- */
+  /* --- Tertiary (teal — legacy chrome companion) --- */
   --brand-tertiary: #00666b;
   --brand-on-tertiary: #ffffff;
   --brand-tertiary-container: #008287;
@@ -65,13 +64,23 @@
   --brand-on-tertiary-fixed: #002022;
   --brand-on-tertiary-fixed-variant: #004f53;
 
-  /* --- Error / status --- */
-  --brand-error: #ba1a1a;
+  /* --- Error / fault --- */
+  --brand-error: #d0312d;
   --brand-on-error: #ffffff;
   --brand-error-container: #ffdad6;
   --brand-on-error-container: #93000a;
 
   /* --- Background --- */
-  --brand-background: #f7faf5;
-  --brand-on-background: #191c1a;
+  --brand-background: #ffffff;
+  --brand-on-background: #0b0e11;
+
+  /* --- 7 Dec product UI semantics (panels / verification chrome only) --- */
+  --brand-semantic-constraint: #1d4ed8;
+  --brand-semantic-verified: #25774f;
+  --brand-semantic-fault: #d0312d;
+  --brand-semantic-modelled: #334155;
+
+  /* --- Forgis-inspired motion easing (see v2-handoff/FORGIS_MOTION_STUDY.md) --- */
+  --ease-expo-out: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-quart-inout: cubic-bezier(0.77, 0, 0.175, 1);
 }

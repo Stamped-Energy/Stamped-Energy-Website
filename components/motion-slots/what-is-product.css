@@ -53,7 +53,7 @@
 }
 
 .a04-root .lbl {
-  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 7.5px;
   letter-spacing: 1.05px;
   fill: #191c1a;

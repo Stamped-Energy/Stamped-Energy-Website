@@ -174,7 +174,7 @@ export function EditorInsertDialog({
     <div
       className="editor-insert-dialog-root fixed inset-0 z-[9999] flex items-end justify-center p-4 sm:items-center sm:p-6"
       role="presentation"
-      style={{ fontFamily: "var(--font-inter, ui-sans-serif, system-ui, sans-serif)" }}
+      style={{ fontFamily: "var(--font-sans, ui-sans-serif, system-ui, sans-serif)" }}
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) {
           onClose();

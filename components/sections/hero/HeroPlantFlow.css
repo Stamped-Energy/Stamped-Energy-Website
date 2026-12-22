@@ -1,7 +1,7 @@
 /* Ported from handoff/hero-plant-flow/hero-plant-flow.html — keep selectors/tokens faithful. */
 
 .hpf-root {
-  --hpf-bg: #f7faf5;
+  --hpf-bg: #ffffff;
   --hpf-surface-low: #f1f4f0;
   --hpf-ink: #191c1a;
   --hpf-mute: #5c5f5b;
@@ -15,9 +15,9 @@
   --hpf-tag-neg-ink: #5c5f5b;
   --hpf-rx-h: 148px;
   --hpf-rx-visible: 2;
-  --hpf-font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
-  --hpf-font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --hpf-font-label: var(--font-plex-mono), ui-monospace, monospace;
+  --hpf-font-display: var(--font-display);
+  --hpf-font-body: var(--font-sans);
+  --hpf-font-label: var(--font-mono);
   --hpf-radius: 8px;
   --hpf-cream: #fbfcf9;
   --hpf-halo: transparent;

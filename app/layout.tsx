@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
-import { IBM_Plex_Mono, Inter, Space_Grotesk } from "next/font/google";
+import { Azeret_Mono, DM_Sans, Hanken_Grotesk } from "next/font/google";
 
 import { SiteChrome } from "@/components/layout/SiteChrome";
 import { MotionProvider } from "@/components/motion/MotionProvider";
@@ -14,24 +14,24 @@ import { cn } from "@/lib/utils";
 
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
+const hankenGrotesk = Hanken_Grotesk({
   subsets: ["latin"],
-  variable: "--font-space-grotesk",
-  weight: ["400", "500", "600", "700"],
+  variable: "--font-hanken-grotesk",
+  weight: ["300", "400", "500"],
   display: "swap",
 });
 
-const inter = Inter({
+const dmSans = DM_Sans({
   subsets: ["latin"],
-  variable: "--font-inter",
-  weight: ["400", "500", "600", "700"],
+  variable: "--font-dm-sans",
+  weight: ["400", "500"],
   display: "swap",
 });
 
-const ibmPlexMono = IBM_Plex_Mono({
+const azeretMono = Azeret_Mono({
   subsets: ["latin"],
-  variable: "--font-plex-mono",
-  weight: ["400", "500", "600", "700"],
+  variable: "--font-azeret-mono",
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
@@ -57,7 +57,7 @@ export default function RootLayout({
     <html
       lang="en-IN"
       data-motion-pending=""
-      className={cn(spaceGrotesk.variable, inter.variable, ibmPlexMono.variable)}
+      className={cn(hankenGrotesk.variable, dmSans.variable, azeretMono.variable)}
       suppressHydrationWarning
     >
       <body

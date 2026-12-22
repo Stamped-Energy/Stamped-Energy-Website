@@ -1,164 +1,141 @@
 ---
-name: Forge Industrial v2.0
+name: Stamped Editorial v2.0
+locked: 2026-12-22
+handoff: docs/design/v2-handoff/STAMPED_WEBSITE_DESIGN_SYSTEM.md
 colors:
-  surface: '#f7faf5'
-  surface-dim: '#d8dbd6'
-  surface-bright: '#f7faf5'
-  surface-container-lowest: '#ffffff'
-  surface-container-low: '#f1f4f0'
-  surface-container: '#ecefea'
-  surface-container-high: '#e6e9e4'
-  surface-container-highest: '#e0e3df'
-  on-surface: '#191c1a'
-  on-surface-variant: '#5c5f5b'
-  inverse-surface: '#2d312e'
-  inverse-on-surface: '#eff2ed'
-  outline: '#8a8d88'
-  outline-variant: '#d5d8d3'
-  surface-tint: '#F75440'
-  primary: '#F75440'
+  surface: '#ffffff'
+  surface-plate: '#f6f6f7'
+  hairline-border: '#e5e7eb'
+  obsidian: '#0b0e11'
+  primary: '#f75440'
   on-primary: '#ffffff'
-  primary-container: '#F75440'
-  on-primary-container: '#fffbff'
-  inverse-primary: '#ffb4a8'
-  secondary: '#000a07'
+  steel: '#334155'
+  steel-muted: '#475569'
+  on-surface: '#0b0e11'
+  on-surface-variant: '#475569'
+  outline: '#334155'
+  outline-variant: '#e5e7eb'
+  inverse-surface: '#0b0e11'
+  inverse-on-surface: '#ffffff'
+  semantic-constraint: '#1d4ed8'
+  semantic-verified: '#25774f'
+  semantic-fault: '#d0312d'
+  semantic-modelled: '#334155'
+  background: '#ffffff'
+  on-background: '#0b0e11'
+  surface-dim: '#e5e7eb'
+  surface-bright: '#ffffff'
+  surface-container-lowest: '#ffffff'
+  surface-container-low: '#f6f6f7'
+  surface-container: '#f6f6f7'
+  surface-container-high: '#f6f6f7'
+  surface-container-highest: '#e5e7eb'
+  surface-variant: '#f6f6f7'
+  secondary: '#0b0e11'
   on-secondary: '#ffffff'
-  secondary-container: '#ccead6'
-  on-secondary-container: '#ccead6'
-  tertiary: '#00666b'
-  on-tertiary: '#ffffff'
-  tertiary-container: '#008287'
-  on-tertiary-container: '#f4ffff'
-  error: '#ba1a1a'
-  on-error: '#ffffff'
-  error-container: '#ffdad6'
-  on-error-container: '#93000a'
-  primary-fixed: '#ffdad4'
-  primary-fixed-dim: '#ffb4a8'
-  on-primary-fixed: '#410000'
-  on-primary-fixed-variant: '#920401'
-  secondary-fixed: '#000a07'
-  secondary-fixed-dim: '#b0cdba'
-  on-secondary-fixed: '#ffffff'
-  on-secondary-fixed-variant: '#324c3e'
-  tertiary-fixed: '#81f4fb'
-  tertiary-fixed-dim: '#63d7de'
-  on-tertiary-fixed: '#002022'
-  on-tertiary-fixed-variant: '#004f53'
-  background: '#f7faf5'
-  on-background: '#191c1a'
-  surface-variant: '#e0e3df'
+  error: '#d0312d'
+motion-easing:
+  expo-out: 'cubic-bezier(0.19, 1, 0.22, 1)'
+  quart-inout: 'cubic-bezier(0.77, 0, 0.175, 1)'
 typography:
-  display-lg:
-    fontFamily: Plus Jakarta Sans
-    fontSize: 48px
-    fontWeight: '800'
-    lineHeight: 56px
-    letterSpacing: -0.02em
-  display-lg-mobile:
-    fontFamily: Plus Jakarta Sans
-    fontSize: 32px
-    fontWeight: '800'
-    lineHeight: 40px
-    letterSpacing: -0.01em
-  headline-lg:
-    fontFamily: Plus Jakarta Sans
-    fontSize: 32px
-    fontWeight: '700'
-    lineHeight: 40px
-  headline-md:
-    fontFamily: Plus Jakarta Sans
-    fontSize: 24px
-    fontWeight: '700'
-    lineHeight: 32px
-  body-lg:
-    fontFamily: Inter
-    fontSize: 18px
-    fontWeight: '400'
-    lineHeight: 28px
-  body-md:
-    fontFamily: Inter
-    fontSize: 16px
-    fontWeight: '400'
-    lineHeight: 24px
-  data-tabular:
-    fontFamily: Inter
-    fontSize: 14px
-    fontWeight: '500'
-    lineHeight: 20px
-    letterSpacing: 0.01em
-  label-sm:
-    fontFamily: Inter
-    fontSize: 12px
-    fontWeight: '600'
-    lineHeight: 16px
+  display:
+    fontFamily: Hanken Grotesk
+    weights: '300 400 500'
+    minSizePx: 28
+    letterSpacing: '-0.03em to -0.038em'
+    lineHeight: '0.94 to 1.06'
+  body-ui:
+    fontFamily: DM Sans
+    weights: '400 500'
+    maxSizePx: 20
+  mono:
+    fontFamily: Azeret Mono
+    weights: '400 500 600'
+    fontVariantNumeric: tabular-nums
 rounded:
   sm: 0.25rem
-  DEFAULT: 0.5rem
-  md: 0.75rem
-  lg: 1rem
-  xl: 1.5rem
-  full: 9999px
+  md: 0.5rem
+  lg: 0.75rem
 spacing:
-  base: 4px
-  xs: 4px
-  sm: 8px
-  md: 16px
-  lg: 24px
-  xl: 48px
-  gutter: 24px
-  margin-mobile: 16px
-  margin-desktop: 40px
+  section-y-sm: 4rem
+  section-y-md: 5.5rem
+  section-y-lg: 7.5rem
+  container-inline-sm: 1.25rem
+  container-inline-lg: 2.5rem
 ---
 
-## Brand & Style
-The design system is engineered for manufacturing decision-makers who require immediate clarity and professional rigor. The brand personality is industrial, high-contrast, and authoritative, balancing the raw energy of a factory floor with the precision of high-level analytics. 
+# Brand tokens — Editorial v2 (22 Dec 2026)
 
-The aesthetic leverages **Modern Industrial Minimalism**. It utilizes heavy visual weights and crisp intersections to evoke a sense of structural integrity. While the palette is vibrant, the application remains systematic and utility-driven, ensuring that every visual element serves a functional purpose in high-stakes operational environments.
+**Locked spec:** [`v2-handoff/STAMPED_WEBSITE_DESIGN_SYSTEM.md`](v2-handoff/STAMPED_WEBSITE_DESIGN_SYSTEM.md)  
+**Motion study:** [`v2-handoff/FORGIS_MOTION_STUDY.md`](v2-handoff/FORGIS_MOTION_STUDY.md)  
+**Runtime SSOT:** `styles/theme.css` → mapped in `app/globals.css`  
+**Fonts:** `app/layout.tsx` (`next/font/google`)
 
-## Colors
-This design system employs a high-contrast palette designed for legibility in varied lighting conditions.
+## Brand & style
 
-*   **Primary (Coral-Orange `#F75440`):** Used for critical actions, alerts, CTAs, and primary branding elements. It signifies energy and urgency.
-*   **Secondary (Deep Forest `#051F13`):** Used for navigation backgrounds, footers, anchor sections, and stable state indicators. It provides a grounded, professional anchor.
-*   **Surface (Warm Grey):** The foundational layer for all application screens, chosen to reduce eye strain compared to pure white while maintaining a clean, modern feel.
-*   **Neutral (Slate Carbon):** Used for primary text and iconography to ensure a strong contrast ratio against the warm grey surface.
+Swiss editorial industrial: pure white editorial chapters, obsidian dark bands, signal orange as the single brand accent, Vernier calibration grids, signal-path routing diagrams, and rare 16-band Beethoven harmonic motifs (max one per page). Full-bleed ambient plant video heroes with no circular arcs. Restraint over decoration.
+
+## Colours
+
+| Role | Hex | Notes |
+|------|-----|--------|
+| Primary light ground | `#FFFFFF` | Default page canvas. **No** beige/cream (`#FAFAF9`, `#F3F2EE`, `#F4F1EA`). |
+| Cool surface / plate | `#F6F6F7` | Inset panels, subtle elevation |
+| Hairline border | `#E5E7EB` | 1px rules, card edges |
+| Obsidian | `#0B0E11` | Dark chapters, footer, hero scrim ground |
+| Signal orange | `#F75440` | CTAs, accent, primary brand |
+| On orange | `#FFFFFF` only | **Never** black/dark text on orange fills |
+| Brushed steel | `#334155` / `#475569` | Secondary ink, modelled state |
+| Constraint | `#1D4ED8` | Product UI semantic |
+| Verified improved | `#25774F` | Product UI semantic |
+| Fault / stop | `#D0312D` | Product UI semantic |
+| Modelled | `#334155` | Product UI semantic |
+
+No amber/yellow UI accents. Do not print literal hex codes in public-facing copy.
+
+CSS variables: `--brand-*` in `theme.css`; semantic extras `--brand-semantic-*`; Tailwind `--color-*` aliases in `globals.css`.
 
 ## Typography
-The typography strategy distinguishes between **Executive Summary** (Plus Jakarta Sans) and **Operational Data** (Inter). 
 
-Headlines use Plus Jakarta Sans with tighter tracking and heavier weights to command attention. For data-heavy environments, tables, and technical readouts, Inter provides the necessary neutrality and legibility. Use `data-tabular` for all numerical values in dashboards to ensure alignment and rapid scanning.
+| Role | Family | Weights | Use |
+|------|--------|---------|-----|
+| Display | **Hanken Grotesk** | 300, 400, 500 | Headlines and display **≥ 28px**; Light 300 at hero/monumental scale |
+| Body & UI | **DM Sans** | 400, 500 | Body and product UI **≤ 20px** (continuity with 7 Dec workbench) |
+| Instrument / plate | **Azeret Mono** | 400, 500, 600 | Telemetry, plate metadata; `tabular-nums` |
 
-## Layout & Spacing
-The layout follows a **Fixed-Fluid Hybrid Grid**. Content is housed within a 12-column grid on desktop (max-width 1440px) that centers on larger displays. 
+**Banned on site chrome:** Spline Sans Mono, IBM Plex Mono, Instrument Serif, Space Grotesk, Geist.
 
-A strict 4px baseline grid governs all vertical rhythm. 
-*   **Desktop:** 12 columns, 24px gutters, 40px side margins.
-*   **Tablet:** 8 columns, 16px gutters, 24px side margins.
-*   **Mobile:** 4 columns, 16px gutters, 16px side margins.
+CSS: `--font-display`, `--font-sans`, `--font-mono` in `app/globals.css`; Next variables `--font-hanken-grotesk`, `--font-dm-sans`, `--font-azeret-mono` on `<html>`.
 
-Spacing between functional groups should typically be `xl` (48px), while spacing between elements within a group should use `md` (16px) or `sm` (8px).
+## Motion easing
 
-## Elevation & Depth
-This design system uses **Tonal Layering** supplemented by **Low-Contrast Outlines** to define hierarchy, moving away from soft shadows to maintain an industrial, "machined" look.
+```css
+--ease-expo-out: cubic-bezier(0.19, 1, 0.22, 1);
+--ease-quart-inout: cubic-bezier(0.77, 0, 0.175, 1);
+```
 
-*   **Level 0 (Base):** Surface (#F9F9F9).
-*   **Level 1 (Cards/Containers):** Pure White (#FFFFFF) with a 1px solid border in #E0E0E0. No shadow.
-*   **Level 2 (Dropdowns/Modals):** Pure White with a subtle, 4px direct "hard" shadow (Opacity 10%, Black) to simulate a physical object resting on a surface.
-*   **Level 3 (Interactive):** Primary Coral-Orange accents define the "active" elevation through color intensity rather than shadow depth.
+Use for reveals, wipes, and SVG stroke draws. Always honour `prefers-reduced-motion: reduce` (static fallbacks, no pin/scrub). Reject bounce/elastic and Forgis-style glow gradients.
 
-## Shapes
-Shapes are geometric and sturdy. The system avoids extreme "pill" shapes to maintain a professional, industrial character.
+## Visual vocabulary (handoff assets)
 
-*   **Small Components (Buttons, Inputs):** 8px (md) radius.
-*   **Medium Components (Cards, Modals):** 16px (lg) radius.
-*   **Large Layout Blocks (Section Wrappers):** 24px (xl) radius.
-*   **Icons:** Use a 2px stroke weight with slightly rounded joins to match the component radius.
+| Asset | Path |
+|-------|------|
+| 16-band Beethoven (dark/light) | `docs/design/v2-handoff/svg/`, `public/brand/v2/` |
+| Vernier datum ruler | `v2-03-vernier-datum-ruler.svg` |
+| Signal-path world model | `v2-04-signal-path-world-model.svg` |
+| Motion prototype | `docs/design/v2-handoff/motion-prototype.html` |
+| Machine anatomy isometrics | `Stamped-Energy/stamped-external` `design/machine-anatomy/` |
 
-## Components
-*   **Buttons:** Primary buttons use Coral-Orange (`#F75440`) with white text. Secondary buttons use Deep Forest (`#051F13`) with white text. All buttons have a height of 48px for high hit-volume industrial use.
-*   **Input Fields:** Use White backgrounds with a 1px border. On focus, the border thickens to 2px in Deep Forest (`#051F13`). Labels are always positioned above the field using `label-sm`.
-*   **Cards:** Use White backgrounds, 16px radius, and 24px internal padding. Headers within cards should have a subtle bottom border separator.
-*   **Chips/Status Tags:** Use high-contrast fills for status (e.g., Deep Forest for 'Optimal', Coral-Orange for 'Critical'). Text inside chips should be bold and 12px.
-*   **Data Grids:** Use Inter for all cell content. Zebra-striping is permitted using a 2% tint of Obsidian Green on alternate rows for high-density scanning.
-*   **KPI Widgets:** Display large numerical values using `display-lg` to ensure they are readable from a distance on factory floor monitors.
+On web, bump anatomy highlight stroke from ~0.6px to ~1.4px for legibility on white.
+
+## Layout & spacing
+
+Fixed-fluid hybrid grid: max-width 1440px, `.container-page` and `.section-y` rhythm in `app/globals.css` (4rem / 5.5rem / 7.5rem vertical padding).
+
+## Elevation
+
+Tonal layering + 1px hairlines (`#E5E7EB`). No glassmorphism default. Primary button may use a soft coral-tinted shadow; do not generalize shadows to cards.
+
+## Legacy v1 motion slots
+
+Shipped homepage MotionSlots (A00–A12, B01) may still use **scene-mode** chapter fills (forest, wine, acid, lime, coral drench) documented in `DESIGN.md` §8 until editorial page rebuilds. Those fills are not new brand primaries for nav, forms, or footer.
