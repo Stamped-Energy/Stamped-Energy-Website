@@ -1,6 +1,6 @@
 import { BeforeYouBook } from "@/components/engagement/BeforeYouBook";
 import { SolutionExampleCards } from "@/components/solutions/SolutionExampleCards";
-import { SolutionsHero } from "@/components/solutions/SolutionsHero";
+import { EditorialPageHero } from "@/components/v2/pages/EditorialPageHero";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
@@ -12,14 +12,11 @@ export function SolutionsHub() {
 
   return (
     <>
-      <SolutionsHero
-        eyebrow={hub.eyebrow}
+      <EditorialPageHero
+        index={hub.eyebrow}
         title={hub.title}
         description={hub.description}
-        heroImageSrc={hub.heroImageSrc}
-        heroImageAlt={hub.heroImageAlt}
-        heroObjectPosition="center 40%"
-        primaryCta={hub.primaryCta}
+        cta={hub.primaryCta}
         secondaryCta={hub.secondaryCta}
       />
 

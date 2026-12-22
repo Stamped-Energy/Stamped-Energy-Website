@@ -5,7 +5,7 @@ import { AgentJobGroups } from "@/components/agents/AgentJobGroups";
 import { SolutionAgentsBlock } from "@/components/solutions/SolutionAgentsBlock";
 import { SolutionExampleCards } from "@/components/solutions/SolutionExampleCards";
 import { SolutionMethodSection } from "@/components/solutions/SolutionMethodSection";
-import { SolutionsHero } from "@/components/solutions/SolutionsHero";
+import { EditorialPageHero } from "@/components/v2/pages/EditorialPageHero";
 import { Container } from "@/components/ui/Container";
 import { FaqSection } from "@/components/ui/FaqSection";
 import { Reveal } from "@/components/ui/Reveal";
@@ -21,16 +21,13 @@ export function SolutionAreaPage({ area }: { area: SolutionArea }) {
   const comingSoon = area.status === "coming-soon";
 
   const hero = (
-      <SolutionsHero
-        eyebrow={comingSoon ? `${area.title} · ${solutionsContent.comingSoonLabel}` : area.title}
-        title={area.heading}
-        description={area.intro}
-        heroImageSrc={area.heroImageSrc}
-        heroImageAlt={area.heroImageAlt}
-        heroObjectPosition={area.heroObjectPosition}
-        primaryCta={primaryCta}
-        secondaryCta={secondaryCta}
-      />
+    <EditorialPageHero
+      index={comingSoon ? `${area.title} · ${solutionsContent.comingSoonLabel}` : area.title}
+      title={area.heading}
+      description={area.intro}
+      cta={primaryCta}
+      secondaryCta={secondaryCta}
+    />
   );
 
   if (comingSoon) {

@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 
 import { VernierRuler } from "@/components/v2/shared/VernierRuler";
@@ -8,6 +10,8 @@ type EditorialPageHeroProps = {
   description: string;
   navTheme?: "light" | "dark";
   cta?: { label: string; href: string };
+  secondaryCta?: { label: string; href: string };
+  note?: string;
 };
 
 export function EditorialPageHero({
@@ -16,6 +20,8 @@ export function EditorialPageHero({
   description,
   navTheme = "light",
   cta,
+  secondaryCta,
+  note,
 }: EditorialPageHeroProps) {
   return (
     <header data-nav-theme={navTheme} className="border-b border-outline-variant bg-white pt-24 md:pt-28">
@@ -26,14 +32,27 @@ export function EditorialPageHero({
           {title}
         </h1>
         <p className="mt-6 max-w-2xl text-base leading-8 text-on-surface-variant md:text-lg">{description}</p>
-        {cta ? (
-          <Link
-            href={cta.href}
-            className="v2-cta-rect mt-8 inline-flex h-12 items-center bg-primary px-6 text-sm font-semibold uppercase tracking-[0.1em] text-on-primary"
-          >
-            {cta.label}
-          </Link>
-        ) : null}
+        {(cta || secondaryCta) && (
+          <div className="mt-8 flex flex-wrap items-center gap-4">
+            {cta ? (
+              <Link
+                href={cta.href}
+                className="v2-cta-rect inline-flex h-12 items-center bg-primary px-6 text-sm font-semibold uppercase tracking-[0.1em] text-on-primary"
+              >
+                {cta.label}
+              </Link>
+            ) : null}
+            {secondaryCta ? (
+              <Link
+                href={secondaryCta.href}
+                className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-primary"
+              >
+                {secondaryCta.label} →
+              </Link>
+            ) : null}
+          </div>
+        )}
+        {note ? <p className="mt-5 max-w-xl text-sm leading-7 text-on-surface-variant">{note}</p> : null}
       </div>
     </header>
   );
