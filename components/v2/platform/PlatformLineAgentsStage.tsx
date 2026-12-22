@@ -107,7 +107,7 @@ const LINE_UNITS: readonly MachineUnit[] = [
     aspectClass: "aspect-[760/560]",
     world: { left: 1245, top: 105, width: 500, height: 368 },
     shadow: { cx: 1495, cy: 405, rx: 165, ry: 48 },
-    camera: { wx: 1495, wy: 295, zoom: 1.98, ox: 0.165, oy: 0.02 },
+    camera: { wx: 1495, wy: 295, zoom: 1.96, ox: 0.185, oy: 0.02 },
     scrollMid: 0.62,
     alertTitle: "Utility cap approaching",
     finding: "Next queued product mix peaks cooling demand during afternoon ambient load.",
@@ -167,24 +167,24 @@ const OUTRO_CAMERA: CameraState = {
 
 const KEYFRAMES: { p: number; cam: CameraState }[] = [
   { p: 0.0, cam: WIDE_CAMERA },
-  { p: 0.11, cam: WIDE_CAMERA },
-  { p: 0.19, cam: LINE_UNITS[0].camera },
+  { p: 0.09, cam: WIDE_CAMERA },
+  { p: 0.18, cam: LINE_UNITS[0].camera },
   { p: 0.29, cam: LINE_UNITS[0].camera },
-  { p: 0.38, cam: LINE_UNITS[1].camera },
+  { p: 0.37, cam: LINE_UNITS[1].camera },
   { p: 0.48, cam: LINE_UNITS[1].camera },
-  { p: 0.57, cam: LINE_UNITS[2].camera },
+  { p: 0.56, cam: LINE_UNITS[2].camera },
   { p: 0.67, cam: LINE_UNITS[2].camera },
-  { p: 0.76, cam: LINE_UNITS[3].camera },
+  { p: 0.75, cam: LINE_UNITS[3].camera },
   { p: 0.86, cam: LINE_UNITS[3].camera },
   { p: 0.94, cam: OUTRO_CAMERA },
   { p: 1.0, cam: OUTRO_CAMERA },
 ];
 
 const FOCUS_WINDOWS: readonly [number, number, number, number][] = [
-  [0.14, 0.19, 0.29, 0.34], // M1
-  [0.33, 0.38, 0.48, 0.53], // M2
-  [0.52, 0.57, 0.67, 0.72], // M3
-  [0.71, 0.76, 0.86, 0.91], // M4
+  [0.12, 0.18, 0.295, 0.35], // M1
+  [0.32, 0.37, 0.485, 0.54], // M2
+  [0.51, 0.56, 0.675, 0.73], // M3
+  [0.70, 0.75, 0.865, 0.915], // M4
 ];
 
 function clamp(v: number, min = 0, max = 1): number {
@@ -193,7 +193,7 @@ function clamp(v: number, min = 0, max = 1): number {
 
 function smoothstep(t: number): number {
   const x = clamp(t);
-  return x * x * (3 - 2 * x);
+  return x * x * x * (x * (x * 6 - 15) + 10);
 }
 
 function lerp(a: number, b: number, t: number): number {
@@ -269,6 +269,7 @@ export function PlatformLineAgentsStage() {
   const editorialNodeRefs = useRef<(HTMLDivElement | null)[]>([]);
   const conduitPulseRefs = useRef<(SVGPathElement | null)[]>([]);
   const tagRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const floorWatermarkRef = useRef<SVGGElement | null>(null);
 
   const [activeBeat, setActiveBeat] = useState<number>(-1); // -1 = overview, 0..3 = machines
   const [mobileIndex, setMobileIndex] = useState<number>(0);
@@ -322,9 +323,12 @@ export function PlatformLineAgentsStage() {
 
       const weights = FOCUS_WINDOWS.map((w) => sampleWindow(p, w));
       const maxWeight = Math.max(...weights);
-      const anyZoomed = maxWeight > 0.02;
+      const anyZoomed = maxWeight > 0.01;
       if (leftScrimRef.current) {
-        leftScrimRef.current.style.opacity = maxWeight.toFixed(3);
+        leftScrimRef.current.style.opacity = smoothstep(maxWeight).toFixed(3);
+      }
+      if (floorWatermarkRef.current) {
+        floorWatermarkRef.current.style.opacity = Math.max(overviewAlpha, outroAlpha).toFixed(3);
       }
 
       // Determine active pill beat
@@ -403,31 +407,55 @@ export function PlatformLineAgentsStage() {
 
   useEffect(() => {
     let rafId = 0;
+    let targetP = 0;
+    let currentP = 0;
+    let initialized = false;
 
-    const measure = () => {
+    const computeTarget = () => {
       const track = trackRef.current;
-      if (!track) return;
+      if (!track) return 0;
       const rect = track.getBoundingClientRect();
       const totalScrollable = Math.max(1, rect.height - window.innerHeight);
-      const p = clamp(-rect.top / totalScrollable, 0, 1);
-      applyProgress(p);
+      return clamp(-rect.top / totalScrollable, 0, 1);
     };
 
-    const onScrollOrResize = () => {
-      if (rafId) cancelAnimationFrame(rafId);
-      rafId = requestAnimationFrame(measure);
+    const tick = () => {
+      const diff = targetP - currentP;
+      if (prefersReducedMotion || !initialized || Math.abs(diff) < 0.0004) {
+        currentP = targetP;
+        initialized = true;
+        applyProgress(currentP);
+        rafId = 0;
+        return;
+      }
+      // Subtle inertial damping for liquid camera pan/zoom on wheel & trackpad
+      const factor = Math.abs(diff) > 0.14 ? 0.24 : 0.15;
+      currentP += diff * factor;
+      applyProgress(currentP);
+      rafId = requestAnimationFrame(tick);
     };
 
-    measure();
-    window.addEventListener("scroll", onScrollOrResize, { passive: true });
-    window.addEventListener("resize", onScrollOrResize, { passive: true });
+    const kick = () => {
+      targetP = computeTarget();
+      if (!rafId) rafId = requestAnimationFrame(tick);
+    };
+
+    const onResize = () => {
+      targetP = computeTarget();
+      currentP = targetP;
+      applyProgress(currentP);
+    };
+
+    kick();
+    window.addEventListener("scroll", kick, { passive: true });
+    window.addEventListener("resize", onResize, { passive: true });
 
     return () => {
       if (rafId) cancelAnimationFrame(rafId);
-      window.removeEventListener("scroll", onScrollOrResize);
-      window.removeEventListener("resize", onScrollOrResize);
+      window.removeEventListener("scroll", kick);
+      window.removeEventListener("resize", onResize);
     };
-  }, [applyProgress]);
+  }, [applyProgress, prefersReducedMotion]);
 
   const jumpToProgress = useCallback((targetP: number) => {
     const track = trackRef.current;
@@ -472,7 +500,7 @@ export function PlatformLineAgentsStage() {
             style={{
               opacity: 0,
               background:
-                "linear-gradient(90deg, rgba(255,255,255,0.97) 0%, rgba(255,255,255,0.92) 28%, rgba(255,255,255,0.52) 42%, rgba(255,255,255,0) 56%)",
+                "linear-gradient(90deg, rgba(255,255,255,0.99) 0%, rgba(255,255,255,0.96) 36%, rgba(255,255,255,0.62) 49%, rgba(255,255,255,0) 63%)",
             }}
             className="pointer-events-none absolute inset-0 z-20"
             aria-hidden
@@ -491,10 +519,6 @@ export function PlatformLineAgentsStage() {
                 Every machine connects through one shared world model, so thermal, quality, capacity and wear changes are tested together before anyone touches the line.
               </p>
             </div>
-            <span className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#0B0E11]/10 bg-white/90 px-3.5 py-1.5 font-mono text-[0.65rem] font-medium uppercase tracking-[0.12em] text-[#0B0E11]/60 shadow-[0_4px_16px_rgba(11,14,17,0.05)]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#F75440]" aria-hidden />
-              Illustrative plant line
-            </span>
           </div>
 
           {/* Outro zoom-out summary badge */}
@@ -565,14 +589,16 @@ export function PlatformLineAgentsStage() {
                 />
               ))}
 
-              {/* Subtle etched floor zone frame lines */}
-              <path d="M 105 848 L 2285 848" fill="none" stroke="#0B0E11" strokeOpacity="0.06" strokeWidth="1.5" strokeDasharray="4 10" />
-              <text x="120" y="880" fill="#0B0E11" fillOpacity="0.22" fontSize="18" fontFamily="monospace" letterSpacing="4">
-                LINE 01  //  CONNECTED WORLD MODEL
-              </text>
-              <text x="2060" y="880" fill="#0B0E11" fillOpacity="0.22" fontSize="18" fontFamily="monospace" letterSpacing="4">
-                LOOP FEED
-              </text>
+              {/* Subtle etched floor zone frame lines (fade smoothly when zoomed in) */}
+              <g ref={floorWatermarkRef}>
+                <path d="M 105 848 L 2285 848" fill="none" stroke="#0B0E11" strokeOpacity="0.06" strokeWidth="1.5" strokeDasharray="4 10" />
+                <text x="120" y="880" fill="#0B0E11" fillOpacity="0.22" fontSize="18" fontFamily="monospace" letterSpacing="4">
+                  LINE 01  //  CONNECTED WORLD MODEL
+                </text>
+                <text x="2060" y="880" fill="#0B0E11" fillOpacity="0.22" fontSize="18" fontFamily="monospace" letterSpacing="4">
+                  LOOP FEED
+                </text>
+              </g>
 
               {/* Return telemetry feedback bus linking M4 back beneath the floor */}
               <path
@@ -861,11 +887,7 @@ export function PlatformLineAgentsStage() {
       {/* ===================== MOBILE / TABLET CONNECTED FLOOR VIEW ===================== */}
       <div className="iso-floor-canvas border-y border-[#0B0E11]/[0.06] px-5 py-16 lg:hidden">
         <div className="mx-auto max-w-xl">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#0B0E11]/10 bg-white px-3 py-1 font-mono text-[0.6rem] font-medium uppercase tracking-[0.12em] text-[#0B0E11]/60">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#F75440]" aria-hidden />
-            Illustrative plant line
-          </span>
-          <h2 className="mt-4 font-display text-[2rem] font-medium leading-[1.08] tracking-[-0.028em] text-[#0B0E11]">
+          <h2 className=" font-display text-[2rem] font-medium leading-[1.08] tracking-[-0.028em] text-[#0B0E11]">
             One plant line. Four live agents.
           </h2>
           <p className="mt-2.5 text-[0.94rem] leading-6 text-[#0B0E11]/68">

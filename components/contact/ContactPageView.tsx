@@ -1,7 +1,7 @@
 import { ContactForm } from "@/components/ui/ContactForm";
+import { ContactConnectionSchematic } from "@/components/v2/contact/ContactConnectionSchematic";
 import { EditorialPageHero } from "@/components/v2/pages/EditorialPageHero";
-import { ScrollDriftCard, ScrollRuleDraw } from "@/components/v2/shared/ScrollMotion";
-import { ENGAGEMENT_STEPS } from "@/lib/content/engagement";
+import { ScrollDriftCard } from "@/components/v2/shared/ScrollMotion";
 import { siteConfig } from "@/lib/content/site";
 
 export function ContactPageView() {
@@ -18,39 +18,20 @@ export function ContactPageView() {
       />
 
       <section id="survey" data-nav-theme="light" className="bg-white py-24 md:py-32">
-        <div className="mx-auto grid max-w-[1400px] gap-14 px-5 sm:px-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-20 lg:px-10">
+        <div className="mx-auto grid max-w-[1400px] gap-14 px-5 sm:px-6 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] lg:gap-20 lg:px-10">
           <div>
             <h2 className="text-balance font-display text-[clamp(1.9rem,3.3vw,2.85rem)] font-medium leading-[1.06] tracking-[-0.03em] text-on-surface">
               Three steps, and you decide at each one.
             </h2>
-            <p className="mt-5 text-[0.98rem] leading-8 text-on-surface-variant">
+            <p className="mt-4 text-[0.98rem] leading-8 text-on-surface-variant">
               During the site survey we agree only the price of the pilot. Annual terms come later, once you have seen what the pilot did on your baseline.
             </p>
 
-            <ScrollRuleDraw className="mt-10" />
+            <div className="mt-9">
+              <ContactConnectionSchematic />
+            </div>
 
-            <ol className="divide-y divide-outline-variant border-b border-outline-variant">
-              {ENGAGEMENT_STEPS.map((step, idx) => (
-                <li key={step.id} className="py-7">
-                  <div className="flex items-center gap-3">
-                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#F6F6F7] font-mono text-[0.62rem] font-semibold text-primary">
-                      0{idx + 1}
-                    </span>
-                    <span className="font-mono text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-on-surface-variant">
-                      {step.label}
-                    </span>
-                  </div>
-                  <h3 className="mt-3 font-display text-[1.32rem] font-medium tracking-[-0.015em] text-on-surface">
-                    {step.title}
-                  </h3>
-                  <p className="mt-2 text-[0.92rem] leading-7 text-on-surface-variant">
-                    {step.description}
-                  </p>
-                </li>
-              ))}
-            </ol>
-
-            <div className="mt-10 rounded-2xl bg-[#F6F6F7] p-6">
+            <div className="mt-9 rounded-2xl border border-[#0B0E11]/[0.06] bg-[#F6F6F7] p-6">
               <p className="font-mono text-[0.6rem] font-semibold uppercase tracking-[0.16em] text-on-surface-variant">
                 Direct inbox
               </p>
@@ -63,7 +44,7 @@ export function ContactPageView() {
             </div>
           </div>
 
-          <ScrollDriftCard yFrom={24} yTo={0} className="rounded-[28px] bg-[#F6F6F7] p-7 sm:p-10 lg:p-12">
+          <ScrollDriftCard yFrom={20} yTo={0} className="rounded-[28px] border border-[#0B0E11]/[0.07] bg-[#FBFBFA] p-7 shadow-[0_20px_56px_-24px_rgba(11,14,17,0.1)] sm:p-10 lg:sticky lg:top-28 lg:self-start lg:p-12">
             <div className="mb-8 border-b border-outline-variant pb-5">
               <h3 className="font-display text-[1.45rem] font-medium tracking-[-0.02em] text-on-surface">
                 Site survey request

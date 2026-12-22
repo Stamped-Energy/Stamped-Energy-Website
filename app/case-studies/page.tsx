@@ -3,6 +3,7 @@ import { Suspense } from "react";
 
 import { BlogCatalog } from "@/components/blog/BlogCatalog";
 import { BlogFeatured } from "@/components/blog/BlogFeatured";
+import { CaseStudiesArchitecturalBand } from "@/components/v2/case-studies/CaseStudiesArchitecturalBand";
 import { EditorialPageHero } from "@/components/v2/pages/EditorialPageHero";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { listPublishedPosts, listPublishedPostsForSitemap } from "@/lib/blog/posts";
@@ -61,6 +62,7 @@ export default async function CaseStudiesRoute() {
         cta={caseStudiesContent.hero.primaryCta}
         secondaryCta={caseStudiesContent.hero.secondaryCta}
       />
+      <CaseStudiesArchitecturalBand />
       <BlogFeatured posts={featuredResult.data.posts} databaseError={databaseError} />
       <Suspense fallback={null}>
         <BlogCatalog

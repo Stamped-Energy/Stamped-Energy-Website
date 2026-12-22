@@ -3,6 +3,7 @@ import Link from "next/link";
 import { BeforeYouBook } from "@/components/engagement/BeforeYouBook";
 import { SolutionExampleCards } from "@/components/solutions/SolutionExampleCards";
 import { EditorialPageHero } from "@/components/v2/pages/EditorialPageHero";
+import { SolutionsAgentsOrbitStage } from "@/components/v2/solutions/SolutionsAgentsOrbitStage";
 import { ScrollDriftCard, ScrollRuleDraw } from "@/components/v2/shared/ScrollMotion";
 import { solutionsContent } from "@/lib/content/solutions";
 
@@ -20,6 +21,8 @@ export function SolutionsHub() {
         cta={hub.primaryCta}
         secondaryCta={hub.secondaryCta}
       />
+
+      <SolutionsAgentsOrbitStage areas={areas} />
 
       <section data-nav-theme="light" className="bg-white py-20 md:py-28">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
@@ -93,7 +96,7 @@ export function SolutionsHub() {
 
       <section data-nav-theme="light" className="bg-white py-20 md:py-28">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
-          <SolutionExampleCards label="Illustrative" items={energy.examples} />
+          <SolutionExampleCards label="Example" items={energy.examples} />
           <p className="mt-5 max-w-3xl text-xs leading-6 text-on-surface-variant">{examplesNote}</p>
         </div>
       </section>

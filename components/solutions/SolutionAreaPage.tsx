@@ -6,6 +6,7 @@ import { SolutionAgentsBlock } from "@/components/solutions/SolutionAgentsBlock"
 import { SolutionExampleCards } from "@/components/solutions/SolutionExampleCards";
 import { SolutionMethodSection } from "@/components/solutions/SolutionMethodSection";
 import { EditorialPageHero } from "@/components/v2/pages/EditorialPageHero";
+import { SolutionMachineScrollStage } from "@/components/v2/solutions/SolutionMachineScrollStage";
 import { ScrollRuleDraw } from "@/components/v2/shared/ScrollMotion";
 import { FaqSection } from "@/components/ui/FaqSection";
 import { getAgentArea } from "@/lib/content/agents";
@@ -71,7 +72,8 @@ export function SolutionAreaPage({ area }: { area: SolutionArea }) {
   return (
     <>
       {hero}
-      {agentArea ? <SolutionAgentsBlock area={agentArea} /> : null}
+      {agentArea ? <SolutionMachineScrollStage area={agentArea} /> : null}
+      {agentArea ? <SolutionAgentsBlock area={agentArea} hideSampleCard /> : null}
 
       <section data-nav-theme="light" className="bg-white py-24 md:py-32">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
@@ -88,7 +90,6 @@ export function SolutionAreaPage({ area }: { area: SolutionArea }) {
 
       <SolutionMethodSection area={area} />
 
-      {/* Inset dark energy thesis band */}
       <section
         data-nav-theme="dark"
         className="mx-2 rounded-[28px] bg-secondary py-20 text-white sm:mx-3 md:mx-4 md:rounded-[36px] md:py-28"
