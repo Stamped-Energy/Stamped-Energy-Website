@@ -1,12 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import { useRef } from "react";
 
 import { useMotion } from "@/components/motion/MotionProvider";
 import { gsap, useGSAP } from "@/lib/motion/gsap";
 
-const SKYLINE_SRC = "/brand/v2/footer-plant-skyline.jpg";
+const ENGRAVING_SRC = "/brand/v2/footer-engraving-plant.webp";
 
 export function FooterSkyline() {
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -20,15 +19,16 @@ export function FooterSkyline() {
       }
       gsap.fromTo(
         imgRef.current,
-        { yPercent: 7 },
+        { yPercent: 6, scale: 1.025 },
         {
           yPercent: 0,
+          scale: 1,
           ease: "none",
           scrollTrigger: {
             trigger: wrapRef.current,
             start: "top bottom",
             end: "bottom bottom",
-            scrub: 0.45,
+            scrub: 0.55,
           },
         },
       );
@@ -39,21 +39,24 @@ export function FooterSkyline() {
   return (
     <div
       ref={wrapRef}
-      className="pointer-events-none relative mt-8 w-full overflow-hidden bg-secondary sm:mt-10"
+      className="pointer-events-none relative mt-8 w-full overflow-hidden bg-white sm:mt-10 lg:mt-12"
       aria-hidden
     >
       <div
         ref={imgRef}
-        className="relative mx-auto aspect-[1280/395] w-full max-w-[1680px] will-change-transform"
+        className="relative mx-auto w-full max-w-[1920px] will-change-transform"
       >
-        <Image
-          src={SKYLINE_SRC}
+        {/* Pure #FFFFFF keyed engraving from Figma Page 2 reference */}
+        <img
+          src={ENGRAVING_SRC}
           alt=""
-          fill
-          sizes="100vw"
-          className="object-contain object-bottom opacity-[0.88]"
+          width={2400}
+          height={720}
+          loading="lazy"
+          decoding="async"
+          className="block h-auto w-full select-none object-cover object-bottom"
         />
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-secondary to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-white to-transparent" />
       </div>
     </div>
   );

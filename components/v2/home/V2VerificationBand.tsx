@@ -42,31 +42,38 @@ export function V2VerificationBand() {
     <section
       ref={sectionRef}
       data-nav-theme="dark"
-      className="relative overflow-hidden bg-secondary py-20 text-white md:py-28 lg:py-32"
+      className="relative overflow-hidden bg-secondary py-28 text-white md:py-36 lg:py-44"
     >
-      <div className="relative mx-auto grid max-w-[1400px] items-center gap-12 px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-16 lg:px-8">
+      <div className="relative mx-auto grid max-w-[1400px] items-center gap-16 px-5 sm:px-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-20 lg:px-10">
         <div>
-          <p className="font-mono text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-primary">
-            {verification.index}
+          <p className="font-mono text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-primary">
+            06 / {verification.index}
           </p>
-          <h2 className="mt-4 font-display text-[clamp(1.85rem,3.1vw,2.85rem)] font-medium leading-[1.06] tracking-[-0.03em]">
+          <h2 className="mt-5 font-display text-[clamp(2.1rem,3.6vw,3.3rem)] font-normal leading-[1.06] tracking-[-0.03em]">
             {verification.title}
           </h2>
-          <p className="mt-5 max-w-xl text-sm leading-7 text-white/74 md:text-base">{verification.body}</p>
-          <ul className="key-numbers mt-10 grid gap-6 border-t border-white/[0.12] pt-8 sm:grid-cols-2">
+          <p className="mt-6 max-w-xl text-[1rem] leading-8 text-white/68">
+            {verification.body}
+          </p>
+
+          <ul className="key-numbers mt-12 grid gap-x-10 gap-y-8 border-t border-white/[0.12] pt-10 sm:grid-cols-2">
             {verification.keyNumbers.map((item) => (
-              <li key={item.id} className="border-t border-white/[0.06] pt-4 sm:border-t-0 sm:pt-0">
-                <p className="font-display text-lg font-medium leading-snug text-white">{item.title}</p>
-                <p className="mt-1.5 text-sm leading-6 text-white/62">{item.detail}</p>
+              <li key={item.id}>
+                <p className="font-display text-[1.15rem] font-medium leading-snug text-white">
+                  {item.title}
+                </p>
+                <p className="mt-1.5 text-[0.88rem] leading-6 text-white/56">
+                  {item.detail}
+                </p>
               </li>
             ))}
           </ul>
         </div>
 
-        <div className="relative flex flex-col items-center gap-6">
+        <div className="relative flex flex-col items-center gap-10">
           <div
             ref={arcRef}
-            className="pointer-events-none relative aspect-square w-full max-w-[340px] select-none will-change-transform sm:max-w-[380px]"
+            className="pointer-events-none relative aspect-square w-full max-w-[340px] select-none will-change-transform sm:max-w-[390px]"
             aria-hidden
           >
             <Image
@@ -74,7 +81,7 @@ export function V2VerificationBand() {
               alt=""
               fill
               className="object-contain"
-              sizes="380px"
+              sizes="390px"
             />
           </div>
           <div className="w-full max-w-[520px]">

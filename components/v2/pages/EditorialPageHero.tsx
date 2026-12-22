@@ -1,8 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 
-import { VernierRuler } from "@/components/v2/shared/VernierRuler";
+import { cn } from "@/lib/utils";
 
 type EditorialPageHeroProps = {
   index: string;
@@ -12,34 +13,85 @@ type EditorialPageHeroProps = {
   cta?: { label: string; href: string };
   secondaryCta?: { label: string; href: string };
   note?: string;
+  imageSrc?: string;
+  imageAlt?: string;
 };
 
 export function EditorialPageHero({
   index,
   title,
   description,
-  navTheme = "light",
+  navTheme = "dark",
   cta,
   secondaryCta,
   note,
+  imageSrc,
+  imageAlt = "",
 }: EditorialPageHeroProps) {
+  const isLight = navTheme === "light" && !imageSrc;
+
   return (
-    <header data-nav-theme={navTheme} className="border-b border-outline-variant bg-white pt-28 md:pt-32">
-      <VernierRuler className="border-y border-outline-variant/70 bg-surface-low px-4 py-1.5" />
-      <div className="mx-auto max-w-[1400px] px-4 py-12 sm:px-6 md:py-16 lg:px-8">
-        <p className="font-mono text-[0.7rem] font-medium uppercase tracking-[0.2em] text-on-surface-variant">
+    <header
+      data-nav-theme={isLight ? "light" : "dark"}
+      className={cn(
+        "relative overflow-hidden border-b",
+        isLight
+          ? "border-outline-variant bg-white text-on-surface"
+          : "border-white/[0.08] bg-secondary text-white",
+      )}
+    >
+      {imageSrc ? (
+        <div className="pointer-events-none absolute inset-0" aria-hidden>
+          <Image
+            src={imageSrc}
+            alt={imageAlt}
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center opacity-40"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-secondary via-secondary/78 to-secondary/58" />
+          <div className="absolute inset-0 bg-gradient-to-r from-secondary/90 via-secondary/55 to-transparent" />
+        </div>
+      ) : !isLight ? (
+        <div
+          className="pointer-events-none absolute inset-0 opacity-[0.045]"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)",
+            backgroundSize: "72px 72px",
+          }}
+          aria-hidden
+        />
+      ) : null}
+
+      <div className="relative mx-auto max-w-[1400px] px-5 pb-20 pt-36 sm:px-6 md:pb-24 md:pt-44 lg:px-10 lg:pb-28 lg:pt-48">
+        <p className="font-mono text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-primary">
           {index}
         </p>
-        <h1 className="mt-4 max-w-4xl font-display text-[clamp(2rem,4vw,3.5rem)] font-medium leading-[1.06] tracking-[-0.03em] text-on-surface">
+        <h1
+          className={cn(
+            "mt-5 max-w-4xl font-display text-[clamp(2.35rem,4.9vw,4.35rem)] font-normal leading-[1.03] tracking-[-0.032em]",
+            isLight ? "text-on-surface" : "text-white",
+          )}
+        >
           {title}
         </h1>
-        <p className="mt-6 max-w-2xl text-base leading-8 text-on-surface-variant md:text-lg">{description}</p>
+        <p
+          className={cn(
+            "mt-7 max-w-2xl text-[1.05rem] leading-8 md:text-[1.12rem]",
+            isLight ? "text-on-surface-variant" : "text-white/70",
+          )}
+        >
+          {description}
+        </p>
+
         {(cta || secondaryCta) && (
-          <div className="mt-8 flex flex-wrap items-center gap-5">
+          <div className="mt-10 flex flex-wrap items-center gap-6">
             {cta ? (
               <Link
                 href={cta.href}
-                className="v2-cta-rect v2-cta-wipe inline-flex h-12 items-center bg-primary px-6 font-mono text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-on-primary"
+                className="v2-cta-rect v2-cta-wipe inline-flex h-12 items-center bg-primary px-7 font-mono text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-on-primary"
               >
                 {cta.label}
               </Link>
@@ -47,14 +99,28 @@ export function EditorialPageHero({
             {secondaryCta ? (
               <Link
                 href={secondaryCta.href}
-                className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-primary hover:underline underline-offset-4"
+                className={cn(
+                  "inline-flex items-center gap-2 font-mono text-[0.66rem] font-semibold uppercase tracking-[0.16em] transition-opacity hover:opacity-75",
+                  isLight ? "text-on-surface" : "text-white/85",
+                )}
               >
-                {secondaryCta.label} →
+                <span className="border-b border-current/40 pb-0.5">{secondaryCta.label}</span>
+                <span aria-hidden>→</span>
               </Link>
             ) : null}
           </div>
         )}
-        {note ? <p className="mt-5 max-w-xl text-sm leading-7 text-on-surface-variant">{note}</p> : null}
+
+        {note ? (
+          <p
+            className={cn(
+              "mt-6 max-w-xl text-sm leading-7",
+              isLight ? "text-on-surface-variant" : "text-white/55",
+            )}
+          >
+            {note}
+          </p>
+        ) : null}
       </div>
     </header>
   );

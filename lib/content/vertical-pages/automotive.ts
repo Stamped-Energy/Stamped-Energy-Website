@@ -16,7 +16,7 @@ export const automotivePage: VerticalPageContent = {
   slug: "automotive",
   hero: {
     eyebrow: "Auto components",
-    title: "Fewer rejections reach your OEM.",
+    title: "Less scrap reach your OEM.",
     description:
       "We are starting with forging, heat-treatment and machining plants that supply OEMs, where a single rejection can cost far more than the part itself, and the same approach covers the die-casting and rubber-moulding lines in that supply chain.",
     primaryCta: SURVEY_CTA,
@@ -67,7 +67,7 @@ export const automotivePage: VerticalPageContent = {
         id: "forging",
         title: "Forging",
         description:
-          "In a forge shop the losses usually sit in billet temperature, restarts, die temperature and press pacing, so Stamped links each of them to the lots made under those conditions, flags the bins that look like past rejections while they are still in the plant, and tracks die life against the conditions each die has run under.",
+          "In a forge shop the losses usually sit in billet temperature, restarts, die temperature and press pacing, so Stamped links each of them to the lots made under those conditions, flags the bins that look like past scrap while they are still in the plant, and tracks die life against the conditions each die has run under.",
         imageSrc: "/industries/forging.jpg",
         imageAlt: "Forging press line",
       },
@@ -157,7 +157,7 @@ export const automotivePage: VerticalPageContent = {
         area: "Maintenance",
         title: "Machining, for the tool room",
         description:
-          "The current tool on VMC 3 is lasting about [N] parts fewer than the last few on the same part, so the insert and the coolant are worth checking before it shows up as first-off rejections.",
+          "The current tool on VMC 3 is lasting about [N] parts fewer than the last few on the same part, so the insert and the coolant are worth checking before it shows up as first-off scrap.",
         impactRange: "Example",
       },
       {

@@ -143,7 +143,7 @@ export const agentAreas: AgentArea[] = [
           {
             id: "warn",
             name: "Warns while the batch can still be saved",
-            line: "A batch drifting toward the conditions seen before past rejections is flagged to the person who can act.",
+            line: "A batch drifting toward the conditions seen before past scrap is flagged to the person who can act.",
           },
           {
             id: "records",
@@ -173,7 +173,7 @@ export const agentAreas: AgentArea[] = [
           {
             id: "reject-cost",
             name: "Counts what a reject really cost",
-            line: "The energy and material in parts that never ship sit next to your rejections.",
+            line: "The energy and material in parts that never ship sit next to your scrap.",
           },
         ],
       },
@@ -192,7 +192,7 @@ export const agentAreas: AgentArea[] = [
     homeSample: {
       tag: "Quality · A batch heading for rejection",
       headline: "This batch looks like the ones that failed. It has not left the line yet.",
-      found: "The signals on this batch are following the pattern seen before past rejections.",
+      found: "The signals on this batch are following the pattern seen before past scrap.",
       opportunity: "Fixed now, the material and energy already in it go into parts you can ship.",
       capture:
         "The shift lead gets the warning with the evidence. Where a process setting is the cause, Stamped corrects it within the range your team has set.",

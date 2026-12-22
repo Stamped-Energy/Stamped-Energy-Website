@@ -1,172 +1,76 @@
-"use client";
-
-import Image from "next/image";
-import { useRef } from "react";
-
-import { useMotion } from "@/components/motion/MotionProvider";
-import { Button } from "@/components/ui/Button";
-import { Container } from "@/components/ui/Container";
-import { BeforeYouBook } from "@/components/engagement/BeforeYouBook";
-import { EngagementSteps } from "@/components/engagement/EngagementSteps";
 import { ContactForm } from "@/components/ui/ContactForm";
-import { Reveal } from "@/components/ui/Reveal";
-import { SectionBadge } from "@/components/ui/SectionBadge";
-import { contactContent } from "@/lib/content/contact";
-import { gsap, useGSAP } from "@/lib/motion/gsap";
+import { EditorialPageHero } from "@/components/v2/pages/EditorialPageHero";
+import { ENGAGEMENT_STEPS } from "@/lib/content/engagement";
+import { siteConfig } from "@/lib/content/site";
 
 export function ContactPageView() {
-  const pageRef = useRef<HTMLDivElement>(null);
-  const { isReady, prefersReducedMotion } = useMotion();
-  const { hero, formSection, quickContact, stats, steps } = contactContent;
-
-  useGSAP(
-    () => {
-      if (!isReady || prefersReducedMotion) {
-        return;
-      }
-
-      gsap.from("[data-contact-reveal]", {
-        autoAlpha: 0,
-        y: 22,
-        duration: 0.6,
-        stagger: 0.08,
-        ease: "power2.out",
-      });
-    },
-    { scope: pageRef, dependencies: [isReady, prefersReducedMotion] },
-  );
-
   return (
-    <div ref={pageRef}>
-      <section
-        data-nav-theme="transparent-dark"
-        className="page-hero relative overflow-hidden bg-secondary md:min-h-[58vh] md:flex md:items-end"
-      >
-        <div className="absolute inset-0">
-          <Image
-            src={hero.heroImageSrc}
-            alt={hero.heroImageAlt}
-            fill
-            priority
-            className="object-cover object-center opacity-30"
-            sizes="100vw"
-          />
-          <div className="absolute inset-0 bg-secondary/70" />
-        </div>
+    <>
+      <EditorialPageHero
+        index="01 / CONTACT"
+        title="Book a site survey."
+        description="We spend a few days on your floor with your plant head, quality and maintenance teams, then send a written read-out of where efficiency is being lost and what we would change first."
+        imageSrc="/images/stock/hot-metal-worker.jpg"
+        imageAlt="Foundry floor workers pouring molten metal"
+        cta={{ label: "Fill the survey form", href: "#survey" }}
+        secondaryCta={{ label: siteConfig.contactEmail, href: `mailto:${siteConfig.contactEmail}` }}
+      />
 
-        <Container className="relative z-10">
-          <div className="max-w-2xl">
-            <div data-contact-reveal>
-              <SectionBadge label={hero.eyebrow} alternate />
-            </div>
-            <h1
-              data-contact-reveal
-              className="mt-5 font-display text-3xl font-extrabold leading-tight tracking-tight text-on-secondary sm:text-4xl md:text-[2.65rem]"
-            >
-              {hero.title}
-            </h1>
-            <p
-              data-contact-reveal
-              className="mt-4 max-w-xl text-sm leading-7 text-on-secondary/85 md:text-base"
-            >
-              {hero.description}
+      <section id="survey" data-nav-theme="light" className="bg-white py-24 md:py-32 lg:py-36">
+        <div className="mx-auto grid max-w-[1400px] gap-16 px-5 sm:px-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-20 lg:px-10">
+          <div>
+            <p className="font-mono text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-primary">
+              02 / WHAT HAPPENS NEXT
             </p>
-            <div
-              data-contact-reveal
-              className="mt-6 flex flex-col gap-3 sm:mt-7 sm:flex-row sm:items-center"
-            >
-              <Button href="#contact-form" variant="primary" className="w-full sm:w-auto">
-                {contactContent.contactForm.title}
-              </Button>
-              {quickContact.whatsappUrl ? (
-                <Button
-                  href={quickContact.whatsappUrl}
-                  variant="outline"
-                  className="w-full border-on-secondary/30 bg-on-secondary/5 text-on-secondary hover:bg-on-secondary/10 sm:w-auto"
-                >
-                  {quickContact.whatsappLabel}
-                </Button>
-              ) : null}
+            <h2 className="mt-4 font-display text-[clamp(1.85rem,3.2vw,2.75rem)] font-normal leading-[1.08] tracking-[-0.025em] text-on-surface">
+              Three steps, and you decide at each one.
+            </h2>
+            <p className="mt-5 text-[0.98rem] leading-8 text-on-surface-variant">
+              During the site survey we agree only the price of the pilot. Annual terms come later, once you have seen what the pilot did on your baseline.
+            </p>
+
+            <ol className="mt-12 divide-y divide-outline-variant border-y border-outline-variant">
+              {ENGAGEMENT_STEPS.map((step, idx) => (
+                <li key={step.id} className="py-7">
+                  <span className="font-mono text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-primary">
+                    0{idx + 1} / {step.label}
+                  </span>
+                  <h3 className="mt-2.5 font-display text-[1.3rem] font-medium text-on-surface">
+                    {step.title}
+                  </h3>
+                  <p className="mt-2 text-[0.9rem] leading-7 text-on-surface-variant">
+                    {step.description}
+                  </p>
+                </li>
+              ))}
+            </ol>
+
+            <div className="mt-10">
+              <p className="font-mono text-[0.6rem] uppercase tracking-[0.18em] text-on-surface-variant">
+                Direct inbox
+              </p>
               <a
-                href={`mailto:${quickContact.email}`}
-                className="text-sm font-semibold text-inverse-primary underline-offset-4 hover:underline"
+                href={`mailto:${siteConfig.contactEmail}`}
+                className="mt-2 inline-block font-display text-xl text-on-surface transition-colors hover:text-primary"
               >
-                {quickContact.email}
+                {siteConfig.contactEmail}
               </a>
             </div>
           </div>
-        </Container>
-      </section>
 
-      <section className="border-b border-outline-variant/30 bg-surface section-y">
-        <Container>
-          <Reveal>
-            <SectionBadge label={steps.eyebrow} />
-            <h2 className="mt-5 max-w-2xl font-display text-2xl font-bold tracking-tight text-balance text-on-surface md:text-3xl">
-              {steps.title}
-            </h2>
-            <p className="mt-3 max-w-2xl text-sm leading-7 text-on-surface-variant md:text-base">
-              {steps.description}
-            </p>
-          </Reveal>
-          <EngagementSteps className="mt-8 md:mt-10" />
-        </Container>
-      </section>
-
-      <section
-        id="contact-form"
-        className="scroll-mt-20 bg-surface section-y md:scroll-mt-28"
-      >
-        <Container>
-          <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(16rem,0.85fr)] lg:gap-14">
-            <div>
-              <Reveal>
-                <SectionBadge label={formSection.eyebrow} />
-                <h2 className="mt-5 font-display text-xl font-extrabold tracking-tight text-on-surface sm:text-2xl md:text-3xl">
-                  {formSection.title}
-                </h2>
-                <p className="mt-3 max-w-xl text-sm leading-7 text-on-surface-variant md:text-base">
-                  {formSection.description}
-                </p>
-              </Reveal>
-
-              <Reveal from="left" className="mt-6 sm:mt-8">
-                <div className="border border-outline-variant/50 bg-surface-lowest p-4 sm:p-6 md:p-8">
-                  <h3 className="text-base font-bold text-on-surface sm:text-lg">
-                    {contactContent.contactForm.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-6 text-on-surface-variant">
-                    {contactContent.contactForm.description}
-                  </p>
-                  <div className="mt-5 sm:mt-6">
-                    <ContactForm />
-                  </div>
-                </div>
-              </Reveal>
+          <div className="border border-outline-variant bg-surface-low/55 p-6 sm:p-10 lg:p-12">
+            <div className="mb-8 border-b border-outline-variant pb-5">
+              <p className="font-mono text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-primary">
+                Site survey request
+              </p>
+              <p className="mt-2 text-sm text-on-surface-variant">
+                Share a few lines about your plant and main processes. We reply directly.
+              </p>
             </div>
-
-            <aside className="lg:sticky lg:top-28">
-              <Reveal>
-                <p className="font-mono text-[0.68rem] font-medium uppercase tracking-[0.12em] text-primary">
-                  {quickContact.eyebrow}
-                </p>
-                <ul className="mt-5 divide-y divide-outline-variant/40 border-y border-outline-variant/40">
-                  {stats.map((item) => (
-                    <li key={item.id} className="py-4">
-                      <p className="font-display text-lg font-bold text-on-surface">{item.value}</p>
-                      <p className="mt-1 text-sm text-on-surface-variant">{item.label}</p>
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-5 text-sm leading-6 text-on-surface-variant">
-                  {contactContent.onSite.description}
-                </p>
-              </Reveal>
-            </aside>
+            <ContactForm />
           </div>
-        </Container>
+        </div>
       </section>
-      <BeforeYouBook showCta={false} />
-    </div>
+    </>
   );
 }

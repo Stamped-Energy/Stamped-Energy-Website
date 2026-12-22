@@ -146,7 +146,7 @@ const areas: SolutionArea[] = [
     method: {
       heading: "How Stamped catches it early",
       paragraph:
-        "Every lot carries its own process record, gathered from the machines and registers it passed through. Models trained on your past rejections score each batch as it moves, and where there is a written limit, the check is a plain yes or no.",
+        "Every lot carries its own process record, gathered from the machines and registers it passed through. Models trained on your past scrap score each batch as it moves, and where there is a written limit, the check is a plain yes or no.",
       steps: [
         { title: "Link", text: "Process data is joined to each lot and batch as it moves through the plant." },
         { title: "Watch", text: "Each batch is compared with the runs that passed, where the data is connected." },
@@ -184,15 +184,15 @@ const areas: SolutionArea[] = [
     faq: [
       {
         id: "how",
-        question: "How does Stamped help reduce rejections?",
+        question: "How does Stamped help reduce scrap?",
         answer:
-          "Stamped links process data to each lot and batch and learns which conditions came before past rejections. Where live data is connected, it watches each batch as it moves and warns the right person while there is still time to act, so the batch is saved instead of sorted afterwards.",
+          "Stamped links process data to each lot and batch and learns which conditions came before past scrap. Where live data is connected, it watches each batch as it moves and warns the right person while there is still time to act, so the batch is saved instead of sorted afterwards.",
       },
       {
         id: "alerts",
         question: "What kind of warnings does the team get?",
         answer:
-          "For example, a batch drifting toward the conditions seen before past rejections, or a sensor that has stopped moving. Where a check is against a written limit, the card gives a clear yes or no, and where it is a prediction, the card shows how confident the model is.",
+          "For example, a batch drifting toward the conditions seen before past scrap, or a sensor that has stopped moving. Where a check is against a written limit, the card gives a clear yes or no, and where it is a prediction, the card shows how confident the model is.",
       },
       {
         id: "correct",

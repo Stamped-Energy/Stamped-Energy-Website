@@ -1,325 +1,226 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-
-import { useMotion } from "@/components/motion/MotionProvider";
-import { gsap } from "@/lib/motion/gsap";
+import { cn } from "@/lib/utils";
 
 type SignalPathDarkProps = {
   activeStep: number;
 };
 
 const INPUTS = [
-  { id: "scada", label: "SCADA / PLC", sub: "Exports", y: 52, path: "M 138 52 L 222 52 L 268 122 L 298 122" },
-  { id: "recipes", label: "LOAD CARDS", sub: "Recipes", y: 118, path: "M 138 118 L 236 118 L 260 142 L 298 142" },
-  { id: "lab", label: "LAB SHEETS", sub: "Quality", y: 184, path: "M 138 184 L 236 184 L 260 162 L 298 162" },
-  { id: "meters", label: "METERS", sub: "kWh / shift", y: 250, path: "M 138 250 L 222 250 L 268 182 L 298 182" },
+  { id: "scada", label: "SCADA & PLC", sub: "Live signals", y: 68, path: "M 230 68 C 340 68, 370 156, 466 156" },
+  { id: "load", label: "Load cards", sub: "Recipes & batches", y: 148, path: "M 230 148 C 330 148, 365 178, 466 178" },
+  { id: "lab", label: "Lab sheets", sub: "Quality records", y: 232, path: "M 230 232 C 330 232, 365 202, 466 202" },
+  { id: "meters", label: "Energy meters", sub: "kWh per shift", y: 312, path: "M 230 312 C 340 312, 370 224, 466 224" },
 ] as const;
 
 const OUTPUTS = [
-  { id: "quality", label: "Quality", sub: "Scrap risk", y: 52, path: "M 482 122 L 520 122 L 560 52 L 602 52" },
-  { id: "uptime", label: "Uptime", sub: "Stop flags", y: 118, path: "M 482 142 L 528 142 L 552 118 L 602 118" },
-  { id: "throughput", label: "Throughput", sub: "Line balance", y: 184, path: "M 482 162 L 528 162 L 552 184 L 602 184" },
-  { id: "energy", label: "Energy", sub: "kWh / tonne", y: 250, path: "M 482 182 L 520 182 L 560 250 L 602 250" },
+  { id: "process", label: "Process", sub: "Heat & drift", y: 68, color: "#F75440", path: "M 734 156 C 830 156, 860 68, 970 68" },
+  { id: "quality", label: "Quality", sub: "Scrap caught early", y: 148, color: "#1D4ED8", path: "M 734 178 C 835 178, 870 148, 970 148" },
+  { id: "planning", label: "Planning", sub: "Bottlenecks ranked", y: 232, color: "#25774F", path: "M 734 202 C 835 202, 870 232, 970 232" },
+  { id: "maintenance", label: "Maintenance", sub: "Wear flagged early", y: 312, color: "#94A3B8", path: "M 734 224 C 830 224, 860 312, 970 312" },
 ] as const;
 
-const STEP_LABELS = ["SENSE", "MODEL", "SIMULATE", "VERIFY"] as const;
+const STAGE_META = [
+  { code: "01 · INGEST", label: "Read-only timeline built from records" },
+  { code: "02 · CALIBRATE", label: "Machines, recipes and shifts coupled" },
+  { code: "03 · SIMULATE", label: "Changes replayed against safety limits" },
+  { code: "04 · VERIFY", label: "Named owner approves every action" },
+] as const;
 
 export function SignalPathDark({ activeStep }: SignalPathDarkProps) {
-  const svgRef = useRef<SVGSVGElement>(null);
-  const { prefersReducedMotion } = useMotion();
-
-  useEffect(() => {
-    const svg = svgRef.current;
-    if (!svg || prefersReducedMotion) {
-      return;
-    }
-    const inLines = svg.querySelectorAll<SVGPathElement>("[data-sig-in]");
-    const outLines = svg.querySelectorAll<SVGPathElement>("[data-sig-out]");
-    const coreFrame = svg.querySelector<SVGRectElement>("[data-sig-core]");
-
-    const animateDraw = (els: NodeListOf<SVGPathElement>, active: boolean, strong: boolean) => {
-      els.forEach((el, idx) => {
-        const len = el.getTotalLength();
-        el.style.strokeDasharray = `${len}`;
-        gsap.to(el, {
-          strokeDashoffset: active ? 0 : len * 0.0,
-          opacity: strong ? 1 : active ? 0.8 : 0.28,
-          duration: 0.65,
-          delay: active ? idx * 0.06 : 0,
-          ease: "expo.out",
-        });
-      });
-    };
-
-    if (activeStep === 0) {
-      inLines.forEach((el, idx) => {
-        const len = el.getTotalLength();
-        el.style.strokeDasharray = `${len}`;
-        gsap.fromTo(
-          el,
-          { strokeDashoffset: len * 0.72, opacity: 0.35 },
-          { strokeDashoffset: 0, opacity: 1, duration: 0.85, delay: idx * 0.07, ease: "expo.out" },
-        );
-      });
-      animateDraw(outLines, false, false);
-    } else if (activeStep === 1) {
-      animateDraw(inLines, true, false);
-      animateDraw(outLines, false, false);
-    } else if (activeStep === 2) {
-      animateDraw(inLines, true, false);
-      outLines.forEach((el, idx) => {
-        const len = el.getTotalLength();
-        el.style.strokeDasharray = `${len}`;
-        gsap.fromTo(
-          el,
-          { strokeDashoffset: len * 0.68, opacity: 0.35 },
-          { strokeDashoffset: 0, opacity: 1, duration: 0.85, delay: idx * 0.07, ease: "expo.out" },
-        );
-      });
-    } else {
-      animateDraw(inLines, true, false);
-      animateDraw(outLines, true, true);
-    }
-
-    if (coreFrame) {
-      gsap.to(coreFrame, {
-        stroke: activeStep >= 1 ? "#F75440" : "rgba(255,255,255,0.28)",
-        duration: 0.45,
-        ease: "expo.out",
-      });
-    }
-  }, [activeStep, prefersReducedMotion]);
-
-  const inActive = activeStep >= 0;
-  const coreActive = activeStep >= 1;
-  const simActive = activeStep >= 2;
-  const verActive = activeStep >= 3;
+  const step = Math.max(0, Math.min(3, activeStep));
+  const inputsLit = step === 0 || step === 1;
+  const centerLit = step >= 1;
+  const outputsLit = step >= 2;
+  const meta = STAGE_META[step];
 
   return (
-    <div className="relative border border-white/[0.12] bg-secondary/90 p-5 sm:p-6">
-      <div className="mb-4 flex items-center justify-between gap-4 border-b border-white/[0.08] pb-3 font-mono text-[0.62rem] uppercase tracking-[0.16em]">
-        <span className="text-white/50">Signal path</span>
-        <span className="inline-flex items-center gap-2 text-white/85">
-          <span className="h-1.5 w-1.5 bg-primary" aria-hidden />
-          0{activeStep + 1} · {STEP_LABELS[activeStep] ?? "SENSE"}
-        </span>
-      </div>
-
+    <div className="w-full">
       <svg
-        ref={svgRef}
-        viewBox="0 0 720 302"
-        className="h-auto w-full"
+        viewBox="0 0 1200 380"
+        fill="none"
+        className="block h-auto w-full"
         role="img"
-        aria-label="Signal path from plant records into a calibrated plant world model and verified shift outputs"
+        aria-label="Signal path diagram connecting plant records through Stamped's physics-grounded world model to four plant functions"
       >
-        {/* Subtle horizontal alignment guides */}
-        {[52, 118, 184, 250].map((y) => (
-          <line
-            key={y}
-            x1="0"
-            y1={y}
-            x2="720"
-            y2={y}
-            stroke="rgba(255,255,255,0.04)"
-            strokeWidth="1"
-            strokeDasharray="2 6"
-          />
-        ))}
+        <defs>
+          <radialGradient id="wmCoreGlow" cx="50%" cy="50%" r="55%">
+            <stop offset="0%" stopColor="#F75440" stopOpacity={step === 2 ? "0.24" : "0.14"} />
+            <stop offset="100%" stopColor="#F75440" stopOpacity="0" />
+          </radialGradient>
+        </defs>
 
-        {/* Input signal paths */}
-        {INPUTS.map((inp, idx) => {
-          const highlight = activeStep === 0 || (activeStep === 1 && idx === 1);
-          return (
-            <path
-              key={inp.id}
-              data-sig-in
-              d={inp.path}
-              fill="none"
-              stroke={highlight ? "#F75440" : inActive ? "rgba(255,255,255,0.48)" : "rgba(255,255,255,0.2)"}
-              strokeWidth={highlight ? 2 : 1.25}
-              strokeLinecap="square"
-              strokeLinejoin="miter"
-            />
-          );
-        })}
+        {/* Subtle ambient architectural radial behind core (frameless on obsidian) */}
+        <circle cx="600" cy="190" r="210" fill="url(#wmCoreGlow)" />
 
-        {/* Output signal paths */}
-        {OUTPUTS.map((out, idx) => {
-          const highlight = (activeStep === 2 && idx !== 2) || (activeStep === 3 && idx === 1);
-          const stroke = verActive
-            ? idx === 0
-              ? "#25774F"
-              : idx === 1
-                ? "#F75440"
-                : "rgba(255,255,255,0.72)"
-            : highlight
-              ? "#F75440"
-              : simActive
-                ? "rgba(255,255,255,0.58)"
-                : "rgba(255,255,255,0.2)";
-          return (
-            <path
-              key={out.id}
-              data-sig-out
-              d={out.path}
-              fill="none"
-              stroke={stroke}
-              strokeWidth={highlight || verActive ? 1.85 : 1.2}
-              strokeLinecap="square"
-              strokeLinejoin="miter"
-            />
-          );
-        })}
+        {/* Subtle horizontal reference datum lines */}
+        <line x1="0" y1="190" x2="1200" y2="190" stroke="rgba(255,255,255,0.045)" strokeWidth="1" />
+        <line x1="600" y1="16" x2="600" y2="364" stroke="rgba(255,255,255,0.045)" strokeWidth="1" strokeDasharray="3 6" />
 
-        {/* Central World Model node */}
-        <g>
-          <rect
-            data-sig-core
-            x="298"
-            y="84"
-            width="184"
-            height="136"
-            fill="#0F141A"
-            stroke={coreActive ? "#F75440" : "rgba(255,255,255,0.28)"}
-            strokeWidth={coreActive ? 1.75 : 1.1}
-          />
-          <line x1="298" y1="84" x2="482" y2="84" stroke="#F75440" strokeWidth="2.5" />
-          {/* Internal grid lines */}
-          <line x1="316" y1="168" x2="464" y2="168" stroke="rgba(255,255,255,0.1)" strokeWidth="1" />
-          <text
-            x="316"
-            y="112"
-            fill="rgba(255,255,255,0.52)"
-            fontSize="9.5"
-            fontFamily="var(--font-mono), monospace"
-            letterSpacing="1.6"
-          >
-            {simActive ? "ENVELOPE TEST" : "CALIBRATED CORE"}
-          </text>
-          <text
-            x="316"
-            y="138"
-            fill="#FFFFFF"
-            fontSize="18"
-            fontWeight="500"
-            fontFamily="var(--font-display), sans-serif"
-            letterSpacing="-0.3"
-          >
-            Plant World
-          </text>
-          <text
-            x="316"
-            y="158"
-            fill="#FFFFFF"
-            fontSize="18"
-            fontWeight="500"
-            fontFamily="var(--font-display), sans-serif"
-            letterSpacing="-0.3"
-          >
-            Model
-          </text>
-          <text
-            x="316"
-            y="188"
-            fill="rgba(255,255,255,0.62)"
-            fontSize="10"
-            fontFamily="var(--font-mono), monospace"
-          >
-            {verActive ? "Limits passed" : simActive ? "Physics checked" : coreActive ? "Shifts coupled" : "Ingesting logs"}
-          </text>
-          {/* 4 live state dots */}
-          {[0, 1, 2, 3].map((i) => (
-            <rect
-              key={i}
-              x={316 + i * 16}
-              y={199}
-              width="10"
-              height="3"
-              fill={
-                i <= activeStep
-                  ? i === 3 && verActive
-                    ? "#25774F"
-                    : "#F75440"
-                  : "rgba(255,255,255,0.14)"
-              }
-            />
-          ))}
-        </g>
-
-        {/* Left input nodes & labels */}
+        {/* Input paths */}
         {INPUTS.map((inp, idx) => (
           <g key={inp.id}>
+            <path
+              d={inp.path}
+              stroke={inputsLit ? "rgba(255,255,255,0.34)" : "rgba(255,255,255,0.12)"}
+              strokeWidth="1.25"
+              className="transition-colors duration-500"
+            />
+            <path
+              d={inp.path}
+              stroke={step === 0 ? "#F75440" : "rgba(255,255,255,0.68)"}
+              strokeWidth={step === 0 ? "1.6" : "1.1"}
+              strokeDasharray="16 164"
+              className="v2-signal-pulse"
+              style={{ animationDelay: `${idx * 0.42}s`, opacity: step <= 2 ? 0.9 : 0.3 }}
+            />
+            <rect
+              x="226"
+              y={inp.y - 4}
+              width="8"
+              height="8"
+              fill={inputsLit ? "#F75440" : "rgba(255,255,255,0.32)"}
+              className="transition-colors duration-500"
+            />
             <text
-              x="6"
-              y={inp.y - 3}
-              fill={activeStep === 0 ? "#FFFFFF" : "rgba(255,255,255,0.78)"}
-              fontSize="10.5"
-              fontFamily="var(--font-mono), monospace"
-              letterSpacing="1.1"
+              x="206"
+              y={inp.y - 2}
+              textAnchor="end"
+              fill={inputsLit ? "#FFFFFF" : "rgba(255,255,255,0.68)"}
+              fontFamily="var(--font-hanken-grotesk), sans-serif"
+              fontSize="16"
+              fontWeight="500"
             >
               {inp.label}
             </text>
             <text
-              x="6"
-              y={inp.y + 12}
+              x="206"
+              y={inp.y + 18}
+              textAnchor="end"
               fill="rgba(255,255,255,0.42)"
-              fontSize="9.5"
-              fontFamily="var(--font-sans), sans-serif"
+              fontFamily="var(--font-azeret-mono), monospace"
+              fontSize="10"
+              letterSpacing="0.08em"
             >
-              {inp.sub}
+              {inp.sub.toUpperCase()}
             </text>
-            <rect
-              x="133"
-              y={inp.y - 4}
-              width="8"
-              height="8"
-              fill={activeStep === 0 || (idx === 1 && activeStep === 1) ? "#F75440" : "#FFFFFF"}
-              fillOpacity={activeStep === 0 ? 1 : 0.72}
-            />
           </g>
         ))}
 
-        {/* Right output nodes & labels */}
-        {OUTPUTS.map((out, idx) => {
-          const isVerified = verActive && idx === 0;
-          const isConstraint = verActive && idx === 2;
-          const isSignal = (simActive && idx === 1) || (verActive && idx === 1);
-          const nodeColor = isVerified
-            ? "#25774F"
-            : isConstraint
-              ? "#1D4ED8"
-              : isSignal
-                ? "#F75440"
-                : simActive
-                  ? "#FFFFFF"
-                  : "rgba(255,255,255,0.38)";
-          return (
-            <g key={out.id}>
-              <rect x="598" y={out.y - 4} width="8" height="8" fill={nodeColor} />
-              <text
-                x="618"
-                y={out.y - 2}
-                fill={simActive || verActive ? "#FFFFFF" : "rgba(255,255,255,0.62)"}
-                fontSize="13.5"
-                fontWeight="500"
-                fontFamily="var(--font-display), sans-serif"
-              >
-                {out.label}
-              </text>
-              <text
-                x="618"
-                y={out.y + 12}
-                fill="rgba(255,255,255,0.45)"
-                fontSize="9.5"
-                fontFamily="var(--font-mono), monospace"
-                letterSpacing="0.5"
-              >
-                {out.sub}
-              </text>
-            </g>
-          );
-        })}
+        {/* Output paths */}
+        {OUTPUTS.map((out, idx) => (
+          <g key={out.id}>
+            <path
+              d={out.path}
+              stroke={outputsLit ? "rgba(255,255,255,0.38)" : "rgba(255,255,255,0.12)"}
+              strokeWidth="1.25"
+              className="transition-colors duration-500"
+            />
+            <path
+              d={out.path}
+              stroke={step === 3 ? out.color : "#F75440"}
+              strokeWidth={outputsLit ? "1.65" : "1"}
+              strokeDasharray="18 162"
+              className="v2-signal-pulse"
+              style={{ animationDelay: `${idx * 0.35 + 0.25}s`, opacity: outputsLit ? 0.95 : 0.25 }}
+            />
+            <rect
+              x="966"
+              y={out.y - 4}
+              width="8"
+              height="8"
+              fill={outputsLit ? out.color : "rgba(255,255,255,0.28)"}
+              className="transition-colors duration-500"
+            />
+            <text
+              x="994"
+              y={out.y - 2}
+              textAnchor="start"
+              fill={outputsLit ? "#FFFFFF" : "rgba(255,255,255,0.68)"}
+              fontFamily="var(--font-hanken-grotesk), sans-serif"
+              fontSize="16"
+              fontWeight="500"
+            >
+              {out.label}
+            </text>
+            <text
+              x="994"
+              y={out.y + 18}
+              textAnchor="start"
+              fill="rgba(255,255,255,0.42)"
+              fontFamily="var(--font-azeret-mono), monospace"
+              fontSize="10"
+              letterSpacing="0.08em"
+            >
+              {out.sub.toUpperCase()}
+            </text>
+          </g>
+        ))}
+
+        {/* Central monumental World Model frame — crisp architectural single stroke */}
+        <g>
+          {/* Outer faint corner brackets */}
+          <path d="M 452 132 V 114 H 470 M 730 114 H 748 V 132 M 748 248 V 266 H 730 M 470 266 H 452 V 248" stroke="rgba(255,255,255,0.22)" strokeWidth="1" />
+
+          <rect
+            x="466"
+            y="128"
+            width="268"
+            height="124"
+            fill="#0F1318"
+            stroke={centerLit ? "#F75440" : "rgba(255,255,255,0.24)"}
+            strokeWidth={centerLit ? "1.5" : "1"}
+            className="transition-colors duration-500"
+          />
+
+          <text
+            x="600"
+            y="162"
+            textAnchor="middle"
+            fill="#F75440"
+            fontFamily="var(--font-azeret-mono), monospace"
+            fontSize="10"
+            fontWeight="600"
+            letterSpacing="0.18em"
+          >
+            {meta.code}
+          </text>
+          <text
+            x="600"
+            y="196"
+            textAnchor="middle"
+            fill="#FFFFFF"
+            fontFamily="var(--font-hanken-grotesk), sans-serif"
+            fontSize="24"
+            fontWeight="500"
+            letterSpacing="-0.02em"
+          >
+            Plant World Model
+          </text>
+          <text
+            x="600"
+            y="224"
+            textAnchor="middle"
+            fill="rgba(255,255,255,0.52)"
+            fontFamily="var(--font-dm-sans), sans-serif"
+            fontSize="12"
+          >
+            {meta.label}
+          </text>
+
+          {/* 4-segment indicator rail */}
+          {[0, 1, 2, 3].map((i) => (
+            <rect
+              key={i}
+              x={552 + i * 26}
+              y="241"
+              width="18"
+              height="2"
+              fill={i <= step ? "#F75440" : "rgba(255,255,255,0.16)"}
+              className={cn("transition-colors duration-300")}
+            />
+          ))}
+        </g>
       </svg>
     </div>
   );

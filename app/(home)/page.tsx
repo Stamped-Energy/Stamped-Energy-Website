@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 
-import { V2AnatomyStage } from "@/components/v2/home/V2AnatomyStage";
 import { V2ClosingBand } from "@/components/v2/home/V2ClosingBand";
 import { V2CostThesis } from "@/components/v2/home/V2CostThesis";
 import { V2FieldNotesBento } from "@/components/v2/home/V2FieldNotesBento";
@@ -10,7 +9,7 @@ import { V2ImprovementRows } from "@/components/v2/home/V2ImprovementRows";
 import { V2IndustriesMatrix } from "@/components/v2/home/V2IndustriesMatrix";
 import { V2VerificationBand } from "@/components/v2/home/V2VerificationBand";
 import { V2WorldModelScroll } from "@/components/v2/home/V2WorldModelScroll";
-import { VernierRuler } from "@/components/v2/shared/VernierRuler";
+import { ExplodedMachineStage } from "@/components/v2/shared/ExplodedMachineStage";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbHome, generateBreadcrumbSchema } from "@/lib/seo/breadcrumbs";
 import { buildPageMetadataFromConfig } from "@/lib/seo/metadata";
@@ -38,11 +37,17 @@ export default function HomePage() {
         ]}
       />
       <V2HomeHero />
-      <VernierRuler className="border-b border-outline-variant bg-white px-4 py-2" />
       <V2CostThesis />
       <V2WorldModelScroll />
+      <ExplodedMachineStage
+        mode="scroll"
+        sectionId="machine-anatomy"
+        eyebrow="04 / INSIDE THE MACHINE"
+        title="Every machine opens into the signals that matter."
+        description="Scroll to separate the real sub-assemblies. Stamped reads each layer together so a fault inside the machine surfaces before it becomes scrap or downtime."
+        surface="muted"
+      />
       <V2ImprovementRows />
-      <V2AnatomyStage />
       <V2VerificationBand />
       <V2IndustriesMatrix />
       <V2FieldNotesBento />

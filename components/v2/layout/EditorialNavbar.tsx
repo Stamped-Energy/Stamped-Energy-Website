@@ -91,9 +91,9 @@ export function EditorialNavbar() {
     <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 md:pt-4">
       <div
         className={cn(
-          "pointer-events-auto relative mx-auto flex h-[3.25rem] max-w-[min(100%,72rem)] items-center justify-between border border-white/[0.12] bg-secondary/[0.84] px-3 shadow-[0_10px_34px_rgba(0,0,0,0.28)] backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-300 sm:h-[3.5rem] sm:px-4 md:grid md:grid-cols-[1fr_auto_1fr] md:gap-4 md:pl-6 md:pr-2.5",
-          elevated && "border-white/[0.16] bg-secondary/[0.94] shadow-[0_14px_40px_rgba(0,0,0,0.42)]",
-          menuOpen ? "rounded-t-xl rounded-b-none border-b-transparent" : "rounded-xl",
+          "pointer-events-auto relative mx-auto flex h-[3.25rem] max-w-[min(100%,72rem)] items-center justify-between border border-white/[0.12] bg-secondary/[0.84] px-3 shadow-[0_4px_20px_rgba(0,0,0,0.16)] backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-300 sm:h-[3.5rem] sm:px-4 md:grid md:grid-cols-[1fr_auto_1fr] md:gap-4 md:pl-6 md:pr-2.5",
+          elevated && "border-white/[0.16] bg-secondary/[0.94] shadow-[0_8px_24px_rgba(0,0,0,0.26)]",
+          menuOpen ? "rounded-none border-b-transparent" : "rounded-[2px]",
         )}
       >
         <nav
