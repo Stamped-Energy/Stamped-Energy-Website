@@ -233,7 +233,7 @@ export const landingContent = {
     items: [
       {
         id: "rejections",
-        title: "Less scrap reach the customer,",
+        title: "Less scrap reaches the customer,",
         detail: "because lots at risk are caught in real time, while they can still be saved.",
       },
       {

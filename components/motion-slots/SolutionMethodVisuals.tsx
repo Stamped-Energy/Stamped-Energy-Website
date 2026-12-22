@@ -306,12 +306,12 @@ function PlanningMethodVisual() {
   const rows = ["Press 1", "Press 2", "Press 3"];
   return (
     <StageShell
-      className="hiw-ember sm-slot"
+      className="hiw-wine sm-slot"
       label="A die change on Press 2 runs long. Three re-plans are compared for output, energy and delivery, and the best one moves a job to Press 3."
       start={startPlanning}
     >
       <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg">
-        <rect width="640" height="400" fill="#F75440" />
+        <rect width="640" height="400" fill="#0B0E11" />
         <Panel label="Today's plan" />
         {rows.map((row, i) => (
           <g key={row}>

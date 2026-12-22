@@ -20,7 +20,7 @@ export function IndustriesHubMatrix() {
           <SectionHeading eyebrow={matrix.eyebrow} title={matrix.title} description={matrix.description} />
         </Reveal>
 
-        <div className="mt-10 hidden overflow-hidden rounded-xl border border-outline-variant/50 bg-surface-lowest lg:block">
+        <div className="mt-10 hidden overflow-hidden rounded-none border border-outline-variant bg-surface-lowest lg:block">
           <table className="w-full table-fixed border-collapse text-left">
             <caption className="sr-only">{matrix.title}</caption>
             <thead>
@@ -64,7 +64,7 @@ export function IndustriesHubMatrix() {
 
         <ul className="mt-8 grid gap-4 md:grid-cols-2 lg:hidden">
           {matrix.rows.map((row) => (
-            <li key={row.id} className="rounded-xl border border-outline-variant/50 bg-surface-lowest p-5">
+            <li key={row.id} className="rounded-none border border-outline-variant bg-surface-lowest p-5">
               <Link href={row.href} className="font-display text-lg font-bold text-on-surface hover:text-primary">
                 {row.name} »
               </Link>

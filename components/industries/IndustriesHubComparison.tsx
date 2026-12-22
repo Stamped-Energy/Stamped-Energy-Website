@@ -29,7 +29,7 @@ export function IndustriesHubComparison() {
                 <Link
                   href={row.href}
                   className={cn(
-                    "group grid overflow-hidden rounded-xl border border-on-secondary/25 outline-none transition-colors md:grid-cols-2 md:items-stretch",
+                    "group grid overflow-hidden rounded-none border border-white/[0.16] outline-none transition-colors hover:border-primary/60 md:grid-cols-2 md:items-stretch",
                     "hover:border-on-secondary/45 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-secondary",
                   )}
                 >

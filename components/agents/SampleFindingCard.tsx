@@ -22,8 +22,8 @@ export function SampleFindingCard({
   ];
 
   return (
-    <figure className={cn(`agent-card-${palette} min-w-0 rounded-md p-3 sm:p-5`, className)}>
-      <div className="agent-card-inner rounded-md p-4 sm:p-5" data-agent-card>
+    <figure className={cn(`agent-card-${palette} min-w-0 rounded-none border border-outline-variant/60 p-4 sm:p-6`, className)}>
+      <div className="agent-card-inner rounded-none p-4 sm:p-5" data-agent-card>
         <p data-agent-card-row className="font-mono text-[0.68rem] font-medium uppercase tracking-[0.12em] agent-card-muted sm:text-[0.62rem] sm:tracking-[0.14em]">
           {sampleLabel} · {sample.tag}
         </p>
@@ -43,7 +43,7 @@ export function SampleFindingCard({
             <span
               key={action}
               className={cn(
-                "agent-card-btn rounded-full px-3 py-1 font-mono text-[0.62rem] font-medium uppercase tracking-[0.12em]",
+                "agent-card-btn rounded-none px-3 py-1 font-mono text-[0.62rem] font-medium uppercase tracking-[0.12em]",
                 i === 1 && sample.actions.length > 2 ? "agent-card-btn-primary" : "",
               )}
             >

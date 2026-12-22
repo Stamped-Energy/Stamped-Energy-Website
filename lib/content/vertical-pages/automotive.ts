@@ -16,7 +16,7 @@ export const automotivePage: VerticalPageContent = {
   slug: "automotive",
   hero: {
     eyebrow: "Auto components",
-    title: "Less scrap reach your OEM.",
+    title: "Less scrap reaches your OEM.",
     description:
       "We are starting with forging, heat-treatment and machining plants that supply OEMs, where a single rejection can cost far more than the part itself, and the same approach covers the die-casting and rubber-moulding lines in that supply chain.",
     primaryCta: SURVEY_CTA,
@@ -84,7 +84,7 @@ export const automotivePage: VerticalPageContent = {
         title: "Precision machining",
         description:
           "On a machining floor the questions are about tool life, first-off rejection and setups, and Stamped ranks the stops by the output and time they cost, compares each tool's life with its own history on the same part, and shows the setter and the maintenance lead which problem to fix first.",
-        imageSrc: "/blog/cnc-energy-decomposition.jpg",
+        imageSrc: "/images/stock/caliper-inspection.jpg",
         imageAlt: "CNC machining centre",
       },
       {

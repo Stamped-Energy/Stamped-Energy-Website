@@ -12,7 +12,7 @@ const INDUSTRY_IMAGES = {
   dieCasting: "/industries/die-casting.jpeg",
   forging: "/industries/forging.jpg",
   heatTreatment: "/industries/heat-treatment.webp",
-  machining: "/blog/cnc-energy-decomposition.jpg",
+  machining: "/images/stock/caliper-inspection.jpg",
   rubberMoulding: "/industries/rubber-moulding.jpg",
   cement: "/industries/cement.png",
   steel: "/industries/steel.png",
@@ -147,7 +147,7 @@ export const industriesContent = {
           imageSrc: INDUSTRY_IMAGES.dieCasting,
           imageAlt: "Auto-component plant floor",
           equipment: ["Scrap", "Customer complaints", "Audits", "On-time delivery"],
-          body: "Less scrap reach your OEM when batches at risk are flagged while they are still in the plant and each lot's record is ready when the auditor or the customer asks, across forging, heat treatment, machining, die casting and rubber moulding.",
+          body: "Less scrap reaches your OEM when batches at risk are flagged while they are still in the plant and each lot's record is ready when the auditor or the customer asks, across forging, heat treatment, machining, die casting and rubber moulding.",
           footerNote: "Lead industry",
         },
         {
@@ -271,7 +271,7 @@ export const industriesContent = {
       id: "automotive",
       slug: "automotive",
       name: "Auto components",
-      tagline: "Less scrap reach your OEM.",
+      tagline: "Less scrap reaches your OEM.",
       description:
         "We are starting with forging, heat-treatment and machining plants that supply OEMs, where a single rejection can cost far more than the part itself.",
       href: "/industries/automotive",

@@ -56,6 +56,8 @@ export default async function CaseStudiesRoute() {
         index={caseStudiesContent.hero.eyebrow}
         title={caseStudiesContent.hero.title}
         description={caseStudiesContent.hero.description}
+        imageSrc="/images/stock/substation-wide.jpg"
+        imageAlt="Wide view of an industrial electrical substation and switchgear yard"
         cta={caseStudiesContent.hero.primaryCta}
         secondaryCta={caseStudiesContent.hero.secondaryCta}
       />

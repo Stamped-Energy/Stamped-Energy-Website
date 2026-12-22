@@ -48,10 +48,10 @@ export function EditorialPageHero({
             fill
             priority
             sizes="100vw"
-            className="object-cover object-center opacity-40"
+            className="object-cover object-center opacity-[0.62]"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-secondary via-secondary/78 to-secondary/58" />
-          <div className="absolute inset-0 bg-gradient-to-r from-secondary/90 via-secondary/55 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-secondary/95 via-secondary/58 to-secondary/38" />
+          <div className="absolute inset-0 bg-gradient-to-r from-secondary/88 via-secondary/46 to-transparent" />
         </div>
       ) : !isLight ? (
         <div
@@ -71,7 +71,7 @@ export function EditorialPageHero({
         </p>
         <h1
           className={cn(
-            "mt-5 max-w-4xl font-display text-[clamp(2.35rem,4.9vw,4.35rem)] font-normal leading-[1.03] tracking-[-0.032em]",
+            "mt-5 max-w-4xl font-display text-[clamp(2.35rem,4.9vw,4.35rem)] font-normal leading-[1.03] tracking-[-0.032em] text-balance",
             isLight ? "text-on-surface" : "text-white",
           )}
         >
@@ -80,7 +80,7 @@ export function EditorialPageHero({
         <p
           className={cn(
             "mt-7 max-w-2xl text-[1.05rem] leading-8 md:text-[1.12rem]",
-            isLight ? "text-on-surface-variant" : "text-white/70",
+            isLight ? "text-on-surface-variant" : "text-white/78",
           )}
         >
           {description}
@@ -101,7 +101,7 @@ export function EditorialPageHero({
                 href={secondaryCta.href}
                 className={cn(
                   "inline-flex items-center gap-2 font-mono text-[0.66rem] font-semibold uppercase tracking-[0.16em] transition-opacity hover:opacity-75",
-                  isLight ? "text-on-surface" : "text-white/85",
+                  isLight ? "text-on-surface" : "text-white/90",
                 )}
               >
                 <span className="border-b border-current/40 pb-0.5">{secondaryCta.label}</span>
@@ -115,7 +115,7 @@ export function EditorialPageHero({
           <p
             className={cn(
               "mt-6 max-w-xl text-sm leading-7",
-              isLight ? "text-on-surface-variant" : "text-white/55",
+              isLight ? "text-on-surface-variant" : "text-white/62",
             )}
           >
             {note}

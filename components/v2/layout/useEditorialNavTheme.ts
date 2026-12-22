@@ -4,33 +4,50 @@ import { useEffect, useState } from "react";
 
 export type EditorialNavTheme = "transparent-dark" | "light" | "dark" | "orange";
 
-export function useEditorialNavTheme(): EditorialNavTheme {
-  const [theme, setTheme] = useState<EditorialNavTheme>("light");
+function parseRgb(color: string): [number, number, number, number] | null {
+  const m = color.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);
+  if (!m) return null;
+  return [Number(m[1]), Number(m[2]), Number(m[3]), m[4] === undefined ? 1 : Number(m[4])];
+}
+
+function classifyBackground(el: Element | null): EditorialNavTheme | null {
+  let node: Element | null = el;
+  while (node && node !== document.documentElement) {
+    if (node instanceof HTMLElement) {
+      const explicit = node.dataset.navTheme as EditorialNavTheme | undefined;
+      if (explicit) return explicit;
+      const bg = getComputedStyle(node).backgroundColor;
+      const rgb = parseRgb(bg);
+      if (rgb && rgb[3] > 0.65) {
+        const [r, g, b] = rgb;
+        // Detect Stamped signal orange (#F75440)
+        if (r > 215 && g < 120 && b < 100) return "orange";
+        const luminance = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+        return luminance < 0.45 ? "dark" : "light";
+      }
+    }
+    node = node.parentElement;
+  }
+  return null;
+}
+
+export function useEditorialNavTheme(pathname: string): EditorialNavTheme {
+  const [theme, setTheme] = useState<EditorialNavTheme>("dark");
 
   useEffect(() => {
-    const sections = document.querySelectorAll<HTMLElement>("[data-nav-theme]");
-    if (!sections.length) {
-      return;
-    }
-
-    const visible = new Map<Element, boolean>();
+    let rafId = 0;
 
     const pickTheme = () => {
-      const viewportMid = window.innerHeight * 0.22;
+      const sampleY = 44; // Vertical center of the floating glass nav bar
+      const sections = document.querySelectorAll<HTMLElement>("[data-nav-theme]");
       let bestTop = -Infinity;
       let bestTheme: EditorialNavTheme | null = null;
 
       sections.forEach((section) => {
-        if (!visible.get(section)) {
-          return;
-        }
         const rect = section.getBoundingClientRect();
-        if (rect.top <= viewportMid && rect.bottom >= viewportMid) {
-          const t = (section.dataset.navTheme as EditorialNavTheme) ?? "light";
-          if (rect.top > bestTop) {
-            bestTop = rect.top;
-            bestTheme = t;
-          }
+        if (rect.top <= sampleY && rect.bottom >= sampleY && rect.top > bestTop) {
+          bestTop = rect.top;
+          bestTheme = (section.dataset.navTheme as EditorialNavTheme) ?? "light";
         }
       });
 
@@ -39,28 +56,43 @@ export function useEditorialNavTheme(): EditorialNavTheme {
         return;
       }
 
-      const first = sections[0]?.dataset.navTheme as EditorialNavTheme | undefined;
-      setTheme(first ?? "light");
+      // Fallback: inspect section directly beneath the nav center via elementsFromPoint
+      const header = document.querySelector("header");
+      const prevPe = header ? header.style.pointerEvents : "";
+      if (header) header.style.pointerEvents = "none";
+      const stack = document.elementsFromPoint(window.innerWidth * 0.5, sampleY);
+      if (header) header.style.pointerEvents = prevPe;
+
+      for (const el of stack) {
+        if (header && header.contains(el)) continue;
+        const found = classifyBackground(el);
+        if (found) {
+          setTheme(found);
+          return;
+        }
+      }
+
+      setTheme("light");
     };
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => visible.set(entry.target, entry.isIntersecting));
-        pickTheme();
-      },
-      { rootMargin: "-8% 0px -72% 0px", threshold: [0, 0.1, 0.25] },
-    );
+    const schedule = () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(pickTheme);
+    };
 
-    sections.forEach((s) => observer.observe(s));
-    const onScroll = () => pickTheme();
-    window.addEventListener("scroll", onScroll, { passive: true });
+    // Initial double-tick so newly navigated sections are painted
     pickTheme();
+    const timer = window.setTimeout(pickTheme, 120);
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
 
     return () => {
-      observer.disconnect();
-      window.removeEventListener("scroll", onScroll);
+      window.clearTimeout(timer);
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
     };
-  }, []);
+  }, [pathname]);
 
   return theme;
 }

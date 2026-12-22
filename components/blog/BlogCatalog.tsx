@@ -142,7 +142,7 @@ export function BlogCatalog({
 
   const filterButtonClass = (isActive: boolean) =>
     cn(
-      "shrink-0 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors md:px-4 md:py-2 md:text-sm",
+      "shrink-0 whitespace-nowrap rounded-none border px-3.5 py-2 font-mono text-[0.66rem] font-medium uppercase tracking-[0.12em] transition-colors",
       isActive
         ? "border-secondary bg-secondary text-on-secondary"
         : "border-outline-variant/60 bg-surface-lowest text-on-surface-variant hover:border-outline-variant hover:text-on-surface",
@@ -179,7 +179,7 @@ export function BlogCatalog({
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               placeholder="Search articles..."
-              className="h-11 min-w-0 flex-1 rounded-xl border border-outline-variant/60 bg-surface-lowest px-4 text-sm text-on-surface outline-none ring-primary/30 placeholder:text-on-surface-variant/70 focus:border-primary focus:ring-2"
+              className="h-11 min-w-0 flex-1 rounded-none border border-outline-variant bg-surface-lowest px-4 text-sm text-on-surface outline-none placeholder:text-on-surface-variant/70 focus:border-primary sm:h-12"
             />
             <Button
               type="submit"

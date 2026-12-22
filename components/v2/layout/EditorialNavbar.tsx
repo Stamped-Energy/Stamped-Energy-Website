@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
+import { useEditorialNavTheme } from "@/components/v2/layout/useEditorialNavTheme";
 import { editorialNavLeft, editorialNavRight, footerLinks, siteConfig } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
@@ -23,11 +24,13 @@ function NavTextLink({
   label,
   pathname,
   activePrefixes,
+  isLightGlass,
 }: {
   href: string;
   label: string;
   pathname: string;
   activePrefixes?: readonly string[];
+  isLightGlass: boolean;
 }) {
   const active = isActive(href, pathname, activePrefixes);
   return (
@@ -35,8 +38,14 @@ function NavTextLink({
       href={href}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "group relative whitespace-nowrap py-1.5 font-mono text-[0.68rem] font-medium uppercase tracking-[0.16em] transition-colors",
-        active ? "text-white" : "text-white/75 hover:text-white",
+        "group relative whitespace-nowrap py-1.5 font-mono text-[0.68rem] font-medium uppercase tracking-[0.16em] transition-colors duration-200",
+        isLightGlass
+          ? active
+            ? "text-on-surface"
+            : "text-on-surface/72 hover:text-on-surface"
+          : active
+            ? "text-white"
+            : "text-white/82 hover:text-white",
       )}
     >
       {label}
@@ -55,6 +64,10 @@ export function EditorialNavbar() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [elevated, setElevated] = useState(false);
+  const navTheme = useEditorialNavTheme(pathname);
+
+  const isLightGlass = navTheme === "light";
+  const isOrangeZone = navTheme === "orange";
 
   useEffect(() => {
     setMenuOpen(false);
@@ -87,12 +100,34 @@ export function EditorialNavbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // True architectural frosted glass surface tokens across dark hero, light sections, and orange band
+  const barGlassClasses = isLightGlass
+    ? cn(
+        "border-[#0B0E11]/[0.11] bg-white/[0.58] text-on-surface",
+        "shadow-[inset_0_1px_0_rgba(255,255,255,0.92),inset_0_-1px_0_rgba(11,14,17,0.03),0_10px_30px_rgba(11,14,17,0.08)]",
+        elevated &&
+          "border-[#0B0E11]/[0.14] bg-white/[0.68] shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_14px_34px_rgba(11,14,17,0.10)]",
+      )
+    : isOrangeZone
+      ? cn(
+          "border-white/[0.28] bg-[#0B0E11]/[0.36] text-white",
+          "shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_12px_32px_rgba(11,14,17,0.18)]",
+        )
+      : cn(
+          "border-white/[0.20] bg-[#0B0E11]/[0.30] text-white",
+          "shadow-[inset_0_1px_0_rgba(255,255,255,0.24),inset_0_-1px_0_rgba(255,255,255,0.04),0_12px_36px_rgba(0,0,0,0.22)]",
+          elevated && "border-white/[0.24] bg-[#0B0E11]/[0.40]",
+        );
+
   return (
     <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 md:pt-4">
       <div
         className={cn(
-          "pointer-events-auto relative mx-auto flex h-[3.25rem] max-w-[min(100%,72rem)] items-center justify-between border border-white/[0.12] bg-secondary/[0.84] px-3 shadow-[0_4px_20px_rgba(0,0,0,0.16)] backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-300 sm:h-[3.5rem] sm:px-4 md:grid md:grid-cols-[1fr_auto_1fr] md:gap-4 md:pl-6 md:pr-2.5",
-          elevated && "border-white/[0.16] bg-secondary/[0.94] shadow-[0_8px_24px_rgba(0,0,0,0.26)]",
+          "pointer-events-auto relative mx-auto flex h-[3.25rem] max-w-[min(100%,72rem)] items-center justify-between overflow-hidden border px-3 backdrop-blur-2xl backdrop-saturate-[180%] transition-[background-color,border-color,box-shadow,color] duration-300 sm:h-[3.5rem] sm:px-4 md:grid md:grid-cols-[1fr_auto_1fr] md:gap-4 md:pl-6 md:pr-2.5",
+          // Subtle specular top glass highlight
+          "before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:to-transparent",
+          isLightGlass ? "before:via-white/95" : "before:via-white/45",
+          barGlassClasses,
           menuOpen ? "rounded-none border-b-transparent" : "rounded-[2px]",
         )}
       >
@@ -101,7 +136,7 @@ export function EditorialNavbar() {
           aria-label="Primary left"
         >
           {editorialNavLeft.map((link) => (
-            <NavTextLink key={link.href} {...link} pathname={pathname} />
+            <NavTextLink key={link.href} {...link} pathname={pathname} isLightGlass={isLightGlass} />
           ))}
         </nav>
 
@@ -118,7 +153,12 @@ export function EditorialNavbar() {
             className="h-6 w-6 shrink-0"
             priority
           />
-          <span className="font-display text-[0.92rem] font-medium uppercase tracking-[0.22em] text-white sm:text-[0.95rem]">
+          <span
+            className={cn(
+              "font-display text-[0.92rem] font-medium uppercase tracking-[0.22em] transition-colors duration-300 sm:text-[0.95rem]",
+              isLightGlass ? "text-on-surface" : "text-white",
+            )}
+          >
             {siteConfig.name}
           </span>
         </Link>
@@ -126,20 +166,30 @@ export function EditorialNavbar() {
         <div className="flex items-center justify-end gap-3 md:gap-6 lg:gap-8">
           <nav className="hidden items-center gap-7 md:flex lg:gap-9" aria-label="Primary right">
             {editorialNavRight.map((link) => (
-              <NavTextLink key={link.href} {...link} pathname={pathname} />
+              <NavTextLink key={link.href} {...link} pathname={pathname} isLightGlass={isLightGlass} />
             ))}
           </nav>
 
           <Link
             href={siteConfig.primaryCta.href}
-            className="v2-cta-rect v2-cta-wipe hidden h-9 shrink-0 items-center justify-center bg-primary px-4 font-mono text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-on-primary transition-[filter] hover:brightness-[1.03] sm:inline-flex md:h-10 md:px-5"
+            className={cn(
+              "v2-cta-rect v2-cta-wipe hidden h-9 shrink-0 items-center justify-center px-4 font-mono text-[0.62rem] font-semibold uppercase tracking-[0.14em] transition-[background-color,color,filter] duration-300 sm:inline-flex md:h-10 md:px-5",
+              isOrangeZone
+                ? "bg-secondary text-white hover:brightness-110"
+                : "bg-primary text-on-primary hover:brightness-[1.03]",
+            )}
           >
             {siteConfig.primaryCta.label}
           </Link>
 
           <button
             type="button"
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center border border-white/[0.16] text-white transition-colors hover:border-white/40 md:hidden"
+            className={cn(
+              "inline-flex h-9 w-9 shrink-0 items-center justify-center border transition-colors md:hidden",
+              isLightGlass
+                ? "border-[#0B0E11]/[0.18] text-on-surface hover:border-[#0B0E11]/45"
+                : "border-white/[0.24] text-white hover:border-white/50",
+            )}
             aria-expanded={menuOpen}
             aria-controls="editorial-mobile-drawer"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
@@ -159,7 +209,12 @@ export function EditorialNavbar() {
       {menuOpen ? (
         <div
           id="editorial-mobile-drawer"
-          className="pointer-events-auto mx-auto max-w-[min(100%,72rem)] overflow-hidden rounded-b-xl border border-t-0 border-white/[0.12] bg-secondary/[0.97] shadow-[0_18px_48px_rgba(0,0,0,0.52)] backdrop-blur-xl md:hidden"
+          className={cn(
+            "pointer-events-auto mx-auto max-w-[min(100%,72rem)] overflow-hidden border border-t-0 shadow-[0_20px_52px_rgba(0,0,0,0.28)] backdrop-blur-2xl backdrop-saturate-[180%] md:hidden",
+            isLightGlass
+              ? "border-[#0B0E11]/[0.12] bg-white/[0.84] text-on-surface"
+              : "border-white/[0.18] bg-[#0B0E11]/[0.76] text-white",
+          )}
         >
           <div className="max-h-[min(76dvh,32rem)] overflow-y-auto px-5 py-4 pb-6">
             {[...editorialNavLeft, ...editorialNavRight].map((link) => {
@@ -169,8 +224,10 @@ export function EditorialNavbar() {
                   key={link.href}
                   href={link.href}
                   className={cn(
-                    "flex items-center justify-between border-b border-white/10 py-3.5 font-mono text-xs uppercase tracking-[0.16em]",
-                    active ? "text-white" : "text-white/80",
+                    "flex items-center justify-between border-b py-3.5 font-mono text-xs uppercase tracking-[0.16em]",
+                    isLightGlass
+                      ? cn("border-[#0B0E11]/10", active ? "text-on-surface" : "text-on-surface/75")
+                      : cn("border-white/12", active ? "text-white" : "text-white/82"),
                   )}
                   onClick={() => setMenuOpen(false)}
                 >
@@ -182,13 +239,23 @@ export function EditorialNavbar() {
 
             <div className="mt-5 grid grid-cols-2 gap-6">
               <div>
-                <p className="font-mono text-[0.6rem] uppercase tracking-[0.18em] text-white/45">Solutions</p>
+                <p
+                  className={cn(
+                    "font-mono text-[0.6rem] uppercase tracking-[0.18em]",
+                    isLightGlass ? "text-on-surface-variant" : "text-white/50",
+                  )}
+                >
+                  Solutions
+                </p>
                 <div className="mt-2 space-y-1.5">
                   {footerLinks.solutions.slice(0, 4).map((l) => (
                     <Link
                       key={l.href}
                       href={l.href}
-                      className="block py-1 text-sm text-white/70 hover:text-white"
+                      className={cn(
+                        "block py-1 text-sm",
+                        isLightGlass ? "text-on-surface/80 hover:text-primary" : "text-white/75 hover:text-white",
+                      )}
                       onClick={() => setMenuOpen(false)}
                     >
                       {l.label}
@@ -197,13 +264,23 @@ export function EditorialNavbar() {
                 </div>
               </div>
               <div>
-                <p className="font-mono text-[0.6rem] uppercase tracking-[0.18em] text-white/45">Industries</p>
+                <p
+                  className={cn(
+                    "font-mono text-[0.6rem] uppercase tracking-[0.18em]",
+                    isLightGlass ? "text-on-surface-variant" : "text-white/50",
+                  )}
+                >
+                  Industries
+                </p>
                 <div className="mt-2 space-y-1.5">
                   {footerLinks.industries.slice(0, 5).map((l) => (
                     <Link
                       key={l.href}
                       href={l.href}
-                      className="block py-1 text-sm text-white/70 hover:text-white"
+                      className={cn(
+                        "block py-1 text-sm",
+                        isLightGlass ? "text-on-surface/80 hover:text-primary" : "text-white/75 hover:text-white",
+                      )}
                       onClick={() => setMenuOpen(false)}
                     >
                       {l.label}

@@ -14,6 +14,8 @@ export function IndustriesHubPage() {
         index={hub.eyebrow}
         title={hub.title}
         description={hub.description}
+        imageSrc="/images/stock/hot-metal-worker.jpg"
+        imageAlt="Industrial plant floor operations under warm furnace glow"
         cta={hub.primaryCta}
         secondaryCta={hub.secondaryCta}
       />

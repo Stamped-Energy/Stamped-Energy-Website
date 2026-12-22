@@ -11,15 +11,15 @@ export function SolutionExampleCards({
   className?: string;
 }) {
   return (
-    <ul className={cn("grid gap-4 md:grid-cols-2 lg:grid-cols-3 md:gap-5", className)}>
+    <ul className={cn("grid gap-5 md:grid-cols-2", items.length === 4 ? "lg:grid-cols-2" : "lg:grid-cols-3", className)}>
       {items.map((item) => (
         <li
           key={item.id}
-          className="flex flex-col rounded-md border border-outline-variant/50 bg-surface-lowest p-5 md:p-6"
+          className="flex flex-col rounded-none border border-outline-variant bg-surface-lowest p-6 md:p-7"
         >
           <div className="flex flex-wrap items-center gap-2">
             {label ? (
-              <span className="rounded-full bg-primary/10 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-primary">
+              <span className="border border-primary/35 px-2 py-0.5 font-mono text-[0.6rem] font-semibold uppercase tracking-[0.14em] text-primary">
                 {label}
               </span>
             ) : null}

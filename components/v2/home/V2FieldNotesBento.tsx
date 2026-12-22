@@ -1,13 +1,12 @@
 import Link from "next/link";
 
 import { ContentImage } from "@/components/ui/ContentImage";
-import { DatabaseFetchNotice } from "@/components/ui/DatabaseFetchNotice";
 import { getHomepageResourceContent } from "@/lib/content/homepage-spotlight";
 import { v2HomeContent } from "@/lib/content";
 
 export async function V2FieldNotesBento() {
   const { fieldNotes } = v2HomeContent;
-  const { content, databaseError } = await getHomepageResourceContent();
+  const { content } = await getHomepageResourceContent();
   const posts = content.items.slice(0, 2);
   const lead = posts[0];
 
@@ -18,7 +17,6 @@ export async function V2FieldNotesBento() {
           {fieldNotes.index}
         </p>
         <h2 className="mt-4 font-display text-3xl font-medium tracking-[-0.03em]">{fieldNotes.title}</h2>
-        {databaseError ? <DatabaseFetchNotice className="mt-6 max-w-md" /> : null}
         <div className="mt-10 grid gap-6 md:grid-cols-3">
           {lead ? (
             <Link

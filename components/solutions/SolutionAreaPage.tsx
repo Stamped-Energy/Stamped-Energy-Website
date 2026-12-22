@@ -20,11 +20,21 @@ export function SolutionAreaPage({ area }: { area: SolutionArea }) {
   const agentArea = getAgentArea(area.slug);
   const comingSoon = area.status === "coming-soon";
 
+  const SOLUTION_HERO_MEDIA: Record<string, { src: string; alt: string }> = {
+    process: { src: "/images/stock/control-panel-gauges.jpg", alt: "Industrial process control panel and analog gauges" },
+    quality: { src: "/images/stock/caliper-inspection.jpg", alt: "Precision shaft inspection with vernier caliper" },
+    planning: { src: "/images/stock/factory-floor-crates.jpg", alt: "Production floor bays and queued batch crates" },
+    maintenance: { src: "/images/stock/kw-volt-amp-meters.jpg", alt: "Electrical metering rack monitoring machine load" },
+  };
+  const heroMedia = SOLUTION_HERO_MEDIA[area.slug] ?? SOLUTION_HERO_MEDIA.process;
+
   const hero = (
     <EditorialPageHero
       index={comingSoon ? `${area.title} · ${solutionsContent.comingSoonLabel}` : area.title}
       title={area.heading}
       description={area.intro}
+      imageSrc={heroMedia.src}
+      imageAlt={heroMedia.alt}
       cta={primaryCta}
       secondaryCta={secondaryCta}
     />
@@ -49,8 +59,8 @@ export function SolutionAreaPage({ area }: { area: SolutionArea }) {
               <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-3">
                 {otherAreas.map((item) => (
                   <li key={item.slug}>
-                    <Link href={item.href} className="font-display text-lg font-semibold text-primary hover:underline">
-                      {item.title} »
+                    <Link href={item.href} className="inline-flex items-center gap-2 border border-outline-variant px-4 py-2.5 font-mono text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-on-surface transition-colors hover:border-primary hover:text-primary">
+                      {item.title} →
                     </Link>
                   </li>
                 ))}
@@ -96,7 +106,7 @@ export function SolutionAreaPage({ area }: { area: SolutionArea }) {
             <p className="mt-4 max-w-3xl text-sm leading-7 text-on-surface-variant md:text-base md:leading-8">
               {energy.intro}
             </p>
-            <p className="mt-6 max-w-3xl border-l-2 border-primary pl-4 text-sm leading-7 text-on-surface md:text-base md:leading-8">
+            <p className="mt-6 max-w-3xl border-t border-outline-variant pt-5 text-sm leading-7 text-on-surface md:text-base md:leading-8">
               <span className="font-semibold">In {area.title.toLowerCase()}: </span>
               {area.energyNote}
             </p>
@@ -124,7 +134,7 @@ export function SolutionAreaPage({ area }: { area: SolutionArea }) {
                   </span>
                   <span className="text-sm leading-6 text-on-surface-variant md:text-base">{row.cells[area.slug]}</span>
                   <span className="hidden text-sm font-semibold text-primary md:inline" aria-hidden>
-                    »
+                    →
                   </span>
                 </Link>
               </li>
@@ -143,7 +153,7 @@ export function SolutionAreaPage({ area }: { area: SolutionArea }) {
               {otherAreas.map((item) => (
                 <li key={item.slug}>
                   <Link href={item.href} className="font-display text-lg font-semibold text-primary hover:underline">
-                    {item.title} »
+                    {item.title} →
                   </Link>
                 </li>
               ))}

@@ -200,14 +200,14 @@ export function ExplodedMachineStage({
         const st = ScrollTrigger.create({
           trigger: sectionRef.current,
           start: "top top",
-          end: "+=115%",
+          end: "+=48%",
           pin: true,
           scrub: 0.7,
           anticipatePin: 1,
           onUpdate: (self) => {
             if (manualOverrideRef.current) return;
             // Ease smoothly from 0 -> 1 across 10%..85% of the pinned span so users linger on both states
-            const mapped = Math.max(0, Math.min(1, (self.progress - 0.08) / 0.74));
+            const mapped = Math.max(0, Math.min(1, (self.progress - 0.04) / 0.82));
             paintProgress(mapped);
             // Only update React readout when crossing 5% steps to keep 60fps clean
             if (Math.abs(mapped - progressValueRef.current) < 0.001) {

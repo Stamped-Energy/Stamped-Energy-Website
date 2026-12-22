@@ -63,7 +63,7 @@ export function IndustryOutcomes({ slug }: IndustryOutcomesProps) {
             <article
               key={item.id}
               data-outcome-card
-              className="rounded-xl border border-on-secondary/20 bg-on-secondary/5 p-5 md:p-6"
+              className="rounded-none border border-white/[0.16] bg-white/[0.03] p-5 md:p-6"
             >
               <h3 className="text-lg font-bold text-on-secondary">{item.title}</h3>
               <p className="mt-2 text-sm leading-6 text-on-secondary/75 md:leading-7">

@@ -166,7 +166,7 @@ export function BlogArticleView({ post, related }: BlogArticleViewProps) {
               <ArticleAuthorCard author={post.author} />
 
               {related.length > 0 ? (
-                <div className="hidden rounded-2xl border border-outline-variant/50 bg-surface-lowest p-5 shadow-sm lg:block">
+                <div className="hidden rounded-none border border-outline-variant bg-surface-lowest p-5 lg:block">
                   <p className="text-sm font-bold text-on-surface">More to read</p>
                   <ul className="mt-4 space-y-4">
                     {related.map((item) => (

@@ -72,7 +72,7 @@ export function EditorialFooter() {
               AI for plant operations
             </p>
 
-            <p className="mt-3 font-display text-[1.15rem] font-normal leading-snug tracking-[-0.015em] text-on-surface">
+            <p className="mt-3 max-w-[26ch] font-display text-[1.15rem] font-normal leading-snug tracking-[-0.015em] text-balance text-on-surface">
               Find and test better ways to run your plant.
             </p>
 
@@ -102,7 +102,7 @@ export function EditorialFooter() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-4 sm:gap-x-8">
+          <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.25fr)_minmax(0,0.9fr)] sm:gap-x-10">
             <FooterColumn title="What we improve" links={footerLinks.solutions} />
             <FooterColumn title="Industries" links={footerLinks.industries} />
             <FooterColumn title="Resources" links={footerLinks.resources} />

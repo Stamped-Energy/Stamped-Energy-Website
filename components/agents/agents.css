@@ -1,7 +1,7 @@
 /* Agents picker and solution-page agents block. Palette follows the What we improve rows. */
 .agent-card-process { color: #FFFFFF; background: #0B0E11; }
 .agent-card-quality { color: #0B0E11; background: #F6F6F7; }
-.agent-card-planning { color: #FFFFFF; background: #F75440; }
+.agent-card-planning { color: #FFFFFF; background: #14191F; border-top: 2px solid #F75440; }
 .agent-card-maintenance { color: #FFFFFF; background: #1E252D; }
 
 .agent-card-inner {

@@ -39,7 +39,7 @@ export function V2VerificationPanel({ sampleCheck, compact }: V2VerificationPane
 
       <p
         className={cn(
-          "mt-4 border-l-2 border-primary pl-4 text-[0.94rem] leading-7",
+          "mt-4 text-[0.94rem] leading-7",
           compact ? "text-white/84" : "text-on-surface-variant",
         )}
       >

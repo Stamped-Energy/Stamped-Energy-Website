@@ -61,10 +61,10 @@ export function IndustryPrescriptionExamples({ slug }: IndustryPrescriptionExamp
             <article
               key={item.id}
               data-prescription-card
-              className="flex flex-col rounded-xl border border-outline-variant/50 bg-surface-lowest p-5 md:p-6"
+              className="flex flex-col rounded-none border border-outline-variant bg-surface-lowest p-5 md:p-6"
             >
               {item.area ? (
-                <span className="self-start rounded-full border border-outline-variant/60 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-on-surface-variant">
+                <span className="self-start rounded-none border border-outline-variant px-2 py-0.5 font-mono text-[0.6rem] font-semibold uppercase tracking-[0.14em] text-on-surface-variant">
                   {item.area}
                 </span>
               ) : null}

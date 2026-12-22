@@ -25,7 +25,7 @@ export function AgentJobGroups({ area, className }: { area: AgentArea; className
           </div>
         ))}
       </div>
-      <p data-agent-group className="mt-6 border-l-2 border-primary pl-4 text-sm leading-6 text-on-surface">
+      <p data-agent-group className="mt-6 border-t border-outline-variant pt-5 text-sm leading-6 text-on-surface">
         {area.ownership}
       </p>
     </div>

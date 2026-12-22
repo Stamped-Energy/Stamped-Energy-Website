@@ -39,7 +39,7 @@ export function IndustryPlantZigZag({ slug }: IndustryPlantZigZagProps) {
               <li key={item.id} id={item.id} className="py-8 md:py-10">
                 <div className="grid items-center gap-6 lg:grid-cols-2 lg:gap-10">
                   <div className={cn(!mediaFirst && "lg:order-2")}>
-                    <div className="relative aspect-[16/10] overflow-hidden rounded-md border border-outline-variant/50 bg-surface-low">
+                    <div className="relative aspect-[16/10] overflow-hidden rounded-none border border-outline-variant bg-surface-low">
                       <Image
                         src={item.imageSrc}
                         alt={item.imageAlt}

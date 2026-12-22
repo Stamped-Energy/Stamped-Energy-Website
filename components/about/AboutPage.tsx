@@ -35,7 +35,7 @@ export function AboutPageView() {
             {aboutContent.story.paragraphs.map((p, idx) => (
               <p key={idx}>{p}</p>
             ))}
-            <p className="border-l-2 border-primary pl-5 font-display text-[1.35rem] leading-snug text-on-surface">
+            <p className="border-t border-outline-variant pt-6 font-display text-[1.35rem] leading-snug text-on-surface">
               We know that being wrong in a factory has a real cost, so every recommendation stays grounded in your own baseline and limits.
             </p>
           </div>

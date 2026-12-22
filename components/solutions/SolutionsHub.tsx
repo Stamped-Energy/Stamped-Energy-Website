@@ -16,6 +16,8 @@ export function SolutionsHub() {
         index={hub.eyebrow}
         title={hub.title}
         description={hub.description}
+        imageSrc="/images/stock/factory-hall.jpg"
+        imageAlt="Modern manufacturing hall floor with steel truss structure"
         cta={hub.primaryCta}
         secondaryCta={hub.secondaryCta}
       />
@@ -39,7 +41,7 @@ export function SolutionsHub() {
                 <div className="grid gap-8 md:grid-cols-[5rem_1fr] md:gap-12 lg:gap-16">
                   <span
                     aria-hidden="true"
-                    className="hidden font-display text-5xl font-bold tracking-tight text-outline-variant md:block md:text-6xl"
+                    className="hidden font-mono text-3xl font-medium tracking-[0.06em] text-outline-variant md:block md:text-4xl"
                   >
                     {number}
                   </span>
