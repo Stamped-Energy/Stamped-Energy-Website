@@ -2,14 +2,14 @@ import { execSync } from "node:child_process";
 
 /** ISO date fallback when git file history is unavailable at build (e.g. shallow Vercel clone). */
 export const STATIC_PAGE_LAST_MODIFIED_FALLBACK: Record<string, string> = {
-  "/": "2026-12-22",
+  "/": "2026-12-23",
   "/platform": "2026-11-04",
   "/solutions": "2026-11-04",
-  "/solutions/process": "2026-11-04",
+  "/solutions/process": "2026-12-21",
   "/solutions/quality": "2026-11-04",
   "/solutions/planning": "2026-11-02",
   "/solutions/maintenance": "2026-10-21",
-  "/about": "2026-10-08",
+  "/about": "2026-12-22",
   "/case-studies": "2026-10-08",
   "/contact": "2026-10-03",
   "/industries": "2026-10-03",
@@ -62,10 +62,16 @@ function gitLastModifiedForPath(filePath: string): Date | null {
   }
 }
 
+/** App-route shell file — avoids identical lastmod when one commit touches shared `lib/content/*` across routes. */
 function lastModifiedFromGit(path: string): Date | null {
   const sources = STATIC_PAGE_SOURCES[path];
   if (!sources?.length) {
     return null;
+  }
+
+  const appSource = sources.find((source) => source.startsWith("app/"));
+  if (appSource) {
+    return gitLastModifiedForPath(appSource);
   }
 
   let latest: Date | null = null;
