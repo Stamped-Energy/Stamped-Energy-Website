@@ -26,6 +26,11 @@ export const HOME_CANONICAL_URL = absoluteUrl("/");
 /** Page-level `alternates` replaces the root one, so every builder repeats the feed link. */
 const FEED_ALTERNATE = { "application/rss+xml": "/feed.xml" };
 
+/** Single-locale site: self-referential hreflang plus x-default, both the canonical URL. */
+function languageAlternates(url: string) {
+  return { "en-IN": url, "x-default": url };
+}
+
 type BuildPageMetadataOptions = {
   title: string;
   description: string;
@@ -85,7 +90,11 @@ export function buildPageMetadata({
   return {
     title: absoluteTitle ? { absolute: absoluteTitle } : title,
     description: metaDescription,
-    alternates: isHome ? { types: FEED_ALTERNATE } : { canonical: url, types: FEED_ALTERNATE },
+    // Home canonical, og:url, and hreflang keep the trailing slash via app/(home)/layout.tsx.
+    // Next metadata resolution strips `/` on the home URL.
+    alternates: isHome
+      ? { types: FEED_ALTERNATE }
+      : { canonical: url, types: FEED_ALTERNATE, languages: languageAlternates(url) },
     other: { ...GEO_METADATA },
     ...(keywords?.length ? { keywords } : {}),
     openGraph: {
