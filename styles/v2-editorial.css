@@ -1,6 +1,29 @@
-/* V2 editorial chrome: flat rects, vernier, CTA wipes */
+/* V2 editorial chrome: flat rects, architectural brackets, wipe CTAs */
 .v2-cta-rect {
   border-radius: 0;
+}
+
+.v2-cta-wipe {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.v2-cta-wipe::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(11, 14, 17, 0.18);
+  transform: translateX(-101%);
+  transition: transform 0.42s var(--ease-expo-out);
+  z-index: -1;
+}
+.v2-cta-wipe:hover::before,
+.v2-cta-wipe:focus-visible::before {
+  transform: translateX(0);
+}
+
+.v2-cta-wipe-dark::before {
+  background: var(--brand-primary);
 }
 
 .v2-hairline {
@@ -11,28 +34,65 @@
   position: relative;
 }
 .v2-plate-bracket::before,
-.v2-plate-bracket::after {
+.v2-plate-bracket::after,
+.v2-plate-bracket-inner::before,
+.v2-plate-bracket-inner::after {
   content: "";
   position: absolute;
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
   border-color: var(--brand-on-surface);
   border-style: solid;
   pointer-events: none;
+  opacity: 0.72;
 }
 .v2-plate-bracket::before {
   top: 0;
   left: 0;
-  border-width: 1px 0 0 1px;
+  border-width: 1.5px 0 0 1.5px;
 }
 .v2-plate-bracket::after {
   bottom: 0;
   right: 0;
-  border-width: 0 1px 1px 0;
+  border-width: 0 1.5px 1.5px 0;
+}
+.v2-plate-bracket-inner::before {
+  top: 0;
+  right: 0;
+  border-width: 1.5px 1.5px 0 0;
+}
+.v2-plate-bracket-inner::after {
+  bottom: 0;
+  left: 0;
+  border-width: 0 0 1.5px 1.5px;
+}
+
+@keyframes v2-scroll-pulse {
+  0%, 100% {
+    transform: scaleY(0.45);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 0.95;
+  }
+}
+
+.v2-scroll-line {
+  transform-origin: top center;
+  animation: v2-scroll-pulse 2.2s var(--ease-expo-out) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .v2-motion-after-hydration[data-animate="1"] {
     transform: none !important;
+  }
+  .v2-scroll-line {
+    animation: none;
+    opacity: 0.65;
+    transform: none;
+  }
+  .v2-cta-wipe::before {
+    transition: none;
   }
 }

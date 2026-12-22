@@ -33,13 +33,17 @@ function NavTextLink({
   return (
     <Link
       href={href}
-      className="group relative py-1 text-[0.72rem] font-medium uppercase tracking-[0.16em] text-white/88 transition-colors hover:text-white"
+      aria-current={active ? "page" : undefined}
+      className={cn(
+        "group relative whitespace-nowrap py-1.5 font-mono text-[0.68rem] font-medium uppercase tracking-[0.16em] transition-colors",
+        active ? "text-white" : "text-white/75 hover:text-white",
+      )}
     >
       {label}
       <span
         className={cn(
-          "absolute -bottom-2 left-1/2 h-1 w-1 -translate-x-1/2 bg-primary transition-opacity",
-          active ? "opacity-100" : "opacity-0 group-hover:opacity-70",
+          "absolute -bottom-[3px] left-1/2 h-[3px] w-[3px] -translate-x-1/2 bg-primary transition-opacity duration-200",
+          active ? "opacity-100" : "opacity-0 group-hover:opacity-65",
         )}
         aria-hidden
       />
@@ -64,110 +68,161 @@ export function EditorialNavbar() {
   }, [menuOpen]);
 
   useEffect(() => {
-    const onScroll = () => setElevated(window.scrollY > 12);
+    if (!menuOpen) {
+      return;
+    }
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [menuOpen]);
+
+  useEffect(() => {
+    const onScroll = () => setElevated(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
-    <>
-      <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-4 sm:px-5 md:pt-5">
-        <div
-          className={cn(
-            "pointer-events-auto relative mx-auto grid h-[3.25rem] max-w-[min(100%,56rem)] grid-cols-[1fr_auto_1fr] items-center gap-2 rounded-2xl border border-white/10 bg-secondary/88 px-3 shadow-[0_8px_32px_rgba(0,0,0,0.35)] backdrop-blur-xl transition-[box-shadow,background-color,border-color] duration-300 sm:h-14 sm:px-4 md:max-w-4xl lg:max-w-5xl",
-            elevated && "border-white/14 bg-secondary/94 shadow-[0_12px_40px_rgba(0,0,0,0.45)]",
-            menuOpen && "rounded-b-none border-b-transparent",
-          )}
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 md:pt-4">
+      <div
+        className={cn(
+          "pointer-events-auto relative mx-auto flex h-[3.25rem] max-w-[min(100%,72rem)] items-center justify-between border border-white/[0.12] bg-secondary/[0.84] px-3 shadow-[0_10px_34px_rgba(0,0,0,0.28)] backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-300 sm:h-[3.5rem] sm:px-4 md:grid md:grid-cols-[1fr_auto_1fr] md:gap-4 md:pl-6 md:pr-2.5",
+          elevated && "border-white/[0.16] bg-secondary/[0.94] shadow-[0_14px_40px_rgba(0,0,0,0.42)]",
+          menuOpen ? "rounded-t-xl rounded-b-none border-b-transparent" : "rounded-xl",
+        )}
+      >
+        <nav
+          className="hidden items-center justify-start gap-7 md:flex lg:gap-10"
+          aria-label="Primary left"
         >
-          <nav
-            className="hidden items-center justify-end gap-6 md:flex md:gap-8 lg:gap-9"
-            aria-label="Primary left"
-          >
-            {editorialNavLeft.map((link) => (
+          {editorialNavLeft.map((link) => (
+            <NavTextLink key={link.href} {...link} pathname={pathname} />
+          ))}
+        </nav>
+
+        <Link
+          href="/"
+          aria-label="Stamped home"
+          className="flex shrink-0 items-center justify-center gap-2.5 md:justify-self-center"
+        >
+          <Image
+            src="/LogoOrange.png"
+            alt=""
+            width={24}
+            height={24}
+            className="h-6 w-6 shrink-0"
+            priority
+          />
+          <span className="font-display text-[0.92rem] font-medium uppercase tracking-[0.22em] text-white sm:text-[0.95rem]">
+            {siteConfig.name}
+          </span>
+        </Link>
+
+        <div className="flex items-center justify-end gap-3 md:gap-6 lg:gap-8">
+          <nav className="hidden items-center gap-7 md:flex lg:gap-9" aria-label="Primary right">
+            {editorialNavRight.map((link) => (
               <NavTextLink key={link.href} {...link} pathname={pathname} />
             ))}
           </nav>
 
-          <Link href="/" aria-label="Stamped home" className="flex shrink-0 items-center justify-center gap-2.5">
-            <Image src="/LogoOrange.png" alt="" width={26} height={26} className="h-[1.625rem] w-[1.625rem]" priority />
-            <span className="font-display text-[0.9rem] font-medium tracking-[0.2em] text-white uppercase sm:text-[0.95rem]">
-              {siteConfig.name}
-            </span>
+          <Link
+            href={siteConfig.primaryCta.href}
+            className="v2-cta-rect v2-cta-wipe hidden h-9 shrink-0 items-center justify-center bg-primary px-4 font-mono text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-on-primary transition-[filter] hover:brightness-[1.03] sm:inline-flex md:h-10 md:px-5"
+          >
+            {siteConfig.primaryCta.label}
           </Link>
 
-          <div className="flex items-center justify-end gap-2 sm:gap-3 md:gap-5">
-            <nav className="hidden items-center gap-7 md:flex lg:gap-9" aria-label="Primary right">
-              {editorialNavRight.map((link) => (
-                <NavTextLink key={link.href} {...link} pathname={pathname} />
-              ))}
-            </nav>
-            <Link
-              href={siteConfig.primaryCta.href}
-              className="v2-cta-rect hidden h-9 items-center justify-center bg-primary px-3 font-mono text-[0.58rem] font-semibold uppercase tracking-[0.12em] text-on-primary transition-[filter,transform] hover:brightness-[1.05] sm:inline-flex md:h-10 md:px-5 md:text-[0.65rem] md:tracking-[0.14em]"
-            >
-              {siteConfig.primaryCta.label}
-            </Link>
-            <button
-              type="button"
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/15 text-white transition-colors hover:border-white/30 md:hidden"
-              aria-expanded={menuOpen}
-              aria-label="Toggle menu"
-              onClick={() => setMenuOpen((o) => !o)}
-            >
-              <span className="text-lg leading-none" aria-hidden>
-                {menuOpen ? "×" : "≡"}
-              </span>
-            </button>
-          </div>
+          <button
+            type="button"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center border border-white/[0.16] text-white transition-colors hover:border-white/40 md:hidden"
+            aria-expanded={menuOpen}
+            aria-controls="editorial-mobile-drawer"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            onClick={() => setMenuOpen((o) => !o)}
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden>
+              {menuOpen ? (
+                <path d="M3 3l10 10M13 3L3 13" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" />
+              ) : (
+                <path d="M2 4.5h12M2 8h12M2 11.5h12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" />
+              )}
+            </svg>
+          </button>
         </div>
+      </div>
 
-        {menuOpen ? (
-          <div className="pointer-events-auto mx-auto max-w-[min(100%,56rem)] overflow-hidden rounded-b-2xl border border-t-0 border-white/10 bg-secondary/96 shadow-[0_16px_48px_rgba(0,0,0,0.5)] backdrop-blur-xl md:max-w-4xl lg:max-w-5xl">
-            <div className="max-h-[min(70dvh,28rem)] overflow-y-auto px-4 py-4 pb-6">
-              {[...editorialNavLeft, ...editorialNavRight].map((link) => (
+      {menuOpen ? (
+        <div
+          id="editorial-mobile-drawer"
+          className="pointer-events-auto mx-auto max-w-[min(100%,72rem)] overflow-hidden rounded-b-xl border border-t-0 border-white/[0.12] bg-secondary/[0.97] shadow-[0_18px_48px_rgba(0,0,0,0.52)] backdrop-blur-xl md:hidden"
+        >
+          <div className="max-h-[min(76dvh,32rem)] overflow-y-auto px-5 py-4 pb-6">
+            {[...editorialNavLeft, ...editorialNavRight].map((link) => {
+              const active = isActive(link.href, pathname, "activePrefixes" in link ? link.activePrefixes : undefined);
+              return (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="block border-b border-white/10 py-3.5 font-mono text-xs uppercase tracking-[0.14em] text-white/90"
+                  className={cn(
+                    "flex items-center justify-between border-b border-white/10 py-3.5 font-mono text-xs uppercase tracking-[0.16em]",
+                    active ? "text-white" : "text-white/80",
+                  )}
                   onClick={() => setMenuOpen(false)}
                 >
-                  {link.label}
+                  <span>{link.label}</span>
+                  {active ? <span className="h-1.5 w-1.5 bg-primary" aria-hidden /> : null}
                 </Link>
-              ))}
-              <p className="pt-4 font-mono text-[0.6rem] uppercase tracking-[0.18em] text-white/45">Solutions</p>
-              {footerLinks.solutions.map((l) => (
-                <Link
-                  key={l.href}
-                  href={l.href}
-                  className="block py-2 text-sm text-white/65"
-                  onClick={() => setMenuOpen(false)}
-                >
-                  {l.label}
-                </Link>
-              ))}
-              <p className="pt-3 font-mono text-[0.6rem] uppercase tracking-[0.18em] text-white/45">Industries</p>
-              {footerLinks.industries.map((l) => (
-                <Link
-                  key={l.href}
-                  href={l.href}
-                  className="block py-2 text-sm text-white/65"
-                  onClick={() => setMenuOpen(false)}
-                >
-                  {l.label}
-                </Link>
-              ))}
-              <Link
-                href={siteConfig.primaryCta.href}
-                className="v2-cta-rect mt-5 flex h-11 items-center justify-center bg-primary font-mono text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-on-primary"
-                onClick={() => setMenuOpen(false)}
-              >
-                {siteConfig.primaryCta.label}
-              </Link>
+              );
+            })}
+
+            <div className="mt-5 grid grid-cols-2 gap-6">
+              <div>
+                <p className="font-mono text-[0.6rem] uppercase tracking-[0.18em] text-white/45">Solutions</p>
+                <div className="mt-2 space-y-1.5">
+                  {footerLinks.solutions.slice(0, 4).map((l) => (
+                    <Link
+                      key={l.href}
+                      href={l.href}
+                      className="block py-1 text-sm text-white/70 hover:text-white"
+                      onClick={() => setMenuOpen(false)}
+                    >
+                      {l.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <p className="font-mono text-[0.6rem] uppercase tracking-[0.18em] text-white/45">Industries</p>
+                <div className="mt-2 space-y-1.5">
+                  {footerLinks.industries.slice(0, 5).map((l) => (
+                    <Link
+                      key={l.href}
+                      href={l.href}
+                      className="block py-1 text-sm text-white/70 hover:text-white"
+                      onClick={() => setMenuOpen(false)}
+                    >
+                      {l.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
             </div>
+
+            <Link
+              href={siteConfig.primaryCta.href}
+              className="v2-cta-rect mt-6 flex h-11 items-center justify-center bg-primary font-mono text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-on-primary"
+              onClick={() => setMenuOpen(false)}
+            >
+              {siteConfig.primaryCta.label}
+            </Link>
           </div>
-        ) : null}
-      </header>
-    </>
+        </div>
+      ) : null}
+    </header>
   );
 }

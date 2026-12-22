@@ -501,7 +501,7 @@ export function DataStageVisual() {
       start={startData}
     >
       <svg viewBox="0 0 720 450" xmlns="http://www.w3.org/2000/svg">
-        <rect width="720" height="450" fill="#4A634D" />
+        <rect width="720" height="450" fill="#0B0E11" />
         <g className="src-chip is-on" data-src="0">
           <rect className="chip" x="28" y="24" width="132" height="44" rx="6" />
           <text className="lbl" x="42" y="42">Machines</text>
@@ -606,7 +606,7 @@ export function AnalysisStageVisual() {
       start={startAnalysis}
     >
       <svg viewBox="0 0 720 450" xmlns="http://www.w3.org/2000/svg">
-        <rect width="720" height="450" fill="#EEF981" />
+        <rect width="720" height="450" fill="#F6F6F7" />
         <g>
           <rect className="chip" x="28" y="24" width="148" height="44" rx="6" />
           <text className="lbl" x="42" y="42">Compare</text>
@@ -697,7 +697,7 @@ export function PrescriptionsStageVisual() {
       start={startPrescriptions}
     >
       <svg viewBox="0 0 720 450" xmlns="http://www.w3.org/2000/svg">
-        <rect width="720" height="450" fill="#E35F3F" />
+        <rect width="720" height="450" fill="#F75440" />
         <g>
           <rect className="chip" x="28" y="24" width="132" height="44" rx="6" />
           <circle className="live-dot" cx="44" cy="38" r="3.2" />
@@ -828,7 +828,7 @@ export function DecisionsStageVisual() {
       start={startDecisions}
     >
       <svg viewBox="0 0 720 450" xmlns="http://www.w3.org/2000/svg">
-        <rect width="720" height="450" fill="#761438" />
+        <rect width="720" height="450" fill="#1E252D" />
         <g>
           <rect className="chip" x="28" y="24" width="148" height="44" rx="6" />
           <text className="lbl" x="42" y="42">Operator</text>

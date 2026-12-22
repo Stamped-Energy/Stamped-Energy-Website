@@ -18,16 +18,20 @@ export function FooterSkyline() {
       if (!isReady || prefersReducedMotion || !imgRef.current || !wrapRef.current) {
         return;
       }
-      gsap.to(imgRef.current, {
-        yPercent: 6,
-        ease: "none",
-        scrollTrigger: {
-          trigger: wrapRef.current,
-          start: "top bottom",
-          end: "bottom bottom",
-          scrub: 0.5,
+      gsap.fromTo(
+        imgRef.current,
+        { yPercent: 7 },
+        {
+          yPercent: 0,
+          ease: "none",
+          scrollTrigger: {
+            trigger: wrapRef.current,
+            start: "top bottom",
+            end: "bottom bottom",
+            scrub: 0.45,
+          },
         },
-      });
+      );
     },
     { scope: wrapRef, dependencies: [isReady, prefersReducedMotion] },
   );
@@ -35,26 +39,22 @@ export function FooterSkyline() {
   return (
     <div
       ref={wrapRef}
-      className="pointer-events-none absolute inset-x-0 bottom-0 h-[min(52vh,420px)] overflow-hidden"
+      className="pointer-events-none relative mt-8 w-full overflow-hidden bg-secondary sm:mt-10"
       aria-hidden
     >
       <div
-        className="absolute inset-0 bg-gradient-to-b from-secondary via-secondary/40 to-transparent"
-        style={{ zIndex: 1 }}
-      />
-      <div ref={imgRef} className="absolute inset-x-0 bottom-0 h-[115%] will-change-transform" style={{ zIndex: 0 }}>
+        ref={imgRef}
+        className="relative mx-auto aspect-[1280/395] w-full max-w-[1680px] will-change-transform"
+      >
         <Image
           src={SKYLINE_SRC}
           alt=""
           fill
           sizes="100vw"
-          className="object-cover object-bottom grayscale contrast-[1.12] brightness-[0.55]"
+          className="object-contain object-bottom opacity-[0.88]"
         />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-secondary to-transparent" />
       </div>
-      <div
-        className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-secondary to-transparent"
-        style={{ zIndex: 2 }}
-      />
     </div>
   );
 }

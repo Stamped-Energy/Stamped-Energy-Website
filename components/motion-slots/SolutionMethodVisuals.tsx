@@ -108,7 +108,7 @@ function ProcessMethodVisual() {
       start={startProcess}
     >
       <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg">
-        <rect width="640" height="400" fill="#4A634D" />
+        <rect width="640" height="400" fill="#0B0E11" />
         <Panel label="Line 2 · heater aim" />
         <rect className="sm-band" x="36" y="150" width="348" height="60" />
         <text className="lbl lbl-hi" x="36" y="142">
@@ -197,7 +197,7 @@ function QualityMethodVisual() {
       start={startQuality}
     >
       <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg">
-        <rect width="640" height="400" fill="#EEF981" />
+        <rect width="640" height="400" fill="#F6F6F7" />
         <Panel label="Lots · process record" />
         {LOTS.map((lot, i) => (
           <g key={lot} {...(i === RISKY ? { "data-risky": "" } : {})}>
@@ -311,7 +311,7 @@ function PlanningMethodVisual() {
       start={startPlanning}
     >
       <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg">
-        <rect width="640" height="400" fill="#E35F3F" />
+        <rect width="640" height="400" fill="#F75440" />
         <Panel label="Today's plan" />
         {rows.map((row, i) => (
           <g key={row}>
@@ -436,7 +436,7 @@ function MaintenanceMethodVisual() {
       start={startMaintenance}
     >
       <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg">
-        <rect width="640" height="400" fill="#761438" />
+        <rect width="640" height="400" fill="#1E252D" />
         <Panel label="Gas per kg · same recipe" />
         <line className="base-line" x1="36" y1="132" x2="384" y2="132" />
         <text className="lbl" x="36" y="152">

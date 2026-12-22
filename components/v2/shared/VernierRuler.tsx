@@ -10,7 +10,7 @@ export function VernierRuler({ className }: { className?: string }) {
         alt=""
         width={1200}
         height={32}
-        className="h-6 w-full max-w-none object-cover object-left opacity-80"
+        className="block h-8 w-full max-w-none object-cover object-left opacity-80"
       />
     </div>
   );

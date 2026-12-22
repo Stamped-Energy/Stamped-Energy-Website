@@ -103,7 +103,7 @@ function ConnectVisual() {
       start={startConnect}
     >
       <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg">
-        <rect width="640" height="400" fill="#4A634D" />
+        <rect width="640" height="400" fill="#0B0E11" />
         <rect className="chip" x="20" y="20" width="360" height="360" rx="8" />
         <text className="lbl" x="36" y="48">
           Your systems · as recorded
@@ -185,7 +185,7 @@ function TimelineVisual() {
       start={startTimeline}
     >
       <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg">
-        <rect width="640" height="400" fill="#EEF981" />
+        <rect width="640" height="400" fill="#F6F6F7" />
         <rect className="chip" x="20" y="20" width="360" height="360" rx="8" />
         <text className="lbl" x="36" y="48">
           One timeline · whole plant
@@ -289,7 +289,7 @@ function RankVisual() {
       start={startRank}
     >
       <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg">
-        <rect width="640" height="400" fill="#E35F3F" />
+        <rect width="640" height="400" fill="#F75440" />
         <rect className="chip" x="20" y="20" width="360" height="360" rx="8" />
         <text className="lbl" x="36" y="48">
           Losses found · Line 2
@@ -361,7 +361,7 @@ function FollowVisual() {
       start={startFollow}
     >
       <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg">
-        <rect width="640" height="400" fill="#761438" />
+        <rect width="640" height="400" fill="#1E252D" />
         <rect className="chip" x="20" y="20" width="360" height="360" rx="8" />
         <text className="lbl" x="36" y="48">
           Action · keep heater warm

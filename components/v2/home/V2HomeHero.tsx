@@ -13,23 +13,45 @@ const { hero } = v2HomeContent;
 export function V2HomeHero() {
   const rootRef = useRef<HTMLElement>(null);
   const mediaRef = useRef<HTMLDivElement>(null);
+  const copyRef = useRef<HTMLDivElement>(null);
   const { isReady, prefersReducedMotion } = useMotion();
 
   useGSAP(
     () => {
-      if (!isReady || prefersReducedMotion || !mediaRef.current) {
+      if (!isReady || prefersReducedMotion) {
         return;
       }
-      gsap.to(mediaRef.current, {
-        yPercent: 12,
-        ease: "none",
-        scrollTrigger: {
-          trigger: rootRef.current,
-          start: "top top",
-          end: "bottom top",
-          scrub: 0.35,
-        },
-      });
+      if (copyRef.current) {
+        const items = copyRef.current.querySelectorAll("[data-hero-rise]");
+        gsap.fromTo(
+          items,
+          { y: 18 },
+          {
+            y: 0,
+            duration: 0.78,
+            stagger: 0.08,
+            ease: "expo.out",
+            clearProps: "transform",
+          },
+        );
+      }
+      if (mediaRef.current && rootRef.current) {
+        gsap.fromTo(
+          mediaRef.current,
+          { yPercent: 0, scale: 1.03 },
+          {
+            yPercent: 11,
+            scale: 1.08,
+            ease: "none",
+            scrollTrigger: {
+              trigger: rootRef.current,
+              start: "top top",
+              end: "bottom top",
+              scrub: 0.35,
+            },
+          },
+        );
+      }
     },
     { scope: rootRef, dependencies: [isReady, prefersReducedMotion] },
   );
@@ -50,36 +72,63 @@ export function V2HomeHero() {
           sizes="100vw"
         />
         <div
-          className="absolute inset-0 bg-gradient-to-t from-secondary via-secondary/55 to-secondary/20"
+          className="absolute inset-0 bg-gradient-to-t from-secondary via-secondary/58 to-secondary/28"
+          aria-hidden
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-r from-secondary/72 via-secondary/24 to-transparent"
           aria-hidden
         />
       </div>
 
-      <div className="relative mx-auto flex min-h-[100svh] max-w-[1400px] flex-col justify-end px-4 pb-16 pt-28 sm:px-6 lg:px-8 lg:pb-20">
-        <h1 className="hero-headline max-w-[16ch] font-display text-[clamp(2.25rem,5.5vw,4.75rem)] font-medium leading-[1.02] tracking-[-0.035em]">
-          {hero.headline}
-        </h1>
-        <p className="value-proposition mt-6 max-w-xl text-base leading-relaxed text-white/85 md:text-lg">
-          {hero.valueProposition}
-        </p>
-        <div className="mt-10 flex flex-wrap items-center gap-4">
+      <div
+        ref={copyRef}
+        className="relative mx-auto flex min-h-[100svh] max-w-[1400px] flex-col justify-end px-4 pb-16 pt-28 sm:px-6 lg:px-8 lg:pb-20"
+      >
+        <div className="overflow-hidden">
+          <h1
+            data-hero-rise
+            className="hero-headline max-w-[19ch] text-balance font-display text-[clamp(2.3rem,5vw,4.5rem)] font-medium leading-[1.03] tracking-[-0.032em]"
+          >
+            {hero.headline}
+          </h1>
+        </div>
+        <div className="overflow-hidden">
+          <p
+            data-hero-rise
+            className="value-proposition mt-6 max-w-[52ch] text-base leading-relaxed text-white/85 md:text-lg"
+          >
+            {hero.valueProposition}
+          </p>
+        </div>
+        <div data-hero-rise className="mt-9 flex flex-wrap items-center gap-6">
           <Link
             href={hero.primaryCta.href}
-            className="v2-cta-rect inline-flex h-12 items-center bg-primary px-6 text-sm font-semibold uppercase tracking-[0.1em] text-on-primary"
+            className="v2-cta-rect v2-cta-wipe inline-flex h-12 items-center bg-primary px-6 font-mono text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-on-primary transition-[filter] hover:brightness-[1.04]"
           >
             {hero.primaryCta.label}
           </Link>
           <Link
             href={hero.secondaryCta.href}
-            className="text-sm font-medium uppercase tracking-[0.14em] text-white/85 underline-offset-4 hover:underline"
+            className="group inline-flex items-center gap-2 font-mono text-[0.72rem] font-medium uppercase tracking-[0.16em] text-white/82 transition-colors hover:text-white"
           >
-            {hero.secondaryCta.label}
+            <span className="border-b border-white/30 pb-0.5 transition-colors group-hover:border-primary">
+              {hero.secondaryCta.label}
+            </span>
+            <span className="transition-transform group-hover:translate-x-0.5" aria-hidden>
+              →
+            </span>
           </Link>
         </div>
-        <p className="pointer-events-none absolute bottom-8 right-4 hidden font-mono text-[0.65rem] uppercase tracking-[0.22em] text-white/70 sm:right-6 lg:right-8 md:block">
-          {hero.scrollLabel}
-          <span className="ml-3 inline-block h-8 w-px bg-white/50 align-middle" aria-hidden />
-        </p>
+        <div
+          className="pointer-events-none absolute bottom-8 right-4 hidden items-center gap-3 font-mono text-[0.62rem] uppercase tracking-[0.22em] text-white/65 sm:right-6 md:flex lg:right-8"
+          aria-hidden
+        >
+          <span>{hero.scrollLabel}</span>
+          <span className="relative h-9 w-px overflow-hidden bg-white/18">
+            <span className="v2-scroll-line absolute inset-x-0 top-0 h-full bg-white/85" />
+          </span>
+        </div>
       </div>
     </section>
   );

@@ -14,23 +14,24 @@
 }
 
 .hiw-forest {
-  color: #fbfcf9;
-  background: #4a634d;
+  color: #FFFFFF;
+  background: #0B0E11;
 }
 
 .hiw-acid {
-  color: #2f3218;
-  background: #eef981;
+  color: #0B0E11;
+  background: #F6F6F7;
+  box-shadow: inset 0 0 0 1px #E5E7EB;
 }
 
 .hiw-ember {
-  color: #fbfcf9;
-  background: #e35f3f;
+  color: #FFFFFF;
+  background: #F75440;
 }
 
 .hiw-wine {
-  color: #fbfcf9;
-  background: #761438;
+  color: #FFFFFF;
+  background: #1E252D;
 }
 
 .hiw-slot .chip,
@@ -122,15 +123,15 @@
 }
 
 .hiw-forest .pill-ink {
-  fill: #4a634d;
+  fill: #0B0E11;
 }
 
 .hiw-ember .pill-ink {
-  fill: #e35f3f;
+  fill: #F75440;
 }
 
 .hiw-wine .pill-ink {
-  fill: #761438;
+  fill: #1E252D;
 }
 
 .hiw-slot .btn {
@@ -140,16 +141,16 @@
 }
 
 .hiw-slot .is-hot .btn {
-  fill: #fbfcf9;
+  fill: #FFFFFF;
 }
 
 .hiw-wine .is-hot .val {
-  fill: #761438;
+  fill: #1E252D;
 }
 
 .hiw-slot .cursor-arrow {
-  fill: #fbfcf9;
-  stroke: #761438;
+  fill: #FFFFFF;
+  stroke: #1E252D;
   stroke-width: 1.2;
   stroke-linejoin: round;
   transform-box: fill-box;

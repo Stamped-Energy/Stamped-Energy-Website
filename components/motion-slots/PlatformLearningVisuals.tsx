@@ -72,7 +72,7 @@ export function ImproveLoopVisual() {
       start={startImprove}
     >
       <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg">
-        <rect width="640" height="400" fill="#4A634D" />
+        <rect width="640" height="400" fill="#0B0E11" />
         <rect className="chip" x="20" y="20" width="380" height="170" rx="8" />
         <text className="lbl" x="36" y="44">
           Last week&apos;s decisions
@@ -172,7 +172,7 @@ export function AskPlantVisual() {
       start={startAsk}
     >
       <svg viewBox="0 0 720 450" xmlns="http://www.w3.org/2000/svg">
-        <rect width="720" height="450" fill="#EEF981" />
+        <rect width="720" height="450" fill="#F6F6F7" />
         <g>
           <rect className="rx" x="228" y="28" width="464" height="56" rx="8" />
           <text className="val" x="248" y="62" {...BOLD} fontSize="18">
