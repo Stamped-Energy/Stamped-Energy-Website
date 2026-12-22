@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useLayoutEffect, useRef } from "react";
+import { useRef } from "react";
 
 import { ArticleAuthorCard } from "@/components/blog/ArticleAuthorCard";
 import { BlogRelatedArticles } from "@/components/blog/BlogRelatedArticles";
@@ -13,7 +13,7 @@ import type { BlogPostDTO, BlogPostListItem } from "@/lib/blog/posts";
 import { formatBlogDate } from "@/lib/blog/utils";
 import { scrollTriggerDefaults } from "@/lib/motion/config";
 import { gsap, useGSAP } from "@/lib/motion/gsap";
-import { DARK_HERO_BODY_ATTR } from "@/lib/layout/nav-theme";
+import { VernierRuler } from "@/components/v2/shared/VernierRuler";
 import { cn } from "@/lib/utils";
 
 type BlogArticleViewProps = {
@@ -31,18 +31,6 @@ export function BlogArticleView({ post, related }: BlogArticleViewProps) {
   const hasCover = Boolean(post.coverImage);
   const { isReady, prefersReducedMotion } = useMotion();
 
-  useLayoutEffect(() => {
-    if (!hasCover) {
-      return;
-    }
-
-    document.body.setAttribute(DARK_HERO_BODY_ATTR, "");
-
-    return () => {
-      document.body.removeAttribute(DARK_HERO_BODY_ATTR);
-    };
-  }, [hasCover]);
-
   useGSAP(
     () => {
       if (!isReady || prefersReducedMotion) {
@@ -57,7 +45,7 @@ export function BlogArticleView({ post, related }: BlogArticleViewProps) {
         ease: "power2.out",
       });
     },
-    { scope: heroRef, dependencies: [isReady, prefersReducedMotion, hasCover] },
+    { scope: heroRef, dependencies: [isReady, prefersReducedMotion] },
   );
 
   useGSAP(
@@ -82,57 +70,24 @@ export function BlogArticleView({ post, related }: BlogArticleViewProps) {
     <>
       <section
         ref={heroRef}
-        className={cn(
-          "page-hero relative overflow-hidden",
-          hasCover
-            ? "min-h-[22rem] bg-secondary md:min-h-0"
-            : "border-b border-outline-variant/40 bg-surface",
-        )}
+        className="border-b border-outline-variant bg-white pt-24 md:pt-28"
       >
-        {hasCover ? (
-          <div className="absolute inset-0" aria-hidden="true">
-            <ContentImage
-              src={post.coverImage!}
-              alt={post.title}
-              fill
-              priority
-              className="object-cover object-[center_35%] md:object-[center_40%]"
-              sizes="100vw"
-            />
-            <div className="absolute inset-0 bg-secondary/70" />
-          </div>
-        ) : null}
-
-        <Container className="relative z-10 flex min-h-[inherit] flex-col justify-end md:block">
+        <VernierRuler className="px-4 pb-2" />
+        <Container className="pb-10 md:pb-14">
           <div className="max-w-3xl">
             <Link
               data-blog-hero
               href="/case-studies"
-              className={cn(
-                "inline-flex min-h-11 items-center py-1 text-xs font-semibold uppercase tracking-[0.12em] transition-colors",
-                hasCover
-                  ? "text-inverse-primary hover:text-on-secondary"
-                  : "text-on-surface-variant hover:text-primary",
-              )}
+              className="inline-flex min-h-11 items-center py-1 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-on-surface-variant transition-colors hover:text-primary"
             >
-              ← All notes from the plant floor
+              ← Field notes
             </Link>
 
             <div
               data-blog-hero
-              className={cn(
-                "mt-4 flex flex-col gap-2.5 sm:mt-6 sm:flex-row sm:flex-wrap sm:items-center sm:gap-2",
-                hasCover ? "text-on-secondary/85" : "text-on-surface-variant",
-              )}
+              className="mt-4 flex flex-col gap-2.5 text-on-surface-variant sm:mt-6 sm:flex-row sm:flex-wrap sm:items-center sm:gap-2"
             >
-              <span
-                className={cn(
-                  "w-fit rounded-full px-2.5 py-1 text-xs font-semibold uppercase tracking-wide",
-                  hasCover
-                    ? "border border-on-secondary/25 bg-on-secondary/10 text-on-secondary"
-                    : "bg-secondary-container text-on-secondary-container",
-                )}
-              >
+              <span className="w-fit border border-outline-variant px-2.5 py-1 font-mono text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-on-surface">
                 {post.categoryLabel}
               </span>
               <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs">
@@ -151,22 +106,14 @@ export function BlogArticleView({ post, related }: BlogArticleViewProps) {
 
             <h1
               data-blog-hero
-              className={cn(
-                "mt-4 font-display text-[1.75rem] font-extrabold leading-[1.14] tracking-[-0.02em] sm:mt-5 sm:text-[clamp(2rem,5vw,2.75rem)] sm:leading-[1.12]",
-                hasCover ? "max-w-2xl text-on-secondary" : "max-w-4xl text-on-surface",
-              )}
+              className="mt-4 max-w-4xl font-display text-[clamp(1.75rem,4vw,2.75rem)] font-medium leading-[1.08] tracking-[-0.03em] text-on-surface sm:mt-5"
             >
               {post.title}
             </h1>
 
             <p
               data-blog-hero
-              className={cn(
-                "mt-4 text-base leading-7 sm:mt-5 md:text-lg md:leading-8",
-                hasCover
-                  ? "max-w-2xl text-on-secondary/85"
-                  : "max-w-3xl text-on-surface-variant",
-              )}
+              className="mt-4 max-w-3xl text-base leading-7 text-on-surface-variant sm:mt-5 md:text-lg md:leading-8"
             >
               {post.excerpt}
             </p>
@@ -176,16 +123,24 @@ export function BlogArticleView({ post, related }: BlogArticleViewProps) {
                 {post.tags.map((tag) => (
                   <span
                     key={tag}
-                    className={cn(
-                      "rounded-full px-2.5 py-1 text-[11px] font-medium uppercase tracking-wide",
-                      hasCover
-                        ? "border border-on-secondary/25 bg-on-secondary/10 text-on-secondary/90"
-                        : "border border-outline-variant/60 text-on-surface-variant",
-                    )}
+                    className="border border-outline-variant px-2.5 py-1 font-mono text-[0.6rem] uppercase tracking-[0.1em] text-on-surface-variant"
                   >
                     {tag}
                   </span>
                 ))}
+              </div>
+            ) : null}
+
+            {hasCover ? (
+              <div data-blog-hero className="relative mt-8 aspect-[16/9] w-full max-w-4xl overflow-hidden bg-surface-low">
+                <ContentImage
+                  src={post.coverImage!}
+                  alt={post.title}
+                  fill
+                  priority
+                  className="object-cover object-center"
+                  sizes="(min-width: 1024px) 896px, 100vw"
+                />
               </div>
             ) : null}
           </div>
@@ -206,7 +161,7 @@ export function BlogArticleView({ post, related }: BlogArticleViewProps) {
 
             <aside
               data-blog-article
-              className="space-y-5 lg:sticky lg:top-28 lg:self-start lg:space-y-6"
+              className="space-y-5 lg:sticky lg:top-36 lg:self-start lg:space-y-6"
             >
               <ArticleAuthorCard author={post.author} />
 
