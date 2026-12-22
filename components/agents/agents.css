@@ -5,20 +5,21 @@
 .agent-card-maintenance { color: #FFFFFF; background: #1E252D; }
 
 .agent-card-inner {
-  border: 1px solid currentColor;
-  border-color: color-mix(in srgb, currentColor 55%, transparent);
-  background: color-mix(in srgb, currentColor 6%, transparent);
+  border: none;
+  background: transparent;
 }
 
-.agent-card-rule { border-color: color-mix(in srgb, currentColor 28%, transparent); }
-.agent-card-muted { color: color-mix(in srgb, currentColor 72%, transparent); }
+.agent-card-rule { border-color: color-mix(in srgb, currentColor 16%, transparent); }
+.agent-card-muted { color: color-mix(in srgb, currentColor 66%, transparent); }
 
 .agent-card-btn {
-  border: 1px solid color-mix(in srgb, currentColor 55%, transparent);
+  border: 1px solid color-mix(in srgb, currentColor 26%, transparent);
+  color: color-mix(in srgb, currentColor 88%, transparent);
 }
 .agent-card-btn-primary {
-  background: color-mix(in srgb, currentColor 18%, transparent);
-  border-color: currentColor;
+  background: #F75440;
+  border-color: #F75440;
+  color: #FFFFFF;
 }
 
 .agent-tab-progress {

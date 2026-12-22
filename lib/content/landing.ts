@@ -151,10 +151,10 @@ export const landingContent = {
       {
         id: "execution",
         step: 3,
-        label: "Autonomous execution",
-        title: "Proven changes, run on their own.",
+        label: "Approved execution",
+        title: "Proven changes stay inside limits.",
         description:
-          "Once a change to a process setting has already worked on your line, Stamped can apply it on its own, always inside limits set beforehand.",
+          "Your team approves each change, and the ones that prove themselves keep running inside your limits.",
       },
     ],
     /** Labels inside the pipeline visual. No numbers by design. */

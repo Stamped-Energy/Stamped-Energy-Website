@@ -76,7 +76,7 @@ const areas: SolutionArea[] = [
         },
         {
           title: "Keep on",
-          text: "Once it has proved itself, Stamped applies it from then on, and it becomes part of how that line runs.",
+          text: "Your team approves each change, and the ones that prove themselves keep running inside your limits.",
         },
       ],
     },
@@ -119,7 +119,7 @@ const areas: SolutionArea[] = [
       },
       {
         id: "decides",
-        question: "Does Stamped change settings on the line by itself?",
+        question: "How are setting changes approved on the line?",
         answer:
           "Yes, once your engineer has approved that kind of change, and only inside limits set beforehand. Your plant head sets the limits, every change is logged, and loads that must stay on stay with you.",
       },
@@ -196,9 +196,9 @@ const areas: SolutionArea[] = [
       },
       {
         id: "correct",
-        question: "Can Stamped correct a batch on its own?",
+        question: "How does Stamped apply a correction during a batch?",
         answer:
-          "Where a process setting is the cause, yes, inside limits set beforehand. Holding and releasing lots stays with your quality team.",
+          "Your team approves each change, and the ones that prove themselves keep running inside your limits. Holding and releasing lots stays with your quality team.",
       },
       {
         id: "audit",

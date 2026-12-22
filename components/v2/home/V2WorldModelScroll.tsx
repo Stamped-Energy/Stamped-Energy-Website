@@ -13,19 +13,19 @@ const STAGES = [
     id: "sense",
     num: "01",
     label: "Sense",
-    heading: "Read what your plant already logs",
+    heading: "One live picture from existing records",
     line:
       "Stamped connects to the records your plant already keeps, from controller and SCADA exports to energy meters, lab sheets and paper registers, to build one live picture of the floor.",
     image: "/images/stock/kw-volt-amp-meters.jpg",
     alt: "Industrial kilowatt, voltage and ampere analog panel meters",
     caption: "Energy meters, PLC logs, lab records",
-    note: "Read-only ingestion",
+    note: "Existing plant records",
   },
   {
     id: "model",
     num: "02",
     label: "Model",
-    heading: "Link machines, recipes and shifts",
+    heading: "Physics calibrated on your own runs",
     line:
       "Those records become a world model of your plant, built on the physics of each process and calibrated on your own runs so it starts from the plant you actually run today.",
     image: "/industries/plant/steel/melt.jpg",
@@ -37,7 +37,7 @@ const STAGES = [
     id: "simulate",
     num: "03",
     label: "Simulate",
-    heading: "Test inside your safety limits",
+    heading: "Candidate changes tested offline first",
     line:
       "Specialised agents work on top of that model to find where good parts, uptime or energy are lost, testing candidate changes on the model first to see how they ripple across the line.",
     image: "/images/stock/hot-metal-worker.jpg",
@@ -49,7 +49,7 @@ const STAGES = [
     id: "verify",
     num: "04",
     label: "Verify",
-    heading: "Your team approves every run",
+    heading: "Evidence attached, team approved",
     line:
       "Every recommendation comes with the plant records behind it. Your team approves each change, and the gain is measured against matched batches in your own numbers.",
     image: "/images/stock/caliper-inspection.jpg",

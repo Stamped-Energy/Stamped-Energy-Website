@@ -115,8 +115,8 @@ export function ScrollDriftCard({
   yTo = 0,
   scaleFrom = 1,
   scaleTo = 1,
-  start = "top 94%",
-  end = "top 46%",
+  start = "top 96%",
+  end = "top 74%",
 }: {
   children: ReactNode;
   className?: string;

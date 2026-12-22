@@ -1,16 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import { BlogPostCard } from "@/components/blog/BlogPostCard";
-import { useMotion } from "@/components/motion/MotionProvider";
-import { Button } from "@/components/ui/Button";
-import { Container } from "@/components/ui/Container";
 import { BLOG_CATEGORIES } from "@/lib/blog/constants";
 import type { BlogPostListItem } from "@/lib/blog/posts";
-import { scrollTriggerDefaults } from "@/lib/motion/config";
-import { gsap, useGSAP } from "@/lib/motion/gsap";
 import { cn } from "@/lib/utils";
 
 type BlogCatalogProps = {
@@ -44,7 +40,6 @@ export function BlogCatalog({
 }: BlogCatalogProps) {
   const searchParams = useSearchParams();
   const urlSearch = searchParams.get("search")?.trim() ?? "";
-  const sectionRef = useRef<HTMLElement>(null);
   const [posts, setPosts] = useState(initialPosts);
   const [activeCategory, setActiveCategory] = useState("all");
   const [search, setSearch] = useState(urlSearch);
@@ -52,8 +47,7 @@ export function BlogCatalog({
   const [hasMore, setHasMore] = useState(initialHasMore);
   const [isLoading, setIsLoading] = useState(false);
   const [fetchError, setFetchError] = useState<string | null>(null);
-  const hydratedSearchRef = useRef(false);
-  const { isReady, prefersReducedMotion } = useMotion();
+  const [hydratedSearch, setHydratedSearch] = useState(false);
 
   const fetchPosts = useCallback(
     async (options: { page: number; category: string; search: string; append: boolean }) => {
@@ -79,15 +73,14 @@ export function BlogCatalog({
         };
 
         if (!response.ok || !json.success || !json.data) {
-          setFetchError("Could not load articles. Please try again.");
-          return;
+          throw new Error("Could not load articles right now.");
         }
 
-        setPosts((current) =>
-          options.append ? [...current, ...json.data!.posts] : json.data!.posts,
-        );
+        setPosts((prev) => (options.append ? [...prev, ...json.data!.posts] : json.data!.posts));
         setHasMore(json.data.pagination.hasMore);
         setPage(json.data.pagination.page);
+      } catch {
+        setFetchError("Could not load articles right now.");
       } finally {
         setIsLoading(false);
       }
@@ -96,21 +89,13 @@ export function BlogCatalog({
   );
 
   useEffect(() => {
-    setSearch(urlSearch);
-  }, [urlSearch]);
-
-  useEffect(() => {
-    if (hydratedSearchRef.current || !urlSearch) {
+    if (hydratedSearch || !urlSearch) {
       return;
     }
-    hydratedSearchRef.current = true;
-    void fetchPosts({
-      page: 1,
-      category: "all",
-      search: urlSearch,
-      append: false,
-    });
-  }, [fetchPosts, urlSearch]);
+    setHydratedSearch(true);
+    setSearch(urlSearch);
+    void fetchPosts({ page: 1, category: "all", search: urlSearch, append: false });
+  }, [fetchPosts, hydratedSearch, urlSearch]);
 
   const handleCategoryChange = async (categoryId: string) => {
     setActiveCategory(categoryId);
@@ -122,51 +107,29 @@ export function BlogCatalog({
     await fetchPosts({ page: 1, category: activeCategory, search, append: false });
   };
 
-  useGSAP(
-    () => {
-      if (!isReady || prefersReducedMotion) {
-        return;
-      }
-
-      gsap.from("[data-blog-catalog-item]", {
-        autoAlpha: 0,
-        y: 22,
-        duration: 0.55,
-        stagger: 0.08,
-        ease: "power2.out",
-        scrollTrigger: { trigger: sectionRef.current, ...scrollTriggerDefaults },
-      });
-    },
-    { scope: sectionRef, dependencies: [isReady, prefersReducedMotion, posts.length, activeCategory] },
-  );
-
   const filterButtonClass = (isActive: boolean) =>
     cn(
-      "shrink-0 whitespace-nowrap rounded-full border px-4 py-2 font-mono text-[0.66rem] font-medium uppercase tracking-[0.12em] transition-colors",
+      "shrink-0 whitespace-nowrap rounded-full border px-4 py-2 font-mono text-[0.62rem] font-semibold uppercase tracking-[0.12em] transition-colors",
       isActive
-        ? "border-secondary bg-secondary text-on-secondary"
-        : "border-outline-variant/60 bg-surface-lowest text-on-surface-variant hover:border-outline-variant hover:text-on-surface",
+        ? "border-secondary bg-secondary text-white"
+        : "border-outline-variant bg-white text-on-surface-variant hover:border-on-surface/40 hover:text-on-surface",
     );
 
   return (
     <section
       id="blog-catalog"
-      ref={sectionRef}
-      className="scroll-mt-20 bg-surface-low py-8 md:section-y"
+      data-nav-theme="light"
+      className="scroll-mt-20 bg-[#F6F6F7] py-20 md:py-28"
     >
-      <Container>
-        <div data-blog-catalog>
-          <div className="border-b border-outline-variant/40 pb-5 md:pb-6">
-            <h2 className="text-lg font-bold text-on-surface md:text-xl">
+      <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div>
+            <h2 className="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-medium tracking-[-0.028em] text-on-surface">
               Browse by topic
             </h2>
           </div>
 
-          <form
-            onSubmit={handleSearch}
-            className="mt-5 flex gap-2 md:mt-6"
-            role="search"
-          >
+          <form onSubmit={handleSearch} className="flex w-full gap-2 md:w-auto md:min-w-[22rem]" role="search">
             <label htmlFor="blog-search" className="sr-only">
               Search articles
             </label>
@@ -175,74 +138,90 @@ export function BlogCatalog({
               type="search"
               value={search}
               onChange={(event) => setSearch(event.target.value)}
-              placeholder="Search articles..."
-              className="h-11 min-w-0 flex-1 rounded-full border border-outline-variant bg-surface-lowest px-4 text-sm text-on-surface outline-none placeholder:text-on-surface-variant/70 focus:border-primary sm:h-12"
+              placeholder="Search field notes..."
+              className="h-11 min-w-0 flex-1 rounded-full border border-outline-variant bg-white px-5 text-sm text-on-surface outline-none placeholder:text-on-surface-variant/65 focus:border-primary"
             />
-            <Button
+            <button
               type="submit"
-              variant="outline"
-              className="h-11 w-11 shrink-0 px-0 sm:h-12 sm:w-auto sm:px-5"
               disabled={isLoading}
               aria-label="Search articles"
+              className="v2-cta-pill inline-flex h-11 shrink-0 items-center justify-center rounded-full border border-outline-variant bg-white px-5 font-display text-[0.84rem] font-medium text-on-surface transition-colors hover:border-on-surface hover:bg-secondary hover:text-white disabled:opacity-50"
             >
               <SearchIcon className="h-4 w-4 sm:hidden" />
               <span className="hidden sm:inline">Search</span>
-            </Button>
+            </button>
           </form>
+        </div>
 
-          <div className="relative mt-4 md:mt-5">
-            <div
-              className="scroll-row -mx-5 px-5 sm:-mx-6 sm:px-6 md:mx-0 md:flex md:flex-wrap md:justify-center md:overflow-visible md:px-0"
-              role="tablist"
-              aria-label="Filter blog posts"
+        <div className="mt-7 overflow-x-auto pb-1">
+          <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter blog posts">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeCategory === "all"}
+              onClick={() => handleCategoryChange("all")}
+              className={filterButtonClass(activeCategory === "all")}
             >
+              All
+            </button>
+            {BLOG_CATEGORIES.map((category) => (
               <button
+                key={category.id}
                 type="button"
                 role="tab"
-                aria-selected={activeCategory === "all"}
-                onClick={() => handleCategoryChange("all")}
-                className={filterButtonClass(activeCategory === "all")}
+                aria-selected={activeCategory === category.id}
+                onClick={() => handleCategoryChange(category.id)}
+                className={filterButtonClass(activeCategory === category.id)}
               >
-                All
+                {category.label}
               </button>
-              {BLOG_CATEGORIES.map((category) => (
-                <button
-                  key={category.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={activeCategory === category.id}
-                  onClick={() => handleCategoryChange(category.id)}
-                  className={filterButtonClass(activeCategory === category.id)}
-                >
-                  {category.label}
-                </button>
-              ))}
-            </div>
+            ))}
           </div>
         </div>
 
-        <div className="mt-5 grid gap-4 sm:gap-5 md:mt-8 md:grid-cols-2 lg:grid-cols-3">
-          {posts.map((post) => (
-            <BlogPostCard key={post.id} post={post} dataAttr="data-blog-catalog-item" />
-          ))}
-        </div>
+        {posts.length > 0 ? (
+          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {posts.map((post) => (
+              <BlogPostCard key={post.id} post={post} />
+            ))}
+          </div>
+        ) : null}
 
         {fetchError ? (
-          <p className="mt-8 text-center text-sm text-error md:mt-10" role="alert">
+          <p className="mt-10 rounded-2xl bg-white p-6 text-center text-sm text-error" role="alert">
             {fetchError}
           </p>
         ) : null}
 
         {!fetchError && posts.length === 0 ? (
-          <p className="mt-8 text-center text-sm text-on-surface-variant md:mt-10">
-            No articles found. Try another filter or search term.
-          </p>
+          <div className="mt-10 rounded-3xl border border-outline-variant bg-white p-10 text-center md:p-14">
+            <h3 className="font-display text-[1.45rem] font-medium tracking-[-0.02em] text-on-surface">
+              No notes match that view yet.
+            </h3>
+            <p className="mx-auto mt-3 max-w-md text-[0.94rem] leading-7 text-on-surface-variant">
+              New shop-floor walkthroughs are published regularly. Walk one line with our team to see Stamped on your own plant records.
+            </p>
+            <div className="mt-7 flex flex-wrap justify-center gap-3">
+              <Link
+                href="/platform"
+                className="v2-cta-pill inline-flex h-11 items-center border border-outline-variant bg-white px-6 font-display text-[0.86rem] font-medium text-on-surface transition-colors hover:border-on-surface"
+              >
+                Explore the platform
+              </Link>
+              <Link
+                href="/contact"
+                className="v2-cta-pill v2-cta-wipe inline-flex h-11 items-center bg-primary px-6 font-display text-[0.86rem] font-medium text-white"
+              >
+                Book a site survey
+              </Link>
+            </div>
+          </div>
         ) : null}
 
         {hasMore ? (
-          <div className="mt-6 flex justify-center md:mt-8">
-            <Button
-              variant="outline"
+          <div className="mt-10 flex justify-center">
+            <button
+              type="button"
               disabled={isLoading}
               onClick={() =>
                 fetchPosts({
@@ -252,12 +231,13 @@ export function BlogCatalog({
                   append: true,
                 })
               }
+              className="v2-cta-pill inline-flex h-11 items-center border border-outline-variant bg-white px-7 font-display text-[0.86rem] font-medium text-on-surface transition-colors hover:border-on-surface disabled:opacity-50"
             >
               {isLoading ? "Loading..." : "Load more"}
-            </Button>
+            </button>
           </div>
         ) : null}
-      </Container>
+      </div>
     </section>
   );
 }

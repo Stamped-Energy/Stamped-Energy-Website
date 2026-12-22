@@ -1,67 +1,37 @@
-"use client";
-
-import { useRef } from "react";
-
 import { BlogPostCard } from "@/components/blog/BlogPostCard";
-import { useMotion } from "@/components/motion/MotionProvider";
-import { Container } from "@/components/ui/Container";
-import { DatabaseFetchNotice } from "@/components/ui/DatabaseFetchNotice";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { ScrollRuleDraw } from "@/components/v2/shared/ScrollMotion";
 import type { BlogPostListItem } from "@/lib/blog/posts";
-import { scrollTriggerDefaults } from "@/lib/motion/config";
-import { gsap, useGSAP } from "@/lib/motion/gsap";
 
 type BlogFeaturedProps = {
   posts: BlogPostListItem[];
   databaseError?: boolean;
 };
 
-export function BlogFeatured({ posts, databaseError = false }: BlogFeaturedProps) {
-  const sectionRef = useRef<HTMLElement>(null);
-  const { isReady, prefersReducedMotion } = useMotion();
-
-  useGSAP(
-    () => {
-      if (!isReady || prefersReducedMotion || posts.length === 0) {
-        return;
-      }
-
-      gsap.from("[data-blog-featured]", {
-        autoAlpha: 0,
-        y: 28,
-        duration: 0.6,
-        stagger: 0.12,
-        ease: "power2.out",
-        scrollTrigger: { trigger: sectionRef.current, ...scrollTriggerDefaults },
-      });
-    },
-    { scope: sectionRef, dependencies: [isReady, prefersReducedMotion, posts.length] },
-  );
-
-  if (posts.length === 0 && !databaseError) {
+export function BlogFeatured({ posts }: BlogFeaturedProps) {
+  if (posts.length === 0) {
     return null;
   }
 
   return (
-    <section ref={sectionRef} className="border-b border-outline-variant/40 bg-surface py-8 md:section-y">
-      <Container>
-        <SectionHeading
-          title="Featured notes"
-          description="Practical notes for plant heads and the engineers who run the lines."
-          align="center"
-          className="mx-auto max-w-2xl"
-        />
+    <section data-nav-theme="light" className="bg-white py-20 md:py-28">
+      <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
+        <div className="max-w-2xl">
+          <h2 className="text-balance font-display text-[clamp(1.9rem,3.3vw,2.8rem)] font-medium leading-[1.08] tracking-[-0.028em] text-on-surface">
+            Featured notes
+          </h2>
+          <p className="mt-3 text-[0.98rem] leading-7 text-on-surface-variant">
+            Practical notes for plant heads and the engineers who run the lines.
+          </p>
+        </div>
 
-        {databaseError ? <DatabaseFetchNotice className="mx-auto mt-6 max-w-md" /> : null}
+        <ScrollRuleDraw className="mt-10" />
 
-        {posts.length > 0 ? (
-          <div className="mt-5 grid gap-4 sm:gap-5 md:mt-10 lg:grid-cols-3">
-            {posts.map((post) => (
-              <BlogPostCard key={post.id} post={post} dataAttr="data-blog-featured" />
-            ))}
-          </div>
-        ) : null}
-      </Container>
+        <div className="mt-10 grid gap-6 lg:grid-cols-3">
+          {posts.map((post) => (
+            <BlogPostCard key={post.id} post={post} />
+          ))}
+        </div>
+      </div>
     </section>
   );
 }

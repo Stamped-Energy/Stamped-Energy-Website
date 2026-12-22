@@ -1,8 +1,6 @@
 import Image from "next/image";
 
-import { Container } from "@/components/ui/Container";
-import { Reveal } from "@/components/ui/Reveal";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { ScrollParallax, ScrollRuleDraw } from "@/components/v2/shared/ScrollMotion";
 import { getVerticalPage, type VerticalSlug } from "@/lib/content";
 import { getSegmentImageFocus } from "@/lib/industries/imageFocus";
 import { cn } from "@/lib/utils";
@@ -21,39 +19,43 @@ export function IndustryPlantZigZag({ slug }: IndustryPlantZigZagProps) {
   const { plantBand } = page;
 
   return (
-    <section id="in-this-plant" className="border-b border-outline-variant/40 bg-surface section-y">
-      <Container>
-        <Reveal>
-          <SectionHeading
-            eyebrow={plantBand.eyebrow}
-            title={plantBand.title}
-            description={plantBand.description}
-            align="left"
-          />
-        </Reveal>
+    <section id="in-this-plant" data-nav-theme="light" className="bg-white py-24 md:py-32">
+      <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
+        <div className="max-w-2xl">
+          <h2 className="text-balance font-display text-[clamp(1.9rem,3.4vw,2.9rem)] font-medium leading-[1.06] tracking-[-0.03em] text-on-surface">
+            {plantBand.title}
+          </h2>
+          {plantBand.description ? (
+            <p className="mt-4 text-[0.98rem] leading-8 text-on-surface-variant">
+              {plantBand.description}
+            </p>
+          ) : null}
+        </div>
 
-        <ul className="mt-10 divide-y divide-outline-variant/40 border-y border-outline-variant/40 md:mt-12">
+        <ScrollRuleDraw className="mt-12" />
+
+        <ul className="divide-y divide-outline-variant border-b border-outline-variant">
           {plantBand.items.map((item, index) => {
             const mediaFirst = index % 2 === 1;
             return (
-              <li key={item.id} id={item.id} className="py-8 md:py-10">
-                <div className="grid items-center gap-6 lg:grid-cols-2 lg:gap-10">
+              <li key={item.id} id={item.id} className="scroll-mt-24 py-12 md:py-16">
+                <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
                   <div className={cn(!mediaFirst && "lg:order-2")}>
-                    <div className="relative aspect-[16/10] overflow-hidden rounded-3xl border border-outline-variant bg-surface-low">
+                    <ScrollParallax className="relative aspect-[16/10] rounded-3xl bg-[#F6F6F7]" yFrom={-4} yTo={4}>
                       <Image
                         src={item.imageSrc}
                         alt={item.imageAlt}
                         fill
                         className={getSegmentImageFocus(item.id)}
-                        sizes="(min-width: 1024px) 42vw, 100vw"
+                        sizes="(min-width: 1024px) 44vw, 100vw"
                       />
-                    </div>
+                    </ScrollParallax>
                   </div>
                   <div className={cn(!mediaFirst && "lg:order-1")}>
-                    <h3 className="font-display text-xl font-bold tracking-tight text-on-surface md:text-2xl">
+                    <h3 className="font-display text-[1.6rem] font-medium leading-tight tracking-[-0.022em] text-on-surface md:text-[2rem]">
                       {item.title}
                     </h3>
-                    <p className="mt-3 max-w-xl text-sm leading-7 text-on-surface-variant line-clamp-3 md:line-clamp-none md:text-base md:leading-8">
+                    <p className="mt-4 max-w-xl text-[0.98rem] leading-8 text-on-surface-variant">
                       {item.description}
                     </p>
                   </div>
@@ -62,7 +64,7 @@ export function IndustryPlantZigZag({ slug }: IndustryPlantZigZagProps) {
             );
           })}
         </ul>
-      </Container>
+      </div>
     </section>
   );
 }

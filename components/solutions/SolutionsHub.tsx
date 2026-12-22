@@ -1,10 +1,9 @@
+import Link from "next/link";
+
 import { BeforeYouBook } from "@/components/engagement/BeforeYouBook";
 import { SolutionExampleCards } from "@/components/solutions/SolutionExampleCards";
 import { EditorialPageHero } from "@/components/v2/pages/EditorialPageHero";
-import { Button } from "@/components/ui/Button";
-import { Container } from "@/components/ui/Container";
-import { Reveal } from "@/components/ui/Reveal";
-import { SectionBadge } from "@/components/ui/SectionBadge";
+import { ScrollDriftCard, ScrollRuleDraw } from "@/components/v2/shared/ScrollMotion";
 import { solutionsContent } from "@/lib/content/solutions";
 
 export function SolutionsHub() {
@@ -13,7 +12,7 @@ export function SolutionsHub() {
   return (
     <>
       <EditorialPageHero
-        index={hub.eyebrow}
+        index="Solutions"
         title={hub.title}
         description={hub.description}
         imageSrc="/images/stock/factory-hall.jpg"
@@ -22,71 +21,83 @@ export function SolutionsHub() {
         secondaryCta={hub.secondaryCta}
       />
 
-      {areas.map((area, index) => {
-        const number = String(index + 1).padStart(2, "0");
-        const isAlt = index % 2 === 1;
-
-        return (
-          <section
-            key={area.slug}
-            id={area.slug}
-            className={
-              isAlt
-                ? "border-b border-outline-variant/30 bg-surface-low section-y"
-                : "border-b border-outline-variant/30 bg-surface section-y"
-            }
-          >
-            <Container>
-              <Reveal>
-                <div className="grid gap-8 md:grid-cols-[5rem_1fr] md:gap-12 lg:gap-16">
-                  <span
-                    aria-hidden="true"
-                    className="hidden font-mono text-3xl font-medium tracking-[0.06em] text-outline-variant md:block md:text-4xl"
+      <section data-nav-theme="light" className="bg-white py-20 md:py-28">
+        <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
+          <div className="divide-y divide-outline-variant border-y border-outline-variant">
+            {areas.map((area, index) => {
+              const number = String(index + 1).padStart(2, "0");
+              return (
+                <article
+                  key={area.slug}
+                  id={area.slug}
+                  className="scroll-mt-28 py-14 md:py-20"
+                >
+                  <ScrollDriftCard
+                    yFrom={18}
+                    yTo={0}
+                    className="grid gap-8 lg:grid-cols-[12rem_minmax(0,1fr)_auto] lg:items-start lg:gap-12"
                   >
-                    {number}
-                  </span>
-                  <div className="min-w-0">
-                    <SectionBadge label={area.title} />
-                    <h2 className="mt-5 font-display text-2xl font-bold tracking-tight text-on-surface md:text-3xl">
-                      {area.heading}
-                    </h2>
-                    <p className="mt-4 max-w-3xl text-sm leading-7 text-on-surface-variant md:text-base md:leading-8">
-                      {area.intro}
-                    </p>
-                    <div className="mt-8">
-                      <Button href={area.href} variant="outline">
+                    <div className="flex items-center gap-3">
+                      <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#F6F6F7] font-mono text-[0.62rem] font-semibold text-primary">
+                        {number}
+                      </span>
+                      <span className="font-mono text-[0.66rem] font-semibold uppercase tracking-[0.16em] text-on-surface-variant">
+                        {area.title}
+                      </span>
+                    </div>
+
+                    <div className="min-w-0">
+                      <h2 className="max-w-xl text-balance font-display text-[clamp(1.75rem,3vw,2.55rem)] font-medium leading-[1.08] tracking-[-0.028em] text-on-surface">
+                        {area.heading}
+                      </h2>
+                      <p className="mt-4 max-w-2xl text-[0.98rem] leading-8 text-on-surface-variant">
+                        {area.intro}
+                      </p>
+                    </div>
+
+                    <div className="lg:pt-2">
+                      <Link
+                        href={area.href}
+                        className="v2-cta-pill inline-flex h-11 items-center gap-2 border border-outline-variant bg-white px-6 font-display text-[0.86rem] font-medium text-on-surface transition-colors hover:border-primary hover:bg-primary hover:text-white"
+                      >
                         {hub.areaCtaLabel}
                         <span className="sr-only"> about {area.title.toLowerCase()}</span>
-                      </Button>
+                        <span aria-hidden>→</span>
+                      </Link>
                     </div>
-                  </div>
-                </div>
-              </Reveal>
-            </Container>
-          </section>
-        );
-      })}
+                  </ScrollDriftCard>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
 
-      <section id="energy" className="border-b border-outline-variant/30 bg-secondary section-y text-on-secondary">
-        <Container>
-          <Reveal>
-            <SectionBadge label={energy.eyebrow} alternate />
-            <h2 className="mt-5 max-w-2xl font-display text-2xl font-bold tracking-tight md:text-3xl">
+      <section
+        id="energy"
+        data-nav-theme="dark"
+        className="mx-2 rounded-[28px] bg-secondary py-20 text-white sm:mx-3 md:mx-4 md:rounded-[36px] md:py-28"
+      >
+        <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
+            <h2 className="text-balance font-display text-[clamp(2rem,3.6vw,3.15rem)] font-medium leading-[1.06] tracking-[-0.03em] text-white">
               {energy.heading}
             </h2>
-            <p className="mt-4 max-w-3xl text-sm leading-7 text-on-secondary/80 md:text-base md:leading-8">
+            <p className="max-w-xl text-[1rem] leading-8 text-white/70 lg:justify-self-end">
               {energy.intro}
             </p>
-          </Reveal>
-        </Container>
+          </div>
+          <ScrollRuleDraw className="mt-14 bg-white/[0.14]" />
+        </div>
       </section>
 
-      <section className="bg-surface section-y">
-        <Container>
-          <SolutionExampleCards label="Example" items={energy.examples} />
-          <p className="mt-4 max-w-3xl text-xs leading-6 text-on-surface-variant">{examplesNote}</p>
-        </Container>
+      <section data-nav-theme="light" className="bg-white py-20 md:py-28">
+        <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
+          <SolutionExampleCards label="Illustrative" items={energy.examples} />
+          <p className="mt-5 max-w-3xl text-xs leading-6 text-on-surface-variant">{examplesNote}</p>
+        </div>
       </section>
+
       <BeforeYouBook />
     </>
   );

@@ -1,41 +1,12 @@
-"use client";
-
-import { useRef } from "react";
-
-import { useMotion } from "@/components/motion/MotionProvider";
-import { Container } from "@/components/ui/Container";
-import { Reveal } from "@/components/ui/Reveal";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { ScrollDriftCard } from "@/components/v2/shared/ScrollMotion";
 import { getVerticalPage, type VerticalSlug } from "@/lib/content";
-import { scrollTriggerDefaults } from "@/lib/motion/config";
-import { gsap, useGSAP } from "@/lib/motion/gsap";
 
 type IndustryPrescriptionExamplesProps = {
   slug: VerticalSlug;
 };
 
 export function IndustryPrescriptionExamples({ slug }: IndustryPrescriptionExamplesProps) {
-  const sectionRef = useRef<HTMLElement>(null);
   const page = getVerticalPage(slug);
-  const { isReady, prefersReducedMotion } = useMotion();
-
-  useGSAP(
-    () => {
-      if (!isReady || prefersReducedMotion) {
-        return;
-      }
-
-      gsap.from("[data-prescription-card]", {
-        autoAlpha: 0,
-        y: 24,
-        duration: 0.55,
-        stagger: 0.09,
-        ease: "power2.out",
-        scrollTrigger: { trigger: sectionRef.current, ...scrollTriggerDefaults },
-      });
-    },
-    { scope: sectionRef, dependencies: [isReady, prefersReducedMotion] },
-  );
 
   if (!page) {
     return null;
@@ -44,54 +15,63 @@ export function IndustryPrescriptionExamples({ slug }: IndustryPrescriptionExamp
   const { prescriptionExamples } = page;
 
   return (
-    <section ref={sectionRef} className="bg-surface section-y">
-      <Container>
-        <Reveal className="mx-auto">
-          <SectionHeading
-            eyebrow={prescriptionExamples.eyebrow}
-            title={prescriptionExamples.title}
-            description={prescriptionExamples.description}
-            align="center"
-            className="mx-auto"
-          />
-        </Reveal>
+    <section data-nav-theme="light" className="bg-[#F6F6F7] py-24 md:py-32">
+      <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
+        <div className="max-w-2xl">
+          <h2 className="text-balance font-display text-[clamp(1.9rem,3.4vw,2.9rem)] font-medium leading-[1.06] tracking-[-0.03em] text-on-surface">
+            {prescriptionExamples.title}
+          </h2>
+          {prescriptionExamples.description ? (
+            <p className="mt-4 text-[0.98rem] leading-8 text-on-surface-variant">
+              {prescriptionExamples.description}
+            </p>
+          ) : null}
+        </div>
 
-        <div className="mx-auto mt-8 grid max-w-6xl gap-4 md:mt-12 md:grid-cols-2 md:gap-5 lg:grid-cols-3">
-          {prescriptionExamples.items.map((item) => (
-            <article
+        <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {prescriptionExamples.items.map((item, idx) => (
+            <ScrollDriftCard
               key={item.id}
-              data-prescription-card
-              className="flex flex-col rounded-2xl border border-outline-variant bg-surface-lowest p-5 md:p-6"
+              yFrom={14 + (idx % 3) * 8}
+              yTo={0}
+              className="flex flex-col rounded-3xl bg-white p-7 shadow-[0_1px_3px_rgba(11,14,17,0.03)]"
             >
-              {item.area ? (
-                <span className="self-start rounded-full border border-outline-variant px-2 py-0.5 font-mono text-[0.6rem] font-semibold uppercase tracking-[0.14em] text-on-surface-variant">
-                  {item.area}
+              <div className="flex flex-wrap items-center gap-2">
+                {item.area ? (
+                  <span className="rounded-full bg-[#FFF2F0] px-3 py-1 font-mono text-[0.58rem] font-semibold uppercase tracking-[0.14em] text-primary">
+                    {item.area}
+                  </span>
+                ) : null}
+                <span className="rounded-full border border-outline-variant px-2.5 py-0.5 font-mono text-[0.54rem] uppercase tracking-[0.12em] text-on-surface-variant">
+                  Illustrative
                 </span>
-              ) : null}
-              <h3 className="mt-4 text-xs font-semibold uppercase tracking-[0.1em] text-on-surface-variant">
+              </div>
+              <h3 className="mt-5 font-display text-[1.18rem] font-medium leading-snug tracking-[-0.015em] text-on-surface">
                 {item.title}
               </h3>
-              <p className="mt-2 flex-1 text-sm leading-7 text-on-surface md:text-base">{item.description}</p>
+              <p className="mt-2.5 flex-1 text-[0.92rem] leading-7 text-on-surface-variant">
+                {item.description}
+              </p>
               {item.assignee ? (
-                <p className="mt-4 border-t border-outline-variant/35 pt-4 text-xs text-on-surface-variant">
-                  Assigned: {item.assignee}
+                <p className="mt-5 border-t border-outline-variant pt-4 font-mono text-[0.6rem] uppercase tracking-[0.12em] text-on-surface-variant">
+                  Owner: {item.assignee}
                 </p>
               ) : null}
-            </article>
+            </ScrollDriftCard>
           ))}
         </div>
 
         {prescriptionExamples.attribution ? (
-          <p className="mx-auto mt-6 max-w-3xl text-center text-xs leading-5 text-on-surface-variant">
+          <p className="mt-8 max-w-3xl text-xs leading-5 text-on-surface-variant">
             {prescriptionExamples.attribution.text}{" "}
             <span className="italic">[{prescriptionExamples.attribution.source}]</span>
           </p>
         ) : null}
 
-        <p className="mx-auto mt-4 max-w-3xl text-center text-xs leading-5 text-on-surface-variant">
+        <p className="mt-3 max-w-3xl text-xs leading-5 text-on-surface-variant">
           {prescriptionExamples.footnote}
         </p>
-      </Container>
+      </div>
     </section>
   );
 }

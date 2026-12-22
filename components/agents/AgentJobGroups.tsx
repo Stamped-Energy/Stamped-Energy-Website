@@ -5,27 +5,27 @@ import { cn } from "@/lib/utils";
 export function AgentJobGroups({ area, className }: { area: AgentArea; className?: string }) {
   return (
     <div className={cn("min-w-0", className)}>
-      <div className="space-y-7">
+      <div className="space-y-9">
         {area.groups.map((group) => (
-          <div key={group.step} data-agent-group>
-            <p className="flex items-center gap-3 font-mono text-[0.7rem] sm:text-[0.66rem] font-medium uppercase tracking-[0.14em] text-on-surface">
-              <span className="h-px w-6 bg-primary" aria-hidden />
+          <div key={group.step} data-agent-group className="rounded-3xl bg-white p-6 shadow-[0_1px_2px_rgba(11,14,17,0.03)] sm:p-8">
+            <p className="flex items-center gap-2.5 font-mono text-[0.64rem] font-semibold uppercase tracking-[0.16em] text-primary">
+              <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden />
               {agentStepLabels[group.step]}
             </p>
-            <ul className="mt-3 divide-y divide-outline-variant/40 border-y border-outline-variant/40">
+            <ul className="mt-4 divide-y divide-outline-variant">
               {group.jobs.map((job) => (
-                <li key={job.id} data-agent-job className="grid gap-1 py-3 sm:grid-cols-[minmax(0,15rem)_1fr] sm:gap-6">
-                  <span className="font-display text-[0.98rem] font-bold leading-snug tracking-tight text-on-surface">
+                <li key={job.id} data-agent-job className="grid gap-1.5 py-4 sm:grid-cols-[minmax(0,15rem)_1fr] sm:gap-6">
+                  <span className="font-display text-[1.04rem] font-medium leading-snug tracking-[-0.015em] text-on-surface">
                     {job.name}
                   </span>
-                  <span className="text-sm leading-6 text-on-surface-variant">{job.line}</span>
+                  <span className="text-[0.92rem] leading-6 text-on-surface-variant">{job.line}</span>
                 </li>
               ))}
             </ul>
           </div>
         ))}
       </div>
-      <p data-agent-group className="mt-6 border-t border-outline-variant pt-5 text-sm leading-6 text-on-surface">
+      <p data-agent-group className="mt-6 px-2 text-[0.92rem] leading-7 text-on-surface">
         {area.ownership}
       </p>
     </div>

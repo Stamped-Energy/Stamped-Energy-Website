@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 
 import "./agents.css";
 
-/** A light sample finding card: headline, tag, three blocks and inert actions. Always captioned illustrative. */
+/** A crisp single-plate sample finding card. Always captioned illustrative. */
 export function SampleFindingCard({
   sample,
   palette,
@@ -22,29 +22,30 @@ export function SampleFindingCard({
   ];
 
   return (
-    <figure className={cn(`agent-card-${palette} min-w-0 rounded-2xl border border-outline-variant/60 p-4 sm:p-6`, className)}>
-      <div className="agent-card-inner rounded-2xl p-4 sm:p-5" data-agent-card>
-        <p data-agent-card-row className="font-mono text-[0.68rem] font-medium uppercase tracking-[0.12em] agent-card-muted sm:text-[0.62rem] sm:tracking-[0.14em]">
+    <figure className={cn(`agent-card-${palette} min-w-0 rounded-3xl p-6 sm:p-8 shadow-[0_20px_50px_rgba(11,14,17,0.12)]`, className)}>
+      <div className="agent-card-inner" data-agent-card>
+        <p data-agent-card-row className="flex items-center gap-2 font-mono text-[0.6rem] font-semibold uppercase tracking-[0.14em] agent-card-muted">
+          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden />
           {sampleLabel} · {sample.tag}
         </p>
-        <p data-agent-card-row className="mt-3 font-display text-lg font-bold leading-snug tracking-tight sm:text-xl">
+        <p data-agent-card-row className="mt-4 font-display text-[1.35rem] font-medium leading-snug tracking-[-0.02em] sm:text-[1.48rem]">
           {sample.headline}
         </p>
-        <dl className="mt-4">
+        <dl className="mt-6">
           {rows.map((row) => (
-            <div key={row.label} data-agent-card-row className="agent-card-rule border-t py-2.5">
-              <dt className="font-mono text-[0.66rem] font-medium uppercase tracking-[0.12em] agent-card-muted sm:text-[0.6rem] sm:tracking-[0.14em]">{row.label}</dt>
-              <dd className="mt-1 text-sm leading-6">{row.text}</dd>
+            <div key={row.label} data-agent-card-row className="agent-card-rule border-t py-3.5">
+              <dt className="font-mono text-[0.58rem] font-semibold uppercase tracking-[0.14em] agent-card-muted">{row.label}</dt>
+              <dd className="mt-1.5 text-[0.92rem] leading-6">{row.text}</dd>
             </div>
           ))}
         </dl>
-        <div data-agent-card-row className="mt-3 flex flex-wrap gap-2" aria-hidden>
-          {sample.actions.map((action, i) => (
+        <div data-agent-card-row className="mt-5 flex flex-wrap gap-2" aria-hidden>
+          {sample.actions.map((action) => (
             <span
               key={action}
               className={cn(
-                "agent-card-btn rounded-full px-3 py-1 font-mono text-[0.62rem] font-medium uppercase tracking-[0.12em]",
-                i === 1 && sample.actions.length > 2 ? "agent-card-btn-primary" : "",
+                "agent-card-btn rounded-full px-4 py-1.5 font-mono text-[0.6rem] font-semibold uppercase tracking-[0.12em]",
+                action.toLowerCase() === "approve" ? "agent-card-btn-primary" : "",
               )}
             >
               <span>{action}</span>
@@ -52,7 +53,7 @@ export function SampleFindingCard({
           ))}
         </div>
       </div>
-      <figcaption className="mt-3 text-xs leading-5 agent-card-muted">{sampleCaption}</figcaption>
+      <figcaption className="mt-5 border-t border-current/10 pt-3.5 text-xs leading-5 agent-card-muted">{sampleCaption}</figcaption>
     </figure>
   );
 }

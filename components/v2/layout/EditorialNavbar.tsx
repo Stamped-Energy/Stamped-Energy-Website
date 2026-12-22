@@ -171,9 +171,9 @@ export function EditorialNavbar() {
           "shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_12px_34px_rgba(11,14,17,0.18)]",
         )
       : cn(
-          "border-white/[0.16] bg-[#0B0E11]/[0.40] text-white",
+          "border-white/[0.18] bg-[#0B0E11]/[0.58] text-white",
           "shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_12px_34px_rgba(0,0,0,0.20)]",
-          elevated && "border-white/[0.22] bg-[#0B0E11]/[0.58] shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_16px_42px_rgba(0,0,0,0.28)]",
+          elevated && "border-white/[0.22] bg-[#0B0E11]/[0.80] shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_16px_42px_rgba(0,0,0,0.28)]",
         );
 
   return (

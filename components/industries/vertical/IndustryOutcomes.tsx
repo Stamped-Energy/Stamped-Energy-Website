@@ -1,41 +1,12 @@
-"use client";
-
-import { useRef } from "react";
-
-import { useMotion } from "@/components/motion/MotionProvider";
-import { Container } from "@/components/ui/Container";
-import { Reveal } from "@/components/ui/Reveal";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { ScrollDriftCard, ScrollRuleDraw } from "@/components/v2/shared/ScrollMotion";
 import { getVerticalPage, type VerticalSlug } from "@/lib/content";
-import { scrollTriggerDefaults } from "@/lib/motion/config";
-import { gsap, useGSAP } from "@/lib/motion/gsap";
 
 type IndustryOutcomesProps = {
   slug: VerticalSlug;
 };
 
 export function IndustryOutcomes({ slug }: IndustryOutcomesProps) {
-  const sectionRef = useRef<HTMLElement>(null);
   const page = getVerticalPage(slug);
-  const { isReady, prefersReducedMotion } = useMotion();
-
-  useGSAP(
-    () => {
-      if (!isReady || prefersReducedMotion) {
-        return;
-      }
-
-      gsap.from("[data-outcome-card]", {
-        autoAlpha: 0,
-        y: 22,
-        duration: 0.5,
-        stagger: 0.08,
-        ease: "power2.out",
-        scrollTrigger: { trigger: sectionRef.current, ...scrollTriggerDefaults },
-      });
-    },
-    { scope: sectionRef, dependencies: [isReady, prefersReducedMotion] },
-  );
 
   if (!page) {
     return null;
@@ -45,34 +16,41 @@ export function IndustryOutcomes({ slug }: IndustryOutcomesProps) {
   const gainItems = outcomes.items.slice(0, 4);
 
   return (
-    <section ref={sectionRef} className="bg-secondary section-y text-on-secondary">
-      <Container>
-        <Reveal className="mx-auto">
-          <SectionHeading
-            eyebrow={outcomes.eyebrow}
-            title={outcomes.title}
-            description={outcomes.disclaimer}
-            align="center"
-            dark
-            className="mx-auto"
-          />
-        </Reveal>
+    <section
+      data-nav-theme="dark"
+      className="mx-2 rounded-[28px] bg-secondary py-20 text-white sm:mx-3 md:mx-4 md:rounded-[36px] md:py-28"
+    >
+      <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
+          <h2 className="text-balance font-display text-[clamp(2rem,3.6vw,3.1rem)] font-medium leading-[1.06] tracking-[-0.03em] text-white">
+            {outcomes.title}
+          </h2>
+          <p className="max-w-xl text-[0.96rem] leading-7 text-white/65 lg:justify-self-end">
+            {outcomes.disclaimer}
+          </p>
+        </div>
 
-        <div className="mx-auto mt-8 grid max-w-5xl gap-4 md:mt-12 md:grid-cols-2 lg:grid-cols-4 md:gap-5">
-          {gainItems.map((item) => (
-            <article
+        <ScrollRuleDraw className="mt-12 bg-white/[0.14]" />
+
+        <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          {gainItems.map((item, idx) => (
+            <ScrollDriftCard
               key={item.id}
-              data-outcome-card
-              className="rounded-2xl border border-white/[0.16] bg-white/[0.03] p-5 md:p-6"
+              yFrom={14 + idx * 7}
+              yTo={0}
+              className="flex flex-col rounded-2xl border border-white/[0.10] bg-white/[0.03] p-6 md:p-7"
             >
-              <h3 className="text-lg font-bold text-on-secondary">{item.title}</h3>
-              <p className="mt-2 text-sm leading-6 text-on-secondary/75 md:leading-7">
+              <span className="h-2 w-2 rounded-full bg-primary" aria-hidden />
+              <h3 className="mt-5 font-display text-[1.2rem] font-medium tracking-[-0.015em] text-white">
+                {item.title}
+              </h3>
+              <p className="mt-2.5 text-[0.9rem] leading-7 text-white/68">
                 {item.description}
               </p>
-            </article>
+            </ScrollDriftCard>
           ))}
         </div>
-      </Container>
+      </div>
     </section>
   );
 }
