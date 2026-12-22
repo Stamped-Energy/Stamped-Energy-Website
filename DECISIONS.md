@@ -843,3 +843,25 @@ Architecture and workflow decisions for this project.
 **Impact:** One paint path for animated chrome; no change to copy, SEO metadata, or animation timing tokens.
 
 - 30 Oct 2026: Public contact address switched from `stamped.energy@gmail.com` to `contact@stamped.work`, routed via Cloudflare Email Routing. Contact-form notify recipients and the `CONTACT_FROM_EMAIL` sender stay on gmail until stamped.work is verified in Resend.
+
+## ADR-050: Editorial design system v2 lock (22 Dec 2026)
+
+**Date:** 2026-12-22
+
+**Context:** Vinayak is redesigning `stamped.work` in this repo first (Forgis-grade editorial Swiss industrial), with machine-anatomy vectors and a pure white / obsidian / signal-orange palette. The prior marketing chrome used warm demo-deck beige (`#f7faf5`), near-black green secondary (`#000a07`), and Google fonts Space Grotesk, Inter, and IBM Plex Mono.
+
+**Alternatives:**
+
+1. Incrementally tint the existing v1 tokens while keeping beige and the old font stack.
+2. Lock the 22 Dec handoff (`docs/design/v2-handoff/`) into `styles/theme.css`, `app/layout.tsx`, and root design docs; keep `--brand-*` / Tailwind aliases stable for existing pages until layout rebuilds land.
+
+**Selected:** Option 2.
+
+- **Typography:** Hanken Grotesk (300/400/500, display ≥28px), DM Sans (400/500, body/UI ≤20px), Azeret Mono (400/500/600, tabular nums). Dropped Space Grotesk, Inter, IBM Plex Mono, Spline Sans Mono, Instrument Serif, Geist.
+- **Chrome colours:** `#FFFFFF` primary light ground, `#F6F6F7` cool surface, `#E5E7EB` hairline border, `#0B0E11` obsidian dark ground, `#F75440` signal orange (white text only on orange fills), brushed steel `#334155` / `#475569`, plus 7 Dec semantic UI tokens (constraint / verified / fault / modelled). No amber/yellow accents; no literal hex in public UI copy.
+- **Motion tokens:** `--ease-expo-out` and `--ease-quart-inout` from the Forgis motion study; respect `prefers-reduced-motion`.
+- **Visual vocabulary** (hero video, Vernier scales, signal-path routing, anatomy isometrics, rare 16-band Beethoven motif) documented in handoff; v1 MotionSlots retain legacy scene-mode fills until page-level rebuilds.
+
+**Rationale:** Single source of truth in-repo before back-porting finalized docs to `stamped-external`. Preserving CSS variable names avoids breaking `/admin` and shipped pages while new editorial pages are built on top.
+
+**Impact:** `DESIGN.md`, `docs/design/brand-tokens.md`, `AGENTS.md`, `styles/theme.css`, `app/globals.css`, `app/layout.tsx`, `docs/design/v2-handoff/*`. Supersedes warm beige + Space Grotesk / Inter / IBM Plex Mono as the **site chrome** standard (ADR-017 typography on marketing chrome). Does not change `lib/content/` copy in this ADR.
