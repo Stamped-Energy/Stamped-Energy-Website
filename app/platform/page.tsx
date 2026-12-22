@@ -86,9 +86,9 @@ export default function PlatformPage() {
       <ExplodedMachineStage
         mode="interactive"
         sectionId="inspector"
-        eyebrow="02 / SUB-ASSEMBLY INSPECTOR"
-        title="Open any machine to inspect its signal layers."
-        description="Switch machines, scrub the explosion slider or hover any layer to see how Stamped watches internal sub-assemblies together instead of isolated alarms."
+        eyebrow="Sub-assembly inspector"
+        title="One model across every internal signal layer."
+        description="Stamped watches each machine's internal sub-assemblies together, linking mechanical load, heat transfer and sensor drift instead of treating alarms in isolation."
         surface="light"
       />
 

@@ -69,9 +69,9 @@ function applyExplosionToSvg(
 export function ExplodedMachineStage({
   mode = "scroll",
   sectionId = "machine-anatomy",
-  eyebrow = "04 / INSIDE THE MACHINE",
+  eyebrow = "Inside the machine",
   title = "Every machine opens into the signals that matter.",
-  description = "Scroll to separate the real sub-assemblies. Stamped reads each layer together so a fault inside the machine surfaces before it becomes scrap or downtime.",
+  description = "Stamped reads every sub-assembly layer together, from drive and thermal load to sensor drift, so an internal fault surfaces before it becomes scrap or downtime.",
   surface = "muted",
 }: ExplodedMachineStageProps) {
   const sectionRef = useRef<HTMLElement>(null);

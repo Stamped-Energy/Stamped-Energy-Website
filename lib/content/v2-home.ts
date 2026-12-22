@@ -6,7 +6,6 @@ export const v2HomeContent = {
     headline: "Find and test better ways to run your plant",
     valueProposition:
       "AI for plant operations. Stamped recommends improvements and tests them on your plant's physics before the line changes.",
-    scrollLabel: "Scroll to explore",
     primaryCta: { label: "Book a site survey", href: "/contact" },
     secondaryCta: { label: "See how it works", href: "/platform" },
     poster: "/brand/v2/hero-reheat-billet.jpg",

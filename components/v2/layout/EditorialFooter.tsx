@@ -2,22 +2,71 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { FooterSkyline } from "@/components/v2/layout/FooterSkyline";
-import { footerLinks, siteConfig } from "@/lib/content";
+import { siteConfig } from "@/lib/content";
 import { COMPANY_LINKEDIN_URL } from "@/lib/seo/constants";
+
+type FooterLink = { label: string; href: string };
+
+const FOOTER_COLUMNS: readonly {
+  title: string;
+  links: readonly FooterLink[];
+  spanMobile?: boolean;
+}[] = [
+  {
+    title: "Solutions",
+    links: [
+      { label: "Process", href: "/solutions/process" },
+      { label: "Quality", href: "/solutions/quality" },
+      { label: "Planning", href: "/solutions/planning" },
+      { label: "Maintenance", href: "/solutions/maintenance" },
+      { label: "All solutions", href: "/solutions" },
+    ],
+  },
+  {
+    title: "Industries",
+    links: [
+      { label: "Auto components", href: "/industries/automotive" },
+      { label: "Steel", href: "/industries/steel" },
+      { label: "Cement", href: "/industries/cement" },
+      { label: "Pharma", href: "/industries/pharma" },
+      { label: "Chemicals", href: "/industries/chemical" },
+      { label: "All industries", href: "/industries" },
+    ],
+  },
+  {
+    title: "Company",
+    spanMobile: true,
+    links: [
+      { label: "Platform", href: "/platform" },
+      { label: "Field Notes", href: "/case-studies" },
+      { label: "About", href: "/about" },
+      { label: "Contact", href: "/contact" },
+      { label: "Book a site survey", href: "/contact#survey" },
+    ],
+  },
+];
 
 function FooterColumn({
   title,
   links,
+  spanMobile,
 }: {
   title: string;
-  links: readonly { label: string; href: string }[];
+  links: readonly FooterLink[];
+  spanMobile?: boolean;
 }) {
   return (
-    <div className="relative z-10">
+    <div className={spanMobile ? "relative z-10 col-span-2 sm:col-span-1" : "relative z-10"}>
       <p className="font-mono text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-primary">
         {title}
       </p>
-      <ul className="mt-5 space-y-2.5">
+      <ul
+        className={
+          spanMobile
+            ? "mt-5 grid grid-cols-2 gap-x-8 gap-y-2.5 sm:block sm:space-y-2.5"
+            : "mt-5 space-y-2.5"
+        }
+      >
         {links.map((link) => (
           <li key={link.href}>
             <Link
@@ -33,12 +82,6 @@ function FooterColumn({
   );
 }
 
-const companyColumnLinks = [
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
-  { label: "Book a site survey", href: "/contact#survey" },
-] as const;
-
 export function EditorialFooter() {
   return (
     <footer
@@ -46,7 +89,7 @@ export function EditorialFooter() {
       className="relative overflow-hidden bg-white text-on-surface"
     >
       <div className="relative z-10 mx-auto max-w-[1400px] px-5 pt-20 sm:px-6 md:pt-24 lg:px-10 lg:pt-28">
-        <div className="grid gap-14 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.55fr)] lg:gap-16">
+        <div className="grid gap-14 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.35fr)] lg:gap-16">
           <div className="max-w-xs">
             <Link
               href="/"
@@ -101,11 +144,15 @@ export function EditorialFooter() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.4fr)_minmax(0,1fr)] sm:gap-x-10">
-            <FooterColumn title="What we improve" links={footerLinks.solutions} />
-            <FooterColumn title="Industries" links={footerLinks.industries} />
-            <div className="col-span-2 sm:col-span-1"><FooterColumn title="Resources" links={footerLinks.resources} /></div>
-            <FooterColumn title="Company" links={companyColumnLinks} />
+          <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 sm:gap-x-10">
+            {FOOTER_COLUMNS.map((col) => (
+              <FooterColumn
+                key={col.title}
+                title={col.title}
+                links={col.links}
+                spanMobile={col.spanMobile}
+              />
+            ))}
           </div>
         </div>
       </div>
