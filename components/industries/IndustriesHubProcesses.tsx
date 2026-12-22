@@ -26,7 +26,7 @@ export function IndustriesHubProcesses() {
                   href={tile.href}
                   className="group block outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                 >
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-none border border-outline-variant bg-on-surface/8">
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-outline-variant bg-on-surface/8">
                     <Image
                       src={tile.imageSrc}
                       alt={tile.imageAlt}

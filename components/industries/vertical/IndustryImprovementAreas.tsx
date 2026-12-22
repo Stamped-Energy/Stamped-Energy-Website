@@ -32,7 +32,7 @@ export function IndustryImprovementAreas({ slug }: IndustryImprovementAreasProps
             return (
               <li key={item.area} className="h-full">
                 <Reveal delay={index * 0.05} className="h-full">
-                  <article className="flex h-full flex-col rounded-none border border-outline-variant bg-surface-lowest p-6 md:p-7">
+                  <article className="flex h-full flex-col rounded-2xl border border-outline-variant bg-surface-lowest p-6 md:p-7">
                     <div className="flex items-center justify-between gap-3">
                       <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-primary">
                         {String(index + 1).padStart(2, "0")} · {meta.label}

@@ -57,7 +57,7 @@ export function BlogMarkdown({ content, className }: BlogMarkdownProps) {
             </blockquote>
           ),
           table: ({ children }) => (
-            <div className="mt-6 overflow-x-auto rounded-none border border-outline-variant">
+            <div className="mt-6 overflow-x-auto rounded-2xl border border-outline-variant">
               <table className="min-w-full text-sm">{children}</table>
             </div>
           ),

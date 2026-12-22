@@ -21,7 +21,7 @@ export function SolutionMediaSlot({
   return (
     <div
       className={cn(
-        "relative flex w-full min-w-0 items-center justify-center overflow-hidden rounded-none border md:min-h-[18rem]",
+        "relative flex w-full min-w-0 items-center justify-center overflow-hidden rounded-2xl border md:min-h-[18rem]",
         "aspect-[16/10]",
         dark
           ? children

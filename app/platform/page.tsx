@@ -97,9 +97,7 @@ export default function PlatformPage() {
         <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
           <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:gap-16">
             <div>
-              <p className="font-mono text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-primary">
-                03 / HOW IT STARTS
-              </p>
+              
               <h2 className="mt-4 font-display text-[clamp(2rem,3.6vw,3.1rem)] font-normal leading-[1.06] tracking-[-0.03em] text-on-surface">
                 Built around the plant you already run.
               </h2>
@@ -128,12 +126,10 @@ export default function PlatformPage() {
       </section>
 
       {/* Dark obsidian read-only safety & control spread */}
-      <section data-nav-theme="dark" className="bg-secondary py-28 text-white md:py-36">
+      <section data-nav-theme="dark" className="mx-2 rounded-[28px] bg-secondary py-24 text-white sm:mx-3 md:mx-4 md:rounded-[36px] md:py-32">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
           <div className="max-w-3xl">
-            <p className="font-mono text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-primary">
-              04 / CONTROL &amp; SAFETY
-            </p>
+            
             <h2 className="mt-4 font-display text-[clamp(2rem,3.8vw,3.25rem)] font-normal leading-[1.06] tracking-[-0.03em]">
               Fits into your plant. Never takes control of it.
             </h2>
@@ -162,9 +158,7 @@ export default function PlatformPage() {
         <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
-              <p className="font-mono text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-primary">
-                05 / FOUR FUNCTIONS
-              </p>
+              
               <h2 className="mt-4 font-display text-[clamp(1.9rem,3.4vw,2.9rem)] font-normal leading-[1.06] tracking-[-0.03em] text-on-surface">
                 One timeline across every shift
               </h2>
@@ -182,7 +176,7 @@ export default function PlatformPage() {
               <li key={area.id}>
                 <Link
                   href={area.href}
-                  className="group grid gap-3 px-2 py-8 transition-colors hover:bg-surface-low/80 md:grid-cols-[5rem_16rem_1fr_auto] md:items-center md:gap-8"
+                  className="group my-1 grid gap-3 rounded-2xl px-4 py-8 transition-colors hover:bg-[#F6F6F8] md:grid-cols-[5rem_16rem_1fr_auto] md:items-center md:gap-8 md:px-6"
                 >
                   <span className="font-mono text-xs font-semibold text-on-surface-variant group-hover:text-primary">
                     {area.code}

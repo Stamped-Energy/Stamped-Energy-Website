@@ -54,7 +54,7 @@ export function V2AnatomyStage() {
                     aria-selected={isActive}
                     onClick={() => setActiveId(p.id)}
                     className={cn(
-                      "v2-cta-rect inline-flex items-center gap-2 border px-3.5 py-2.5 font-mono text-[0.64rem] uppercase tracking-[0.12em] transition-colors",
+                      "v2-cta-pill inline-flex items-center gap-2 border px-3.5 py-2.5 font-mono text-[0.64rem] uppercase tracking-[0.12em] transition-colors",
                       isActive
                         ? "border-on-surface bg-on-surface text-white"
                         : "border-outline-variant bg-white text-on-surface-variant hover:border-on-surface/45 hover:text-on-surface",
@@ -77,8 +77,8 @@ export function V2AnatomyStage() {
             </div>
           </div>
 
-          <div className="v2-plate-bracket bg-white shadow-[0_1px_0_rgba(11,14,17,0.04)]">
-            <div className="v2-plate-bracket-inner p-6 sm:p-8 md:p-10">
+          <div className="rounded-3xl bg-white shadow-[0_1px_0_rgba(11,14,17,0.04)]">
+            <div className=" p-6 sm:p-8 md:p-10">
               <div className="flex items-start justify-between gap-4 border-b border-outline-variant pb-4 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-on-surface-variant">
                 <span>{active.plate}</span>
                 <span className="text-on-surface">{active.machine}</span>

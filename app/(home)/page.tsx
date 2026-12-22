@@ -42,10 +42,10 @@ export default function HomePage() {
       <ExplodedMachineStage
         mode="scroll"
         sectionId="machine-anatomy"
-        eyebrow="04 / INSIDE THE MACHINE"
+        eyebrow="Inside the machine"
         title="Every machine opens into the signals that matter."
         description="Scroll to separate the real sub-assemblies. Stamped reads each layer together so a fault inside the machine surfaces before it becomes scrap or downtime."
-        surface="muted"
+        surface="light"
       />
       <V2ImprovementRows />
       <V2VerificationBand />

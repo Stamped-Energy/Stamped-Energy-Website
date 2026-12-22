@@ -33,7 +33,7 @@ export function BeforeYouBook({ className, showCta = true }: BeforeYouBookProps)
               </div>
             ) : null}
           </Reveal>
-          <dl className="grid gap-px overflow-hidden rounded-none border border-outline-variant bg-outline-variant sm:grid-cols-2 lg:col-span-8">
+          <dl className="grid gap-px overflow-hidden rounded-2xl border border-outline-variant bg-outline-variant sm:grid-cols-2 lg:col-span-8">
             {items.map((item) => (
               <div key={item.id} className="bg-surface-lowest p-5 md:p-6">
                 <dt className="font-display text-base font-bold text-on-surface">{item.question}</dt>

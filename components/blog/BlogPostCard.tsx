@@ -17,7 +17,7 @@ export function BlogPostCard({ post, className, dataAttr }: BlogPostCardProps) {
       href={`/blog/${post.slug}`}
       {...(dataAttr ? { [dataAttr]: true } : {})}
       className={cn(
-        "group flex h-full flex-col overflow-hidden rounded-none border border-outline-variant bg-surface-lowest transition-colors hover:border-primary",
+        "group flex h-full flex-col overflow-hidden rounded-2xl border border-outline-variant bg-surface-lowest transition-colors hover:border-primary",
         className,
       )}
     >
@@ -35,7 +35,7 @@ export function BlogPostCard({ post, className, dataAttr }: BlogPostCardProps) {
             {post.categoryLabel}
           </div>
         )}
-        <span className="absolute left-3 top-3 rounded-none bg-secondary/90 px-2.5 py-1 font-mono text-[0.6rem] font-semibold uppercase tracking-[0.14em] text-on-secondary">
+        <span className="absolute left-3 top-3 rounded-full bg-secondary/85 backdrop-blur-sm px-2.5 py-1 font-mono text-[0.6rem] font-semibold uppercase tracking-[0.14em] text-on-secondary">
           {post.categoryLabel}
         </span>
       </div>

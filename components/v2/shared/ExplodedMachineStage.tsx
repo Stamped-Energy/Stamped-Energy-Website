@@ -278,32 +278,33 @@ export function ExplodedMachineStage({
       id={sectionId}
       data-nav-theme="light"
       className={cn(
-        "relative w-full border-b border-outline-variant text-on-surface",
+        "relative w-full text-on-surface",
         surface === "muted" ? "bg-surface-low" : "bg-white",
       )}
     >
-      <div className="mx-auto flex min-h-[100svh] max-w-[1400px] flex-col justify-center px-5 py-16 sm:px-6 lg:min-h-[100svh] lg:px-10 lg:pt-24 lg:pb-8">
-        {/* Top architectural header row */}
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-end">
+      <div className="mx-auto flex min-h-[100svh] max-w-[1400px] flex-col justify-center px-5 py-20 sm:px-6 lg:min-h-[100svh] lg:px-10 lg:pt-24 lg:pb-12">
+        {/* Clean editorial header row */}
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-end">
           <div>
-            <p className="font-mono text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-primary">
-              {eyebrow}
-            </p>
-            <h2 className="mt-4 max-w-2xl font-display text-[clamp(2rem,4vw,3.4rem)] font-normal leading-[1.06] tracking-[-0.028em] text-on-surface">
+            <h2 className="max-w-2xl text-balance font-display text-[clamp(2rem,3.8vw,3.35rem)] font-medium leading-[1.06] tracking-[-0.032em] text-on-surface">
               {title}
             </h2>
           </div>
 
           <div className="lg:justify-self-end lg:text-right">
-            <p className="max-w-md text-[0.95rem] leading-7 text-on-surface-variant lg:ml-auto">
+            <p className="max-w-md text-[0.98rem] leading-7 text-on-surface-variant lg:ml-auto">
               {description}
             </p>
           </div>
         </div>
 
-        {/* Clean hairline machine tabs + interactive explode toggle */}
-        <div className="mt-10 flex flex-col gap-4 border-y border-outline-variant py-4 md:flex-row md:items-center md:justify-between">
-          <div className="flex flex-wrap items-center gap-6" role="tablist" aria-label="Machine sub-assemblies">
+        {/* Segmented pill machine tabs + rounded scrubber controls */}
+        <div className="mt-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+          <div
+            className="inline-flex flex-wrap items-center gap-1 rounded-full bg-black/[0.045] p-1"
+            role="tablist"
+            aria-label="Machine sub-assemblies"
+          >
             {EXPLODED_MACHINES.map((m, idx) => {
               const selected = idx === machineIndex;
               return (
@@ -314,25 +315,21 @@ export function ExplodedMachineStage({
                   aria-selected={selected}
                   onClick={() => handleSelectMachine(idx)}
                   className={cn(
-                    "relative pb-1 font-mono text-[0.66rem] font-semibold uppercase tracking-[0.16em] transition-colors",
+                    "rounded-full px-4 py-2 font-display text-[0.84rem] font-medium transition-all duration-200",
                     selected
-                      ? "text-on-surface"
-                      : "text-on-surface-variant/75 hover:text-on-surface",
+                      ? "bg-white text-on-surface shadow-[0_1px_3px_rgba(11,14,17,0.08)]"
+                      : "text-on-surface-variant hover:text-on-surface",
                   )}
                 >
-                  <span className="mr-2 text-primary">0{idx + 1}</span>
                   {m.title}
-                  {selected ? (
-                    <span className="absolute inset-x-0 -bottom-[17px] hidden h-[2px] bg-primary md:block" />
-                  ) : null}
                 </button>
               );
             })}
           </div>
 
-          <div className="flex flex-wrap items-center gap-5">
-            <div className="flex items-center gap-3">
-              <span className="font-mono text-[0.6rem] uppercase tracking-[0.16em] text-on-surface-variant">
+          <div className="flex flex-wrap items-center gap-4">
+            <div className="flex items-center gap-3 rounded-full bg-black/[0.04] px-4 py-2">
+              <span className="font-mono text-[0.6rem] uppercase tracking-[0.14em] text-on-surface-variant">
                 Explode
               </span>
               <input
@@ -342,7 +339,7 @@ export function ExplodedMachineStage({
                 value={pct}
                 aria-label="Sub-assembly explosion progress"
                 onChange={(e) => handleScrub(Number(e.target.value) / 100)}
-                className="v2-scrubber w-24 sm:w-32"
+                className="v2-scrubber w-24 sm:w-28"
               />
               <span className="w-8 font-mono text-[0.62rem] tabular-nums text-on-surface-variant">
                 {pct}%
@@ -352,117 +349,116 @@ export function ExplodedMachineStage({
             <button
               type="button"
               onClick={() => tweenTo(isExploded ? 0 : 1)}
-              className="v2-cta-rect inline-flex h-8 items-center border border-on-surface bg-on-surface px-3.5 font-mono text-[0.6rem] font-semibold uppercase tracking-[0.15em] text-white transition-colors hover:border-primary hover:bg-primary"
+              className="v2-cta-pill inline-flex h-10 items-center bg-on-surface px-5 font-display text-[0.84rem] font-medium text-white transition-colors hover:bg-primary"
             >
               {isExploded ? "Assemble" : "Explode view"}
             </button>
           </div>
         </div>
 
-        {/* Monumental isometric stage */}
-        <div className="relative mt-6 bg-white v2-plate-bracket">
-          <div className="v2-plate-bracket-inner relative px-4 py-6 sm:px-8 sm:py-8 lg:px-12 lg:py-6">
-            <div className="flex items-center justify-between gap-4 font-mono text-[0.6rem] uppercase tracking-[0.18em] text-on-surface-variant">
-              <span>{activeSpec.plate}</span>
-              <span className="hidden sm:inline">{activeSpec.layers.length} real CAD layers</span>
-            </div>
+        {/* Museum-grade rounded-3xl architectural gallery plate — zero crosshair brackets */}
+        <div className="relative mt-5 overflow-hidden rounded-3xl border border-black/[0.06] bg-[#F6F6F8] px-5 py-6 sm:px-8 sm:py-8 lg:px-12 lg:py-7">
+          <div className="flex items-center justify-between gap-4 font-mono text-[0.6rem] uppercase tracking-[0.16em] text-on-surface-variant/80">
+            <span>{activeSpec.plate.replaceAll("·", "/")}</span>
+            <span className="hidden rounded-full bg-white px-3 py-1 text-[0.58rem] font-medium text-on-surface-variant shadow-[0_1px_2px_rgba(11,14,17,0.04)] sm:inline">
+              {activeSpec.layers.length} CAD layers
+            </span>
+          </div>
 
-            <div className="relative mx-auto mt-1 w-full max-w-[680px] xl:max-w-[740px] aspect-[1000/740]">
-              {/* SSR fallback shown cleanly until inline SVG hydrates */}
-              {svgReadyId !== activeSpec.id ? (
-                <img
-                  src={activeSpec.fallbackImg}
-                  alt={`${activeSpec.title} isometric diagram`}
-                  className="h-full w-full object-contain"
-                />
-              ) : null}
-
-              {/* Live inline SVG container whose semantic <g data-layer> children translate independently */}
-              <div
-                ref={svgHostRef}
-                className={cn(
-                  "h-full w-full transition-opacity duration-300 [&>svg]:h-full [&>svg]:w-full",
-                  svgReadyId === activeSpec.id ? "opacity-100" : "opacity-0 pointer-events-none absolute inset-0",
-                )}
+          <div className="relative mx-auto mt-1 w-full max-w-[660px] xl:max-w-[720px] aspect-[1000/740]">
+            {svgReadyId !== activeSpec.id ? (
+              <img
+                src={activeSpec.fallbackImg}
+                alt={`${activeSpec.title} isometric diagram`}
+                className="h-full w-full object-contain"
               />
+            ) : null}
 
-              {/* Animated SVG engineering leader line pointing straight to exploded fault sensor */}
-              <svg
-                ref={leaderSvgRef}
-                viewBox="-120 -110 1000 740"
-                className="pointer-events-none absolute inset-0 h-full w-full"
-                style={{ opacity: mode === "interactive" ? 1 : 0 }}
-                aria-hidden
-              >
-                <circle
-                  cx={activeSpec.calloutAnchor.x}
-                  cy={activeSpec.calloutAnchor.y}
-                  r="6"
-                  fill="#F75440"
-                />
-                <circle
-                  cx={activeSpec.calloutAnchor.x}
-                  cy={activeSpec.calloutAnchor.y}
-                  r="14"
-                  fill="none"
-                  stroke="#F75440"
-                  strokeWidth="1.5"
-                  opacity="0.45"
-                />
-                <path
-                  data-leader-path
-                  d={
-                    activeSpec.calloutBox.align === "left"
-                      ? `M ${activeSpec.calloutAnchor.x} ${activeSpec.calloutAnchor.y} L ${activeSpec.calloutAnchor.x + 44} ${activeSpec.calloutBox.y + 22} L ${activeSpec.calloutBox.x} ${activeSpec.calloutBox.y + 22}`
-                      : `M ${activeSpec.calloutAnchor.x} ${activeSpec.calloutAnchor.y} L ${activeSpec.calloutAnchor.x - 44} ${activeSpec.calloutBox.y + 22} L ${activeSpec.calloutBox.x + 120} ${activeSpec.calloutBox.y + 22}`
-                  }
-                  fill="none"
-                  stroke="#F75440"
-                  strokeWidth="1.5"
-                />
-              </svg>
+            <div
+              ref={svgHostRef}
+              className={cn(
+                "h-full w-full transition-opacity duration-300 [&>svg]:h-full [&>svg]:w-full",
+                svgReadyId === activeSpec.id ? "opacity-100" : "opacity-0 pointer-events-none absolute inset-0",
+              )}
+            />
 
-              {/* Crisp floating HTML callout card pinned to exploded fault vector */}
-              <div
-                ref={calloutRef}
-                style={{
-                  left: `${Math.max(2, Math.min(72, toPctX(activeSpec.calloutBox.x) - (activeSpec.calloutBox.align === "right" ? 24 : 0)))}%`,
-                  top: `${Math.max(4, Math.min(62, toPctY(activeSpec.calloutBox.y)))}%`,
-                  opacity: mode === "interactive" ? 1 : 0,
-                }}
-                className="pointer-events-none absolute hidden w-56 border border-primary/40 bg-white/95 p-3 backdrop-blur-sm md:block"
-              >
-                <p className="flex items-center gap-1.5 font-mono text-[0.58rem] font-semibold uppercase tracking-[0.16em] text-primary">
-                  <span className="h-1.5 w-1.5 bg-primary" />
-                  {activeSpec.faultTag}
-                </p>
-                <p className="mt-1.5 font-display text-[0.95rem] font-medium leading-tight text-on-surface">
-                  {activeSpec.faultTitle}
-                </p>
-                <p className="mt-1 text-[0.74rem] leading-snug text-on-surface-variant">
-                  {activeSpec.faultDetail}
-                </p>
-              </div>
-            </div>
+            {/* Animated SVG engineering leader line pointing to exploded fault sensor */}
+            <svg
+              ref={leaderSvgRef}
+              viewBox="-120 -110 1000 740"
+              className="pointer-events-none absolute inset-0 h-full w-full"
+              style={{ opacity: mode === "interactive" ? 1 : 0 }}
+              aria-hidden
+            >
+              <circle
+                cx={activeSpec.calloutAnchor.x}
+                cy={activeSpec.calloutAnchor.y}
+                r="6"
+                fill="#F75440"
+              />
+              <circle
+                cx={activeSpec.calloutAnchor.x}
+                cy={activeSpec.calloutAnchor.y}
+                r="14"
+                fill="none"
+                stroke="#F75440"
+                strokeWidth="1.5"
+                opacity="0.4"
+              />
+              <path
+                data-leader-path
+                d={
+                  activeSpec.calloutBox.align === "left"
+                    ? `M ${activeSpec.calloutAnchor.x} ${activeSpec.calloutAnchor.y} L ${activeSpec.calloutAnchor.x + 44} ${activeSpec.calloutBox.y + 22} L ${activeSpec.calloutBox.x} ${activeSpec.calloutBox.y + 22}`
+                    : `M ${activeSpec.calloutAnchor.x} ${activeSpec.calloutAnchor.y} L ${activeSpec.calloutAnchor.x - 44} ${activeSpec.calloutBox.y + 22} L ${activeSpec.calloutBox.x + 120} ${activeSpec.calloutBox.y + 22}`
+                }
+                fill="none"
+                stroke="#F75440"
+                strokeWidth="1.5"
+              />
+            </svg>
 
-            {/* Mobile fault caption (always readable without overlay crowding) */}
-            <div className="mt-4 border-l-2 border-primary pl-3.5 md:hidden">
-              <p className="font-mono text-[0.58rem] font-semibold uppercase tracking-[0.16em] text-primary">
-                {activeSpec.faultTag}
+            {/* Floating rounded-2xl frosted glass fault callout */}
+            <div
+              ref={calloutRef}
+              style={{
+                left: `${Math.max(2, Math.min(72, toPctX(activeSpec.calloutBox.x) - (activeSpec.calloutBox.align === "right" ? 24 : 0)))}%`,
+                top: `${Math.max(4, Math.min(62, toPctY(activeSpec.calloutBox.y)))}%`,
+                opacity: mode === "interactive" ? 1 : 0,
+              }}
+              className="pointer-events-none absolute hidden w-60 rounded-2xl bg-white/92 p-4 shadow-[0_12px_32px_rgba(11,14,17,0.10)] backdrop-blur-md md:block"
+            >
+              <p className="flex items-center gap-2 font-mono text-[0.58rem] font-semibold uppercase tracking-[0.14em] text-primary">
+                <span className="h-2 w-2 rounded-full bg-primary" />
+                {activeSpec.faultTag.replaceAll("·", "/")}
               </p>
-              <p className="mt-1 font-display text-base font-medium text-on-surface">
+              <p className="mt-2 font-display text-[1rem] font-medium leading-tight text-on-surface">
                 {activeSpec.faultTitle}
               </p>
-              <p className="mt-0.5 text-xs leading-relaxed text-on-surface-variant">
+              <p className="mt-1.5 text-[0.78rem] leading-snug text-on-surface-variant">
                 {activeSpec.faultDetail}
               </p>
             </div>
           </div>
+
+          {/* Mobile fault caption */}
+          <div className="mt-4 rounded-2xl bg-white p-4 shadow-[0_2px_10px_rgba(11,14,17,0.05)] md:hidden">
+            <p className="flex items-center gap-2 font-mono text-[0.58rem] font-semibold uppercase tracking-[0.14em] text-primary">
+              <span className="h-2 w-2 rounded-full bg-primary" />
+              {activeSpec.faultTag.replaceAll("·", "/")}
+            </p>
+            <p className="mt-1.5 font-display text-base font-medium text-on-surface">
+              {activeSpec.faultTitle}
+            </p>
+            <p className="mt-1 text-xs leading-relaxed text-on-surface-variant">
+              {activeSpec.faultDetail}
+            </p>
+          </div>
         </div>
 
-        {/* Bottom hairline sub-assembly inspector strip (hover or click any layer to isolate it!) */}
-        <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-outline-variant pt-4">
-          <span className="font-mono text-[0.58rem] font-semibold uppercase tracking-[0.18em] text-on-surface-variant">
+        {/* Clean rounded-full layer inspector chips */}
+        <div className="mt-5 flex flex-wrap items-center gap-2">
+          <span className="mr-2 font-mono text-[0.58rem] font-semibold uppercase tracking-[0.16em] text-on-surface-variant">
             Layers
           </span>
           {activeSpec.layers.map((layer) => {
@@ -478,22 +474,22 @@ export function ExplodedMachineStage({
                   setActiveLayerId((cur) => (cur === layer.id ? null : layer.id));
                 }}
                 className={cn(
-                  "inline-flex items-center gap-1.5 font-mono text-[0.6rem] uppercase tracking-[0.12em] transition-colors",
+                  "inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-[0.6rem] uppercase tracking-[0.1em] transition-all duration-150",
                   isHighlighted
-                    ? "text-on-surface"
+                    ? "bg-on-surface text-white"
                     : layer.isFaultTarget
-                      ? "text-primary hover:text-primary"
-                      : "text-on-surface-variant hover:text-on-surface",
+                      ? "bg-primary/10 text-primary hover:bg-primary/18"
+                      : "bg-black/[0.04] text-on-surface-variant hover:bg-black/[0.08] hover:text-on-surface",
                 )}
               >
                 <span
                   className={cn(
-                    "h-1.5 w-1.5",
-                    layer.isFaultTarget
-                      ? "bg-primary"
-                      : isHighlighted
-                        ? "bg-on-surface"
-                        : "bg-outline-variant",
+                    "h-1.5 w-1.5 rounded-full",
+                    isHighlighted
+                      ? "bg-white"
+                      : layer.isFaultTarget
+                        ? "bg-primary"
+                        : "bg-on-surface-variant/45",
                   )}
                 />
                 {layer.label}

@@ -23,9 +23,7 @@ export function AboutPageView() {
       <section data-nav-theme="light" className="bg-white py-28 md:py-36">
         <div className="mx-auto grid max-w-[1400px] gap-12 px-5 sm:px-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-20 lg:px-10">
           <div>
-            <p className="font-mono text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-primary">
-              02 / OUR STORY
-            </p>
+            
             <h2 className="mt-4 font-display text-[clamp(2rem,3.6vw,3.1rem)] font-normal leading-[1.06] tracking-[-0.03em] text-on-surface">
               Started on the plant floor, not in a slide deck.
             </h2>
@@ -43,11 +41,9 @@ export function AboutPageView() {
       </section>
 
       {/* Four plant decisions index */}
-      <section data-nav-theme="dark" className="bg-secondary py-24 text-white md:py-32">
+      <section data-nav-theme="dark" className="mx-2 rounded-[28px] bg-secondary py-20 text-white sm:mx-3 md:mx-4 md:rounded-[36px] md:py-28">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
-          <p className="font-mono text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-primary">
-            03 / WHAT WE BUILD FOR
-          </p>
+          
           <h2 className="mt-4 max-w-2xl font-display text-[clamp(1.85rem,3.4vw,2.9rem)] font-normal leading-[1.08] tracking-[-0.025em]">
             Four calls plant teams make on every shift
           </h2>
@@ -74,9 +70,7 @@ export function AboutPageView() {
       <section id="founders" data-nav-theme="light" className="bg-white py-28 md:py-36">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
           <div className="max-w-2xl">
-            <p className="font-mono text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-primary">
-              04 / LEADERSHIP
-            </p>
+            
             <h2 className="mt-4 font-display text-[clamp(2rem,3.6vw,3.1rem)] font-normal leading-[1.06] tracking-[-0.03em] text-on-surface">
               {aboutContent.team.title}
             </h2>
@@ -88,7 +82,7 @@ export function AboutPageView() {
           <div className="mt-16 grid gap-12 md:grid-cols-2 md:gap-14">
             {aboutContent.team.members.map((member) => (
               <article key={member.id} className="group border-t border-outline-variant pt-8">
-                <div className="relative aspect-[4/4.2] w-full max-w-md overflow-hidden bg-surface-low">
+                <div className="relative aspect-[4/4.2] w-full max-w-md overflow-hidden rounded-3xl bg-[#F6F6F8]">
                   <Image
                     src={member.imageSrc}
                     alt={member.imageAlt}
@@ -102,9 +96,7 @@ export function AboutPageView() {
                     <h3 className="font-display text-[1.55rem] font-medium tracking-[-0.02em] text-on-surface">
                       {member.name}
                     </h3>
-                    <p className="mt-1 font-mono text-[0.64rem] uppercase tracking-[0.18em] text-primary">
-                      {member.role}
-                    </p>
+                    
                   </div>
                   <a
                     href={member.linkedIn}
@@ -125,11 +117,9 @@ export function AboutPageView() {
       </section>
 
       {/* Commitments + quiet hiring line */}
-      <section data-nav-theme="light" className="border-t border-outline-variant bg-surface-low py-24 md:py-32">
+      <section data-nav-theme="light" className="bg-[#F6F6F8] py-24 md:py-32">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
-          <p className="font-mono text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-primary">
-            05 / COMMITMENTS
-          </p>
+          
           <div className="mt-12 grid gap-10 md:grid-cols-3 md:gap-12">
             {aboutContent.values.items.map((item, idx) => (
               <div key={item.id} className="border-t border-on-surface/15 pt-6">

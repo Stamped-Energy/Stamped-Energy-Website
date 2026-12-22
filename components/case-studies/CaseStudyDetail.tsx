@@ -91,7 +91,7 @@ export function CaseStudyDetailView({ study }: CaseStudyDetailViewProps) {
           <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[minmax(0,42rem)_240px] lg:justify-center lg:gap-16">
             <div className="min-w-0 space-y-8">
               {study.clientContext ? (
-                <article data-cs-detail className="rounded-none border border-outline-variant bg-surface-low p-5 md:p-6">
+                <article data-cs-detail className="rounded-2xl border border-outline-variant bg-surface-low p-5 md:p-6">
                   <SectionBadge label="Client & context" />
                   <p className="mt-4 text-base leading-7 text-on-surface md:text-lg">
                     {study.clientContext}
@@ -114,7 +114,7 @@ export function CaseStudyDetailView({ study }: CaseStudyDetailViewProps) {
                     {study.outcomes.map((outcome) => (
                       <li
                         key={outcome}
-                        className="rounded-none border border-outline-variant bg-surface-lowest px-4 py-3 text-sm leading-6 text-on-surface md:text-base"
+                        className="rounded-2xl border border-outline-variant bg-surface-lowest px-4 py-3 text-sm leading-6 text-on-surface md:text-base"
                       >
                         {outcome}
                       </li>
@@ -134,7 +134,7 @@ export function CaseStudyDetailView({ study }: CaseStudyDetailViewProps) {
             </div>
 
             <aside data-cs-detail className="space-y-5 lg:sticky lg:top-36 lg:self-start">
-              <div className="rounded-none border border-outline-variant bg-surface-low p-5">
+              <div className="rounded-2xl border border-outline-variant bg-surface-low p-5">
                 <p className="text-xs font-semibold uppercase tracking-[0.12em] text-on-surface-variant">
                   Industry
                 </p>
@@ -145,7 +145,7 @@ export function CaseStudyDetailView({ study }: CaseStudyDetailViewProps) {
                 </p>
               </div>
               <ArticleAuthorCard author={study.author} />
-              <div className="rounded-none border border-outline-variant bg-surface-lowest p-5">
+              <div className="rounded-2xl border border-outline-variant bg-surface-lowest p-5">
                 <p className="text-sm font-bold text-on-surface">
                   Want to see this on your plant?
                 </p>

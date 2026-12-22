@@ -22,7 +22,7 @@ function FooterColumn({
           <li key={link.href}>
             <Link
               href={link.href}
-              className="text-[0.9rem] leading-6 text-on-surface/80 transition-colors duration-200 hover:text-primary"
+              className="whitespace-nowrap text-[0.9rem] leading-6 text-on-surface/78 transition-colors duration-200 hover:text-primary"
             >
               {link.label}
             </Link>
@@ -37,19 +37,16 @@ const companyColumnLinks = [
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
   { label: "Book a site survey", href: "/contact#survey" },
-  ...(COMPANY_LINKEDIN_URL
-    ? []
-    : []),
 ] as const;
 
 export function EditorialFooter() {
   return (
     <footer
       data-nav-theme="light"
-      className="relative overflow-hidden border-t border-outline-variant bg-white text-on-surface"
+      className="relative overflow-hidden bg-white text-on-surface"
     >
       <div className="relative z-10 mx-auto max-w-[1400px] px-5 pt-20 sm:px-6 md:pt-24 lg:px-10 lg:pt-28">
-        <div className="grid gap-14 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.45fr)] lg:gap-16">
+        <div className="grid gap-14 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.55fr)] lg:gap-16">
           <div className="max-w-xs">
             <Link
               href="/"
@@ -63,22 +60,22 @@ export function EditorialFooter() {
                 height={34}
                 className="h-[34px] w-[34px] shrink-0"
               />
-              <span className="font-display text-[1.65rem] font-medium leading-none tracking-[-0.03em] text-on-surface">
+              <span className="font-display text-[1.6rem] font-semibold leading-none tracking-[-0.03em] text-on-surface">
                 {siteConfig.name}
               </span>
             </Link>
 
-            <p className="mt-5 font-mono text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-on-surface-variant">
+            <p className="mt-5 font-mono text-[0.64rem] font-semibold uppercase tracking-[0.2em] text-on-surface-variant">
               AI for plant operations
             </p>
 
-            <p className="mt-3 max-w-[26ch] font-display text-[1.15rem] font-normal leading-snug tracking-[-0.015em] text-balance text-on-surface">
+            <p className="mt-3 max-w-[26ch] font-display text-[1.12rem] font-normal leading-snug tracking-[-0.015em] text-balance text-on-surface">
               Find and test better ways to run your plant.
             </p>
 
-            <div className="mt-7 space-y-1 text-[0.8rem] leading-6 text-on-surface-variant">
+            <div className="mt-7 space-y-1 text-[0.82rem] leading-6 text-on-surface-variant">
               <p>© {new Date().getFullYear()} Stamped. All rights reserved.</p>
-              <p>
+              <p className="flex flex-wrap items-center gap-2">
                 <a
                   href={`mailto:${siteConfig.contactEmail}`}
                   className="transition-colors hover:text-primary"
@@ -87,7 +84,9 @@ export function EditorialFooter() {
                 </a>
                 {COMPANY_LINKEDIN_URL ? (
                   <>
-                    <span className="mx-2 text-outline-variant">·</span>
+                    <span className="text-outline-variant" aria-hidden>
+                      /
+                    </span>
                     <a
                       href={COMPANY_LINKEDIN_URL}
                       target="_blank"
@@ -102,16 +101,16 @@ export function EditorialFooter() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.25fr)_minmax(0,0.9fr)] sm:gap-x-10">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.4fr)_minmax(0,1fr)] sm:gap-x-10">
             <FooterColumn title="What we improve" links={footerLinks.solutions} />
             <FooterColumn title="Industries" links={footerLinks.industries} />
-            <FooterColumn title="Resources" links={footerLinks.resources} />
+            <div className="col-span-2 sm:col-span-1"><FooterColumn title="Resources" links={footerLinks.resources} /></div>
             <FooterColumn title="Company" links={companyColumnLinks} />
           </div>
         </div>
       </div>
 
-      {/* Engraved red-duotone steel plant illustration rising across full width */}
+      {/* Engraved red-duotone steel plant illustration rising seamlessly from pure white */}
       <FooterSkyline />
     </footer>
   );

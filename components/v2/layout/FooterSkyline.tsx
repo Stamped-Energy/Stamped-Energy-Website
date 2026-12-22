@@ -19,7 +19,7 @@ export function FooterSkyline() {
       }
       gsap.fromTo(
         imgRef.current,
-        { yPercent: 6, scale: 1.025 },
+        { yPercent: 10, scale: 1.05 },
         {
           yPercent: 0,
           scale: 1,
@@ -28,7 +28,7 @@ export function FooterSkyline() {
             trigger: wrapRef.current,
             start: "top bottom",
             end: "bottom bottom",
-            scrub: 0.55,
+            scrub: 0.6,
           },
         },
       );
@@ -46,7 +46,6 @@ export function FooterSkyline() {
         ref={imgRef}
         className="relative mx-auto w-full max-w-[1920px] will-change-transform"
       >
-        {/* Pure #FFFFFF keyed engraving from Figma Page 2 reference */}
         <img
           src={ENGRAVING_SRC}
           alt=""

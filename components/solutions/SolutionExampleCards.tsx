@@ -15,7 +15,7 @@ export function SolutionExampleCards({
       {items.map((item) => (
         <li
           key={item.id}
-          className="flex flex-col rounded-none border border-outline-variant bg-surface-lowest p-6 md:p-7"
+          className="flex flex-col rounded-2xl border border-outline-variant bg-surface-lowest p-6 md:p-7"
         >
           <div className="flex flex-wrap items-center gap-2">
             {label ? (

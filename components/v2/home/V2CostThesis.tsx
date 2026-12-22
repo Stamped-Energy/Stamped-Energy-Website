@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+import { ScrollDriftCard, ScrollRuleDraw } from "@/components/v2/shared/ScrollMotion";
+
 const FRICTION_POINTS = [
   {
     num: "01",
@@ -25,50 +27,43 @@ const FRICTION_POINTS = [
 
 export function V2CostThesis() {
   return (
-    <section data-nav-theme="light" className="bg-white py-28 md:py-36 lg:py-44">
+    <section data-nav-theme="light" className="bg-white py-24 md:py-32 lg:py-40">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-20">
-          <div>
-            <p className="font-mono text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-primary">
-              02 / THE GAP
-            </p>
-            <h2 className="mt-5 font-display text-[clamp(2.15rem,4vw,3.45rem)] font-normal leading-[1.06] tracking-[-0.03em] text-on-surface">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-20">
+          <ScrollDriftCard yFrom={26} yTo={0}>
+            <h2 className="max-w-2xl text-balance font-display text-[clamp(2.15rem,4vw,3.5rem)] font-medium leading-[1.06] tracking-[-0.032em] text-on-surface">
               One department&apos;s fix often becomes another department&apos;s cost.
             </h2>
-          </div>
+          </ScrollDriftCard>
 
-          <div className="flex flex-col justify-end">
-            <p className="value-proposition max-w-lg text-[1.05rem] leading-8 text-on-surface-variant">
+          <ScrollDriftCard yFrom={40} yTo={0} className="flex flex-col justify-end">
+            <p className="value-proposition max-w-lg text-[1.04rem] leading-8 text-on-surface-variant">
               Process, quality, planning and maintenance each guard their own sheet. Energy shows up in every one. When decisions run without a shared view of the whole plant, small losses hide between handovers.
             </p>
             <Link
               href="/about"
-              className="group mt-8 inline-flex w-fit items-center gap-2 font-mono text-[0.66rem] font-semibold uppercase tracking-[0.18em] text-primary"
+              className="mt-8 inline-flex w-fit items-center gap-2 rounded-full border border-outline-variant px-5 py-2.5 font-display text-[0.86rem] font-medium text-on-surface transition-colors hover:border-on-surface hover:bg-surface-low"
             >
-              <span className="border-b border-primary/40 pb-0.5 transition-colors group-hover:border-primary">
-                Our plant-floor story
-              </span>
-              <span className="transition-transform group-hover:translate-x-1" aria-hidden>
-                →
-              </span>
+              Our plant-floor story
+              <span aria-hidden>→</span>
             </Link>
-          </div>
+          </ScrollDriftCard>
         </div>
 
-        {/* Spacious 4-column hairline tension index — zero cards */}
-        <div className="mt-20 grid grid-cols-1 gap-x-10 gap-y-10 border-t border-outline-variant pt-12 sm:grid-cols-2 lg:mt-24 lg:grid-cols-4">
-          {FRICTION_POINTS.map((item) => (
-            <div key={item.num} className="flex flex-col">
-              <span className="font-mono text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-on-surface-variant/70">
-                {item.num}
-              </span>
-              <h3 className="mt-3 font-display text-[1.2rem] font-medium tracking-[-0.015em] text-on-surface">
-                {item.title}
-              </h3>
-              <p className="mt-2.5 text-[0.9rem] leading-6 text-on-surface-variant">
-                {item.detail}
-              </p>
-            </div>
+        <ScrollRuleDraw className="mt-16 lg:mt-20" />
+
+        <div className="grid grid-cols-1 gap-x-12 gap-y-10 pt-12 sm:grid-cols-2 lg:grid-cols-4">
+          {FRICTION_POINTS.map((item, idx) => (
+            <ScrollDriftCard key={item.num} yFrom={18 + idx * 14} yTo={0} start="top 95%" end="top 42%">
+              <div className="flex flex-col">
+                <h3 className="font-display text-[1.22rem] font-medium tracking-[-0.018em] text-on-surface">
+                  {item.title}
+                </h3>
+                <p className="mt-2.5 text-[0.92rem] leading-6 text-on-surface-variant">
+                  {item.detail}
+                </p>
+              </div>
+            </ScrollDriftCard>
           ))}
         </div>
       </div>

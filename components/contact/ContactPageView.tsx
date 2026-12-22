@@ -19,10 +19,7 @@ export function ContactPageView() {
       <section id="survey" data-nav-theme="light" className="bg-white py-24 md:py-32 lg:py-36">
         <div className="mx-auto grid max-w-[1400px] gap-16 px-5 sm:px-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-20 lg:px-10">
           <div>
-            <p className="font-mono text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-primary">
-              02 / WHAT HAPPENS NEXT
-            </p>
-            <h2 className="mt-4 font-display text-[clamp(1.85rem,3.2vw,2.75rem)] font-normal leading-[1.08] tracking-[-0.025em] text-on-surface">
+            <h2 className="text-balance font-display text-[clamp(1.85rem,3.2vw,2.75rem)] font-normal leading-[1.08] tracking-[-0.025em] text-on-surface">
               Three steps, and you decide at each one.
             </h2>
             <p className="mt-5 text-[0.98rem] leading-8 text-on-surface-variant">
@@ -58,7 +55,7 @@ export function ContactPageView() {
             </div>
           </div>
 
-          <div className="border border-outline-variant bg-surface-low/55 p-6 sm:p-10 lg:p-12">
+          <div className="rounded-3xl bg-[#F6F6F8] p-7 sm:p-10 lg:p-12">
             <div className="mb-8 border-b border-outline-variant pb-5">
               <p className="font-mono text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-primary">
                 Site survey request

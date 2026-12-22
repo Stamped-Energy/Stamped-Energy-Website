@@ -1,27 +1,62 @@
-import Link from "next/link";
+"use client";
 
+import Link from "next/link";
+import { useRef } from "react";
+
+import { useMotion } from "@/components/motion/MotionProvider";
 import { v2HomeContent } from "@/lib/content";
+import { gsap, useGSAP } from "@/lib/motion/gsap";
 
 export function V2ClosingBand() {
   const { closing } = v2HomeContent;
+  const wrapRef = useRef<HTMLElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
+  const { isReady, prefersReducedMotion } = useMotion();
+
+  useGSAP(
+    () => {
+      if (!isReady || prefersReducedMotion || !wrapRef.current || !cardRef.current) return;
+      gsap.fromTo(
+        cardRef.current,
+        { scale: 0.94, y: 32 },
+        {
+          scale: 1,
+          y: 0,
+          ease: "none",
+          scrollTrigger: {
+            trigger: wrapRef.current,
+            start: "top 95%",
+            end: "top 40%",
+            scrub: 0.55,
+          },
+        },
+      );
+    },
+    { scope: wrapRef, dependencies: [isReady, prefersReducedMotion] },
+  );
+
   return (
-    <section data-nav-theme="orange" className="bg-primary py-20 text-white md:py-24">
-      <div className="mx-auto flex max-w-[1400px] flex-col gap-10 px-5 sm:px-6 lg:flex-row lg:items-end lg:justify-between lg:px-10">
-        <div className="max-w-2xl">
-          <p className="font-mono text-[0.64rem] font-semibold uppercase tracking-[0.2em] text-white/80">
-            Next step
-          </p>
-          <h2 className="mt-4 font-display text-[clamp(2rem,3.8vw,3.1rem)] font-medium leading-[1.06] tracking-[-0.03em] text-balance">
-            {closing.title}
-          </h2>
-          <p className="mt-4 max-w-xl text-sm leading-7 text-white/92 md:text-base">{closing.body}</p>
-        </div>
-        <Link
-          href={closing.cta.href}
-          className="v2-cta-rect v2-cta-wipe inline-flex h-14 shrink-0 items-center justify-center bg-secondary px-8 font-mono text-[0.7rem] font-semibold uppercase tracking-[0.15em] text-white transition-[filter] hover:brightness-110"
+    <section ref={wrapRef} data-nav-theme="light" className="bg-white py-10 md:py-16">
+      <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-10">
+        <div
+          ref={cardRef}
+          className="flex flex-col gap-10 rounded-[28px] bg-primary px-7 py-14 text-white will-change-transform sm:px-10 md:rounded-[36px] md:px-14 md:py-20 lg:flex-row lg:items-end lg:justify-between lg:px-16"
         >
-          {closing.cta.label}
-        </Link>
+          <div className="max-w-2xl">
+            <h2 className="font-display text-[clamp(2rem,3.8vw,3.15rem)] font-medium leading-[1.06] tracking-[-0.032em] text-balance">
+              {closing.title}
+            </h2>
+            <p className="mt-4 max-w-xl text-[0.98rem] leading-7 text-white/92 md:text-[1.04rem]">
+              {closing.body}
+            </p>
+          </div>
+          <Link
+            href={closing.cta.href}
+            className="v2-cta-pill inline-flex h-13 shrink-0 items-center justify-center bg-secondary px-8 py-3.5 font-display text-[0.92rem] font-medium text-white transition-all duration-200 hover:bg-white hover:text-on-surface"
+          >
+            {closing.cta.label}
+          </Link>
+        </div>
       </div>
     </section>
   );
