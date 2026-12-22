@@ -413,7 +413,7 @@ export function buildBlogPostingSchema(
     publisher: organizationPublisher,
     mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": `${SITE_URL}/blog/${post.slug}`,
+      "@id": absoluteUrl(`/blog/${post.slug}`),
     },
     keywords: post.tags.join(", "),
     articleSection: post.category,

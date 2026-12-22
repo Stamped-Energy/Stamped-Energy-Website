@@ -1,3 +1,5 @@
+import type { FaqItem } from "@/lib/seo/extract-faq";
+
 /**
  * How an engagement starts and how it is priced. Single source for /contact, /platform,
  * the home FAQ, solution and industry pages, JSON-LD and llms.txt.
@@ -81,3 +83,8 @@ export const BEFORE_YOU_BOOK: { eyebrow: string; title: string; items: Objection
     },
   ],
 };
+
+/** Same Q&A as {@link BEFORE_YOU_BOOK} for FAQPage JSON-LD (question + answer only). */
+export const BEFORE_YOU_BOOK_FAQ_ITEMS: FaqItem[] = BEFORE_YOU_BOOK.items.map(
+  ({ question, answer }) => ({ question, answer }),
+);
