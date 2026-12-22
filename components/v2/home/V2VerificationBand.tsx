@@ -74,14 +74,9 @@ export function V2VerificationBand() {
           </p>
 
           <ul className="key-numbers mt-12 grid gap-x-10 gap-y-8 border-t border-white/[0.12] pt-10 sm:grid-cols-2">
-            {verification.keyNumbers.map((item) => (
+            {verification.lines.map((item) => (
               <li key={item.id}>
-                <p className="font-display text-[1.16rem] font-medium leading-snug text-white">
-                  {item.title}
-                </p>
-                <p className="mt-1.5 text-[0.9rem] leading-6 text-white/58">
-                  {item.detail}
-                </p>
+                <p className="text-[1rem] leading-7 text-white/82">{item.text}</p>
               </li>
             ))}
           </ul>

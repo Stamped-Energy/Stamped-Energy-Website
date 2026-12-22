@@ -5,23 +5,21 @@ import { ScrollDriftCard, ScrollRuleDraw } from "@/components/v2/shared/ScrollMo
 const FRICTION_POINTS = [
   {
     num: "01",
-    title: "Records live in silos",
-    detail: "SCADA, load cards, lab sheets and meters rarely share one timeline.",
+    title: "Changes are still proven on the live line",
+    detail:
+      "Trying a new setting or material usually means trial batches on running equipment, risking scrap and stoppages before anyone knows how the line will react.",
   },
   {
     num: "02",
-    title: "Alarms arrive without cause",
-    detail: "A threshold trips, yet teams still hunt across shifts for what moved first.",
+    title: "Drift hides inside limits until a batch is lost",
+    detail:
+      "Fixed alarms only fire after a threshold is crossed. Gradual process drift and machine wear build up quietly until parts fail inspection or a machine stops.",
   },
   {
     num: "03",
-    title: "Fixes walk out with people",
-    detail: "When a senior engineer changes shift, the reasoning leaves with them.",
-  },
-  {
-    num: "04",
-    title: "Local wins hide plant cost",
-    detail: "One section optimizes in isolation while scrap or power loss lands next door.",
+    title: "The best settings stay with the best shift",
+    detail:
+      "Most plants run more machines than their engineers can study continuously. Good fixes slip back as loads, raw material and ambient conditions change.",
   },
 ] as const;
 
@@ -29,20 +27,17 @@ export function V2CostThesis() {
   return (
     <section data-nav-theme="light" className="bg-white py-24 md:py-32 lg:py-40">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-20">
-          <ScrollDriftCard yFrom={26} yTo={0}>
-            <h2 className="max-w-2xl text-balance font-display text-[clamp(2.15rem,4vw,3.5rem)] font-medium leading-[1.06] tracking-[-0.032em] text-on-surface">
-              One department&apos;s fix often becomes another department&apos;s cost.
+        <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between md:gap-12">
+          <ScrollDriftCard yFrom={26} yTo={0} className="value-proposition">
+            <h2 className="max-w-3xl text-balance font-display text-[clamp(2.15rem,4vw,3.5rem)] font-medium leading-[1.06] tracking-[-0.032em] text-on-surface">
+              Your plant already keeps the records. Turn them into a working model.
             </h2>
           </ScrollDriftCard>
 
-          <ScrollDriftCard yFrom={40} yTo={0} className="flex flex-col justify-end">
-            <p className="value-proposition max-w-lg text-[1.04rem] leading-8 text-on-surface-variant">
-              Process, quality, planning and maintenance each guard their own sheet. Energy shows up in every one. When decisions run without a shared view of the whole plant, small losses hide between handovers.
-            </p>
+          <ScrollDriftCard yFrom={40} yTo={0} className="shrink-0">
             <Link
               href="/about"
-              className="mt-8 inline-flex w-fit items-center gap-2 rounded-full border border-outline-variant px-5 py-2.5 font-display text-[0.86rem] font-medium text-on-surface transition-colors hover:border-on-surface hover:bg-surface-low"
+              className="inline-flex w-fit items-center gap-2 rounded-full border border-outline-variant px-5 py-2.5 font-display text-[0.86rem] font-medium text-on-surface transition-colors hover:border-on-surface hover:bg-surface-low"
             >
               Our plant-floor story
               <span aria-hidden>→</span>
@@ -52,7 +47,7 @@ export function V2CostThesis() {
 
         <ScrollRuleDraw className="mt-16 lg:mt-20" />
 
-        <div className="grid grid-cols-1 gap-x-12 gap-y-10 pt-12 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-x-12 gap-y-10 pt-12 sm:grid-cols-2 lg:grid-cols-3">
           {FRICTION_POINTS.map((item, idx) => (
             <ScrollDriftCard key={item.num} yFrom={18 + idx * 14} yTo={0} start="top 95%" end="top 42%">
               <div className="flex flex-col">

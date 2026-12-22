@@ -157,10 +157,7 @@ export function BlogCatalog({
       <Container>
         <div data-blog-catalog>
           <div className="border-b border-outline-variant/40 pb-5 md:pb-6">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">
-              All articles
-            </p>
-            <h2 className="mt-1 text-lg font-bold text-on-surface md:text-xl">
+            <h2 className="text-lg font-bold text-on-surface md:text-xl">
               Browse by topic
             </h2>
           </div>

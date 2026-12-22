@@ -46,7 +46,6 @@ export function BlogFeatured({ posts, databaseError = false }: BlogFeaturedProps
     <section ref={sectionRef} className="border-b border-outline-variant/40 bg-surface py-8 md:section-y">
       <Container>
         <SectionHeading
-          eyebrow="Featured"
           title="Featured notes"
           description="Practical notes for plant heads and the engineers who run the lines."
           align="center"

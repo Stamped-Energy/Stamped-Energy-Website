@@ -8,8 +8,8 @@ export function ContactPageView() {
     <>
       <EditorialPageHero
         index="01 / CONTACT"
-        title="Book a site survey."
-        description="We spend a few days on your floor with your plant head, quality and maintenance teams, then send a written read-out of where efficiency is being lost and what we would change first."
+        title="See Stamped on your own plant data."
+        description="Book a site survey to walk one line with our team, agree on a baseline and see where scrap, downtime or energy can be recovered."
         imageSrc="/images/stock/hot-metal-worker.jpg"
         imageAlt="Foundry floor workers pouring molten metal"
         cta={{ label: "Fill the survey form", href: "#survey" }}

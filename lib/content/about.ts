@@ -13,9 +13,9 @@ export const plantDecisionMoves = [
 export const aboutContent = {
   hero: {
     eyebrow: "About Stamped",
-    title: "Plants have the data to run better, and we build the way to act on it.",
+    title: "Making industrial plants smarter.",
     description:
-      "Stamped is built by engineers from IIT Roorkee for the people who run Indian plants: plant heads, process and quality engineers, and maintenance teams.",
+      "We build AI for plant operations so factory teams can move from monitoring what already went wrong to improving how the whole plant runs every shift.",
     heroImageSrc: "/industries/plant/steel/welding.jpg",
     heroImageAlt: "Welder at work on a plant floor",
   },

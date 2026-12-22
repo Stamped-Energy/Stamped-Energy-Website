@@ -29,6 +29,9 @@ export function V2IndustriesMatrix() {
               <span aria-hidden>→</span>
             </Link>
           </div>
+          <p className="mt-6 max-w-3xl text-balance text-[1.02rem] leading-8 text-on-surface-variant">
+            {industries.framing}
+          </p>
         </ScrollDriftCard>
 
         <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_360px] lg:gap-14">

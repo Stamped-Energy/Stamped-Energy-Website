@@ -40,23 +40,18 @@ const HOW_IT_STARTS = [
 const SAFETY_PILLARS = [
   {
     code: "01",
-    title: "Read-only to PLCs",
-    detail: "Stamped reads operational data. It never writes directly to PLCs or safety interlocks.",
+    title: "Tested on the world model",
+    detail: "Every recommendation is tested against your plant's physics and operating constraints on the world model before it ever reaches the floor.",
   },
   {
     code: "02",
-    title: "Limits set beforehand",
-    detail: "Your plant head defines thermal, quality and load boundaries before recommendations go live.",
+    title: "Your team approves",
+    detail: "Your team approves each change, and the ones that prove themselves keep running inside your limits.",
   },
   {
     code: "03",
-    title: "Evidence with every call",
-    detail: "Related signals, shift context and baseline checks sit alongside every proposed action.",
-  },
-  {
-    code: "04",
-    title: "One-step rollback",
-    detail: "Every accepted change is tracked against baseline and can be reversed cleanly by your team.",
+    title: "Evidence with every finding",
+    detail: "Every finding shows the plant records behind it, works alongside the systems you already run, and leaves critical safety and quality holds with your team.",
   },
 ] as const;
 
@@ -74,10 +69,10 @@ export default function PlatformPage() {
 
       <EditorialPageHero
         index="01 / PLATFORM"
-        title="From plant records to verified floor actions."
-        description="Stamped links the data your plant already records, builds a physics-grounded model of how it runs, and surfaces clear, checked actions across process, quality, planning and maintenance."
+        title="One world model. Specialised agents on top."
+        description="Built from your plant's own records and process physics, so every change is tested on the model before anyone touches the floor."
         cta={platformContent.hero.primaryCta}
-        secondaryCta={{ label: "Inspect machine layers", href: "#inspector" }}
+        secondaryCta={platformContent.hero.secondaryCta}
         imageSrc="/images/stock/control-panel-gauges.jpg"
         imageAlt="Industrial plant control gauges"
       />
@@ -87,8 +82,8 @@ export default function PlatformPage() {
         mode="interactive"
         sectionId="inspector"
         eyebrow="Sub-assembly inspector"
-        title="One model across every internal signal layer."
-        description="Stamped watches each machine's internal sub-assemblies together, linking mechanical load, heat transfer and sensor drift instead of treating alarms in isolation."
+        title="Every part of a machine affects the next."
+        description="An isolated alarm only fires after drift has already started. Stamped models how internal sub-assemblies behave together across each unit, so slow faults, thermal losses and control interactions surface while a run can still be saved."
         surface="light"
       />
 
@@ -131,11 +126,11 @@ export default function PlatformPage() {
           <div className="max-w-3xl">
             
             <h2 className="mt-4 font-display text-[clamp(2rem,3.8vw,3.25rem)] font-normal leading-[1.06] tracking-[-0.03em]">
-              Fits into your plant. Never takes control of it.
+              The AI proposes. Your plant&apos;s own physics decides.
             </h2>
           </div>
 
-          <div className="mt-16 grid gap-x-10 gap-y-12 border-t border-white/[0.12] pt-12 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-16 grid gap-x-10 gap-y-12 border-t border-white/[0.12] pt-12 md:grid-cols-3">
             {SAFETY_PILLARS.map((p) => (
               <div key={p.code}>
                 <span className="font-mono text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-white/40">

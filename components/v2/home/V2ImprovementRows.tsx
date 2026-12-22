@@ -10,7 +10,7 @@ export function V2ImprovementRows() {
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <ScrollDriftCard yFrom={22} yTo={0}>
             <h2 className="max-w-2xl text-balance font-display text-[clamp(2rem,3.6vw,3.15rem)] font-medium leading-[1.06] tracking-[-0.032em] text-on-surface">
-              Four linked functions across the whole plant
+              Specialised agents across the whole plant.
             </h2>
           </ScrollDriftCard>
           <Link

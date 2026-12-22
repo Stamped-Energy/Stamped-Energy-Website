@@ -59,7 +59,7 @@ const areas: SolutionArea[] = [
     homeSummary:
       "Better settings, control rules and restart routines for each line, tried on a model first and applied inside limits set beforehand.",
     intro:
-      "Stamped learns how each machine in your process behaves from the data you already log and tries the next setting on a model before the line sees it. Once a change has proved itself, Stamped applies it on its own, inside limits set beforehand.",
+      "Stamped learns how each machine in your process behaves from the data you already log and tries the next setting on a model before the line sees it. Your team approves each change, and the ones that prove themselves keep running inside your limits.",
     method: {
       heading: "How a change reaches your line",
       paragraph:

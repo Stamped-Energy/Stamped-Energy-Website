@@ -426,7 +426,7 @@ export function ExplodedMachineStage({
                 top: `${Math.max(4, Math.min(62, toPctY(activeSpec.calloutBox.y)))}%`,
                 opacity: mode === "interactive" ? 1 : 0,
               }}
-              className="pointer-events-none absolute hidden w-60 rounded-2xl bg-white/92 p-4 shadow-[0_12px_32px_rgba(11,14,17,0.10)] backdrop-blur-md md:block"
+              className="pointer-events-none absolute hidden w-72 rounded-2xl bg-white/92 p-4 shadow-[0_12px_32px_rgba(11,14,17,0.10)] backdrop-blur-md md:block"
             >
               <p className="flex items-center gap-2 font-mono text-[0.58rem] font-semibold uppercase tracking-[0.14em] text-primary">
                 <span className="h-2 w-2 rounded-full bg-primary" />

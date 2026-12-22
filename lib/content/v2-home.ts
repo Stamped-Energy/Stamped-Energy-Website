@@ -3,9 +3,9 @@ import { landingContent } from "./landing";
 /** V2 editorial homepage copy (22 Dec 2026 design system). */
 export const v2HomeContent = {
   hero: {
-    headline: "Find and test better ways to run your plant",
+    headline: "Find and test better ways to run your plant.",
     valueProposition:
-      "AI for plant operations. Stamped recommends improvements and tests them on your plant's physics before the line changes.",
+      "AI for plant operations. Stamped builds one world model from your plant's own records, recommends improvements and tests them before the line changes.",
     primaryCta: { label: "Book a site survey", href: "/contact" },
     secondaryCta: { label: "See how it works", href: "/platform" },
     poster: "/brand/v2/hero-reheat-billet.jpg",
@@ -60,28 +60,28 @@ export const v2HomeContent = {
       id: "process",
       code: "P01",
       title: "Process",
-      copy: "Heat, load and recipe drift traced across shifts. Energy counted in every action.",
+      copy: "Finds tighter operating settings and recipes for each machine, and tests new materials or parts on the world model before they reach the live line.",
       href: "/solutions/process",
     },
     {
       id: "quality",
       code: "P02",
       title: "Quality",
-      copy: "Scrap risk spotted while lots can still be saved, not after heat treatment.",
+      copy: "Watches every batch as it runs, catches process drift while readings still sit inside alarm limits, and tells the shift what to adjust before scrap is made.",
       href: "/solutions/quality",
     },
     {
       id: "planning",
       code: "P03",
       title: "Planning",
-      copy: "Bottlenecks, re-plans and handovers ranked by what they cost the plant today.",
+      copy: "Simulates new orders, line changes and capacity shifts on the world model so teams can check how a schedule or product mix affects the plant before committing.",
       href: "/solutions/planning",
     },
     {
       id: "maintenance",
       code: "P04",
       title: "Maintenance",
-      copy: "Wear and drift flagged from baselines your plant already trusts.",
+      copy: "Spots early machine wear and abnormal load signatures in existing operating data so maintenance happens on schedule before an unplanned breakdown.",
       href: "/solutions/maintenance",
     },
   ],
@@ -133,20 +133,26 @@ export const v2HomeContent = {
     index: "VERIFICATION & LIMITS",
     title: "The AI proposes. Your plant's own physics decides.",
     body:
-      "Stamped writes a check for every recommendation. Your plant head sets the limits. Supervisors approve, reject or comment with the full record in view.",
+      "Every recommendation is tested against your plant's physics and operating constraints on the world model before it ever reaches the floor.",
     beethovenSvg: "/brand/v2/v2-01-beethoven-16band-dark.svg",
-    keyNumbers: [
-      { id: "hardware", title: "0 hardware retrofits", detail: "to start from records you already keep." },
-      { id: "functions", title: "4 plant functions linked", detail: "process, quality, planning and maintenance on one timeline." },
-      { id: "baseline", title: "Every change checked against plant baseline", detail: "before it is offered to your team." },
-      { id: "limits", title: "Works inside limits set beforehand.", detail: "Human approval on every run recommendation." },
+    lines: [
+      {
+        id: "approval",
+        text: "Your team approves each change, and the ones that prove themselves keep running inside your limits.",
+      },
+      {
+        id: "records",
+        text: "Every finding shows the plant records behind it, works alongside the systems you already run, and leaves critical safety and quality holds with your team.",
+      },
     ],
     sampleCheck:
       "Furnace 2 heat-up may start 45 minutes later on the next charge. Modelled load stays inside the temperature envelope your team approved last month.",
   },
   industries: {
     index: "07 / SECTORS",
-    title: "Five sectors we build for today",
+    title: "Built for continuous and discrete manufacturing plants.",
+    framing:
+      "Works across forging, heat treatment, metals, automotive components, chemicals and other process-heavy plants where small shifts in settings drive scrap, downtime and energy use.",
     rows: [
       {
         id: "automotive",
@@ -172,11 +178,10 @@ export const v2HomeContent = {
     },
   },
   closing: {
-    title: "See Stamped on your own plant data.",
-    body: "Start with a site survey. We show where efficiency leaks before your team changes the line.",
-    cta: { label: "Book a walkthrough", href: "/contact" },
+    title: "Start with the line that costs you the most.",
+    body: "Book a site survey to walk one line with our team and see what your own plant records show.",
+    cta: { label: "Book a site survey", href: "/contact" },
   },
   faq: landingContent.faq,
 } as const;
 
-export type V2KeyNumber = (typeof v2HomeContent.verification.keyNumbers)[number];

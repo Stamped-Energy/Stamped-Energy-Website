@@ -43,8 +43,8 @@ export default function HomePage() {
         mode="scroll"
         sectionId="machine-anatomy"
         eyebrow="Inside the machine"
-        title="Every machine opens into the signals that matter."
-        description="Stamped reads every sub-assembly layer together, from drive and thermal load to sensor drift, so an internal fault surfaces before it becomes scrap or downtime."
+        title="Every part of a machine affects the next."
+        description="An isolated alarm only fires after drift has already started. Stamped models how internal sub-assemblies behave together across each unit, so slow faults, thermal losses and control interactions surface while a run can still be saved."
         surface="light"
       />
       <V2ImprovementRows />

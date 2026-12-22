@@ -37,9 +37,10 @@ export const EXPLODED_MACHINES: ExplodedMachineSpec[] = [
     subtitle: "Refractory shell thermal drift isolated before energy loss compounds",
     svgPath: "/brand/v2/machines/exploded/rotary-kiln.svg",
     fallbackImg: "/brand/v2/machines/rotary-kiln-light.svg",
-    faultTag: "SENSOR · FAULT CHECK",
-    faultTitle: "Shell thermal drift",
-    faultDetail: "Zone 2 refractory hotspot flagged before charge overheating or fuel spike.",
+    faultTag: "Illustrative",
+    faultTitle: "Rotary kiln",
+    faultDetail:
+      "Tracks firing-hood heat, shell load and girth-gear drive behaviour together so thermal drift is caught before clinker or product quality slips.",
     // sensor center ~ (461, 262) + (48, -96) = (509, 166)
     calloutAnchor: { x: 509, y: 162 },
     calloutBox: { x: 590, y: 46, align: "left" },
@@ -70,9 +71,10 @@ export const EXPLODED_MACHINES: ExplodedMachineSpec[] = [
     subtitle: "Interlock jitter and stalled PLC signals separated from normal load",
     svgPath: "/brand/v2/machines/exploded/control-cabinet.svg",
     fallbackImg: "/brand/v2/machines/control-cabinet-light.svg",
-    faultTag: "SENSOR · SIGNAL CHECK",
-    faultTitle: "Signal continuity drop",
-    faultDetail: "Flatlined analog input traced to interlock drift before an unplanned trip.",
+    faultTag: "Illustrative",
+    faultTitle: "Control cabinet",
+    faultDetail:
+      "Reads controller tags, interlocks and edge-gateway signals alongside process behaviour to trace which setpoint or loop change caused a downstream deviation.",
     // sensor center ~ (453, 238) + (-8, -56) = (445, 182)
     calloutAnchor: { x: 445, y: 175 },
     calloutBox: { x: 185, y: 40, align: "right" },
@@ -104,9 +106,10 @@ export const EXPLODED_MACHINES: ExplodedMachineSpec[] = [
     subtitle: "Tube-side fouling and flow imbalance uncovered inside the shell",
     svgPath: "/brand/v2/machines/exploded/heat-exchanger.svg",
     fallbackImg: "/brand/v2/machines/heat-exchanger-light.svg",
-    faultTag: "SENSOR · DUTY CHECK",
-    faultTitle: "Approach temperature drift",
-    faultDetail: "Gradual fouling loss detected across shifts while flow looks normal on SCADA.",
+    faultTag: "Illustrative",
+    faultTitle: "Heat exchanger",
+    faultDetail:
+      "Connects valve-manifold positions, flow rates and temperature deltas across tubes to spot fouling and heat loss before energy waste compounds.",
     // sensor center ~ (410, 239) + (38, -94) = (448, 145)
     calloutAnchor: { x: 448, y: 148 },
     calloutBox: { x: 560, y: 42, align: "left" },

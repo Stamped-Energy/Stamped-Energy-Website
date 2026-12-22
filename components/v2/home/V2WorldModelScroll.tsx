@@ -14,7 +14,8 @@ const STAGES = [
     num: "01",
     label: "Sense",
     heading: "Read what your plant already logs",
-    line: "Meters, SCADA exports, load cards and lab sheets align onto one shift timeline with zero hardware retrofits to start.",
+    line:
+      "Stamped connects to the records your plant already keeps, from controller and SCADA exports to energy meters, lab sheets and paper registers, to build one live picture of the floor.",
     image: "/images/stock/kw-volt-amp-meters.jpg",
     alt: "Industrial kilowatt, voltage and ampere analog panel meters",
     caption: "Energy meters, PLC logs, lab records",
@@ -25,7 +26,8 @@ const STAGES = [
     num: "02",
     label: "Model",
     heading: "Link machines, recipes and shifts",
-    line: "One calibrated model connects thermal loads, cycle timing and material specs so upstream changes stay visible downstream.",
+    line:
+      "Those records become a world model of your plant, built on the physics of each process and calibrated on your own runs so it starts from the plant you actually run today.",
     image: "/industries/plant/steel/melt.jpg",
     alt: "Steel foundry melt floor with furnace pots and overhead crane",
     caption: "Kilns, furnaces, presses, utilities",
@@ -36,7 +38,8 @@ const STAGES = [
     num: "03",
     label: "Simulate",
     heading: "Test inside your safety limits",
-    line: "Before a setpoint moves on the floor, candidate runs are checked against the operating bounds signed off by your plant head.",
+    line:
+      "Specialised agents work on top of that model to find where good parts, uptime or energy are lost, testing candidate changes on the model first to see how they ripple across the line.",
     image: "/images/stock/hot-metal-worker.jpg",
     alt: "Glowing steel billet held inside an industrial forming clamp",
     caption: "Thermal envelope, cycle speed, power load",
@@ -47,11 +50,12 @@ const STAGES = [
     num: "04",
     label: "Verify",
     heading: "Your team approves every run",
-    line: "Recommendations arrive with linked signals and plain evidence. Engineers approve, adjust or hold before anything changes.",
+    line:
+      "Every recommendation comes with the plant records behind it. Your team approves each change, and the gain is measured against matched batches in your own numbers.",
     image: "/images/stock/caliper-inspection.jpg",
     alt: "Machinist checking a turned steel part with a caliper",
     caption: "Evidence, human sign-off, rollback ready",
-    note: "Zero autonomous writes",
+    note: "Human approval",
   },
 ] as const;
 
@@ -108,10 +112,10 @@ export function V2WorldModelScroll() {
         <div className="grid gap-12 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] lg:items-center lg:gap-16">
           <div className="flex flex-col">
             <h2 className="text-balance font-display text-[clamp(2.2rem,4vw,3.5rem)] font-medium leading-[1.04] tracking-[-0.032em] text-white">
-              One plant world model.
+              One world model of your plant.
             </h2>
             <p className="mt-5 max-w-md text-[1rem] leading-7 text-white/68">
-              Every machine, recipe and meter feeds one calibrated view before any change reaches the floor.
+              A forecast tells you what is likely to happen next. A world model of your plant tells you what would happen if you changed a setting, before anyone touches the line.
             </p>
 
             <div className="mt-10 flex flex-col gap-2" role="tablist" aria-label="How the world model works">
