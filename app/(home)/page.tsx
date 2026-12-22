@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 
-import { Hero } from "@/components/sections/Hero";
-import { HomeAgents } from "@/components/sections/HomeAgents";
-import { HomeHowItWorks } from "@/components/sections/HomeHowItWorks";
-import { HomeImpact } from "@/components/sections/HomeImpact";
-import { HomeIndustries } from "@/components/sections/HomeIndustries";
-import { HomeLadder } from "@/components/sections/HomeLadder";
-import { HomeProblem } from "@/components/sections/HomeProblem";
-import { HomeResources } from "@/components/sections/HomeResources";
-import { HomeSolutionsRows } from "@/components/sections/HomeSolutionsRows";
-import { HomeTerminalBand } from "@/components/sections/HomeTerminalBand";
-import { HomeWhatIs } from "@/components/sections/HomeWhatIs";
+import { V2AnatomyStage } from "@/components/v2/home/V2AnatomyStage";
+import { V2ClosingBand } from "@/components/v2/home/V2ClosingBand";
+import { V2CostThesis } from "@/components/v2/home/V2CostThesis";
+import { V2FieldNotesBento } from "@/components/v2/home/V2FieldNotesBento";
+import { V2HomeFaq } from "@/components/v2/home/V2HomeFaq";
+import { V2HomeHero } from "@/components/v2/home/V2HomeHero";
+import { V2ImprovementRows } from "@/components/v2/home/V2ImprovementRows";
+import { V2IndustriesMatrix } from "@/components/v2/home/V2IndustriesMatrix";
+import { V2VerificationBand } from "@/components/v2/home/V2VerificationBand";
+import { V2WorldModelScroll } from "@/components/v2/home/V2WorldModelScroll";
+import { VernierRuler } from "@/components/v2/shared/VernierRuler";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbHome, generateBreadcrumbSchema } from "@/lib/seo/breadcrumbs";
 import { buildPageMetadataFromConfig } from "@/lib/seo/metadata";
@@ -37,17 +37,17 @@ export default function HomePage() {
           homeBreadcrumbSchema,
         ]}
       />
-      <Hero />
-      <HomeProblem />
-      <HomeWhatIs />
-      <HomeLadder />
-      <HomeHowItWorks />
-      <HomeImpact />
-      <HomeSolutionsRows />
-      <HomeAgents />
-      <HomeIndustries />
-      <HomeResources />
-      <HomeTerminalBand />
+      <V2HomeHero />
+      <VernierRuler className="border-b border-outline-variant bg-white px-4 py-2" />
+      <V2CostThesis />
+      <V2WorldModelScroll />
+      <V2ImprovementRows />
+      <V2AnatomyStage />
+      <V2VerificationBand />
+      <V2IndustriesMatrix />
+      <V2FieldNotesBento />
+      <V2HomeFaq />
+      <V2ClosingBand />
     </>
   );
 }

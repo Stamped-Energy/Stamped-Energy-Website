@@ -38,7 +38,10 @@ export function ContactPageView() {
 
   return (
     <div ref={pageRef}>
-      <section className="page-hero relative overflow-hidden bg-secondary md:min-h-[58vh] md:flex md:items-end">
+      <section
+        data-nav-theme="transparent-dark"
+        className="page-hero relative overflow-hidden bg-secondary md:min-h-[58vh] md:flex md:items-end"
+      >
         <div className="absolute inset-0">
           <Image
             src={hero.heroImageSrc}

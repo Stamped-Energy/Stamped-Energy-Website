@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { HiwCapabilities } from "@/components/how-it-works/HiwCapabilities";
 import { HiwDeployment } from "@/components/how-it-works/HiwDeployment";
-import { HiwOpening } from "@/components/how-it-works/HiwOpening";
+import { EditorialPageHero } from "@/components/v2/pages/EditorialPageHero";
 import { HiwOutcomesBand } from "@/components/how-it-works/HiwOutcomesBand";
 import { HiwModelsGrid } from "@/components/how-it-works/HiwModelsGrid";
 import { HiwProseStack } from "@/components/how-it-works/HiwProseStack";
@@ -36,7 +36,12 @@ export default function PlatformPage() {
           breadcrumbSchema,
         ]}
       />
-      <HiwOpening />
+      <EditorialPageHero
+        index="01 / PLATFORM"
+        title={platformContent.hero.title}
+        description={platformContent.hero.description}
+        cta={platformContent.hero.primaryCta}
+      />
       <HiwWhatWeDo />
       <HiwProseStack content={platformContent.surfaces} sectionId="surfaces" />
       <HiwModelsGrid />

@@ -16,6 +16,21 @@ export const siteConfig = {
   primaryCta: { label: "Book a site survey", href: "/contact" },
 } as const;
 
+/** Slim v2 editorial nav: left cluster, centred wordmark, right cluster (no dropdowns). */
+export const editorialNavLeft = [
+  { label: "Platform", href: "/platform" },
+  { label: "About", href: "/about" },
+] as const;
+
+export const editorialNavRight = [
+  {
+    label: "Field Notes",
+    href: "/case-studies",
+    activePrefixes: ["/blog/", "/case-studies/"],
+  },
+] as const;
+
+/** Legacy mega-menu links (footer + mobile drawer). */
 export const navLinks: NavLink[] = [
   { label: "What we improve", href: "/solutions", megaMenu: "solutions" },
   { label: "How it works", href: "/platform" },
@@ -30,6 +45,14 @@ export const navLinks: NavLink[] = [
 ];
 
 export const footerLinks = {
+  explore: [
+    { label: "Platform", href: "/platform" },
+    { label: "Solutions hub", href: "/solutions" },
+    { label: "Industries hub", href: "/industries" },
+    { label: "Field Notes", href: "/case-studies" },
+    { label: "About", href: "/about" },
+    { label: "Contact", href: "/contact" },
+  ],
   solutions: [
     { label: "Process", href: "/solutions/process" },
     { label: "Quality", href: "/solutions/quality" },

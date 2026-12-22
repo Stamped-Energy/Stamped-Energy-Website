@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "../styles/theme.css";
+@import "../styles/v2-editorial.css";
 
 /*
  * Tailwind token mapping.

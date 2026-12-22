@@ -1,0 +1,38 @@
+/* V2 editorial chrome: flat rects, vernier, CTA wipes */
+.v2-cta-rect {
+  border-radius: 0;
+}
+
+.v2-hairline {
+  border-color: var(--brand-outline-variant);
+}
+
+.v2-plate-bracket {
+  position: relative;
+}
+.v2-plate-bracket::before,
+.v2-plate-bracket::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: var(--brand-on-surface);
+  border-style: solid;
+  pointer-events: none;
+}
+.v2-plate-bracket::before {
+  top: 0;
+  left: 0;
+  border-width: 1px 0 0 1px;
+}
+.v2-plate-bracket::after {
+  bottom: 0;
+  right: 0;
+  border-width: 0 1px 1px 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v2-motion-after-hydration[data-animate="1"] {
+    transform: none !important;
+  }
+}
