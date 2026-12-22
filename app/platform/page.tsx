@@ -77,9 +77,7 @@ export default function PlatformPage() {
       />
 
       {/* Signature 4-machine connected production-line agent animation */}
-      <div className="bg-white pt-6 md:pt-8">
-        <PlatformLineAgentsStage />
-      </div>
+      <PlatformLineAgentsStage />
 
       {/* Interactive Exploded Sub-Assembly Inspector */}
       <ExplodedMachineStage
