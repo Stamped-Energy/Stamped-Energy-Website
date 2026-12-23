@@ -27,7 +27,7 @@ const pathFor = (start: number, i: number, slack = 1): Path => {
 };
 const ORDERS = Array.from({ length: COUNT }, (_, i) => ({ start: -1.05 + i * 0.262 + (chance(i, 3) - 0.5) * 0.07, i }));
 /** The new order in each case: after everything else, at night, and slipped between two die changes. */
-const TRIES = [pathFor(5.55, 90, 1.2), pathFor(3.5, 91, 0.8), pathFor(3.06, 92, 0.9)] as const;
+const TRIES = [pathFor(5.2, 90, 1.05), pathFor(3.5, 91, 0.8), pathFor(3.06, 92, 0.9)] as const;
 /** Orders that make way in the last case, and by how much. */
 const GIVE: Record<number, number> = { 15: -0.1, 16: 0.17, 17: 0.12 };
 
@@ -81,12 +81,39 @@ export const drawOrder: Draw = (ctx, w, h, f, font) => {
   ctx.clip();
   ctx.lineJoin = "round";
   ctx.lineCap = "round";
+  /** Only the level runs, where a stage is at work on the order. */
+  const runs = (path: Path, until: number, shift = 0) => {
+    const last = clamp(until) * (path.length - 1);
+    ctx.beginPath();
+    for (let n = 0; n + 1 < path.length && n < last; n += 2) {
+      const [p, q] = [path[n], path[n + 1]];
+      ctx.moveTo(X(p.t + shift), Y(p.s));
+      ctx.lineTo(X(lerp(p.t, q.t, clamp(last - n)) + shift), Y(p.s));
+    }
+  };
+  // The rest of the week steps back while the new order is tried.
+  const quiet = lerp(1, 0.62, step(f, 0.1, 0.2));
   for (const { start, i } of ORDERS) {
     const gives = GIVE[i] ?? 0;
     const late = step(shown, (i / COUNT) * 0.6, (i / COUNT) * 0.6 + 0.4);
-    trace(pathFor(start, i), late, gives * make);
-    ctx.strokeStyle = ink(gives ? lerp(0.5, 0.95, make) : 0.5);
-    ctx.lineWidth = gives ? lerp(1.3, 2, make) : 1.3;
+    const path = pathFor(start, i);
+    if (gives && make > 0.02) {
+      // Where an order stood before it made way.
+      ctx.setLineDash([2, 5]);
+      trace(path, 1);
+      ctx.strokeStyle = ink(0.42 * make);
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+    const strong = gives ? make : 0;
+    trace(path, late, gives * make);
+    ctx.strokeStyle = ink(lerp(0.42 * quiet, 0.95, strong));
+    ctx.lineWidth = lerp(1, 1.6, strong);
+    ctx.stroke();
+    runs(path, late, gives * make);
+    ctx.strokeStyle = ink(lerp(0.72 * quiet, 1, strong));
+    ctx.lineWidth = lerp(2.4, 3.6, strong);
     ctx.stroke();
   }
   // The day it is promised for.
@@ -101,11 +128,27 @@ export const drawOrder: Draw = (ctx, w, h, f, font) => {
     if (grow <= 0) return;
     const best = n === 2;
     const show = 1 - step(f, c, d);
-    // An earlier attempt stays as a faint trace.
-    trace(path, grow);
-    ctx.strokeStyle = best ? HOT : `rgba(247,84,64,${lerp(0.22, 1, show).toFixed(3)})`;
-    ctx.lineWidth = (wide ? 4 : 3) * (best ? 1.25 : lerp(0.5, 1, show));
-    ctx.stroke();
+    // An earlier attempt stays as a faint trace. The new line has a white edge, so it reads over the week.
+    const heavy = best ? 1 : lerp(0.55, 0.9, show);
+    const colour = best ? HOT : `rgb(${[247, 84, 64].map((v) => Math.round(lerp(255, v, lerp(0.34, 1, show)))).join(",")})`;
+    const passes = [[false, "#FFFFFF", wide ? 7 : 5.5], [true, "#FFFFFF", wide ? 13 : 9.5], [false, colour, (wide ? 2.6 : 2) * heavy], [true, colour, (wide ? 8 : 5.5) * heavy]] as const;
+    for (const [level, tint, width] of passes) {
+      if (tint === "#FFFFFF" && show < 0.5 && !best) continue;
+      if (level) runs(path, grow);
+      else trace(path, grow);
+      ctx.strokeStyle = tint;
+      ctx.lineWidth = width;
+      ctx.stroke();
+    }
+    // How late it lands, measured along the last line.
+    const end = path[path.length - 1];
+    const gap = step(f, b - 0.03, b + 0.02) * show;
+    if (end.t > PROMISE && gap > 0) {
+      const y = Y(5) - 9;
+      const [x0, x1] = [X(PROMISE), X(lerp(PROMISE, end.t, gap))];
+      rule(x0, y, x1, y, HOT, 1.5);
+      rule(x1, y - 5, x1, y + 5, HOT, 1.5);
+    }
   });
   ctx.restore();
 
@@ -120,6 +163,6 @@ export const drawOrder: Draw = (ctx, w, h, f, font) => {
   TRIES.forEach((path, n) => {
     const [, b, c, d] = windows[n];
     const end = path[path.length - 1];
-    chip(ends[n], X(end.t) + (n ? (wide ? 110 : 50) : -10), Y(5) - (wide ? 30 : 22), wide ? 14 : 11, HOT, "#FFFFFF", step(f, b - 0.04, b) * (1 - step(f, c, d)));
+    chip(ends[n], X(end.t) + (n ? (wide ? 110 : 50) : -10), Y(5) - (wide ? 34 : 26), wide ? 14 : 11, HOT, "#FFFFFF", step(f, b - 0.04, b) * (1 - step(f, c, d)));
   });
 };

@@ -1,12 +1,15 @@
 import { clamp, lerp } from "@/lib/motion/scroll-curve";
 
-import { brush, HOT, INK, ink, MUTED, step, type Draw } from "./brush";
+import { brush, HOT, hot, INK, ink, MUTED, step, type Draw } from "./brush";
 
-/** A process setting: a contour map of good parts over furnace heat and pace. Closer to the summit is better. */
+/**
+ * A process setting: a contour map of good parts over furnace heat and pace. Closer to the summit is better.
+ * A crosshair tries each setting. The orange contour joins every setting as good as the one under the crosshair,
+ * so it slides off the hill when a trial gets worse and closes in on the summit when it gets better.
+ */
 type Spot = readonly [heat: number, pace: number];
 const TODAY: Spot = [0.33, 0.3];
 const FASTER: Spot = [0.33, 0.68];
-const BEST: Spot = [0.603, 0.682];
 const LIMITS = { x0: 0.24, x1: 0.72, y0: 0.16, y1: 0.86 } as const;
 
 const hill = (x: number, y: number, cx: number, cy: number, sx: number, sy: number, turn: number) => {
@@ -18,37 +21,72 @@ const land = (x: number, y: number) =>
   hill(x, y, 0.6, 0.68, 0.34, 0.2, 0.62) + 0.52 * hill(x, y, 0.34, 0.24, 0.24, 0.2, 0.3) - 0.3 * hill(x, y, 0.12, 0.84, 0.3, 0.26, 0) + 0.2 * hill(x, y, 0.95, 0.2, 0.22, 0.26, 0) + 0.018 * Math.sin(x * 19 + y * 7) * Math.sin(y * 17 - x * 5);
 
 const LEVELS = 26;
+const [NX, NY] = [150, 64];
+let grid: number[][] | null = null;
+const heights = () => (grid ??= Array.from({ length: NY + 1 }, (_, j) => Array.from({ length: NX + 1 }, (_, i) => land(i / NX, j / NY))));
+
+/** Marching squares in unit space: loose segments of one height. */
+function trace(v: number) {
+  const g = heights();
+  const pts: number[] = [];
+  for (let j = 0; j < NY; j += 1)
+    for (let i = 0; i < NX; i += 1) {
+      const z = [g[j][i], g[j][i + 1], g[j + 1][i + 1], g[j + 1][i]];
+      const over = (z[0] > v ? 1 : 0) + (z[1] > v ? 1 : 0) + (z[2] > v ? 1 : 0) + (z[3] > v ? 1 : 0);
+      if (over === 0 || over === 4) continue;
+      const c = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]];
+      const cut: number[][] = [];
+      for (let e = 0; e < 4; e += 1) {
+        const n = (e + 1) % 4;
+        if (z[e] > v === z[n] > v) continue;
+        const t = (v - z[e]) / (z[n] - z[e]);
+        cut.push([lerp(c[e][0], c[n][0], t) / NX, lerp(c[e][1], c[n][1], t) / NY]);
+      }
+      for (let e = 0; e + 1 < cut.length; e += 2) pts.push(...cut[e], ...cut[e + 1]);
+    }
+  return pts;
+}
 type Line = { level: number; pts: number[] };
 let map: Line[] | null = null;
-/** Marching squares, once, in unit space. Each entry holds loose segments of one level. */
-function contours() {
-  if (map) return map;
-  const [nx, ny] = [150, 64];
-  const g = Array.from({ length: ny + 1 }, (_, j) => Array.from({ length: nx + 1 }, (_, i) => land(i / nx, j / ny)));
-  map = Array.from({ length: LEVELS }, (_, n) => {
-    const v = -0.22 + (n / (LEVELS - 1)) * 1.24;
-    const pts: number[] = [];
-    for (let j = 0; j < ny; j += 1)
-      for (let i = 0; i < nx; i += 1) {
-        const c = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]] as const;
-        const z = c.map(([a, b]) => g[b][a]);
-        const cut: number[][] = [];
-        for (let e = 0; e < 4; e += 1) {
-          const [p, q] = [z[e], z[(e + 1) % 4]];
-          if (p > v === q > v) continue;
-          const t = (v - p) / (q - p);
-          cut.push([lerp(c[e][0], c[(e + 1) % 4][0], t) / nx, lerp(c[e][1], c[(e + 1) % 4][1], t) / ny]);
-        }
-        for (let e = 0; e + 1 < cut.length; e += 2) pts.push(...cut[e], ...cut[e + 1]);
-      }
-    return { level: n / (LEVELS - 1), pts };
+const contours = () => (map ??= Array.from({ length: LEVELS }, (_, n) => ({ level: n / (LEVELS - 1), pts: trace(-0.22 + (n / (LEVELS - 1)) * 1.24) })));
+
+/** The way up from the failed trial, found by following the slope, in even steps. */
+let climb: Spot[] | null = null;
+function route() {
+  if (climb) return climb;
+  const raw: Spot[] = [FASTER];
+  let [x, y] = FASTER;
+  for (let i = 0; i < 400; i += 1) {
+    const e = 0.004;
+    const gx = land(x + e, y) - land(x - e, y);
+    const gy = land(x, y + e) - land(x, y - e);
+    const size = Math.hypot(gx, gy);
+    if (size < 0.0004) break;
+    const pace = 0.003 * Math.min(1, size / 0.006);
+    [x, y] = [x + (gx / size) * pace, y + (gy / size) * pace];
+    raw.push([x, y]);
+  }
+  const far = [0];
+  for (let i = 1; i < raw.length; i += 1) far.push(far[i - 1] + Math.hypot(raw[i][0] - raw[i - 1][0], raw[i][1] - raw[i - 1][1]));
+  let j = 0;
+  climb = Array.from({ length: 81 }, (_, n) => {
+    const d = (n / 80) * far[far.length - 1];
+    while (j < far.length - 2 && far[j + 1] < d) j += 1;
+    const k = clamp((d - far[j]) / (far[j + 1] - far[j] || 1));
+    return [lerp(raw[j][0], raw[j + 1][0], k), lerp(raw[j][1], raw[j + 1][1], k)] as const;
   });
-  return map;
+  return climb;
 }
+const along = (path: readonly Spot[], k: number): Spot => {
+  const v = clamp(k) * (path.length - 1);
+  const i = Math.min(path.length - 2, Math.floor(v));
+  return [lerp(path[i][0], path[i + 1][0], v - i), lerp(path[i][1], path[i + 1][1], v - i)];
+};
 
 export const drawSettings: Draw = (ctx, w, h, f, font) => {
   const wide = w >= 720;
   const { type, rule, chip } = brush(ctx, font);
+  const size = wide ? 14 : 11;
   const foot = wide ? 38 : 28;
   const H = h - foot;
   const at = ([x, y]: Spot) => ({ x: x * w, y: (1 - y) * H });
@@ -88,6 +126,55 @@ export const drawSettings: Draw = (ctx, w, h, f, font) => {
   ctx.restore();
 
   const seen = step(f, 0.06, 0.16);
+  const go = step(f, 0.3, 0.46);
+  const on = step(f, 0.55, 0.76);
+  const path = route();
+  const top = path[path.length - 1];
+  const spot: Spot = on > 0 ? along(path, on) : [TODAY[0], lerp(TODAY[1], FASTER[1], go)];
+  const now = at(spot);
+  const found = step(f, 0.74, 0.82);
+
+  // Every setting as good as the one being tried.
+  const peak = land(top[0], top[1]);
+  const ring = trace(Math.min(land(spot[0], spot[1]), peak * 0.93));
+  const band = (colour: string, width: number) => {
+    ctx.beginPath();
+    for (let i = 0; i < ring.length; i += 4) {
+      ctx.moveTo(ring[i] * w, (1 - ring[i + 1]) * H);
+      ctx.lineTo(ring[i + 2] * w, (1 - ring[i + 3]) * H);
+    }
+    ctx.strokeStyle = colour;
+    ctx.lineWidth = width;
+    ctx.stroke();
+  };
+  ctx.save();
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.rect(0, 0, w, H);
+  ctx.clip();
+  band(hot(0.28 * seen), wide ? 1.6 : 1.2);
+  ctx.beginPath();
+  ctx.rect(a.x, a.y, b.x - a.x, b.y - a.y);
+  ctx.clip();
+  if (found > 0) {
+    // At the summit the contour is one closed loop, so its points can be put in order and filled.
+    const loop: { x: number; y: number; turn: number }[] = [];
+    const c = at(top);
+    for (let i = 0; i < ring.length; i += 2) {
+      const q = at([ring[i], ring[i + 1]]);
+      loop.push({ ...q, turn: Math.atan2(q.y - c.y, q.x - c.x) });
+    }
+    loop.sort((m, n) => m.turn - n.turn);
+    ctx.beginPath();
+    loop.forEach((q, i) => (i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y)));
+    ctx.closePath();
+    ctx.fillStyle = hot(0.16 * found);
+    ctx.fill();
+  }
+  band(`rgba(246,246,247,${seen.toFixed(3)})`, wide ? 6 : 4.5);
+  band(hot(seen), wide ? 2.4 : 1.8);
+  ctx.restore();
+
   ctx.save();
   ctx.globalAlpha = seen;
   // Corner marks hold the limits, so the frame never boxes in the map.
@@ -102,55 +189,116 @@ export const drawSettings: Draw = (ctx, w, h, f, font) => {
     ctx.stroke();
   }
   ctx.restore();
-  chip("Limits your team set", (a.x + b.x) / 2, a.y, wide ? 14 : 11, INK, "#FFFFFF", seen);
+  chip("Limits your team set", lerp(a.x, b.x, wide ? 0.68 : 0.6), b.y, wide ? 14 : 11, INK, "#FFFFFF", seen);
 
+  // Two rulers: heat along the foot, pace up the side. Each carries a bar from today's value to the one being tried.
+  const start = at(TODAY);
   rule(0, H, w, H, ink(0.5));
   for (let i = 0; i <= 40; i += 1) rule((i / 40) * (w - 1) + 0.5, H, (i / 40) * (w - 1) + 0.5, H + (i % 5 ? 5 : 10), ink(0.5));
+  ctx.fillStyle = "#FFFFFF";
+  ctx.fillRect(0, 0, wide ? 15 : 10, H);
+  rule(0.5, 0, 0.5, H, ink(0.5));
+  for (let i = 0; i <= 20; i += 1) rule(0, (i / 20) * H, i % 5 ? 5 : 10, (i / 20) * H, ink(0.5));
+  ctx.save();
+  ctx.globalAlpha = seen;
+  ctx.fillStyle = HOT;
+  ctx.fillRect(0, now.y, 4, start.y - now.y);
+  ctx.fillRect(start.x, H - 2, now.x - start.x, 4);
+  const pointer = (x: number, y: number, side: boolean, colour: string) => {
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    for (const e of [-6, 6]) ctx.lineTo(side ? x + 11 : x + e, side ? y + e : y - 11);
+    ctx.fillStyle = colour;
+    ctx.fill();
+  };
+  // Hairlines read the setting off both rulers.
+  ctx.setLineDash([1.5, 4]);
+  rule(now.x, now.y, now.x, H - 11, INK, 1.2);
+  rule(now.x, now.y, 11, now.y, INK, 1.2);
+  ctx.setLineDash([]);
+  pointer(4, now.y, true, HOT);
+  pointer(now.x, H - 2, false, HOT);
+  ctx.restore();
   type(wide ? 15 : 11.5);
   ctx.fillStyle = MUTED;
   ctx.fillText("Cooler furnace", 0, h - 8);
   ctx.textAlign = "right";
   ctx.fillText("Hotter furnace", w, h - 8);
   ctx.textAlign = "left";
-
-  const [t, up, over] = [at(TODAY), at(FASTER), at(BEST)];
-  const go = step(f, 0.32, 0.46);
-  const on = step(f, 0.56, 0.74);
-  const bend = (k: number) => ({ x: lerp(up.x, over.x, k), y: lerp(up.y, over.y, k) - Math.sin(k * Math.PI) * H * 0.07 });
-  ctx.lineCap = "round";
-  if (go > 0) {
-    ctx.setLineDash([2, 7]);
-    rule(t.x, t.y, t.x, lerp(t.y, up.y, go), INK, 3);
-    ctx.setLineDash([]);
-  }
-  if (on > 0) {
-    ctx.beginPath();
-    for (let i = 0; i <= 40; i += 1) {
-      const q = bend((i / 40) * on);
-      if (i) ctx.lineTo(q.x, q.y);
-      else ctx.moveTo(q.x, q.y);
-    }
-    ctx.strokeStyle = HOT;
-    ctx.lineWidth = wide ? 4 : 3;
-    ctx.stroke();
-  }
-  ctx.lineCap = "butt";
-  const pin = (q: { x: number; y: number }, colour: string, r: number) => {
-    ctx.beginPath();
-    ctx.arc(q.x, q.y, r + 4, 0, Math.PI * 2);
-    ctx.fillStyle = "#FFFFFF";
-    ctx.fill();
-    ctx.beginPath();
-    ctx.arc(q.x, q.y, r, 0, Math.PI * 2);
+  const word = (t: string, x: number, y: number, show: number, colour: string, back = "#FFFFFF") => {
+    if (show <= 0.01) return;
+    ctx.save();
+    ctx.globalAlpha = show;
+    ctx.lineJoin = "round";
+    ctx.lineWidth = 6;
+    ctx.strokeStyle = back;
+    ctx.strokeText(t, x, y);
     ctx.fillStyle = colour;
-    ctx.fill();
+    ctx.fillText(t, x, y);
+    ctx.restore();
   };
-  const r = wide ? 8 : 6;
-  const size = wide ? 14 : 11;
-  pin(t, INK, r);
-  chip("Today", t.x, t.y + size * 2.4, size, "#FFFFFF", INK, seen);
-  if (go > 0.9) pin(up, INK, r * clamp((go - 0.9) * 10));
-  chip("Faster: parts too soft", up.x, up.y - size * 2.4, size, INK, "#FFFFFF", step(f, 0.44, 0.48) * (1 - step(f, 0.57, 0.62)));
-  if (on > 0) pin(bend(on), HOT, r * 1.25);
-  chip("Faster and sound", over.x, over.y - size * 2.7, size, HOT, "#FFFFFF", step(f, 0.72, 0.78));
+  word("Faster", wide ? 20 : 15, 10, seen, MUTED);
+  word("Slower", wide ? 20 : 15, H - 14, seen, MUTED);
+
+  // The route so far: a fine line with a white edge, so the map stays readable under it.
+  const walk = (points: readonly Spot[], colour: string, width: number) => {
+    if (points.length < 2) return;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    for (const [c, lw] of [["#F6F6F7", width + 5], [colour, width]] as const) {
+      ctx.beginPath();
+      points.forEach((q, i) => {
+        const z = at(q);
+        if (i) ctx.lineTo(z.x, z.y);
+        else ctx.moveTo(z.x, z.y);
+      });
+      ctx.strokeStyle = c;
+      ctx.lineWidth = lw;
+      ctx.stroke();
+    }
+    ctx.lineCap = "butt";
+  };
+  const line = wide ? 2.2 : 1.8;
+  if (go > 0) walk([TODAY, [TODAY[0], lerp(TODAY[1], FASTER[1], go)]], INK, line);
+  if (on > 0) walk(Array.from({ length: 41 }, (_, i) => along(path, (i / 40) * on)), HOT, line * 1.25);
+
+  // Where it started: a short bar across the route. Where a trial failed: a cross.
+  const m = wide ? 7 : 5;
+  if (go > 0.02) walk([[TODAY[0] - m / w, TODAY[1]], [TODAY[0] + m / w, TODAY[1]]], INK, line);
+  const failed = step(f, 0.52, 0.57);
+  if (failed > 0) {
+    const [dx, dy] = [(m * failed) / w, (m * failed) / H];
+    walk([[FASTER[0] - dx, FASTER[1] - dy], [FASTER[0] + dx, FASTER[1] + dy]], INK, line);
+    walk([[FASTER[0] - dx, FASTER[1] + dy], [FASTER[0] + dx, FASTER[1] - dy]], INK, line);
+  }
+
+  // The crosshair.
+  const R = (wide ? 13 : 9) * (1 + 0.25 * (1 - seen));
+  ctx.save();
+  ctx.globalAlpha = seen;
+  const sight = (colour: string, width: number) => {
+    ctx.strokeStyle = colour;
+    ctx.lineWidth = width;
+    ctx.beginPath();
+    ctx.arc(now.x, now.y, R, 0, Math.PI * 2);
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      ctx.moveTo(now.x + dx * R * 0.55, now.y + dy * R * 0.55);
+      ctx.lineTo(now.x + dx * R * 1.55, now.y + dy * R * 1.55);
+    }
+    ctx.stroke();
+  };
+  ctx.beginPath();
+  ctx.arc(now.x, now.y, R, 0, Math.PI * 2);
+  ctx.fillStyle = "#FFFFFF";
+  ctx.fill();
+  sight("#FFFFFF", 6);
+  sight(on > 0 ? HOT : INK, 2);
+  ctx.restore();
+
+  type(size);
+  word("Today", start.x + (wide ? 26 : 18), start.y + (wide ? 20 : 15), seen, INK, "#F6F6F7");
+  const up = at(FASTER);
+  chip("Faster: parts too soft", up.x, up.y - size * 2.7, size, INK, "#FFFFFF", step(f, 0.44, 0.49) * (1 - step(f, 0.54, 0.59)));
+  const end = at(top);
+  chip("Faster and sound", end.x + (wide ? 40 : 10), end.y - size * 3.7, size, HOT, "#FFFFFF", found);
 };

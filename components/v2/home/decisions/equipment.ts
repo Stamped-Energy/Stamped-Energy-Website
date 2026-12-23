@@ -1,6 +1,6 @@
 import { clamp, lerp } from "@/lib/motion/scroll-curve";
 
-import { brush, chance, HOT, INK, ink, MUTED, step, type Draw } from "./brush";
+import { brush, HOT, INK, ink, MUTED, step, type Draw } from "./brush";
 
 /**
  * An investment: the plant's own layout drawing, seen from above. Trays waiting for each stage are drawn one by one,
@@ -8,22 +8,53 @@ import { brush, chance, HOT, INK, ink, MUTED, step, type Draw } from "./brush";
  */
 const PLAN = { w: 1320, h: 430 } as const;
 const COLUMNS = Array.from({ length: 9 }, (_, i) => 60 + i * 150);
-/** Trays waiting in front of the press and the furnace for the three cases. */
-const QUEUES = [
-  { x: 372, y: 118, cols: 4, trays: [28, 3, 3] },
-  { x: 700, y: 118, cols: 4, trays: [5, 28, 3] },
-] as const;
+type Place = readonly [x: number, y: number];
+/** Slots for waiting trays, counted from the side nearest the machine. */
+const slot = (x: number, n: number): Place => [x + (3 - Math.floor(n / 7)) * 29, 118 + (n % 7) * 25];
+const [PRESS, FURNACE] = [372, 700];
+const OUT: Place = [1334, 206];
+/** Trays keep to the aisles: straight out, along, and straight in. */
+const leave = ([x, y]: Place): Place[] => [[x, y], [812, y], [812, 190], [1130, 190], [1130, 206], OUT];
+/**
+ * Thirty-three trays, and the way each one goes when a case changes. Work waits at the press, then at the furnace,
+ * then leaves by the far door. Trays pass under the machines, which are drawn over them.
+ */
+const TRAYS = Array.from({ length: 33 }, (_, i) => {
+  const old = i >= 28;
+  const first = old ? slot(FURNACE, i - 28) : slot(PRESS, i);
+  const lane = i % 2 ? 295 : 115;
+  const through: Place[] = [first, [488, first[1]], [488, lane], [664, lane]];
+  const second = slot(FURNACE, i + 5);
+  const toSecond: Place[] = old ? [first] : i > 24 ? [first, slot(PRESS, i - 25)] : i > 22 ? [...through, [664, 190], [1130, 190], [1130, 206], OUT] : [...through, [664, second[1]], second];
+  const toThird: Place[] = old ? leave(first) : i > 24 ? [slot(PRESS, i - 25)] : i > 22 ? [OUT] : i > 19 ? [second, slot(FURNACE, i - 20)] : leave(second);
+  // The front of the queue goes first.
+  return { toSecond, toThird, turn: old ? 0 : i / 28, last: old ? (i - 28) / 28 : (i + 5) / 28 };
+});
+const travel = (path: readonly Place[], k: number): Place => {
+  if (path.length === 1) return path[0];
+  const spans = path.slice(1).map((q, i) => Math.hypot(q[0] - path[i][0], q[1] - path[i][1]));
+  let d = clamp(k) * spans.reduce((x, y) => x + y, 0);
+  for (let i = 0; i < spans.length; i += 1) {
+    if (d <= spans[i] || i === spans.length - 1) {
+      const t = spans[i] ? Math.min(1, d / spans[i]) : 1;
+      return [lerp(path[i][0], path[i + 1][0], t), lerp(path[i][1], path[i + 1][1], t)];
+    }
+    d -= spans[i];
+  }
+  return path[path.length - 1];
+};
 
 export const drawEquipment: Draw = (ctx, w, h, f, font) => {
   const wide = w >= 720;
   const { type, chip } = brush(ctx, font);
   // A phone looks at the press and the furnace only.
-  const view = wide ? { x: 0, w: PLAN.w } : { x: 330, w: 760 };
+  const view = wide ? { x: 0, w: PLAN.w } : { x: 352, w: 790 };
   const s = Math.min(w / view.w, h / PLAN.h);
   const [ox, oy] = [(w - view.w * s) / 2 - view.x * s, (h - PLAN.h * s) / 2];
   const hair = Math.max(1, 0.9 / s);
-  const second = step(f, 0.34, 0.48);
-  const third = step(f, 0.56, 0.7);
+  const second = step(f, 0.3, 0.42);
+  const third = step(f, 0.55, 0.66);
+  const [toFurnace, toDoor] = [clamp((f - 0.36) / 0.16), clamp((f - 0.6) / 0.18)];
 
   ctx.save();
   ctx.beginPath();
@@ -78,6 +109,23 @@ export const drawEquipment: Draw = (ctx, w, h, f, font) => {
   line(40, 300, 1280, 300);
   ctx.setLineDash([]);
   for (const x of [345, 672, 1000, 1262]) line(x - 9, 294, x, 300, x - 9, 306);
+
+  // Trays of work. The one nearest the machine goes first.
+  TRAYS.forEach(({ toSecond, toThird, turn, last }) => {
+    const own = (t: number, wait: number) => clamp((t - wait * 0.55) / 0.45);
+    const [x, y] = toDoor > 0 ? travel(toThird, own(toDoor, last)) : travel(toSecond, own(toFurnace, turn));
+    const seen = step(f, turn * 0.05 - 0.02, 0.05 + turn * 0.05) * clamp((1318 - x) / 40);
+    if (seen < 0.01) return;
+    ctx.save();
+    ctx.globalAlpha *= seen;
+    box(x, y, 24, 20, 2);
+    body(INK, INK, 1);
+    ctx.strokeStyle = "rgba(255,255,255,0.6)";
+    ctx.lineWidth = hair;
+    for (const d of [8, 16]) line(x + d, y + 3, x + d, y + 17);
+    line(x + 3, y + 10, x + 21, y + 10);
+    ctx.restore();
+  });
 
   // Heater: a tunnel of coils with billets going in.
   box(86, 176, 208, 78, 6);
@@ -169,27 +217,6 @@ export const drawEquipment: Draw = (ctx, w, h, f, font) => {
     line(1146 + i * 32, 356, 1172 + i * 32, 356);
   }
 
-  // Trays waiting. Each one leaves or arrives in its own moment.
-  QUEUES.forEach((q, n) => {
-    const most = Math.max(...q.trays);
-    for (let i = 0; i < most; i += 1) {
-      const late = chance(i, n + 4) * 0.5;
-      const has = (c: number) => (i < q.trays[c] ? 1 : 0);
-      const seen = lerp(lerp(has(0) * step(f, late * 0.1 - 0.02, 0.1 + late * 0.1), has(1), step(second, late, late + 0.5)), has(2), step(third, late, late + 0.5));
-      if (seen < 0.01) continue;
-      const [x, y] = [q.x + (i % q.cols) * 29, q.y + Math.floor(i / q.cols) * 25];
-      const g = (1 - seen) * 8;
-      ctx.save();
-      ctx.globalAlpha *= seen;
-      box(x + g, y + g, 24 - g * 2, 20 - g * 2, 2);
-      body(INK, INK, 1);
-      ctx.strokeStyle = "rgba(255,255,255,0.55)";
-      ctx.lineWidth = hair;
-      if (g < 3) for (const d of [8, 16]) line(x + d, y + 3, x + d, y + 17);
-      ctx.restore();
-    }
-  });
-
   ctx.restore();
 
   const at = (x: number, y: number) => ({ x: ox + x * s, y: oy + y * s });
@@ -208,12 +235,12 @@ export const drawEquipment: Draw = (ctx, w, h, f, font) => {
   }
   ctx.textAlign = "left";
   const chipSize = wide ? 14 : 11;
-  const waits = at(430, 92);
-  chip("Work waits here", waits.x, waits.y, chipSize, INK, "#FFFFFF", step(f, 0.1, 0.16) * (1 - step(f, 0.34, 0.4)));
+  const waits = wide ? at(430, 92) : at(440, 312);
+  chip("Work waits here", waits.x, waits.y, chipSize, INK, "#FFFFFF", step(f, 0.1, 0.16) * (1 - step(f, 0.32, 0.37)));
   const moved = at(757, 92);
-  chip("Now it waits here", moved.x, moved.y, chipSize, INK, "#FFFFFF", step(f, 0.44, 0.5) * (1 - step(f, 0.56, 0.62)));
+  chip("Now it waits here", moved.x, moved.y, chipSize, INK, "#FFFFFF", step(f, 0.48, 0.53) * (1 - step(f, 0.56, 0.61)));
   const added = at(712, 318);
-  chip("Second press", added.x, added.y, chipSize, HOT, "#FFFFFF", step(f, 0.42, 0.48));
-  const longer = at(980, 290);
+  chip("Second press", added.x, added.y, chipSize, HOT, "#FFFFFF", step(f, 0.38, 0.44));
+  const longer = at(980, 292);
   chip("Longer furnace", longer.x, longer.y, chipSize, HOT, "#FFFFFF", step(f, 0.66, 0.74));
 };

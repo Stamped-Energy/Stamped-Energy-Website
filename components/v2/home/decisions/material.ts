@@ -63,13 +63,20 @@ export const drawMaterial: Draw = (ctx, w, h, f, font) => {
   ctx.clip();
   ctx.translate(ox, oy);
   ctx.scale(scale, scale);
+  // Grains close to the front are hot, and cool once it has passed.
+  const glow = (x: number) => heads.reduce((v, head) => (head <= -0.1 || head >= 1.11 ? v : Math.max(v, x > head ? 1 - (x - head) / 0.035 : 1 - (head - x) / 0.17)), 0);
   for (const g of structure()) {
+    const warm = clamp(glow(g.x));
     ctx.beginPath();
     g.poly.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
     ctx.closePath();
     const hard = hardAt(g.x);
     ctx.fillStyle = g.plain ? "#FFFFFF" : `rgb(${[246, 247, 248].map((v) => Math.round(v - 26 * hard * (0.5 + 0.5 * Math.cos(g.turn * 2)))).join(",")})`;
     ctx.fill();
+    if (warm > 0) {
+      ctx.fillStyle = `rgba(247,84,64,${(0.62 * warm * (0.72 + 0.28 * Math.cos(g.turn * 3))).toFixed(3)})`;
+      ctx.fill();
+    }
     if (!g.plain) {
       const [nx, ny] = [Math.cos(g.turn), Math.sin(g.turn)];
       const d = g.poly.map(([x, y]) => x * nx + y * ny);
@@ -104,12 +111,6 @@ export const drawMaterial: Draw = (ctx, w, h, f, font) => {
   }
   ctx.restore();
 
-  // Each recipe sweeps across the sample.
-  heads.forEach((head) => {
-    if (head <= 0 || head >= 1) return;
-    const x = ox + head * SIZE.w * scale;
-    if (x > 0 && x < W) rule(x, 0, x, h, HOT, wide ? 3 : 2);
-  });
   const size = wide ? 14 : 11;
   const labels = ["Steel you use today", "New steel, same recipe", "Tempered much hotter", "Tempered slightly hotter"];
   const n = SWEEPS.filter(([a]) => f > a + 0.02).length;
@@ -133,10 +134,19 @@ export const drawMaterial: Draw = (ctx, w, h, f, font) => {
   }
   const now = hardAt(0.5);
   const good = now > 0.38 && now < 0.62;
-  ctx.fillStyle = good ? HOT : INK;
+  // Each earlier result stays on the gauge as a short mark.
+  HARD.slice(0, 3).forEach((v, i) => {
+    const kept = step(f, SWEEPS[i][0] + 0.1, SWEEPS[i][0] + 0.16);
+    if (kept > 0) rule(gx + 6, Y(v), gx + 6 + 14 * kept, Y(v), ink(0.5), 2.5);
+  });
+  // The needle crosses the whole scale.
+  const tint = good ? HOT : INK;
+  rule(gx - 20, Y(now), gx + 10, Y(now), tint, 2.5);
+  ctx.fillStyle = tint;
   ctx.beginPath();
-  ctx.moveTo(gx, Y(now));
-  ctx.lineTo(gx + 20, Y(now) - 9);
-  ctx.lineTo(gx + 20, Y(now) + 9);
+  ctx.moveTo(gx + 6, Y(now));
+  ctx.lineTo(gx + 22, Y(now) - 8);
+  ctx.lineTo(gx + 22, Y(now) + 8);
+  ctx.closePath();
   ctx.fill();
 };

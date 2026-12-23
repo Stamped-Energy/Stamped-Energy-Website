@@ -27,9 +27,10 @@ Start with the document or object people already argue over, then draw that.
 | Scattered plant data | Six loose paper records on one shift clock | `components/v2/home/record-sheets.ts` |
 | A world model | A forge line put together part by part | `lib/plant/assembly.ts` |
 | A scheduling choice | A string-line chart, one line per order | `components/v2/home/decisions/order.ts` |
-| A setting inside limits | A contour map with a path to the summit | `components/v2/home/decisions/settings.ts` |
+| A setting inside limits | A contour map read by a crosshair, with the contour of equal results moving as it goes | `components/v2/home/decisions/settings.ts` |
 | A change of material | Steel grains under a microscope and a hardness gauge | `components/v2/home/decisions/material.ts` |
 | An investment | The plant layout from above, with trays queueing | `components/v2/home/decisions/equipment.ts` |
+| A plan being reworked | A shift plan: one job lifted off a stopped press and set down on another | `components/v2/agents/agent-marks.ts` |
 | A lot under inspection | Flanges with a bore and bolt holes, passed by a gauge | `components/v2/agents/agent-marks.ts` |
 | Drift through a line | A bundle of traces, one per billet, leaving its limits | `components/v2/platform/DriftScene.tsx` |
 | Proposals against limits | Thirty lines meeting four gates, one signed off | `components/v2/home/V2VerificationBand.tsx` |
@@ -41,6 +42,8 @@ Use a different kind of picture for each section. The isometric machines are one
 
 - Scroll drives the story. The section is tall and the stage inside it is sticky. Readers can stop or go back at any point.
 - Things keep their identity. A mark on a paper record travels to its own time on the clock. A tray leaves one queue and joins the next. Avoid cutting from one picture to another when the parts can move there.
+- Let the picture answer the movement. When a setting moves, the map around it changes too. When a job lands, its neighbours make room.
+- Mark a position with something that measures it, such as a crosshair with hairlines to both rulers. Plain dots joined by a thick line look generic.
 - Stagger by a small amount so the eye can follow one item. Ease with `smootherstep`.
 - Give the camera a reason to move: follow the work, then draw back to show the whole.
 - When a surface changes role, clear it. Records fade as they become the floor.

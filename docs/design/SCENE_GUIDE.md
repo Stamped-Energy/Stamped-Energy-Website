@@ -39,3 +39,7 @@ The second form writes the bed, body and fittings separately, with `stages.json`
 - Work out heavy shapes once and keep them (see `contours()` and `structure()` in the decisions folder).
 - Fetch pictures one to two screens ahead with an `IntersectionObserver`.
 - Keep a scene under about 1.5 MB of pictures.
+
+## Checking a drawing quickly
+
+A drawing is a plain function of a canvas, a size and progress. Bundle it with `esbuild` into a blank page and draw eight or so moments side by side, at desktop and phone size. This takes seconds, and shows faults in the middle of a movement that a full page visit hides. Then look at it once in the built site.

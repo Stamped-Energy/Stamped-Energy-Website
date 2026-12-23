@@ -938,3 +938,4 @@ Architecture and workflow decisions for this project.
 - **Platform:** drift is shown by a bundle of billet traces leaving the agreed limits.
 - **Figures:** "Up to 20% more orders on time" is added for planning. It has not been measured, so it carries `target: true` and is labelled as our target.
 - **Documents:** `docs/design/QUALITY_BAR.md` and `docs/design/SCENE_GUIDE.md` are the reference for new work, linked from `DESIGN.md`, `AGENTS.md`, `CLAUDE.md` and an always-on Cursor rule.
+- **Follow-up, same day:** the furnace map's dots and thick line are replaced by a crosshair, a route that follows the slope and a live contour of equal results. Trays travel through the machines, steel grains glow as a recipe passes, and orders that make way leave a dotted trace. The planning agent now shows a job lifted off a stopped press and set down on another.

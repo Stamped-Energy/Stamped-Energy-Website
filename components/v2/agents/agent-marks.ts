@@ -20,6 +20,40 @@ const noise = (i: number) => {
 /** Parts whose bore is off centre, in the order they are set aside. */
 const HELD = [10, 19, 28, 29, 38];
 
+/**
+ * The night plan, in half hours. Press 2 stops, so its next job is lifted out and set down on Press 1, where the jobs on
+ * either side make room. The furnace and the lathe then close up. The job that moves comes last, so it is drawn on top.
+ */
+type Job = { name: string; row: number; long: number; before: number; after: number; from: number; to: number };
+const SLOT = 540 / 16;
+const JOBS: readonly Job[] = [
+  { name: "Gears", row: 0, long: 4, before: 0, after: 0, from: 0, to: 1 },
+  { name: "Flanges", row: 0, long: 4, before: 5, after: 4.15, from: 0.3, to: 0.46 },
+  { name: "Hubs", row: 0, long: 3, before: 10, after: 12.45, from: 0.3, to: 0.46 },
+  { name: "Rings", row: 1, long: 3, before: 0, after: 0, from: 0, to: 1 },
+  { name: "Yokes", row: 1, long: 4, before: 8.6, after: 10.6, from: 0.16, to: 0.3 },
+  { name: "Load 1", row: 2, long: 4, before: 0, after: 0, from: 0, to: 1 },
+  { name: "Load 2", row: 2, long: 5, before: 5.4, after: 4.15, from: 0.68, to: 0.82 },
+  { name: "Load 3", row: 2, long: 4, before: 12, after: 9.3, from: 0.71, to: 0.88 },
+  { name: "Gears", row: 3, long: 4, before: 1, after: 1, from: 0, to: 1 },
+  { name: "Flanges", row: 3, long: 5, before: 6.4, after: 5.15, from: 0.74, to: 0.88 },
+  { name: "Rings", row: 3, long: 4, before: 12, after: 10.3, from: 0.77, to: 0.94 },
+  { name: "Shafts", row: 1, long: 4, before: 4.2, after: 8.3, from: 0.42, to: 0.68 },
+];
+const MOVED = JOBS.length - 1;
+const STOP = { from: 3.5, to: 10.4 } as const;
+const rowY = (row: number) => 92 + row * 74;
+const OF = JOBS.flatMap((j, job) => Array.from({ length: j.long }, (_, n) => ({ job, n })));
+/** Where a job is now. `up` is how far it has been lifted off the plan. */
+const jobAt = (job: number, t: number) => {
+  const j = JOBS[job];
+  const k = ease(t, j.from, j.to);
+  const x = 30 + lerp(j.before, j.after, k) * SLOT;
+  if (job !== MOVED) return { x, y: rowY(j.row), up: 0 };
+  const up = ease(t, 0.3, 0.42) * (1 - ease(t, 0.66, 0.74));
+  return { x, y: lerp(rowY(1), rowY(0), k) - up * 9, up };
+};
+
 /** `t` is how far the agent's own story has played, 0 to 1. */
 const SHAPES: readonly ((i: number, t: number, s: number) => Mark)[] = [
   // Process: readings wander, then settle inside the band.
@@ -48,23 +82,11 @@ const SHAPES: readonly ((i: number, t: number, s: number) => Mark)[] = [
       hot: found,
     };
   },
-  // Planning: four machines, jobs that slide into a better order.
+  // Planning: four machines and the jobs on them, half an hour to a mark.
   (i, t) => {
-    const row = Math.floor(i / 12);
-    const n = i % 12;
-    const job = Math.floor(n / 4);
-    const before = [[0, 215, 390], [70, 190, 420], [30, 260, 400], [110, 270, 440]][row][job];
-    const after = [[0, 150, 300], [40, 190, 340], [80, 230, 380], [120, 270, 420]][row][job];
-    const k = ease(t, 0.15 + job * 0.12, 0.55 + job * 0.12);
-    const seg = 33;
-    return {
-      x: 30 + lerp(before, after, k) + (n % 4) * seg,
-      y: 92 + row * 74,
-      w: seg + 0.8,
-      h: 34,
-      r: 0,
-      hot: job === 1 ? ease(t, 0.05, 0.25) : 0,
-    };
+    const { job, n } = OF[i];
+    const { x, y } = jobAt(job, t);
+    return { x: x + n * SLOT, y, w: SLOT + (n < JOBS[job].long - 1 ? 3 : 0), h: 36, r: 0, hot: job === MOVED ? ease(t, 0.12, 0.2) : 0 };
   },
   // Maintenance: a healthy hum, then one band that grows.
   (i, t, s) => {
@@ -166,14 +188,59 @@ export function drawAgentMarks(
     ctx.stroke();
   }
   if (guide(2) > 0) {
-    ruler(guide(2), 396, 30, 570, ["22:00", "00:00", "02:00", "04:00", "06:00"], 4);
-    ["Press 1", "Press 2", "Furnace", "Lathe"].forEach((t, row) => text(t, 30, 80 + row * 74, guide(2)));
-    ctx.strokeStyle = `rgba(11,14,17,${0.14 * guide(2)})`;
+    const g = guide(2);
+    ruler(g, 396, 30, 570, ["22:00", "00:00", "02:00", "04:00", "06:00"], 4);
+    ["Press 1", "Press 2", "Furnace", "Lathe"].forEach((t, row) => text(t, 30, rowY(row) - 9, g));
+    // Each machine has its own track, with a mark every hour.
     for (let row = 0; row < 4; row += 1) {
+      ctx.fillStyle = `rgba(11,14,17,${0.05 * g})`;
+      ctx.fillRect(30, rowY(row), 540, 36);
+      ctx.strokeStyle = `rgba(11,14,17,${0.14 * g})`;
       ctx.beginPath();
-      ctx.moveTo(30, 131 + row * 74);
-      ctx.lineTo(570, 131 + row * 74);
+      for (let n = 0; n <= 8; n += 1) {
+        ctx.moveTo(30 + n * SLOT * 2, rowY(row));
+        ctx.lineTo(30 + n * SLOT * 2, rowY(row) + 36);
+      }
       ctx.stroke();
+    }
+    // Press 2 stops: hatched for as long as it is down.
+    const down = ease(local, 0.06, 0.2);
+    if (down > 0) {
+      const [x0, x1] = [30 + STOP.from * SLOT, 30 + lerp(STOP.from, STOP.to, down) * SLOT];
+      const y = rowY(1);
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(x0, y, x1 - x0, 36);
+      ctx.clip();
+      ctx.fillStyle = `rgba(255,255,255,${g})`;
+      ctx.fillRect(x0, y, x1 - x0, 36);
+      ctx.strokeStyle = `rgba(11,14,17,${0.5 * g})`;
+      ctx.beginPath();
+      for (let x = x0 - 36; x < x1; x += 9) {
+        ctx.moveTo(x, y + 36);
+        ctx.lineTo(x + 36, y);
+      }
+      ctx.stroke();
+      ctx.restore();
+      const said = g * ease(local, 0.5, 0.6);
+      if (said > 0) {
+        ctx.font = `500 ${Math.max(13, 11.5 / scale)}px ${font}`;
+        const half = ctx.measureText("Stopped").width / 2 + 9;
+        const mid = 30 + ((STOP.from + STOP.to) / 2) * SLOT;
+        ctx.fillStyle = `rgba(255,255,255,${said})`;
+        ctx.fillRect(mid - half, y + 5, half * 2, 26);
+        text("Stopped", mid, y + 18 + Math.max(13, 11.5 / scale) * 0.35, said, "center");
+      }
+    }
+    // The space being opened for the job.
+    const room = g * ease(local, 0.36, 0.46) * (1 - ease(local, 0.66, 0.72));
+    if (room > 0) {
+      ctx.strokeStyle = `rgba(247,84,64,${room})`;
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([5, 4]);
+      ctx.strokeRect(30 + JOBS[MOVED].after * SLOT + 1, rowY(0) + 1, 4 * SLOT - 2, 34);
+      ctx.setLineDash([]);
+      ctx.lineWidth = 1;
     }
   }
   if (guide(3) > 0) {
@@ -186,6 +253,19 @@ export function drawAgentMarks(
   }
 
   for (let i = 0; i < COUNT; i += 1) {
+    if (guide(2) > 0 && OF[i].job === MOVED && OF[i].n === 0) {
+      // Its shadow, while it is off the plan.
+      const { x, y, up } = jobAt(MOVED, local);
+      if (up > 0) {
+        ctx.save();
+        ctx.shadowColor = `rgba(11,14,17,${0.34 * up * guide(2)})`;
+        ctx.shadowBlur = 22 * up * scale;
+        ctx.shadowOffsetY = 12 * up * scale;
+        ctx.fillStyle = "#F75440";
+        ctx.fillRect(x, y, 4 * SLOT, 36);
+        ctx.restore();
+      }
+    }
     const k = smootherstep(clamp(mix * 1.6 - (i / COUNT) * 0.6));
     const a = SHAPES[from](i, mix > 0 && from !== Math.round(stage) ? 1 : local, seconds);
     const b = k > 0 ? SHAPES[to](i, Math.round(stage) === to ? local : 0, seconds) : a;
@@ -219,6 +299,17 @@ export function drawAgentMarks(
         ctx.fill();
       }
     }
+  }
+  if (guide(2) > 0) {
+    // What each job is, written on it.
+    const size = Math.max(14, 11 / scale);
+    ctx.font = `500 ${size}px ${font}`;
+    ctx.textAlign = "left";
+    ctx.fillStyle = `rgba(255,255,255,${guide(2)})`;
+    JOBS.forEach((j, n) => {
+      const { x, y } = jobAt(n, local);
+      ctx.fillText(j.name, x + 10, y + 18 + size * 0.35);
+    });
   }
   ctx.restore();
 }
