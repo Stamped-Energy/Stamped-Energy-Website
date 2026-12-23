@@ -118,7 +118,7 @@ The landing hero uses a looping WebM walkthrough:
 
 ## Deployment
 
-Connected to Vercel from the `main` branch. Push to `main` triggers a production deploy. Ensure `public/video/` assets and environment variables are configured in the Vercel project settings.
+Hosted on Vercel. Automatic deploys from `main` are turned off in `vercel.json` (`git.deploymentEnabled.main: false`), so merging to `main` should not update the live site. To turn them back on, remove that setting. Ensure `public/video/` assets and environment variables are configured in the Vercel project settings.
 
 ## License
 
