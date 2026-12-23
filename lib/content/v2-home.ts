@@ -5,7 +5,7 @@ export const v2HomeContent = {
   hero: {
     headline: "Find and test better ways to run your plant.",
     valueProposition:
-      "AI for plant operations. Stamped builds one world model from your plant's own records, recommends improvements and tests them before the line changes.",
+      "Stamped finds what could run better in your plant, recommends improvements and tests them before the line changes.",
     primaryCta: { label: "Book a site survey", href: "/contact" },
     secondaryCta: { label: "See how it works", href: "/platform" },
     poster: "/brand/v2/hero-plant-night-poster.jpg",
@@ -61,29 +61,29 @@ export const v2HomeContent = {
       id: "process",
       code: "P01",
       title: "Process",
-      copy: "Finds tighter operating settings and recipes for each machine, and tests new materials or parts on the world model before they reach the live line.",
-      href: "/solutions/process",
+      copy: "Finds the setting each machine runs best at, and tries it on the model before it reaches the line.",
+      href: "/solutions#process",
     },
     {
       id: "quality",
       code: "P02",
       title: "Quality",
-      copy: "Watches every batch as it runs, catches process drift while readings still sit inside alarm limits, and tells the shift what to adjust before scrap is made.",
-      href: "/solutions/quality",
+      copy: "Catches a batch drifting while the readings still look normal, and says what to adjust before it is scrap.",
+      href: "/solutions#quality",
     },
     {
       id: "planning",
       code: "P03",
       title: "Planning",
-      copy: "Simulates new orders, line changes and capacity shifts on the world model so teams can check how a schedule or product mix affects the plant before committing.",
-      href: "/solutions/planning",
+      copy: "Rebuilds the order of work when a machine stops or a rush order lands, and shows what each option costs.",
+      href: "/solutions#planning",
     },
     {
       id: "maintenance",
       code: "P04",
       title: "Maintenance",
-      copy: "Spots early machine wear and abnormal load signatures in existing operating data so maintenance happens on schedule before an unplanned breakdown.",
-      href: "/solutions/maintenance",
+      copy: "Notices a machine wearing from the signals it already gives, and finds the cheapest hour to fix it.",
+      href: "/solutions#maintenance",
     },
   ],
   anatomy: {
@@ -134,7 +134,7 @@ export const v2HomeContent = {
     index: "VERIFICATION & LIMITS",
     title: "The AI proposes. Your plant's own physics decides.",
     body:
-      "Every recommendation is tested against your plant's physics and operating constraints on the world model before it ever reaches the floor.",
+      "Changes that prove themselves keep running inside your limits. Safety and quality holds stay with your team.",
     beethovenSvg: "/brand/v2/v2-01-beethoven-16band-dark.svg",
     lines: [
       {
@@ -151,16 +151,16 @@ export const v2HomeContent = {
   },
   fieldNotes: {
     index: "FIELD NOTES",
-    title: "Notes from the plant floor",
+    title: "In the news and on the floor",
     press: {
-      date: "02 DEC 2026",
-      title: "India Today on Stamped's plant-floor approach",
-      href: "https://www.indiatoday.in/technology/news/story/stamped-energy-ai-manufacturing-india-2825565-2025-12-02",
+      date: "2 December 2026",
+      title: "IIT Roorkee duo is using AI to cut factory waste, power bills and production losses",
+      href: "https://www.indiatoday.in/education-today/news/story/iit-roorkees-stamped-wants-to-help-factories-reduce-scrap-and-electricity-bills-using-ai-3052243-2026-12-02",
     },
   },
   closing: {
     title: "Start with the line that costs you the most.",
-    body: "Book a site survey to walk one line with our team and see what your own plant records show.",
+    body: "We walk it with you and show you what your own records say.",
     cta: { label: "Book a site survey", href: "/contact" },
   },
   faq: landingContent.faq,

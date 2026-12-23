@@ -1,15 +1,15 @@
 "use client";
 
-import Link from "next/link";
 import { useRef } from "react";
 
-import { useMotion } from "@/components/motion/MotionProvider";
 import { RevealHeading } from "@/components/v2/shared/RevealHeading";
-import { ScrollTrigger, useGSAP } from "@/lib/motion/gsap";
-import { clamp, lerp, smootherstep } from "@/lib/motion/scroll-curve";
+import { usePlantCanvas } from "@/components/v2/plant/usePlantCanvas";
+import { lerp, smootherstep } from "@/lib/motion/scroll-curve";
+import { useTrack } from "@/lib/motion/useTrack";
+import { BUILD_ORDER, drawPlant, LIGHT_PLANT, projectPoint, STATIONS, type PlantGroup, type PlantView } from "@/lib/plant/engine";
 
 /**
- * Six loose shop-floor records straighten onto one clock.
+ * Six loose shop-floor records straighten onto one clock, then run into a model of the plant and draw it.
  * Every trace shares the same time axis (x 0 to 1000), so the drift around lot 3307 lines up once
  * the sheets are in order. Example data, matching the lot used in the Ask AI scene.
  */
@@ -120,106 +120,158 @@ function Trace({ strip, className }: { strip: RecordStrip; className: string }) 
   );
 }
 
+/** Which part of the plant each record feeds, in row order. */
+const FEEDS: readonly (keyof typeof STATIONS)[] = ["heater", "press", "power", "furnace", "quench", "inspect"];
+
+/** Records in order by 0.32, shared moment by 0.46, rows step aside by 0.6, plant drawn by 0.94. */
+const step = (p: number, from: number, to: number) => smootherstep((p - from) / (to - from));
+
 export function V2RecordsScatter() {
   const trackRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const windowRef = useRef<HTMLDivElement>(null);
-  const captionRef = useRef<HTMLDivElement>(null);
-  const looseNoteRef = useRef<HTMLParagraphElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const secondLineRef = useRef<HTMLDivElement>(null);
+  const noteRefs = useRef<(HTMLParagraphElement | null)[]>([]);
   const stripRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const { isReady, prefersReducedMotion } = useMotion();
+  const rows = useRef({ right: 0, rowH: 0 });
 
-  useGSAP(
-    () => {
-      const stage = stageRef.current;
-      if (!trackRef.current || !stage) return;
+  const progress = useTrack(trackRef, (p) => {
+    const stage = stageRef.current;
+    if (!stage) return;
+    const W = stage.clientWidth;
+    const H = stage.clientHeight;
+    const wide = window.innerWidth >= 768;
+    const aside = step(p, 0.48, 0.61);
+    const rowsW = lerp(W, wide ? W * 0.31 : W, aside);
+    const rowsH = lerp(H, wide ? H : H * 0.4, aside);
+    const rowH = rowsH / STRIPS.length;
+    const labelW = wide ? lerp(Math.min(230, W * 0.2), 158, aside) : lerp(0, 128, aside);
+    rows.current = { right: rowsW, rowH };
 
-      const apply = (raw: number) => {
-        const p = prefersReducedMotion ? 1 : clamp(raw);
-        const W = stage.clientWidth;
-        const H = stage.clientHeight;
-        const isDesktop = window.innerWidth >= 768;
-        const rowH = H / STRIPS.length;
-        const labelW = isDesktop ? Math.min(230, W * 0.2) : 0;
+    stripRefs.current.forEach((el, i) => {
+      if (!el) return;
+      const sheet = wide ? STRIPS[i].desktop : STRIPS[i].mobile;
+      // Sheets leave one after another, so the eye can follow them into order.
+      const k = step(p, 0.03 + i * 0.02, 0.24 + i * 0.02);
+      const float = (1 - k) * (0.3 - p) * (i % 2 ? 90 : 45);
+      el.style.width = `${lerp(sheet.w * W, rowsW, k).toFixed(1)}px`;
+      el.style.height = `${lerp(sheet.h * H, rowH, k).toFixed(1)}px`;
+      el.style.transform = `translate3d(${lerp(sheet.x * W, 0, k).toFixed(1)}px, ${(lerp(sheet.y * H, i * rowH, k) + float).toFixed(1)}px, 0) rotate(${((1 - k) * sheet.r).toFixed(2)}deg)`;
+      el.style.setProperty("--paper", (1 - smootherstep((k - 0.45) / 0.5)).toFixed(3));
+      el.style.setProperty("--row", smootherstep((k - 0.6) / 0.4).toFixed(3));
+      const plot = el.querySelector<HTMLElement>("[data-plot]");
+      if (plot) {
+        plot.style.left = `${lerp(20, labelW, k).toFixed(1)}px`;
+        plot.style.right = `${lerp(20, 0, k).toFixed(1)}px`;
+        plot.style.top = `${lerp(74, wide ? 10 : lerp(26, 5, aside), k).toFixed(1)}px`;
+        plot.style.bottom = `${lerp(20, wide ? 10 : 6, k).toFixed(1)}px`;
+      }
+      const label = el.querySelector<HTMLElement>("[data-label]");
+      if (label && !wide) label.style.top = `${lerp(16, 9, aside).toFixed(1)}px`;
+    });
 
-        stripRefs.current.forEach((el, i) => {
-          if (!el) return;
-          const sheet = isDesktop ? STRIPS[i].desktop : STRIPS[i].mobile;
-          // Sheets leave one after another, so the eye can follow them into order.
-          const k = smootherstep((p - 0.06 - i * 0.035) / 0.4);
-          const float = (1 - k) * (0.5 - p) * (i % 2 ? 60 : 30);
+    // One moment sweeps across the finished clock and stops where every record moved.
+    const sweep = step(p, 0.33, 0.44);
+    const from = lerp(0, WINDOW_FROM, sweep);
+    const to = lerp(0.02, WINDOW_TO, sweep);
+    stage.style.setProperty("--from", `${(from * 100).toFixed(2)}%`);
+    stage.style.setProperty("--to", `${((1 - to) * 100).toFixed(2)}%`);
+    stage.style.setProperty("--found", step(p, 0.31, 0.35).toFixed(3));
+    if (windowRef.current) {
+      windowRef.current.style.left = `${(labelW + from * (rowsW - labelW)).toFixed(1)}px`;
+      windowRef.current.style.width = `${((to - from) * (rowsW - labelW)).toFixed(1)}px`;
+      windowRef.current.style.height = `${rowsH.toFixed(1)}px`;
+    }
+    if (secondLineRef.current) secondLineRef.current.style.opacity = lerp(0.2, 1, step(p, 0.48, 0.6)).toFixed(3);
+    const notes = [1 - step(p, 0.18, 0.26), step(p, 0.4, 0.46) * (1 - step(p, 0.52, 0.57)), step(p, 0.84, 0.93)];
+    noteRefs.current.forEach((el, i) => {
+      if (el) el.style.opacity = notes[i].toFixed(3);
+    });
+  });
 
-          el.style.width = `${lerp(sheet.w * W, W, k).toFixed(1)}px`;
-          el.style.height = `${lerp(sheet.h * H, rowH, k).toFixed(1)}px`;
-          el.style.transform = `translate3d(${lerp(sheet.x * W, 0, k).toFixed(1)}px, ${(lerp(sheet.y * H, i * rowH, k) + float).toFixed(1)}px, 0) rotate(${((1 - k) * sheet.r).toFixed(2)}deg)`;
-          el.style.setProperty("--paper", (1 - smootherstep((k - 0.45) / 0.5)).toFixed(3));
-          el.style.setProperty("--row", smootherstep((k - 0.6) / 0.4).toFixed(3));
+  usePlantCanvas(canvasRef, (ctx, w, h, seconds) => {
+    const p = progress.current;
+    if (p < 0.5) return;
+    const wide = window.innerWidth >= 768;
+    const grown = step(p, 0.6, 1);
+    const view: PlantView = {
+      azimuth: lerp(0.86, 0.52, grown) + Math.sin(seconds * 0.22) * 0.025,
+      elevation: 0.5,
+      scale: wide ? Math.min((w * 0.66) / 29, h / 14.5) : Math.min(w / 28, (h * 0.58) / 14),
+      cx: wide ? w * 0.67 : w * 0.5,
+      cy: wide ? h * 0.56 : h * 0.72,
+      focus: [0, 1.2, -0.8],
+      flow: seconds * 0.35,
+      parts: step(p, 0.9, 0.97),
+      build: (g: PlantGroup) => {
+        if (g === "line2") return 0;
+        const i = BUILD_ORDER.indexOf(g);
+        return step(p, 0.62 + i * 0.016, 0.78 + i * 0.016);
+      },
+    };
+    drawPlant(ctx, view, LIGHT_PLANT);
 
-          const plot = el.querySelector<HTMLElement>("[data-plot]");
-          if (plot) {
-            plot.style.left = `${lerp(20, labelW, k).toFixed(1)}px`;
-            plot.style.right = `${lerp(20, 0, k).toFixed(1)}px`;
-            plot.style.top = `${lerp(74, isDesktop ? 10 : 26, k).toFixed(1)}px`;
-            plot.style.bottom = `${lerp(20, isDesktop ? 10 : 6, k).toFixed(1)}px`;
-          }
-        });
-
-        // One moment sweeps across the finished clock and stops where every record moved.
-        const sweep = smootherstep((p - 0.6) / 0.24);
-        const from = lerp(0, WINDOW_FROM, sweep);
-        const to = lerp(0.02, WINDOW_TO, sweep);
-        const shown = smootherstep((p - 0.58) / 0.06);
-        stage.style.setProperty("--from", `${(from * 100).toFixed(2)}%`);
-        stage.style.setProperty("--to", `${((1 - to) * 100).toFixed(2)}%`);
-        stage.style.setProperty("--found", shown.toFixed(3));
-        if (windowRef.current) {
-          windowRef.current.style.left = `${(labelW + from * (W - labelW)).toFixed(1)}px`;
-          windowRef.current.style.width = `${((to - from) * (W - labelW)).toFixed(1)}px`;
-        }
-        if (captionRef.current) {
-          const c = smootherstep((p - 0.76) / 0.12);
-          captionRef.current.style.opacity = c.toFixed(3);
-          captionRef.current.style.transform = `translate3d(0, ${((1 - c) * 16).toFixed(1)}px, 0)`;
-        }
-        if (looseNoteRef.current) {
-          looseNoteRef.current.style.opacity = (1 - smootherstep((p - 0.3) / 0.16)).toFixed(3);
-        }
+    // Each record leaves its row and runs to the machine it describes.
+    const { right, rowH } = rows.current;
+    const settled = step(p, 0.86, 0.96);
+    FEEDS.forEach((station, i) => {
+      const reach = step(p, 0.54 + i * 0.012, 0.7 + i * 0.012);
+      if (reach <= 0) return;
+      const end = projectPoint(STATIONS[station], view);
+      const start = wide ? { x: right + 8, y: rowH * (i + 0.5) } : { x: w * (0.12 + i * 0.152), y: rowH * 6 + 4 };
+      const c1 = wide ? { x: lerp(start.x, end.x, 0.55), y: start.y } : { x: start.x, y: lerp(start.y, end.y, 0.6) };
+      const c2 = { x: end.x, y: lerp(start.y, end.y, 0.35) };
+      const at = (t: number) => {
+        const u = 1 - t;
+        return {
+          x: u * u * u * start.x + 3 * u * u * t * c1.x + 3 * u * t * t * c2.x + t * t * t * end.x,
+          y: u * u * u * start.y + 3 * u * u * t * c1.y + 3 * u * t * t * c2.y + t * t * t * end.y,
+        };
       };
-
-      const st = ScrollTrigger.create({
-        trigger: trackRef.current,
-        start: "top top",
-        end: "bottom bottom",
-        scrub: 0.4,
-        invalidateOnRefresh: true,
-        onUpdate: (self) => apply(self.progress),
-        onRefresh: (self) => apply(self.progress),
-      });
-
-      apply(st.progress);
-      return () => st.kill();
-    },
-    { scope: trackRef, dependencies: [isReady, prefersReducedMotion] },
-  );
+      ctx.beginPath();
+      ctx.moveTo(start.x, start.y);
+      for (let n = 1; n <= 40; n += 1) {
+        const q = at((n / 40) * reach);
+        ctx.lineTo(q.x, q.y);
+      }
+      ctx.strokeStyle = `rgba(247,84,64,${lerp(1, 0.42, settled).toFixed(3)})`;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      // New readings keep arriving after the model is drawn.
+      const dots = reach < 1 ? [reach] : [(seconds * 0.24 + i * 0.17) % 1, (seconds * 0.24 + i * 0.17 + 0.5) % 1];
+      ctx.fillStyle = "#F75440";
+      for (const t of dots) {
+        const q = at(t);
+        ctx.beginPath();
+        ctx.arc(q.x, q.y, 2.8, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    });
+  });
 
   return (
     <section
       ref={trackRef}
       id="records"
       data-nav-theme="light"
-      className="relative min-h-[230svh] scroll-mt-20 bg-white motion-reduce:min-h-0 md:min-h-[270svh]"
+      className="relative min-h-[330svh] scroll-mt-20 bg-white motion-reduce:min-h-0 md:min-h-[400svh]"
     >
       <div className="sticky top-0 flex h-[100svh] min-h-[620px] flex-col overflow-hidden pb-8 pt-24 md:pb-10 md:pt-28">
         <div className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col px-5 sm:px-6 lg:px-10">
-          <RevealHeading className="value-proposition relative z-10 max-w-[25ch] text-balance font-display text-[clamp(1.9rem,4.2vw,3.7rem)] font-medium leading-[1.03] tracking-[-0.036em] text-on-surface">
-            Your plant already keeps the records. Turn them into a working model.
-          </RevealHeading>
+          <div className="relative z-10 font-display text-[clamp(1.75rem,4vw,3.6rem)] font-medium leading-[1.04] tracking-[-0.036em] text-on-surface">
+            <RevealHeading className="value-proposition">Your plant already keeps the records.</RevealHeading>
+            <div ref={secondLineRef} style={{ opacity: 0.2 }}>
+              <RevealHeading as="p">Stamped turns them into a world model.</RevealHeading>
+            </div>
+          </div>
 
-          <div ref={stageRef} className="relative mt-8 min-h-0 flex-1 md:mt-10">
+          <div ref={stageRef} className="relative mt-7 min-h-0 flex-1 md:mt-9">
+            <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" aria-hidden />
             <div
               ref={windowRef}
               style={{ opacity: "var(--found, 0)" }}
-              className="absolute -bottom-1 -top-1 rounded-lg bg-primary/[0.09]"
+              className="absolute top-0 rounded-lg bg-primary/[0.09]"
               aria-hidden
             />
             {STRIPS.map((strip, i) => (
@@ -245,8 +297,8 @@ export function V2RecordsScatter() {
                   style={{ opacity: "var(--row, 0)" }}
                   aria-hidden
                 />
-                <div className="absolute left-5 top-4 md:left-[calc(var(--paper,1)*1.25rem)]">
-                  <p className="whitespace-nowrap font-display text-[0.86rem] font-medium leading-tight tracking-[-0.01em] text-on-surface md:text-[1rem]">
+                <div data-label className="absolute left-5 top-4 md:left-[calc(var(--paper,1)*1.25rem)]">
+                  <p className="whitespace-nowrap font-display text-[0.84rem] font-medium leading-tight tracking-[-0.01em] text-on-surface md:text-[0.98rem]">
                     {strip.label}
                   </p>
                   <p className="mt-1 hidden whitespace-nowrap text-[0.8rem] text-on-surface-variant md:block">
@@ -269,25 +321,23 @@ export function V2RecordsScatter() {
             ))}
           </div>
 
-          <div className="relative mt-6 min-h-[5.5rem] md:min-h-[3.5rem]">
-            <p ref={looseNoteRef} className="absolute inset-x-0 top-0 text-[0.94rem] leading-6 text-on-surface-variant">
-              Example records from one shift, each kept by a different team.
-            </p>
-            <div
-              ref={captionRef}
-              style={{ opacity: 0 }}
-              className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between"
-            >
-              <p className="font-display text-[1.05rem] font-medium leading-snug tracking-[-0.018em] text-on-surface md:text-[1.3rem]">
-                Lot 3307, forge line. <span className="text-on-surface-variant">Six records, one moment. Example data.</span>
-              </p>
-              <Link
-                href="/about"
-                className="w-fit shrink-0 border-b border-on-surface/30 pb-0.5 font-display text-[0.92rem] font-medium text-on-surface transition-colors hover:border-primary hover:text-primary"
+          <div className="relative mt-5 h-[3.2rem] font-display text-[1rem] font-medium leading-snug tracking-[-0.015em] text-on-surface md:h-[2rem] md:text-[1.2rem]">
+            {[
+              "Six records from one shift, each kept by a different team.",
+              "Lined up, they all moved at the same moment.",
+              "Together they draw the whole plant, and keep it current.",
+            ].map((note, i) => (
+              <p
+                key={note}
+                ref={(el) => {
+                  noteRefs.current[i] = el;
+                }}
+                style={{ opacity: i === 0 ? 1 : 0 }}
+                className="absolute inset-x-0 top-0"
               >
-                Our plant-floor story
-              </Link>
-            </div>
+                {note} <span className="font-normal text-on-surface-variant">Example data.</span>
+              </p>
+            ))}
           </div>
         </div>
       </div>

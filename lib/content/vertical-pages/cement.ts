@@ -170,6 +170,6 @@ export const cementPage: VerticalPageContent = {
         "No. Stamped works alongside the control systems you already run and sends its recommendations to your team. Stamped recommends and your team decides.",
     },
     homeFaq("hardware"),
-    homeFaq("start"),
+    homeFaq("cost"),
   ],
 };

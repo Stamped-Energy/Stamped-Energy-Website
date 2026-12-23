@@ -170,6 +170,6 @@ export const pharmaPage: VerticalPageContent = {
         "No. Release and disposition stay with your QA team, and Stamped gathers the records and flags what looks unusual so they can decide faster. Stamped recommends and your team decides.",
     },
     homeFaq("hardware"),
-    homeFaq("start"),
+    homeFaq("cost"),
   ],
 };
