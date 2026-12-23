@@ -10,68 +10,33 @@ import { cn } from "@/lib/utils";
 type ContactFormState = {
   name: string;
   company: string;
-  location: string;
-  /** "Main processes" field; sent as `billSize` together with focus and reachVia. */
-  billSize: string;
-  focus: string;
-  reachVia: string;
   whatsapp: string;
   email: string;
+  note: string;
 };
 
 type ContactFieldKey = keyof ContactFormState;
 
-const initialState: ContactFormState = {
-  name: "",
-  company: "",
-  location: "",
-  billSize: "",
-  focus: "",
-  reachVia: "",
-  whatsapp: "",
-  email: "",
-};
+const initialState: ContactFormState = { name: "", company: "", whatsapp: "", email: "", note: "" };
 
 const { contactForm } = contactContent;
 
-/** Folds the plant-detail fields into the existing `billSize` column so no schema change is needed. */
-function buildPayload(state: ContactFormState) {
-  const { focus, reachVia, billSize, ...rest } = state;
-  const details = [
-    billSize.trim() ? `Processes: ${billSize.trim()}` : "",
-    focus ? `On their mind: ${focus}` : "",
-    reachVia ? `Reach via: ${reachVia}` : "",
-  ].filter(Boolean);
-  return { ...rest, billSize: details.join(" | ") };
+/** The optional note is stored in the existing `billSize` column, so no schema change is needed. */
+function buildPayload({ note, ...rest }: ContactFormState) {
+  return { ...rest, location: "", billSize: note.trim() };
 }
 
-function FieldLabel({
-  htmlFor,
-  label,
-  optional,
-}: {
-  htmlFor: string;
-  label: string;
-  optional?: boolean;
-}) {
-  return (
-    <label
-      htmlFor={htmlFor}
-      className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-on-surface-variant"
-    >
-      <span>{label}</span>
-      {optional ? (
-        <span className="rounded-md bg-surface-container px-1.5 py-0.5 text-[10px] font-medium normal-case tracking-normal text-on-surface-variant">
-          {contactForm.optionalLabel}
-        </span>
-      ) : null}
-    </label>
-  );
-}
+const FIELDS = [
+  { id: "name", type: "text", autoComplete: "name", required: true },
+  { id: "company", type: "text", autoComplete: "organization", required: true },
+  { id: "whatsapp", type: "tel", autoComplete: "tel", required: false },
+  { id: "email", type: "email", autoComplete: "email", required: false },
+  { id: "note", type: "text", autoComplete: "off", required: false },
+] as const;
 
 const inputClassName = cn(
-  "h-12 w-full rounded-md border border-outline-variant bg-surface-lowest px-4 text-sm text-on-surface",
-  "outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/25",
+  "h-14 w-full border-0 border-b border-on-surface/25 bg-transparent px-0 font-display text-[1.25rem] font-medium tracking-[-0.018em] text-on-surface",
+  "outline-none transition-colors placeholder:text-on-surface-variant/60 hover:border-on-surface/60 focus:border-primary focus-visible:shadow-[0_1px_0_0_#F75440]",
 );
 
 export function ContactForm() {
@@ -103,7 +68,7 @@ export function ContactForm() {
       setStatus("error");
       setErrorMessage(validation.error);
       if (validation.field) {
-        setFieldErrors({ [validation.field]: validation.error });
+        setFieldErrors({ [validation.field === "billSize" ? "note" : validation.field]: validation.error });
       }
       return;
     }
@@ -132,164 +97,56 @@ export function ContactForm() {
     }
   };
 
-  const renderError = (field: ContactFieldKey) =>
-    fieldErrors[field] ? (
-      <p className="mt-1.5 text-xs font-medium text-error">{fieldErrors[field]}</p>
-    ) : null;
+  if (status === "success") {
+    return (
+      <div role="status" className="border-t border-on-surface pt-8">
+        <p className="max-w-[16ch] font-display text-[clamp(1.9rem,3.4vw,2.9rem)] font-medium leading-[1.05] tracking-[-0.034em] text-on-surface">
+          {contactForm.successMessage}
+        </p>
+      </div>
+    );
+  }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-5" suppressHydrationWarning>
-      <div>
-        <FieldLabel htmlFor="name" label={contactForm.fields.name} />
-        <input
-          id="name"
-          name="name"
-          type="text"
-          required
-          autoComplete="name"
-          value={formState.name}
-          onChange={(event) => updateField("name", event.target.value)}
-          className={cn(inputClassName, fieldErrors.name && "border-error focus:border-error focus:ring-error/25")}
-        />
-        {renderError("name")}
+    <form onSubmit={onSubmit} suppressHydrationWarning>
+      <div className="space-y-7">
+        {FIELDS.map((field) => {
+          const error = fieldErrors[field.id];
+          return (
+            <div key={field.id}>
+              <label htmlFor={field.id} className="block text-[0.95rem] text-on-surface-variant">
+                {contactForm.fields[field.id]}
+              </label>
+              <input
+                id={field.id}
+                name={field.id}
+                type={field.type}
+                required={field.required}
+                autoComplete={field.autoComplete}
+                value={formState[field.id]}
+                aria-invalid={error ? true : undefined}
+                aria-describedby={error ? `${field.id}-error` : undefined}
+                onChange={(event) => updateField(field.id, event.target.value)}
+                className={cn(inputClassName, error && "border-error")}
+              />
+              {error ? (
+                <p id={`${field.id}-error`} className="mt-2 text-[0.9rem] font-medium text-error">
+                  {error}
+                </p>
+              ) : null}
+            </div>
+          );
+        })}
       </div>
 
-      <div>
-        <FieldLabel htmlFor="company" label={contactForm.fields.company} />
-        <input
-          id="company"
-          name="company"
-          type="text"
-          required
-          autoComplete="organization"
-          value={formState.company}
-          onChange={(event) => updateField("company", event.target.value)}
-          className={cn(
-            inputClassName,
-            fieldErrors.company && "border-error focus:border-error focus:ring-error/25",
-          )}
-        />
-        {renderError("company")}
-      </div>
-
-      <div>
-        <FieldLabel htmlFor="location" label={contactForm.fields.location} optional />
-        <input
-          id="location"
-          name="location"
-          type="text"
-          autoComplete="address-level2"
-          value={formState.location}
-          onChange={(event) => updateField("location", event.target.value)}
-          className={inputClassName}
-        />
-      </div>
-
-      <div>
-        <FieldLabel htmlFor="billSize" label={contactForm.fields.processes} optional />
-        <input
-          id="billSize"
-          name="processes"
-          type="text"
-          value={formState.billSize}
-          onChange={(event) => updateField("billSize", event.target.value)}
-          className={inputClassName}
-        />
-      </div>
-
-      <div className="grid gap-5 sm:grid-cols-2">
-        <div>
-          <FieldLabel htmlFor="focus" label={contactForm.fields.focus} optional />
-          <select
-            id="focus"
-            name="focus"
-            value={formState.focus}
-            onChange={(event) => updateField("focus", event.target.value)}
-            className={inputClassName}
-          >
-            <option value="">{contactForm.selectPlaceholder}</option>
-            {contactForm.focusOptions.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
-        </div>
-        <div>
-          <FieldLabel htmlFor="reachVia" label={contactForm.fields.reachVia} optional />
-          <select
-            id="reachVia"
-            name="reachVia"
-            value={formState.reachVia}
-            onChange={(event) => updateField("reachVia", event.target.value)}
-            className={inputClassName}
-          >
-            <option value="">{contactForm.selectPlaceholder}</option>
-            {contactForm.reachViaOptions.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
-        </div>
-      </div>
-
-      <div className="rounded-lg border border-outline-variant/60 bg-surface-container-low/40 p-4">
-        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-on-surface-variant">
-          How should we reach you?
-        </p>
-        <p className="mt-1 text-sm text-on-surface-variant">{contactForm.contactMethodHint}</p>
-
-        <div className="mt-4 space-y-4">
-          <div>
-            <FieldLabel htmlFor="whatsapp" label={contactForm.fields.whatsapp} />
-            <input
-              id="whatsapp"
-              name="whatsapp"
-              type="tel"
-              autoComplete="tel"
-              inputMode="tel"
-              placeholder="e.g. 9876543210"
-              value={formState.whatsapp}
-              onChange={(event) => updateField("whatsapp", event.target.value)}
-              className={cn(
-                inputClassName,
-                fieldErrors.whatsapp && "border-error focus:border-error focus:ring-error/25",
-              )}
-            />
-            {renderError("whatsapp")}
-          </div>
-
-          <div>
-            <FieldLabel htmlFor="email" label={contactForm.fields.email} />
-            <input
-              id="email"
-              name="email"
-              type="email"
-              autoComplete="email"
-              placeholder="you@company.com"
-              value={formState.email}
-              onChange={(event) => updateField("email", event.target.value)}
-              className={cn(
-                inputClassName,
-                fieldErrors.email && "border-error focus:border-error focus:ring-error/25",
-              )}
-            />
-            {renderError("email")}
-          </div>
-        </div>
-      </div>
-
-      <Button type="submit" variant="primary" className="w-full" disabled={status === "loading"}>
-        {status === "loading" ? "Submitting..." : contactForm.submitLabel}
+      <Button type="submit" variant="primary" className="mt-10 w-full sm:w-auto" disabled={status === "loading"}>
+        {status === "loading" ? "Sending" : contactForm.submitLabel}
       </Button>
 
-      {status === "success" ? (
-        <p className="text-sm font-medium text-primary">{contactForm.successMessage}</p>
-      ) : null}
-
       {status === "error" && !Object.keys(fieldErrors).length ? (
-        <p className="text-sm font-medium text-error">{errorMessage}</p>
+        <p role="alert" className="mt-4 text-[0.95rem] font-medium text-error">
+          {errorMessage}
+        </p>
       ) : null}
     </form>
   );

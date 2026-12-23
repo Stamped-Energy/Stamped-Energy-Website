@@ -15,7 +15,7 @@ export const aboutContent = {
     eyebrow: "About Stamped",
     title: "Making industrial plants smarter.",
     description:
-      "We build AI for plant operations so factory teams can move from monitoring what already went wrong to improving how the whole plant runs every shift.",
+      "Stamped is a small team from IIT Roorkee building AI for plant operations.",
     heroImageSrc: "/industries/plant/steel/welding.jpg",
     heroImageAlt: "Welder at work on a plant floor",
   },
@@ -24,7 +24,9 @@ export const aboutContent = {
     eyebrow: "Our story",
     title: "How Stamped started",
     paragraphs: [
-      "Stamped was started by Vinayak Raizada and Utso Sarkar, engineers from IIT Roorkee. We began by working on energy in Indian plants, and the more time we spent on plant floors, the clearer it became that energy was only one symptom of a bigger problem: plants have the data they need to run better, but very little help turning it into decisions. That is what we build now. We know that being wrong in a factory has a real cost, and we try to work with that in mind.",
+      "We started with energy. The more time we spent on plant floors in India, the clearer it became that energy was only a symptom.",
+      "A furnace holds heat because the press has stopped. The press has stopped because the plan has changed. Most of that is already written down somewhere in the plant, and nobody has the time to join it up.",
+      "So we build the thing that joins it up, and lets a plant try a decision before it has to live with it.",
     ],
     whatWeDo: {
       title: "What we do",
@@ -35,7 +37,7 @@ export const aboutContent = {
 
   team: {
     eyebrow: "Leadership",
-    title: "Meet our founders",
+    title: "Founded at IIT Roorkee.",
     description: "IIT Roorkee engineers building for plant teams who have to get it right every shift.",
     members: [
       {
@@ -45,7 +47,7 @@ export const aboutContent = {
         imageSrc: "/team/vinayak.png",
         imageAlt: "Vinayak Raizada, Co-Founder of Stamped, IIT Roorkee Electrical Engineering",
         linkedIn: "https://www.linkedin.com/in/vinayak-rz/",
-        bio: "Leads core technical work, strategy and marketing. Electrical Engineering, IIT Roorkee. Shapes the models behind Stamped, from digital twins of plant lines to the control improvements they recommend, and works with plant engineers to make sure each recommendation holds up on the floor.",
+        bio: "Leads the technical work and strategy. Shapes the models behind Stamped, and checks with plant engineers that they hold up on the floor. Electrical Engineering, IIT Roorkee.",
       },
       {
         id: "utso",
@@ -54,7 +56,7 @@ export const aboutContent = {
         imageSrc: "/team/utso.jpg",
         imageAlt: "Utso Sarkar, Co-Founder of Stamped",
         linkedIn: "https://www.linkedin.com/in/utso/",
-        bio: "Leads sales, outreach and software engineering. IIT Roorkee. Builds the product and works directly with manufacturers through site surveys, pilots and deployment, connecting what we ship to what plant teams do on the floor.",
+        bio: "Leads software and customer work. Builds the product and takes it into plants, from the first survey to the pilot. IIT Roorkee.",
       },
     ],
   },
@@ -68,19 +70,19 @@ export const aboutContent = {
         id: "integrity",
         title: "Honest numbers",
         description:
-          "We say what we found and how sure we are. Results are measured against your own baseline, and we don't publish savings that no plant has produced.",
+          "We say what we found and how sure we are, and measure every result against your own baseline.",
       },
       {
         id: "floor",
         title: "On your floor",
         description:
-          "We learn your plant by spending time on it with your plant head, quality and maintenance teams, and we build on the systems you already run.",
+          "We learn a plant by standing in it, with the people who run it.",
       },
       {
         id: "customers",
         title: "Here after the pilot",
         description:
-          "Actions go to the right person, we check the results with you, and the same team stays with you through the pilot and after it.",
+          "The same team stays with you through the pilot and after it.",
       },
     ],
   },
