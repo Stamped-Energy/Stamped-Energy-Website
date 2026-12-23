@@ -5,8 +5,8 @@ import faridabad from "@/lib/content/articles/faridabad-precision-plant-floor-le
 import { richDocToPlainText, type JSONContent } from "@/lib/rich-content/document";
 
 /**
- * A copy of the latest published note, kept with the code. It is served only when the database cannot be
- * reached, so a preview without one still shows a real article. The database copy is the one to edit.
+ * The latest note, kept with the code: a shorter edit than the one published in the database, with its own
+ * pictures (scripts/article-figures.mjs). It is served only when the database cannot be reached.
  */
 const author = getAuthorProfile("vinayak");
 export const LOCAL_POSTS: readonly BlogPostDTO[] = [
@@ -15,11 +15,11 @@ export const LOCAL_POSTS: readonly BlogPostDTO[] = [
     title: "Where Energy Efficiency Breaks Down on a Precision Manufacturing Floor",
     slug: "faridabad-precision-plant-floor-lessons",
     excerpt:
-      "Energy performance in precision manufacturing is shaped by operating decisions as much as equipment efficiency. This is where load timing, furnace utilisation, process constraints, handoffs, machine states, and production priorities come together.",
+      "Expensive energy decisions on a plant floor look like a normal shift. Here is where to look, and what to check this week.",
     content: richDocToPlainText(faridabad as JSONContent),
     contentFormat: "RICH",
     bodyJson: JSON.stringify(faridabad),
-    coverImage: "/images/stock/kw-volt-amp-meters.jpg",
+    coverImage: "/blog/floor-note/cover.webp",
     category: "plant-intelligence",
     categoryLabel: getCategoryLabel("plant-intelligence"),
     tags: ["heat treatment", "plant intelligence", "precision manufacturing", "faridabad", "energy efficiency"],
@@ -27,13 +27,13 @@ export const LOCAL_POSTS: readonly BlogPostDTO[] = [
     featured: false,
     homepageFeatured: true,
     homepageOrder: 0,
-    readTimeMin: 9,
+    readTimeMin: 4,
     authorName: author.name,
     authorProfile: author.id,
     author,
     publishedAt: "2026-09-21T16:10:46.773Z",
     createdAt: "2026-09-21T16:10:46.773Z",
-    updatedAt: "2026-10-08T14:19:53.647Z",
+    updatedAt: "2026-12-24T09:00:00.000Z",
   },
 ];
 

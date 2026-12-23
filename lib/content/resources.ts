@@ -20,8 +20,8 @@ export const resourcesContent = {
         "Load timing, furnace use, handoffs and machine states, seen on one precision plant in Faridabad.",
       href: "/blog/faridabad-precision-plant-floor-lessons",
       tag: "Blog",
-      imageSrc: "/images/stock/kw-volt-amp-meters.jpg",
-      imageAlt: "Kilowatt, volt and ampere dials on an old switchboard",
+      imageSrc: "/blog/floor-note/cover.webp",
+      imageAlt: "A row of furnaces drawn in the dark, one of them hot",
       readMoreLabel: "Read the note →",
     },
     {

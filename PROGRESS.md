@@ -2,6 +2,8 @@
 
 ## Current Phase
 
+**Records opening and wider decisions (ADR-055)** on branch `feat/editorial-polish-pass`: Home opens with loose paper records that line up on one clock and become the ground of the plant model; the decisions scene covers orders, settings, material and investment; the results have their own scene; Platform describes each agent more fully; the Faridabad note is a four-minute read with its own pictures.
+
 **Element mix pass (ADR-054)** on branch `feat/editorial-polish-pass`: the isometric machines are kept to the Home records and world model scenes, the Platform plant and the Agents hero. Decisions, agents, limits and results on Home are flat data graphics, the plug-in section lines up six real records, the About story is told in photographs, the footer drawing is clean, and the article page has a new layout with the latest note bundled for previews without a database. No pull request yet, waiting for the owner's review.
 
 **Plant model pass (ADR-052)** on branch `feat/editorial-polish-pass`: records now draw a plant model, a simulation scene tries three decisions on it, the Platform, Agents, Industries, About and survey pages are rebuilt, and the site is down to seven main pages. No pull request yet, waiting for the owner's review.

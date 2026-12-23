@@ -2,34 +2,33 @@
  "type": "doc",
  "content": [
   {
-   "type": "heading",
-   "attrs": {
-    "level": 2
-   },
+   "type": "paragraph",
    "content": [
     {
      "type": "text",
-     "text": "The biggest energy losses rarely look like energy losses"
+     "text": "On a precision manufacturing floor in Faridabad, the expensive energy decisions did not look like energy decisions at all. They looked like a normal shift."
     }
    ]
-  },
-  {
-   "type": "image",
-   "attrs": {
-    "src": "/blog/forge-process-overview.jpg",
-    "alt": "Closed-die aluminium forging cell process overview from billet preheat to transfer into heat treatment"
-   }
   },
   {
    "type": "paragraph",
    "content": [
     {
      "type": "text",
-     "text": "Production, maintenance, quality, and electrical teams can each make a reasonable decision and still create an "
+     "text": "A furnace was up to temperature before its load was confirmed. A heat-treatment basket went in half full. A machining cell stood ready while its next job sat in another bay. Each choice was reasonable to the person who made it. Repeated every day, together they became a cost."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "So the useful question is wider than how much power the plant used. It is "
     },
     {
      "type": "text",
-     "text": "expensive outcome",
+     "text": "when, why, and which production constraint",
      "marks": [
       {
        "type": "bold"
@@ -38,47 +37,7 @@
     },
     {
      "type": "text",
-     "text": " for the plant."
-    }
-   ]
-  },
-  {
-   "type": "paragraph",
-   "content": [
-    {
-     "type": "text",
-     "text": "A furnace running before its load is confirmed does not look like an energy problem. Neither does a half-filled heat-treatment basket, a finishing line running below capacity, or a CNC cell sitting idle between jobs. They look like ordinary production decisions. Repeated across a plant, they become a cost."
-    }
-   ]
-  },
-  {
-   "type": "paragraph",
-   "content": [
-    {
-     "type": "text",
-     "text": "A Faridabad precision manufacturing operation makes the problem clear. Forge and press work feed into heat treatment, CNC, finishing, inspection, and despatch. The departments look separate on an organisation chart. On a live shift, they are tightly connected: what happens in forging changes heat-treatment loading; what happens in heat treatment changes machining availability; what happens in machining changes finishing and despatch."
-    }
-   ]
-  },
-  {
-   "type": "paragraph",
-   "content": [
-    {
-     "type": "text",
-     "text": "The problem is not simply how much electricity the plant uses. It is "
-    },
-    {
-     "type": "text",
-     "text": "when, why, and under what production constraint",
-     "marks": [
-      {
-       "type": "bold"
-      }
-     ]
-    },
-    {
-     "type": "text",
-     "text": " it uses it. The useful question is whether the plant can distinguish a necessary operating condition from an avoidable one, and act before the cost is locked in."
+     "text": " made it necessary."
     }
    ]
   },
@@ -90,15 +49,15 @@
    "content": [
     {
      "type": "text",
-     "text": "When power gets tight, the plant needs a decision hierarchy"
+     "text": "Hot, with nothing inside"
     }
    ]
   },
   {
    "type": "image",
    "attrs": {
-    "src": "/blog/cnc-energy-decomposition.jpg",
-    "alt": "CNC energy decomposition showing spindle, feed, coolant, hydraulics, and machine states"
+    "src": "/blog/floor-note/hot-with-nothing-inside.webp",
+    "alt": "Example shift. The furnace stays at temperature for more than two hours between two batches while the next batch waits at inspection."
    }
   },
   {
@@ -106,11 +65,20 @@
    "content": [
     {
      "type": "text",
-     "text": "Mid-shift, the plant is not asking for a lecture on energy strategy. Grid dips, genset limits, feeder restrictions, solar cuts, or too many large starts at once leave the electrical team with a practical question: what "
+     "text": "Furnaces are often held hot while the next charge waits for inspection, staging or a go-ahead. When the load is minutes away, that is the right call. When nobody can say whether it is coming, heat is being paid for with nothing to show."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "Dropping the temperature on instinct is no better, because the reheat costs time as well. What helps is putting three facts in front of the heat-treatment supervisor and production together: "
     },
     {
      "type": "text",
-     "text": "stays on, and what can move",
+     "text": "is the charge ready, when is it expected, and what else needs this furnace.",
      "marks": [
       {
        "type": "bold"
@@ -119,7 +87,7 @@
     },
     {
      "type": "text",
-     "text": "?"
+     "text": " Then holding, dropping or swapping the batch becomes a decision, and stops being a habit."
     }
    ]
   },
@@ -128,76 +96,7 @@
    "content": [
     {
      "type": "text",
-     "text": "That decision is meaningless without process context. A furnace with a live load already in soak is not the same as an empty oven held at temperature before the next charge is confirmed. A finishing process already running is not the same as a finishing start that has not begun. A customer truck locked for the evening is not the same as a flexible CNC start that could move twenty minutes."
-    }
-   ]
-  },
-  {
-   "type": "paragraph",
-   "content": [
-    {
-     "type": "text",
-     "text": "Metallurgy and quality already know the hard stops. You do not interrupt a qualified process halfway through a run because the energy team wants a cleaner bill. You do not rewrite a proven recipe to manage a short power constraint. Those limits are "
-    },
-    {
-     "type": "text",
-     "text": "non-negotiable",
-     "marks": [
-      {
-       "type": "bold"
-      }
-     ]
-    },
-    {
-     "type": "text",
-     "text": "."
-    }
-   ]
-  },
-  {
-   "type": "paragraph",
-   "content": [
-    {
-     "type": "text",
-     "text": "Production deadlines sit alongside them. Which jobs are tied to a despatch window? Which starts can move without affecting OTIF? Which delay simply moves work later in the shift, and which one creates overtime or a customer miss?"
-    }
-   ]
-  },
-  {
-   "type": "paragraph",
-   "content": [
-    {
-     "type": "text",
-     "text": "The plant needs those constraints in one place before the next bad afternoon. The priority is straightforward: protect processes that cannot be interrupted, protect commitments that cannot move, and identify the starts that can be shifted with the least downstream consequence."
-    }
-   ]
-  },
-  {
-   "type": "image",
-   "attrs": {
-    "src": "/blog/load-priority-protect-vs-wait.png",
-    "alt": "Illustrative chart of which loads to protect versus which starts can wait"
-   }
-  },
-  {
-   "type": "paragraph",
-   "content": [
-    {
-     "type": "text",
-     "text": "That is where "
-    },
-    {
-     "type": "text",
-     "text": "Stamped fits",
-     "marks": [
-      {
-       "type": "bold"
-      }
-     ]
-    },
-    {
-     "type": "text",
-     "text": ". It brings plant state, production context, and energy conditions into the same decision, then puts the recommendation in front of the person who owns it. The plant decides what happens next."
+     "text": "Half-filled baskets follow the same logic. A thin load can be right when a truck is waiting. Often, though, a compatible part was on the floor and nobody saw it in time."
     }
    ]
   },
@@ -209,7 +108,7 @@
    "content": [
     {
      "type": "text",
-     "text": "The operating patterns that drive avoidable energy cost"
+     "text": "The loss sits between machines"
     }
    ]
   },
@@ -218,19 +117,7 @@
    "content": [
     {
      "type": "text",
-     "text": "After looking across forge, heat treatment, finishing, and machining, the recurring problems are not dramatic failures. They are ordinary operating mismatches that repeat often enough to matter."
-    }
-   ]
-  },
-  {
-   "type": "heading",
-   "attrs": {
-    "level": 3
-   },
-   "content": [
-    {
-     "type": "text",
-     "text": "Empty furnaces held hot before the next load was confirmed"
+     "text": "Much of the waste belonged to no single machine. A forging cools while the next station finishes a changeover. A finishing line runs a cycle at full power for a nearly empty rack. Each department looks busy, and the order is not moving."
     }
    ]
   },
@@ -239,7 +126,7 @@
    "content": [
     {
      "type": "text",
-     "text": "Furnaces can remain at temperature while the next charge is still pending inspection, staging, or production confirmation. Holding temperature can be the right call when the load is genuinely imminent. It becomes waste when nobody can establish whether that load is actually coming next."
+     "text": "A dashboard for one machine will miss this, because neither machine is broken. You have to see both sides of the handoff. Then the choices are simple: delay the first start, bring forward a job that fits, or confirm the next station before the heat is lost."
     }
    ]
   },
@@ -248,11 +135,11 @@
    "content": [
     {
      "type": "text",
-     "text": "The answer is not to drop temperature on instinct. It is to put "
+     "text": "One thing stays fixed throughout. "
     },
     {
      "type": "text",
-     "text": "charge status, expected readiness, and competing production priorities",
+     "text": "Nobody shortens a qualified recipe to save power.",
      "marks": [
       {
        "type": "bold"
@@ -261,532 +148,7 @@
     },
     {
      "type": "text",
-     "text": " in front of the HT supervisor and production together, so they can decide whether to hold, delay a start, or close the upstream gap."
-    }
-   ]
-  },
-  {
-   "type": "heading",
-   "attrs": {
-    "level": 3
-   },
-   "content": [
-    {
-     "type": "text",
-     "text": "Heat-treatment cycles that run light when a compatible fill exists"
-    }
-   ]
-  },
-  {
-   "type": "paragraph",
-   "content": [
-    {
-     "type": "text",
-     "text": "Heat-treatment baskets can leave under-filled even when the recipe is valid and the process limits are unchanged. The plant still consumes a full cycle's energy and attention for fewer kilograms than the furnace could have taken."
-    }
-   ]
-  },
-  {
-   "type": "paragraph",
-   "content": [
-    {
-     "type": "text",
-     "text": "Sometimes that is the right trade-off. A dispatch commitment can make the decision obvious. The opportunity is in the cases where a compatible fill exists later in the shift and the decision was not made early enough."
-    }
-   ]
-  },
-  {
-   "type": "paragraph",
-   "content": [
-    {
-     "type": "text",
-     "text": "The useful intervention is not a rule that every furnace must wait for maximum fill. It is to surface the under-fill while there is still time for production and metallurgy to choose: "
-    },
-    {
-     "type": "text",
-     "text": "consolidate, move the load, or release it as planned",
-     "marks": [
-      {
-       "type": "bold"
-      }
-     ]
-    },
-    {
-     "type": "text",
-     "text": "."
-    }
-   ]
-  },
-  {
-   "type": "heading",
-   "attrs": {
-    "level": 3
-   },
-   "content": [
-    {
-     "type": "text",
-     "text": "Rising furnace energy with the same output and the same recipe"
-    }
-   ]
-  },
-  {
-   "type": "paragraph",
-   "content": [
-    {
-     "type": "text",
-     "text": "Some cycles can look normal on production count while the furnace uses more energy than comparable earlier runs of the same recipe and charge family."
-    }
-   ]
-  },
-  {
-   "type": "paragraph",
-   "content": [
-    {
-     "type": "text",
-     "text": "That can point to issues such as seals, air-fuel balance, door behaviour, infiltration, or burner condition. The first step is to establish that the increase persists across "
-    },
-    {
-     "type": "text",
-     "text": "comparable runs",
-     "marks": [
-      {
-       "type": "bold"
-      }
-     ]
-    },
-    {
-     "type": "text",
-     "text": " before anyone changes the process."
-    }
-   ]
-  },
-  {
-   "type": "paragraph",
-   "content": [
-    {
-     "type": "text",
-     "text": "If an energy tool's first recommendation is to cut soak or alter ageing to save units, it has already lost the room. The useful output is a matched comparison that gives maintenance and process engineering something specific to investigate without touching metallurgical limits."
-    }
-   ]
-  },
-  {
-   "type": "heading",
-   "attrs": {
-    "level": 3
-   },
-   "content": [
-    {
-     "type": "text",
-     "text": "Handoffs that create avoidable thermal and machine time"
-    }
-   ]
-  },
-  {
-   "type": "image",
-   "attrs": {
-    "src": "/blog/handoff-ready-take-histogram.png",
-    "alt": "Illustrative handoff histogram of ready-to-take minutes on one process class"
-   }
-  },
-  {
-   "type": "paragraph",
-   "content": [
-    {
-     "type": "text",
-     "text": "Between forge and press, between heat treatment and the next charge, and between racking and the hoist, the same pattern can appear: one station is ready and consuming time or heat while the next constraint prevents the work from moving. Each department can still look busy. The order simply is not moving."
-    }
-   ]
-  },
-  {
-   "type": "paragraph",
-   "content": [
-    {
-     "type": "text",
-     "text": "These gaps are easy to miss in a single-machine dashboard because neither machine is necessarily “broken.” The issue sits between them. Closing it means seeing both sides of the handoff and deciding whether to stagger the upstream start, move a compatible job, or confirm the next station before the thermal window is lost."
-    }
-   ]
-  },
-  {
-   "type": "paragraph",
-   "content": [
-    {
-     "type": "text",
-     "text": "The expensive cases tend to sit in the "
-    },
-    {
-     "type": "text",
-     "text": "long tail",
-     "marks": [
-      {
-       "type": "bold"
-      }
-     ]
-    },
-    {
-     "type": "text",
-     "text": " of those handoffs, not in the average."
-    }
-   ]
-  },
-  {
-   "type": "image",
-   "attrs": {
-    "src": "/blog/interface-coupling-heatmap.png",
-    "alt": "Illustrative coupling view of empty-hot thermal waits, long CNC stops, and incomer demand moving together"
-   }
-  },
-  {
-   "type": "heading",
-   "attrs": {
-    "level": 3
-   },
-   "content": [
-    {
-     "type": "text",
-     "text": "Finishing racks that are empty or thin while the rectifier still runs full"
-    }
-   ]
-  },
-  {
-   "type": "image",
-   "attrs": {
-    "src": "/blog/powder-cure-line-overview.jpg",
-    "alt": "Powder coating and cure line process overview from booth through cure to cool-down"
-   }
-  },
-  {
-   "type": "paragraph",
-   "content": [
-    {
-     "type": "text",
-     "text": "On finishing, thin or empty racks can still pull full process power for the cycle that follows."
-    }
-   ]
-  },
-  {
-   "type": "paragraph",
-   "content": [
-    {
-     "type": "text",
-     "text": "The temptation in energy conversations is to shorten the finishing recipe. That is usually the wrong lever. Qualified "
-    },
-    {
-     "type": "text",
-     "text": "process limits stay fixed",
-     "marks": [
-      {
-       "type": "bold"
-      }
-     ]
-    },
-    {
-     "type": "text",
-     "text": "."
-    }
-   ]
-  },
-  {
-   "type": "paragraph",
-   "content": [
-    {
-     "type": "text",
-     "text": "The lever is loading and start timing: sequence a denser rack when quality allows, delay the start when the downstream schedule allows it, or accept the thin run when dispatch matters more. The important thing is that the trade-off becomes explicit rather than accidental."
-    }
-   ]
-  },
-  {
-   "type": "heading",
-   "attrs": {
-    "level": 3
-   },
-   "content": [
-    {
-     "type": "text",
-     "text": "Separating process stops from genuine idle time"
-    }
-   ]
-  },
-  {
-   "type": "image",
-   "attrs": {
-    "src": "/blog/cnc-states-and-cell-schematic.png",
-    "alt": "CNC cell process schematic and state split for cutting, short stops, long stops, and idle auxiliaries"
-   }
-  },
-  {
-   "type": "paragraph",
-   "content": [
-    {
-     "type": "text",
-     "text": "On the CNC side, the useful signal is not every time a machine leaves OPERATE. Stops shorter than about five minutes are often part of the process: tool changes, fixture work, chip clearance, or the next cut."
-    }
-   ]
-  },
-  {
-   "type": "paragraph",
-   "content": [
-    {
-     "type": "text",
-     "text": "Treating those as energy waste only creates noise. It also teaches the shop that the energy team does not understand how machining actually works."
-    }
-   ]
-  },
-  {
-   "type": "paragraph",
-   "content": [
-    {
-     "type": "text",
-     "text": "What matters are "
-    },
-    {
-     "type": "text",
-     "text": "long stops",
-     "marks": [
-      {
-       "type": "bold"
-      }
-     ]
-    },
-    {
-     "type": "text",
-     "text": ", especially beyond thirty minutes, on cells that show the same pattern across shifts. The causes are often upstream: material not ready, inspection pending, tooling unavailable, the next job not staged, or a handoff that never happened."
-    }
-   ]
-  },
-  {
-   "type": "paragraph",
-   "content": [
-    {
-     "type": "text",
-     "text": "A machine can therefore look like an energy problem when it is actually a "
-    },
-    {
-     "type": "text",
-     "text": "planning problem",
-     "marks": [
-      {
-       "type": "bold"
-      }
-     ]
-    },
-    {
-     "type": "text",
-     "text": ". The useful intervention is not to tell an operator to switch it off. It is to identify why the machine has stopped and put the right owner on the cause."
-    }
-   ]
-  },
-  {
-   "type": "image",
-   "attrs": {
-    "src": "/blog/cnc-long-stop-pareto.png",
-    "alt": "Illustrative long-stop Pareto showing material-wait and handoff causes dominating over short process pauses"
-   }
-  },
-  {
-   "type": "heading",
-   "attrs": {
-    "level": 2
-   },
-   "content": [
-    {
-     "type": "text",
-     "text": "What these patterns add up to"
-    }
-   ]
-  },
-  {
-   "type": "paragraph",
-   "content": [
-    {
-     "type": "text",
-     "text": "None of this requires a heroic savings claim to matter."
-    }
-   ]
-  },
-  {
-   "type": "paragraph",
-   "content": [
-    {
-     "type": "text",
-     "text": "Cutting avoidable hot idle, improving compatible furnace fills where delivery allows, catching thermal drift before it becomes a larger maintenance or quality issue, closing handoff gaps, avoiding unnecessary thin finishing starts, and focusing attention on genuinely long machine stops all improve the use of assets the plant already owns."
-    }
-   ]
-  },
-  {
-   "type": "paragraph",
-   "content": [
-    {
-     "type": "text",
-     "text": "The important point is that "
-    },
-    {
-     "type": "text",
-     "text": "quality and delivery stay first",
-     "marks": [
-      {
-       "type": "bold"
-      }
-     ]
-    },
-    {
-     "type": "text",
-     "text": ". Energy work that conflicts with those priorities will not survive contact with the floor. Energy work that fits inside them has a chance of becoming part of how the plant operates."
-    }
-   ]
-  },
-  {
-   "type": "paragraph",
-   "content": [
-    {
-     "type": "text",
-     "text": "There is another outcome that matters just as much when the electricity bill moves: "
-    },
-    {
-     "type": "text",
-     "text": "being able to explain why",
-     "marks": [
-      {
-       "type": "bold"
-      }
-     ]
-    },
-    {
-     "type": "text",
-     "text": "."
-    }
-   ]
-  },
-  {
-   "type": "paragraph",
-   "content": [
-    {
-     "type": "text",
-     "text": "A higher bill shows up as a number. The harder question is what actually changed on the floor. Was it a cluster of starts? Furnaces held hot longer than expected? Thin finishing cycles? Long machine stops? A production mix that forced a different operating pattern?"
-    }
-   ]
-  },
-  {
-   "type": "paragraph",
-   "content": [
-    {
-     "type": "text",
-     "text": "Without that trail, the conversation quickly becomes blame between electrical, production, and maintenance. With it, the plant can reconstruct what happened, who made the decision, and what needs to change."
-    }
-   ]
-  },
-  {
-   "type": "image",
-   "attrs": {
-    "src": "/blog/energy-cost-accountability-trail.png",
-    "alt": "Illustrative accountability trail from bill movement to next-month action"
-   }
-  },
-  {
-   "type": "heading",
-   "attrs": {
-    "level": 2
-   },
-   "content": [
-    {
-     "type": "text",
-     "text": "How Stamped works with the plant"
-    }
-   ]
-  },
-  {
-   "type": "paragraph",
-   "content": [
-    {
-     "type": "text",
-     "text": "Stamped starts with signals the plant already has or can connect: "
-    },
-    {
-     "type": "text",
-     "text": "equipment state, furnace and oven status, load confirmation, rack and station readiness, production deadlines, and comparable historical runs",
-     "marks": [
-      {
-       "type": "bold"
-      }
-     ]
-    },
-    {
-     "type": "text",
-     "text": "."
-    }
-   ]
-  },
-  {
-   "type": "paragraph",
-   "content": [
-    {
-     "type": "text",
-     "text": "The important part is that the system should not depend on operators maintaining another software system all day. The more context that can be derived from existing machine, SCADA, EMS, production, and historical data, the less the shop has to manually feed."
-    }
-   ]
-  },
-  {
-   "type": "paragraph",
-   "content": [
-    {
-     "type": "text",
-     "text": "When a waste pattern appears or power becomes constrained, Stamped turns that context into a "
-    },
-    {
-     "type": "text",
-     "text": "specific action with a reason attached",
-     "marks": [
-      {
-       "type": "bold"
-      }
-     ]
-    },
-    {
-     "type": "text",
-     "text": "."
-    }
-   ]
-  },
-  {
-   "type": "paragraph",
-   "content": []
-  },
-  {
-   "type": "paragraph",
-   "content": [
-    {
-     "type": "text",
-     "text": "The system recommends while the plant decides. The record shows "
-    },
-    {
-     "type": "text",
-     "text": "what triggered the recommendation, what the owner chose, and what happened afterward",
-     "marks": [
-      {
-       "type": "bold"
-      }
-     ]
-    },
-    {
-     "type": "text",
-     "text": "."
-    }
-   ]
-  },
-  {
-   "type": "paragraph",
-   "content": [
-    {
-     "type": "text",
-     "text": "That record matters beyond individual actions. When the electricity bill moves, the plant has a way to connect the number on the bill back to operating decisions rather than reconstructing the story from memory."
-    }
-   ]
-  },
-  {
-   "type": "paragraph",
-   "content": [
-    {
-     "type": "text",
-     "text": "Recipes and live process limits remain outside automated trade-offs unless the plant explicitly approves a governed workflow."
+     "text": " The room to improve is in loading and timing."
     }
    ]
   },
@@ -798,7 +160,23 @@
    "content": [
     {
      "type": "text",
-     "text": "An operating layer for industrial energy efficiency"
+     "text": "Short stops are work. Long stops are a clue."
+    }
+   ]
+  },
+  {
+   "type": "image",
+   "attrs": {
+    "src": "/blog/floor-note/long-stops.webp",
+    "alt": "Example of every stop on one CNC cell in a day, longest first. Five stops run past thirty minutes. The rest are short."
+   }
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "On CNC machines it is tempting to count every pause as waste. Most pauses under five minutes are the job itself: a tool change, a fixture, clearing chips. Flag those and the shop stops listening."
     }
    ]
   },
@@ -807,38 +185,11 @@
    "content": [
     {
      "type": "text",
-     "text": "Industrial energy efficiency is often treated as a measurement problem: monitor consumption, identify anomalies, and report the variance."
-    }
-   ]
-  },
-  {
-   "type": "paragraph",
-   "content": [
-    {
-     "type": "text",
-     "text": "In practice, the harder problem is operational."
-    }
-   ]
-  },
-  {
-   "type": "paragraph",
-   "content": [
-    {
-     "type": "text",
-     "text": "The plant has to decide whether to start, hold, consolidate, shift, investigate, or continue - while respecting process limits, quality requirements, production commitments, and equipment constraints."
-    }
-   ]
-  },
-  {
-   "type": "paragraph",
-   "content": [
-    {
-     "type": "text",
-     "text": "That is the gap "
+     "text": "The ones to study run "
     },
     {
      "type": "text",
-     "text": "Stamped is designed to address",
+     "text": "past thirty minutes",
      "marks": [
       {
        "type": "bold"
@@ -847,7 +198,35 @@
     },
     {
      "type": "text",
-     "text": "."
+     "text": " and come back on the same cells, shift after shift. Their causes usually sit upstream. Material was not ready, inspection was pending, or the next job had not been staged. What looks like an idle machine is often a planning problem, and it needs a planner more than a switch."
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "attrs": {
+    "level": 2
+   },
+   "content": [
+    {
+     "type": "text",
+     "text": "When power is short, know what can wait"
+    }
+   ]
+  },
+  {
+   "type": "image",
+   "attrs": {
+    "src": "/blog/floor-note/what-can-wait.webp",
+    "alt": "Example afternoon. Three loads must keep running. An empty furnace, a thin finishing rack and a CNC start can begin later."
+   }
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "The grid dips, or the generator reaches its limit. Someone has to choose what stays on, usually within minutes."
     }
    ]
   },
@@ -856,7 +235,35 @@
    "content": [
     {
      "type": "text",
-     "text": "Stamped connects the signals the plant already generates with the operating context around them, identifies where an intervention is possible, and turns that into a specific decision for the relevant owner. The recommendation is traceable, the plant remains in control, and the outcome can be measured afterward."
+     "text": "The answer depends on the process. A batch already in soak cannot be interrupted. An order leaving tonight cannot slip. An empty oven waiting for its charge can wait, and so can a CNC start that is due tomorrow. If the plant has agreed this order of priority beforehand, a bad afternoon becomes a short list."
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "attrs": {
+    "level": 2
+   },
+   "content": [
+    {
+     "type": "text",
+     "text": "Keep the reason beside the bill"
+    }
+   ]
+  },
+  {
+   "type": "image",
+   "attrs": {
+    "src": "/blog/floor-note/back-to-the-cause.webp",
+    "alt": "Example trail from a higher bill, to a demand peak, to a furnace held hot, to an inspection gauge out for repair."
+   }
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "A higher bill arrives as one number. By then the shift that caused it is weeks old, and electrical, production and maintenance each have their own version."
     }
    ]
   },
@@ -865,7 +272,19 @@
    "content": [
     {
      "type": "text",
-     "text": "The objective is not to optimise energy in isolation."
+     "text": "A record of what ran, what waited and who decided settles that quickly. It also shows what to fix. Sometimes the cause of a power peak is a gauge that was out for repair."
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "attrs": {
+    "level": 2
+   },
+   "content": [
+    {
+     "type": "text",
+     "text": "Four things to check this week"
     }
    ]
   },
@@ -874,11 +293,7 @@
    "content": [
     {
      "type": "text",
-     "text": "It is to make the plant's existing operating decisions "
-    },
-    {
-     "type": "text",
-     "text": "more informed, more consistent, and more accountable",
+     "text": "One furnace.",
      "marks": [
       {
        "type": "bold"
@@ -887,7 +302,7 @@
     },
     {
      "type": "text",
-     "text": "."
+     "text": " Take yesterday's temperature chart and lay the load times beside it. Mark every stretch that was hot and empty, and ask what the next batch was waiting for."
     }
    ]
   },
@@ -896,12 +311,109 @@
    "content": [
     {
      "type": "text",
-     "text": "Industrial energy efficiency is ultimately an operating discipline. Stamped is the decision layer that helps make it one.",
+     "text": "One finishing line.",
      "marks": [
       {
        "type": "bold"
       }
      ]
+    },
+    {
+     "type": "text",
+     "text": " Count the racks that went in thin. For each, note whether dispatch needed it that hour or whether a fuller rack was an hour away."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "One CNC cell.",
+     "marks": [
+      {
+       "type": "bold"
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": " List only the stops longer than thirty minutes, and write the cause beside each. Three days are enough to see which cause keeps returning."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "One page for a power cut.",
+     "marks": [
+      {
+       "type": "bold"
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": " Agree with production, quality and electrical which loads must run and which starts can move. Pin it where the shift in charge can see it."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "None of this needs new equipment. All of it needs records from two departments on the same table."
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "attrs": {
+    "level": 2
+   },
+   "content": [
+    {
+     "type": "text",
+     "text": "Where Stamped fits"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "Stamped reads what the plant already records: furnace and machine states, load confirmations, production deadlines and past runs. It brings them together, so nobody has to keep another system up to date."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "When a furnace is about to be held for a load that is not ready, the person who owns that decision hears about it while there is still time to act, with the reason attached. Recipes and process limits stay where the plant set them. "
+    },
+    {
+     "type": "text",
+     "text": "The plant decides what happens next.",
+     "marks": [
+      {
+       "type": "bold"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "Energy work that fights quality or delivery does not last on a shop floor. Work that fits inside them can become part of how the plant runs."
     }
    ]
   }

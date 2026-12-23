@@ -916,3 +916,15 @@ Architecture and workflow decisions for this project.
 **Articles:** `lib/blog/local-posts.ts` holds a copy of the latest published note. It is served only when the database cannot be reached, and edits belong in the database.
 
 **Changes ADR-053:** The control cabinet, the machines beside the figures and the forging press in the limits scene are removed.
+
+## ADR-055: Loose records become the model, and big calls go beyond planning (24 Dec 2026)
+
+**Context:** The owner liked the earlier scattered records and asked for them to lead into the plant model. They also found that all three plant-wide examples were planning, wanted a better results animation and more words on each Platform agent, and asked for a shorter article with better pictures.
+
+**Decision:**
+- **Records:** six paper records straighten onto one shift clock. The rows lie down as the bed of the model and the plant is built on top of them. The record trays and rollers are removed from the printer scene.
+- **Decisions:** one example each of an order, a process setting, a material and an investment, each with its own picture in `components/v2/home/decisions/`. The kinds come from the plant twin pages in the technical section of `stamped-external`.
+- **Results:** one pinned scene. The same hundred marks rearrange for each approved figure, and all four figures stay readable below.
+- **Article:** the bundled copy is a shorter edit with pictures drawn by `scripts/article-figures.mjs`. The database copy and its pictures in `public/blog/` are unchanged.
+
+**Watch:** the technical pages list some plant twin studies as planned or on request. Sales should confirm what is offered before promising them.

@@ -6,7 +6,7 @@
 import {execFileSync} from 'node:child_process';import {cpSync} from 'node:fs';import {dirname} from 'node:path';import {fileURLToPath} from 'node:url';
 import {spawn} from 'node:child_process';import {mkdtempSync,rmSync,writeFileSync,readFileSync,mkdirSync,existsSync} from 'node:fs';import {tmpdir} from 'node:os';import {join} from 'node:path';import {createRequire} from 'node:module';
 const sharp=createRequire(import.meta.url)('sharp');
-const [,,out,vars,...names]=process.argv;const sc=1.3; // sprites are drawn at 1.3x for sharp screens; meta.json is in 1x units
+const [,,out,vars,...names]=process.argv;const sc=+(process.env.SCALE??1.3); // sprites are drawn at 1.3x for sharp screens; meta.json is in 1x units. SCALE=2.6 gives stills for covers
 if(!names.length){console.error('usage: render.mjs <outdir> <ink,dark,hot> <names...>');process.exit(1)}
 const HERE=join(dirname(fileURLToPath(import.meta.url)),'..'),work=mkdtempSync(join(tmpdir(),'sprites-'));
 cpSync(join(HERE,'kit'),join(work,'kit'),{recursive:true});cpSync(join(HERE,'scripts'),join(work,'scripts'),{recursive:true});cpSync(join(HERE,'stamped.mjs'),join(work,'stamped.mjs'));

@@ -15,6 +15,9 @@
 - **Files:** `public/brand/v2/story-hot-bar.jpg`, one frame of Pexels clip 32399835, and `public/brand/v2/story-line.jpg`, one frame of Pexels clip 32386533 (Pexels License).
 - **Usage note:** Atmosphere only. Never presented as a Stamped customer's plant.
 
+## Faridabad note pictures
+- **Files:** `public/blog/floor-note/*.webp`, drawn by `scripts/article-figures.mjs` from our own machine figures and example data.
+
 ## Footer drawing
 - **Files:** `public/brand/v2/footer-works-{1200,2400}.webp`, cropped from `public/brand/v2/footer-engraving-plant.png`.
 
