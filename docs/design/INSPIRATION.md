@@ -262,3 +262,10 @@ Generated from `Stamped-Energy/stamped-external` `design/brand-moodboard/REFEREN
 - **Used:** masked line reveals for headings, one scroll-driven scene per idea, large display type with open space, and a full-width closing section.
 - **Made our own:** the scenes draw one example forge lot moving from six records, to a model, to a change checked against limits. All artwork is drawn in code; nothing was imported from the design library.
 - **Left out:** glows, gradients, count-up numbers, autoplay scenes and stock photos inside the story.
+
+## 23 Dec 2026: Plant model pass (ADR-052)
+
+- **Used:** short heroes and few pages, as on Forgis and similar company sites; one drawn object that returns across the site; very large type with plain ruled lists.
+- **Made our own:** the forge line, the morphing agent marks, the limits drawing and the drift line are all canvas code.
+- **Footer:** the plant drawing is re-cut as a line engraving by `scripts/engrave-footer.cjs`.
+- **Left out:** exploded machine views, industry pages, icon cards and claimed savings.

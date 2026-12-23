@@ -875,3 +875,13 @@ Architecture and workflow decisions for this project.
 **Rules:** Example data is always labelled. Text is hidden only by script, only below the fold, and never with reduced motion. The 16-band arc appears once on the homepage, in the limits scene. Small uppercase mono labels are replaced by sentence-case labels, except in the footer.
 
 **Unchanged:** Main headline, SEO titles, schemas, routes, photos and video.
+
+## ADR-052: The plant model carries the story, and seven pages (23 Dec 2026)
+
+**Context:** The owner asked for the records section to become a working model, for simulation to be shown, for better machine and agent animations, for less text, and for one industries page or none.
+
+**Decision:** One plant, drawn in code (`lib/plant/engine.ts`), stands for the world model everywhere. Homepage records draw it, a new scene tries three decisions on it, the Platform page walks along it and the Agents page labels it. The exploded machine is removed. Pages are Home, Platform, Agents (`/solutions`), Industries, About, Field Notes and Contact. Old agent and industry addresses redirect to the matching section.
+
+**Why one Agents page:** The four agents share one model and one method, so separate pages would repeat each other. Split one out when it has a customer story, screens and enough of its own to say.
+
+**Rules:** Comparisons are labelled as examples and show relative bars, never a claimed result. Maintenance is described as being built next. Scenes with several states use `restSteps` in `useTrack`, so reduced motion still shows each one. The survey form asks for name, company, WhatsApp or email, and one optional note.
