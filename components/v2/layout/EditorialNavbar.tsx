@@ -81,6 +81,26 @@ const DEG_PER_PX = 0.18;
 const MARK_SCALE_OPEN = 1;
 const MARK_SCALE_RETRACTED = 1.286; // 28px -> 36px smoothly via transform
 
+/** Exact solver for Forgis's measured cubic-bezier(0.77, 0, 0.175, 1) curve. */
+function makeCubicBezier(x1: number, y1: number, x2: number, y2: number) {
+  const sampleX = (t: number) => ((1 - 3 * x2 + 3 * x1) * t * t * t) + ((3 * x2 - 6 * x1) * t * t) + (3 * x1 * t);
+  const sampleDX = (t: number) => (3 * (1 - 3 * x2 + 3 * x1) * t * t) + (2 * (3 * x2 - 6 * x1) * t) + 3 * x1;
+  const sampleY = (t: number) => ((1 - 3 * y2 + 3 * y1) * t * t * t) + ((3 * y2 - 6 * y1) * t * t) + (3 * y1 * t);
+  return (x: number) => {
+    if (x <= 0) return 0;
+    if (x >= 1) return 1;
+    let t = x;
+    for (let i = 0; i < 6; i++) {
+      const dx = sampleDX(t);
+      if (Math.abs(dx) < 1e-6) break;
+      t = Math.max(0, Math.min(1, t - (sampleX(t) - x) / dx));
+    }
+    return sampleY(t);
+  };
+}
+
+const FORGIS_EASE = makeCubicBezier(0.77, 0, 0.175, 1);
+
 export function EditorialNavbar() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -263,49 +283,51 @@ export function EditorialNavbar() {
     morphTlRef.current = tl;
 
     if (retracted) {
+      // Measured Forgis cadence: links/wordmark fade over 0.22s with gentle overlap as the bar glides closed on cubic-bezier(0.77, 0, 0.175, 1) over 0.56s
       tl.to(fadeEls, {
         opacity: 0,
-        duration: 0.14,
-        ease: "power2.out",
+        duration: 0.22,
+        ease: "sine.inOut",
       }, 0)
         .to(brandCenter, {
           x: centerShiftX,
-          duration: 0.42,
-          ease: "power3.out",
-        }, 0.04)
+          duration: 0.54,
+          ease: FORGIS_EASE,
+        }, 0.06)
         .to(capsule, {
           width: RETRACTED_SIZE_PX,
           height: RETRACTED_SIZE_PX,
-          duration: 0.46,
-          ease: "power3.inOut",
-        }, 0.06)
+          duration: 0.56,
+          ease: FORGIS_EASE,
+        }, 0.08)
         .to(markEl, {
           scale: MARK_SCALE_RETRACTED,
-          duration: 0.42,
-          ease: "power3.out",
+          duration: 0.54,
+          ease: FORGIS_EASE,
         }, 0.08);
     } else {
+      // Smooth symmetric expand: capsule glides open on cubic-bezier(0.77, 0, 0.175, 1) over 0.56s while links/wordmark fade in softly
       tl.to(capsule, {
         width: openW,
         height: OPEN_HEIGHT_PX,
-        duration: 0.46,
-        ease: "power3.out",
+        duration: 0.56,
+        ease: FORGIS_EASE,
       }, 0)
         .to(brandCenter, {
           x: 0,
-          duration: 0.36,
-          ease: "power3.out",
-        }, 0)
+          duration: 0.5,
+          ease: FORGIS_EASE,
+        }, 0.02)
         .to(markEl, {
           scale: MARK_SCALE_OPEN,
-          duration: 0.36,
-          ease: "power3.out",
-        }, 0)
+          duration: 0.5,
+          ease: FORGIS_EASE,
+        }, 0.02)
         .to(fadeEls, {
           opacity: 1,
-          duration: 0.22,
-          ease: "power2.out",
-        }, 0.16);
+          duration: 0.24,
+          ease: "sine.inOut",
+        }, 0.28);
     }
 
     return () => {

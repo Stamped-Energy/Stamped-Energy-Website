@@ -83,6 +83,7 @@ export function ExplodedMachineStage({
   const svgHostRef = useRef<HTMLDivElement>(null);
   const calloutRef = useRef<HTMLDivElement>(null);
   const leaderSvgRef = useRef<SVGSVGElement>(null);
+  const axisSvgRef = useRef<SVGSVGElement>(null);
   const railFillRef = useRef<HTMLDivElement>(null);
   const progressValueRef = useRef(mode === "interactive" ? 0.85 : 0);
   const manualOverrideRef = useRef(false);
@@ -141,6 +142,31 @@ export function ExplodedMachineStage({
       progressValueRef.current = clamped;
       const svgEl = svgHostRef.current?.querySelector("svg") ?? null;
       applyExplosionToSvg(svgEl, activeSpec, clamped, layerId, mode === "scroll");
+
+      if (mode === "scroll" && axisSvgRef.current) {
+        const lineNodes = axisSvgRef.current.querySelectorAll<SVGGElement>("[data-axis-layer]");
+        lineNodes.forEach((g) => {
+          const id = g.getAttribute("data-axis-layer") ?? "";
+          const layer = activeSpec.layers.find((l) => l.id === id);
+          if (!layer) return;
+          const [start, end] = layer.order;
+          const localP = easeOutCubic(clamp((clamped - start) / Math.max(0.08, end - start)));
+          const vis = clamp((localP - 0.08) / 0.25);
+          g.style.opacity = vis.toFixed(3);
+          const x2 = layer.anchor.x + layer.dx * localP;
+          const y2 = layer.anchor.y + layer.dy * localP;
+          const line = g.querySelector("line");
+          if (line) {
+            line.setAttribute("x2", x2.toFixed(1));
+            line.setAttribute("y2", y2.toFixed(1));
+          }
+          const tip = g.querySelector("[data-axis-tip]");
+          if (tip) {
+            tip.setAttribute("cx", x2.toFixed(1));
+            tip.setAttribute("cy", y2.toFixed(1));
+          }
+        });
+      }
 
       if (mode === "interactive") {
         if (calloutRef.current) {
@@ -304,7 +330,7 @@ export function ExplodedMachineStage({
               <h2 className="text-balance font-display text-[clamp(1.85rem,3.4vw,3rem)] font-medium leading-[1.05] tracking-[-0.032em] text-on-surface">
                 {title}
               </h2>
-              <p className="max-w-md text-[0.9rem] leading-6 text-on-surface-variant lg:justify-self-end lg:text-right md:text-[0.95rem] md:leading-6">
+              <p className="max-w-md text-[0.9rem] leading-6 text-on-surface-variant lg:justify-self-start lg:text-left md:text-[0.95rem] md:leading-6">
                 {description}
               </p>
             </div>
@@ -317,14 +343,14 @@ export function ExplodedMachineStage({
               />
             </div>
 
-            <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_280px] lg:items-center lg:gap-8">
-              {/* Dominant pure-white technical drawing plate */}
-              <div className="relative overflow-hidden rounded-[24px] border border-black/[0.08] bg-white px-3 py-3 sm:px-6 sm:py-4 md:rounded-[32px]">
-                <div className="flex items-center justify-between gap-3 text-[0.78rem] text-on-surface-variant">
+            <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_310px] lg:items-center lg:gap-7">
+              {/* Dominant pure-white technical drawing plate, optically centered */}
+              <div className="relative flex flex-col overflow-hidden rounded-[24px] border border-black/[0.08] bg-white px-4 py-3.5 sm:px-7 sm:py-5 md:rounded-[32px]">
+                <div className="flex items-center justify-between gap-3 text-[0.8rem] text-on-surface-variant">
                   <span className="shrink-0 whitespace-nowrap font-display font-medium text-on-surface">
                     {activeSpec.title}
                   </span>
-                  <span className="truncate font-mono text-[0.75rem] tabular-nums text-on-surface-variant">
+                  <span className="truncate font-display text-[0.8rem] text-on-surface-variant">
                     <span className="hidden sm:inline">{phaseText}</span>
                     <span className="sm:hidden">
                       {scrollPhase === "assembled"
@@ -334,84 +360,121 @@ export function ExplodedMachineStage({
                           : scrollPhase === "exploded"
                             ? "Separated"
                             : "Reassembling"}
-                    </span>{" "}
-                    ({explodeReadout}%)
+                    </span>
                   </span>
                 </div>
 
-                <div
-                  className={cn(
-                    "relative mx-auto mt-1 w-full max-w-[820px] lg:h-[58svh] lg:max-h-[560px] lg:max-w-none",
-                    activeSpec.scrollAspectClass,
-                  )}
-                >
-                  {svgReadyId !== activeSpec.id ? (
-                    <img
-                      src={activeSpec.fallbackImg}
-                      alt={`${activeSpec.title} isometric diagram`}
-                      className="h-full w-full object-contain"
-                    />
-                  ) : null}
-
+                <div className="flex w-full flex-1 items-center justify-center py-2">
                   <div
-                    ref={svgHostRef}
                     className={cn(
-                      "ex-scroll-svg h-full w-full [&>svg]:h-full [&>svg]:w-full",
-                      svgReadyId === activeSpec.id ? "opacity-100" : "pointer-events-none absolute inset-0 opacity-0",
+                      "relative w-full max-w-[680px] lg:h-[60svh] lg:max-h-[560px] lg:w-auto lg:max-w-[88%]",
+                      activeSpec.scrollAspectClass,
                     )}
-                  />
+                  >
+                    {svgReadyId !== activeSpec.id ? (
+                      <img
+                        src={activeSpec.fallbackImg}
+                        alt={`${activeSpec.title} isometric diagram`}
+                        className="h-full w-full object-contain"
+                      />
+                    ) : null}
+
+                    <div
+                      ref={svgHostRef}
+                      className={cn(
+                        "ex-scroll-svg h-full w-full [&>svg]:h-full [&>svg]:w-full",
+                        svgReadyId === activeSpec.id ? "opacity-100" : "pointer-events-none absolute inset-0 opacity-0",
+                      )}
+                    />
+
+                    {/* Thin dashed CAD assembly datum lines connecting each separated part back to its origin socket */}
+                    <svg
+                      ref={axisSvgRef}
+                      viewBox={activeSpec.scrollViewBox}
+                      preserveAspectRatio="xMidYMid meet"
+                      className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
+                      aria-hidden
+                    >
+                      {activeSpec.layers.map((layer) => {
+                        const stroke = layer.isFaultTarget ? "#F75440" : "#6f737a";
+                        return (
+                          <g key={layer.id} data-axis-layer={layer.id} style={{ opacity: 0 }}>
+                            <line
+                              x1={layer.anchor.x}
+                              y1={layer.anchor.y}
+                              x2={layer.anchor.x}
+                              y2={layer.anchor.y}
+                              stroke={stroke}
+                              strokeWidth={layer.isFaultTarget ? "1.6" : "1.1"}
+                              strokeDasharray={layer.isFaultTarget ? "5 4" : "3 4"}
+                              strokeLinecap="round"
+                            />
+                            <circle cx={layer.anchor.x} cy={layer.anchor.y} r="3" fill={stroke} opacity="0.7" />
+                            <circle
+                              data-axis-tip
+                              cx={layer.anchor.x}
+                              cy={layer.anchor.y}
+                              r={layer.isFaultTarget ? "4.5" : "3.2"}
+                              fill="#FFFFFF"
+                              stroke={stroke}
+                              strokeWidth={layer.isFaultTarget ? "1.8" : "1.3"}
+                            />
+                          </g>
+                        );
+                      })}
+                    </svg>
+                  </div>
                 </div>
               </div>
 
               {/* Dedicated non-overlapping side rail (desktop) / below-stage card (mobile) */}
-              <div className="flex flex-col gap-4 rounded-[24px] border border-black/[0.08] bg-[#F6F6F8] p-5 md:p-6">
+              <div className="flex flex-col gap-5 rounded-[24px] border border-black/[0.08] bg-[#F6F6F8] p-5 md:p-6">
                 <div>
                   <p className="font-display text-[0.78rem] font-medium text-on-surface-variant">
                     Example unit
                   </p>
-                  <p className="mt-1.5 font-display text-[1.2rem] font-medium leading-tight tracking-[-0.02em] text-on-surface">
+                  <p className="mt-1.5 font-display text-[1.22rem] font-medium leading-tight tracking-[-0.02em] text-on-surface">
                     {activeSpec.faultTitle}
                   </p>
-                  <p className="mt-2 text-[0.86rem] leading-6 text-on-surface-variant">
+                  <p className="mt-2 text-[0.88rem] leading-6 text-on-surface-variant">
                     {activeSpec.faultDetail}
                   </p>
                 </div>
 
                 <div className="hidden border-t border-black/[0.08] pt-4 lg:block">
                   <p className="font-display text-[0.78rem] font-medium text-on-surface-variant">
-                    Sub-assemblies ({activeSpec.layers.length})
+                    Sub-assemblies
                   </p>
-                  <ul className="mt-2.5 space-y-1.5">
+                  <ul className="mt-3 space-y-2">
                     {activeSpec.layers.map((layer) => {
-                      const [s0, s1] = layer.order;
+                      const [s0] = layer.order;
                       const sepPct = explodeReadout / 100;
-                      const active = sepPct >= s0 + 0.05 && sepPct > 0.05;
+                      const active = sepPct >= s0 + 0.04 && sepPct > 0.04;
                       const isTarget = Boolean(layer.isFaultTarget);
                       return (
                         <li
                           key={layer.id}
                           className={cn(
-                            "flex items-center justify-between gap-2 text-[0.82rem] transition-opacity duration-200",
-                            active || isTarget ? "opacity-100" : "opacity-55",
+                            "flex items-center gap-2.5 text-[0.86rem] transition-all duration-200",
+                            isTarget
+                              ? "font-medium text-primary"
+                              : active
+                                ? "font-medium text-on-surface"
+                                : "font-normal text-on-surface-variant/65",
                           )}
                         >
-                          <span className="flex items-center gap-2 text-on-surface">
-                            <span
-                              className={cn(
-                                "h-2 w-2 shrink-0 rounded-full",
-                                isTarget
-                                  ? "bg-primary"
-                                  : active
-                                    ? "bg-on-surface"
-                                    : "bg-black/25",
-                              )}
-                              aria-hidden
-                            />
-                            {layer.label}
-                          </span>
-                          <span className="font-mono text-[0.75rem] tabular-nums text-on-surface-variant">
-                            {Math.round(clamp((sepPct - s0) / Math.max(0.08, s1 - s0)) * 100)}%
-                          </span>
+                          <span
+                            className={cn(
+                              "h-2 w-2 shrink-0 rounded-full transition-colors duration-200",
+                              isTarget
+                                ? "bg-primary"
+                                : active
+                                  ? "bg-on-surface"
+                                  : "bg-black/20",
+                            )}
+                            aria-hidden
+                          />
+                          <span>{layer.label}</span>
                         </li>
                       );
                     })}
