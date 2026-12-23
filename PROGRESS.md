@@ -76,6 +76,7 @@
 - [x] **Four-outcome copy pass (ADR-030)** - H1 Turn plant data into action; hero Rx carousel + Asset Health examples; snapshots synced; two pillars unchanged
 - [x] **CMS rich-text H1 (ADR-031)** - TipTap levels 1–3; H1 toolbar; larger `.rich-article h1`; markdown `#` import; AI prompts updated
 - [x] **Resources IA consolidation (ADR-032)** - `/resources` removed; 308 → `/case-studies`; nav/footer Resources unified; BlogHero plant photo; guides SSOT deleted; `npm run build` green
+- [x] **Anatomy pass (ADR-053, 2026-12-23)** - every plant scene drawn from the anatomy machines, new hero film, approved figures on Home and Agents, plug-in scene on Platform, shrinking navbar restored
 
 ## Remaining Phases
 

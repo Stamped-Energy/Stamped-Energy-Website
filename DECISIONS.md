@@ -885,3 +885,15 @@ Architecture and workflow decisions for this project.
 **Why one Agents page:** The four agents share one model and one method, so separate pages would repeat each other. Split one out when it has a customer story, screens and enough of its own to say.
 
 **Rules:** Comparisons are labelled as examples and show relative bars, never a claimed result. Maintenance is described as being built next. Scenes with several states use `restSteps` in `useTrack`, so reduced motion still shows each one. The survey form asks for name, company, WhatsApp or email, and one optional note.
+
+## ADR-053: Anatomy machines draw every plant, and the approved figures are shown (23 Dec 2026)
+
+**Context:** The owner found the simple plant drawing too plain beside the machine anatomy figures, asked for clearer world model scenes, a richer hero film, the approved improvement figures in view, and no artwork shared between pages.
+
+**Decision:** Every plant on the site is drawn from the anatomy machines, rendered as sprites with one camera (`lib/plant/anatomy.ts`). `lib/plant/engine.ts` is removed. Home has a forge line, Platform a heat and utilities plant, and Agents a parts shop, so no page repeats another's machines. The world model scene now shows a copy lifting off the plant, three changes tried on it, and the one that holds going down to the real machine. On Platform, the Ask section is replaced by six plant sources wired into a control cabinet. The hero film is cut from six licensed clips.
+
+**Figures:** Up to 40% less scrap, 30% less downtime, 15% better process efficiency and 10% lower energy costs. They always carry "Seen across plants using Stamped." and stay off the simulation scenes and the Planning agent. No other percentage may be added.
+
+**Changes ADR-052:** Maintenance is described in the present tense, because "being built next" beside a downtime figure contradicted itself. The old plant engine is retired.
+
+**Navbar:** It shrinks to the mark on scroll again, including after a link is clicked, and on phones, where a tap opens it.

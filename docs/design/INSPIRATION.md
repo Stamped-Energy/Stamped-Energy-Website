@@ -95,7 +95,7 @@ Companion docs:
 
 | Reference | URL | What we take | Where it appears | Licence & status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Mixkit #1673 — Aerial view of a factory at night time** | https://mixkit.co/free-stock-video/aerial-view-of-a-factory-at-night-time-1673/ | Looping silent VP9 WebM (`2.1 MB`, 1280×720, 24fps, 11.5s trimmed & graded) + `1600×900` poster fallback | `public/brand/v2/hero-plant-night.webm`, `hero-plant-night-poster.jpg` (`V2HomeHero`) | Mixkit Stock Video **Free License** (commercial OK, no attribution required). Verified 23 Dec 2026. **in use** |
+| **Mixkit #1673 — Aerial view of a factory at night time** | https://mixkit.co/free-stock-video/aerial-view-of-a-factory-at-night-time-1673/ | Looping silent VP9 WebM (`2.1 MB`, 1280×720, 24fps, 11.5s trimmed & graded) + `1600×900` poster fallback | `public/brand/v2/hero-plant-night.webm`, `hero-plant-night-poster.jpg` (`V2HomeHero`) | Mixkit Stock Video **Free License** (commercial OK, no attribution required). Verified 23 Dec 2026. retired by ADR-053, replaced by the Pexels film |
 | **Pexels industrial steel mill photos (3)** | https://www.pexels.com/photo/industrial-steel-factory-interior-with-machinery-36397942/ · https://www.pexels.com/photo/wagons-with-vats-of-molten-metal-in-a-steelworks-6804258/ · https://www.pexels.com/photo/the-inside-of-a-steel-mill-8803230/ | Chiaroscuro steelworks mood references | Board 12 | Pexels licence; check per-file before shipping on live site. **explored only** |
 | **HAER & Trumbull Steel (1913) archival photos** | https://commons.wikimedia.org/wiki/File:Hot_sheet_mills_-_Trumbull_Steel_1913.jpg · [HAER reheating furnace](https://commons.wikimedia.org/wiki/File:HEATED_CAKES_MECHANICALLY_TRANSFERRED_FROM_REHEATING_FURNACE_TO_RUN-OUT_LINE_OF_-43_HOT_MILL_FOR_STRIP_ROLLING._-_American_Brass_Foundry,_70_Sayre_Street,_Buffalo,_Erie_County,_NY_HAER_NY,15-BUF,25-16.tif) · [HAER generator house](https://commons.wikimedia.org/wiki/File:INTERIOR_OF_1902_GENERATOR_HOUSE._EAST_EXTERIOR_WALL_IS_AT_LEFT._CLERESTORY_AT_TOP_IS_ALSO_SEEN_FROM_THE_OUTSIDE_IN_PHOTO_-_14._-_Boston_Manufacturing_Company,_144-190_Moody_HAER_MASS,9-WALTH,4-66.tif) | Clerestory daylight, monumental scale, industrial honesty | Board 12 | Public domain archival references. **explored only** |
 | **Stamped AI-generated art-direction photos (Boards 09 & 12)** | `design-assets-2026-12-21`: `hero-plant-hall.png`, `macro-machined-steel.png`, `floor-warm-stone-light.png` (+ 4 Board 12 editorial photos) | Art-direction studies showing lighting, material texture, and shadow pockets | Internal moodboard only (always label as AI-generated on boards) | Internal art-direction studies. **explored only** |
@@ -269,3 +269,10 @@ Generated from `Stamped-Energy/stamped-external` `design/brand-moodboard/REFEREN
 - **Made our own:** the forge line, the morphing agent marks, the limits drawing and the drift line are all canvas code.
 - **Footer:** the plant drawing is re-cut as a line engraving by `scripts/engrave-footer.cjs`.
 - **Left out:** exploded machine views, industry pages, icon cards and claimed savings.
+
+## 23 Dec 2026: Anatomy pass (ADR-053)
+
+- **Used:** full-screen industrial film in the hero, as on the agency and industrial sites reviewed; large plain figures with one drawing beside them; one idea per scroll scene.
+- **Made our own:** all machines come from our anatomy figures. Each page has its own plant.
+- **Footage:** Pexels, listed in `docs/media-licenses.md`.
+- **Left out:** count-up numbers, customer names, and any figure that is not already approved.
