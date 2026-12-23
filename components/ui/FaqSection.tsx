@@ -1,3 +1,4 @@
+import { RevealHeading } from "@/components/v2/shared/RevealHeading";
 import type { IndustryFaqItem } from "@/lib/content/types";
 import { cn } from "@/lib/utils";
 
@@ -15,9 +16,9 @@ export function FaqSection({ items, title = "Common questions", className = "bg-
   return (
     <section data-nav-theme="light" className={cn("py-24 md:py-32", className)}>
       <div className="mx-auto max-w-[920px] px-5 sm:px-6 lg:px-10">
-        <h2 className="text-balance font-display text-[clamp(1.9rem,3.4vw,2.9rem)] font-medium tracking-[-0.03em] text-on-surface">
+        <RevealHeading className="text-balance font-display text-[clamp(1.9rem,3.4vw,2.9rem)] font-medium tracking-[-0.03em] text-on-surface">
           {title}
-        </h2>
+        </RevealHeading>
 
         <ul className="mt-12 divide-y divide-outline-variant border-y border-outline-variant">
           {items.map((item) => (

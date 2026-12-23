@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 
+import { RevealHeading } from "@/components/v2/shared/RevealHeading";
 import { BlogPostCard } from "@/components/blog/BlogPostCard";
 import { BLOG_CATEGORIES } from "@/lib/blog/constants";
 import type { BlogPostListItem } from "@/lib/blog/posts";
@@ -124,9 +125,9 @@ export function BlogCatalog({
       <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <h2 className="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-medium tracking-[-0.028em] text-on-surface">
+            <RevealHeading className="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-medium tracking-[-0.028em] text-on-surface">
               Browse by topic
-            </h2>
+            </RevealHeading>
           </div>
 
           <form onSubmit={handleSearch} className="flex w-full gap-2 md:w-auto md:min-w-[22rem]" role="search">

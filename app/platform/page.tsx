@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { RevealHeading } from "@/components/v2/shared/RevealHeading";
 import { V2ClosingBand } from "@/components/v2/home/V2ClosingBand";
 import { EditorialPageHero } from "@/components/v2/pages/EditorialPageHero";
 import { PlatformLineAgentsStage } from "@/components/v2/platform/PlatformLineAgentsStage";
@@ -103,9 +104,9 @@ export default function PlatformPage() {
       <section data-nav-theme="light" className="bg-white py-24 md:py-32">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
           <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end lg:gap-20">
-            <h2 className="text-balance font-display text-[clamp(2rem,3.6vw,3.1rem)] font-medium leading-[1.06] tracking-[-0.03em] text-on-surface">
+            <RevealHeading className="text-balance font-display text-[clamp(2rem,3.6vw,3.1rem)] font-medium leading-[1.06] tracking-[-0.03em] text-on-surface">
               Built around the plant you already run.
-            </h2>
+            </RevealHeading>
             <p className="max-w-lg text-[1rem] leading-8 text-on-surface-variant lg:justify-self-end">
               Stamped connects the logs you already keep into one working baseline alongside SCADA, ERP and shop-floor routines.
             </p>
@@ -140,9 +141,9 @@ export default function PlatformPage() {
       <section data-nav-theme="dark" className="mx-2 rounded-[28px] bg-secondary py-24 text-white sm:mx-3 md:mx-4 md:rounded-[36px] md:py-32">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
           <div className="max-w-3xl">
-            <h2 className="text-balance font-display text-[clamp(2rem,3.8vw,3.25rem)] font-medium leading-[1.06] tracking-[-0.03em]">
+            <RevealHeading className="text-balance font-display text-[clamp(2rem,3.8vw,3.25rem)] font-medium leading-[1.06] tracking-[-0.03em]">
               The AI proposes. Your plant&apos;s own physics decides.
-            </h2>
+            </RevealHeading>
           </div>
 
           <ScrollRuleDraw className="mt-16 bg-white/[0.14]" />
@@ -172,9 +173,9 @@ export default function PlatformPage() {
       <section data-nav-theme="light" className="bg-white py-24 md:py-32">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
           <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-            <h2 className="text-balance font-display text-[clamp(1.9rem,3.4vw,2.9rem)] font-medium leading-[1.06] tracking-[-0.03em] text-on-surface">
+            <RevealHeading className="text-balance font-display text-[clamp(1.9rem,3.4vw,2.9rem)] font-medium leading-[1.06] tracking-[-0.03em] text-on-surface">
               One timeline across every shift
-            </h2>
+            </RevealHeading>
             <Link
               href="/solutions"
               className="v2-cta-pill inline-flex h-10 items-center gap-2 self-start border border-outline-variant px-5 font-display text-[0.84rem] font-medium text-on-surface transition-colors hover:border-on-surface hover:bg-surface-low md:self-auto"

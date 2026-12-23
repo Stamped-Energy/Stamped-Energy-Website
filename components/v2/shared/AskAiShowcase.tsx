@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 
+import { RevealHeading } from "@/components/v2/shared/RevealHeading";
 import { useMotion } from "@/components/motion/MotionProvider";
 import { StampedMascot, type MascotMode } from "@/components/v2/mascot/StampedMascot";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/motion/gsap";
@@ -211,9 +212,9 @@ export function AskAiShowcase({
                 </span>
               </div>
 
-              <h2 className="mt-4 text-balance font-display text-[clamp(2rem,3.6vw,3.15rem)] font-medium leading-[1.05] tracking-[-0.032em] text-on-surface">
+              <RevealHeading className="mt-4 text-balance font-display text-[clamp(2rem,3.6vw,3.15rem)] font-medium leading-[1.05] tracking-[-0.032em] text-on-surface">
                 {heading}
-              </h2>
+              </RevealHeading>
               <p className="mt-4 max-w-md text-[0.95rem] leading-7 text-on-surface-variant">
                 {body}
               </p>

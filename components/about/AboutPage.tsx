@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { RevealHeading } from "@/components/v2/shared/RevealHeading";
 import { V2ClosingBand } from "@/components/v2/home/V2ClosingBand";
 import { EditorialPageHero } from "@/components/v2/pages/EditorialPageHero";
 import { AboutOriginChoreography } from "@/components/v2/about/AboutOriginChoreography";
@@ -27,9 +28,9 @@ export function AboutPageView() {
       <section id="founders" data-nav-theme="light" className="scroll-mt-24 bg-white pb-24 pt-28 md:pb-32 md:pt-32">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
           <div className="max-w-2xl">
-            <h2 className="text-balance font-display text-[clamp(2rem,3.6vw,3.1rem)] font-medium leading-[1.06] tracking-[-0.03em] text-on-surface">
+            <RevealHeading className="text-balance font-display text-[clamp(2rem,3.6vw,3.1rem)] font-medium leading-[1.06] tracking-[-0.03em] text-on-surface">
               {aboutContent.team.title}
-            </h2>
+            </RevealHeading>
             <p className="mt-4 text-[1rem] leading-7 text-on-surface-variant">
               {aboutContent.team.description}
             </p>

@@ -1,3 +1,4 @@
+import { RevealHeading } from "@/components/v2/shared/RevealHeading";
 import { ContactForm } from "@/components/ui/ContactForm";
 import { ContactConnectionSchematic } from "@/components/v2/contact/ContactConnectionSchematic";
 import { StampedMascot } from "@/components/v2/mascot/StampedMascot";
@@ -21,9 +22,9 @@ export function ContactPageView() {
       <section id="survey" data-nav-theme="light" className="bg-white py-24 md:py-32">
         <div className="mx-auto grid max-w-[1400px] gap-14 px-5 sm:px-6 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] lg:gap-20 lg:px-10">
           <div>
-            <h2 className="text-balance font-display text-[clamp(1.9rem,3.3vw,2.85rem)] font-medium leading-[1.06] tracking-[-0.03em] text-on-surface">
+            <RevealHeading className="text-balance font-display text-[clamp(1.9rem,3.3vw,2.85rem)] font-medium leading-[1.06] tracking-[-0.03em] text-on-surface">
               Three steps, and you decide at each one.
-            </h2>
+            </RevealHeading>
             <p className="mt-4 max-w-md text-[0.98rem] leading-7 text-on-surface-variant">
               During the site survey we agree only the price of the pilot. Annual terms follow once you see results on your baseline.
             </p>

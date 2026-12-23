@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
+import { RevealHeading } from "@/components/v2/shared/RevealHeading";
 import { useMotion } from "@/components/motion/MotionProvider";
 import { aboutContent, plantDecisionMoves } from "@/lib/content/about";
 import { clamp, measureSectionProgress } from "@/lib/motion/scroll-curve";
@@ -74,9 +75,9 @@ export function AboutOriginChoreography() {
       <section ref={originRef} data-nav-theme="light" className="scroll-mt-24 bg-white pb-24 pt-28 md:pb-32 md:pt-32">
         <div className="mx-auto grid max-w-[1400px] gap-12 px-5 sm:px-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-20 lg:px-10">
           <div className="lg:sticky lg:top-32 lg:self-start">
-            <h2 className="text-balance font-display text-[clamp(2rem,3.6vw,3.1rem)] font-medium leading-[1.06] tracking-[-0.03em] text-on-surface">
+            <RevealHeading className="text-balance font-display text-[clamp(2rem,3.6vw,3.1rem)] font-medium leading-[1.06] tracking-[-0.03em] text-on-surface">
               Built on the plant floor, shaped by real shifts.
-            </h2>
+            </RevealHeading>
             <div className="mt-8 overflow-hidden rounded-3xl border border-[#0B0E11]/[0.06] bg-[#F6F6F7] shadow-[0_20px_56px_-22px_rgba(11,14,17,0.16)]">
               <div ref={photoRef} className="relative aspect-[16/10] w-full will-change-transform">
                 <Image
@@ -147,9 +148,9 @@ export function AboutOriginChoreography() {
         className="mx-2 rounded-[28px] bg-secondary py-20 text-white sm:mx-3 md:mx-4 md:rounded-[36px] md:py-28"
       >
         <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
-          <h2 className="max-w-2xl text-balance font-display text-[clamp(1.9rem,3.4vw,2.9rem)] font-medium leading-[1.06] tracking-[-0.028em]">
+          <RevealHeading className="max-w-2xl text-balance font-display text-[clamp(1.9rem,3.4vw,2.9rem)] font-medium leading-[1.06] tracking-[-0.028em]">
             Four calls plant teams make on every shift
-          </h2>
+          </RevealHeading>
 
           {/* Scrubbed horizontal Signal Orange conduit track */}
           <div className="relative mt-12">

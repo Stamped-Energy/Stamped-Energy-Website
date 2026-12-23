@@ -1,3 +1,4 @@
+import { RevealHeading } from "@/components/v2/shared/RevealHeading";
 import { ScrollDriftCard, ScrollRuleDraw } from "@/components/v2/shared/ScrollMotion";
 import { getVerticalPage, type VerticalSlug } from "@/lib/content";
 
@@ -22,9 +23,9 @@ export function IndustryOutcomes({ slug }: IndustryOutcomesProps) {
     >
       <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
-          <h2 className="text-balance font-display text-[clamp(2rem,3.6vw,3.1rem)] font-medium leading-[1.06] tracking-[-0.03em] text-white">
+          <RevealHeading className="text-balance font-display text-[clamp(2rem,3.6vw,3.1rem)] font-medium leading-[1.06] tracking-[-0.03em] text-white">
             {outcomes.title}
-          </h2>
+          </RevealHeading>
           <p className="max-w-xl text-[0.96rem] leading-7 text-white/65 lg:justify-self-end">
             {outcomes.disclaimer}
           </p>

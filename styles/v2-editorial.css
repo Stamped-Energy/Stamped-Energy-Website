@@ -433,3 +433,81 @@
     animation: none !important;
   }
 }
+
+
+/* Masked headline reveal (RevealHeading) and opening-screen entrance */
+.rh-word {
+  display: inline-block;
+  overflow: hidden;
+  overflow: clip;
+  vertical-align: top;
+  /* Room for descenders and tight tracking inside the mask */
+  padding: 0.08em 0.05em 0.16em;
+  margin: -0.08em -0.05em -0.16em;
+}
+
+.rh-inner {
+  display: inline-block;
+}
+
+.rh[data-reveal="armed"] .rh-inner {
+  transform: translateY(125%);
+}
+
+.rh[data-reveal="in"] .rh-inner {
+  transform: none;
+  transition: transform 0.95s var(--ease-expo-out);
+  transition-delay: calc(var(--rh-line, 0) * 0.09s);
+}
+
+@keyframes v2-rise-masked {
+  from {
+    transform: translateY(125%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes v2-enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes v2-settle {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rh-immediate .rh-inner {
+    animation: v2-rise-masked 1.05s var(--ease-expo-out) both;
+    animation-delay: calc(0.12s + var(--rh-i, 0) * 0.045s);
+  }
+
+  .v2-enter {
+    animation: v2-enter 0.9s var(--ease-expo-out) both;
+    animation-delay: var(--enter-delay, 0s);
+  }
+
+  .v2-settle {
+    animation: v2-settle 2.2s var(--ease-expo-out) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rh .rh-inner {
+    transform: none !important;
+    transition: none !important;
+  }
+}

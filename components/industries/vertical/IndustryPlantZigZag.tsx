@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import { RevealHeading } from "@/components/v2/shared/RevealHeading";
 import { ScrollParallax, ScrollRuleDraw } from "@/components/v2/shared/ScrollMotion";
 import { getVerticalPage, type VerticalSlug } from "@/lib/content";
 import { getSegmentImageFocus } from "@/lib/industries/imageFocus";
@@ -22,9 +23,9 @@ export function IndustryPlantZigZag({ slug }: IndustryPlantZigZagProps) {
     <section id="in-this-plant" data-nav-theme="light" className="bg-white py-24 md:py-32">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
         <div className="max-w-2xl">
-          <h2 className="text-balance font-display text-[clamp(1.9rem,3.4vw,2.9rem)] font-medium leading-[1.06] tracking-[-0.03em] text-on-surface">
+          <RevealHeading className="text-balance font-display text-[clamp(1.9rem,3.4vw,2.9rem)] font-medium leading-[1.06] tracking-[-0.03em] text-on-surface">
             {plantBand.title}
-          </h2>
+          </RevealHeading>
           {plantBand.description ? (
             <p className="mt-4 text-[0.98rem] leading-8 text-on-surface-variant">
               {plantBand.description}

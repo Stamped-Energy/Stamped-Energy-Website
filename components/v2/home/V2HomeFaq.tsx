@@ -1,3 +1,4 @@
+import { RevealHeading } from "@/components/v2/shared/RevealHeading";
 import { v2HomeContent } from "@/lib/content";
 
 export function V2HomeFaq() {
@@ -9,9 +10,9 @@ export function V2HomeFaq() {
       className="scroll-mt-24 bg-white py-24 md:py-32"
     >
       <div className="mx-auto max-w-[920px] px-5 sm:px-6 lg:px-10">
-        <h2 className="text-balance font-display text-[clamp(2rem,3.4vw,3rem)] font-medium tracking-[-0.03em] text-on-surface">
+        <RevealHeading className="text-balance font-display text-[clamp(2rem,3.4vw,3rem)] font-medium tracking-[-0.03em] text-on-surface">
           {faq.title}
-        </h2>
+        </RevealHeading>
         <ul className="mt-12 divide-y divide-outline-variant border-y border-outline-variant">
           {faq.items.map((item) => (
             <li key={item.id}>

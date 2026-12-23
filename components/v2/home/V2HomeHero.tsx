@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 
 import { useMotion } from "@/components/motion/MotionProvider";
+import { RevealHeading } from "@/components/v2/shared/RevealHeading";
 import { v2HomeContent } from "@/lib/content";
 import { gsap, useGSAP } from "@/lib/motion/gsap";
 
@@ -118,6 +119,7 @@ export function V2HomeHero() {
       >
         {/* Background industrial night-plant video (atmospheric only, never a customer plant) */}
         <div ref={mediaRef} className="absolute inset-0 will-change-transform">
+          <div className="v2-settle absolute inset-0">
           <Image
             src={hero.poster}
             alt="Aerial night view of a large lit industrial manufacturing plant"
@@ -141,13 +143,14 @@ export function V2HomeHero() {
               <source src={hero.video} type="video/webm" />
             </video>
           ) : null}
+          </div>
           {/* Grounded tonal scrims for clean display-type legibility */}
           <div
-            className="absolute inset-0 bg-gradient-to-t from-secondary/95 via-secondary/42 to-secondary/28"
+            className="absolute inset-0 bg-gradient-to-t from-secondary/92 via-secondary/30 to-secondary/22"
             aria-hidden
           />
           <div
-            className="absolute inset-0 bg-gradient-to-r from-secondary/74 via-secondary/24 to-transparent"
+            className="absolute inset-0 bg-gradient-to-r from-secondary/62 via-secondary/16 to-transparent"
             aria-hidden
           />
         </div>
@@ -157,13 +160,20 @@ export function V2HomeHero() {
           ref={copyRef}
           className="relative mx-auto flex min-h-[100svh] max-w-[1400px] flex-col justify-end px-5 pb-14 pt-28 will-change-transform sm:px-6 md:pb-20 lg:px-10 lg:pb-24"
         >
-          <h1 className="hero-headline max-w-[17ch] text-balance font-display text-[clamp(2.45rem,5.4vw,4.95rem)] font-medium leading-[1.01] tracking-[-0.036em]">
+          <RevealHeading
+            as="h1"
+            immediate
+            className="hero-headline max-w-[15ch] font-display text-[clamp(2.7rem,6vw,5rem)] font-medium leading-[0.99] tracking-[-0.04em]"
+          >
             {hero.headline}
-          </h1>
-          <p className="value-proposition mt-5 max-w-[46ch] text-[0.98rem] leading-7 text-white/84 md:mt-6 md:text-[1.12rem] md:leading-8">
+          </RevealHeading>
+          <p style={{ ["--enter-delay" as string]: "0.55s" }} className="v2-enter value-proposition mt-5 max-w-[46ch] text-[0.98rem] leading-7 text-white/84 md:mt-6 md:text-[1.12rem] md:leading-8">
             {hero.valueProposition}
           </p>
-          <div className="mt-8 flex flex-wrap items-center gap-3.5 md:mt-9">
+          <div
+            style={{ ["--enter-delay" as string]: "0.68s" }}
+            className="v2-enter mt-8 flex flex-wrap items-center gap-3.5 md:mt-9"
+          >
             <Link
               href={hero.primaryCta.href}
               className="v2-cta-pill v2-cta-wipe inline-flex h-12 items-center bg-primary px-7 font-display text-[0.9rem] font-medium text-on-primary transition-all hover:brightness-[1.05]"

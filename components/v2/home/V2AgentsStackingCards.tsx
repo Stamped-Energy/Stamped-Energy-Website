@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 
+import { RevealHeading } from "@/components/v2/shared/RevealHeading";
 import { useMotion } from "@/components/motion/MotionProvider";
 import { v2HomeContent } from "@/lib/content";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/motion/gsap";
@@ -357,9 +358,9 @@ export function V2AgentsStackingCards() {
     <section id="agents" data-nav-theme="light" className="scroll-mt-20 bg-white pb-20 pt-24 md:pb-24 md:pt-28 lg:pb-28 lg:pt-32">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-          <h2 className="max-w-3xl text-balance font-display text-[clamp(2.15rem,4vw,3.5rem)] font-medium leading-[1.05] tracking-[-0.034em] text-on-surface">
+          <RevealHeading className="max-w-3xl text-balance font-display text-[clamp(2.15rem,4vw,3.5rem)] font-medium leading-[1.05] tracking-[-0.034em] text-on-surface">
             Specialised agents across the whole plant.
-          </h2>
+          </RevealHeading>
           <Link
             href="/solutions"
             className="inline-flex w-fit items-center rounded-full border border-outline-variant px-5 py-2.5 font-display text-[0.86rem] font-medium text-on-surface transition-colors hover:border-on-surface hover:bg-surface-low"

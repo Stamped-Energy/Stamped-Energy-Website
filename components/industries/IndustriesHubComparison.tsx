@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { RevealHeading } from "@/components/v2/shared/RevealHeading";
 import { ScrollParallax, ScrollRuleDraw } from "@/components/v2/shared/ScrollMotion";
 import { industriesContent } from "@/lib/content";
 import { cn } from "@/lib/utils";
@@ -16,9 +17,9 @@ export function IndustriesHubComparison() {
     >
       <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
         <div className="max-w-3xl">
-          <h2 className="text-balance font-display text-[clamp(2rem,3.6vw,3.1rem)] font-medium leading-[1.06] tracking-[-0.03em] text-white">
+          <RevealHeading className="text-balance font-display text-[clamp(2rem,3.6vw,3.1rem)] font-medium leading-[1.06] tracking-[-0.03em] text-white">
             {byIndustry.title}
-          </h2>
+          </RevealHeading>
           <p className="mt-4 max-w-2xl text-[0.96rem] leading-7 text-white/65">
             {byIndustry.disclaimer}
           </p>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { RevealHeading } from "@/components/v2/shared/RevealHeading";
 import { BeforeYouBook } from "@/components/engagement/BeforeYouBook";
 import { AgentJobGroups } from "@/components/agents/AgentJobGroups";
 import { SolutionAgentsBlock } from "@/components/solutions/SolutionAgentsBlock";
@@ -45,9 +46,9 @@ export function SolutionAreaPage({ area }: { area: SolutionArea }) {
         {hero}
         <section data-nav-theme="light" className="bg-white py-24 md:py-32">
           <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
-            <h2 className="max-w-2xl font-display text-[clamp(1.9rem,3.2vw,2.75rem)] font-medium tracking-[-0.028em] text-on-surface">
+            <RevealHeading className="max-w-2xl font-display text-[clamp(1.9rem,3.2vw,2.75rem)] font-medium tracking-[-0.028em] text-on-surface">
               {area.method.heading}
-            </h2>
+            </RevealHeading>
             <p className="mt-5 max-w-3xl text-[1rem] leading-8 text-on-surface-variant">{area.method.paragraph}</p>
             {agentArea ? <AgentJobGroups area={agentArea} className="mt-12 max-w-4xl" /> : null}
             <ul className="mt-12 flex flex-wrap gap-3">
@@ -77,9 +78,9 @@ export function SolutionAreaPage({ area }: { area: SolutionArea }) {
 
       <section data-nav-theme="light" className="bg-white py-24 md:py-32">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
-          <h2 className="max-w-2xl text-balance font-display text-[clamp(1.9rem,3.2vw,2.8rem)] font-medium leading-[1.08] tracking-[-0.028em] text-on-surface">
+          <RevealHeading className="max-w-2xl text-balance font-display text-[clamp(1.9rem,3.2vw,2.8rem)] font-medium leading-[1.08] tracking-[-0.028em] text-on-surface">
             What the people who own the problem receive
-          </h2>
+          </RevealHeading>
           <SolutionExampleCards label={examplesLabel} items={area.examples} className="mt-10 md:mt-12" />
           {area.note ? (
             <p className="mt-6 max-w-3xl text-[0.94rem] leading-7 text-on-surface-variant">{area.note}</p>
@@ -96,9 +97,9 @@ export function SolutionAreaPage({ area }: { area: SolutionArea }) {
       >
         <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
           <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
-            <h2 className="text-balance font-display text-[clamp(1.9rem,3.4vw,3rem)] font-medium leading-[1.06] tracking-[-0.03em] text-white">
+            <RevealHeading className="text-balance font-display text-[clamp(1.9rem,3.4vw,3rem)] font-medium leading-[1.06] tracking-[-0.03em] text-white">
               {energy.heading}
-            </h2>
+            </RevealHeading>
             <p className="max-w-xl text-[0.98rem] leading-8 text-white/70 lg:justify-self-end">
               {energy.intro}
             </p>
@@ -113,9 +114,9 @@ export function SolutionAreaPage({ area }: { area: SolutionArea }) {
 
       <section data-nav-theme="light" className="bg-white py-24 md:py-32">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
-          <h2 className="max-w-2xl text-balance font-display text-[clamp(1.9rem,3.2vw,2.75rem)] font-medium leading-[1.08] tracking-[-0.028em] text-on-surface">
+          <RevealHeading className="max-w-2xl text-balance font-display text-[clamp(1.9rem,3.2vw,2.75rem)] font-medium leading-[1.08] tracking-[-0.028em] text-on-surface">
             What {area.title.toLowerCase()} looks at in each industry
-          </h2>
+          </RevealHeading>
           <ScrollRuleDraw className="mt-10" />
           <ul className="divide-y divide-outline-variant border-b border-outline-variant">
             {industriesContent.hub.matrix.rows.map((row) => (

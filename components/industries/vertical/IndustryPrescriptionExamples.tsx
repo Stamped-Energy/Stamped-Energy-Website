@@ -1,3 +1,4 @@
+import { RevealHeading } from "@/components/v2/shared/RevealHeading";
 import { getVerticalPage, type VerticalSlug } from "@/lib/content";
 
 type IndustryPrescriptionExamplesProps = {
@@ -19,9 +20,9 @@ export function IndustryPrescriptionExamples({ slug }: IndustryPrescriptionExamp
       <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-4 lg:sticky lg:top-28 lg:self-start">
-            <h2 className="text-balance font-display text-[clamp(1.9rem,3.3vw,2.75rem)] font-medium leading-[1.06] tracking-[-0.03em] text-on-surface">
+            <RevealHeading className="text-balance font-display text-[clamp(1.9rem,3.3vw,2.75rem)] font-medium leading-[1.06] tracking-[-0.03em] text-on-surface">
               {prescriptionExamples.title}
-            </h2>
+            </RevealHeading>
             {prescriptionExamples.description ? (
               <p className="mt-4 text-[0.95rem] leading-7 text-on-surface-variant">
                 {prescriptionExamples.description}

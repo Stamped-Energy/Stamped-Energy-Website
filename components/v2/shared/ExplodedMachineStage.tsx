@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import { RevealHeading } from "@/components/v2/shared/RevealHeading";
 import { useMotion } from "@/components/motion/MotionProvider";
 import { EXPLODED_MACHINES, type ExplodedMachineSpec } from "@/lib/content/exploded-machines";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/motion/gsap";
@@ -327,9 +328,9 @@ export function ExplodedMachineStage({
         <div className="sticky top-0 flex min-h-[100svh] flex-col justify-center overflow-hidden pb-6 pt-20 md:pb-8 md:pt-28">
           <div className="mx-auto w-full max-w-[1400px] px-5 sm:px-6 lg:px-10">
             <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] lg:items-end lg:gap-12">
-              <h2 className="text-balance font-display text-[clamp(1.85rem,3.4vw,3rem)] font-medium leading-[1.05] tracking-[-0.032em] text-on-surface">
+              <RevealHeading className="text-balance font-display text-[clamp(1.85rem,3.4vw,3rem)] font-medium leading-[1.05] tracking-[-0.032em] text-on-surface">
                 {title}
-              </h2>
+              </RevealHeading>
               <p className="max-w-md text-[0.9rem] leading-6 text-on-surface-variant lg:justify-self-start lg:text-left md:text-[0.95rem] md:leading-6">
                 {description}
               </p>
@@ -502,9 +503,9 @@ export function ExplodedMachineStage({
       <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] lg:items-end lg:gap-12">
           <div>
-            <h2 className="text-balance font-display text-[clamp(2rem,3.6vw,3.15rem)] font-medium leading-[1.06] tracking-[-0.032em] text-on-surface">
+            <RevealHeading className="text-balance font-display text-[clamp(2rem,3.6vw,3.15rem)] font-medium leading-[1.06] tracking-[-0.032em] text-on-surface">
               {title}
-            </h2>
+            </RevealHeading>
           </div>
           <div className="lg:justify-self-end lg:text-right">
             <p className="max-w-md text-[0.98rem] leading-7 text-on-surface-variant lg:ml-auto">

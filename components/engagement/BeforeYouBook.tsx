@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { RevealHeading } from "@/components/v2/shared/RevealHeading";
 import { ScrollRuleDraw } from "@/components/v2/shared/ScrollMotion";
 import { BEFORE_YOU_BOOK } from "@/lib/content/engagement";
 import { siteConfig } from "@/lib/content/site";
@@ -20,9 +21,9 @@ export function BeforeYouBook({ className, showCta = true }: BeforeYouBookProps)
         <ScrollRuleDraw className="mb-14" />
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-4 lg:sticky lg:top-28 lg:self-start">
-            <h2 className="max-w-sm text-balance font-display text-[clamp(1.9rem,3.2vw,2.7rem)] font-medium leading-[1.08] tracking-[-0.028em] text-on-surface">
+            <RevealHeading className="max-w-sm text-balance font-display text-[clamp(1.9rem,3.2vw,2.7rem)] font-medium leading-[1.08] tracking-[-0.028em] text-on-surface">
               {title}
-            </h2>
+            </RevealHeading>
             {showCta ? (
               <div className="mt-8">
                 <Link

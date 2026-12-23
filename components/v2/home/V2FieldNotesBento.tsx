@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { RevealHeading } from "@/components/v2/shared/RevealHeading";
 import { ContentImage } from "@/components/ui/ContentImage";
 import { ScrollDriftCard, ScrollParallax } from "@/components/v2/shared/ScrollMotion";
 import { getHomepageResourceContent } from "@/lib/content/homepage-spotlight";
@@ -16,9 +17,9 @@ export async function V2FieldNotesBento() {
       <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <ScrollDriftCard yFrom={20} yTo={0}>
-            <h2 className="text-balance font-display text-[clamp(2rem,3.4vw,3rem)] font-medium tracking-[-0.03em] text-on-surface">
+            <RevealHeading className="text-balance font-display text-[clamp(2rem,3.4vw,3rem)] font-medium tracking-[-0.03em] text-on-surface">
               {fieldNotes.title}
-            </h2>
+            </RevealHeading>
           </ScrollDriftCard>
           <Link
             href="/case-studies"

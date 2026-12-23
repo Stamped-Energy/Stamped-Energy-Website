@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { RevealHeading } from "@/components/v2/shared/RevealHeading";
 import { BeforeYouBook } from "@/components/engagement/BeforeYouBook";
 import { SolutionExampleCards } from "@/components/solutions/SolutionExampleCards";
 import { EditorialPageHero } from "@/components/v2/pages/EditorialPageHero";
@@ -50,9 +51,9 @@ export function SolutionsHub() {
                     </div>
 
                     <div className="min-w-0">
-                      <h2 className="max-w-xl text-balance font-display text-[clamp(1.7rem,2.8vw,2.45rem)] font-medium leading-[1.08] tracking-[-0.028em] text-on-surface">
+                      <RevealHeading className="max-w-xl text-balance font-display text-[clamp(1.7rem,2.8vw,2.45rem)] font-medium leading-[1.08] tracking-[-0.028em] text-on-surface">
                         {area.heading}
-                      </h2>
+                      </RevealHeading>
                       <p className="mt-3 max-w-2xl text-[0.96rem] leading-7 text-on-surface-variant">
                         {area.intro}
                       </p>
@@ -84,9 +85,9 @@ export function SolutionsHub() {
       >
         <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
           <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
-            <h2 className="text-balance font-display text-[clamp(2rem,3.6vw,3.15rem)] font-medium leading-[1.06] tracking-[-0.03em] text-white">
+            <RevealHeading className="text-balance font-display text-[clamp(2rem,3.6vw,3.15rem)] font-medium leading-[1.06] tracking-[-0.03em] text-white">
               {energy.heading}
-            </h2>
+            </RevealHeading>
             <p className="max-w-xl text-[1rem] leading-8 text-white/70 lg:justify-self-end">
               {energy.intro}
             </p>

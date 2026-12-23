@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRef } from "react";
 
 import { useMotion } from "@/components/motion/MotionProvider";
+import { RevealHeading } from "@/components/v2/shared/RevealHeading";
 import { gsap, useGSAP } from "@/lib/motion/gsap";
 import { cn } from "@/lib/utils";
 
@@ -76,25 +77,28 @@ export function EditorialPageHero({
             fill
             priority
             sizes="100vw"
-            className="object-cover object-center opacity-[0.68]"
+            className="v2-settle object-cover object-center opacity-[0.86]"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-secondary/92 via-secondary/48 to-secondary/28" />
-          <div className="absolute inset-0 bg-gradient-to-r from-secondary/84 via-secondary/38 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-secondary/88 via-secondary/36 to-secondary/30" />
+          <div className="absolute inset-0 bg-gradient-to-r from-secondary/80 via-secondary/34 to-transparent" />
         </div>
       ) : null}
 
       <div className="relative mx-auto max-w-[1400px] px-5 pb-20 pt-36 sm:px-6 md:pb-24 md:pt-44 lg:px-10 lg:pb-28 lg:pt-48">
-        <h1
+        <RevealHeading
+          as="h1"
+          immediate
           className={cn(
-            "max-w-4xl font-display text-[clamp(2.35rem,4.9vw,4.35rem)] font-medium leading-[1.03] tracking-[-0.034em] text-balance",
+            "max-w-4xl font-display text-[clamp(2.5rem,5.6vw,5rem)] font-medium leading-[1.01] tracking-[-0.038em]",
             isLight ? "text-on-surface" : "text-white",
           )}
         >
           {title}
-        </h1>
+        </RevealHeading>
         <p
+          style={{ ["--enter-delay" as string]: "0.45s" }}
           className={cn(
-            "mt-6 max-w-2xl text-[1.05rem] leading-8 md:text-[1.12rem]",
+            "v2-enter mt-6 max-w-2xl text-[1.05rem] leading-8 md:text-[1.12rem]",
             isLight ? "text-on-surface-variant" : "text-white/80",
           )}
         >
@@ -102,7 +106,7 @@ export function EditorialPageHero({
         </p>
 
         {(cta || secondaryCta) && (
-          <div className="mt-9 flex flex-wrap items-center gap-3.5">
+          <div style={{ ["--enter-delay" as string]: "0.58s" }} className="v2-enter mt-9 flex flex-wrap items-center gap-3.5">
             {cta ? (
               <Link
                 href={cta.href}

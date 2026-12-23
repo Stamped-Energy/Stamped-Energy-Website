@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import { RevealHeading } from "@/components/v2/shared/RevealHeading";
 import { useMotion } from "@/components/motion/MotionProvider";
 import { industriesContent } from "@/lib/content";
 import { clamp, measureTrackProgress, sampleWindow, smootherstep } from "@/lib/motion/scroll-curve";
@@ -147,9 +148,9 @@ export function IndustriesScrollShowcase() {
             {/* Left narrative panel */}
             <div className="flex flex-col justify-between">
               <div>
-                <h2 className="max-w-md text-balance font-display text-[clamp(2rem,3vw,2.75rem)] font-medium leading-[1.06] tracking-[-0.03em] text-white">
+                <RevealHeading className="max-w-md text-balance font-display text-[clamp(2rem,3vw,2.75rem)] font-medium leading-[1.06] tracking-[-0.03em] text-white">
                   {byIndustry.title}
-                </h2>
+                </RevealHeading>
                 <p className="mt-3 max-w-md text-[0.9rem] leading-6 text-white/60">
                   {byIndustry.disclaimer}
                 </p>
@@ -254,9 +255,9 @@ export function IndustriesScrollShowcase() {
       {/* Mobile clean vertical sector plates */}
       <div className="px-5 py-16 lg:hidden">
         <div className="mx-auto max-w-xl">
-          <h2 className="text-balance font-display text-[2rem] font-medium leading-[1.08] tracking-[-0.028em] text-white">
+          <RevealHeading className="text-balance font-display text-[2rem] font-medium leading-[1.08] tracking-[-0.028em] text-white">
             {byIndustry.title}
-          </h2>
+          </RevealHeading>
           <p className="mt-3 text-[0.9rem] leading-6 text-white/64">{byIndustry.disclaimer}</p>
           <ul className="mt-10 space-y-6">
             {rows.map((row, idx) => (
