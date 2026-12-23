@@ -1,6 +1,7 @@
 // Draws the pictures of the Faridabad note in the site's own type and colours.
 //   node scripts/article-figures.mjs [site address]
 // The site must be running, because the pictures use its fonts.
+// Sheets are 860 wide and no lettering is under 30, so it still reads at about 12px on a phone.
 import { spawn } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -16,66 +17,66 @@ const INK = "#0B0E11", HOT = "#F75440", SOFT = "#475569", PLATE = "#F6F6F7", LIN
 const text = (x, y, s, { size = 38, fill = INK, anchor = "start", weight = 500 } = {}) => `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" text-anchor="${anchor}" font-weight="${weight}" letter-spacing="${-size * 0.02}">${s}</text>`;
 const rect = (x, y, w, h, fill, r = 0, extra = "") => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" ${extra}/>`;
 const line = (x0, y0, x1, y1, stroke = LINE, w = 2, extra = "") => `<path d="M${x0} ${y0}L${x1} ${y1}" stroke="${stroke}" stroke-width="${w}" fill="none" ${extra}/>`;
-const sheet = (w, h, title, body) => ({ w, h, svg: `${rect(0, 0, w, h, PLATE)}${text(70, 108, title, { size: 52 })}${body}` });
+const sheet = (w, h, title, body) => ({ w, h, svg: `${rect(0, 0, w, h, PLATE)}${text(70, 108, title, { size: 48 })}${body}` });
 
 function hotIdle() {
-  const x = (hour) => 70 + (hour / 8) * 1060;
+  const x = (hour) => 70 + (hour / 8) * 720;
   const row = (y, name) => text(70, y - 26, name, { size: 38 });
   const temp = [[0, 0.9], [0.7, 0.16], [2.2, 0.13], [2.6, 0.2], [4.7, 0.15], [5, 0.15], [7, 0.12], [8, 0.15]];
   const [ty, th] = [270, 170];
   const path = temp.map(([h, v], i) => (i ? `L${x(h)} ${ty + v * th}` : `M${x(h)} ${ty + v * th}`)).join("");
-  return sheet(1200, 860, "Hot, with nothing inside", `
+  return sheet(860, 860, "The furnace waited two hours", `
     ${rect(x(2.6), 262, x(4.9) - x(2.6), 418, "#FDE3DF")}
     ${row(254, "Furnace temperature")}
     <path d="${path}" stroke="${INK}" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
     <path d="M${x(2.6)} ${ty + 0.2 * th}L${x(4.7)} ${ty + 0.15 * th}L${x(4.9)} ${ty + 0.15 * th}" stroke="${HOT}" stroke-width="9" fill="none"/>
     ${row(548, "Load inside")}
     ${[[0.7, 2.6, "Batch 1"], [4.9, 7.6, "Batch 2"]].map(([a, b, n]) => rect(x(a), 552, x(b) - x(a) - 4, 100, INK, 8) + text(x(a) + 24, 616, n, { fill: "#fff", size: 36 })).join("")}
-    ${line(70, 700, 1130, 700, INK, 2)}
+    ${line(70, 700, 790, 700, INK, 2)}
     ${[0, 2, 4, 6, 8].map((h) => line(x(h), 700, x(h), 714, INK, 2) + text(x(h), 758, `${String(6 + h).padStart(2, "0")}:00`, { size: 32, fill: SOFT, anchor: h === 0 ? "start" : h === 8 ? "end" : "middle" })).join("")}
     ${text(x(3.75), 620, "Waiting", { size: 40, fill: INK, anchor: "middle" })}
-    ${text(70, 822, "Example shift. The next batch was still at inspection.", { size: 32, fill: SOFT, weight: 400 })}`);
+    ${text(70, 822, "Example. The next batch was at inspection.", { size: 32, fill: SOFT, weight: 400 })}`);
 }
 
 function longStops() {
   const mins = [96, 71, 58, 44, 33, 24, 16, 11, 8, 7, 5, 4.5, 4, 4, 3.5, 3.5, 3, 3, 3, 2.5, 2.5, 2.5, 2, 2, 2, 2, 1.5, 1.5, 1.5, 1.5, 1, 1, 1, 1, 1, 1];
-  const [base, unit, pitch] = [700, 4.9, 1060 / mins.length];
+  const [base, unit, pitch] = [700, 4.9, 720 / mins.length];
   const why = ["Material not ready", "Waiting for inspection", "Next job not staged"];
-  return sheet(1200, 860, "Five stops matter. The rest is machining.", `
+  return sheet(860, 860, "Five stops matter most", `
     ${mins.map((m, i) => rect(70 + i * pitch, base - m * unit, pitch * 0.62, m * unit, m > 30 ? HOT : INK, 3)).join("")}
-    ${line(70, base - 30 * unit, 1130, base - 30 * unit, INK, 2, 'stroke-dasharray="3 9"')}
-    ${text(1130, base - 30 * unit - 18, "30 minutes", { size: 34, anchor: "end" })}
+    ${line(70, base - 30 * unit, 790, base - 30 * unit, INK, 2, 'stroke-dasharray="3 9"')}
+    ${text(790, base - 30 * unit - 18, "30 minutes", { size: 34, anchor: "end" })}
     ${why.map((w, i) => {
       const [x, y] = [70 + i * pitch + pitch * 0.31, base - mins[i] * unit];
       const ly = 208 + i * 74;
       return `<path d="M${x} ${y - 8}V${ly - 12}H262" stroke="${SOFT}" stroke-width="2" fill="none"/>` + text(278, ly, w, { size: 38 });
     }).join("")}
-    ${line(70, base, 1130, base, INK, 2)}
-    ${text(70, 758, "Longest stop", { size: 32, fill: SOFT })}${text(1130, 758, "Tool changes, chip clearance", { size: 32, fill: SOFT, anchor: "end" })}
-    ${text(70, 822, "Example. Every stop on one CNC cell in a day, longest first.", { size: 32, fill: SOFT, weight: 400 })}`);
+    ${line(70, base, 790, base, INK, 2)}
+    ${text(70, 758, "Longest stop", { size: 32, fill: SOFT })}${text(790, 758, "Tool changes, chip clearance", { size: 32, fill: SOFT, anchor: "end" })}
+    ${text(70, 822, "Example. One CNC cell, one day, longest first.", { size: 32, fill: SOFT, weight: 400 })}`);
 }
 
 function whatCanWait() {
   const loads = [["Batch in soak", 250, 0], ["Finishing run under way", 200, 0], ["Order leaving tonight", 190, 0], ["Next furnace, still empty", 150, 1], ["Thin finishing rack", 90, 1], ["CNC start, due tomorrow", 80, 1]];
-  const k = 0.68;
-  let x = 520;
-  const limit = 520 + 690 * k;
+  const k = 0.638;
+  let x = 70;
+  const limit = 70 + 690 * k;
   const rows = loads.map(([name, w, waits], i) => {
-    const y = 196 + i * 88;
-    const at = waits ? limit + 24 + [0, 60, 100][i - 3] : x;
-    const out = `${text(70, y + 44, name, { size: 36 })}${waits ? rect(x, y, w * k, 64, "none", 8, `stroke="${SOFT}" stroke-width="2" stroke-dasharray="4 8"`) : ""}${rect(at, y, w * k, 64, waits ? HOT : INK, 8)}`;
+    const y = 206 + i * 94;
+    const at = waits ? limit + 24 + [0, 60, 120][i - 3] : x;
+    const out = `${text(70, y - 10, name, { size: 32 })}${waits ? rect(x, y, w * k, 38, "none", 8, `stroke="${SOFT}" stroke-width="2" stroke-dasharray="4 8"`) : ""}${rect(at, y, w * k, 38, waits ? HOT : INK, 8)}`;
     if (!waits) x += w * k;
     return out;
   }).join("");
-  return sheet(1200, 860, "When power is short, three starts can wait", `
-    ${rows}${line(limit, 186, limit, 716, INK, 3)}
-    ${text(limit + 18, 238, "Limit now", { size: 34 })}
-    ${text(70, 822, "Example afternoon. Black must run. Orange can start later.", { size: 32, fill: SOFT, weight: 400 })}`);
+  return sheet(860, 860, "Three starts can wait", `
+    ${rows}${line(limit, 160, limit, 730, INK, 3)}
+    ${text(limit + 18, 190, "Limit now", { size: 34 })}
+    ${text(70, 822, "Example. Black must run. Orange can wait.", { size: 32, fill: SOFT, weight: 400 })}`);
 }
 
 function trail() {
   const steps = [["The bill rose", "Seen in the monthly statement"], ["Demand peaked at 2 pm", "Four large starts in ten minutes"], ["The furnace was held hot", "Its batch was at inspection"], ["Inspection had one gauge", "The second was out for repair"]];
-  return sheet(1200, 860, "From the bill back to the cause", `
+  return sheet(860, 860, "From the bill back to the cause", `
     ${line(96, 214, 96, 214 + 3 * 146, INK, 4)}
     ${steps.map(([a, b], i) => {
       const y = 214 + i * 146, last = i === 3;
