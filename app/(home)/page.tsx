@@ -5,8 +5,8 @@ import { V2ClosingBand } from "@/components/v2/home/V2ClosingBand";
 import { V2FieldNotesBento } from "@/components/v2/home/V2FieldNotesBento";
 import { V2HomeFaq } from "@/components/v2/home/V2HomeFaq";
 import { V2HomeHero } from "@/components/v2/home/V2HomeHero";
-import { V2RecordsScatter } from "@/components/v2/home/V2RecordsScatter";
-import { V2TwinScene } from "@/components/v2/home/V2TwinScene";
+import { V2RecordsPrinter } from "@/components/v2/home/V2RecordsPrinter";
+import { V2PlanScene } from "@/components/v2/home/V2PlanScene";
 import { V2VerificationBand } from "@/components/v2/home/V2VerificationBand";
 import { V2WorldModelScroll } from "@/components/v2/home/V2WorldModelScroll";
 import { AskAiShowcase } from "@/components/v2/shared/AskAiShowcase";
@@ -37,9 +37,9 @@ export default function HomePage() {
         ]}
       />
       <V2HomeHero />
-      <V2RecordsScatter />
+      <V2RecordsPrinter />
       <V2WorldModelScroll />
-      <V2TwinScene />
+      <V2PlanScene />
       <V2AgentsScene />
       <V2VerificationBand />
       <AskAiShowcase surface="muted" />

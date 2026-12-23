@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { useRef } from "react";
 
-import { drawAgentMarks } from "@/components/v2/agents/agent-marks";
+import { drawAgentBlocks } from "@/components/v2/agents/agent-blocks";
 import { usePlantCanvas } from "@/components/v2/plant/usePlantCanvas";
+import { useScenePictures } from "@/components/v2/plant/useScenePictures";
 import { RevealHeading } from "@/components/v2/shared/RevealHeading";
 import { v2HomeContent } from "@/lib/content";
 import { clamp, sampleWindow, smootherstep } from "@/lib/motion/scroll-curve";
@@ -12,9 +13,9 @@ import { useTrack } from "@/lib/motion/useTrack";
 
 const AREAS = v2HomeContent.improvementAreas;
 
-/** What the marks stand for, and what the agent says once it has read them. */
+/** What the blocks stand for, and what the agent says once it has read them. */
 const READS = [
-  { title: "Heater readings, one shift", says: "Back inside the agreed band" },
+  { title: "Heater readings, one shift", says: "Back under the agreed limit" },
   { title: "Forty-eight parts from lot 3307", says: "Five held back before quench" },
   { title: "Four machines, one night of work", says: "Friday's order moved ahead" },
   { title: "Press bearing, vibration", says: "One band is growing. Fix it on Sunday" },
@@ -38,6 +39,7 @@ export function V2AgentsScene() {
   const nameRefs = useRef<(HTMLLIElement | null)[]>([]);
   const copyRefs = useRef<(HTMLParagraphElement | null)[]>([]);
   const readRefs = useRef<(HTMLDivElement | null)[]>([]);
+  useScenePictures(trackRef, "tray");
 
   const progress = useTrack(trackRef, (p) => {
     const { stage, local } = readStage(p);
@@ -60,7 +62,7 @@ export function V2AgentsScene() {
 
   usePlantCanvas(canvasRef, (ctx, w, h, seconds) => {
     const { stage, local } = readStage(progress.current);
-    drawAgentMarks(ctx, w, h, stage, local, seconds);
+    drawAgentBlocks(ctx, w, h, stage, local, seconds);
   });
 
   return (
@@ -113,7 +115,7 @@ export function V2AgentsScene() {
           </div>
           <div className="relative flex min-h-0 flex-col rounded-[24px] border border-black/[0.08] bg-white p-5 shadow-[0_30px_70px_-34px_rgba(11,14,17,0.28)] md:p-8 lg:my-auto lg:h-[min(100%,40rem)]">
             <div className="relative min-h-0 flex-1">
-              <canvas ref={canvasRef} className="absolute inset-x-0 bottom-9 top-9 h-[calc(100%-4.5rem)] w-full md:bottom-14 md:top-12 md:h-[calc(100%-6.5rem)]" role="img" aria-label="Marks that rearrange into what each agent watches" />
+              <canvas ref={canvasRef} className="absolute inset-x-0 bottom-9 top-9 h-[calc(100%-4.5rem)] w-full md:bottom-14 md:top-12 md:h-[calc(100%-6.5rem)]" role="img" aria-label="Blocks on a bench that rearrange into what each agent watches" />
               {READS.map((r, i) => (
                 <div
                   key={r.title}
@@ -123,10 +125,7 @@ export function V2AgentsScene() {
                   style={{ opacity: i === 0 ? 1 : 0, ["--says" as string]: 0 }}
                   className="pointer-events-none absolute inset-0 flex flex-col justify-between font-display font-medium tracking-[-0.015em]"
                 >
-                  <p className="flex justify-between gap-4 text-[0.92rem] text-on-surface md:text-[1.15rem]">
-                    <span>{r.title}</span>
-                    <span className="whitespace-nowrap font-normal text-on-surface-variant">Example data</span>
-                  </p>
+                  <p className="text-[0.98rem] text-on-surface md:text-[1.2rem]">{r.title}</p>
                   <p className="text-[1rem] text-primary opacity-[var(--says)] md:text-[1.5rem] md:tracking-[-0.025em]">{r.says}</p>
                 </div>
               ))}
