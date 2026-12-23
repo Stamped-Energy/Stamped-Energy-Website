@@ -1,9 +1,13 @@
-/** Paths that must never be indexed or used for training snapshots. */
-export const CRAWLER_DISALLOW = ["/blog/admin", "/api/", "/_next/"] as const;
+/**
+ * Paths that must never be indexed or used for training snapshots.
+ * `/_next/static/` and `/_next/image` stay crawlable so engines can render pages
+ * and index Next-optimized images. Only the Pages Router data prefix is blocked.
+ */
+export const CRAWLER_DISALLOW = ["/blog/admin", "/api/", "/_next/data/"] as const;
 
 /**
  * Search engines and AI answer/training crawlers explicitly welcomed.
- * Each gets full public content access; only admin/API/build paths are blocked.
+ * Each gets full public content access; only admin/API/Next data paths are blocked.
  *
  * @see https://developers.google.com/search/docs/crawling-indexing/robots/robots_txt
  */
