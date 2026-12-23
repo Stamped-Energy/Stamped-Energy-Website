@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 
+import { isSitePreview } from "@/lib/config/site-preview";
+import { siteConfig } from "@/lib/content/site";
 import { sendContactNotification } from "@/lib/contact/notify";
 import { createContactSubmission } from "@/lib/contact/submissions";
 import { validateContactSubmission } from "@/lib/contact/validate";
@@ -17,6 +19,11 @@ export async function POST(request: Request) {
 
   if (!validation.ok) {
     return NextResponse.json({ error: validation.error }, { status: 400 });
+  }
+
+  // A preview copy has no database or mail behind it, so it says so and keeps nothing.
+  if (isSitePreview()) {
+    return NextResponse.json({ error: `This is a preview of the site, so the form does not send. Please write to ${siteConfig.contactEmail}.` }, { status: 503 });
   }
 
   try {
