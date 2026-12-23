@@ -147,7 +147,7 @@ export const v2HomeContent = {
       },
     ],
     sampleCheck:
-      "Furnace 2 heat-up may start 45 minutes later on the next charge. Modelled load stays inside the temperature envelope your team approved last month.",
+      "Example: hold heater H1 cooler whenever the press stops. On the model, the next lot stays inside the temperature band your team already approved.",
   },
   fieldNotes: {
     index: "FIELD NOTES",

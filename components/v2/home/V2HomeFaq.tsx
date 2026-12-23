@@ -9,11 +9,11 @@ export function V2HomeFaq() {
       data-nav-theme="light"
       className="scroll-mt-24 bg-white py-24 md:py-32"
     >
-      <div className="mx-auto max-w-[920px] px-5 sm:px-6 lg:px-10">
-        <RevealHeading className="text-balance font-display text-[clamp(2rem,3.4vw,3rem)] font-medium tracking-[-0.03em] text-on-surface">
+      <div className="mx-auto grid max-w-[1400px] gap-12 px-5 sm:px-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16 lg:px-10">
+        <RevealHeading className="h-fit max-w-[10ch] font-display text-[clamp(2.2rem,4.6vw,4.1rem)] font-medium leading-[1.01] tracking-[-0.038em] text-on-surface lg:sticky lg:top-32">
           {faq.title}
         </RevealHeading>
-        <ul className="mt-12 divide-y divide-outline-variant border-y border-outline-variant">
+        <ul className="divide-y divide-outline-variant border-y border-outline-variant">
           {faq.items.map((item) => (
             <li key={item.id}>
               <details className="group py-6">

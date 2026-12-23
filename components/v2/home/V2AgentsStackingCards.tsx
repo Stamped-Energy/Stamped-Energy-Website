@@ -358,7 +358,7 @@ export function V2AgentsStackingCards() {
     <section id="agents" data-nav-theme="light" className="scroll-mt-20 bg-white pb-20 pt-24 md:pb-24 md:pt-28 lg:pb-28 lg:pt-32">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-          <RevealHeading className="max-w-3xl text-balance font-display text-[clamp(2.15rem,4vw,3.5rem)] font-medium leading-[1.05] tracking-[-0.034em] text-on-surface">
+          <RevealHeading className="max-w-[14ch] font-display text-[clamp(2.2rem,4.6vw,4.1rem)] font-medium leading-[1.01] tracking-[-0.038em] text-on-surface">
             Specialised agents across the whole plant.
           </RevealHeading>
           <Link
