@@ -52,7 +52,7 @@ export function useTrack(
       set(st.progress);
       return () => st.kill();
     },
-    { scope: trackRef, dependencies: [isReady, prefersReducedMotion, restAt, restSteps, scrub, start, end] },
+    { scope: trackRef, dependencies: [isReady, prefersReducedMotion, restAt, restSteps, scrub, start, end], revertOnUpdate: true },
   );
 
   return progress;

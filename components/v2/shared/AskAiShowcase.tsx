@@ -164,7 +164,7 @@ export function AskAiShowcase({
       setScrollP(clamp(st.progress));
       return () => st.kill();
     },
-    { scope: trackRef, dependencies: [isReady, prefersReducedMotion] },
+    { scope: trackRef, dependencies: [isReady, prefersReducedMotion], revertOnUpdate: true },
   );
 
   // Split 0..1 cleanly into 3 equal scenario slices

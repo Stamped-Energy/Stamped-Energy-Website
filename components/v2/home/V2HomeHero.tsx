@@ -25,9 +25,15 @@ export function V2HomeHero() {
     if (!v) return;
     if (prefersReducedMotion) {
       v.pause();
-    } else {
-      v.play().catch(() => undefined);
+      return;
     }
+    // The film plays only while it can be seen.
+    const seen = new IntersectionObserver((entries) => {
+      if (entries[entries.length - 1].isIntersecting) v.play().catch(() => undefined);
+      else v.pause();
+    });
+    seen.observe(v);
+    return () => seen.disconnect();
   }, [prefersReducedMotion]);
 
   // Continuous Forgis-style hero contraction into a rounded dark frame on scroll.
@@ -136,7 +142,6 @@ export function V2HomeHero() {
               loop
               playsInline
               preload="metadata"
-              poster={hero.poster}
               aria-hidden="true"
               className="absolute inset-0 h-full w-full object-cover object-center"
             >

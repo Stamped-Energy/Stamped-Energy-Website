@@ -68,7 +68,9 @@ export function ContactForm() {
       setStatus("error");
       setErrorMessage(validation.error);
       if (validation.field) {
-        setFieldErrors({ [validation.field === "billSize" ? "note" : validation.field]: validation.error });
+        const field = validation.field === "billSize" ? "note" : validation.field;
+        setFieldErrors({ [field]: validation.error });
+        document.getElementById(field)?.focus();
       }
       return;
     }
@@ -132,7 +134,7 @@ export function ContactForm() {
                 className={cn(inputClassName, error && "border-error")}
               />
               {error ? (
-                <p id={`${field.id}-error`} className="mt-2 text-[0.9rem] font-medium text-error">
+                <p id={`${field.id}-error`} role="alert" className="mt-2 text-[0.9rem] font-medium text-error">
                   {error}
                 </p>
               ) : null}

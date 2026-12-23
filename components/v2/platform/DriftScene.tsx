@@ -84,9 +84,12 @@ export function DriftScene() {
     ctx.setLineDash([]);
 
     // One strand for each billet in the lot.
-    const strands = (from: number, to: number) => {
-      const steps = Math.max(2, Math.round((to - from) * 90));
+    const reach = Math.max(...Array.from({ length: 41 }, (_, i) => spread((i / 40) * head)));
+    const strands = (from: number, to: number, outside = false) => {
+      const steps = Math.max(2, Math.round((to - from) * 64));
       STRANDS.forEach((q) => {
+        // A strand that cannot reach the limit needs no orange pass.
+        if (outside && (Math.abs(q.lane) * 0.68 + 0.32) * reach < LIMIT) return;
         ctx.beginPath();
         for (let i = 0; i <= steps; i += 1) {
           const x = lerp(from, to, i / steps);
@@ -118,7 +121,7 @@ export function DriftScene() {
         ctx.clip();
         ctx.strokeStyle = "#F75440";
         ctx.lineWidth = wide ? 1.7 : 1.3;
-        strands(0, head);
+        strands(0, head, true);
         ctx.restore();
       }
       ctx.restore();

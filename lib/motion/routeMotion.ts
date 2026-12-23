@@ -31,5 +31,12 @@ export function resetRouteMotion(lenis: Lenis | null): void {
   requestAnimationFrame(() => {
     ScrollTrigger.refresh(true);
     lenis?.resize();
+
+    // A link to a section (/solutions#planning) lands there once the new page has its full height.
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    const target = id ? document.getElementById(id) : null;
+    if (!target) return;
+    target.scrollIntoView({ behavior: "instant", block: "start" });
+    lenis?.scrollTo(window.scrollY, { immediate: true, force: true });
   });
 }

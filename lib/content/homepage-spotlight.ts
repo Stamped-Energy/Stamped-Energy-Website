@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/blog/db";
+import { localPost } from "@/lib/blog/local-posts";
 import { resourcesContent } from "@/lib/content/resources";
 import type { ResourceCard } from "@/lib/content/types";
 import { normalizeCoverImageSrc } from "@/lib/media/image-src";
@@ -181,6 +182,8 @@ export async function getHomepageResourceContent(): Promise<{
     };
   } catch (error) {
     console.error("[getHomepageResourceContent]", error);
-    return { content: resourcesContent, databaseError: true };
+    // Without the database, offer only the notes that can be opened.
+    const items = resourcesContent.items.filter((item) => localPost(item.href.replace("/blog/", "")));
+    return { content: { ...resourcesContent, items }, databaseError: true };
   }
 }

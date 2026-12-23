@@ -256,7 +256,7 @@ export function PlatformPlantStage() {
                   ))}
                 </dl>
                 <p className="mt-3 max-w-[46ch] text-[0.98rem] leading-[1.6] text-on-surface-variant md:mt-4 md:leading-7">
-                  <span className="font-medium text-primary">Example.</span> {stop.example}
+                  <span className="font-medium text-on-surface">Example.</span> {stop.example}
                 </p>
                 <Link
                   href={`/solutions#${stop.id}`}

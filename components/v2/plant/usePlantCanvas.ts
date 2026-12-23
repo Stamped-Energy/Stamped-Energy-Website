@@ -47,27 +47,34 @@ export function usePlantCanvas(
       frame = requestAnimationFrame(tick);
     };
 
-    const observer = new IntersectionObserver(([entry]) => {
+    // Wait for the next frame, so a still picture uses the scroll position the scene has just worked out.
+    const repaint = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(paint);
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      const entry = entries[entries.length - 1];
       cancelAnimationFrame(frame);
       last = 0;
       if (!entry.isIntersecting) return;
-      if (still) paint();
+      if (still) repaint();
       else frame = requestAnimationFrame(tick);
     });
     observer.observe(canvas);
     const resize = new ResizeObserver(paint);
     resize.observe(canvas);
     if (still) {
-      window.addEventListener("scroll", paint, { passive: true });
-      window.addEventListener("plant-sprite", paint);
+      window.addEventListener("scroll", repaint, { passive: true });
+      window.addEventListener("plant-sprite", repaint);
     }
 
     return () => {
       cancelAnimationFrame(frame);
       observer.disconnect();
       resize.disconnect();
-      window.removeEventListener("scroll", paint);
-      window.removeEventListener("plant-sprite", paint);
+      window.removeEventListener("scroll", repaint);
+      window.removeEventListener("plant-sprite", repaint);
     };
   }, [canvasRef]);
 }

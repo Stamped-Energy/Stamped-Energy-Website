@@ -57,7 +57,7 @@ export function BlogPostCard({ post, className, dataAttr, large = false }: BlogP
         <p className={cn("mt-2.5 flex-1 text-[0.9rem] leading-6 text-on-surface-variant line-clamp-3", large && "lg:mt-5 lg:flex-none lg:text-[1.05rem] lg:leading-7")}>
           {post.excerpt}
         </p>
-        <span className="mt-5 inline-flex items-center gap-1.5 font-display text-[0.86rem] font-medium text-primary">
+        <span className="mt-5 inline-flex items-center gap-1.5 font-display text-[0.95rem] font-medium text-on-surface transition-colors group-hover:text-primary">
           Read note <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
         </span>
       </div>

@@ -150,7 +150,7 @@ export function V2PlanScene() {
                   return (
                     <div key={c.name} className="relative border-t border-outline-variant pt-2.5 md:pt-4">
                       <span className={`absolute -top-px left-0 h-0.5 w-full origin-left ${best ? "bg-primary" : "bg-on-surface"}`} style={{ transform: `scaleX(var(--c${n}, 0))` }} aria-hidden />
-                      <div className="flex items-baseline justify-between gap-4 md:block" style={{ opacity: `calc(0.62 + var(--c${n}, 0) * 0.38${best ? "" : " - var(--pick, 0) * 0.14"})` }}>
+                      <div className="flex items-baseline justify-between gap-4 md:block" style={{ opacity: `calc(0.62 + var(--c${n}, 0) * 0.38${best ? "" : " - var(--pick, 0) * 0.02"})` }}>
                         <p className="font-display text-[0.98rem] font-medium leading-tight tracking-[-0.018em] text-on-surface md:text-[1.2rem]">{c.name}</p>
                         <p className="shrink-0 text-right text-[0.9rem] leading-tight text-on-surface-variant md:mt-1.5 md:text-left md:text-[1rem]">{c.says}</p>
                       </div>

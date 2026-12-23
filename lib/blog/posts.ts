@@ -119,6 +119,12 @@ function mapListItem(post: BlogPost & { author: { name: string } }): BlogPostLis
   return rest;
 }
 
+/**
+ * The bundled notes stand in only where there is no database, or while the site is being built.
+ * On a running site a failed query is thrown, so the last good page stays up instead of a shorter copy or a 404.
+ */
+const mayUseLocalPosts = () => !process.env.DATABASE_URL || process.env.NEXT_PHASE === "phase-production-build";
+
 export async function listPublishedPosts(options?: {
   page?: number;
   limit?: number;
@@ -164,6 +170,7 @@ export async function listPublishedPosts(options?: {
       prisma.blogPost.count({ where }),
     ]);
   } catch (error) {
+    if (!mayUseLocalPosts()) throw error;
     console.error("[listPublishedPosts]", error);
     const all = listLocalPosts(options);
     const posts = all.slice(skip, skip + limit);
@@ -213,6 +220,7 @@ export async function getPublishedPostBySlug(slug: string): Promise<BlogPostDTO 
 
     return post ? mapPost(post) : null;
   } catch (error) {
+    if (!mayUseLocalPosts()) throw error;
     console.error("[getPublishedPostBySlug]", error);
     return localPost(slug);
   }

@@ -88,7 +88,7 @@ export function V2AgentsScene() {
                   >
                     <Link
                       href={area.href}
-                      className="block w-fit font-display text-[clamp(2.3rem,6.4vw,6rem)] font-medium leading-[1.02] tracking-[-0.045em] text-on-surface opacity-[calc(0.16+var(--on)*0.84)] hover:text-primary"
+                      className="block w-fit font-display text-[clamp(2.3rem,6.4vw,6rem)] font-medium leading-[1.02] tracking-[-0.045em] text-on-surface opacity-[calc(0.46+var(--on)*0.54)] hover:text-primary focus-visible:opacity-100"
                     >
                       {area.title}
                     </Link>

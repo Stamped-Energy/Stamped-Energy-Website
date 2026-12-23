@@ -83,6 +83,9 @@ const along = (path: readonly Spot[], k: number): Spot => {
   return [lerp(path[i][0], path[i + 1][0], v - i), lerp(path[i][1], path[i + 1][1], v - i)];
 };
 
+/** The map at the current size, as drawn paper. */
+let prints: { key: string; faint?: HTMLCanvasElement; strong?: HTMLCanvasElement } | null = null;
+
 export const drawSettings: Draw = (ctx, w, h, f, font) => {
   const wide = w >= 720;
   const { type, rule, chip } = brush(ctx, font);
@@ -101,7 +104,7 @@ export const drawSettings: Draw = (ctx, w, h, f, font) => {
   ctx.arc(from.x, from.y, Math.max(1, step(f, -0.08, 0.2) * w * 0.86), 0, Math.PI * 2);
   ctx.clip();
   const [a, b] = [at([LIMITS.x0, LIMITS.y1]), at([LIMITS.x1, LIMITS.y0])];
-  const paint = (strong: boolean) => {
+  const strokes = (ctx: CanvasRenderingContext2D, strong: boolean) => {
     for (const { level, pts } of contours()) {
       ctx.beginPath();
       for (let i = 0; i < pts.length; i += 4) {
@@ -113,6 +116,26 @@ export const drawSettings: Draw = (ctx, w, h, f, font) => {
       ctx.lineWidth = main ? 1.7 : 0.9;
       ctx.stroke();
     }
+  };
+  // The hill never changes, so each version of the map is drawn once and then copied.
+  const paint = (strong: boolean) => {
+    if (typeof document === "undefined") return strokes(ctx, strong);
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const key = `${w}x${H}@${dpr}`;
+    if (prints?.key !== key) prints = { key };
+    const slot = strong ? "strong" : "faint";
+    const sheet = (prints[slot] ??= (() => {
+      const c = document.createElement("canvas");
+      c.width = Math.ceil(w * dpr);
+      c.height = Math.ceil(H * dpr);
+      const own = c.getContext("2d");
+      if (own) {
+        own.scale(dpr, dpr);
+        strokes(own, strong);
+      }
+      return c;
+    })());
+    ctx.drawImage(sheet, 0, 0, sheet.width / dpr, sheet.height / dpr);
   };
   paint(false);
   ctx.save();

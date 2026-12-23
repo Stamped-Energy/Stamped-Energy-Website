@@ -13,7 +13,6 @@ export default function HomeLayout({ children }: { children: ReactNode }) {
       <link rel="alternate" hrefLang="en-IN" href={HOME_CANONICAL_URL} />
       <link rel="alternate" hrefLang="x-default" href={HOME_CANONICAL_URL} />
       <meta property="og:url" content={HOME_CANONICAL_URL} />
-      <link rel="preload" as="image" href="/hero-plant-flow/plant.png" />
       {children}
     </>
   );
