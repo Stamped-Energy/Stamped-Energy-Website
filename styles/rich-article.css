@@ -356,3 +356,76 @@
   height: 0;
   pointer-events: none;
 }
+
+/* Published note: one reading column, with pictures wider than the words. */
+.blog-article-prose.rich-article-reading .rich-article {
+  --rich-heading: #0b0e11;
+  --rich-muted: #334155;
+  --measure: 44rem;
+  max-width: 60rem;
+  font-size: clamp(1.0625rem, 0.2vw + 1rem, 1.1875rem);
+  line-height: 1.75;
+}
+
+.blog-article-prose .rich-article > :not(img, .rich-video, .rich-table, .mermaid-diagram) {
+  max-width: var(--measure);
+}
+
+.blog-article-prose .rich-article > p:first-of-type {
+  color: var(--rich-heading);
+  font-size: 1.18em;
+  line-height: 1.6;
+}
+
+.blog-article-prose.rich-article-reading .rich-article h2 {
+  max-width: 22ch;
+  margin-top: 2.4em;
+  margin-bottom: 0.65em;
+  font-size: clamp(1.7rem, 2.9vw, 2.6rem);
+  font-weight: 500;
+  letter-spacing: -0.034em;
+  line-height: 1.08;
+  scroll-margin-top: 7rem;
+  text-wrap: balance;
+}
+
+.blog-article-prose.rich-article-reading .rich-article h2:first-child {
+  margin-top: 0;
+}
+
+.blog-article-prose.rich-article-reading .rich-article h3 {
+  max-width: 34ch;
+  margin-top: 2.2em;
+  margin-bottom: 0.5em;
+  font-size: clamp(1.2rem, 1.5vw, 1.45rem);
+  font-weight: 500;
+  letter-spacing: -0.022em;
+  line-height: 1.25;
+}
+
+.blog-article-prose .rich-article strong {
+  font-weight: 600;
+}
+
+.blog-article-prose.rich-article-reading .rich-article img.rich-image {
+  width: 100%;
+  max-width: 100%;
+  margin: 2.6em 0;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+}
+
+.blog-article-prose.rich-article-reading .rich-article blockquote {
+  border-left: 0;
+  padding: 0;
+  font-family: var(--font-family-display, inherit);
+  font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: -0.028em;
+  line-height: 1.2;
+}
+
+.blog-article-prose.rich-article-reading .rich-article > p {
+  margin: 0 0 1.25em;
+}

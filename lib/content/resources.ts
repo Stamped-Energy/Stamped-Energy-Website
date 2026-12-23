@@ -13,6 +13,18 @@ export const resourcesContent = {
     "Field notes and write-ups from Indian plant floors, on process, quality, planning, maintenance and energy.",
   items: [
     {
+      id: "precision-floor-blog",
+      type: "blog",
+      title: "Where Energy Efficiency Breaks Down on a Precision Manufacturing Floor",
+      description:
+        "Load timing, furnace use, handoffs and machine states, seen on one precision plant in Faridabad.",
+      href: "/blog/faridabad-precision-plant-floor-lessons",
+      tag: "Blog",
+      imageSrc: "/images/stock/kw-volt-amp-meters.jpg",
+      imageAlt: "Kilowatt, volt and ampere dials on an old switchboard",
+      readMoreLabel: "Read the note →",
+    },
+    {
       id: "die-cast-blog",
       type: "blog",
       title: "Why shift-start kills die casting margins",

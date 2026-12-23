@@ -11,9 +11,17 @@
 ## India Today feature picture
 - **File:** `public/brand/v2/press-steel-hall.jpg`, one frame of Pexels clip 6997592 (Pexels License). It is not a picture from the article.
 
+## About story pictures
+- **Files:** `public/brand/v2/story-hot-bar.jpg`, one frame of Pexels clip 32399835, and `public/brand/v2/story-line.jpg`, one frame of Pexels clip 32386533 (Pexels License).
+- **Usage note:** Atmosphere only. Never presented as a Stamped customer's plant.
+
+## Footer drawing
+- **Files:** `public/brand/v2/footer-works-{1200,2400}.webp`, cropped from `public/brand/v2/footer-engraving-plant.png`.
+
 ## Machine drawings
 - **Files:** `public/brand/v2/plant/{home,platform,agents}/*.webp`
 - **Source:** our own machine figures in `design-library/machines/anatomy/`, rendered by `web-sprites/render.mjs`.
+- **Scenes:** `public/brand/v2/scenes/*`, built with the same kit in `web-scenes/`, rendered by `web-scenes/render.mjs`.
 
 ## Vector Brand Mark
 - **File:** `public/brand/v2/stamped-mark.svg`

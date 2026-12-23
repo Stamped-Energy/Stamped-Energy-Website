@@ -2,6 +2,7 @@ import type { BlogPost, ContentFormat, PostStatus, Prisma } from "@prisma/client
 
 import { getCategoryLabel } from "@/lib/blog/constants";
 import { prisma } from "@/lib/blog/db";
+import { listLocalPosts, localPost } from "@/lib/blog/local-posts";
 import {
   assertHomepageSpotlightAvailable,
   getNextHomepageOrder,
@@ -150,16 +151,28 @@ export async function listPublishedPosts(options?: {
     ];
   }
 
-  const [posts, total] = await Promise.all([
-    prisma.blogPost.findMany({
-      where,
-      include: { author: { select: { name: true } } },
-      orderBy: { publishedAt: "desc" },
-      skip,
-      take: limit,
-    }),
-    prisma.blogPost.count({ where }),
-  ]);
+  let found;
+  try {
+    found = await Promise.all([
+      prisma.blogPost.findMany({
+        where,
+        include: { author: { select: { name: true } } },
+        orderBy: { publishedAt: "desc" },
+        skip,
+        take: limit,
+      }),
+      prisma.blogPost.count({ where }),
+    ]);
+  } catch (error) {
+    console.error("[listPublishedPosts]", error);
+    const all = listLocalPosts(options);
+    const posts = all.slice(skip, skip + limit);
+    return {
+      posts,
+      pagination: { page, limit, total: all.length, totalPages: Math.ceil(all.length / limit), hasMore: skip + posts.length < all.length },
+    };
+  }
+  const [posts, total] = found;
 
   return {
     posts: posts.map(mapListItem),
@@ -201,7 +214,7 @@ export async function getPublishedPostBySlug(slug: string): Promise<BlogPostDTO 
     return post ? mapPost(post) : null;
   } catch (error) {
     console.error("[getPublishedPostBySlug]", error);
-    return null;
+    return localPost(slug);
   }
 }
 

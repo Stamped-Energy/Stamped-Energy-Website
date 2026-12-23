@@ -10,6 +10,7 @@ import {
   richDocToHtml,
   type ContentFormat,
 } from "@/lib/rich-content/document";
+import { withHeadingIds } from "@/lib/rich-content/headings";
 
 type RichArticleBodyProps = {
   contentFormat?: ContentFormat;
@@ -84,7 +85,7 @@ export function RichArticleBody({
       content,
     });
     // The page title is the only h1; body headings start at h2.
-    return richDocToHtml(doc).replace(/<(\/?)h1(?=[\s>])/g, "<$1h2");
+    return withHeadingIds(richDocToHtml(doc).replace(/<(\/?)h1(?=[\s>])/g, "<$1h2")).html;
   }, [contentFormat, bodyJson, content]);
 
   useEffect(() => {

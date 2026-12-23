@@ -897,3 +897,22 @@ Architecture and workflow decisions for this project.
 **Changes ADR-052:** Maintenance is described in the present tense, because "being built next" beside a downtime figure contradicted itself. The old plant engine is retired.
 
 **Navbar:** It shrinks to the mark on scroll again, including after a link is clicked, and on phones, where a tap opens it.
+
+## ADR-054: The isometric style is one element among several (24 Dec 2026)
+
+**Context:** The owner found the machine drawings used in too many places, the section under the hero too plain beside them, a PLC with cables wrong for the plug-in section, and random lines in the footer. They then asked for the isometric style not to become the whole identity.
+
+**Decision:** Machines and other isometric drawings appear only where a physical plant is the subject: the Home records scene (a printer builds a model plant from six records) and world model, the Platform plant, and the Agents hero. Everything else uses an element that suits its idea:
+- Plant decisions: a week plan with a lane for each stage.
+- Agents: forty-eight marks read against their own scales. No "Example data" label, by the owner's choice.
+- Limits: thirty lines through four limits, ending at a signed change slip.
+- Results: a hundred strokes per figure, the approved share dropping away or added.
+- Plug-in: six records on six clocks sliding until 11:40 lines up.
+- About story: three full-screen photographs.
+- Footer: the plant engraving, cropped above the pipe rack.
+
+**Platform plant:** The boiler and kiln stand behind a pipe rack; the pump, heat exchanger and cooling tower stand in front as one water circuit. The control cabinet and the moving dots are gone. Heat moves as lit stretches of pipe.
+
+**Articles:** `lib/blog/local-posts.ts` holds a copy of the latest published note. It is served only when the database cannot be reached, and edits belong in the database.
+
+**Changes ADR-053:** The control cabinet, the machines beside the figures and the forging press in the limits scene are removed.

@@ -1,62 +1,29 @@
-"use client";
+import Link from "next/link";
 
-import { useRef } from "react";
-
-import { BlogPostCard } from "@/components/blog/BlogPostCard";
-import { useMotion } from "@/components/motion/MotionProvider";
-import { Container } from "@/components/ui/Container";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { RevealHeading } from "@/components/v2/shared/RevealHeading";
 import type { BlogPostListItem } from "@/lib/blog/posts";
-import { scrollTriggerDefaults } from "@/lib/motion/config";
-import { gsap, useGSAP } from "@/lib/motion/gsap";
+import { formatBlogDate } from "@/lib/blog/utils";
 
-type BlogRelatedArticlesProps = {
-  posts: BlogPostListItem[];
-};
-
-export function BlogRelatedArticles({ posts }: BlogRelatedArticlesProps) {
-  const sectionRef = useRef<HTMLElement>(null);
-  const { isReady, prefersReducedMotion } = useMotion();
-
-  useGSAP(
-    () => {
-      if (!isReady || prefersReducedMotion || posts.length === 0) {
-        return;
-      }
-
-      gsap.from("[data-blog-related]", {
-        autoAlpha: 0,
-        y: 24,
-        duration: 0.55,
-        stagger: 0.1,
-        ease: "power2.out",
-        scrollTrigger: { trigger: sectionRef.current, ...scrollTriggerDefaults },
-      });
-    },
-    { scope: sectionRef, dependencies: [isReady, prefersReducedMotion, posts.length] },
-  );
-
-  if (posts.length === 0) {
-    return null;
-  }
-
+/** What to read next, as a plain list of titles. */
+export function BlogRelatedArticles({ posts }: { posts: BlogPostListItem[] }) {
+  if (posts.length === 0) return null;
   return (
-    <section ref={sectionRef} className="border-t border-outline-variant/40 bg-surface-low py-8 md:section-y">
-      <Container>
-        <SectionHeading
-          eyebrow="Keep reading"
-          title="Related articles"
-          description="More perspectives from the same topic area."
-          align="center"
-          className="mx-auto max-w-2xl"
-        />
-
-        <div className="mx-auto mt-6 grid max-w-6xl gap-4 sm:gap-5 md:mt-12 lg:grid-cols-3">
+    <section data-nav-theme="light" className="bg-[#F6F6F7] py-20 md:py-28">
+      <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
+        <RevealHeading className="font-display text-[clamp(2rem,4.2vw,3.8rem)] font-medium leading-[1.02] tracking-[-0.038em] text-on-surface">Read next</RevealHeading>
+        <ul className="mt-10 border-b border-black/[0.12] md:mt-14">
           {posts.map((post) => (
-            <BlogPostCard key={post.id} post={post} dataAttr="data-blog-related" />
+            <li key={post.id} className="border-t border-black/[0.12]">
+              <Link href={`/blog/${post.slug}`} className="group grid gap-2 py-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-baseline md:gap-10 md:py-8">
+                <span className="max-w-[34ch] font-display text-[1.35rem] font-medium leading-[1.15] tracking-[-0.026em] text-on-surface transition-colors group-hover:text-primary md:text-[1.9rem]">
+                  {post.title}
+                </span>
+                <span className="text-[1rem] text-on-surface-variant">{formatBlogDate(post.publishedAt)}</span>
+              </Link>
+            </li>
           ))}
-        </div>
-      </Container>
+        </ul>
+      </div>
     </section>
   );
 }

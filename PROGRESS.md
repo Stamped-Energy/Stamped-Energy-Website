@@ -1,17 +1,8 @@
 # Progress
 
-## 23 Dec 2026: purpose-made scenes (in progress)
-
-Done on Home: records printer, planning board, agents' bench, limits bench with stamp, results bars. Pictures come from `design-library/machines/anatomy/web-scenes/`, drawn by `lib/plant/scene.ts`.
-
-Left, with pictures already rendered but not wired in:
-- Platform hero: pipe rack (`pipework`), sensible order of machines, no control cabinet, no moving dots.
-- "It plugs into what you already run": alignment jig (`jig`) in place of the cabinet and cables.
-- Footer: works skyline (`skyline`) in place of the striped engraving.
-
-Left, not started: moving dots in the Home world model, About story, latest article (`faridabad-precision-plant-floor-lessons`) and article page design, ADR-054, media notes, full page checks.
-
 ## Current Phase
+
+**Element mix pass (ADR-054)** on branch `feat/editorial-polish-pass`: the isometric machines are kept to the Home records and world model scenes, the Platform plant and the Agents hero. Decisions, agents, limits and results on Home are flat data graphics, the plug-in section lines up six real records, the About story is told in photographs, the footer drawing is clean, and the article page has a new layout with the latest note bundled for previews without a database. No pull request yet, waiting for the owner's review.
 
 **Plant model pass (ADR-052)** on branch `feat/editorial-polish-pass`: records now draw a plant model, a simulation scene tries three decisions on it, the Platform, Agents, Industries, About and survey pages are rebuilt, and the site is down to seven main pages. No pull request yet, waiting for the owner's review.
 

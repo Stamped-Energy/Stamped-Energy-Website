@@ -267,7 +267,7 @@ Generated from `Stamped-Energy/stamped-external` `design/brand-moodboard/REFEREN
 
 - **Used:** short heroes and few pages, as on Forgis and similar company sites; one drawn object that returns across the site; very large type with plain ruled lists.
 - **Made our own:** the forge line, the morphing agent marks, the limits drawing and the drift line are all canvas code.
-- **Footer:** the plant drawing is re-cut as a line engraving by `scripts/engrave-footer.cjs`.
+- **Footer:** the plant drawing was re-cut as a line engraving. Replaced in ADR-054 by the original drawing.
 - **Left out:** exploded machine views, industry pages, icon cards and claimed savings.
 
 ## 23 Dec 2026: Anatomy pass (ADR-053)
@@ -276,3 +276,9 @@ Generated from `Stamped-Energy/stamped-external` `design/brand-moodboard/REFEREN
 - **Made our own:** all machines come from our anatomy figures. Each page has its own plant.
 - **Footage:** Pexels, listed in `docs/media-licenses.md`.
 - **Left out:** count-up numbers, customer names, and any figure that is not already approved.
+
+## 24 Dec 2026: Element mix pass (ADR-054)
+
+- **Used:** one graphic idea per section, chosen for the idea: a plan, a scale, a signed slip, a strip chart, a photograph. Isometric drawing only where the plant itself is the subject.
+- **Made our own:** the model printer and pipe rack are built with the anatomy kit (MIT) in `design-library/machines/anatomy/web-scenes/`. The flat graphics are drawn in code.
+- **Left out:** PLC and cable pictures, moving dots, machines beside figures.
