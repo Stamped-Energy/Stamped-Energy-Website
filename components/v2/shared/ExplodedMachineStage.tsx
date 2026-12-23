@@ -298,7 +298,7 @@ export function ExplodedMachineStage({
           surface === "muted" ? "bg-[#F6F6F8]" : "bg-white",
         )}
       >
-        <div className="sticky top-0 flex min-h-[100svh] flex-col justify-center overflow-hidden pb-6 pt-20 md:pb-8 md:pt-24">
+        <div className="sticky top-0 flex min-h-[100svh] flex-col justify-center overflow-hidden pb-6 pt-20 md:pb-8 md:pt-28">
           <div className="mx-auto w-full max-w-[1400px] px-5 sm:px-6 lg:px-10">
             <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] lg:items-end lg:gap-12">
               <h2 className="text-balance font-display text-[clamp(1.85rem,3.4vw,3rem)] font-medium leading-[1.05] tracking-[-0.032em] text-on-surface">

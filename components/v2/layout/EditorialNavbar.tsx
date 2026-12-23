@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import { useMotion } from "@/components/motion/MotionProvider";
 import { useEditorialNavTheme } from "@/components/v2/layout/useEditorialNavTheme";
@@ -11,7 +11,7 @@ import { gsap } from "@/lib/motion/gsap";
 import { cn } from "@/lib/utils";
 
 /** Vector pinwheel mark matching public/brand/v2/stamped-mark.svg for razor-sharp rotation at any DPR. */
-export function StampedMarkSvg({ size = 22, className }: { size?: number; className?: string }) {
+export function StampedMarkSvg({ size = 28, className }: { size?: number; className?: string }) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -57,7 +57,7 @@ function NavTextLink({
       tabIndex={tabIndex}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "whitespace-nowrap rounded-full px-3 py-1.5 font-display text-[0.84rem] font-medium tracking-[-0.01em] transition-colors duration-200",
+        "whitespace-nowrap rounded-full px-3 py-1.5 font-display text-[0.86rem] font-medium tracking-[-0.01em] transition-colors duration-200",
         isLightGlass
           ? active
             ? "bg-black/[0.06] text-on-surface"
@@ -72,7 +72,14 @@ function NavTextLink({
   );
 }
 
-const RETRACT_AFTER_PX = 72;
+// Measured from Forgis (125px) and stamped.ai.studio (140px)
+const RETRACT_AFTER_PX = 120;
+const RETRACTED_SIZE_PX = 64;
+const OPEN_HEIGHT_PX = 62;
+// Exact rate measured from stamped.ai.studio: 0.18 deg per px scrolled
+const DEG_PER_PX = 0.18;
+const MARK_SCALE_OPEN = 1;
+const MARK_SCALE_RETRACTED = 1.286; // 28px -> 36px smoothly via transform
 
 export function EditorialNavbar() {
   const pathname = usePathname();
@@ -82,18 +89,35 @@ export function EditorialNavbar() {
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const [manualExpanded, setManualExpanded] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(true);
 
+  const headerRef = useRef<HTMLElement>(null);
+  const shellRef = useRef<HTMLDivElement>(null);
+  const capsuleRef = useRef<HTMLDivElement>(null);
+  const leftNavRef = useRef<HTMLElement>(null);
+  const rightNavRef = useRef<HTMLDivElement>(null);
+  const wordmarkRef = useRef<HTMLSpanElement>(null);
+  const brandCenterRef = useRef<HTMLDivElement>(null);
   const logoMarkRef = useRef<HTMLDivElement>(null);
   const lastScrollY = useRef(0);
-  const headerRef = useRef<HTMLElement>(null);
+  const morphTlRef = useRef<gsap.core.Timeline | null>(null);
+  const prevRetractedRef = useRef(false);
+
   const { isReady, prefersReducedMotion } = useMotion();
   const navTheme = useEditorialNavTheme(pathname);
 
   const isLightGlass = navTheme === "light";
   const isOrangeZone = navTheme === "orange";
 
-  // Retracted only when scrolled past top, moving down, and not hovered/focused/tapped/menuOpen.
   const retracted = pastTop && scrolledDown && !hovered && !focused && !manualExpanded && !menuOpen;
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    const sync = () => setIsDesktop(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
 
   useEffect(() => {
     setMenuOpen(false);
@@ -142,7 +166,7 @@ export function EditorialNavbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Rotate the vector brand mark smoothly with scroll progress (normal motion only).
+  // Continuous, damped, reversible rotation tied directly to scrollY (0.18 deg/px) on the single always-mounted mark
   useEffect(() => {
     const markEl = logoMarkRef.current;
     if (!markEl) return;
@@ -152,58 +176,176 @@ export function EditorialNavbar() {
       return;
     }
 
-    const setMarkRotation = gsap.quickSetter(markEl, "rotation", "deg");
-    let rafId = 0;
+    const rotateTo = gsap.quickTo(markEl, "rotation", {
+      duration: 0.38,
+      ease: "power3.out",
+    });
 
-    const syncFromScroll = () => {
-      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      const p = Math.max(0, Math.min(1, window.scrollY / maxScroll));
-      setMarkRotation(p * 720);
+    const syncRotation = () => {
+      rotateTo(window.scrollY * DEG_PER_PX);
     };
 
-    const onScroll = () => {
-      if (rafId) cancelAnimationFrame(rafId);
-      rafId = requestAnimationFrame(syncFromScroll);
-    };
-
-    syncFromScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
+    gsap.set(markEl, { rotation: window.scrollY * DEG_PER_PX });
+    window.addEventListener("scroll", syncRotation, { passive: true });
+    window.addEventListener("resize", syncRotation, { passive: true });
 
     return () => {
-      if (rafId) cancelAnimationFrame(rafId);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("scroll", syncRotation);
+      window.removeEventListener("resize", syncRotation);
+      gsap.killTweensOf(markEl, "rotation");
     };
-  }, [isReady, prefersReducedMotion, pathname, retracted]);
+  }, [isReady, prefersReducedMotion, pathname]);
+
+  // Measure open desktop width cleanly without reflowing siblings
+  const getOpenWidth = useCallback(() => {
+    const shell = shellRef.current;
+    if (!shell) return 1152;
+    return Math.min(shell.clientWidth, 1216);
+  }, []);
+
+  // Single interruptible GSAP morph timeline for desktop:
+  // Retract: 1) links/CTA/wordmark fade FIRST, 2) capsule narrows to 64x64px, 3) SAME mounted mark stays centered & scales 28 -> 36px (zero jump!)
+  // Expand:  1) capsule widens FIRST, 2) mark scales back 36 -> 28px, 3) links/CTA/wordmark fade in cleanly
+  useEffect(() => {
+    const capsule = capsuleRef.current;
+    const leftNav = leftNavRef.current;
+    const rightNav = rightNavRef.current;
+    const wordmark = wordmarkRef.current;
+    const brandCenter = brandCenterRef.current;
+    const markEl = logoMarkRef.current;
+    if (!capsule || !leftNav || !rightNav || !wordmark || !brandCenter || !markEl) return;
+
+    if (!isDesktop) {
+      // Mobile: clear any inline desktop widths so responsive flex layout stays exact (logo left, menu right)
+      morphTlRef.current?.kill();
+      gsap.set(capsule, { clearProps: "width,height" });
+      gsap.set([leftNav, rightNav, wordmark], { clearProps: "opacity,x" });
+      gsap.set(brandCenter, { clearProps: "x" });
+      gsap.set(markEl, { scale: 1 });
+      prevRetractedRef.current = retracted;
+      return;
+    }
+
+    const openW = getOpenWidth();
+    const fadeEls = [leftNav, rightNav, wordmark];
+
+    // On first mount, snap immediately to correct geometry
+    if (prevRetractedRef.current === retracted && !morphTlRef.current) {
+      gsap.set(capsule, {
+        width: retracted ? RETRACTED_SIZE_PX : openW,
+        height: retracted ? RETRACTED_SIZE_PX : OPEN_HEIGHT_PX,
+      });
+      gsap.set(fadeEls, { opacity: retracted ? 0 : 1 });
+      gsap.set(brandCenter, { x: retracted ? 34 : 0 });
+      gsap.set(markEl, { scale: retracted ? MARK_SCALE_RETRACTED : MARK_SCALE_OPEN });
+      return;
+    }
+
+    prevRetractedRef.current = retracted;
+    morphTlRef.current?.kill();
+
+    if (prefersReducedMotion) {
+      gsap.set(capsule, {
+        width: retracted ? RETRACTED_SIZE_PX : openW,
+        height: retracted ? RETRACTED_SIZE_PX : OPEN_HEIGHT_PX,
+      });
+      gsap.set(fadeEls, { opacity: retracted ? 0 : 1, x: 0 });
+      gsap.set(brandCenter, { x: retracted ? 34 : 0 });
+      gsap.set(markEl, { scale: retracted ? MARK_SCALE_RETRACTED : MARK_SCALE_OPEN });
+      return;
+    }
+
+    // Center the mark mathematically: inside brandCenter (flex gap 7px + "Stamped" ~68px), shift half the wordmark+gap width right when wordmark fades so the pinwheel NEVER moves off exact viewport center!
+    const wordmarkW = wordmark.offsetWidth || 68;
+    const centerShiftX = (wordmarkW + 7) / 2;
+
+    const tl = gsap.timeline({ defaults: { overwrite: "auto" } });
+    morphTlRef.current = tl;
+
+    if (retracted) {
+      tl.to(fadeEls, {
+        opacity: 0,
+        duration: 0.14,
+        ease: "power2.out",
+      }, 0)
+        .to(brandCenter, {
+          x: centerShiftX,
+          duration: 0.42,
+          ease: "power3.out",
+        }, 0.04)
+        .to(capsule, {
+          width: RETRACTED_SIZE_PX,
+          height: RETRACTED_SIZE_PX,
+          duration: 0.46,
+          ease: "power3.inOut",
+        }, 0.06)
+        .to(markEl, {
+          scale: MARK_SCALE_RETRACTED,
+          duration: 0.42,
+          ease: "power3.out",
+        }, 0.08);
+    } else {
+      tl.to(capsule, {
+        width: openW,
+        height: OPEN_HEIGHT_PX,
+        duration: 0.46,
+        ease: "power3.out",
+      }, 0)
+        .to(brandCenter, {
+          x: 0,
+          duration: 0.36,
+          ease: "power3.out",
+        }, 0)
+        .to(markEl, {
+          scale: MARK_SCALE_OPEN,
+          duration: 0.36,
+          ease: "power3.out",
+        }, 0)
+        .to(fadeEls, {
+          opacity: 1,
+          duration: 0.22,
+          ease: "power2.out",
+        }, 0.16);
+    }
+
+    return () => {
+      tl.kill();
+    };
+  }, [retracted, isDesktop, prefersReducedMotion, getOpenWidth]);
+
+  // Keep open desktop capsule width responsive on resize without jarring animations
+  useEffect(() => {
+    if (!isDesktop) return;
+    const onResize = () => {
+      if (!retracted && capsuleRef.current) {
+        gsap.set(capsuleRef.current, { width: getOpenWidth() });
+      }
+    };
+    window.addEventListener("resize", onResize, { passive: true });
+    return () => window.removeEventListener("resize", onResize);
+  }, [isDesktop, retracted, getOpenWidth]);
 
   const barGlassClasses = isLightGlass
     ? cn(
-        "border-[#0B0E11]/[0.10] bg-white/[0.82] text-on-surface",
-        "shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_10px_32px_rgba(11,14,17,0.08)]",
+        "border-[#0B0E11]/[0.11] bg-white/[0.84] text-on-surface",
+        "shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_12px_36px_rgba(11,14,17,0.09)]",
       )
     : isOrangeZone
       ? cn(
-          "border-white/[0.24] bg-[#0B0E11]/[0.62] text-white",
-          "shadow-[inset_0_1px_0_rgba(255,255,255,0.20),0_12px_36px_rgba(11,14,17,0.22)]",
+          "border-white/[0.24] bg-[#0B0E11]/[0.64] text-white",
+          "shadow-[inset_0_1px_0_rgba(255,255,255,0.20),0_14px_40px_rgba(11,14,17,0.24)]",
         )
       : cn(
-          "border-white/[0.18] bg-[#0B0E11]/[0.66] text-white",
-          "shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_12px_36px_rgba(0,0,0,0.24)]",
+          "border-white/[0.18] bg-[#0B0E11]/[0.68] text-white",
+          "shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_14px_40px_rgba(0,0,0,0.28)]",
         );
-
-  const handleCapsuleClick = () => {
-    if (retracted) {
-      setManualExpanded(true);
-    }
-  };
 
   return (
     <header
       ref={headerRef}
       className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 md:pt-4"
       onMouseEnter={() => {
-        if (retracted) setHovered(true);
+        if (retracted && isDesktop) setHovered(true);
       }}
       onMouseLeave={() => setHovered(false)}
       onFocusCapture={() => setFocused(true)}
@@ -213,103 +355,119 @@ export function EditorialNavbar() {
         }
       }}
     >
-      <div
-        data-nav-retracted={retracted ? "true" : "false"}
-        className={cn(
-          "pointer-events-auto relative mx-auto flex items-center overflow-hidden rounded-full border backdrop-blur-2xl backdrop-saturate-[185%]",
-          "transition-[max-width,height,padding,background-color,border-color,box-shadow,color,opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
-          barGlassClasses,
-          retracted
-            ? "h-12 max-w-12 justify-center px-0 max-md:pointer-events-none max-md:-translate-y-4 max-md:opacity-0"
-            : "h-[3.4rem] max-w-[min(100%,72rem)] justify-between px-4 sm:h-[3.65rem] sm:px-5 md:grid md:grid-cols-[1fr_auto_1fr] md:gap-4 md:pl-4 md:pr-2",
-          menuOpen && "rounded-2xl",
-        )}
-      >
-        {/* Left desktop navigation */}
-        <nav
-          aria-label="Primary left"
-          aria-hidden={retracted}
-          className={cn(
-            "hidden items-center justify-start gap-1.5 transition-opacity duration-200 md:flex lg:gap-2",
-            retracted ? "pointer-events-none w-0 overflow-hidden opacity-0" : "opacity-100",
-          )}
-        >
-          {editorialNavLeft.map((link) => (
-            <NavTextLink
-              key={link.href}
-              {...link}
-              pathname={pathname}
-              isLightGlass={isLightGlass}
-              tabIndex={retracted ? -1 : undefined}
-            />
-          ))}
-        </nav>
-
-        {/* Center brand mark + wordmark (when retracted, only the rotating mark stays visible) */}
-        {retracted ? (
-          <button
-            type="button"
-            onClick={handleCapsuleClick}
-            aria-label="Expand navigation"
-            className="flex h-12 w-12 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-          >
-            <div ref={logoMarkRef} data-nav-logo-mark className="flex h-6 w-6 items-center justify-center will-change-transform">
-              <StampedMarkSvg size={22} />
-            </div>
-          </button>
-        ) : (
-          <Link
-            href="/"
-            aria-label="Stamped home"
-            className="flex shrink-0 items-center justify-center gap-[7px] md:justify-self-center"
-          >
-            <div ref={logoMarkRef} data-nav-logo-mark className="flex h-6 w-6 shrink-0 items-center justify-center will-change-transform">
-              <StampedMarkSvg size={22} />
-            </div>
-            <span
-              className={cn(
-                "font-display text-[1.125rem] font-medium leading-none tracking-[-0.032em] transition-colors duration-300",
-                isLightGlass ? "text-on-surface" : "text-white",
-              )}
-            >
-              {siteConfig.name}
-            </span>
-          </Link>
-        )}
-
-        {/* Right desktop navigation + CTA + mobile button */}
+      <div ref={shellRef} className="mx-auto flex w-full max-w-[76rem] justify-center">
         <div
-          aria-hidden={retracted}
+          ref={capsuleRef}
+          data-nav-retracted={retracted ? "true" : "false"}
+          onClick={() => {
+            if (retracted && isDesktop) setManualExpanded(true);
+          }}
           className={cn(
-            "flex items-center justify-end gap-2 transition-opacity duration-200 md:gap-3 lg:gap-4",
-            retracted ? "pointer-events-none hidden" : "opacity-100",
+            "pointer-events-auto relative mx-auto flex h-[3.5rem] w-full items-center overflow-hidden rounded-full border backdrop-blur-2xl backdrop-saturate-[185%]",
+            "transition-[background-color,border-color,box-shadow,color] duration-300 ease-out",
+            "max-md:justify-between max-md:px-4 md:h-[62px] md:justify-center",
+            barGlassClasses,
+            // Mobile: cleanly hide on scroll down and bring back on scroll up
+            "max-md:transition-[background-color,border-color,box-shadow,color,opacity,transform] max-md:duration-300",
+            retracted && "max-md:pointer-events-none max-md:-translate-y-4 max-md:opacity-0 md:cursor-pointer",
+            menuOpen && "rounded-2xl",
           )}
         >
-          <nav className="hidden items-center gap-1.5 md:flex lg:gap-2" aria-label="Primary right">
-            {editorialNavRight.map((link) => (
+          {/* Left desktop nav overlay (absolute so narrowing capsule never squashes or reflows text) */}
+          <nav
+            ref={leftNavRef}
+            aria-label="Primary left"
+            aria-hidden={retracted}
+            className={cn(
+              "hidden items-center gap-1.5 whitespace-nowrap md:absolute md:left-5 md:top-1/2 md:flex md:-translate-y-1/2 lg:gap-2",
+              retracted && "pointer-events-none",
+            )}
+          >
+            {editorialNavLeft.map((link) => (
               <NavTextLink
                 key={link.href}
                 {...link}
                 pathname={pathname}
                 isLightGlass={isLightGlass}
+                tabIndex={retracted ? -1 : undefined}
               />
             ))}
           </nav>
 
-          <Link
-            href={siteConfig.primaryCta.href}
+          {/* SINGLE continuous centered brand mark + wordmark (never unmounted, zero jump!) */}
+          <div
+            ref={brandCenterRef}
+            className="relative z-10 flex shrink-0 items-center justify-center gap-[7px] will-change-transform md:absolute md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2"
+          >
+            <Link
+              href="/"
+              aria-label={retracted && isDesktop ? "Expand navigation" : "Stamped home"}
+              onClick={(e) => {
+                if (retracted && isDesktop) {
+                  e.preventDefault();
+                  setManualExpanded(true);
+                }
+              }}
+              className="flex shrink-0 items-center gap-[7px] rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+            >
+              <div
+                ref={logoMarkRef}
+                data-nav-logo-mark
+                className="flex h-7 w-7 shrink-0 items-center justify-center will-change-transform"
+              >
+                <StampedMarkSvg size={28} />
+              </div>
+              <span
+                ref={wordmarkRef}
+                aria-hidden={retracted && isDesktop}
+                className={cn(
+                  "whitespace-nowrap font-display text-[1.15rem] font-medium leading-none tracking-[-0.03em] transition-colors duration-300",
+                  isLightGlass ? "text-on-surface" : "text-white",
+                )}
+              >
+                {siteConfig.name}
+              </span>
+            </Link>
+          </div>
+
+          {/* Right desktop nav + CTA overlay (absolute so narrowing capsule never squashes or reflows text) */}
+          <div
+            ref={rightNavRef}
+            aria-hidden={retracted}
             className={cn(
-              "v2-cta-pill v2-cta-wipe hidden h-9 shrink-0 items-center justify-center px-4 font-display text-[0.8rem] font-medium tracking-[-0.005em] transition-colors duration-300 sm:inline-flex md:h-10 md:px-5",
-              isOrangeZone
-                ? "bg-secondary text-white hover:brightness-110"
-                : isLightGlass
-                  ? "bg-on-surface text-white hover:bg-primary"
-                  : "bg-white text-on-surface hover:bg-primary hover:text-white",
+              "hidden items-center gap-3 whitespace-nowrap md:absolute md:right-2.5 md:top-1/2 md:flex md:-translate-y-1/2 lg:gap-4",
+              retracted && "pointer-events-none",
             )}
           >
-            {siteConfig.primaryCta.label}
-          </Link>
+            <nav className="flex items-center gap-1.5 lg:gap-2" aria-label="Primary right">
+              {editorialNavRight.map((link) => (
+                <NavTextLink
+                  key={link.href}
+                  {...link}
+                  pathname={pathname}
+                  isLightGlass={isLightGlass}
+                  tabIndex={retracted ? -1 : undefined}
+                />
+              ))}
+            </nav>
 
+            <Link
+              href={siteConfig.primaryCta.href}
+              tabIndex={retracted ? -1 : undefined}
+              className={cn(
+                "v2-cta-pill v2-cta-wipe inline-flex h-10 shrink-0 items-center justify-center px-5 font-display text-[0.84rem] font-medium tracking-[-0.005em] transition-colors duration-300",
+                isOrangeZone
+                  ? "bg-secondary text-white hover:brightness-110"
+                  : isLightGlass
+                    ? "bg-on-surface text-white hover:bg-primary"
+                    : "bg-white text-on-surface hover:bg-primary hover:text-white",
+              )}
+            >
+              {siteConfig.primaryCta.label}
+            </Link>
+          </div>
+
+          {/* Mobile menu button (right-aligned via max-md:justify-between) */}
           <button
             type="button"
             className={cn(
@@ -321,7 +479,10 @@ export function EditorialNavbar() {
             aria-expanded={menuOpen}
             aria-controls="editorial-mobile-drawer"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
-            onClick={() => setMenuOpen((o) => !o)}
+            onClick={(e) => {
+              e.stopPropagation();
+              setMenuOpen((o) => !o);
+            }}
           >
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden>
               {menuOpen ? (
@@ -344,7 +505,7 @@ export function EditorialNavbar() {
         <div
           id="editorial-mobile-drawer"
           className={cn(
-            "pointer-events-auto mx-auto mt-2 max-h-[calc(100svh-5.5rem)] max-w-[min(100%,72rem)] overflow-y-auto rounded-2xl border p-6 backdrop-blur-2xl backdrop-saturate-[180%] md:hidden",
+            "pointer-events-auto mx-auto mt-2 max-h-[calc(100svh-5.5rem)] max-w-[76rem] overflow-y-auto rounded-2xl border p-6 backdrop-blur-2xl backdrop-saturate-[180%] md:hidden",
             isLightGlass
               ? "border-[#0B0E11]/[0.10] bg-white/[0.94] text-on-surface shadow-[0_20px_50px_rgba(11,14,17,0.12)]"
               : "border-white/[0.16] bg-[#0B0E11]/[0.92] text-white shadow-[0_20px_50px_rgba(0,0,0,0.40)]",

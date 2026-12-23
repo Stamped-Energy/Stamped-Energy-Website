@@ -204,7 +204,7 @@ export function V2RecordsScatter() {
       data-nav-theme="light"
       className="relative min-h-[145svh] scroll-mt-20 bg-white md:min-h-[160svh]"
     >
-      <div className="sticky top-0 flex min-h-[100svh] flex-col justify-center overflow-hidden pb-12 pt-20 md:pb-14 md:pt-24">
+      <div className="sticky top-0 flex min-h-[100svh] flex-col justify-center overflow-hidden pb-12 pt-20 md:pb-14 md:pt-28">
         <div className="mx-auto w-full max-w-[1400px] px-5 sm:px-6 lg:px-10">
           <div className="relative z-20 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <h2 className="value-proposition max-w-3xl text-balance font-display text-[clamp(2rem,4vw,3.5rem)] font-medium leading-[1.05] tracking-[-0.034em] text-on-surface">

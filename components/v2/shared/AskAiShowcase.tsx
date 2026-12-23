@@ -200,7 +200,7 @@ export function AskAiShowcase({
         surface === "muted" ? "bg-[#F6F6F8]" : "bg-white",
       )}
     >
-      <div className="sticky top-0 flex min-h-[100svh] flex-col justify-center overflow-hidden pb-10 pt-20 md:pb-12 md:pt-24">
+      <div className="sticky top-0 flex min-h-[100svh] flex-col justify-center overflow-hidden pb-10 pt-20 md:pb-12 md:pt-28">
         <div className="mx-auto w-full max-w-[1400px] px-5 sm:px-6 lg:px-10">
           <div className="grid items-center gap-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-14">
             {/* Left column: headline + pure scroll-driven question index (zero buttons) */}
