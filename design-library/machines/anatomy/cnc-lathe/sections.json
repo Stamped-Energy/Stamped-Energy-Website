@@ -1,0 +1,184 @@
+{
+  "figure": "cnc-lathe",
+  "sections": [
+    {
+      "name": "base",
+      "ids": [
+        "base",
+        "base-2",
+        "base-3",
+        "base-4",
+        "base-5",
+        "base-6",
+        "base-7",
+        "base-8",
+        "base-9",
+        "base-10"
+      ]
+    },
+    {
+      "name": "utilities",
+      "ids": [
+        "utilities",
+        "utilities-2",
+        "utilities-3",
+        "utilities-4",
+        "utilities-5",
+        "utilities-6",
+        "utilities-7",
+        "utilities-8",
+        "utilities-9",
+        "utilities-10",
+        "utilities-11",
+        "utilities-12",
+        "utilities-13",
+        "utilities-14",
+        "utilities-15",
+        "utilities-16",
+        "utilities-17",
+        "utilities-18",
+        "utilities-19",
+        "utilities-20",
+        "utilities-21",
+        "utilities-22",
+        "utilities-23"
+      ]
+    },
+    {
+      "name": "controls",
+      "ids": [
+        "controls",
+        "controls-2",
+        "controls-3",
+        "controls-4",
+        "controls-5",
+        "controls-6",
+        "controls-7",
+        "controls-8",
+        "controls-9",
+        "controls-10",
+        "controls-11",
+        "controls-12",
+        "controls-13",
+        "controls-14",
+        "controls-15",
+        "controls-16",
+        "controls-17"
+      ]
+    },
+    {
+      "name": "structure",
+      "ids": [
+        "structure",
+        "structure-2",
+        "structure-3",
+        "structure-4",
+        "structure-5",
+        "structure-6",
+        "structure-7",
+        "structure-8",
+        "structure-9",
+        "structure-10",
+        "structure-11",
+        "structure-12",
+        "structure-13",
+        "structure-14",
+        "structure-15",
+        "structure-16",
+        "structure-17",
+        "structure-18",
+        "structure-19",
+        "structure-20",
+        "structure-21",
+        "structure-22",
+        "structure-23"
+      ]
+    },
+    {
+      "name": "turret",
+      "ids": [
+        "turret",
+        "turret-2",
+        "turret-3",
+        "turret-4",
+        "turret-5",
+        "turret-6",
+        "turret-7",
+        "turret-8",
+        "turret-9",
+        "turret-10",
+        "turret-11",
+        "turret-12",
+        "turret-13",
+        "turret-14",
+        "turret-15",
+        "turret-16",
+        "turret-17",
+        "turret-18",
+        "turret-19",
+        "turret-20",
+        "turret-21"
+      ]
+    },
+    {
+      "name": "spindle",
+      "ids": [
+        "spindle",
+        "spindle-2",
+        "spindle-3",
+        "spindle-4",
+        "spindle-5",
+        "spindle-6",
+        "spindle-7",
+        "spindle-8",
+        "spindle-9",
+        "spindle-10"
+      ]
+    },
+    {
+      "name": "drive",
+      "ids": [
+        "drive",
+        "drive-2",
+        "drive-3",
+        "drive-4",
+        "drive-5"
+      ]
+    },
+    {
+      "name": "load",
+      "ids": [
+        "load",
+        "load-2"
+      ]
+    },
+    {
+      "name": "sensor",
+      "ids": [
+        "sensor",
+        "sensor-2",
+        "sensor-3",
+        "sensor-4",
+        "sensor-5",
+        "sensor-6"
+      ]
+    },
+    {
+      "name": "chip-conveyor",
+      "ids": [
+        "chip-conveyor",
+        "chip-conveyor-2",
+        "chip-conveyor-3",
+        "chip-conveyor-4",
+        "chip-conveyor-5",
+        "chip-conveyor-6",
+        "chip-conveyor-7",
+        "chip-conveyor-8",
+        "chip-conveyor-9",
+        "chip-conveyor-10",
+        "chip-conveyor-11",
+        "chip-conveyor-12"
+      ]
+    }
+  ]
+}

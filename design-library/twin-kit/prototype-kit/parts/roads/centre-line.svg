@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-part="roads/centre-line" data-kind="template" data-params="a b">
+<!-- Dashed road centre line. -->
+<line {{a}} {{b}} stroke="#d1d2d1" stroke-width="0.8" stroke-linecap="round" stroke-dasharray="5 5"/>
+</svg>

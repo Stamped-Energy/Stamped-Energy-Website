@@ -1,0 +1,2532 @@
+{
+  "generated": "2026-12-21 IST by Design",
+  "description": "Verified moodboard references for Stamped brand design, indexed from design/brand-moodboard sources and the Brand Book. url is null where the source is a local Stamped file.",
+  "figma_page": "https://www.figma.com/design/aJM33Oss85AWqtaUQ27hvB/01-Stamped-Brand---Foundations?node-id=15-2",
+  "release": "https://github.com/Stamped-Energy/stamped-external/releases/tag/design-assets-2026-12-21",
+  "boards": [
+    {
+      "board": "01",
+      "title": "Forgis full-site teardown",
+      "file": "01-forgis-full-teardown.png",
+      "download": "https://github.com/Stamped-Energy/stamped-external/releases/download/design-assets-2026-12-21-v3/01-forgis-full-teardown.png",
+      "size": "2400x1501",
+      "provenance_added": "21 Dec 2026: source / generated / internal line under every image"
+    },
+    {
+      "board": "02",
+      "title": "Industrial AI and precision software peers",
+      "file": "02-industrial-peers.png",
+      "download": "https://github.com/Stamped-Energy/stamped-external/releases/download/design-assets-2026-12-21-v3/02-industrial-peers.png",
+      "size": "2400x1861",
+      "provenance_added": "21 Dec 2026: source / generated / internal line under every image"
+    },
+    {
+      "board": "03",
+      "title": "Stamped current state and conflicts",
+      "file": "03-stamped-current-and-conflicts.png",
+      "download": "https://github.com/Stamped-Energy/stamped-external/releases/download/design-assets-2026-12-21-v3/03-stamped-current-and-conflicts.png",
+      "size": "2400x1074",
+      "provenance_added": "21 Dec 2026: source / generated / internal line under every image"
+    },
+    {
+      "board": "04",
+      "title": "2.5D digital twin, technical diagrams and print",
+      "file": "04-diagrams-twin-and-print.png",
+      "download": "https://github.com/Stamped-Energy/stamped-external/releases/download/design-assets-2026-12-21-v3/04-diagrams-twin-and-print.png",
+      "size": "2400x1861",
+      "provenance_added": "21 Dec 2026: source / generated / internal line under every image"
+    },
+    {
+      "board": "05",
+      "title": "Posters, print and industrial graphic design",
+      "file": "05-posters-and-graphic-design.png",
+      "download": "https://github.com/Stamped-Energy/stamped-external/releases/download/design-assets-2026-12-21-v3/05-posters-and-graphic-design.png",
+      "size": "2400x4168",
+      "provenance_added": "21 Dec 2026: source / generated / internal line under every image"
+    },
+    {
+      "board": "06",
+      "title": "Full-page sections and design systems",
+      "file": "06-full-page-systems-and-rhythm.png",
+      "download": "https://github.com/Stamped-Energy/stamped-external/releases/download/design-assets-2026-12-21-v3/06-full-page-systems-and-rhythm.png",
+      "size": "2400x1600",
+      "provenance_added": "21 Dec 2026: source / generated / internal line under every image"
+    },
+    {
+      "board": "07",
+      "title": "Motion, video and kinetic system",
+      "file": "07-motion-video-and-kinetic-system.png",
+      "download": "https://github.com/Stamped-Energy/stamped-external/releases/download/design-assets-2026-12-21-v3/07-motion-video-and-kinetic-system.png",
+      "size": "2400x1600",
+      "provenance_added": "21 Dec 2026: source / generated / internal line under every image"
+    },
+    {
+      "board": "08",
+      "title": "Awwwards and top studio benchmarks",
+      "file": "08-awwwards-and-studio-craft.png",
+      "download": "https://github.com/Stamped-Energy/stamped-external/releases/download/design-assets-2026-12-21-v3/08-awwwards-and-studio-craft.png",
+      "size": "2400x1600",
+      "provenance_added": "21 Dec 2026: source / generated / internal line under every image"
+    },
+    {
+      "board": "09",
+      "title": "Art direction, materiality and Swiss Cadence Arcs",
+      "file": "09-stamped-art-direction-and-materiality.png",
+      "download": "https://github.com/Stamped-Energy/stamped-external/releases/download/design-assets-2026-12-21-v3/09-stamped-art-direction-and-materiality.png",
+      "size": "2400x1600",
+      "provenance_added": "21 Dec 2026: source / generated / internal line under every image"
+    },
+    {
+      "board": "10",
+      "title": "Agency editorial and industrial-tech web",
+      "file": "10-agency-editorial-and-industrial-tech-web.png",
+      "download": "https://github.com/Stamped-Energy/stamped-external/releases/download/design-assets-2026-12-21-v3/10-agency-editorial-and-industrial-tech-web.png",
+      "size": "2400x1600",
+      "provenance_added": "21 Dec 2026: source / generated / internal line under every image"
+    },
+    {
+      "board": "11",
+      "title": "Technical catalogues, patent drawings and Braun",
+      "file": "11-swiss-technical-graphics-and-braun.png",
+      "download": "https://github.com/Stamped-Energy/stamped-external/releases/download/design-assets-2026-12-21-v3/11-swiss-technical-graphics-and-braun.png",
+      "size": "2400x1600",
+      "provenance_added": "21 Dec 2026: source / generated / internal line under every image"
+    },
+    {
+      "board": "12",
+      "title": "Industrial photography and material craft",
+      "file": "12-industrial-photography-and-material-craft.png",
+      "download": "https://github.com/Stamped-Energy/stamped-external/releases/download/design-assets-2026-12-21-v3/12-industrial-photography-and-material-craft.png",
+      "size": "2400x1600",
+      "provenance_added": "21 Dec 2026: source / generated / internal line under every image"
+    }
+  ],
+  "direction_boards": [
+    {
+      "board": "B1",
+      "title": "Direction B1: Architectural Industrial",
+      "file": "direction-b1-architectural-industrial.png",
+      "download": "https://github.com/Stamped-Energy/stamped-external/releases/download/design-assets-2026-12-21/direction-b1-architectural-industrial.png"
+    },
+    {
+      "board": "B2",
+      "title": "Direction B2: Precision Editorial",
+      "file": "direction-b2-precision-editorial.png",
+      "download": "https://github.com/Stamped-Energy/stamped-external/releases/download/design-assets-2026-12-21/direction-b2-precision-editorial.png"
+    },
+    {
+      "board": "B1+ v1",
+      "title": "Final Direction B1+: Stamped Brand & Foundations",
+      "file": "final-b1-plus-stamped-foundations.png",
+      "download": "https://github.com/Stamped-Energy/stamped-external/releases/download/design-assets-2026-12-21/final-b1-plus-stamped-foundations.png"
+    },
+    {
+      "board": "B1+ Agency v2",
+      "title": "Stamped, B1+ Agency Edition (v2)",
+      "file": "stamped-b1-agency-edition-v2.png",
+      "download": "https://github.com/Stamped-Energy/stamped-external/releases/download/design-assets-2026-12-21/stamped-b1-agency-edition-v2.png"
+    }
+  ],
+  "art_direction_photos": [
+    {
+      "file": "hero-plant-hall.png",
+      "download": "https://github.com/Stamped-Energy/stamped-external/releases/download/design-assets-2026-12-21/hero-plant-hall.png",
+      "provenance": "generated_by_design",
+      "provenance_label": "Generated by Design (AI)",
+      "source_url": null
+    },
+    {
+      "file": "macro-machined-steel.png",
+      "download": "https://github.com/Stamped-Energy/stamped-external/releases/download/design-assets-2026-12-21/macro-machined-steel.png",
+      "provenance": "generated_by_design",
+      "provenance_label": "Generated by Design (AI)",
+      "source_url": null
+    },
+    {
+      "file": "floor-warm-stone-light.png",
+      "download": "https://github.com/Stamped-Energy/stamped-external/releases/download/design-assets-2026-12-21/floor-warm-stone-light.png",
+      "provenance": "generated_by_design",
+      "provenance_label": "Generated by Design (AI)",
+      "source_url": null
+    },
+    {
+      "file": "editorial-clerestory-press-hall.jpg",
+      "title": "12.7 Clerestory press hall, Tier 1 chapter opener",
+      "download": "https://github.com/Stamped-Energy/stamped-external/releases/download/design-assets-2026-12-21-v2/editorial-clerestory-press-hall.jpg",
+      "board": [
+        "12"
+      ],
+      "provenance": "generated_by_design",
+      "provenance_label": "Generated by Design (AI)",
+      "source_url": null
+    },
+    {
+      "file": "editorial-cnc-manifold-white.jpg",
+      "title": "12.8 Machined manifold on white, Tier 2 macro study",
+      "download": "https://github.com/Stamped-Energy/stamped-external/releases/download/design-assets-2026-12-21-v2/editorial-cnc-manifold-white.jpg",
+      "board": [
+        "12"
+      ],
+      "provenance": "generated_by_design",
+      "provenance_label": "Generated by Design (AI)",
+      "source_url": null
+    },
+    {
+      "file": "editorial-braun-dial-macro.jpg",
+      "title": "12.9 Knurled dial macro with one orange index mark, Tier 2 macro study",
+      "download": "https://github.com/Stamped-Energy/stamped-external/releases/download/design-assets-2026-12-21-v2/editorial-braun-dial-macro.jpg",
+      "board": [
+        "12"
+      ],
+      "provenance": "generated_by_design",
+      "provenance_label": "Generated by Design (AI)",
+      "source_url": null
+    },
+    {
+      "file": "editorial-reheat-billet-dark.jpg",
+      "title": "12.10 Reheat billet on the roller table, Tier 1 dark chapter",
+      "download": "https://github.com/Stamped-Energy/stamped-external/releases/download/design-assets-2026-12-21-v2/editorial-reheat-billet-dark.jpg",
+      "board": [
+        "12"
+      ],
+      "provenance": "generated_by_design",
+      "provenance_label": "Generated by Design (AI)",
+      "source_url": null
+    }
+  ],
+  "references": [
+    {
+      "id": "forgis-home-hero",
+      "title": "Forgis homepage hero: full-bleed dusk photo, split arrow headline",
+      "category": "industrial AI benchmark",
+      "url": "https://www.forgis.com",
+      "board": [
+        "01",
+        "08"
+      ],
+      "adopt": "Full-bleed industrial photograph and monumental display as craft ideas",
+      "avoid": "Light 300 display weight; manifesto tone",
+      "verified_in": "manifest.json, forgis-teardown.md",
+      "provenance": "sourced",
+      "source_url": "https://www.forgis.com",
+      "provenance_label": "Source: https://www.forgis.com"
+    },
+    {
+      "id": "forgis-world-model",
+      "title": "Forgis 'brain of factories' line-art globe on dark",
+      "category": "industrial AI benchmark",
+      "url": "https://www.forgis.com",
+      "board": [
+        "01",
+        "04",
+        "06"
+      ],
+      "adopt": "Thin monochrome line diagrams with mono labels on dark",
+      "avoid": "Abstract globes standing in for the reader's own line",
+      "verified_in": "manifest.json, forgis-teardown.md",
+      "provenance": "sourced",
+      "source_url": "https://www.forgis.com",
+      "provenance_label": "Source: https://www.forgis.com"
+    },
+    {
+      "id": "forgis-data-chaos",
+      "title": "Forgis 'end of data chaos' light ground with stacked orange alarm cards",
+      "category": "industrial AI benchmark",
+      "url": "https://www.forgis.com",
+      "board": [
+        "01"
+      ],
+      "adopt": "Light explanation sections after a dark opening",
+      "avoid": "Cluttered piles of overlapping cards",
+      "verified_in": "manifest.json, forgis-teardown.md",
+      "provenance": "sourced",
+      "source_url": "https://www.forgis.com",
+      "provenance_label": "Source: https://www.forgis.com"
+    },
+    {
+      "id": "forgis-hyperion",
+      "title": "Forgis yellow Hyperion statement band with corner mono telemetry",
+      "category": "industrial AI benchmark",
+      "url": "https://www.forgis.com",
+      "board": [
+        "01",
+        "06",
+        "07"
+      ],
+      "adopt": "Small corner mono telemetry; full-bleed signal band idea translated to flat #F75440",
+      "avoid": "Yellow or amber",
+      "verified_in": "manifest.json, forgis-teardown.md",
+      "provenance": "sourced",
+      "source_url": "https://www.forgis.com",
+      "provenance_label": "Source: https://www.forgis.com"
+    },
+    {
+      "id": "forgis-pillars",
+      "title": "Forgis pillar cards, monumental light-weight titles",
+      "category": "industrial AI benchmark",
+      "url": "https://www.forgis.com",
+      "board": [
+        "01"
+      ],
+      "adopt": "Scale tension between big titles and small labels",
+      "avoid": "Light weight",
+      "verified_in": "manifest.json, forgis-teardown.md",
+      "provenance": "sourced",
+      "source_url": "https://www.forgis.com",
+      "provenance_label": "Source: https://www.forgis.com"
+    },
+    {
+      "id": "forgis-control",
+      "title": "Forgis gunmetal technical drawing with control statement",
+      "category": "industrial AI benchmark",
+      "url": "https://www.forgis.com",
+      "board": [
+        "01"
+      ],
+      "adopt": "Quiet technical line drawing beside one statement",
+      "avoid": "",
+      "verified_in": "manifest.json, forgis-teardown.md",
+      "provenance": "sourced",
+      "source_url": "https://www.forgis.com",
+      "provenance_label": "Source: https://www.forgis.com"
+    },
+    {
+      "id": "forgis-product-hero",
+      "title": "Forgis /product hero: dark blue-graded factory and laptop",
+      "category": "industrial AI benchmark",
+      "url": "https://www.forgis.com/product",
+      "board": [
+        "01"
+      ],
+      "adopt": "Factory photography",
+      "avoid": "",
+      "verified_in": "manifest.json, forgis-teardown.md",
+      "provenance": "sourced",
+      "source_url": "https://www.forgis.com/product",
+      "provenance_label": "Source: https://www.forgis.com/product"
+    },
+    {
+      "id": "forgis-isometric",
+      "title": "Forgis /product translucent isometric factory reveal",
+      "category": "industrial AI benchmark",
+      "url": "https://www.forgis.com/product",
+      "board": [
+        "01",
+        "04"
+      ],
+      "adopt": "Stamped's own 2.5D clay twin is the stronger, data-bearing version",
+      "avoid": "Pasting any twin as decoration",
+      "verified_in": "manifest.json, forgis-teardown.md",
+      "provenance": "sourced",
+      "source_url": "https://www.forgis.com/product",
+      "provenance_label": "Source: https://www.forgis.com/product"
+    },
+    {
+      "id": "forgis-agent-card",
+      "title": "Forgis named agent task card over a machine",
+      "category": "industrial AI benchmark",
+      "url": "https://www.forgis.com/product",
+      "board": [
+        "01",
+        "04"
+      ],
+      "adopt": "Cards showing what was found and what is proposed next",
+      "avoid": "'Up to X%' figures; autonomous or closed-loop language",
+      "verified_in": "manifest.json, forgis-teardown.md",
+      "provenance": "sourced",
+      "source_url": "https://www.forgis.com/product",
+      "provenance_label": "Source: https://www.forgis.com/product"
+    },
+    {
+      "id": "forgis-throughput-yellow",
+      "title": "Forgis throughput agent with yellow bottleneck tint",
+      "category": "industrial AI benchmark",
+      "url": "https://www.forgis.com/product",
+      "board": [
+        "01"
+      ],
+      "adopt": "Use cobalt #1D4ED8 for constraints",
+      "avoid": "Yellow",
+      "verified_in": "manifest.json, forgis-teardown.md",
+      "provenance": "sourced",
+      "source_url": "https://www.forgis.com/product",
+      "provenance_label": "Source: https://www.forgis.com/product"
+    },
+    {
+      "id": "forgis-overview",
+      "title": "Forgis factory overview with + hotspots and agent tabs",
+      "category": "industrial AI benchmark",
+      "url": "https://www.forgis.com/product",
+      "board": [
+        "01"
+      ],
+      "adopt": "Hotspots and tabs inside product views",
+      "avoid": "",
+      "verified_in": "manifest.json, forgis-teardown.md",
+      "provenance": "sourced",
+      "source_url": "https://www.forgis.com/product",
+      "provenance_label": "Source: https://www.forgis.com/product"
+    },
+    {
+      "id": "forgis-ui-tiles",
+      "title": "Forgis crisp white UI chart tiles on light grey",
+      "category": "industrial AI benchmark",
+      "url": "https://www.forgis.com/product",
+      "board": [
+        "01"
+      ],
+      "adopt": "Small legible UI crops",
+      "avoid": "",
+      "verified_in": "manifest.json, forgis-teardown.md",
+      "provenance": "sourced",
+      "source_url": "https://www.forgis.com/product",
+      "provenance_label": "Source: https://www.forgis.com/product"
+    },
+    {
+      "id": "nominal",
+      "title": "Nominal",
+      "category": "industrial and technical peer",
+      "url": "https://nominal.io",
+      "board": [
+        "02",
+        "06"
+      ],
+      "adopt": "Dark hardware hero with clean editorial type; light band with one zoomed UI proof; mid-page polarity flip",
+      "avoid": "",
+      "verified_in": "manifest.json",
+      "provenance": "sourced",
+      "source_url": "https://nominal.io",
+      "provenance_label": "Source: https://nominal.io"
+    },
+    {
+      "id": "hadrian",
+      "title": "Hadrian",
+      "category": "industrial and technical peer",
+      "url": "https://hadrian.co",
+      "board": [
+        "02",
+        "06",
+        "07"
+      ],
+      "adopt": "Real factory floor photography tied to engineering copy",
+      "avoid": "",
+      "verified_in": "manifest.json",
+      "provenance": "sourced",
+      "source_url": "https://hadrian.co",
+      "provenance_label": "Source: https://hadrian.co"
+    },
+    {
+      "id": "machina-labs",
+      "title": "Machina Labs",
+      "category": "industrial and technical peer",
+      "url": "https://machinalabs.ai",
+      "board": [
+        "02"
+      ],
+      "adopt": "Moody industrial robotics contrast",
+      "avoid": "Its yellow accent",
+      "verified_in": "manifest.json",
+      "provenance": "sourced",
+      "source_url": "https://machinalabs.ai",
+      "provenance_label": "Source: https://machinalabs.ai"
+    },
+    {
+      "id": "anduril",
+      "title": "Anduril",
+      "category": "industrial and technical peer",
+      "url": "https://anduril.com",
+      "board": [
+        "02",
+        "06",
+        "07"
+      ],
+      "adopt": "Stark monochrome authority; 1px horizontal rules pairing monumental titles with 16:9 hardware plates; documentary film weight",
+      "avoid": "",
+      "verified_in": "manifest.json",
+      "provenance": "sourced",
+      "source_url": "https://anduril.com",
+      "provenance_label": "Source: https://anduril.com"
+    },
+    {
+      "id": "applied-intuition",
+      "title": "Applied Intuition",
+      "category": "industrial and technical peer",
+      "url": "https://appliedintuition.com",
+      "board": [
+        "02"
+      ],
+      "adopt": "Simulation-first engineering hero tone",
+      "avoid": "",
+      "verified_in": "manifest.json",
+      "provenance": "sourced",
+      "source_url": "https://appliedintuition.com",
+      "provenance_label": "Source: https://appliedintuition.com"
+    },
+    {
+      "id": "saronic",
+      "title": "Saronic",
+      "category": "industrial and technical peer",
+      "url": "https://saronic.com",
+      "board": [
+        "02"
+      ],
+      "adopt": "Clean hardware-first industrial typography",
+      "avoid": "",
+      "verified_in": "manifest.json",
+      "provenance": "sourced",
+      "source_url": "https://saronic.com",
+      "provenance_label": "Source: https://saronic.com"
+    },
+    {
+      "id": "linear",
+      "title": "Linear",
+      "category": "industrial and technical peer",
+      "url": "https://linear.app",
+      "board": [
+        "02",
+        "06",
+        "07"
+      ],
+      "adopt": "Restrained hairline UI framing and type hierarchy; tonal steps on near-black; crisp zero-bounce UI-in-motion",
+      "avoid": "Decorative accent",
+      "verified_in": "manifest.json",
+      "provenance": "sourced",
+      "source_url": "https://linear.app",
+      "provenance_label": "Source: https://linear.app"
+    },
+    {
+      "id": "vercel",
+      "title": "Vercel",
+      "category": "industrial and technical peer",
+      "url": "https://vercel.com",
+      "board": [
+        "02",
+        "06"
+      ],
+      "adopt": "Exposed 1px hairline grid and crisp technical diagramming",
+      "avoid": "",
+      "verified_in": "manifest.json",
+      "provenance": "sourced",
+      "source_url": "https://vercel.com",
+      "provenance_label": "Source: https://vercel.com"
+    },
+    {
+      "id": "stripe",
+      "title": "Stripe",
+      "category": "industrial and technical peer",
+      "url": "https://stripe.com",
+      "board": [
+        "06"
+      ],
+      "adopt": "Single-card choreography, one real interaction per card, strict tabular-nums",
+      "avoid": "",
+      "verified_in": "manifest.json",
+      "provenance": "sourced",
+      "source_url": "https://stripe.com",
+      "provenance_label": "Source: https://stripe.com"
+    },
+    {
+      "id": "workbench-ds",
+      "title": "Industrial Workbench design system (7 Dec), light product UI",
+      "category": "Stamped current work",
+      "url": null,
+      "board": [
+        "03"
+      ],
+      "adopt": "Keep the 7 Dec light product grammar",
+      "avoid": "",
+      "verified_in": "audit.md; local /workspace/design/stamped/",
+      "provenance": "stamped_internal",
+      "provenance_label": "Stamped internal asset",
+      "source_url": null
+    },
+    {
+      "id": "product-ui-pr292-twin",
+      "title": "Product UI (PR #292), live twin and machine inspector",
+      "category": "Stamped current work",
+      "url": null,
+      "board": [
+        "03"
+      ],
+      "adopt": "Product reference",
+      "avoid": "",
+      "verified_in": "audit.md; local /workspace/design/stamped/",
+      "provenance": "stamped_internal",
+      "provenance_label": "Stamped internal asset",
+      "source_url": null
+    },
+    {
+      "id": "product-ui-pr292-commit",
+      "title": "Product UI (PR #292), Decide / Commit approval step",
+      "category": "Stamped current work",
+      "url": null,
+      "board": [
+        "03"
+      ],
+      "adopt": "The Commit card is the core proof object",
+      "avoid": "",
+      "verified_in": "audit.md; local /workspace/design/stamped/",
+      "provenance": "stamped_internal",
+      "provenance_label": "Stamped internal asset",
+      "source_url": null
+    },
+    {
+      "id": "new-website-dark-hero",
+      "title": "Dark website hero concept",
+      "category": "Stamped current work",
+      "url": null,
+      "board": [
+        "03"
+      ],
+      "adopt": "",
+      "avoid": "Stock CNC photo conflicts with the ask for real plant footage",
+      "verified_in": "audit.md; local /workspace/design/stamped/",
+      "provenance": "stamped_internal",
+      "provenance_label": "Stamped internal asset",
+      "source_url": null
+    },
+    {
+      "id": "brochure-v8-cover",
+      "title": "Stamped brochure v8 page 1, clean cover",
+      "category": "Stamped current work",
+      "url": null,
+      "board": [
+        "03"
+      ],
+      "adopt": "Clean cover composition",
+      "avoid": "Spline Sans Mono (since replaced by IBM Plex Mono)",
+      "verified_in": "audit.md; local /workspace/design/stamped/",
+      "provenance": "stamped_internal",
+      "provenance_label": "Stamped internal asset",
+      "source_url": null
+    },
+    {
+      "id": "brochure-v8-hardhat",
+      "title": "Stamped brochure v8 page 3, stock hard-hat photo",
+      "category": "Stamped current work",
+      "url": null,
+      "board": [
+        "03"
+      ],
+      "adopt": "",
+      "avoid": "Stock hard-hat photography",
+      "verified_in": "audit.md; local /workspace/design/stamped/",
+      "provenance": "stamped_internal",
+      "provenance_label": "Stamped internal asset",
+      "source_url": null
+    },
+    {
+      "id": "hackathon-banner",
+      "title": "Hackathon banner 'OPEN LOOP' (final), editorial engraving",
+      "category": "Stamped current work",
+      "url": null,
+      "board": [
+        "03"
+      ],
+      "adopt": "Editorial engraving as a Stamped asset",
+      "avoid": "",
+      "verified_in": "audit.md; local /workspace/design/stamped/",
+      "provenance": "stamped_internal",
+      "provenance_label": "Stamped internal asset",
+      "source_url": null
+    },
+    {
+      "id": "business-card",
+      "title": "Co-founder business card revision 2",
+      "category": "Stamped current work",
+      "url": null,
+      "board": [
+        "03"
+      ],
+      "adopt": "Orange only in the mark",
+      "avoid": "",
+      "verified_in": "audit.md; local /workspace/design/stamped/",
+      "provenance": "stamped_internal",
+      "provenance_label": "Stamped internal asset",
+      "source_url": null
+    },
+    {
+      "id": "twin-line-a-normal",
+      "title": "Stamped 2.5D twin Line A normal state (white floor, clay)",
+      "category": "Stamped twin, diagrams and print",
+      "url": null,
+      "board": [
+        "04"
+      ],
+      "adopt": "Approved twin standard (29 Nov 2026); use only where the whole line is the point",
+      "avoid": "Hero wallpaper or filler",
+      "verified_in": "manifest.json; stamped-external design/living-digital-twin and brochure/old-versions/ref",
+      "provenance": "stamped_internal",
+      "provenance_label": "Stamped internal asset",
+      "source_url": null
+    },
+    {
+      "id": "twin-line-a-constraint",
+      "title": "Stamped Line A constraint still, old coral/red/green palette",
+      "category": "Stamped twin, diagrams and print",
+      "url": null,
+      "board": [
+        "04"
+      ],
+      "adopt": "",
+      "avoid": "Old palette; needs re-render with cobalt constraint",
+      "verified_in": "manifest.json; stamped-external design/living-digital-twin and brochure/old-versions/ref",
+      "provenance": "stamped_internal",
+      "provenance_label": "Stamped internal asset",
+      "source_url": null
+    },
+    {
+      "id": "twin-kit",
+      "title": "Stamped twin kit, modular isometric machine library",
+      "category": "Stamped twin, diagrams and print",
+      "url": null,
+      "board": [
+        "04"
+      ],
+      "adopt": "Reusable machine components",
+      "avoid": "",
+      "verified_in": "manifest.json; stamped-external design/living-digital-twin and brochure/old-versions/ref",
+      "provenance": "stamped_internal",
+      "provenance_label": "Stamped internal asset",
+      "source_url": null
+    },
+    {
+      "id": "twin-press-shop",
+      "title": "Press shop twin render with yellow constraint tag",
+      "category": "Stamped twin, diagrams and print",
+      "url": null,
+      "board": [
+        "04"
+      ],
+      "adopt": "",
+      "avoid": "Yellow tag",
+      "verified_in": "manifest.json; stamped-external design/living-digital-twin and brochure/old-versions/ref",
+      "provenance": "stamped_internal",
+      "provenance_label": "Stamped internal asset",
+      "source_url": null
+    },
+    {
+      "id": "governor-engraving",
+      "title": "1913 Watt governor ink engraving",
+      "category": "Stamped twin, diagrams and print",
+      "url": null,
+      "board": [
+        "04"
+      ],
+      "adopt": "Technical engraving as an editorial image",
+      "avoid": "",
+      "verified_in": "manifest.json; stamped-external design/living-digital-twin and brochure/old-versions/ref",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Centrifugal_governor_(Heat_Engines,_1913).jpg",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://commons.wikimedia.org/wiki/File:Centrifugal_governor_(Heat_Engines,_1913).jpg"
+    },
+    {
+      "id": "vericut-corporate",
+      "title": "VeriCut Corporate 2024, industrial brochure grid",
+      "category": "Stamped twin, diagrams and print",
+      "url": null,
+      "board": [
+        "04"
+      ],
+      "adopt": "Industrial brochure grid",
+      "avoid": "",
+      "verified_in": "manifest.json; stamped-external design/living-digital-twin and brochure/old-versions/ref",
+      "provenance": "sourced",
+      "provenance_label": "Source: VeriCut 2024 print, stamped-external brochure/old-versions/ref/",
+      "source_url": null
+    },
+    {
+      "id": "vericut-force",
+      "title": "VeriCut Force 2024, technical data sheet hierarchy",
+      "category": "Stamped twin, diagrams and print",
+      "url": null,
+      "board": [
+        "04"
+      ],
+      "adopt": "Technical data sheet hierarchy",
+      "avoid": "",
+      "verified_in": "manifest.json; stamped-external design/living-digital-twin and brochure/old-versions/ref",
+      "provenance": "sourced",
+      "provenance_label": "Source: VeriCut 2024 print, stamped-external brochure/old-versions/ref/",
+      "source_url": null
+    },
+    {
+      "id": "jmb-beethoven-1955",
+      "title": "Josef Müller-Brockmann, Beethoven poster, 1955",
+      "category": "poster and print",
+      "url": "https://commons.wikimedia.org/wiki/File:Josef_M%C3%BCller-Brockmann._beethoven_poster(1955).jpg",
+      "board": [
+        "05"
+      ],
+      "adopt": "Concentric segmented arcs with a small text block set left; lineage of the Cadence Arcs",
+      "avoid": "Copying the reference; arcs used outside rare brand moments",
+      "verified_in": "manifest.json",
+      "license": "CC BY-SA 4.0",
+      "provenance": "sourced",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Josef_M%C3%BCller-Brockmann._beethoven_poster(1955).jpg",
+      "provenance_label": "Source: https://commons.wikimedia.org/wiki/File:Josef_M%C3%BCller-Brockmann._beethoven_poster(1955).jpg"
+    },
+    {
+      "id": "jmb-1957-orange",
+      "title": "Josef Müller-Brockmann, 1957 poster",
+      "category": "poster and print",
+      "url": "https://commons.wikimedia.org/wiki/File:Josef_M%C3%BCller-Brockmann_1957.jpg",
+      "board": [
+        "05"
+      ],
+      "adopt": "Orange bars stepping down a visible column grid",
+      "avoid": "Copying the reference; arcs used outside rare brand moments",
+      "verified_in": "manifest.json",
+      "license": "Public domain",
+      "provenance": "sourced",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Josef_M%C3%BCller-Brockmann_1957.jpg",
+      "provenance_label": "Source: https://commons.wikimedia.org/wiki/File:Josef_M%C3%BCller-Brockmann_1957.jpg"
+    },
+    {
+      "id": "hofmann-form-farbe-1951",
+      "title": "Armin Hofmann, Form & Farbe, 1951",
+      "category": "poster and print",
+      "url": "https://commons.wikimedia.org/wiki/File:Form_Farbe_Gewerbemuseum_Winterthur_1951.jpg",
+      "board": [
+        "05"
+      ],
+      "adopt": "Giant words with tiny facts at the edges: scale tension",
+      "avoid": "Copying the reference; arcs used outside rare brand moments",
+      "verified_in": "manifest.json",
+      "license": "Public domain",
+      "provenance": "sourced",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Form_Farbe_Gewerbemuseum_Winterthur_1951.jpg",
+      "provenance_label": "Source: https://commons.wikimedia.org/wiki/File:Form_Farbe_Gewerbemuseum_Winterthur_1951.jpg"
+    },
+    {
+      "id": "kunsthalle-1959-sculptors",
+      "title": "Kunsthalle Basel, 4 Bildhauer, 1959",
+      "category": "poster and print",
+      "url": "https://commons.wikimedia.org/wiki/File:1959_-_Kunsthalle_Basel_-_4_Bildhauer.jpg",
+      "board": [
+        "05"
+      ],
+      "adopt": "Stacked names filling a red field, details small below",
+      "avoid": "Copying the reference; arcs used outside rare brand moments",
+      "verified_in": "manifest.json",
+      "license": "Public domain",
+      "provenance": "sourced",
+      "source_url": "https://commons.wikimedia.org/wiki/File:1959_-_Kunsthalle_Basel_-_4_Bildhauer.jpg",
+      "provenance_label": "Source: https://commons.wikimedia.org/wiki/File:1959_-_Kunsthalle_Basel_-_4_Bildhauer.jpg"
+    },
+    {
+      "id": "kunsthalle-1962-rothko-chillida",
+      "title": "Kunsthalle Basel, Rothko Chillida, 1962",
+      "category": "poster and print",
+      "url": "https://commons.wikimedia.org/wiki/File:1962_-_Kunsthalle_Basel_-_Rothko_Chillida.jpg",
+      "board": [
+        "05"
+      ],
+      "adopt": "Heavy dark type over one flat red block",
+      "avoid": "Copying the reference; arcs used outside rare brand moments",
+      "verified_in": "manifest.json",
+      "license": "Public domain",
+      "provenance": "sourced",
+      "source_url": "https://commons.wikimedia.org/wiki/File:1962_-_Kunsthalle_Basel_-_Rothko_Chillida.jpg",
+      "provenance_label": "Source: https://commons.wikimedia.org/wiki/File:1962_-_Kunsthalle_Basel_-_Rothko_Chillida.jpg"
+    },
+    {
+      "id": "kunsthalle-1959-gubler",
+      "title": "Kunsthalle Basel, Gubler Zurkinden, 1959",
+      "category": "poster and print",
+      "url": "https://commons.wikimedia.org/wiki/File:Kunsthalle_Basel_Gubler_Zurkinden_1959.jpg",
+      "board": [
+        "05"
+      ],
+      "adopt": "One colour field, dates stacked in a column",
+      "avoid": "Copying the reference; arcs used outside rare brand moments",
+      "verified_in": "manifest.json",
+      "license": "Public domain",
+      "provenance": "sourced",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Kunsthalle_Basel_Gubler_Zurkinden_1959.jpg",
+      "provenance_label": "Source: https://commons.wikimedia.org/wiki/File:Kunsthalle_Basel_Gubler_Zurkinden_1959.jpg"
+    },
+    {
+      "id": "jmb-grid-systems",
+      "title": "Josef Müller-Brockmann, Grid Systems / Raster Systeme cover",
+      "category": "poster and print",
+      "url": "https://commons.wikimedia.org/wiki/File:Raster-Systeme-Cover.jpg",
+      "board": [
+        "05"
+      ],
+      "adopt": "The ruled grid itself becomes the image",
+      "avoid": "Copying the reference; arcs used outside rare brand moments",
+      "verified_in": "manifest.json",
+      "license": "Public domain",
+      "provenance": "sourced",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Raster-Systeme-Cover.jpg",
+      "provenance_label": "Source: https://commons.wikimedia.org/wiki/File:Raster-Systeme-Cover.jpg"
+    },
+    {
+      "id": "jmb-musica-viva",
+      "title": "Josef Müller-Brockmann, Musica Viva",
+      "category": "poster and print",
+      "url": "https://commons.wikimedia.org/wiki/File:Musica_Viva._M%C3%BCller-Brockmann.jpg",
+      "board": [
+        "05"
+      ],
+      "adopt": "Rotated text block and scattered colour squares",
+      "avoid": "Copying the reference; arcs used outside rare brand moments",
+      "verified_in": "manifest.json",
+      "license": "Public domain",
+      "provenance": "sourced",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Musica_Viva._M%C3%BCller-Brockmann.jpg",
+      "provenance_label": "Source: https://commons.wikimedia.org/wiki/File:Musica_Viva._M%C3%BCller-Brockmann.jpg"
+    },
+    {
+      "id": "nasa-1976-colour",
+      "title": "NASA Graphics Standards Manual 1976, colour standards",
+      "category": "poster and print",
+      "url": "https://archive.org/details/NASA_Graphics_Standards_Manual",
+      "board": [
+        "05"
+      ],
+      "adopt": "One signal colour paired with neutral grey",
+      "avoid": "Copying the reference; arcs used outside rare brand moments",
+      "verified_in": "manifest.json",
+      "license": "Public domain",
+      "provenance": "sourced",
+      "source_url": "https://archive.org/details/NASA_Graphics_Standards_Manual",
+      "provenance_label": "Source: https://archive.org/details/NASA_Graphics_Standards_Manual"
+    },
+    {
+      "id": "nasa-1976-logotype",
+      "title": "NASA Graphics Standards Manual 1976, logotype colour use",
+      "category": "poster and print",
+      "url": "https://archive.org/details/NASA_Graphics_Standards_Manual",
+      "board": [
+        "05"
+      ],
+      "adopt": "Signal-colour logotype only on white or neutral grounds",
+      "avoid": "Copying the reference; arcs used outside rare brand moments",
+      "verified_in": "manifest.json",
+      "license": "Public domain",
+      "provenance": "sourced",
+      "source_url": "https://archive.org/details/NASA_Graphics_Standards_Manual",
+      "provenance_label": "Source: https://archive.org/details/NASA_Graphics_Standards_Manual"
+    },
+    {
+      "id": "olivetti-caratteri",
+      "title": "Olivetti, Giovanni Pintori, Caratteri cover",
+      "category": "poster and print",
+      "url": "https://archive.org/details/lfapintori0042",
+      "board": [
+        "05"
+      ],
+      "adopt": "Sculptural letters on warm paper",
+      "avoid": "Copying the reference; arcs used outside rare brand moments",
+      "verified_in": "manifest.json",
+      "license": "Copyright status unknown, internal reference only",
+      "provenance": "sourced",
+      "source_url": "https://archive.org/details/lfapintori0042",
+      "provenance_label": "Source: https://archive.org/details/lfapintori0042"
+    },
+    {
+      "id": "olivetti-lettera-22",
+      "title": "Olivetti, Giovanni Pintori, Lettera 22 brochure cover",
+      "category": "poster and print",
+      "url": "https://archive.org/details/lfapintori0026",
+      "board": [
+        "05"
+      ],
+      "adopt": "Flat colour panels framing product tiles",
+      "avoid": "Copying the reference; arcs used outside rare brand moments",
+      "verified_in": "manifest.json",
+      "license": "Copyright status unknown, internal reference only",
+      "provenance": "sourced",
+      "source_url": "https://archive.org/details/lfapintori0026",
+      "provenance_label": "Source: https://archive.org/details/lfapintori0026"
+    },
+    {
+      "id": "ethiack",
+      "title": "Ethiack, by Bürocratik (Awwwards SOTD, Dec 2026)",
+      "category": "agency and studio benchmark",
+      "url": "https://ethiack.com/",
+      "board": [
+        "08"
+      ],
+      "adopt": "Asymmetric editorial top split, bespoke interactive centrepiece, whisper-quiet floating dock",
+      "avoid": "4-box feature grids, generic SaaS chrome",
+      "verified_in": "refs/awwwards capture scripts, agency-craft-teardown.md",
+      "provenance": "sourced",
+      "source_url": "https://ethiack.com/",
+      "provenance_label": "Source: https://ethiack.com/"
+    },
+    {
+      "id": "obys",
+      "title": "Obys Agency (Awwwards Agency of the Year)",
+      "category": "agency and studio benchmark",
+      "url": "https://obys.agency/",
+      "board": [
+        "08"
+      ],
+      "adopt": "70%+ Swiss negative space, geometric framing brackets, extreme scale tension",
+      "avoid": "4-box feature grids, generic SaaS chrome",
+      "verified_in": "refs/awwwards capture scripts, agency-craft-teardown.md",
+      "provenance": "sourced",
+      "source_url": "https://obys.agency/",
+      "provenance_label": "Source: https://obys.agency/"
+    },
+    {
+      "id": "polestar",
+      "title": "Polestar",
+      "category": "agency and studio benchmark",
+      "url": "https://www.polestar.com/us/",
+      "board": [
+        "08"
+      ],
+      "adopt": "Pale architectural ground, sculpted dark-metal hardware, calm type",
+      "avoid": "4-box feature grids, generic SaaS chrome",
+      "verified_in": "refs/awwwards capture scripts, agency-craft-teardown.md",
+      "provenance": "sourced",
+      "source_url": "https://www.polestar.com/us/",
+      "provenance_label": "Source: https://www.polestar.com/us/"
+    },
+    {
+      "id": "teenage-engineering",
+      "title": "Teenage Engineering (Braun lineage)",
+      "category": "agency and studio benchmark",
+      "url": "https://teenage.engineering/",
+      "board": [
+        "08"
+      ],
+      "adopt": "Matte materiality, hairline technical header, Swiss grid",
+      "avoid": "4-box feature grids, generic SaaS chrome",
+      "verified_in": "refs/awwwards capture scripts, agency-craft-teardown.md",
+      "provenance": "sourced",
+      "source_url": "https://teenage.engineering/",
+      "provenance_label": "Source: https://teenage.engineering/"
+    },
+    {
+      "id": "koto",
+      "title": "Koto Studio",
+      "category": "agency and studio benchmark",
+      "url": "https://koto.studio/",
+      "board": [
+        "08"
+      ],
+      "adopt": "Uninterrupted documentary photography, type in shadow pockets",
+      "avoid": "4-box feature grids, generic SaaS chrome",
+      "verified_in": "refs/awwwards capture scripts, agency-craft-teardown.md",
+      "provenance": "sourced",
+      "source_url": "https://koto.studio/",
+      "provenance_label": "Source: https://koto.studio/"
+    },
+    {
+      "id": "pentagram",
+      "title": "Pentagram",
+      "category": "agency and studio benchmark",
+      "url": "https://www.pentagram.com/",
+      "board": [
+        "08"
+      ],
+      "adopt": "Single-subject architectural framing, museum-monograph pacing",
+      "avoid": "4-box feature grids, generic SaaS chrome",
+      "verified_in": "refs/awwwards capture scripts, agency-craft-teardown.md",
+      "provenance": "sourced",
+      "source_url": "https://www.pentagram.com/",
+      "provenance_label": "Source: https://www.pentagram.com/"
+    },
+    {
+      "id": "rivian",
+      "title": "Rivian",
+      "category": "agency and studio benchmark",
+      "url": "https://rivian.com/",
+      "board": [
+        "08"
+      ],
+      "adopt": "Daylight-and-shadow cinematography, crisp CTAs",
+      "avoid": "4-box feature grids, generic SaaS chrome",
+      "verified_in": "refs/awwwards capture scripts, agency-craft-teardown.md",
+      "provenance": "sourced",
+      "source_url": "https://rivian.com/",
+      "provenance_label": "Source: https://rivian.com/"
+    },
+    {
+      "id": "locomotive",
+      "title": "Locomotive",
+      "category": "agency and studio benchmark (captured, not on Board 08)",
+      "url": "https://locomotive.ca/en",
+      "board": [],
+      "adopt": "No notes recorded in the teardown",
+      "avoid": "",
+      "verified_in": "refs/awwwards capture scripts",
+      "provenance": "sourced",
+      "source_url": "https://locomotive.ca/en",
+      "provenance_label": "Source: https://locomotive.ca/en"
+    },
+    {
+      "id": "collins",
+      "title": "Collins",
+      "category": "agency and studio benchmark (captured, not on Board 08)",
+      "url": "https://www.wearecollins.com/",
+      "board": [],
+      "adopt": "No notes recorded in the teardown",
+      "avoid": "",
+      "verified_in": "refs/awwwards capture scripts",
+      "provenance": "sourced",
+      "source_url": "https://www.wearecollins.com/",
+      "provenance_label": "Source: https://www.wearecollins.com/"
+    },
+    {
+      "id": "daylight",
+      "title": "Daylight",
+      "category": "agency and studio benchmark (captured, not on Board 08)",
+      "url": "https://daylightcomputer.com/",
+      "board": [],
+      "adopt": "No notes recorded in the teardown",
+      "avoid": "",
+      "verified_in": "refs/awwwards capture scripts",
+      "provenance": "sourced",
+      "source_url": "https://daylightcomputer.com/",
+      "provenance_label": "Source: https://daylightcomputer.com/"
+    },
+    {
+      "id": "studio-freight",
+      "title": "Studio Freight",
+      "category": "agency and studio benchmark (captured, not on Board 08)",
+      "url": "https://studiofreight.com/",
+      "board": [],
+      "adopt": "No notes recorded in the teardown",
+      "avoid": "",
+      "verified_in": "refs/awwwards capture scripts",
+      "provenance": "sourced",
+      "source_url": "https://studiofreight.com/",
+      "provenance_label": "Source: https://studiofreight.com/"
+    },
+    {
+      "id": "instrument",
+      "title": "Instrument",
+      "category": "agency and studio benchmark (captured, not on Board 08)",
+      "url": "https://www.instrument.com/",
+      "board": [],
+      "adopt": "No notes recorded in the teardown",
+      "avoid": "",
+      "verified_in": "refs/awwwards capture scripts",
+      "provenance": "sourced",
+      "source_url": "https://www.instrument.com/",
+      "provenance_label": "Source: https://www.instrument.com/"
+    },
+    {
+      "id": "photo-hero-plant-hall",
+      "title": "Chiaroscuro Plant Hall",
+      "category": "Stamped art-direction photo",
+      "url": "https://github.com/Stamped-Energy/stamped-external/releases/download/design-assets-2026-12-21/hero-plant-hall.png",
+      "board": [
+        "09"
+      ],
+      "adopt": "Dusk clerestory light across brushed gunmetal steel; obsidian shadow pocket for display type",
+      "avoid": "Stock hard hats, neon overlays",
+      "verified_in": "Board 09",
+      "asset_file": "hero-plant-hall.png",
+      "provenance": "generated_by_design",
+      "provenance_label": "Generated by Design (AI)",
+      "source_url": null
+    },
+    {
+      "id": "photo-macro-machined-steel",
+      "title": "Milled Steel Macro",
+      "category": "Stamped art-direction photo",
+      "url": "https://github.com/Stamped-Energy/stamped-external/releases/download/design-assets-2026-12-21/macro-machined-steel.png",
+      "board": [
+        "09"
+      ],
+      "adopt": "Specular precision against matte obsidian; physical gravity without sci-fi glow",
+      "avoid": "Stock hard hats, neon overlays",
+      "verified_in": "Board 09",
+      "asset_file": "macro-machined-steel.png",
+      "provenance": "generated_by_design",
+      "provenance_label": "Generated by Design (AI)",
+      "source_url": null
+    },
+    {
+      "id": "photo-floor-daylight",
+      "title": "Daylight Architectural Floor",
+      "category": "Stamped art-direction photo",
+      "url": "https://github.com/Stamped-Energy/stamped-external/releases/download/design-assets-2026-12-21/floor-warm-stone-light.png",
+      "board": [
+        "09"
+      ],
+      "adopt": "Cast concrete and press-line perspective; calm Swiss monograph tone",
+      "avoid": "Stock hard hats, neon overlays",
+      "verified_in": "Board 09",
+      "asset_file": "floor-warm-stone-light.png",
+      "provenance": "generated_by_design",
+      "provenance_label": "Generated by Design (AI)",
+      "source_url": null
+    },
+    {
+      "id": "getdesign-md",
+      "title": "getdesign.md (VoltAgent/awesome-design-md): DESIGN.md specs for Linear, Stripe, Vercel, Cursor, SpaceX, Ferrari",
+      "category": "design system reference",
+      "url": null,
+      "board": [
+        "06"
+      ],
+      "adopt": "Token ladder first, explicit type and spacing scales, hard anti-pattern lists",
+      "avoid": "",
+      "verified_in": "design-systems-and-sections-research.md section 3",
+      "provenance": "sourced",
+      "provenance_label": "Not an image on Board 06; external design-system reference cited in design-systems-and-sections-research.md",
+      "source_url": null
+    },
+    {
+      "id": "designprompts-dev",
+      "title": "designprompts.dev",
+      "category": "design system reference",
+      "url": null,
+      "board": [
+        "06"
+      ],
+      "adopt": "Separate page structure from surface style; lock section cadence first",
+      "avoid": "",
+      "verified_in": "design-systems-and-sections-research.md section 3",
+      "provenance": "sourced",
+      "provenance_label": "Not an image on Board 06; external design-system reference cited in design-systems-and-sections-research.md",
+      "source_url": null
+    },
+    {
+      "id": "instrument-work",
+      "title": "Instrument, Work",
+      "category": "agency website",
+      "url": "https://www.instrument.com/work",
+      "board": [
+        "10"
+      ],
+      "adopt": "Monumental cropped wordmark, one plain sentence, then the work strip; type at poster scale with nothing competing",
+      "avoid": "Their copy and project imagery",
+      "verified_in": "Board 10 render, checked visually 21 Dec 2026",
+      "provenance": "sourced",
+      "source_url": "https://www.instrument.com/work",
+      "provenance_label": "Source: https://www.instrument.com/work"
+    },
+    {
+      "id": "linear-method",
+      "title": "Linear, Method",
+      "category": "product editorial website",
+      "url": "https://linear.app/method",
+      "board": [
+        "10"
+      ],
+      "adopt": "Obsidian chapter opened by one centred line and a short rule; dark bands carry a single idea",
+      "avoid": "The serif display face",
+      "verified_in": "Board 10 render, checked visually 21 Dec 2026",
+      "provenance": "sourced",
+      "source_url": "https://linear.app/method",
+      "provenance_label": "Source: https://linear.app/method"
+    },
+    {
+      "id": "teenage-products",
+      "title": "Teenage Engineering, Products",
+      "category": "hardware website",
+      "url": "https://teenage.engineering/products",
+      "board": [
+        "10"
+      ],
+      "adopt": "Hardware photographed as objects on near-black with museum-like spacing",
+      "avoid": "Their icon strip and playful UI chrome",
+      "verified_in": "Board 10 render, checked visually 21 Dec 2026",
+      "provenance": "sourced",
+      "source_url": "https://teenage.engineering/products",
+      "provenance_label": "Source: https://teenage.engineering/products"
+    },
+    {
+      "id": "machinalabs-home",
+      "title": "Machina Labs, homepage",
+      "category": "industrial-tech website",
+      "url": "https://machinalabs.ai",
+      "board": [
+        "10"
+      ],
+      "adopt": "Factory photograph with wide-tracked uppercase line and mono navigation",
+      "avoid": "The slogan wording",
+      "verified_in": "Board 10 render, checked visually 21 Dec 2026",
+      "provenance": "sourced",
+      "source_url": "https://machinalabs.ai",
+      "provenance_label": "Source: https://machinalabs.ai"
+    },
+    {
+      "id": "machinalabs-capabilities",
+      "title": "Machina Labs, Capabilities",
+      "category": "industrial-tech website",
+      "url": "https://machinalabs.ai/capabilities",
+      "board": [
+        "10"
+      ],
+      "adopt": "Full-bleed title band, then image and copy in two columns under a mono label",
+      "avoid": "Robot-arm stock feel if reused as imagery",
+      "verified_in": "Board 10 render, checked visually 21 Dec 2026",
+      "provenance": "sourced",
+      "source_url": "https://machinalabs.ai/capabilities",
+      "provenance_label": "Source: https://machinalabs.ai/capabilities"
+    },
+    {
+      "id": "stripe-press-built-to-grow",
+      "title": "Stripe Press, Built to Grow",
+      "category": "editorial publisher website",
+      "url": "https://press.stripe.com/built-to-grow",
+      "board": [
+        "10"
+      ],
+      "adopt": "Image paired with a narrow text column and tiny metadata, generous margins",
+      "avoid": "Painted illustration style",
+      "verified_in": "Board 10 render, checked visually 21 Dec 2026",
+      "provenance": "sourced",
+      "source_url": "https://press.stripe.com/built-to-grow",
+      "provenance_label": "Source: https://press.stripe.com/built-to-grow"
+    },
+    {
+      "id": "sellers-drilling-machines",
+      "title": "William Sellers & Co., vertical drilling machines plate (1895 catalogue, public domain)",
+      "category": "machine-tool catalogue",
+      "url": "https://archive.org/details/WilliamSellersAndCoMachineToolsCatalogue1895",
+      "board": [
+        "11"
+      ],
+      "adopt": "Two elevations side by side with a caption block beneath; catalogue plate layout for the CAD elevation library",
+      "avoid": "Engraved shading, aged paper tone",
+      "verified_in": "Board 11 render, checked visually 21 Dec 2026",
+      "provenance": "sourced",
+      "source_url": "https://archive.org/details/WilliamSellersAndCoMachineToolsCatalogue1895",
+      "provenance_label": "Source: https://archive.org/details/WilliamSellersAndCoMachineToolsCatalogue1895"
+    },
+    {
+      "id": "sellers-eye-bar-drill",
+      "title": "William Sellers & Co., eye-bar drilling machine plate (1895 catalogue, public domain)",
+      "category": "machine-tool catalogue",
+      "url": "https://archive.org/details/WilliamSellersAndCoMachineToolsCatalogue1895",
+      "board": [
+        "11"
+      ],
+      "adopt": "One machine per plate with a single paragraph of spec text",
+      "avoid": "Engraved shading",
+      "verified_in": "Board 11 render, checked visually 21 Dec 2026",
+      "provenance": "sourced",
+      "source_url": "https://archive.org/details/WilliamSellersAndCoMachineToolsCatalogue1895",
+      "provenance_label": "Source: https://archive.org/details/WilliamSellersAndCoMachineToolsCatalogue1895"
+    },
+    {
+      "id": "quackenbush-lathe-patent",
+      "title": "H. M. Quackenbush metal-turning lathe, patent drawing (public domain)",
+      "category": "patent drawing",
+      "url": "https://commons.wikimedia.org/wiki/File:H._M._Quackenbush_Metal-Turning_Lathe_-_DPLA_-_af0524f6a00f077226e64f85092c34e4_(page_1).jpg",
+      "board": [
+        "11"
+      ],
+      "adopt": "Fine line work, figure numbers and a ruled border; technical drawing as a calm graphic",
+      "avoid": "Handwritten notes and aged paper",
+      "verified_in": "Board 11 render, checked visually 21 Dec 2026",
+      "provenance": "sourced",
+      "source_url": "https://commons.wikimedia.org/wiki/File:H._M._Quackenbush_Metal-Turning_Lathe_-_DPLA_-_af0524f6a00f077226e64f85092c34e4_(page_1).jpg",
+      "provenance_label": "Source: https://commons.wikimedia.org/wiki/File:H._M._Quackenbush_Metal-Turning_Lathe_-_DPLA_-_af0524f6a00f077226e64f85092c34e4_(page_1).jpg"
+    },
+    {
+      "id": "gas-engine-governor-patent",
+      "title": "Gas engine governor valve, US patent 656,408, 1900 (public domain)",
+      "category": "patent drawing",
+      "url": "https://commons.wikimedia.org/wiki/File:Gas_Engine_Governor_Patent_656,_408.jpg",
+      "board": [
+        "11"
+      ],
+      "adopt": "Section and elevation with lettered callouts on clean white",
+      "avoid": "Decorative patent header type",
+      "verified_in": "Board 11 render, checked visually 21 Dec 2026",
+      "provenance": "sourced",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Gas_Engine_Governor_Patent_656,_408.jpg",
+      "provenance_label": "Source: https://commons.wikimedia.org/wiki/File:Gas_Engine_Governor_Patent_656,_408.jpg"
+    },
+    {
+      "id": "braun-atelier-stack",
+      "title": "Braun Atelier hi-fi stack, catalogue 1987/88",
+      "category": "Braun catalogue",
+      "url": "https://archive.org/details/1987-88-braun-die-atelier-anlage",
+      "board": [
+        "11"
+      ],
+      "adopt": "Frontal, symmetrical product view of stacked black units",
+      "avoid": "The deep blue backdrop",
+      "verified_in": "Board 11 render, checked visually 21 Dec 2026",
+      "provenance": "sourced",
+      "source_url": "https://archive.org/details/1987-88-braun-die-atelier-anlage",
+      "provenance_label": "Source: https://archive.org/details/1987-88-braun-die-atelier-anlage"
+    },
+    {
+      "id": "braun-receiver-r2",
+      "title": "Braun Der Receiver R2, technical data page, catalogue 1987/88",
+      "category": "Braun catalogue",
+      "url": "https://archive.org/details/1987-88-braun-die-atelier-anlage",
+      "board": [
+        "11"
+      ],
+      "adopt": "Technical data set small and exact in a narrow column beside the product",
+      "avoid": "Nothing specific",
+      "verified_in": "Board 11 render, checked visually 21 Dec 2026",
+      "provenance": "sourced",
+      "source_url": "https://archive.org/details/1987-88-braun-die-atelier-anlage",
+      "provenance_label": "Source: https://archive.org/details/1987-88-braun-die-atelier-anlage"
+    },
+    {
+      "id": "haer-reheating-furnace",
+      "title": "Heated cakes moved from reheating furnace to run-out line, American Brass Foundry, Buffalo (HAER, public domain)",
+      "category": "industrial photography",
+      "url": "https://commons.wikimedia.org/wiki/File:HEATED_CAKES_MECHANICALLY_TRANSFERRED_FROM_REHEATING_FURNACE_TO_RUN-OUT_LINE_OF_-43_HOT_MILL_FOR_STRIP_ROLLING._-_American_Brass_Foundry,_70_Sayre_Street,_Buffalo,_Erie_County,_NY_HAER_NY,15-BUF,25-16.tif",
+      "board": [
+        "12"
+      ],
+      "adopt": "Lit steel moving through a dark hall; one warm light source against deep shadow",
+      "avoid": "Low archival resolution for large use",
+      "verified_in": "Board 12 render, checked visually 21 Dec 2026",
+      "provenance": "sourced",
+      "source_url": "https://commons.wikimedia.org/wiki/File:HEATED_CAKES_MECHANICALLY_TRANSFERRED_FROM_REHEATING_FURNACE_TO_RUN-OUT_LINE_OF_-43_HOT_MILL_FOR_STRIP_ROLLING._-_American_Brass_Foundry,_70_Sayre_Street,_Buffalo,_Erie_County,_NY_HAER_NY,15-BUF,25-16.tif",
+      "provenance_label": "Source: https://commons.wikimedia.org/wiki/File:HEATED_CAKES_MECHANICALLY_TRANSFERRED_FROM_REHEATING_FURNACE_TO_RUN-OUT_LINE_OF_-43_HOT_MILL_FOR_STRIP_ROLLING._-_American_Brass_Foundry,_70_Sayre_Street,_Buffalo,_Erie_County,_NY_HAER_NY,15-BUF,25-16.tif"
+    },
+    {
+      "id": "haer-generator-house-clerestory",
+      "title": "Interior of 1902 generator house with clerestory, Boston Manufacturing Company, Waltham (HAER, public domain)",
+      "category": "industrial photography",
+      "url": "https://commons.wikimedia.org/wiki/File:INTERIOR_OF_1902_GENERATOR_HOUSE._EAST_EXTERIOR_WALL_IS_AT_LEFT._CLERESTORY_AT_TOP_IS_ALSO_SEEN_FROM_THE_OUTSIDE_IN_PHOTO_-_14._-_Boston_Manufacturing_Company,_144-190_Moody_HAER_MASS,9-WALTH,4-66.tif",
+      "board": [
+        "12"
+      ],
+      "adopt": "Daylight from high clerestory windows onto an empty floor; calm architectural light",
+      "avoid": "Nothing specific",
+      "verified_in": "Board 12 render, checked visually 21 Dec 2026",
+      "provenance": "sourced",
+      "source_url": "https://commons.wikimedia.org/wiki/File:INTERIOR_OF_1902_GENERATOR_HOUSE._EAST_EXTERIOR_WALL_IS_AT_LEFT._CLERESTORY_AT_TOP_IS_ALSO_SEEN_FROM_THE_OUTSIDE_IN_PHOTO_-_14._-_Boston_Manufacturing_Company,_144-190_Moody_HAER_MASS,9-WALTH,4-66.tif",
+      "provenance_label": "Source: https://commons.wikimedia.org/wiki/File:INTERIOR_OF_1902_GENERATOR_HOUSE._EAST_EXTERIOR_WALL_IS_AT_LEFT._CLERESTORY_AT_TOP_IS_ALSO_SEEN_FROM_THE_OUTSIDE_IN_PHOTO_-_14._-_Boston_Manufacturing_Company,_144-190_Moody_HAER_MASS,9-WALTH,4-66.tif"
+    },
+    {
+      "id": "pexels-steel-factory-interior",
+      "title": "Industrial steel factory interior with machinery (Pexels License)",
+      "category": "industrial photography",
+      "url": "https://www.pexels.com/photo/industrial-steel-factory-interior-with-machinery-36397942/",
+      "board": [
+        "12"
+      ],
+      "adopt": "Heavy structure and machinery in low light, no people",
+      "avoid": "Reference only; do not ship stock photos as Stamped imagery",
+      "verified_in": "Board 12 render, checked visually 21 Dec 2026",
+      "provenance": "sourced",
+      "source_url": "https://www.pexels.com/photo/industrial-steel-factory-interior-with-machinery-36397942/",
+      "provenance_label": "Source: https://www.pexels.com/photo/industrial-steel-factory-interior-with-machinery-36397942/"
+    },
+    {
+      "id": "trumbull-hot-sheet-mills-1913",
+      "title": "Hot sheet mills, Trumbull Steel, 1913 (public domain)",
+      "category": "industrial photography",
+      "url": "https://commons.wikimedia.org/wiki/File:Hot_sheet_mills_-_Trumbull_Steel_1913.jpg",
+      "board": [
+        "12"
+      ],
+      "adopt": "Long mill hall in black and white with repeated stands receding; depth along the line",
+      "avoid": "Nothing specific",
+      "verified_in": "Board 12 render, checked visually 21 Dec 2026",
+      "provenance": "sourced",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Hot_sheet_mills_-_Trumbull_Steel_1913.jpg",
+      "provenance_label": "Source: https://commons.wikimedia.org/wiki/File:Hot_sheet_mills_-_Trumbull_Steel_1913.jpg"
+    },
+    {
+      "id": "pexels-molten-metal-ladles",
+      "title": "Wagons with vats of molten metal in a steelworks (Pexels License)",
+      "category": "industrial photography",
+      "url": "https://www.pexels.com/photo/wagons-with-vats-of-molten-metal-in-a-steelworks-6804258/",
+      "board": [
+        "12"
+      ],
+      "adopt": "Orange glow from molten steel against a dark plant; heat as the only colour",
+      "avoid": "Reference only",
+      "verified_in": "Board 12 render, checked visually 21 Dec 2026",
+      "provenance": "sourced",
+      "source_url": "https://www.pexels.com/photo/wagons-with-vats-of-molten-metal-in-a-steelworks-6804258/",
+      "provenance_label": "Source: https://www.pexels.com/photo/wagons-with-vats-of-molten-metal-in-a-steelworks-6804258/"
+    },
+    {
+      "id": "pexels-inside-steel-mill",
+      "title": "The inside of a steel mill (Pexels License)",
+      "category": "industrial photography",
+      "url": "https://www.pexels.com/photo/the-inside-of-a-steel-mill-8803230/",
+      "board": [
+        "12"
+      ],
+      "adopt": "Furnace glow and silhouetted equipment",
+      "avoid": "Saturated orange cast if used large; reference only",
+      "verified_in": "Board 12 render, checked visually 21 Dec 2026",
+      "provenance": "sourced",
+      "source_url": "https://www.pexels.com/photo/the-inside-of-a-steel-mill-8803230/",
+      "provenance_label": "Source: https://www.pexels.com/photo/the-inside-of-a-steel-mill-8803230/"
+    },
+    {
+      "id": "editorial-clerestory-press-hall",
+      "title": "Stamped 12.7 Clerestory press hall, Tier 1 chapter opener",
+      "category": "Stamped editorial photo",
+      "url": null,
+      "download": "https://github.com/Stamped-Energy/stamped-external/releases/download/design-assets-2026-12-21-v2/editorial-clerestory-press-hall.jpg",
+      "board": [
+        "12"
+      ],
+      "adopt": "Stamped-owned editorial image for website, deck and film use",
+      "avoid": "",
+      "verified_in": "Board 12 render",
+      "provenance": "generated_by_design",
+      "provenance_label": "Generated by Design (AI)",
+      "source_url": null
+    },
+    {
+      "id": "editorial-cnc-manifold-white",
+      "title": "Stamped 12.8 Machined manifold on white, Tier 2 macro study",
+      "category": "Stamped editorial photo",
+      "url": null,
+      "download": "https://github.com/Stamped-Energy/stamped-external/releases/download/design-assets-2026-12-21-v2/editorial-cnc-manifold-white.jpg",
+      "board": [
+        "12"
+      ],
+      "adopt": "Stamped-owned editorial image for website, deck and film use",
+      "avoid": "",
+      "verified_in": "Board 12 render",
+      "provenance": "generated_by_design",
+      "provenance_label": "Generated by Design (AI)",
+      "source_url": null
+    },
+    {
+      "id": "editorial-braun-dial-macro",
+      "title": "Stamped 12.9 Knurled dial macro with one orange index mark, Tier 2 macro study",
+      "category": "Stamped editorial photo",
+      "url": null,
+      "download": "https://github.com/Stamped-Energy/stamped-external/releases/download/design-assets-2026-12-21-v2/editorial-braun-dial-macro.jpg",
+      "board": [
+        "12"
+      ],
+      "adopt": "Stamped-owned editorial image for website, deck and film use",
+      "avoid": "",
+      "verified_in": "Board 12 render",
+      "provenance": "generated_by_design",
+      "provenance_label": "Generated by Design (AI)",
+      "source_url": null
+    },
+    {
+      "id": "editorial-reheat-billet-dark",
+      "title": "Stamped 12.10 Reheat billet on the roller table, Tier 1 dark chapter",
+      "category": "Stamped editorial photo",
+      "url": null,
+      "download": "https://github.com/Stamped-Energy/stamped-external/releases/download/design-assets-2026-12-21-v2/editorial-reheat-billet-dark.jpg",
+      "board": [
+        "12"
+      ],
+      "adopt": "Stamped-owned editorial image for website, deck and film use",
+      "avoid": "",
+      "verified_in": "Board 12 render",
+      "provenance": "generated_by_design",
+      "provenance_label": "Generated by Design (AI)",
+      "source_url": null
+    }
+  ],
+  "x_posts": [
+    {
+      "account": "@RealMarvelX",
+      "url": "https://x.com/RealMarvelX/status/2129124480827957477",
+      "takeaway": "Structured design specs such as DESIGN.md beat ad-hoc prompting",
+      "verified_in": "design-systems-and-sections-research.md section 4 (X API search, 21 Dec 2026)"
+    },
+    {
+      "account": "@Voxyz_ai",
+      "url": "https://x.com/Voxyz_ai/status/2106474370860548341",
+      "takeaway": "Show 3 to 5 high-craft reference sites before layout",
+      "verified_in": "design-systems-and-sections-research.md section 4 (X API search, 21 Dec 2026)"
+    },
+    {
+      "account": "@impeccable_ai",
+      "url": "https://x.com/impeccable_ai/status/2066890036646449455",
+      "takeaway": "Design linting as a build loop",
+      "verified_in": "design-systems-and-sections-research.md section 4 (X API search, 21 Dec 2026)"
+    },
+    {
+      "account": "@RoundtableSpace",
+      "url": "https://x.com/RoundtableSpace/status/2093318933151658245",
+      "takeaway": "Anti-slop tools replace vague adjectives with explicit palettes, pairings, spacing and anti-patterns",
+      "verified_in": "design-systems-and-sections-research.md section 4 (X API search, 21 Dec 2026)"
+    },
+    {
+      "account": "@RoundtableSpace",
+      "url": "https://x.com/RoundtableSpace/status/2113106821091143750",
+      "takeaway": "Same anti-slop stack thread",
+      "verified_in": "design-systems-and-sections-research.md section 4 (X API search, 21 Dec 2026)"
+    },
+    {
+      "account": "@birmeya",
+      "url": "https://x.com/birmeya/status/2121592703708282983",
+      "takeaway": "Pipeline style, design, system, build, review",
+      "verified_in": "design-systems-and-sections-research.md section 4 (X API search, 21 Dec 2026)"
+    },
+    {
+      "account": "@alex_atoms",
+      "url": "https://x.com/alex_atoms/status/2124407298626027692",
+      "takeaway": "Emil Kowalski motion skill: crisp deceleration, purposeful durations, no gratuitous bounce",
+      "verified_in": "design-systems-and-sections-research.md section 4 (X API search, 21 Dec 2026)"
+    },
+    {
+      "account": "@marcthecreatorr",
+      "url": "https://x.com/marcthecreatorr/status/2079200716049289503",
+      "takeaway": "Same motion skill",
+      "verified_in": "design-systems-and-sections-research.md section 4 (X API search, 21 Dec 2026)"
+    },
+    {
+      "account": "@WojakTheDev",
+      "url": "https://x.com/WojakTheDev/status/2127843282285998425",
+      "takeaway": "A root DESIGN.md locks colour, type, spacing and geometry",
+      "verified_in": "design-systems-and-sections-research.md section 4 (X API search, 21 Dec 2026)"
+    },
+    {
+      "account": "@nozmen",
+      "url": "https://x.com/nozmen/status/2132452497927073977",
+      "takeaway": "Creator of getdesign.md; same DESIGN.md point",
+      "verified_in": "design-systems-and-sections-research.md section 4 (X API search, 21 Dec 2026)"
+    },
+    {
+      "account": "@MomenBuilds",
+      "url": "https://x.com/MomenBuilds/status/2132984874931769562",
+      "takeaway": "Inspect 3 to 5 screens of the same product before extracting a system",
+      "verified_in": "design-systems-and-sections-research.md section 4 (X API search, 21 Dec 2026)"
+    }
+  ],
+  "release_v2": "https://github.com/Stamped-Energy/stamped-external/releases/tag/design-assets-2026-12-21-v2",
+  "release_v3": "https://github.com/Stamped-Energy/stamped-external/releases/tag/design-assets-2026-12-21-v3",
+  "provenance_legend": {
+    "sourced": "External reference. source_url is the recorded source; provenance_label is the line shown under the image on the board.",
+    "generated_by_design": "Image generated by Design (AI). source_url is null.",
+    "stamped_internal": "Stamped internal asset: Stamped product UI, website concepts, print, collateral, twin renders, or graphics composed by Design."
+  },
+  "board_tiles": [
+    {
+      "board": "01",
+      "tile": "01.1",
+      "title": "TAKE: Home 01, full-bleed dark dusk hero + split arrow H1",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://www.forgis.com",
+      "source_url": "https://www.forgis.com",
+      "recorded_in": "REFERENCES.json forgis-home-hero"
+    },
+    {
+      "board": "01",
+      "tile": "01.2",
+      "title": "ADAPT: Home 02, dark line-art brain of factories globe",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://www.forgis.com",
+      "source_url": "https://www.forgis.com",
+      "recorded_in": "REFERENCES.json forgis-world-model"
+    },
+    {
+      "board": "01",
+      "tile": "01.3",
+      "title": "TAKE: Home 03, light ground + stacked orange alarm cards",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://www.forgis.com",
+      "source_url": "https://www.forgis.com",
+      "recorded_in": "REFERENCES.json forgis-data-chaos"
+    },
+    {
+      "board": "01",
+      "tile": "01.4",
+      "title": "NO: Yellow, Home 04, yellow Hyperion band + corner mono telemetry",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://www.forgis.com",
+      "source_url": "https://www.forgis.com",
+      "recorded_in": "REFERENCES.json forgis-hyperion"
+    },
+    {
+      "board": "01",
+      "tile": "01.5",
+      "title": "TAKE: Home 06, monumental light-weight",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://www.forgis.com",
+      "source_url": "https://www.forgis.com",
+      "recorded_in": "REFERENCES.json forgis-pillars"
+    },
+    {
+      "board": "01",
+      "tile": "01.6",
+      "title": "ADAPT: Home 08, gunmetal technical drawing + control line",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://www.forgis.com",
+      "source_url": "https://www.forgis.com",
+      "recorded_in": "REFERENCES.json forgis-control"
+    },
+    {
+      "board": "01",
+      "tile": "01.7",
+      "title": "TAKE: Product 01, dark blue-graded factory + laptop hero",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://www.forgis.com/product",
+      "source_url": "https://www.forgis.com/product",
+      "recorded_in": "REFERENCES.json forgis-product-hero"
+    },
+    {
+      "board": "01",
+      "tile": "01.8",
+      "title": "STAMPED WINS: Product 02, translucent isometric factory + flows",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://www.forgis.com/product",
+      "source_url": "https://www.forgis.com/product",
+      "recorded_in": "REFERENCES.json forgis-isometric"
+    },
+    {
+      "board": "01",
+      "tile": "01.9",
+      "title": "TAKE: Product 03, named uptime agent card over machine",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://www.forgis.com/product",
+      "source_url": "https://www.forgis.com/product",
+      "recorded_in": "REFERENCES.json forgis-agent-card"
+    },
+    {
+      "board": "01",
+      "tile": "01.10",
+      "title": "CONFLICT: Product 06, throughput agent, yellow bottleneck",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://www.forgis.com/product",
+      "source_url": "https://www.forgis.com/product",
+      "recorded_in": "REFERENCES.json forgis-throughput-yellow"
+    },
+    {
+      "board": "01",
+      "tile": "01.11",
+      "title": "TAKE: Product 07, factory overview with + hotspots & tabs",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://www.forgis.com/product",
+      "source_url": "https://www.forgis.com/product",
+      "recorded_in": "REFERENCES.json forgis-overview"
+    },
+    {
+      "board": "01",
+      "tile": "01.12",
+      "title": "TAKE: Product 09, crisp white UI chart tiles on light grey",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://www.forgis.com/product",
+      "source_url": "https://www.forgis.com/product",
+      "recorded_in": "REFERENCES.json forgis-ui-tiles"
+    },
+    {
+      "board": "02",
+      "tile": "02.1",
+      "title": "HERO: Nominal, dark hardware hero with clean editorial type",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://nominal.io",
+      "source_url": "https://nominal.io",
+      "recorded_in": "REFERENCES.json nominal"
+    },
+    {
+      "board": "02",
+      "tile": "02.2",
+      "title": "AGENTS: Nominal, Agents do the digging, real UI proof band",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://nominal.io",
+      "source_url": "https://nominal.io",
+      "recorded_in": "REFERENCES.json nominal"
+    },
+    {
+      "board": "02",
+      "tile": "02.3",
+      "title": "PHOTO: Hadrian, real factory floor photography grid",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://hadrian.co",
+      "source_url": "https://hadrian.co",
+      "recorded_in": "REFERENCES.json hadrian"
+    },
+    {
+      "board": "02",
+      "tile": "02.4",
+      "title": "DARK: Machina Labs, moody industrial robotics contrast",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://machinalabs.ai",
+      "source_url": "https://machinalabs.ai",
+      "recorded_in": "REFERENCES.json machina-labs"
+    },
+    {
+      "board": "02",
+      "tile": "02.5",
+      "title": "TONE: Anduril, stark monochrome authority & editorial restraint",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://anduril.com",
+      "source_url": "https://anduril.com",
+      "recorded_in": "REFERENCES.json anduril"
+    },
+    {
+      "board": "02",
+      "tile": "02.6",
+      "title": "SIMULATION: Applied Intuition, simulation-first engineering hero",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://appliedintuition.com",
+      "source_url": "https://appliedintuition.com",
+      "recorded_in": "REFERENCES.json applied-intuition"
+    },
+    {
+      "board": "02",
+      "tile": "02.7",
+      "title": "TYPE: Saronic, clean hardware-first industrial typography",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://saronic.com",
+      "source_url": "https://saronic.com",
+      "recorded_in": "REFERENCES.json saronic"
+    },
+    {
+      "board": "02",
+      "tile": "02.8",
+      "title": "UI CRAFT: Linear, restrained hairline UI framing & type hierarchy",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://linear.app",
+      "source_url": "https://linear.app",
+      "recorded_in": "REFERENCES.json linear"
+    },
+    {
+      "board": "02",
+      "tile": "02.9",
+      "title": "DIAGRAMS: Vercel, hairline grid & crisp technical diagramming",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://vercel.com",
+      "source_url": "https://vercel.com",
+      "recorded_in": "REFERENCES.json vercel"
+    },
+    {
+      "board": "03",
+      "tile": "03.1",
+      "title": "LOCKED: Workbench DS (7 Dec), authoritative light UI grammar",
+      "provenance": "stamped_internal",
+      "provenance_label": "Stamped internal asset",
+      "source_url": null,
+      "recorded_in": "manifest.json: local /workspace/design/stamped/"
+    },
+    {
+      "board": "03",
+      "tile": "03.2",
+      "title": "LIVE UI: Product UI (PR #292), live twin + machine inspector",
+      "provenance": "stamped_internal",
+      "provenance_label": "Stamped internal asset",
+      "source_url": null,
+      "recorded_in": "manifest.json: Stamped twin / product UI"
+    },
+    {
+      "board": "03",
+      "tile": "03.3",
+      "title": "LIVE UI: Product UI (PR #292), Decide / Commit approval step",
+      "provenance": "stamped_internal",
+      "provenance_label": "Stamped internal asset",
+      "source_url": null,
+      "recorded_in": "manifest.json: local /workspace/design/stamped/"
+    },
+    {
+      "board": "03",
+      "tile": "03.4",
+      "title": "CONFLICT: Dark website hero concept, old H1 + stock CNC photo",
+      "provenance": "stamped_internal",
+      "provenance_label": "Stamped internal asset",
+      "source_url": null,
+      "recorded_in": "manifest.json: local; Stamped new-website concept (uses Pexels CNC photo 20607184 as its background)"
+    },
+    {
+      "board": "03",
+      "tile": "03.5",
+      "title": "KEEP BASE: Brochure v8 p1, clean cover",
+      "provenance": "stamped_internal",
+      "provenance_label": "Stamped internal asset",
+      "source_url": null,
+      "recorded_in": "manifest.json: stamped-external brochure/stamped-brochure-v8.pdf"
+    },
+    {
+      "board": "03",
+      "tile": "03.6",
+      "title": "CONFLICT: Brochure v8 p3, stock hard-hat photo",
+      "provenance": "stamped_internal",
+      "provenance_label": "Stamped internal asset",
+      "source_url": null,
+      "recorded_in": "manifest.json: stamped-external brochure/stamped-brochure-v8.pdf"
+    },
+    {
+      "board": "03",
+      "tile": "03.7",
+      "title": "FINAL: Hackathon banner (final), editorial engraving",
+      "provenance": "stamped_internal",
+      "provenance_label": "Stamped internal asset",
+      "source_url": null,
+      "recorded_in": "manifest.json: local /workspace/design/stamped/"
+    },
+    {
+      "board": "03",
+      "tile": "03.8",
+      "title": "REVIEW: Co-founder business card r2",
+      "provenance": "stamped_internal",
+      "provenance_label": "Stamped internal asset",
+      "source_url": null,
+      "recorded_in": "manifest.json: local /workspace/design/stamped/"
+    },
+    {
+      "board": "04",
+      "tile": "04.1",
+      "title": "SIGNATURE: Stamped 2.5D twin Line A normal state",
+      "provenance": "stamped_internal",
+      "provenance_label": "Stamped internal asset",
+      "source_url": null,
+      "recorded_in": "manifest.json: Stamped 2.5D isometric twin"
+    },
+    {
+      "board": "04",
+      "tile": "04.2",
+      "title": "CONFLICT: Line A constraint, old coral/red/green palette",
+      "provenance": "stamped_internal",
+      "provenance_label": "Stamped internal asset",
+      "source_url": null,
+      "recorded_in": "manifest.json: Stamped 2.5D isometric twin"
+    },
+    {
+      "board": "04",
+      "tile": "04.3",
+      "title": "ASSET: Stamped twin kit, modular isometric machine library",
+      "provenance": "stamped_internal",
+      "provenance_label": "Stamped internal asset",
+      "source_url": null,
+      "recorded_in": "manifest.json: Stamped 2.5D isometric twin"
+    },
+    {
+      "board": "04",
+      "tile": "04.4",
+      "title": "FIX TAG: Press shop twin render",
+      "provenance": "stamped_internal",
+      "provenance_label": "Stamped internal asset",
+      "source_url": null,
+      "recorded_in": "manifest.json: Stamped 2.5D isometric twin"
+    },
+    {
+      "board": "04",
+      "tile": "04.5",
+      "title": "DIAGRAM: Forgis line-art diagram, crisp mono labels on dark",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://www.forgis.com/forgis",
+      "source_url": "https://www.forgis.com/forgis",
+      "recorded_in": "manifest.json forgis-home-world-model-line-diagram"
+    },
+    {
+      "board": "04",
+      "tile": "04.6",
+      "title": "PATTERN: Forgis agent call-out card anchored on isometric line",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://www.forgis.com/forgis",
+      "source_url": "https://www.forgis.com/forgis",
+      "recorded_in": "manifest.json forgis-product-quality-agent-isometric"
+    },
+    {
+      "board": "04",
+      "tile": "04.7",
+      "title": "EDITORIAL: 1913 Watt governor ink engraving",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://commons.wikimedia.org/wiki/File:Centrifugal_governor_(Heat_Engines,_1913).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Centrifugal_governor_(Heat_Engines,_1913).jpg",
+      "recorded_in": "hackathon-banner/README.md, Public-Domain Asset Sources"
+    },
+    {
+      "board": "04",
+      "tile": "04.8",
+      "title": "PRINT REF: VeriCut Corporate 2024, industrial brochure grid ref",
+      "provenance": "sourced",
+      "provenance_label": "Source: VeriCut 2024 print, stamped-external brochure/old-versions/ref/",
+      "source_url": null,
+      "recorded_in": "manifest.json: stamped-external brochure/old-versions/ref/ (VeriCut 2024 print); no URL recorded"
+    },
+    {
+      "board": "04",
+      "tile": "04.9",
+      "title": "PRINT REF: VeriCut Force 2024, technical data sheet hierarchy",
+      "provenance": "sourced",
+      "provenance_label": "Source: VeriCut 2024 print, stamped-external brochure/old-versions/ref/",
+      "source_url": null,
+      "recorded_in": "manifest.json: stamped-external brochure/old-versions/ref/ (VeriCut 2024 print); no URL recorded"
+    },
+    {
+      "board": "05",
+      "tile": "05.1",
+      "title": "SWISS GRID: Beethoven 1955",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://commons.wikimedia.org/wiki/File:Josef_Müller-Brockmann._beethoven_poster(1955).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Josef_M%C3%BCller-Brockmann._beethoven_poster(1955).jpg",
+      "recorded_in": "REFERENCES.json jmb-beethoven-1955"
+    },
+    {
+      "board": "05",
+      "tile": "05.2",
+      "title": "SIGNAL: 1957 poster",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://commons.wikimedia.org/wiki/File:Josef_Müller-Brockmann_1957.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Josef_M%C3%BCller-Brockmann_1957.jpg",
+      "recorded_in": "REFERENCES.json jmb-1957-orange"
+    },
+    {
+      "board": "05",
+      "tile": "05.3",
+      "title": "SCALE: Form & Farbe 1951",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://commons.wikimedia.org/wiki/File:Form_Farbe_Gewerbemuseum_Winterthur_1951.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Form_Farbe_Gewerbemuseum_Winterthur_1951.jpg",
+      "recorded_in": "REFERENCES.json hofmann-form-farbe-1951"
+    },
+    {
+      "board": "05",
+      "tile": "05.4",
+      "title": "TYPE: 1959 four sculptors",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://commons.wikimedia.org/wiki/File:1959_-_Kunsthalle_Basel_-_4_Bildhauer.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:1959_-_Kunsthalle_Basel_-_4_Bildhauer.jpg",
+      "recorded_in": "REFERENCES.json kunsthalle-1959-sculptors"
+    },
+    {
+      "board": "05",
+      "tile": "05.5",
+      "title": "CONTRAST: Kunsthalle Basel 1962",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://commons.wikimedia.org/wiki/File:1962_-_Kunsthalle_Basel_-_Rothko_Chillida.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:1962_-_Kunsthalle_Basel_-_Rothko_Chillida.jpg",
+      "recorded_in": "REFERENCES.json kunsthalle-1962-rothko-chillida"
+    },
+    {
+      "board": "05",
+      "tile": "05.6",
+      "title": "PRINT: 1959 Gubler Zurkinden",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://commons.wikimedia.org/wiki/File:Kunsthalle_Basel_Gubler_Zurkinden_1959.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Kunsthalle_Basel_Gubler_Zurkinden_1959.jpg",
+      "recorded_in": "REFERENCES.json kunsthalle-1959-gubler"
+    },
+    {
+      "board": "05",
+      "tile": "05.7",
+      "title": "GRID: Grid Systems cover",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://commons.wikimedia.org/wiki/File:Raster-Systeme-Cover.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Raster-Systeme-Cover.jpg",
+      "recorded_in": "REFERENCES.json jmb-grid-systems"
+    },
+    {
+      "board": "05",
+      "tile": "05.8",
+      "title": "DIAGONAL: Musica Viva",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://commons.wikimedia.org/wiki/File:Musica_Viva._Müller-Brockmann.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Musica_Viva._M%C3%BCller-Brockmann.jpg",
+      "recorded_in": "REFERENCES.json jmb-musica-viva"
+    },
+    {
+      "board": "05",
+      "tile": "05.9",
+      "title": "MANUAL: NASA standards 1976, colour standards",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://archive.org/details/NASA_Graphics_Standards_Manual",
+      "source_url": "https://archive.org/details/NASA_Graphics_Standards_Manual",
+      "recorded_in": "REFERENCES.json nasa-1976-colour"
+    },
+    {
+      "board": "05",
+      "tile": "05.10",
+      "title": "RULES: NASA manual, logotype colour use",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://archive.org/details/NASA_Graphics_Standards_Manual",
+      "source_url": "https://archive.org/details/NASA_Graphics_Standards_Manual",
+      "recorded_in": "REFERENCES.json nasa-1976-logotype"
+    },
+    {
+      "board": "05",
+      "tile": "05.11",
+      "title": "INDUSTRIAL: Olivetti Caratteri",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://archive.org/details/lfapintori0042",
+      "source_url": "https://archive.org/details/lfapintori0042",
+      "recorded_in": "REFERENCES.json olivetti-caratteri"
+    },
+    {
+      "board": "05",
+      "tile": "05.12",
+      "title": "MODULAR: Lettera 22 brochure",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://archive.org/details/lfapintori0026",
+      "source_url": "https://archive.org/details/lfapintori0026",
+      "recorded_in": "REFERENCES.json olivetti-lettera-22"
+    },
+    {
+      "board": "06",
+      "tile": "06.1",
+      "title": "FORGIS, world-model schematic",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://www.forgis.com",
+      "source_url": "https://www.forgis.com",
+      "recorded_in": "REFERENCES.json forgis-world-model"
+    },
+    {
+      "board": "06",
+      "tile": "06.2",
+      "title": "FORGIS, signal chapter slam",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://www.forgis.com",
+      "source_url": "https://www.forgis.com",
+      "recorded_in": "REFERENCES.json forgis-hyperion"
+    },
+    {
+      "board": "06",
+      "tile": "06.3",
+      "title": "NOMINAL, focused UI proof",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://nominal.io",
+      "source_url": "https://nominal.io",
+      "recorded_in": "REFERENCES.json nominal"
+    },
+    {
+      "board": "06",
+      "tile": "06.4",
+      "title": "NOMINAL, mid-page polarity flip",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://nominal.io",
+      "source_url": "https://nominal.io",
+      "recorded_in": "REFERENCES.json nominal"
+    },
+    {
+      "board": "06",
+      "tile": "06.5",
+      "title": "ANDURIL, hardware plate grid",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://anduril.com",
+      "source_url": "https://anduril.com",
+      "recorded_in": "REFERENCES.json anduril"
+    },
+    {
+      "board": "06",
+      "tile": "06.6",
+      "title": "HADRIAN, real floor credibility",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://hadrian.co",
+      "source_url": "https://hadrian.co",
+      "recorded_in": "REFERENCES.json hadrian"
+    },
+    {
+      "board": "06",
+      "tile": "06.7",
+      "title": "LINEAR, hairline dark elevation",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://linear.app",
+      "source_url": "https://linear.app",
+      "recorded_in": "REFERENCES.json linear"
+    },
+    {
+      "board": "06",
+      "tile": "06.8",
+      "title": "STRIPE, single-card choreography",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://stripe.com",
+      "source_url": "https://stripe.com",
+      "recorded_in": "REFERENCES.json stripe"
+    },
+    {
+      "board": "06",
+      "tile": "06.9",
+      "title": "VERCEL, exposed structural grid",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://vercel.com",
+      "source_url": "https://vercel.com",
+      "recorded_in": "REFERENCES.json vercel"
+    },
+    {
+      "board": "07",
+      "tile": "07.1",
+      "title": "Obsidian live-action footage frame (Stamped motion study over a Pexels CNC photo)",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://www.pexels.com/photo/close-up-of-a-cnc-milling-machine-20607184/",
+      "source_url": "https://www.pexels.com/photo/close-up-of-a-cnc-milling-machine-20607184/",
+      "recorded_in": "new-website/README.md line 9"
+    },
+    {
+      "board": "07",
+      "tile": "07.2",
+      "title": "Flat orange chapter slam frame",
+      "provenance": "stamped_internal",
+      "provenance_label": "Stamped internal asset",
+      "source_url": null,
+      "recorded_in": "Stamped motion study composed by Design in HTML"
+    },
+    {
+      "board": "07",
+      "tile": "07.3",
+      "title": "Warm-stone UI-in-motion proof frame (Stamped Commit card over a darkened Pexels CNC photo)",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://www.pexels.com/photo/close-up-of-a-cnc-milling-machine-20607184/",
+      "source_url": "https://www.pexels.com/photo/close-up-of-a-cnc-milling-machine-20607184/",
+      "recorded_in": "new-website/README.md line 9"
+    },
+    {
+      "board": "07",
+      "tile": "07.4",
+      "title": "Benchmark: Anduril",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://anduril.com",
+      "source_url": "https://anduril.com",
+      "recorded_in": "REFERENCES.json anduril"
+    },
+    {
+      "board": "07",
+      "tile": "07.5",
+      "title": "Benchmark: Forgis",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://www.forgis.com",
+      "source_url": "https://www.forgis.com",
+      "recorded_in": "REFERENCES.json forgis-hyperion"
+    },
+    {
+      "board": "07",
+      "tile": "07.6",
+      "title": "Benchmark: Linear",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://linear.app",
+      "source_url": "https://linear.app",
+      "recorded_in": "REFERENCES.json linear"
+    },
+    {
+      "board": "07",
+      "tile": "07.7",
+      "title": "Benchmark: Hadrian",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://hadrian.co",
+      "source_url": "https://hadrian.co",
+      "recorded_in": "REFERENCES.json hadrian"
+    },
+    {
+      "board": "08",
+      "tile": "08.1",
+      "title": "Forgis",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://forgis.com/",
+      "source_url": "https://forgis.com/",
+      "recorded_in": "refs/awwwards/capture.mjs"
+    },
+    {
+      "board": "08",
+      "tile": "08.2",
+      "title": "Ethiack, Burocratik",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://ethiack.com/",
+      "source_url": "https://ethiack.com/",
+      "recorded_in": "refs/awwwards/capture.mjs"
+    },
+    {
+      "board": "08",
+      "tile": "08.3",
+      "title": "Obys Agency",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://obys.agency/",
+      "source_url": "https://obys.agency/",
+      "recorded_in": "refs/awwwards/capture.mjs"
+    },
+    {
+      "board": "08",
+      "tile": "08.4",
+      "title": "Polestar",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://www.polestar.com/us/",
+      "source_url": "https://www.polestar.com/us/",
+      "recorded_in": "refs/awwwards/capture.mjs"
+    },
+    {
+      "board": "08",
+      "tile": "08.5",
+      "title": "Teenage Engineering",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://teenage.engineering/",
+      "source_url": "https://teenage.engineering/",
+      "recorded_in": "refs/awwwards/capture.mjs"
+    },
+    {
+      "board": "08",
+      "tile": "08.6",
+      "title": "Koto Studio",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://koto.studio/",
+      "source_url": "https://koto.studio/",
+      "recorded_in": "refs/awwwards/capture.mjs"
+    },
+    {
+      "board": "08",
+      "tile": "08.7",
+      "title": "Pentagram",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://www.pentagram.com/",
+      "source_url": "https://www.pentagram.com/",
+      "recorded_in": "refs/awwwards/recapture.mjs"
+    },
+    {
+      "board": "08",
+      "tile": "08.8",
+      "title": "Rivian",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://rivian.com/",
+      "source_url": "https://rivian.com/",
+      "recorded_in": "refs/awwwards/recapture.mjs"
+    },
+    {
+      "board": "09",
+      "tile": "09.1",
+      "title": "Photo 01, Chiaroscuro Plant Hall",
+      "provenance": "generated_by_design",
+      "provenance_label": "Generated by Design (AI)",
+      "source_url": null,
+      "recorded_in": "Stamped art-direction photo, canonical bespoke asset in Brand Book"
+    },
+    {
+      "board": "09",
+      "tile": "09.2",
+      "title": "Photo 02, Milled Steel Macro",
+      "provenance": "generated_by_design",
+      "provenance_label": "Generated by Design (AI)",
+      "source_url": null,
+      "recorded_in": "Stamped art-direction photo, canonical bespoke asset in Brand Book"
+    },
+    {
+      "board": "09",
+      "tile": "09.3",
+      "title": "Photo 03, Daylight Architectural Floor",
+      "provenance": "generated_by_design",
+      "provenance_label": "Generated by Design (AI)",
+      "source_url": null,
+      "recorded_in": "Stamped art-direction photo, canonical bespoke asset in Brand Book"
+    },
+    {
+      "board": "09",
+      "tile": "09.4",
+      "title": "Core material surfaces swatches",
+      "provenance": "stamped_internal",
+      "provenance_label": "Stamped internal asset",
+      "source_url": null,
+      "recorded_in": "Stamped colour study composed by Design in HTML"
+    },
+    {
+      "board": "09",
+      "tile": "09.5",
+      "title": "Cadence arcs, signature poster on orange",
+      "provenance": "stamped_internal",
+      "provenance_label": "Stamped internal asset",
+      "source_url": null,
+      "recorded_in": "Stamped graphic composed by Design in SVG/HTML"
+    },
+    {
+      "board": "09",
+      "tile": "09.6",
+      "title": "Cadence arcs, architectural whisper on obsidian",
+      "provenance": "stamped_internal",
+      "provenance_label": "Stamped internal asset",
+      "source_url": null,
+      "recorded_in": "Stamped graphic composed by Design in SVG/HTML"
+    },
+    {
+      "board": "09",
+      "tile": "09.7",
+      "title": "Cadence arcs, editorial whisper on warm stone",
+      "provenance": "stamped_internal",
+      "provenance_label": "Stamped internal asset",
+      "source_url": null,
+      "recorded_in": "Stamped graphic composed by Design in SVG/HTML"
+    },
+    {
+      "board": "10",
+      "tile": "10.1",
+      "title": "Instrument, Work",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://www.instrument.com/work",
+      "source_url": "https://www.instrument.com/work",
+      "recorded_in": "REFERENCES.json instrument-work"
+    },
+    {
+      "board": "10",
+      "tile": "10.2",
+      "title": "Linear, Method",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://linear.app/method",
+      "source_url": "https://linear.app/method",
+      "recorded_in": "REFERENCES.json linear-method"
+    },
+    {
+      "board": "10",
+      "tile": "10.3",
+      "title": "Teenage Engineering, Products",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://teenage.engineering/products",
+      "source_url": "https://teenage.engineering/products",
+      "recorded_in": "REFERENCES.json teenage-products"
+    },
+    {
+      "board": "10",
+      "tile": "10.4",
+      "title": "Machina Labs, homepage",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://machinalabs.ai",
+      "source_url": "https://machinalabs.ai",
+      "recorded_in": "REFERENCES.json machinalabs-home"
+    },
+    {
+      "board": "10",
+      "tile": "10.5",
+      "title": "Machina Labs, Capabilities",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://machinalabs.ai/capabilities",
+      "source_url": "https://machinalabs.ai/capabilities",
+      "recorded_in": "REFERENCES.json machinalabs-capabilities"
+    },
+    {
+      "board": "10",
+      "tile": "10.6",
+      "title": "Stripe Press, Built to Grow",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://press.stripe.com/built-to-grow",
+      "source_url": "https://press.stripe.com/built-to-grow",
+      "recorded_in": "REFERENCES.json stripe-press-built-to-grow"
+    },
+    {
+      "board": "11",
+      "tile": "11.1",
+      "title": "Sellers & Co., vertical drilling machines",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://archive.org/details/WilliamSellersAndCoMachineToolsCatalogue1895",
+      "source_url": "https://archive.org/details/WilliamSellersAndCoMachineToolsCatalogue1895",
+      "recorded_in": "REFERENCES.json sellers-drilling-machines"
+    },
+    {
+      "board": "11",
+      "tile": "11.2",
+      "title": "Sellers & Co., eye-bar drilling machine",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://archive.org/details/WilliamSellersAndCoMachineToolsCatalogue1895",
+      "source_url": "https://archive.org/details/WilliamSellersAndCoMachineToolsCatalogue1895",
+      "recorded_in": "REFERENCES.json sellers-eye-bar-drill"
+    },
+    {
+      "board": "11",
+      "tile": "11.3",
+      "title": "Quackenbush metal-turning lathe",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://commons.wikimedia.org/wiki/File:H._M._Quackenbush_Metal-Turning_Lathe_-_DPLA_-_af0524f6a00f077226e64f85092c34e4_(page_1).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:H._M._Quackenbush_Metal-Turning_Lathe_-_DPLA_-_af0524f6a00f077226e64f85092c34e4_(page_1).jpg",
+      "recorded_in": "REFERENCES.json quackenbush-lathe-patent"
+    },
+    {
+      "board": "11",
+      "tile": "11.4",
+      "title": "Gas engine governor valve, patent 656,408",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://commons.wikimedia.org/wiki/File:Gas_Engine_Governor_Patent_656,_408.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Gas_Engine_Governor_Patent_656,_408.jpg",
+      "recorded_in": "REFERENCES.json gas-engine-governor-patent"
+    },
+    {
+      "board": "11",
+      "tile": "11.5",
+      "title": "Braun Atelier, hi-fi stack",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://archive.org/details/1987-88-braun-die-atelier-anlage",
+      "source_url": "https://archive.org/details/1987-88-braun-die-atelier-anlage",
+      "recorded_in": "REFERENCES.json braun-atelier-stack"
+    },
+    {
+      "board": "11",
+      "tile": "11.6",
+      "title": "Braun, Der Receiver R2",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://archive.org/details/1987-88-braun-die-atelier-anlage",
+      "source_url": "https://archive.org/details/1987-88-braun-die-atelier-anlage",
+      "recorded_in": "REFERENCES.json braun-receiver-r2"
+    },
+    {
+      "board": "12",
+      "tile": "12.1",
+      "title": "Reheating furnace to run-out line",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://commons.wikimedia.org/wiki/File:HEATED_CAKES_MECHANICALLY_TRANSFERRED_FROM_REHEATING_FURNACE_TO_RUN-OUT_LINE_OF_-43_HOT_MILL_FOR_STRIP_ROLLING._-_American_Brass_Foundry,_70_Sayre_Street,_Buffalo,_Erie_County,_NY_HAER_NY,15-BUF,25-16.tif",
+      "source_url": "https://commons.wikimedia.org/wiki/File:HEATED_CAKES_MECHANICALLY_TRANSFERRED_FROM_REHEATING_FURNACE_TO_RUN-OUT_LINE_OF_-43_HOT_MILL_FOR_STRIP_ROLLING._-_American_Brass_Foundry,_70_Sayre_Street,_Buffalo,_Erie_County,_NY_HAER_NY,15-BUF,25-16.tif",
+      "recorded_in": "REFERENCES.json haer-reheating-furnace"
+    },
+    {
+      "board": "12",
+      "tile": "12.2",
+      "title": "1902 generator house, clerestory",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://commons.wikimedia.org/wiki/File:INTERIOR_OF_1902_GENERATOR_HOUSE._EAST_EXTERIOR_WALL_IS_AT_LEFT._CLERESTORY_AT_TOP_IS_ALSO_SEEN_FROM_THE_OUTSIDE_IN_PHOTO_-_14._-_Boston_Manufacturing_Company,_144-190_Moody_HAER_MASS,9-WALTH,4-66.tif",
+      "source_url": "https://commons.wikimedia.org/wiki/File:INTERIOR_OF_1902_GENERATOR_HOUSE._EAST_EXTERIOR_WALL_IS_AT_LEFT._CLERESTORY_AT_TOP_IS_ALSO_SEEN_FROM_THE_OUTSIDE_IN_PHOTO_-_14._-_Boston_Manufacturing_Company,_144-190_Moody_HAER_MASS,9-WALTH,4-66.tif",
+      "recorded_in": "REFERENCES.json haer-generator-house-clerestory"
+    },
+    {
+      "board": "12",
+      "tile": "12.3",
+      "title": "Steel factory interior",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://www.pexels.com/photo/industrial-steel-factory-interior-with-machinery-36397942/",
+      "source_url": "https://www.pexels.com/photo/industrial-steel-factory-interior-with-machinery-36397942/",
+      "recorded_in": "REFERENCES.json pexels-steel-factory-interior"
+    },
+    {
+      "board": "12",
+      "tile": "12.4",
+      "title": "Hot sheet mills, 1913",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://commons.wikimedia.org/wiki/File:Hot_sheet_mills_-_Trumbull_Steel_1913.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Hot_sheet_mills_-_Trumbull_Steel_1913.jpg",
+      "recorded_in": "REFERENCES.json trumbull-hot-sheet-mills-1913"
+    },
+    {
+      "board": "12",
+      "tile": "12.5",
+      "title": "Ladles of molten metal in a steelworks",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://www.pexels.com/photo/wagons-with-vats-of-molten-metal-in-a-steelworks-6804258/",
+      "source_url": "https://www.pexels.com/photo/wagons-with-vats-of-molten-metal-in-a-steelworks-6804258/",
+      "recorded_in": "REFERENCES.json pexels-molten-metal-ladles"
+    },
+    {
+      "board": "12",
+      "tile": "12.6",
+      "title": "Inside a steel mill",
+      "provenance": "sourced",
+      "provenance_label": "Source: https://www.pexels.com/photo/the-inside-of-a-steel-mill-8803230/",
+      "source_url": "https://www.pexels.com/photo/the-inside-of-a-steel-mill-8803230/",
+      "recorded_in": "REFERENCES.json pexels-inside-steel-mill"
+    },
+    {
+      "board": "12",
+      "tile": "12.7",
+      "title": "Clerestory press hall",
+      "provenance": "generated_by_design",
+      "provenance_label": "Generated by Design (AI)",
+      "source_url": null,
+      "recorded_in": "Stamped editorial photo"
+    },
+    {
+      "board": "12",
+      "tile": "12.8",
+      "title": "Machined manifold on white",
+      "provenance": "generated_by_design",
+      "provenance_label": "Generated by Design (AI)",
+      "source_url": null,
+      "recorded_in": "Stamped editorial photo"
+    },
+    {
+      "board": "12",
+      "tile": "12.9",
+      "title": "Knurled dial, macro",
+      "provenance": "generated_by_design",
+      "provenance_label": "Generated by Design (AI)",
+      "source_url": null,
+      "recorded_in": "Stamped editorial photo"
+    },
+    {
+      "board": "12",
+      "tile": "12.10",
+      "title": "Reheat billet on the roller table",
+      "provenance": "generated_by_design",
+      "provenance_label": "Generated by Design (AI)",
+      "source_url": null,
+      "recorded_in": "Stamped editorial photo"
+    }
+  ]
+}

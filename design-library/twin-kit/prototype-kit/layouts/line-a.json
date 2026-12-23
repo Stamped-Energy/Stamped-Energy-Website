@@ -1,0 +1,521 @@
+{
+ "$schema": "../schema/plant-layout.schema.json",
+ "id": "line-a",
+ "name": "Line A",
+ "role": "Line view: Forged flanges",
+ "building": {
+  "x": [
+   -0.8,
+   57
+  ],
+  "y": [
+   -3.1,
+   4.6
+  ],
+  "wallH": 0.9
+ },
+ "depts": [
+  {
+   "id": "forging",
+   "label": "Forging",
+   "x": [
+    0,
+    15.3
+   ],
+   "y": [
+    -2.3,
+    3
+   ]
+  },
+  {
+   "id": "heat",
+   "label": "Heat treatment",
+   "x": [
+    16.1,
+    29.1
+   ],
+   "y": [
+    -2.3,
+    3
+   ]
+  },
+  {
+   "id": "machining",
+   "label": "Machining",
+   "x": [
+    29.9,
+    42.5
+   ],
+   "y": [
+    -2.3,
+    3
+   ]
+  },
+  {
+   "id": "inspection",
+   "label": "Inspection and wash",
+   "x": [
+    43.3,
+    52.2
+   ],
+   "y": [
+    -2.3,
+    3
+   ]
+  },
+  {
+   "id": "dispatch",
+   "label": "Dispatch",
+   "x": [
+    53,
+    56.2
+   ],
+   "y": [
+    -2.3,
+    3
+   ]
+  }
+ ],
+ "aisles": [],
+ "machines": [
+  {
+   "id": "in",
+   "code": "IN",
+   "name": "Billet store",
+   "type": "pallets",
+   "dept": "forging",
+   "at": [
+    1.6,
+    0
+   ],
+   "params": {
+    "cargo": "billets"
+   },
+   "buffer": true
+  },
+  {
+   "id": "ih1",
+   "code": "IH-1",
+   "name": "Induction heater",
+   "type": "heater",
+   "dept": "forging",
+   "at": [
+    5.4,
+    0
+   ],
+   "params": {}
+  },
+  {
+   "id": "fp1",
+   "code": "FP-1",
+   "name": "Forge press",
+   "type": "press",
+   "dept": "forging",
+   "at": [
+    9.8,
+    0
+   ],
+   "params": {}
+  },
+  {
+   "id": "tp1",
+   "code": "TP-1",
+   "name": "Trim press",
+   "type": "trim-press",
+   "dept": "forging",
+   "at": [
+    13.6,
+    0
+   ],
+   "params": {}
+  },
+  {
+   "id": "ht2",
+   "code": "HT-2",
+   "name": "Batch furnace",
+   "type": "batch-furnace",
+   "dept": "heat",
+   "at": [
+    18.5,
+    0
+   ],
+   "params": {}
+  },
+  {
+   "id": "qt1",
+   "code": "QT-1",
+   "name": "Quench tank",
+   "type": "quench",
+   "dept": "heat",
+   "at": [
+    22.8,
+    0
+   ],
+   "params": {}
+  },
+  {
+   "id": "sp1",
+   "code": "SP-1",
+   "name": "Shot blast",
+   "type": "shot-peen",
+   "dept": "heat",
+   "at": [
+    26.9,
+    0
+   ],
+   "params": {}
+  },
+  {
+   "id": "cnc1",
+   "code": "CNC-1",
+   "name": "CNC turning",
+   "type": "cnc",
+   "dept": "machining",
+   "at": [
+    32.2,
+    0
+   ],
+   "params": {}
+  },
+  {
+   "id": "cnc2",
+   "code": "CNC-2",
+   "name": "CNC turning",
+   "type": "cnc",
+   "dept": "machining",
+   "at": [
+    36.7,
+    0
+   ],
+   "params": {}
+  },
+  {
+   "id": "vmc1",
+   "code": "VMC-1",
+   "name": "Drilling",
+   "type": "vmc",
+   "dept": "machining",
+   "at": [
+    40.7,
+    0
+   ],
+   "params": {}
+  },
+  {
+   "id": "cmm1",
+   "code": "CMM-1",
+   "name": "Inspection",
+   "type": "inspection",
+   "dept": "inspection",
+   "at": [
+    45.4,
+    0
+   ],
+   "params": {}
+  },
+  {
+   "id": "ws1",
+   "code": "WS-1",
+   "name": "Washer",
+   "type": "washer",
+   "dept": "inspection",
+   "at": [
+    49.8,
+    0
+   ],
+   "params": {}
+  },
+  {
+   "id": "out",
+   "code": "OUT",
+   "name": "Dispatch",
+   "type": "pallets",
+   "dept": "dispatch",
+   "at": [
+    54.6,
+    0
+   ],
+   "params": {
+    "cargo": "boxes"
+   },
+   "buffer": true
+  }
+ ],
+ "flows": [
+  {
+   "id": "f1",
+   "path": [
+    [
+     2.1,
+     1.15
+    ],
+    [
+     2.1,
+     2.45
+    ],
+    [
+     4.55,
+     2.45
+    ],
+    [
+     4.55,
+     1.25
+    ]
+   ]
+  },
+  {
+   "id": "f2",
+   "path": [
+    [
+     6.25,
+     1.25
+    ],
+    [
+     6.25,
+     2.45
+    ],
+    [
+     9,
+     2.45
+    ],
+    [
+     9,
+     1.65
+    ]
+   ]
+  },
+  {
+   "id": "f3",
+   "path": [
+    [
+     10.6,
+     1.65
+    ],
+    [
+     10.6,
+     2.45
+    ],
+    [
+     13.05,
+     2.45
+    ],
+    [
+     13.05,
+     1.15
+    ]
+   ]
+  },
+  {
+   "id": "f4",
+   "path": [
+    [
+     14.15,
+     1.15
+    ],
+    [
+     14.15,
+     2.45
+    ],
+    [
+     17.6,
+     2.45
+    ],
+    [
+     17.6,
+     1.55
+    ]
+   ]
+  },
+  {
+   "id": "f5",
+   "path": [
+    [
+     19.4,
+     1.55
+    ],
+    [
+     19.4,
+     2.45
+    ],
+    [
+     22.1,
+     2.45
+    ],
+    [
+     22.1,
+     1.55
+    ]
+   ]
+  },
+  {
+   "id": "f6",
+   "path": [
+    [
+     23.5,
+     1.55
+    ],
+    [
+     23.5,
+     2.45
+    ],
+    [
+     26.1,
+     2.45
+    ],
+    [
+     26.1,
+     1.25
+    ]
+   ]
+  },
+  {
+   "id": "f7",
+   "path": [
+    [
+     27.7,
+     1.25
+    ],
+    [
+     27.7,
+     2.45
+    ],
+    [
+     31.35,
+     2.45
+    ],
+    [
+     31.35,
+     1.35
+    ]
+   ]
+  },
+  {
+   "id": "f8",
+   "path": [
+    [
+     33.05,
+     1.35
+    ],
+    [
+     33.05,
+     2.45
+    ],
+    [
+     35.85,
+     2.45
+    ],
+    [
+     35.85,
+     1.35
+    ]
+   ]
+  },
+  {
+   "id": "f9",
+   "path": [
+    [
+     37.55,
+     1.35
+    ],
+    [
+     37.55,
+     2.45
+    ],
+    [
+     40.1,
+     2.45
+    ],
+    [
+     40.1,
+     1.25
+    ]
+   ]
+  },
+  {
+   "id": "f10",
+   "path": [
+    [
+     41.3,
+     1.25
+    ],
+    [
+     41.3,
+     2.45
+    ],
+    [
+     44.65,
+     2.45
+    ],
+    [
+     44.65,
+     1.45
+    ]
+   ]
+  },
+  {
+   "id": "f11",
+   "path": [
+    [
+     46.15,
+     1.45
+    ],
+    [
+     46.15,
+     2.45
+    ],
+    [
+     48.9,
+     2.45
+    ],
+    [
+     48.9,
+     1.05
+    ]
+   ]
+  },
+  {
+   "id": "f12",
+   "path": [
+    [
+     50.7,
+     1.05
+    ],
+    [
+     50.7,
+     2.45
+    ],
+    [
+     54.1,
+     2.45
+    ],
+    [
+     54.1,
+     1.15
+    ]
+   ]
+  }
+ ],
+ "coverage": {
+  "ht2": "stale",
+  "sp1": "history",
+  "cmm1": "history",
+  "ws1": "missing"
+ },
+ "assumed": [
+  "sp1"
+ ],
+ "view": {
+  "labels": "all",
+  "labelNames": true,
+  "labelSize": 12,
+  "gridRefs": false,
+  "minDeptFont": 12,
+  "maxDeptFont": 14,
+  "labelTag": {
+   "line-a.ht2": "stale",
+   "line-a.sp1": "assumed",
+   "line-a.ws1": "not modelled"
+  },
+  "letterOffset": 1.25
+ }
+}

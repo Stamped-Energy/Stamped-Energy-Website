@@ -1,0 +1,178 @@
+{
+  "version": 1,
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fit": {
+      "x": 70,
+      "y": 100,
+      "w": 1780,
+      "h": 930
+    },
+    "stroke": 1,
+    "fitMachines": true
+  },
+  "line": {
+    "id": "ashok-leyland-foundry",
+    "title": "Ashok Leyland Foundry",
+    "subtitle": "Ennore foundry, melt to machining",
+    "note": [
+      "Illustrative twin from public sources, not a live deployment",
+      "All equipment assumed; counts not shown"
+    ],
+    "category": "Iron foundry",
+    "sheetOrder": 5
+  },
+  "assumedAll": true,
+  "layout": {
+    "gap": 1.1,
+    "zoneGap": 0.9,
+    "zonePad": 0.6,
+    "depth": [
+      -2.3,
+      3.0
+    ]
+  },
+  "floor": {
+    "walls": {
+      "height": 0.9
+    }
+  },
+  "zones": [
+    {
+      "id": "melt",
+      "label": "Melting"
+    },
+    {
+      "id": "cores",
+      "label": "Core making"
+    },
+    {
+      "id": "moulding",
+      "label": "Moulding"
+    },
+    {
+      "id": "fettling",
+      "label": "Fettling"
+    },
+    {
+      "id": "lab",
+      "label": "Lab"
+    },
+    {
+      "id": "machining",
+      "label": "Machining"
+    }
+  ],
+  "machines": [
+    {
+      "id": "melt-1",
+      "code": "IM",
+      "type": "melt-furnace",
+      "name": "Induction melting",
+      "zone": "melt",
+      "params": {
+        "count": 2
+      }
+    },
+    {
+      "id": "core-1",
+      "code": "CS",
+      "type": "core-shooter",
+      "name": "Core-making cell",
+      "zone": "cores"
+    },
+    {
+      "id": "mould-1",
+      "code": "ML",
+      "type": "moulding-line",
+      "name": "Moulding line",
+      "zone": "moulding",
+      "params": {
+        "length": 8
+      }
+    },
+    {
+      "id": "fettle-1",
+      "code": "FT",
+      "type": "weld-cell",
+      "name": "Robotic fettling",
+      "zone": "fettling"
+    },
+    {
+      "id": "lab-1",
+      "code": "LAB",
+      "type": "lab",
+      "name": "Metallurgy lab",
+      "zone": "lab"
+    },
+    {
+      "id": "cnc-1",
+      "code": "MC",
+      "type": "cnc",
+      "name": "Casting machining",
+      "zone": "machining"
+    }
+  ],
+  "connections": [
+    {
+      "from": "melt-1",
+      "to": "mould-1"
+    },
+    {
+      "from": "core-1",
+      "to": "mould-1"
+    },
+    {
+      "from": "mould-1",
+      "to": "fettle-1"
+    },
+    {
+      "from": "fettle-1",
+      "to": "lab-1"
+    },
+    {
+      "from": "lab-1",
+      "to": "cnc-1"
+    }
+  ],
+  "views": {
+    "normal": {
+      "caption": "All assets in normal flow"
+    },
+    "moulding-hold": {
+      "scenario": "moulding line as the bottleneck (example)",
+      "states": {
+        "mould-1": "bottleneck",
+        "melt-1": "constraint"
+      },
+      "connections": {
+        "melt-1>mould-1": "bottleneck",
+        "core-1>mould-1": "bottleneck"
+      },
+      "callouts": [
+        {
+          "machine": "mould-1",
+          "offset": [
+            80,
+            -240
+          ],
+          "tag": "Bottleneck",
+          "title": "Moulding line",
+          "footnote": "Example scenario, assumed equipment"
+        },
+        {
+          "machine": "melt-1",
+          "offset": [
+            -330,
+            140
+          ],
+          "anchor": "front",
+          "tag": "Constraint",
+          "title": "Induction melting",
+          "footnote": "Example scenario, assumed equipment"
+        }
+      ]
+    }
+  }
+}

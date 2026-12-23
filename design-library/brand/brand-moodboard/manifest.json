@@ -1,0 +1,794 @@
+{
+  "generated": "2026-12-21 ~01:45 IST",
+  "root": "/workspace/design/stamped/brand-moodboard/",
+  "documents": {
+    "audit": "audit.md",
+    "forgisTeardown": "forgis-teardown.md"
+  },
+  "notes": [
+    "Web captures are 1440x900 CSS px at 2x (2880x1800).",
+    "forgis.com timed out from the box; www.forgis.com was used.",
+    "Forgis coverage: full homepage (12 frames), full /product (10 curated of 19 raw frames), hero only of /technology and /deployments. /masterplan, /news, /careers structure was inspected (headings, fonts) but not screenshotted.",
+    "Mobbin search failed: connector requires a paid plan. Editorial slot filled with VeriCut brochure reference sheets and Stamped brochure v8 pages.",
+    "Raw uncurated captures are kept in refs/*/_raw/.",
+    "Board 05 (added 21 Dec 2026 after Vinayak asked for poster and print inspiration): 12 non-web references. NASA manual pages were cropped to remove the scan frame and binder holes. The two Olivetti/Pintori scans from Letterform Archive have unknown copyright status and are for internal moodboard reference only."
+  ],
+  "counts": {
+    "01-forgis-full": 24,
+    "01-industrial-peers": 17,
+    "02-mobbin-and-editorial": 10,
+    "03-diagrams-and-visuals": 10,
+    "04-stamped-current": 8,
+    "05-posters-and-graphic-design": 12
+  },
+  "items": [
+    {
+      "file": "refs/01-forgis-full/deployments-01-hero-real-world-applications.png",
+      "category": "01-forgis-full",
+      "categoryLabel": "Forgis full-site teardown (centrepiece)",
+      "width": 2880,
+      "height": 1800,
+      "source": "https://www.forgis.com/deployments",
+      "origin": "refs/01-forgis-full/_raw"
+    },
+    {
+      "file": "refs/01-forgis-full/home-01-hero-forging-the-next-industrial-revolution.png",
+      "category": "01-forgis-full",
+      "categoryLabel": "Forgis full-site teardown (centrepiece)",
+      "width": 2880,
+      "height": 1800,
+      "source": "https://www.forgis.com",
+      "origin": "refs/01-forgis-full/_raw"
+    },
+    {
+      "file": "refs/01-forgis-full/home-02-brain-of-factories-world-model-diagram.png",
+      "category": "01-forgis-full",
+      "categoryLabel": "Forgis full-site teardown (centrepiece)",
+      "width": 2880,
+      "height": 1800,
+      "source": "https://www.forgis.com",
+      "origin": "refs/01-forgis-full/_raw"
+    },
+    {
+      "file": "refs/01-forgis-full/home-03-end-of-data-chaos-alert-cards.png",
+      "category": "01-forgis-full",
+      "categoryLabel": "Forgis full-site teardown (centrepiece)",
+      "width": 2880,
+      "height": 1800,
+      "source": "https://www.forgis.com",
+      "origin": "refs/01-forgis-full/_raw"
+    },
+    {
+      "file": "refs/01-forgis-full/home-04-hyperion-foundation-model-yellow.png",
+      "category": "01-forgis-full",
+      "categoryLabel": "Forgis full-site teardown (centrepiece)",
+      "width": 2880,
+      "height": 1800,
+      "source": "https://www.forgis.com",
+      "origin": "refs/01-forgis-full/_raw"
+    },
+    {
+      "file": "refs/01-forgis-full/home-05-hyperion-orbit-data-sources.png",
+      "category": "01-forgis-full",
+      "categoryLabel": "Forgis full-site teardown (centrepiece)",
+      "width": 2880,
+      "height": 1800,
+      "source": "https://www.forgis.com",
+      "origin": "refs/01-forgis-full/_raw"
+    },
+    {
+      "file": "refs/01-forgis-full/home-06-pillars-multimodality-transferability.png",
+      "category": "01-forgis-full",
+      "categoryLabel": "Forgis full-site teardown (centrepiece)",
+      "width": 2880,
+      "height": 1800,
+      "source": "https://www.forgis.com",
+      "origin": "refs/01-forgis-full/_raw"
+    },
+    {
+      "file": "refs/01-forgis-full/home-07-pillar-explainability.png",
+      "category": "01-forgis-full",
+      "categoryLabel": "Forgis full-site teardown (centrepiece)",
+      "width": 2880,
+      "height": 1800,
+      "source": "https://www.forgis.com",
+      "origin": "refs/01-forgis-full/_raw"
+    },
+    {
+      "file": "refs/01-forgis-full/home-08-insights-become-control-gunmetal.png",
+      "category": "01-forgis-full",
+      "categoryLabel": "Forgis full-site teardown (centrepiece)",
+      "width": 2880,
+      "height": 1800,
+      "source": "https://www.forgis.com",
+      "origin": "refs/01-forgis-full/_raw"
+    },
+    {
+      "file": "refs/01-forgis-full/home-09-news-featured.png",
+      "category": "01-forgis-full",
+      "categoryLabel": "Forgis full-site teardown (centrepiece)",
+      "width": 2880,
+      "height": 1800,
+      "source": "https://www.forgis.com",
+      "origin": "refs/01-forgis-full/_raw"
+    },
+    {
+      "file": "refs/01-forgis-full/home-10-news-carousel.png",
+      "category": "01-forgis-full",
+      "categoryLabel": "Forgis full-site teardown (centrepiece)",
+      "width": 2880,
+      "height": 1800,
+      "source": "https://www.forgis.com",
+      "origin": "refs/01-forgis-full/_raw"
+    },
+    {
+      "file": "refs/01-forgis-full/home-11-technology-product-cta-footer.png",
+      "category": "01-forgis-full",
+      "categoryLabel": "Forgis full-site teardown (centrepiece)",
+      "width": 2880,
+      "height": 1800,
+      "source": "https://www.forgis.com",
+      "origin": "refs/01-forgis-full/_raw"
+    },
+    {
+      "file": "refs/01-forgis-full/home-12-footer-mark.png",
+      "category": "01-forgis-full",
+      "categoryLabel": "Forgis full-site teardown (centrepiece)",
+      "width": 2880,
+      "height": 1800,
+      "source": "https://www.forgis.com",
+      "origin": "refs/01-forgis-full/_raw"
+    },
+    {
+      "file": "refs/01-forgis-full/product-01-hero-fabrica-laptop.png",
+      "category": "01-forgis-full",
+      "categoryLabel": "Forgis full-site teardown (centrepiece)",
+      "width": 2880,
+      "height": 1800,
+      "source": "https://www.forgis.com/product",
+      "origin": "refs/01-forgis-full/_raw"
+    },
+    {
+      "file": "refs/01-forgis-full/product-02-isometric-factory-reveal.png",
+      "category": "01-forgis-full",
+      "categoryLabel": "Forgis full-site teardown (centrepiece)",
+      "width": 2880,
+      "height": 1800,
+      "source": "https://www.forgis.com/product",
+      "origin": "refs/01-forgis-full/_raw"
+    },
+    {
+      "file": "refs/01-forgis-full/product-03-uptime-agent-isometric.png",
+      "category": "01-forgis-full",
+      "categoryLabel": "Forgis full-site teardown (centrepiece)",
+      "width": 2880,
+      "height": 1800,
+      "source": "https://www.forgis.com/product",
+      "origin": "refs/01-forgis-full/_raw"
+    },
+    {
+      "file": "refs/01-forgis-full/product-04-quality-agent-isometric.png",
+      "category": "01-forgis-full",
+      "categoryLabel": "Forgis full-site teardown (centrepiece)",
+      "width": 2880,
+      "height": 1800,
+      "source": "https://www.forgis.com/product",
+      "origin": "refs/01-forgis-full/_raw"
+    },
+    {
+      "file": "refs/01-forgis-full/product-05-robot-agent-isometric.png",
+      "category": "01-forgis-full",
+      "categoryLabel": "Forgis full-site teardown (centrepiece)",
+      "width": 2880,
+      "height": 1800,
+      "source": "https://www.forgis.com/product",
+      "origin": "refs/01-forgis-full/_raw"
+    },
+    {
+      "file": "refs/01-forgis-full/product-06-throughput-agent-isometric-yellow.png",
+      "category": "01-forgis-full",
+      "categoryLabel": "Forgis full-site teardown (centrepiece)",
+      "width": 2880,
+      "height": 1800,
+      "source": "https://www.forgis.com/product",
+      "origin": "refs/01-forgis-full/_raw"
+    },
+    {
+      "file": "refs/01-forgis-full/product-07-factory-overview-agent-tabs.png",
+      "category": "01-forgis-full",
+      "categoryLabel": "Forgis full-site teardown (centrepiece)",
+      "width": 2880,
+      "height": 1800,
+      "source": "https://www.forgis.com/product",
+      "origin": "refs/01-forgis-full/_raw"
+    },
+    {
+      "file": "refs/01-forgis-full/product-08-uptime-agent-detail-charts.png",
+      "category": "01-forgis-full",
+      "categoryLabel": "Forgis full-site teardown (centrepiece)",
+      "width": 2880,
+      "height": 1800,
+      "source": "https://www.forgis.com/product",
+      "origin": "refs/01-forgis-full/_raw"
+    },
+    {
+      "file": "refs/01-forgis-full/product-09-quality-agent-detail-gauges.png",
+      "category": "01-forgis-full",
+      "categoryLabel": "Forgis full-site teardown (centrepiece)",
+      "width": 2880,
+      "height": 1800,
+      "source": "https://www.forgis.com/product",
+      "origin": "refs/01-forgis-full/_raw"
+    },
+    {
+      "file": "refs/01-forgis-full/product-10-energy-agent-yellow-bottleneck-tag.png",
+      "category": "01-forgis-full",
+      "categoryLabel": "Forgis full-site teardown (centrepiece)",
+      "width": 2880,
+      "height": 1800,
+      "source": "https://www.forgis.com/product",
+      "origin": "refs/01-forgis-full/_raw"
+    },
+    {
+      "file": "refs/01-forgis-full/technology-01-hero-hyperion.png",
+      "category": "01-forgis-full",
+      "categoryLabel": "Forgis full-site teardown (centrepiece)",
+      "width": 2880,
+      "height": 1800,
+      "source": "https://www.forgis.com/technology",
+      "origin": "refs/01-forgis-full/_raw"
+    },
+    {
+      "file": "refs/01-industrial-peers/anduril-01-hero.png",
+      "category": "01-industrial-peers",
+      "categoryLabel": "Industrial and software peers",
+      "width": 2880,
+      "height": 1800,
+      "source": "https://anduril.com",
+      "origin": "refs/01-industrial-peers/_raw"
+    },
+    {
+      "file": "refs/01-industrial-peers/anduril-02-product-grid.png",
+      "category": "01-industrial-peers",
+      "categoryLabel": "Industrial and software peers",
+      "width": 2880,
+      "height": 1800,
+      "source": "https://anduril.com",
+      "origin": "refs/01-industrial-peers/_raw"
+    },
+    {
+      "file": "refs/01-industrial-peers/applied-intuition-01-hero.png",
+      "category": "01-industrial-peers",
+      "categoryLabel": "Industrial and software peers",
+      "width": 2880,
+      "height": 1800,
+      "source": "https://appliedintuition.com",
+      "origin": "refs/01-industrial-peers/_raw"
+    },
+    {
+      "file": "refs/01-industrial-peers/applied-intuition-02-mid.png",
+      "category": "01-industrial-peers",
+      "categoryLabel": "Industrial and software peers",
+      "width": 2880,
+      "height": 1800,
+      "source": "https://appliedintuition.com",
+      "origin": "refs/01-industrial-peers/_raw"
+    },
+    {
+      "file": "refs/01-industrial-peers/hadrian-01-hero.png",
+      "category": "01-industrial-peers",
+      "categoryLabel": "Industrial and software peers",
+      "width": 2880,
+      "height": 1800,
+      "source": "https://hadrian.co",
+      "origin": "refs/01-industrial-peers/_raw"
+    },
+    {
+      "file": "refs/01-industrial-peers/hadrian-02-opus-factory-photo-grid.png",
+      "category": "01-industrial-peers",
+      "categoryLabel": "Industrial and software peers",
+      "width": 2880,
+      "height": 1800,
+      "source": "https://hadrian.co",
+      "origin": "refs/01-industrial-peers/_raw"
+    },
+    {
+      "file": "refs/01-industrial-peers/linear-01-hero.png",
+      "category": "01-industrial-peers",
+      "categoryLabel": "Industrial and software peers",
+      "width": 2880,
+      "height": 1800,
+      "source": "https://linear.app",
+      "origin": "refs/01-industrial-peers/_raw"
+    },
+    {
+      "file": "refs/01-industrial-peers/linear-02-product-shot-logo-row.png",
+      "category": "01-industrial-peers",
+      "categoryLabel": "Industrial and software peers",
+      "width": 2880,
+      "height": 1800,
+      "source": "https://linear.app",
+      "origin": "refs/01-industrial-peers/_raw"
+    },
+    {
+      "file": "refs/01-industrial-peers/machinalabs-00-hero.png",
+      "category": "01-industrial-peers",
+      "categoryLabel": "Industrial and software peers",
+      "width": 2880,
+      "height": 1800,
+      "source": "https://machinalabs.ai",
+      "origin": "refs/01-industrial-peers/_raw"
+    },
+    {
+      "file": "refs/01-industrial-peers/machinalabs-01-robocraftsman-dark.png",
+      "category": "01-industrial-peers",
+      "categoryLabel": "Industrial and software peers",
+      "width": 2880,
+      "height": 1800,
+      "source": "https://machinalabs.ai",
+      "origin": "refs/01-industrial-peers/_raw"
+    },
+    {
+      "file": "refs/01-industrial-peers/nominal-01-hero-dark-photo.png",
+      "category": "01-industrial-peers",
+      "categoryLabel": "Industrial and software peers",
+      "width": 2880,
+      "height": 1800,
+      "source": "https://nominal.io",
+      "origin": "refs/01-industrial-peers/_raw"
+    },
+    {
+      "file": "refs/01-industrial-peers/nominal-02-agents-do-the-digging.png",
+      "category": "01-industrial-peers",
+      "categoryLabel": "Industrial and software peers",
+      "width": 2880,
+      "height": 1800,
+      "source": "https://nominal.io",
+      "origin": "refs/01-industrial-peers/_raw"
+    },
+    {
+      "file": "refs/01-industrial-peers/nominal-03-dark-developer-band.png",
+      "category": "01-industrial-peers",
+      "categoryLabel": "Industrial and software peers",
+      "width": 2880,
+      "height": 1800,
+      "source": "https://nominal.io",
+      "origin": "refs/01-industrial-peers/_raw"
+    },
+    {
+      "file": "refs/01-industrial-peers/saronic-01-hero.png",
+      "category": "01-industrial-peers",
+      "categoryLabel": "Industrial and software peers",
+      "width": 2880,
+      "height": 1800,
+      "source": "https://saronic.com",
+      "origin": "refs/01-industrial-peers/_raw"
+    },
+    {
+      "file": "refs/01-industrial-peers/saronic-02-mid.png",
+      "category": "01-industrial-peers",
+      "categoryLabel": "Industrial and software peers",
+      "width": 2880,
+      "height": 1800,
+      "source": "https://saronic.com",
+      "origin": "refs/01-industrial-peers/_raw"
+    },
+    {
+      "file": "refs/01-industrial-peers/stripe-01-product-ui-cards.png",
+      "category": "01-industrial-peers",
+      "categoryLabel": "Industrial and software peers",
+      "width": 2880,
+      "height": 1800,
+      "source": "https://stripe.com",
+      "origin": "refs/01-industrial-peers/_raw"
+    },
+    {
+      "file": "refs/01-industrial-peers/vercel-01-diagram-section.png",
+      "category": "01-industrial-peers",
+      "categoryLabel": "Industrial and software peers",
+      "width": 2880,
+      "height": 1800,
+      "source": "https://vercel.com",
+      "origin": "refs/01-industrial-peers/_raw"
+    },
+    {
+      "file": "refs/02-mobbin-and-editorial/stamped-brochure-v8-page-01.png",
+      "category": "02-mobbin-and-editorial",
+      "categoryLabel": "Editorial / brochure references (Mobbin unavailable: paid plan required)",
+      "width": 1445,
+      "height": 1870,
+      "source": "stamped-external brochure/stamped-brochure-v8.pdf",
+      "origin": "brochure v8 page render"
+    },
+    {
+      "file": "refs/02-mobbin-and-editorial/stamped-brochure-v8-page-02.png",
+      "category": "02-mobbin-and-editorial",
+      "categoryLabel": "Editorial / brochure references (Mobbin unavailable: paid plan required)",
+      "width": 1445,
+      "height": 1870,
+      "source": "stamped-external brochure/stamped-brochure-v8.pdf",
+      "origin": "brochure v8 page render"
+    },
+    {
+      "file": "refs/02-mobbin-and-editorial/stamped-brochure-v8-page-03.png",
+      "category": "02-mobbin-and-editorial",
+      "categoryLabel": "Editorial / brochure references (Mobbin unavailable: paid plan required)",
+      "width": 1445,
+      "height": 1870,
+      "source": "stamped-external brochure/stamped-brochure-v8.pdf",
+      "origin": "brochure v8 page render"
+    },
+    {
+      "file": "refs/02-mobbin-and-editorial/stamped-brochure-v8-page-04.png",
+      "category": "02-mobbin-and-editorial",
+      "categoryLabel": "Editorial / brochure references (Mobbin unavailable: paid plan required)",
+      "width": 1445,
+      "height": 1870,
+      "source": "stamped-external brochure/stamped-brochure-v8.pdf",
+      "origin": "brochure v8 page render"
+    },
+    {
+      "file": "refs/02-mobbin-and-editorial/stamped-brochure-v8-page-05.png",
+      "category": "02-mobbin-and-editorial",
+      "categoryLabel": "Editorial / brochure references (Mobbin unavailable: paid plan required)",
+      "width": 1445,
+      "height": 1870,
+      "source": "stamped-external brochure/stamped-brochure-v8.pdf",
+      "origin": "brochure v8 page render"
+    },
+    {
+      "file": "refs/02-mobbin-and-editorial/stamped-brochure-v8-page-06.png",
+      "category": "02-mobbin-and-editorial",
+      "categoryLabel": "Editorial / brochure references (Mobbin unavailable: paid plan required)",
+      "width": 1445,
+      "height": 1870,
+      "source": "stamped-external brochure/stamped-brochure-v8.pdf",
+      "origin": "brochure v8 page render"
+    },
+    {
+      "file": "refs/02-mobbin-and-editorial/vericut-9-5-2024-contact-sheet.png",
+      "category": "02-mobbin-and-editorial",
+      "categoryLabel": "Editorial / brochure references (Mobbin unavailable: paid plan required)",
+      "width": 1740,
+      "height": 566,
+      "source": "stamped-external brochure/old-versions/ref/ (VeriCut 2024 print)",
+      "origin": "_audit/extfiles"
+    },
+    {
+      "file": "refs/02-mobbin-and-editorial/vericut-corporate-2024-contact-sheet.png",
+      "category": "02-mobbin-and-editorial",
+      "categoryLabel": "Editorial / brochure references (Mobbin unavailable: paid plan required)",
+      "width": 4298,
+      "height": 1124,
+      "source": "stamped-external brochure/old-versions/ref/ (VeriCut 2024 print)",
+      "origin": "_audit/extfiles"
+    },
+    {
+      "file": "refs/02-mobbin-and-editorial/vericut-force-flyer-2024-contact-sheet.png",
+      "category": "02-mobbin-and-editorial",
+      "categoryLabel": "Editorial / brochure references (Mobbin unavailable: paid plan required)",
+      "width": 4298,
+      "height": 566,
+      "source": "stamped-external brochure/old-versions/ref/ (VeriCut 2024 print)",
+      "origin": "_audit/extfiles"
+    },
+    {
+      "file": "refs/02-mobbin-and-editorial/vericut-sustainability-uk-2024-contact-sheet.png",
+      "category": "02-mobbin-and-editorial",
+      "categoryLabel": "Editorial / brochure references (Mobbin unavailable: paid plan required)",
+      "width": 4183,
+      "height": 1194,
+      "source": "stamped-external brochure/old-versions/ref/ (VeriCut 2024 print)",
+      "origin": "_audit/extfiles"
+    },
+    {
+      "file": "refs/03-diagrams-and-visuals/forgis-home-world-model-line-diagram.png",
+      "category": "03-diagrams-and-visuals",
+      "categoryLabel": "Diagrams, isometric twins, technical engravings",
+      "width": 2880,
+      "height": 1800,
+      "source": "https://www.forgis.com/forgis",
+      "origin": "refs/01-forgis-full/_raw"
+    },
+    {
+      "file": "refs/03-diagrams-and-visuals/forgis-product-isometric-factory-reveal.png",
+      "category": "03-diagrams-and-visuals",
+      "categoryLabel": "Diagrams, isometric twins, technical engravings",
+      "width": 2880,
+      "height": 1800,
+      "source": "https://www.forgis.com/forgis",
+      "origin": "refs/01-forgis-full/_raw"
+    },
+    {
+      "file": "refs/03-diagrams-and-visuals/forgis-product-quality-agent-isometric.png",
+      "category": "03-diagrams-and-visuals",
+      "categoryLabel": "Diagrams, isometric twins, technical engravings",
+      "width": 2880,
+      "height": 1800,
+      "source": "https://www.forgis.com/forgis",
+      "origin": "refs/01-forgis-full/_raw"
+    },
+    {
+      "file": "refs/03-diagrams-and-visuals/stamped-hackathon-1913-governor-ink-engraving.png",
+      "category": "03-diagrams-and-visuals",
+      "categoryLabel": "Diagrams, isometric twins, technical engravings",
+      "width": 723,
+      "height": 1049,
+      "source": "local /workspace/design/stamped/hackathon-banner/src/ink-gov-1913-clean.png",
+      "origin": "flattened onto #FAFAF9 (source is dark ink on transparency)"
+    },
+    {
+      "file": "refs/03-diagrams-and-visuals/stamped-twin-jbm-furnace-zones-4k.png",
+      "category": "03-diagrams-and-visuals",
+      "categoryLabel": "Diagrams, isometric twins, technical engravings",
+      "width": 3840,
+      "height": 2160,
+      "source": "Stamped 2.5D isometric twin (local renders / stamped-external design/living-digital-twin)",
+      "origin": "local"
+    },
+    {
+      "file": "refs/03-diagrams-and-visuals/stamped-twin-kit-plant-4-press-shop.png",
+      "category": "03-diagrams-and-visuals",
+      "categoryLabel": "Diagrams, isometric twins, technical engravings",
+      "width": 1400,
+      "height": 900,
+      "source": "Stamped 2.5D isometric twin (local renders / stamped-external design/living-digital-twin)",
+      "origin": "local"
+    },
+    {
+      "file": "refs/03-diagrams-and-visuals/stamped-twin-line-a-furnace-constraint-4k.png",
+      "category": "03-diagrams-and-visuals",
+      "categoryLabel": "Diagrams, isometric twins, technical engravings",
+      "width": 3840,
+      "height": 2160,
+      "source": "Stamped 2.5D isometric twin (local renders / stamped-external design/living-digital-twin)",
+      "origin": "local"
+    },
+    {
+      "file": "refs/03-diagrams-and-visuals/stamped-twin-line-a-normal-4k.png",
+      "category": "03-diagrams-and-visuals",
+      "categoryLabel": "Diagrams, isometric twins, technical engravings",
+      "width": 3840,
+      "height": 2160,
+      "source": "Stamped 2.5D isometric twin (local renders / stamped-external design/living-digital-twin)",
+      "origin": "local"
+    },
+    {
+      "file": "refs/03-diagrams-and-visuals/stamped-twin-machine-components-contact-sheet.png",
+      "category": "03-diagrams-and-visuals",
+      "categoryLabel": "Diagrams, isometric twins, technical engravings",
+      "width": 3500,
+      "height": 7660,
+      "source": "Stamped 2.5D isometric twin (local renders / stamped-external design/living-digital-twin)",
+      "origin": "local"
+    },
+    {
+      "file": "refs/03-diagrams-and-visuals/stamped-twin-tata-chemicals-reactor-selected-4k.png",
+      "category": "03-diagrams-and-visuals",
+      "categoryLabel": "Diagrams, isometric twins, technical engravings",
+      "width": 3840,
+      "height": 2160,
+      "source": "Stamped 2.5D isometric twin (local renders / stamped-external design/living-digital-twin)",
+      "origin": "local"
+    },
+    {
+      "file": "refs/04-stamped-current/business-card-mockup-preview.png",
+      "category": "04-stamped-current",
+      "categoryLabel": "Stamped current assets",
+      "width": 1500,
+      "height": 860,
+      "source": "local /workspace/design/stamped/",
+      "origin": "local"
+    },
+    {
+      "file": "refs/04-stamped-current/hackathon-banner-open-loop.png",
+      "category": "04-stamped-current",
+      "categoryLabel": "Stamped current assets",
+      "width": 1920,
+      "height": 1080,
+      "source": "local /workspace/design/stamped/",
+      "origin": "local"
+    },
+    {
+      "file": "refs/04-stamped-current/new-website-hero-forgis-inspired-dark.png",
+      "category": "04-stamped-current",
+      "categoryLabel": "Stamped current assets",
+      "width": 1920,
+      "height": 1080,
+      "source": "local /workspace/design/stamped/",
+      "origin": "local"
+    },
+    {
+      "file": "refs/04-stamped-current/product-shape-iter-3-best-of.png",
+      "category": "04-stamped-current",
+      "categoryLabel": "Stamped current assets",
+      "width": 2812,
+      "height": 2686,
+      "source": "local /workspace/design/stamped/",
+      "origin": "local"
+    },
+    {
+      "file": "refs/04-stamped-current/product-ui-pr292-decide-step.png",
+      "category": "04-stamped-current",
+      "categoryLabel": "Stamped current assets",
+      "width": 1440,
+      "height": 900,
+      "source": "local /workspace/design/stamped/",
+      "origin": "local"
+    },
+    {
+      "file": "refs/04-stamped-current/product-ui-pr292-plant-twin-machines.png",
+      "category": "04-stamped-current",
+      "categoryLabel": "Stamped current assets",
+      "width": 1440,
+      "height": 900,
+      "source": "Stamped 2.5D isometric twin (local renders / stamped-external design/living-digital-twin)",
+      "origin": "local"
+    },
+    {
+      "file": "refs/04-stamped-current/twin-line-a-furnace-constraint-4k.png",
+      "category": "04-stamped-current",
+      "categoryLabel": "Stamped current assets",
+      "width": 3840,
+      "height": 2160,
+      "source": "Stamped 2.5D isometric twin (local renders / stamped-external design/living-digital-twin)",
+      "origin": "local"
+    },
+    {
+      "file": "refs/04-stamped-current/workbench-ds-sample-screen.png",
+      "category": "04-stamped-current",
+      "categoryLabel": "Stamped current assets",
+      "width": 2880,
+      "height": 1800,
+      "source": "local /workspace/design/stamped/",
+      "origin": "local"
+    },
+    {
+      "file": "refs/05-posters-and-graphic-design/01-swiss-jmb-beethoven-1955-poster.png",
+      "category": "05-posters-and-graphic-design",
+      "categoryLabel": "Posters, print & industrial graphic design",
+      "width": 750,
+      "height": 1076,
+      "source": "https://commons.wikimedia.org/wiki/File:Josef_M%C3%BCller-Brockmann._beethoven_poster(1955).jpg",
+      "origin": "refs/05-posters-and-graphic-design/_raw",
+      "license": "CC BY-SA 4.0",
+      "tag": "SWISS GRID",
+      "caption": "Beethoven 1955: concentric arcs, small text block set left"
+    },
+    {
+      "file": "refs/05-posters-and-graphic-design/02-swiss-jmb-1957-orange-grid-poster.png",
+      "category": "05-posters-and-graphic-design",
+      "categoryLabel": "Posters, print & industrial graphic design",
+      "width": 1920,
+      "height": 2719,
+      "source": "https://commons.wikimedia.org/wiki/File:Josef_M%C3%BCller-Brockmann_1957.jpg",
+      "origin": "refs/05-posters-and-graphic-design/_raw",
+      "license": "Public domain",
+      "tag": "SIGNAL",
+      "caption": "1957 poster: orange bars step down a visible column grid"
+    },
+    {
+      "file": "refs/05-posters-and-graphic-design/03-swiss-armin-hofmann-form-farbe-1951-poster.png",
+      "category": "05-posters-and-graphic-design",
+      "categoryLabel": "Posters, print & industrial graphic design",
+      "width": 668,
+      "height": 950,
+      "source": "https://commons.wikimedia.org/wiki/File:Form_Farbe_Gewerbemuseum_Winterthur_1951.jpg",
+      "origin": "refs/05-posters-and-graphic-design/_raw",
+      "license": "Public domain",
+      "tag": "SCALE",
+      "caption": "Form & Farbe 1951: giant words on black, tiny facts at edges"
+    },
+    {
+      "file": "refs/05-posters-and-graphic-design/04-swiss-kunsthalle-basel-1959-four-sculptors-red-poster.png",
+      "category": "05-posters-and-graphic-design",
+      "categoryLabel": "Posters, print & industrial graphic design",
+      "width": 668,
+      "height": 950,
+      "source": "https://commons.wikimedia.org/wiki/File:1959_-_Kunsthalle_Basel_-_4_Bildhauer.jpg",
+      "origin": "refs/05-posters-and-graphic-design/_raw",
+      "license": "Public domain",
+      "tag": "TYPE",
+      "caption": "1959: stacked names fill a red field, details small below"
+    },
+    {
+      "file": "refs/05-posters-and-graphic-design/05-swiss-kunsthalle-basel-1962-rothko-chillida-poster.png",
+      "category": "05-posters-and-graphic-design",
+      "categoryLabel": "Posters, print & industrial graphic design",
+      "width": 670,
+      "height": 950,
+      "source": "https://commons.wikimedia.org/wiki/File:1962_-_Kunsthalle_Basel_-_Rothko_Chillida.jpg",
+      "origin": "refs/05-posters-and-graphic-design/_raw",
+      "license": "Public domain",
+      "tag": "CONTRAST",
+      "caption": "Kunsthalle Basel 1962: heavy dark type over one flat red block"
+    },
+    {
+      "file": "refs/05-posters-and-graphic-design/06-swiss-kunsthalle-basel-1959-gubler-zurkinden-blue-poster.png",
+      "category": "05-posters-and-graphic-design",
+      "categoryLabel": "Posters, print & industrial graphic design",
+      "width": 668,
+      "height": 950,
+      "source": "https://commons.wikimedia.org/wiki/File:Kunsthalle_Basel_Gubler_Zurkinden_1959.jpg",
+      "origin": "refs/05-posters-and-graphic-design/_raw",
+      "license": "Public domain",
+      "tag": "PRINT",
+      "caption": "1959: one blue field, black type, dates stacked in a column"
+    },
+    {
+      "file": "refs/05-posters-and-graphic-design/07-print-jmb-grid-systems-raster-systeme-cover.png",
+      "category": "05-posters-and-graphic-design",
+      "categoryLabel": "Posters, print & industrial graphic design",
+      "width": 1200,
+      "height": 1663,
+      "source": "https://commons.wikimedia.org/wiki/File:Raster-Systeme-Cover.jpg",
+      "origin": "refs/05-posters-and-graphic-design/_raw",
+      "license": "Public domain",
+      "tag": "GRID",
+      "caption": "Grid Systems cover: the ruled grid itself becomes the image"
+    },
+    {
+      "file": "refs/05-posters-and-graphic-design/08-swiss-jmb-musica-viva-diagonal-poster.png",
+      "category": "05-posters-and-graphic-design",
+      "categoryLabel": "Posters, print & industrial graphic design",
+      "width": 1144,
+      "height": 1600,
+      "source": "https://commons.wikimedia.org/wiki/File:Musica_Viva._M%C3%BCller-Brockmann.jpg",
+      "origin": "refs/05-posters-and-graphic-design/_raw",
+      "license": "Public domain",
+      "tag": "DIAGONAL",
+      "caption": "Musica Viva: rotated text block, scattered colour squares"
+    },
+    {
+      "file": "refs/05-posters-and-graphic-design/09-manual-nasa-graphics-standards-1976-colour-standards.png",
+      "category": "05-posters-and-graphic-design",
+      "categoryLabel": "Posters, print & industrial graphic design",
+      "width": 1766,
+      "height": 2400,
+      "source": "https://archive.org/details/NASA_Graphics_Standards_Manual",
+      "origin": "refs/05-posters-and-graphic-design/_raw",
+      "license": "Public domain (US government work, CC Public Domain Mark on Internet Archive)",
+      "tag": "MANUAL",
+      "caption": "NASA standards 1976: one signal red paired with neutral grey"
+    },
+    {
+      "file": "refs/05-posters-and-graphic-design/10-manual-nasa-graphics-standards-1976-logotype-colour-use.png",
+      "category": "05-posters-and-graphic-design",
+      "categoryLabel": "Posters, print & industrial graphic design",
+      "width": 1770,
+      "height": 2410,
+      "source": "https://archive.org/details/NASA_Graphics_Standards_Manual",
+      "origin": "refs/05-posters-and-graphic-design/_raw",
+      "license": "Public domain (US government work, CC Public Domain Mark on Internet Archive)",
+      "tag": "RULES",
+      "caption": "NASA manual: red logotype allowed only on white or neutral"
+    },
+    {
+      "file": "refs/05-posters-and-graphic-design/11-industrial-olivetti-pintori-caratteri-cover.png",
+      "category": "05-posters-and-graphic-design",
+      "categoryLabel": "Posters, print & industrial graphic design",
+      "width": 2225,
+      "height": 3000,
+      "source": "https://archive.org/details/lfapintori0042",
+      "origin": "refs/05-posters-and-graphic-design/_raw",
+      "license": "Copyright status unknown (Letterform Archive scan, research use)",
+      "tag": "INDUSTRIAL",
+      "caption": "Olivetti Caratteri: sculptural letters on warm paper"
+    },
+    {
+      "file": "refs/05-posters-and-graphic-design/12-industrial-olivetti-pintori-lettera-22-brochure-cover.png",
+      "category": "05-posters-and-graphic-design",
+      "categoryLabel": "Posters, print & industrial graphic design",
+      "width": 2118,
+      "height": 3000,
+      "source": "https://archive.org/details/lfapintori0026",
+      "origin": "refs/05-posters-and-graphic-design/_raw",
+      "license": "Copyright status unknown (Letterform Archive scan, research use)",
+      "tag": "MODULAR",
+      "caption": "Lettera 22 brochure: flat colour panels frame product tiles"
+    }
+  ],
+  "boards": {
+    "05-posters-and-graphic-design": "boards/05-posters-and-graphic-design.png"
+  }
+}

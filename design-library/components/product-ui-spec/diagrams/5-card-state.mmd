@@ -1,0 +1,22 @@
+stateDiagram-v2
+  [*] --> Noticed
+  Noticed --> Abstained: evidence missing
+  Noticed --> Proposed
+  Proposed --> Withheld: fit or filter fails
+  Proposed --> Waiting
+  Waiting --> Declined
+  Waiting --> Expired
+  Waiting --> RunningStay: accepted, stay order
+  Waiting --> RunningTrial: signed trial order
+  RunningTrial --> Stopped: Stop, prior restored
+  RunningStay --> Stopped: Stop, value kept
+  RunningTrial --> Measuring
+  RunningStay --> Measuring
+  Stopped --> Measuring
+  Measuring --> Verdict
+  Verdict --> Holding: check again later
+  Holding --> [*]
+  Declined --> [*]
+  Expired --> [*]
+  Abstained --> [*]
+  Withheld --> [*]

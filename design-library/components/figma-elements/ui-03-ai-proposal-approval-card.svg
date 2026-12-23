@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="780" viewBox="0 0 1440 780" id="Board-UI-03-AI-Proposal-Approval-Card">
+<rect id="Board-UI-03-AI-Proposal-Approval-Card-Background" x="0" y="0" width="1440" height="780" fill="#F8F9FA"/>
+<g id="Board-Header">
+<text x="64" y="56" font-family="IBM Plex Mono" font-weight="400" font-size="12" fill="#F75440" letter-spacing="1.2" xml:space="preserve">UI 03  /  APPROVAL</text>
+<text x="234" y="57" font-family="Inter Tight" font-weight="600" font-size="22" fill="#0B0E11" letter-spacing="-0.4">Human-in-the-loop proposal and approval card</text>
+<text x="1376" y="56" font-family="IBM Plex Mono" font-weight="400" font-size="11" fill="#64748B" letter-spacing="1.1" text-anchor="end">PRODUCT UI COMPONENTS</text>
+<line x1="64" y1="78" x2="1376" y2="78" stroke="#E5E7EB" stroke-width="1"/>
+</g>
+<g id="Proof-Line">
+<text x="64" y="128" font-family="Inter Tight" font-weight="500" font-size="24" fill="#0B0E11" letter-spacing="-0.4">The AI proposes. Your plant's own physics decides. Your team approves each change.</text>
+</g>
+<g id="Card-Approval-Action">
+<rect id="Card-Surface" x="64" y="160" width="900" height="560" rx="4" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+<g id="Card-Header">
+<text x="92" y="196" font-family="IBM Plex Mono" font-weight="400" font-size="10.5" fill="#64748B" letter-spacing="1.05" xml:space="preserve">CHANGE CP-22  /  QUENCH TANK QT-1</text>
+<rect id="Pill-Outline" x="778" y="180" width="158" height="24" rx="12" fill="#FFFFFF" stroke="#F75440" stroke-width="1"/>
+<circle cx="791" cy="192" r="3" fill="#F75440"/>
+<text x="802" y="196" font-family="IBM Plex Mono" font-weight="400" font-size="10.5" fill="#F75440" letter-spacing="0.8">AWAITING APPROVAL</text>
+<text id="Proposal-Title" x="92" y="238" font-family="Inter Tight" font-weight="600" font-size="26" fill="#0B0E11" letter-spacing="-0.5">Cool the quench oil to 67 C on QT-1</text>
+<line x1="64" y1="260" x2="964" y2="260" stroke="#E5E7EB" stroke-width="1"/>
+</g>
+<g id="Lifecycle-Stepper">
+<circle cx="97" cy="286" r="5" fill="#25774F" stroke="#25774F" stroke-width="1.5"/>
+<text x="109" y="290" font-family="IBM Plex Mono" font-weight="500" font-size="10" fill="#0B0E11" letter-spacing="0.6">PROPOSED</text>
+<circle cx="195.2" cy="286" r="5" fill="#25774F" stroke="#25774F" stroke-width="1.5"/>
+<text x="207.2" y="290" font-family="IBM Plex Mono" font-weight="500" font-size="10" fill="#0B0E11" letter-spacing="0.6">RE-CHECKED</text>
+<circle cx="307.2" cy="286" r="5" fill="#F75440" stroke="#F75440" stroke-width="1.5"/>
+<text x="319.2" y="290" font-family="IBM Plex Mono" font-weight="500" font-size="10" fill="#0B0E11" letter-spacing="0.6">AWAITING APPROVAL</text>
+<circle cx="467.5" cy="286" r="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="479.5" y="290" font-family="IBM Plex Mono" font-weight="500" font-size="10" fill="#64748B" letter-spacing="0.6">WRITTEN AND READ BACK</text>
+<circle cx="655.4" cy="286" r="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="667.4" y="290" font-family="IBM Plex Mono" font-weight="500" font-size="10" fill="#64748B" letter-spacing="0.6">VERIFYING</text>
+<circle cx="760.5" cy="286" r="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="772.5" y="290" font-family="IBM Plex Mono" font-weight="500" font-size="10" fill="#64748B" letter-spacing="0.6">VERIFIED</text>
+</g>
+<line x1="64" y1="310" x2="964" y2="310" stroke="#E5E7EB" stroke-width="1"/>
+<g id="Column-Proposal">
+<text x="92" y="340" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#64748B" letter-spacing="1" xml:space="preserve">PROPOSED WRITE  /  1-SHIFT TRIAL</text>
+<text x="92" y="374" font-family="DM Sans" font-weight="500" font-size="14" fill="#334155">Quench oil temperature</text>
+<text id="Value-Before" x="92" y="424" font-family="IBM Plex Mono" font-weight="500" font-size="36" fill="#64748B">70.0</text>
+<text x="184" y="424" font-family="IBM Plex Mono" font-weight="400" font-size="16" fill="#64748B">C</text>
+<line id="Arrow-Shaft" x1="210" y1="414" x2="242" y2="414" stroke="#334155" stroke-width="1.5"/>
+<path id="Arrow-Head" d="M 248 414 L 240 409 L 240 419 Z" fill="#334155"/>
+<text id="Value-After" x="260" y="424" font-family="IBM Plex Mono" font-weight="500" font-size="36" fill="#0B0E11">67.0</text>
+<text x="350" y="424" font-family="IBM Plex Mono" font-weight="400" font-size="16" fill="#64748B">C</text>
+<text x="92" y="462" font-family="DM Sans" font-weight="400" font-size="13" fill="#334155">If nobody approves by 12:00 IST,</text>
+<text x="92" y="480.85" font-family="DM Sans" font-weight="400" font-size="13" fill="#334155">the quench oil stays at 70 C.</text>
+</g>
+<g id="Column-Physics-Check">
+<line x1="390" y1="326" x2="390" y2="600" stroke="#E5E7EB" stroke-width="1"/>
+<text x="414" y="340" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#64748B" letter-spacing="1" xml:space="preserve">PHYSICS CHECK  /  SIGNED LIMITS</text>
+<g id="Check-1">
+<g id="Status-Dot">
+<circle id="Recess" cx="420" cy="368" r="5.5" fill="#F6F6F7" stroke="#E5E7EB" stroke-width="1"/>
+<circle id="Dot" cx="420" cy="368" r="3" fill="#25774F"/>
+</g>
+<text x="436" y="372" font-family="DM Sans" font-weight="500" font-size="13" fill="#0B0E11">Signed band 62 to 76 C</text>
+<text x="436" y="389" font-family="DM Sans" font-weight="400" font-size="12" fill="#64748B">Inside band</text>
+</g>
+<g id="Check-2">
+<g id="Status-Dot">
+<circle id="Recess" cx="420" cy="408" r="5.5" fill="#F6F6F7" stroke="#E5E7EB" stroke-width="1"/>
+<circle id="Dot" cx="420" cy="408" r="3" fill="#25774F"/>
+</g>
+<text x="436" y="412" font-family="DM Sans" font-weight="500" font-size="13" fill="#0B0E11">Quality head signed limits</text>
+<text x="436" y="429" font-family="DM Sans" font-weight="400" font-size="12" fill="#64748B">Signed 12 Nov</text>
+</g>
+<g id="Check-3">
+<g id="Status-Dot">
+<circle id="Recess" cx="420" cy="448" r="5.5" fill="#F6F6F7" stroke="#E5E7EB" stroke-width="1"/>
+<circle id="Dot" cx="420" cy="448" r="3" fill="#25774F"/>
+</g>
+<text x="436" y="452" font-family="DM Sans" font-weight="500" font-size="13" fill="#0B0E11">Hardness window 170 to 200 HB</text>
+<text x="436" y="469" font-family="DM Sans" font-weight="400" font-size="12" fill="#64748B">Expected inside</text>
+</g>
+<g id="Check-4">
+<g id="Status-Dot">
+<circle id="Recess" cx="420" cy="488" r="5.5" fill="#F6F6F7" stroke="#E5E7EB" stroke-width="1"/>
+<circle id="Dot" cx="420" cy="488" r="3" fill="#25774F"/>
+</g>
+<text x="436" y="492" font-family="DM Sans" font-weight="500" font-size="13" fill="#0B0E11">Reversible within one shift</text>
+<text x="436" y="509" font-family="DM Sans" font-weight="400" font-size="12" fill="#64748B">Yes</text>
+</g>
+</g>
+<g id="Column-Expected-Result">
+<line x1="680" y1="326" x2="680" y2="600" stroke="#E5E7EB" stroke-width="1"/>
+<text x="704" y="340" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#64748B" letter-spacing="1" xml:space="preserve">EXPECTED RESULT  /  MODELLED</text>
+<text x="704" y="374" font-family="DM Sans" font-weight="500" font-size="13" fill="#334155">Hardness</text>
+<text id="Modelled-Value" x="704" y="406" font-family="IBM Plex Mono" font-weight="500" font-size="18" fill="#334155" xml:space="preserve">170  -&gt;  ~178 HB</text>
+<g id="Pill-Modelled">
+<rect id="Pill-Outline" x="704" y="422" width="97.36" height="24" rx="12" fill="#FFFFFF" stroke="#334155" stroke-width="1"/>
+<circle id="Pill-Dot" cx="717" cy="434" r="3" fill="#334155"/>
+<text id="Pill-Label" x="728" y="437.96" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#334155" letter-spacing="0.88">MODELLED</text>
+</g>
+<text x="704" y="480" font-family="DM Sans" font-weight="500" font-size="13" fill="#334155">Verification window</text>
+<text x="704" y="502" font-family="DM Sans" font-weight="400" font-size="13" fill="#0B0E11">Next 14 matched lots</text>
+<text x="704" y="536" font-family="DM Sans" font-weight="500" font-size="13" fill="#334155">Below-spec risk</text>
+<text x="704" y="558" font-family="DM Sans" font-weight="400" font-size="13" fill="#0B0E11" xml:space="preserve">High  -&gt;  Low</text>
+</g>
+<g id="Card-Actions">
+<line x1="64" y1="628" x2="964" y2="628" stroke="#E5E7EB" stroke-width="1"/>
+<g id="Button-Approve">
+<rect id="Button-Fill" x="92" y="644" width="150" height="42" rx="3" fill="#F75440"/>
+<text id="Button-Label" x="167" y="670.04" font-family="DM Sans" font-weight="600" font-size="14" fill="#FFFFFF" text-anchor="middle">Approve trial</text>
+</g>
+<g id="Button-Inspect">
+<rect id="Button-Outline" x="254" y="644" width="110" height="42" rx="3" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+<text id="Button-Label" x="309" y="670.04" font-family="DM Sans" font-weight="500" font-size="14" fill="#0B0E11" text-anchor="middle">Inspect</text>
+</g>
+<g id="Button-Reject">
+<rect id="Button-Outline" x="376" y="644" width="100" height="42" rx="3" fill="#FFFFFF" stroke="#D0312D" stroke-width="1"/>
+<text id="Button-Label" x="426" y="670.04" font-family="DM Sans" font-weight="500" font-size="14" fill="#D0312D" text-anchor="middle">Reject</text>
+</g>
+<text x="936" y="670" font-family="IBM Plex Mono" font-weight="400" font-size="10.5" fill="#64748B" letter-spacing="1.05" text-anchor="end">DUE 12:00 IST</text>
+</g>
+</g>
+<g id="Approval-Rules">
+<rect id="Rules-Surface" x="996" y="160" width="380" height="560" rx="4" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+<text x="1020" y="196" font-family="IBM Plex Mono" font-weight="400" font-size="10.5" fill="#F75440" letter-spacing="1.05">COMPONENT RULES</text>
+<g id="Rule-1">
+<text x="1020" y="232" font-family="IBM Plex Mono" font-weight="400" font-size="10.5" fill="#64748B" letter-spacing="1.05">01</text>
+<text x="1052" y="233" font-family="Inter Tight" font-weight="600" font-size="16" fill="#0B0E11" letter-spacing="-0.2">Human decides</text>
+<text x="1052" y="258" font-family="DM Sans" font-weight="400" font-size="13" fill="#334155">Approve is the only orange action</text>
+<text x="1052" y="276.85" font-family="DM Sans" font-weight="400" font-size="13" fill="#334155">on the card.</text>
+<line x1="1020" y1="302" x2="1352" y2="302" stroke="#E5E7EB" stroke-width="1"/>
+</g>
+<g id="Rule-2">
+<text x="1020" y="328" font-family="IBM Plex Mono" font-weight="400" font-size="10.5" fill="#64748B" letter-spacing="1.05">02</text>
+<text x="1052" y="329" font-family="Inter Tight" font-weight="600" font-size="16" fill="#0B0E11" letter-spacing="-0.2">Physics first</text>
+<text x="1052" y="354" font-family="DM Sans" font-weight="400" font-size="13" fill="#334155">Every proposal shows the signed</text>
+<text x="1052" y="372.85" font-family="DM Sans" font-weight="400" font-size="13" fill="#334155">limits it was checked against.</text>
+<line x1="1020" y1="398" x2="1352" y2="398" stroke="#E5E7EB" stroke-width="1"/>
+</g>
+<g id="Rule-3">
+<text x="1020" y="424" font-family="IBM Plex Mono" font-weight="400" font-size="10.5" fill="#64748B" letter-spacing="1.05">03</text>
+<text x="1052" y="425" font-family="Inter Tight" font-weight="600" font-size="16" fill="#0B0E11" letter-spacing="-0.2">Reversible</text>
+<text x="1052" y="450" font-family="DM Sans" font-weight="400" font-size="13" fill="#334155">Each trial states its window and</text>
+<text x="1052" y="468.85" font-family="DM Sans" font-weight="400" font-size="13" fill="#334155">how to stop it.</text>
+<line x1="1020" y1="494" x2="1352" y2="494" stroke="#E5E7EB" stroke-width="1"/>
+</g>
+<g id="Rule-4">
+<text x="1020" y="520" font-family="IBM Plex Mono" font-weight="400" font-size="10.5" fill="#64748B" letter-spacing="1.05">04</text>
+<text x="1052" y="521" font-family="Inter Tight" font-weight="600" font-size="16" fill="#0B0E11" letter-spacing="-0.2">Honest state</text>
+<text x="1052" y="546" font-family="DM Sans" font-weight="400" font-size="13" fill="#334155">Modelled results stay slate until</text>
+<text x="1052" y="564.85" font-family="DM Sans" font-weight="400" font-size="13" fill="#334155">the plant verifies them.</text>
+<line x1="1020" y1="590" x2="1352" y2="590" stroke="#E5E7EB" stroke-width="1"/>
+</g>
+<g id="Rule-5">
+<text x="1020" y="616" font-family="IBM Plex Mono" font-weight="400" font-size="10.5" fill="#64748B" letter-spacing="1.05">05</text>
+<text x="1052" y="617" font-family="Inter Tight" font-weight="600" font-size="16" fill="#0B0E11" letter-spacing="-0.2">Type</text>
+<text x="1052" y="642" font-family="DM Sans" font-weight="400" font-size="13" fill="#334155">DM Sans for text, IBM Plex Mono</text>
+<text x="1052" y="660.85" font-family="DM Sans" font-weight="400" font-size="13" fill="#334155">for readings.</text>
+</g>
+</g>
+</svg>

@@ -1,0 +1,445 @@
+{
+  "$comment": "DRAFT. Machine-readable brand tokens for the video repo. Companion human/agent doc: FRAME.md (HyperFrames frame.md format). Every value below was read from a file listed in ASSETS.md > Sources. Nothing here is invented.",
+  "schema": "video-repo-brand/0.1",
+  "id": "stamped",
+  "name": "Stamped",
+  "theme": "deck",
+  "themes": {
+    "deck": "Default. The investor-deck look: warm off-white, ink, coral, near-black green title bands. Space Grotesk / Geist / Geist Mono.",
+    "website": "Optional second theme, same brand: stamped.work palette (#f7faf5 surface, Inter body, IBM Plex Mono labels). Tokens in theme-website.json (to be written at commit 4)."
+  },
+  "semantic": {
+    "$comment": "Generic roles every component uses. apply-brand turns these into CSS custom properties (--ground, --ink, ...). Components never read brand-specific names, so another brand only has to fill this map.",
+    "ground": "colors.canvas",
+    "ground_dark": "colors.green_band",
+    "surface": "colors.surface",
+    "band": "colors.band",
+    "ink": "colors.ink",
+    "ink_2": "colors.ink_2",
+    "muted": "colors.muted",
+    "hairline": "colors.border",
+    "accent": "colors.coral",
+    "accent_strong": "colors.coral_700",
+    "accent_tint": "colors.coral_50",
+    "on_dark_ink": "colors.on_dark.wordmark",
+    "on_dark_ink_2": "colors.on_dark.tagline",
+    "on_dark_muted": "colors.on_dark.label",
+    "on_dark_rule": "colors.on_dark.rule",
+    "on_dark_accent": "colors.on_dark.mark",
+    "font_display": "fonts.display",
+    "font_body": "fonts.body",
+    "font_mono": "fonts.mono"
+  },
+  "frame": {
+    "unit": "cqw",
+    "cqw_rule": "px / 1920 * 100. Every frame root sets container-type: size. Never vw.",
+    "default": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 30
+    },
+    "vertical": {
+      "width": 1080,
+      "height": 1920
+    },
+    "square": {
+      "width": 1080,
+      "height": 1080
+    },
+    "margin_px_at_1920": {
+      "x": 128,
+      "top": 96,
+      "bottom_footer_baseline": 40
+    },
+    "safe_area": {
+      "action": 0.9,
+      "title": 0.8
+    }
+  },
+  "colors": {
+    "canvas": "#FAFAF9",
+    "surface": "#FFFFFF",
+    "band": "#F1F1EF",
+    "sunken": "#EBEBE8",
+    "border": "#E2E2DF",
+    "border_strong": "#CFCFCB",
+    "ink": "#191C1A",
+    "ink_2": "#4B4D4A",
+    "muted": "#6E706C",
+    "faint": "#B9BBB7",
+    "coral": "#F75440",
+    "coral_700": "#C2361F",
+    "coral_50": "#FFF3F0",
+    "coral_100": "#FFE3DC",
+    "green_band": "#000A07",
+    "on_dark": {
+      "wordmark": "#F4F2EE",
+      "tagline": "#C9CCC9",
+      "label": "#9AA09B",
+      "rule": "#5C635E",
+      "mark": "#FF6A55"
+    },
+    "status": {
+      "success": "#2F9E6A",
+      "warning": "#E0A526",
+      "critical": "#D0312D",
+      "info": "#3B79C4"
+    },
+    "chart_categorical": [
+      "#F75440",
+      "#4A6FA5",
+      "#2A9D8F",
+      "#C99A2E",
+      "#8E5B9A",
+      "#7A8B3A"
+    ],
+    "contrast_notes": {
+      "coral_on_canvas": "3.19:1. Large text (>= 24px at 1080p) and graphics only. Use coral_700 (5.23:1) for small coral text.",
+      "coral_on_green_band": "6.02:1",
+      "ink_on_coral": "5.15:1. White on coral is 3.33:1, large text only.",
+      "muted_on_canvas": "4.79:1"
+    },
+    "rules": [
+      "Coral is the brand colour and an accent. It is not an alarm. Red (critical) only for abnormal states.",
+      "Title and closing frames use green_band with on_dark colours. Content frames use canvas.",
+      "No gradients on chrome. No glassmorphism. No purple or neon dark mode."
+    ]
+  },
+  "fonts": {
+    "display": {
+      "family": "Space Grotesk",
+      "weights": [
+        500,
+        600
+      ],
+      "license": "OFL-1.1"
+    },
+    "body": {
+      "family": "Geist",
+      "weights": [
+        400,
+        500,
+        600
+      ],
+      "license": "OFL-1.1"
+    },
+    "mono": {
+      "family": "Geist Mono",
+      "weights": [
+        400
+      ],
+      "license": "OFL-1.1"
+    },
+    "files_on_box": "/workspace/design/stamped/brochure/assets/fonts",
+    "website_theme_only": [
+      {
+        "family": "Inter",
+        "role": "body"
+      },
+      {
+        "family": "IBM Plex Mono",
+        "role": "labels"
+      }
+    ]
+  },
+  "type_scale_1920": {
+    "$comment": "px at 1920x1080, read from stamped-investor-deck.html. Authoring unit is cqw = px/1920*100.",
+    "wordmark": {
+      "font": "display",
+      "weight": 600,
+      "px": 200,
+      "cqw": 10.42,
+      "tracking_em": -0.045
+    },
+    "tagline_on_title": {
+      "font": "display",
+      "weight": 400,
+      "px": 56,
+      "cqw": 2.92,
+      "tracking_em": -0.02
+    },
+    "headline": {
+      "font": "display",
+      "weight": 500,
+      "px": 88,
+      "cqw": 4.58,
+      "line_height": 1.0,
+      "tracking_em": -0.035
+    },
+    "subline": {
+      "font": "body",
+      "weight": 400,
+      "px": 32,
+      "cqw": 1.67,
+      "line_height": 1.4
+    },
+    "stat": {
+      "font": "display",
+      "weight": 500,
+      "px": 136,
+      "cqw": 7.08,
+      "line_height": 0.9,
+      "tracking_em": -0.05
+    },
+    "card_title": {
+      "font": "display",
+      "weight": 500,
+      "px": 32,
+      "cqw": 1.67,
+      "tracking_em": -0.02
+    },
+    "body": {
+      "font": "body",
+      "weight": 400,
+      "px": 28,
+      "cqw": 1.46
+    },
+    "label": {
+      "font": "mono",
+      "weight": 400,
+      "px": 24,
+      "cqw": 1.25,
+      "tracking_em": 0.06,
+      "uppercase": true
+    },
+    "category_line": {
+      "font": "mono",
+      "weight": 400,
+      "px": 24,
+      "cqw": 1.25,
+      "tracking_em": 0.24,
+      "uppercase": true
+    },
+    "min_body_px_1080p": 24
+  },
+  "shape": {
+    "radius_px": {
+      "sm": 4,
+      "md": 6,
+      "full": 999
+    },
+    "hairline_px": 1,
+    "panel_top_border_px": 4,
+    "panel_top_border_conflict": "The deck puts 4px coral borders on panels. stamped.work forbids side stripes thicker than 1px. Deck look is the default (Vinayak's preferred style). Confirm for video (PROPOSAL open question 4).",
+    "shadow": "none in frame. Floating layers only (product UI plates): 0 1px 2px rgba(32,32,32,.04), 0 4px 12px rgba(32,32,32,.05)",
+    "spacing_px": [
+      4,
+      8,
+      12,
+      16,
+      24,
+      32,
+      48,
+      64
+    ]
+  },
+  "motion": {
+    "$comment": "Two scales. The product tokens are UI-scale and must not be used for scene timing.",
+    "curve": {
+      "css": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "gsap_approx": "expo.out",
+      "source": "product tokens.css --ease-out"
+    },
+    "forbidden": [
+      "bounce",
+      "elastic",
+      "spring overshoot",
+      "slam exits",
+      "animating width/height/top/left"
+    ],
+    "ui_scale": {
+      "use": "Only for micro-interactions inside recorded or rebuilt product UI (hover, tab, chip).",
+      "fast_ms": 120,
+      "base_ms": 180
+    },
+    "scene_scale": {
+      "use": "Everything the viewer watches as film.",
+      "$source": "Motion physics taken from the website video pack (docs/openmontage-brand/MOTION_LANGUAGE.md); the rest of that pack is superseded.",
+      "entrance_s": [
+        0.5,
+        0.7
+      ],
+      "entrance_style": "fade-up with slight scale 0.96 to 1.0, or draw-in for diagrams",
+      "exit": "fade or short slide",
+      "stagger_ms": [
+        40,
+        80
+      ],
+      "scene_transition_s": [
+        0.35,
+        0.5
+      ],
+      "min_scene_hold_s": 2.5,
+      "text_card_hold_s": [
+        3,
+        4
+      ],
+      "stat_hold_s": 3,
+      "new_visual_every_s": {
+        "launch": [
+          2,
+          4
+        ],
+        "explainer": [
+          3,
+          5
+        ]
+      }
+    },
+    "reduced_motion": "Not applicable to rendered MP4. Applies only if a composition is also embedded live on the web."
+  },
+  "audio": {
+    "voice": "Professional, clear, moderate pace, warm but authoritative. Indian English acceptable. Voice choice is an open question (PROPOSAL Q3).",
+    "music": "Ambient, industrial-clean, low energy. Not EDM hype.",
+    "music_bed_gain": 0.08,
+    "duck_threshold_db": -3,
+    "sfx": "Soft ticks when a card assembles. Soft whoosh on a colour-band change. No glitch.",
+    "loudness_target_lufs": -14,
+    "$loudness_source": "Platform norm used by the vendored QA scripts, not a Stamped rule. Review."
+  },
+  "logo": {
+    "mark_svg": "assets/logo/stamped-mark.svg",
+    "mark_svg_on_dark": "assets/logo/stamped-mark-on-dark.svg",
+    "wordmark": "Live text 'Stamped', Space Grotesk 600, tracking -0.045em at title scale, -0.01em at footer scale. There is no separate wordmark file.",
+    "lockups": {
+      "title": {
+        "mark_px": 168,
+        "word_px": 200,
+        "gap_px": 40,
+        "ground": "green_band",
+        "word_colour": "on_dark.wordmark",
+        "mark_colour": "on_dark.mark"
+      },
+      "footer": {
+        "mark_px": 28,
+        "word_px": 24,
+        "gap_px": 12,
+        "baseline_px_from_bottom": 40
+      }
+    },
+    "clear_space": "Not documented anywhere on the box. Use the mark height / 2 until Vinayak confirms."
+  },
+  "copy": {
+    "locale": "en-GB",
+    "h1": "Turn plant data into action",
+    "category_line": "AI for plant operations",
+    "one_liner": "Making industrial plants smarter",
+    "client_energy_claim": "upwards of 10% lower energy costs",
+    "tone": "Short sentences. Plain words. Periods and commas, no em dashes.",
+    "banned": [
+      {
+        "pattern": "\\bML\\b",
+        "why": "Never 'ML' alone. Write 'machine learning' or rephrase."
+      },
+      {
+        "pattern": "exact replica",
+        "flags": "i",
+        "why": "Literal falsehood; banned for the plant twin (28 Nov positioning)."
+      },
+      {
+        "pattern": "full copy",
+        "flags": "i",
+        "why": "Literal falsehood; banned for the plant twin (28 Nov positioning)."
+      },
+      {
+        "pattern": "no plant has this",
+        "flags": "i",
+        "why": "Novelty claim; banned (28 Nov positioning)."
+      },
+      {
+        "pattern": "\\bseamless(ly)?\\b",
+        "flags": "i",
+        "why": "Banned buzzword (28 Nov positioning)."
+      },
+      {
+        "pattern": "\\bplatform\\b",
+        "flags": "i",
+        "why": "Never the pitch for company, live actions, or Ask; kept out of plant twin copy by recommendation (28 Nov positioning)."
+      },
+      {
+        "pattern": "\\boperating system\\b",
+        "flags": "i",
+        "why": "Banned breadth claim (28 Nov positioning)."
+      },
+      {
+        "pattern": "Stamped recommends and your team decides",
+        "why": "Retired line."
+      },
+      {
+        "pattern": "Stamped Energy",
+        "why": "Brand is 'Stamped'."
+      },
+      {
+        "pattern": "—",
+        "why": "No em dashes."
+      },
+      {
+        "pattern": "Making plants smarter",
+        "why": "Deck slide 1 drops 'industrial'. The rule wording is 'Making industrial plants smarter'."
+      }
+    ],
+    "banned_on_screen_in_product_footage": [
+      "demo",
+      "illustrative",
+      "example"
+    ],
+    "manual_review_patterns": [
+      {
+        "pattern": "(₹|Rs\\.?|\\$|INR)\\s?\\d",
+        "why": "No money figures from other plants. Rupees only on the Owner's Home or for the Owner role in product UI."
+      },
+      {
+        "pattern": "\\b\\d+(\\.\\d+)?\\s?%",
+        "why": "Every percentage needs a source Vinayak has approved. Energy wording for clients is 'upwards of 10% lower energy costs'."
+      }
+    ],
+    "client_names": "Never on screen. The list of names lives in brands/stamped/clients.private.txt, git-ignored, supplied by Vinayak. Copy-lint reads it if present.",
+    "product_rules": [
+      "Confidence is shown as a label and a band, never a %. (Product UI rule; keep it when rebuilding product cards.)",
+      "No 'demo', 'example' or 'illustrative' wording on screen in product footage."
+    ],
+    "superseded_sources": [
+      "stamped-website docs/openmontage-brand/* wording: 'Stamped Energy', rupee-first copy, 'Book a Discovery Call', 'agentic layer', 'Industrial AI'. Do not use.",
+      "Pitch deck body copy: contains 'the agent keeps running' and 'Agents watch'. Take visual style only, never copy."
+    ]
+  },
+  "review_overrides": {
+    "$comment": "For the optional slop.md review lens. These are Stamped's deliberate choices that a generic 'never ship' list flags.",
+    "allowed": [
+      "Kicker (mono category tag) above a headline",
+      "Tracked mono caps labels",
+      "Left-aligned held headline block on content frames",
+      "Footer with mark, wordmark and page number on content frames",
+      "Closing frame with mark, wordmark and one-liner on green_band"
+    ]
+  },
+  "launch_video": {
+    "$comment": "Nov 2026 founder gate. Full prose in stamped/launch-video/docs/DESIGN-SYSTEM.md and FEEDBACK-LOG.md.",
+    "visual_theme": "Stamped deck + website tokens only",
+    "rejected_looks": [
+      "neon script action title",
+      "Vice City / Miami pastel typography",
+      "cyan sci-fi HUD glow lines",
+      "power-station cooling-tower heroes"
+    ],
+    "trailer_energy": "pacing and cuts from exemplars only, not GTA fonts or grade",
+    "hero_b_roll": "forging, heat treatment, quench, conveyors, glowing parts",
+    "title_frame": "FRAME.md title-frame on green_band, coral keyword action",
+    "canvas_reconcile": "Deck canvas #FAFAF9; website captures #f7faf5 — match plate to source"
+  },
+  "defaults": {
+    "pace": "moderate",
+    "length_s": {
+      "teaser": [
+        15,
+        30
+      ],
+      "explainer": [
+        45,
+        90
+      ]
+    },
+    "hook_by_s": 3,
+    "music_default": "on for anything over 15 s, unless asked for silence"
+  }
+}

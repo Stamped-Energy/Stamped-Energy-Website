@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="950" viewBox="0 0 1600 950" id="Board-02-Colour-System-Swatches">
+<rect id="Board-02-Colour-System-Swatches-Background" x="0" y="0" width="1600" height="950" fill="#FFFFFF"/>
+<g id="Board-Header-02  /  COLOUR">
+<text id="Board-Index" x="72" y="64" font-family="IBM Plex Mono" font-weight="400" font-size="12" fill="#F75440" letter-spacing="1.2" xml:space="preserve">02  /  COLOUR</text>
+<text id="Board-Title" x="222" y="65" font-family="Inter Tight" font-weight="600" font-size="22" fill="#0B0E11" letter-spacing="-0.4">Colour system: pure white ground, obsidian depth, signal orange conviction</text>
+<text id="Board-Meta" x="1528" y="64" font-family="IBM Plex Mono" font-weight="400" font-size="11" fill="#64748B" letter-spacing="1.1" text-anchor="end">CHAPTER 02</text>
+<line id="Header-Rule" x1="72" y1="86" x2="1528" y2="86" stroke="#E5E7EB" stroke-width="1"/>
+</g>
+<g id="Colour-Intro">
+<text x="72" y="128" font-family="DM Sans" font-weight="400" font-size="16" fill="#334155">Light surfaces are pure white. Obsidian carries depth. Orange is rare and always carries pure white.</text>
+</g>
+<g id="Swatch-Cards-Core">
+<g id="Swatch-White">
+<rect id="Swatch-Colour" x="72" y="156" width="226" height="150" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+<text x="86" y="184" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#0B0E11" letter-spacing="1">01</text>
+<rect id="Swatch-Label-Plate" x="72" y="306" width="226" height="126" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+<text x="86" y="334" font-family="Inter Tight" font-weight="600" font-size="15" fill="#0B0E11" letter-spacing="-0.2">Pure White</text>
+<text id="Swatch-Hex" x="86" y="356" font-family="IBM Plex Mono" font-weight="500" font-size="13" fill="#334155">#FFFFFF</text>
+<text x="86" y="378" font-family="DM Sans" font-weight="400" font-size="11.5" fill="#64748B">Primary light ground:</text>
+<text x="86" y="393.87" font-family="DM Sans" font-weight="400" font-size="11.5" fill="#64748B">pages, decks, product</text>
+<text x="86" y="409.74" font-family="DM Sans" font-weight="400" font-size="11.5" fill="#64748B">canvas</text>
+</g>
+<g id="Swatch-Obsidian">
+<rect id="Swatch-Colour" x="318" y="156" width="226" height="150" fill="#0B0E11"/>
+<text x="332" y="184" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#FFFFFF" letter-spacing="1">02</text>
+<rect id="Swatch-Label-Plate" x="318" y="306" width="226" height="126" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+<text x="332" y="334" font-family="Inter Tight" font-weight="600" font-size="15" fill="#0B0E11" letter-spacing="-0.2">Obsidian</text>
+<text id="Swatch-Hex" x="332" y="356" font-family="IBM Plex Mono" font-weight="500" font-size="13" fill="#334155">#0B0E11</text>
+<text x="332" y="378" font-family="DM Sans" font-weight="400" font-size="11.5" fill="#64748B">Depth: covers, film</text>
+<text x="332" y="393.87" font-family="DM Sans" font-weight="400" font-size="11.5" fill="#64748B">frames, dark bands,</text>
+<text x="332" y="409.74" font-family="DM Sans" font-weight="400" font-size="11.5" fill="#64748B">monograph covers</text>
+</g>
+<g id="Swatch-Signal-Orange">
+<rect id="Swatch-Colour" x="564" y="156" width="226" height="150" fill="#F75440"/>
+<text x="578" y="184" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#FFFFFF" letter-spacing="1">03</text>
+<rect id="Swatch-Label-Plate" x="564" y="306" width="226" height="126" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+<text x="578" y="334" font-family="Inter Tight" font-weight="600" font-size="15" fill="#0B0E11" letter-spacing="-0.2">Stamped Signal Orange</text>
+<text id="Swatch-Hex" x="578" y="356" font-family="IBM Plex Mono" font-weight="500" font-size="13" fill="#334155">#F75440</text>
+<text x="578" y="378" font-family="DM Sans" font-weight="400" font-size="11.5" fill="#64748B">Conviction: primary CTA,</text>
+<text x="578" y="393.87" font-family="DM Sans" font-weight="400" font-size="11.5" fill="#64748B">Approve, rare poster bands</text>
+</g>
+<g id="Swatch-Slate">
+<rect id="Swatch-Colour" x="810" y="156" width="226" height="150" fill="#334155"/>
+<text x="824" y="184" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#FFFFFF" letter-spacing="1">04</text>
+<rect id="Swatch-Label-Plate" x="810" y="306" width="226" height="126" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+<text x="824" y="334" font-family="Inter Tight" font-weight="600" font-size="15" fill="#0B0E11" letter-spacing="-0.2">Brushed Slate</text>
+<text id="Swatch-Hex" x="824" y="356" font-family="IBM Plex Mono" font-weight="500" font-size="13" fill="#334155">#334155</text>
+<text x="824" y="378" font-family="DM Sans" font-weight="400" font-size="11.5" fill="#64748B">Secondary ink, modelled</text>
+<text x="824" y="393.87" font-family="DM Sans" font-weight="400" font-size="11.5" fill="#64748B">and simulated state</text>
+</g>
+<g id="Swatch-Neutral-Card">
+<rect id="Swatch-Colour" x="1056" y="156" width="226" height="150" fill="#F6F6F7" stroke="#E5E7EB" stroke-width="1"/>
+<text x="1070" y="184" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#0B0E11" letter-spacing="1">05</text>
+<rect id="Swatch-Label-Plate" x="1056" y="306" width="226" height="126" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+<text x="1070" y="334" font-family="Inter Tight" font-weight="600" font-size="15" fill="#0B0E11" letter-spacing="-0.2">Cool Neutral</text>
+<text id="Swatch-Hex" x="1070" y="356" font-family="IBM Plex Mono" font-weight="500" font-size="13" fill="#334155">#F6F6F7</text>
+<text x="1070" y="378" font-family="DM Sans" font-weight="400" font-size="11.5" fill="#64748B">Only where a card needs</text>
+<text x="1070" y="393.87" font-family="DM Sans" font-weight="400" font-size="11.5" fill="#64748B">separation from white</text>
+</g>
+<g id="Swatch-Hairline">
+<rect id="Swatch-Colour" x="1302" y="156" width="226" height="150" fill="#E5E7EB"/>
+<text x="1316" y="184" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#0B0E11" letter-spacing="1">06</text>
+<rect id="Swatch-Label-Plate" x="1302" y="306" width="226" height="126" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+<text x="1316" y="334" font-family="Inter Tight" font-weight="600" font-size="15" fill="#0B0E11" letter-spacing="-0.2">Hairline</text>
+<text id="Swatch-Hex" x="1316" y="356" font-family="IBM Plex Mono" font-weight="500" font-size="13" fill="#334155">#E5E7EB</text>
+<text x="1316" y="378" font-family="DM Sans" font-weight="400" font-size="11.5" fill="#64748B">1px borders, rules,</text>
+<text x="1316" y="393.87" font-family="DM Sans" font-weight="400" font-size="11.5" fill="#64748B">calibrated grid lines</text>
+</g>
+</g>
+<g id="Orange-Contrast-Rule">
+<text x="72" y="482" font-family="IBM Plex Mono" font-weight="500" font-size="12" fill="#F75440" letter-spacing="1.68">NON-NEGOTIABLE ORANGE CONTRAST RULE</text>
+<text x="72" y="518" font-family="Inter Tight" font-weight="600" font-size="28" fill="#0B0E11" letter-spacing="-0.7">On Signal Orange, only pure white.</text>
+<text x="72" y="552" font-family="DM Sans" font-weight="400" font-size="14" fill="#334155">Type and graphics on #F75440 are always #FFFFFF.</text>
+<text x="72" y="573.7" font-family="DM Sans" font-weight="400" font-size="14" fill="#334155">Button labels 14px weight 600 or larger.</text>
+<text x="72" y="595.4" font-family="DM Sans" font-weight="400" font-size="14" fill="#334155">Full-bleed orange bands at most once per page.</text>
+<g id="Rule-DO-White-On-Orange">
+<rect id="DO-Orange-Surface" x="640" y="476" width="430" height="190" fill="#F75440"/>
+<text x="664" y="504" font-family="IBM Plex Mono" font-weight="400" font-size="11" fill="#FFFFFF" letter-spacing="1.1" xml:space="preserve">DO  /  PURE WHITE ONLY</text>
+<text x="664" y="566" font-family="Inter Tight" font-weight="600" font-size="34" fill="#FFFFFF" letter-spacing="-1.1">Turn plant data</text>
+<text x="664" y="610" font-family="Inter Tight" font-weight="600" font-size="34" fill="#FFFFFF" letter-spacing="-1.1">into action.</text>
+<text x="664" y="648" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#FFFFFF" letter-spacing="1">#FFFFFF ON #F75440</text>
+</g>
+<g id="Rule-DONT-Dark-On-Orange">
+<rect id="DONT-Orange-Surface" x="1090" y="476" width="438" height="190" fill="#F75440"/>
+<text x="1114" y="504" font-family="IBM Plex Mono" font-weight="400" font-size="11" fill="#FFFFFF" letter-spacing="1.1" xml:space="preserve">DON'T  /  BANNED</text>
+<text x="1114" y="566" font-family="Inter Tight" font-weight="600" font-size="34" fill="#0B0E11" letter-spacing="-1.1">Black ink</text>
+<text x="1114" y="610" font-family="Inter Tight" font-weight="600" font-size="34" fill="#0B0E11" letter-spacing="-1.1">on orange.</text>
+<line id="Ban-Strike" x1="1112" y1="556" x2="1340" y2="608" stroke="#FFFFFF" stroke-width="3"/>
+<text x="1114" y="648" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#FFFFFF" letter-spacing="1">NEVER USE DARK INK</text>
+</g>
+</g>
+<g id="Operational-Semantics-7-Dec">
+<line x1="72" y1="692" x2="1528" y2="692" stroke="#E5E7EB" stroke-width="1"/>
+<text x="72" y="716" font-family="IBM Plex Mono" font-weight="500" font-size="12" fill="#F75440" letter-spacing="1.68">7 DEC PRODUCT UI OPERATIONAL SEMANTICS</text>
+<text x="1528" y="716" font-family="IBM Plex Mono" font-weight="400" font-size="11" fill="#D0312D" letter-spacing="1.1" text-anchor="end">ZERO AMBER OR YELLOW</text>
+<g id="Semantic-Constraint">
+<rect id="Semantic-Card" x="72" y="736" width="275.2" height="128" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+<rect id="Semantic-Bar" x="72" y="736" width="275.2" height="6" fill="#1D4ED8"/>
+<g id="Status-Dot">
+<circle id="Recess" cx="96" cy="774" r="5.5" fill="#F6F6F7" stroke="#E5E7EB" stroke-width="1"/>
+<circle id="Dot" cx="96" cy="774" r="3" fill="#1D4ED8"/>
+</g>
+<text x="112" y="779" font-family="Inter Tight" font-weight="600" font-size="15" fill="#0B0E11" letter-spacing="-0.2">Cobalt Constraint</text>
+<text x="90" y="812" font-family="IBM Plex Mono" font-weight="500" font-size="13" fill="#334155">#1D4ED8</text>
+<text x="90" y="840" font-family="DM Sans" font-weight="400" font-size="12" fill="#64748B">Active line bottleneck or constraint</text>
+</g>
+<g id="Semantic-Improved">
+<rect id="Semantic-Card" x="367.2" y="736" width="275.2" height="128" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+<rect id="Semantic-Bar" x="367.2" y="736" width="275.2" height="6" fill="#25774F"/>
+<g id="Status-Dot">
+<circle id="Recess" cx="391.2" cy="774" r="5.5" fill="#F6F6F7" stroke="#E5E7EB" stroke-width="1"/>
+<circle id="Dot" cx="391.2" cy="774" r="3" fill="#25774F"/>
+</g>
+<text x="407.2" y="779" font-family="Inter Tight" font-weight="600" font-size="15" fill="#0B0E11" letter-spacing="-0.2">Verified Improved</text>
+<text x="385.2" y="812" font-family="IBM Plex Mono" font-weight="500" font-size="13" fill="#334155">#25774F</text>
+<text x="385.2" y="840" font-family="DM Sans" font-weight="400" font-size="12" fill="#64748B">Proved outcome after plant check</text>
+</g>
+<g id="Semantic-Fault">
+<rect id="Semantic-Card" x="662.4" y="736" width="275.2" height="128" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+<rect id="Semantic-Bar" x="662.4" y="736" width="275.2" height="6" fill="#D0312D"/>
+<g id="Status-Dot">
+<circle id="Recess" cx="686.4" cy="774" r="5.5" fill="#F6F6F7" stroke="#E5E7EB" stroke-width="1"/>
+<circle id="Dot" cx="686.4" cy="774" r="3" fill="#D0312D"/>
+</g>
+<text x="702.4" y="779" font-family="Inter Tight" font-weight="600" font-size="15" fill="#0B0E11" letter-spacing="-0.2">Fault / Hard Stop</text>
+<text x="680.4" y="812" font-family="IBM Plex Mono" font-weight="500" font-size="13" fill="#334155">#D0312D</text>
+<text x="680.4" y="840" font-family="DM Sans" font-weight="400" font-size="12" fill="#64748B">Safety refusal, alarm or stop</text>
+</g>
+<g id="Semantic-Modelled">
+<rect id="Semantic-Card" x="957.6" y="736" width="275.2" height="128" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+<rect id="Semantic-Bar" x="957.6" y="736" width="275.2" height="6" fill="#334155"/>
+<g id="Status-Dot">
+<circle id="Recess" cx="981.6" cy="774" r="5.5" fill="#F6F6F7" stroke="#E5E7EB" stroke-width="1"/>
+<circle id="Dot" cx="981.6" cy="774" r="3" fill="#334155"/>
+</g>
+<text x="997.6" y="779" font-family="Inter Tight" font-weight="600" font-size="15" fill="#0B0E11" letter-spacing="-0.2">Modelled Slate</text>
+<text x="975.6" y="812" font-family="IBM Plex Mono" font-weight="500" font-size="13" fill="#334155">#334155</text>
+<text x="975.6" y="840" font-family="DM Sans" font-weight="400" font-size="12" fill="#64748B">Simulated state, #F1F5F9 tint</text>
+</g>
+<g id="Semantic-Proposed">
+<rect id="Semantic-Card" x="1252.8" y="736" width="275.2" height="128" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+<rect id="Semantic-Bar" x="1252.8" y="736" width="275.2" height="6" fill="#F75440"/>
+<g id="Status-Dot">
+<circle id="Recess" cx="1276.8" cy="774" r="5.5" fill="#F6F6F7" stroke="#E5E7EB" stroke-width="1"/>
+<circle id="Dot" cx="1276.8" cy="774" r="3" fill="#F75440"/>
+</g>
+<text x="1292.8" y="779" font-family="Inter Tight" font-weight="600" font-size="15" fill="#0B0E11" letter-spacing="-0.2">Proposed / Waiting</text>
+<text x="1270.8" y="812" font-family="IBM Plex Mono" font-weight="500" font-size="13" fill="#334155">#F75440</text>
+<text x="1270.8" y="840" font-family="DM Sans" font-weight="400" font-size="12" fill="#64748B">Waiting on human approval</text>
+</g>
+</g>
+<g id="Board-Footer">
+<line x1="72" y1="896" x2="1528" y2="896" stroke="#E5E7EB" stroke-width="1"/>
+<text x="72" y="916" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#64748B" letter-spacing="1" xml:space="preserve">STAMPED BRAND SYSTEM  /  EDITABLE FIGMA ELEMENT BOARD</text>
+<text x="1528" y="916" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#64748B" letter-spacing="1" text-anchor="end" xml:space="preserve">BOARD 02 / 07   PAGE 02 STYLE TILES AND FOUNDATIONS</text>
+</g>
+</svg>

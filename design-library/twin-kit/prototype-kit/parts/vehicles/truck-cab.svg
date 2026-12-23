@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-part="vehicles/truck-cab" data-kind="template" data-params="top left right sw">
+<!-- Truck cab (1.4 x 1.7 x 1.45). -->
+<polygon points="{{left}}" fill="#f4f4f4" stroke="#8c8e8d" stroke-width="{{sw}}" stroke-linejoin="round" />
+<polygon points="{{right}}" fill="#e5e5e5" stroke="#8c8e8d" stroke-width="{{sw}}" stroke-linejoin="round" />
+<polygon points="{{top}}" fill="#FFFFFF" stroke="#8c8e8d" stroke-width="{{sw}}" stroke-linejoin="round" />
+</svg>

@@ -75,6 +75,9 @@ spacing:
 | Motion scene colors (legacy slots) | `components/motion-slots/*.css` | v1 chapter fills until page rebuilds — §8 |
 | Video / OpenMontage | `docs/openmontage-brand/DESIGN_VIDEO.md` | Timed video; sync type/colour when producing new assets |
 
+
+**Design library:** Check [`design-library/`](design-library/README.md) (`index.json`) first for machines, split parts, twin-kit icons, mascot, motion references, and boards; add new shared assets there and never import `design-library/` into `public/` or the app bundle.
+
 ## 1. Overview
 
 **Creative north star:** Forgis-grade Swiss editorial industrial — a plant director reading proof on white editorial plates and obsidian verification bands, not a generic SaaS gradient landing page.

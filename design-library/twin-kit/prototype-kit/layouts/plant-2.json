@@ -1,0 +1,743 @@
+{
+ "id": "p2",
+ "name": "Plant 2",
+ "role": "Annealing",
+ "building": {
+  "x": [
+   0,
+   52
+  ],
+  "y": [
+   0,
+   34
+  ],
+  "wallH": 0.9
+ },
+ "columns": {
+  "x": [
+   0,
+   8.7,
+   17.3,
+   26,
+   34.7,
+   43.3,
+   52
+  ],
+  "y": [
+   0,
+   17,
+   34
+  ]
+ },
+ "depts": [
+  {
+   "id": "recv",
+   "label": "Receiving",
+   "x": [
+    1,
+    11
+   ],
+   "y": [
+    1,
+    14.5
+   ],
+   "kind": "buffer"
+  },
+  {
+   "id": "anneal",
+   "label": "Annealing bay",
+   "x": [
+    13,
+    38
+   ],
+   "y": [
+    1,
+    14.5
+   ]
+  },
+  {
+   "id": "blast",
+   "label": "Shot blast",
+   "x": [
+    40,
+    51
+   ],
+   "y": [
+    1,
+    14.5
+   ]
+  },
+  {
+   "id": "cool",
+   "label": "Cooling bed",
+   "x": [
+    13,
+    38
+   ],
+   "y": [
+    19,
+    26.5
+   ]
+  },
+  {
+   "id": "insp",
+   "label": "Inspection",
+   "x": [
+    13,
+    27
+   ],
+   "y": [
+    28,
+    33
+   ]
+  },
+  {
+   "id": "util",
+   "label": "Utilities",
+   "x": [
+    1,
+    11
+   ],
+   "y": [
+    19,
+    33
+   ],
+   "kind": "support"
+  },
+  {
+   "id": "disp",
+   "label": "Dispatch",
+   "x": [
+    40,
+    51
+   ],
+   "y": [
+    19,
+    33
+   ],
+   "kind": "buffer"
+  }
+ ],
+ "aisles": [
+  {
+   "x": [
+    1,
+    51
+   ],
+   "y": [
+    15.5,
+    18
+   ]
+  },
+  {
+   "x": [
+    11.3,
+    12.7
+   ],
+   "y": [
+    1,
+    33
+   ]
+  },
+  {
+   "x": [
+    38.3,
+    39.7
+   ],
+   "y": [
+    1,
+    33
+   ]
+  }
+ ],
+ "docks": [
+  {
+   "side": "left",
+   "at": [
+    3,
+    12
+   ],
+   "label": "From Plant 1"
+  },
+  {
+   "side": "right",
+   "at": [
+    21,
+    31
+   ],
+   "label": "To Plant 3"
+  }
+ ],
+ "machines": [
+  {
+   "id": "rv1",
+   "code": "RV1",
+   "name": "Forgings in",
+   "type": "pallets",
+   "dept": "recv",
+   "at": [
+    3.6,
+    3
+   ],
+   "params": {},
+   "buffer": true
+  },
+  {
+   "id": "rv2",
+   "code": "RV2",
+   "name": "Forgings in",
+   "type": "pallets",
+   "dept": "recv",
+   "at": [
+    7.6,
+    3
+   ],
+   "params": {},
+   "buffer": true
+  },
+  {
+   "id": "rv3",
+   "code": "RV3",
+   "name": "Forgings in",
+   "type": "pallets",
+   "dept": "recv",
+   "at": [
+    3.6,
+    7
+   ],
+   "params": {},
+   "buffer": true
+  },
+  {
+   "id": "rv4",
+   "code": "RV4",
+   "name": "Forgings in",
+   "type": "pallets",
+   "dept": "recv",
+   "at": [
+    7.6,
+    7
+   ],
+   "params": {},
+   "buffer": true
+  },
+  {
+   "id": "rv5",
+   "code": "RV5",
+   "name": "Forgings in",
+   "type": "pallets",
+   "dept": "recv",
+   "at": [
+    3.6,
+    11
+   ],
+   "params": {},
+   "buffer": true
+  },
+  {
+   "id": "rv6",
+   "code": "RV6",
+   "name": "Forgings in",
+   "type": "pallets",
+   "dept": "recv",
+   "at": [
+    7.6,
+    11
+   ],
+   "params": {},
+   "buffer": true
+  },
+  {
+   "id": "bg1",
+   "code": "BG-1",
+   "name": "Bogie hearth furnace",
+   "type": "bogie-furnace",
+   "dept": "anneal",
+   "at": [
+    16.4,
+    4.2
+   ]
+  },
+  {
+   "id": "bg2",
+   "code": "BG-2",
+   "name": "Bogie hearth furnace",
+   "type": "bogie-furnace",
+   "dept": "anneal",
+   "at": [
+    23.2,
+    4.2
+   ]
+  },
+  {
+   "id": "an1",
+   "code": "AN-1",
+   "name": "Annealing furnace",
+   "type": "batch-furnace",
+   "dept": "anneal",
+   "at": [
+    29.6,
+    4
+   ]
+  },
+  {
+   "id": "an2",
+   "code": "AN-2",
+   "name": "Annealing furnace",
+   "type": "batch-furnace",
+   "dept": "anneal",
+   "at": [
+    34.4,
+    4
+   ]
+  },
+  {
+   "id": "ct1",
+   "code": "CT1",
+   "name": "Charge trays",
+   "type": "pallets",
+   "dept": "anneal",
+   "at": [
+    15.4,
+    10.8
+   ],
+   "params": {
+    "cargo": "plates"
+   },
+   "buffer": true
+  },
+  {
+   "id": "ct2",
+   "code": "CT2",
+   "name": "Charge trays",
+   "type": "pallets",
+   "dept": "anneal",
+   "at": [
+    18.6,
+    10.8
+   ],
+   "params": {
+    "cargo": "plates"
+   },
+   "buffer": true
+  },
+  {
+   "id": "ct3",
+   "code": "CT3",
+   "name": "Charge trays",
+   "type": "pallets",
+   "dept": "anneal",
+   "at": [
+    21.8,
+    10.8
+   ],
+   "params": {
+    "cargo": "plates"
+   },
+   "buffer": true
+  },
+  {
+   "id": "ct4",
+   "code": "CT4",
+   "name": "Charge trays",
+   "type": "pallets",
+   "dept": "anneal",
+   "at": [
+    25,
+    10.8
+   ],
+   "params": {
+    "cargo": "plates"
+   },
+   "buffer": true
+  },
+  {
+   "id": "dcs1",
+   "code": "FC-1",
+   "name": "Furnace controls",
+   "type": "dcs",
+   "dept": "anneal",
+   "at": [
+    35.5,
+    11
+   ],
+   "support": true
+  },
+  {
+   "id": "cb1",
+   "code": "CB1",
+   "name": "Cooling rack",
+   "type": "pallets",
+   "dept": "cool",
+   "at": [
+    15,
+    22
+   ],
+   "params": {
+    "cargo": "plates"
+   },
+   "buffer": true
+  },
+  {
+   "id": "cb2",
+   "code": "CB2",
+   "name": "Cooling rack",
+   "type": "pallets",
+   "dept": "cool",
+   "at": [
+    18.6,
+    22
+   ],
+   "params": {
+    "cargo": "plates"
+   },
+   "buffer": true
+  },
+  {
+   "id": "cb3",
+   "code": "CB3",
+   "name": "Cooling rack",
+   "type": "pallets",
+   "dept": "cool",
+   "at": [
+    22.2,
+    22
+   ],
+   "params": {
+    "cargo": "plates"
+   },
+   "buffer": true
+  },
+  {
+   "id": "cb4",
+   "code": "CB4",
+   "name": "Cooling rack",
+   "type": "pallets",
+   "dept": "cool",
+   "at": [
+    25.8,
+    22
+   ],
+   "params": {
+    "cargo": "plates"
+   },
+   "buffer": true
+  },
+  {
+   "id": "cb5",
+   "code": "CB5",
+   "name": "Cooling rack",
+   "type": "pallets",
+   "dept": "cool",
+   "at": [
+    29.4,
+    22
+   ],
+   "params": {
+    "cargo": "plates"
+   },
+   "buffer": true
+  },
+  {
+   "id": "cb6",
+   "code": "CB6",
+   "name": "Cooling rack",
+   "type": "pallets",
+   "dept": "cool",
+   "at": [
+    33,
+    22
+   ],
+   "params": {
+    "cargo": "plates"
+   },
+   "buffer": true
+  },
+  {
+   "id": "sb1",
+   "code": "SB-1",
+   "name": "Shot blast",
+   "type": "shot-peen",
+   "dept": "blast",
+   "at": [
+    43.2,
+    4
+   ]
+  },
+  {
+   "id": "sb2",
+   "code": "SB-2",
+   "name": "Shot blast, large parts",
+   "type": "shot-peen",
+   "dept": "blast",
+   "at": [
+    47.8,
+    4
+   ]
+  },
+  {
+   "id": "bw1",
+   "code": "BW1",
+   "name": "WIP",
+   "type": "pallets",
+   "dept": "blast",
+   "at": [
+    43.2,
+    10
+   ],
+   "params": {},
+   "buffer": true
+  },
+  {
+   "id": "bw2",
+   "code": "BW2",
+   "name": "WIP",
+   "type": "pallets",
+   "dept": "blast",
+   "at": [
+    47.4,
+    10
+   ],
+   "params": {},
+   "buffer": true
+  },
+  {
+   "id": "lb1",
+   "code": "LB-1",
+   "name": "Hardness lab",
+   "type": "lab",
+   "dept": "insp",
+   "at": [
+    16,
+    30.4
+   ]
+  },
+  {
+   "id": "ib1",
+   "code": "IB-1",
+   "name": "Visual check",
+   "type": "bench-station",
+   "dept": "insp",
+   "at": [
+    20.4,
+    30.4
+   ]
+  },
+  {
+   "id": "ib2",
+   "code": "IB-2",
+   "name": "Visual check",
+   "type": "bench-station",
+   "dept": "insp",
+   "at": [
+    23.6,
+    30.4
+   ]
+  },
+  {
+   "id": "pu1",
+   "code": "UT-1",
+   "name": "Pump",
+   "type": "pump",
+   "dept": "util",
+   "at": [
+    4,
+    29
+   ],
+   "support": true
+  },
+  {
+   "id": "cp1",
+   "code": "UT-2",
+   "name": "Compressor",
+   "type": "compressor",
+   "dept": "util",
+   "at": [
+    8,
+    28.6
+   ],
+   "support": true
+  },
+  {
+   "id": "ds1",
+   "code": "DS1",
+   "name": "Lane to Plant 3",
+   "type": "pallets",
+   "dept": "disp",
+   "at": [
+    43,
+    22
+   ],
+   "params": {},
+   "buffer": true
+  },
+  {
+   "id": "ds2",
+   "code": "DS2",
+   "name": "Lane to Plant 3",
+   "type": "pallets",
+   "dept": "disp",
+   "at": [
+    47.2,
+    22
+   ],
+   "params": {},
+   "buffer": true
+  },
+  {
+   "id": "ds3",
+   "code": "DS3",
+   "name": "Lane to Plant 3",
+   "type": "pallets",
+   "dept": "disp",
+   "at": [
+    43,
+    27
+   ],
+   "params": {},
+   "buffer": true
+  },
+  {
+   "id": "ds4",
+   "code": "DS4",
+   "name": "Lane to Plant 3",
+   "type": "pallets",
+   "dept": "disp",
+   "at": [
+    47.2,
+    27
+   ],
+   "params": {},
+   "buffer": true
+  }
+ ],
+ "flows": [
+  {
+   "id": "p2-in",
+   "path": [
+    [
+     -2.5,
+     7
+    ],
+    [
+     2.4,
+     7
+    ]
+   ],
+   "kind": "transfer"
+  },
+  {
+   "id": "p2-rv-an",
+   "path": [
+    [
+     9.8,
+     9
+    ],
+    [
+     12,
+     9
+    ],
+    [
+     12,
+     6.2
+    ],
+    [
+     13.4,
+     6.2
+    ]
+   ]
+  },
+  {
+   "id": "p2-an-cool",
+   "path": [
+    [
+     27,
+     12.2
+    ],
+    [
+     27,
+     16.8
+    ],
+    [
+     27,
+     20.8
+    ]
+   ]
+  },
+  {
+   "id": "p2-cool-blast",
+   "path": [
+    [
+     35,
+     23.4
+    ],
+    [
+     39,
+     23.4
+    ],
+    [
+     39,
+     7.4
+    ],
+    [
+     40.4,
+     7.4
+    ]
+   ]
+  },
+  {
+   "id": "p2-blast-disp",
+   "path": [
+    [
+     45.3,
+     11.4
+    ],
+    [
+     45.3,
+     16.8
+    ],
+    [
+     45.3,
+     20.8
+    ]
+   ]
+  },
+  {
+   "id": "p2-cool-insp",
+   "path": [
+    [
+     19.5,
+     23.4
+    ],
+    [
+     19.5,
+     28.4
+    ]
+   ],
+   "kind": "sample"
+  },
+  {
+   "id": "p2-out",
+   "path": [
+    [
+     48.6,
+     26
+    ],
+    [
+     54.5,
+     26
+    ]
+   ],
+   "kind": "transfer"
+  }
+ ],
+ "coverage": {
+  "bg1": "history",
+  "bg2": "history",
+  "sb2": "missing",
+  "lb1": "missing",
+  "ib1": "missing",
+  "ib2": "missing"
+ },
+ "assumed": []
+}

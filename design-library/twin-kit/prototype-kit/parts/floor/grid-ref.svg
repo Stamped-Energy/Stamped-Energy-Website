@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-part="floor/grid-ref" data-kind="template" data-params="x y text">
+<!-- Column grid reference (1, 2, 3 along x; A, B, C along y). -->
+<text x="{{x}}" y="{{y}}" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="10" fill="#989998">{{text}}</text>
+</svg>

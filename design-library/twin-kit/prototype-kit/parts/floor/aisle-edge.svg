@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-part="floor/aisle-edge" data-kind="template" data-params="a b">
+<!-- Painted aisle edge line. -->
+<line {{a}} {{b}} stroke="#d1d2d1" stroke-width="0.7" stroke-linecap="round" stroke-dasharray="6 4"/>
+</svg>

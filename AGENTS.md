@@ -59,3 +59,7 @@ Hero (A00), problem (A01–A03), product (A04), How it works pin with stage visu
 If a rule is not auto-loaded, reference it with `@execution` or `@quality-gates` in chat.
 
 Thinking skills install: [docs/THINKING_SKILLS_INSTALL.md](docs/THINKING_SKILLS_INSTALL.md).
+
+## Design Library
+
+Check [`design-library/`](design-library/README.md) (`index.json`) first for machines, split parts, twin-kit icons, mascot, motion references, boards, and tokens, and add new shared assets there; keep `design-library/` strictly out of `public/` and the site bundle.

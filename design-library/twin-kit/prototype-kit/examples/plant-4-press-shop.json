@@ -1,0 +1,523 @@
+{
+ "$schema": "../schema/plant-layout.schema.json",
+ "id": "p4",
+ "name": "Plant 4",
+ "role": "Press shop, worked example",
+ "note": "Worked example from kit/AGENTS.md. Notional.",
+ "building": {
+  "x": [
+   0,
+   48
+  ],
+  "y": [
+   0,
+   28
+  ],
+  "wallH": 0.9
+ },
+ "columns": {
+  "x": [
+   0,
+   12,
+   24,
+   36,
+   48
+  ],
+  "y": [
+   0,
+   14,
+   28
+  ]
+ },
+ "depts": [
+  {
+   "id": "coil",
+   "label": "Coil store",
+   "x": [
+    1,
+    10
+   ],
+   "y": [
+    1,
+    12
+   ],
+   "kind": "buffer"
+  },
+  {
+   "id": "blank",
+   "label": "Blanking",
+   "x": [
+    12,
+    23
+   ],
+   "y": [
+    1,
+    12
+   ]
+  },
+  {
+   "id": "press",
+   "label": "Press line",
+   "x": [
+    25,
+    47
+   ],
+   "y": [
+    1,
+    12
+   ]
+  },
+  {
+   "id": "weld",
+   "label": "Weld cells",
+   "x": [
+    12,
+    31
+   ],
+   "y": [
+    16,
+    27
+   ]
+  },
+  {
+   "id": "insp",
+   "label": "Inspection",
+   "x": [
+    33,
+    47
+   ],
+   "y": [
+    16,
+    27
+   ]
+  },
+  {
+   "id": "disp",
+   "label": "Dispatch",
+   "x": [
+    1,
+    10
+   ],
+   "y": [
+    16,
+    27
+   ],
+   "kind": "buffer"
+  }
+ ],
+ "aisles": [
+  {
+   "x": [
+    1,
+    47
+   ],
+   "y": [
+    12.8,
+    15.2
+   ]
+  },
+  {
+   "x": [
+    10.3,
+    11.7
+   ],
+   "y": [
+    1,
+    27
+   ]
+  }
+ ],
+ "docks": [
+  {
+   "side": "left",
+   "at": [
+    3,
+    9
+   ],
+   "label": "Coil in"
+  },
+  {
+   "side": "left",
+   "at": [
+    19,
+    25
+   ],
+   "label": "To customers"
+  }
+ ],
+ "machines": [
+  {
+   "id": "cs1",
+   "code": "CS1",
+   "name": "Coils",
+   "type": "pallets",
+   "dept": "coil",
+   "at": [
+    3.5,
+    4
+   ],
+   "params": {
+    "cargo": "plates"
+   },
+   "buffer": true
+  },
+  {
+   "id": "cs2",
+   "code": "CS2",
+   "name": "Coils",
+   "type": "pallets",
+   "dept": "coil",
+   "at": [
+    7,
+    4
+   ],
+   "params": {
+    "cargo": "plates"
+   },
+   "buffer": true
+  },
+  {
+   "id": "cs3",
+   "code": "CS3",
+   "name": "Coils",
+   "type": "pallets",
+   "dept": "coil",
+   "at": [
+    3.5,
+    8.5
+   ],
+   "params": {
+    "cargo": "plates"
+   },
+   "buffer": true
+  },
+  {
+   "id": "bl1",
+   "code": "BL-1",
+   "name": "Blanking press",
+   "type": "press",
+   "dept": "blank",
+   "at": [
+    15.5,
+    6
+   ]
+  },
+  {
+   "id": "sh1",
+   "code": "SH-1",
+   "name": "Shear",
+   "type": "trim-press",
+   "dept": "blank",
+   "at": [
+    20.5,
+    6
+   ]
+  },
+  {
+   "id": "pl1",
+   "code": "PL-1",
+   "name": "Press, op 10",
+   "type": "press",
+   "dept": "press",
+   "at": [
+    29,
+    6
+   ]
+  },
+  {
+   "id": "pl2",
+   "code": "PL-2",
+   "name": "Press, op 20",
+   "type": "press",
+   "dept": "press",
+   "at": [
+    35.5,
+    6
+   ]
+  },
+  {
+   "id": "pl3",
+   "code": "PL-3",
+   "name": "Press, op 30",
+   "type": "press",
+   "dept": "press",
+   "at": [
+    42,
+    6
+   ]
+  },
+  {
+   "id": "wc1",
+   "code": "WC-1",
+   "name": "Weld cell",
+   "type": "weld-cell",
+   "dept": "weld",
+   "at": [
+    15.5,
+    21.5
+   ]
+  },
+  {
+   "id": "wc2",
+   "code": "WC-2",
+   "name": "Weld cell",
+   "type": "weld-cell",
+   "dept": "weld",
+   "at": [
+    21.5,
+    21.5
+   ]
+  },
+  {
+   "id": "wc3",
+   "code": "WC-3",
+   "name": "Weld cell",
+   "type": "weld-cell",
+   "dept": "weld",
+   "at": [
+    27.5,
+    21.5
+   ]
+  },
+  {
+   "id": "in1",
+   "code": "IN-1",
+   "name": "Inspection",
+   "type": "inspection",
+   "dept": "insp",
+   "at": [
+    37,
+    21.5
+   ]
+  },
+  {
+   "id": "tr1",
+   "code": "TR-1",
+   "name": "Test rig",
+   "type": "test-rig",
+   "dept": "insp",
+   "at": [
+    43,
+    21.5
+   ]
+  },
+  {
+   "id": "dp1",
+   "code": "DP1",
+   "name": "Packed parts",
+   "type": "pallets",
+   "dept": "disp",
+   "at": [
+    3.5,
+    20
+   ],
+   "params": {
+    "cargo": "boxes"
+   },
+   "buffer": true
+  },
+  {
+   "id": "dp2",
+   "code": "DP2",
+   "name": "Packed parts",
+   "type": "pallets",
+   "dept": "disp",
+   "at": [
+    7,
+    20
+   ],
+   "params": {
+    "cargo": "boxes"
+   },
+   "buffer": true
+  },
+  {
+   "id": "dp3",
+   "code": "DP3",
+   "name": "Packed parts",
+   "type": "pallets",
+   "dept": "disp",
+   "at": [
+    3.5,
+    24
+   ],
+   "params": {
+    "cargo": "boxes"
+   },
+   "buffer": true
+  }
+ ],
+ "flows": [
+  {
+   "id": "in",
+   "path": [
+    [
+     -2.5,
+     6
+    ],
+    [
+     1.8,
+     6
+    ]
+   ],
+   "kind": "transfer"
+  },
+  {
+   "id": "coil-blank",
+   "path": [
+    [
+     9,
+     6
+    ],
+    [
+     13.2,
+     6
+    ]
+   ]
+  },
+  {
+   "id": "blank-shear",
+   "path": [
+    [
+     17.8,
+     6
+    ],
+    [
+     18.9,
+     6
+    ]
+   ]
+  },
+  {
+   "id": "shear-press",
+   "path": [
+    [
+     22.1,
+     6
+    ],
+    [
+     26.7,
+     6
+    ]
+   ]
+  },
+  {
+   "id": "op10-op20",
+   "path": [
+    [
+     31.3,
+     6
+    ],
+    [
+     33.2,
+     6
+    ]
+   ]
+  },
+  {
+   "id": "op20-op30",
+   "path": [
+    [
+     37.8,
+     6
+    ],
+    [
+     39.7,
+     6
+    ]
+   ]
+  },
+  {
+   "id": "press-weld",
+   "path": [
+    [
+     44.5,
+     8.6
+    ],
+    [
+     44.5,
+     13.4
+    ],
+    [
+     15.5,
+     13.4
+    ],
+    [
+     15.5,
+     18.6
+    ]
+   ]
+  },
+  {
+   "id": "weld-insp",
+   "path": [
+    [
+     30.4,
+     21.5
+    ],
+    [
+     34.6,
+     21.5
+    ]
+   ]
+  },
+  {
+   "id": "insp-disp",
+   "path": [
+    [
+     40,
+     19.2
+    ],
+    [
+     40,
+     14.6
+    ],
+    [
+     8.6,
+     14.6
+    ],
+    [
+     8.6,
+     17.6
+    ]
+   ]
+  },
+  {
+   "id": "out",
+   "path": [
+    [
+     1.8,
+     22
+    ],
+    [
+     -2.5,
+     22
+    ]
+   ],
+   "kind": "transfer"
+  }
+ ],
+ "coverage": {
+  "wc3": "history",
+  "tr1": "missing",
+  "sh1": "stale"
+ },
+ "assumed": [
+  "wc3"
+ ],
+ "view": {
+  "labels": "all",
+  "labelNames": true,
+  "labelSize": 12,
+  "gridRefs": true,
+  "minDeptFont": 13,
+  "maxDeptFont": 18,
+  "fitDeptLabels": true,
+  "minFitFont": 10,
+  "labelTag": {
+   "p4.sh1": "stale",
+   "p4.tr1": "not modelled"
+  },
+  "deptCounts": false
+ }
+}

@@ -1,0 +1,12 @@
+import { createRequire } from 'node:module'; const require = createRequire('/tmp/pw/'); const { chromium } = require('playwright');
+const base = 'http://localhost:4188'; const out = '/workspace/design/stamped/twin-zoom-motion/shots/r2';
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome' });
+const p = await (await b.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
+const errs = []; p.on('pageerror', (e) => errs.push(String(e))); p.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
+const go = async (u, ms = 1200) => { await p.goto(base + u); await p.waitForFunction(() => window.__init); await p.waitForTimeout(ms); };
+const name = process.argv[2] || 'tmp';
+await go('/twin/co?t=s0'); await p.screenshot({ path: `${out}/${name}-company.png` });
+await go('/twin/co/p1?t=s0'); await p.screenshot({ path: `${out}/${name}-p1.png` });
+console.log(await p.evaluate(() => [...document.querySelectorAll('#layer-plants g.plant')].map((g) => g.dataset.plant + ':' + g.classList.contains('out')).join(' ') + ' base:' + document.querySelector('#layer-base').classList.contains('out') + ' k=' + document.querySelector('#stage').dataset.k));
+console.log('errors', errs);
+await b.close();

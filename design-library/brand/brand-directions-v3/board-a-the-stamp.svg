@@ -1,0 +1,373 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1600" viewBox="0 0 2400 1600" id="Board-A-The-Stamp">
+<rect id="Background" x="0" y="0" width="2400" height="1600" fill="#FFFFFF"/>
+<g id="Header">
+<text x="72" y="66" font-family="IBM Plex Mono" font-weight="500" font-size="12" letter-spacing="1.2" fill="#D9381E">DIRECTION A / THE STAMP</text>
+<text x="72" y="106" font-family="Archivo" font-weight="700" font-size="30" letter-spacing="-0.9" fill="#0B0E11">The stamp is the mark of human approval.</text>
+<text x="2328" y="66" font-family="IBM Plex Mono" font-weight="400" font-size="12" letter-spacing="1.2" fill="#64748B" text-anchor="end">STAMPED BRAND V3 / 21 DEC 2026</text>
+<line id="Header-Rule" x1="72" y1="120" x2="2328" y2="120" stroke="#E5E7EB" stroke-width="1"/>
+</g>
+<g id="P1-Website-Hero">
+<text x="72" y="152" font-family="IBM Plex Mono" font-weight="400" font-size="11" letter-spacing="1.1" fill="#64748B">P1 / WEBSITE HERO / 1200 X 700</text>
+<rect id="Photo-Slot-hero-plant-hall" x="72" y="168" width="1200" height="700" fill="#1A1F24"/>
+<text x="96" y="844" font-family="IBM Plex Mono" font-weight="400" font-size="11" letter-spacing="1.1" fill="#64748B">PHOTO / hero-plant-hall.png</text>
+<g id="Nav">
+<g id="Seal-Small">
+<circle id="Ring-Outer" cx="134" cy="224" r="13" fill="none" stroke="#F75440" stroke-width="2"/>
+<circle id="Ring-Inner" cx="134" cy="224" r="9" fill="none" stroke="#F75440" stroke-width="1"/>
+<text id="S" x="134" y="228.12" font-family="Archivo" font-weight="800" font-size="11.76" letter-spacing="0" fill="#F75440" text-anchor="middle">S</text>
+</g>
+<text x="160" y="231" font-family="Archivo" font-weight="700" font-size="22" letter-spacing="-0.66" fill="#FFFFFF">Stamped</text>
+<text x="1224" y="229" font-family="Archivo" font-weight="500" font-size="15" letter-spacing="0" fill="#FFFFFF" text-anchor="end">Company</text>
+<text x="1126" y="229" font-family="Archivo" font-weight="500" font-size="15" letter-spacing="0" fill="#FFFFFF" text-anchor="end">How it works</text>
+<text x="990" y="229" font-family="Archivo" font-weight="500" font-size="15" letter-spacing="0" fill="#FFFFFF" text-anchor="end">Product</text>
+<line id="Nav-Rule" x1="72" y1="272" x2="1272" y2="272" stroke="#262B31" stroke-width="1"/>
+</g>
+<g id="Headline">
+<text x="120" y="626" font-family="Archivo" font-weight="700" font-size="76" letter-spacing="-2.28" fill="#FFFFFF">Turn plant data</text>
+<text x="120" y="708" font-family="Archivo" font-weight="700" font-size="76" letter-spacing="-2.28" fill="#FFFFFF">into action.</text>
+</g>
+<g id="CTA">
+<rect id="CTA-Button" x="120" y="756" width="224" height="52" rx="3" fill="#D9381E"/>
+<text x="232" y="788" font-family="Archivo" font-weight="600" font-size="16" letter-spacing="-0.1" fill="#FFFFFF" text-anchor="middle">Request walkthrough</text>
+</g>
+</g>
+<g id="P2-Identity">
+<text x="1320" y="152" font-family="IBM Plex Mono" font-weight="400" font-size="11" letter-spacing="1.1" fill="#64748B">P2 / IDENTITY / 1008 X 330</text>
+<g id="Lockup-White">
+<rect id="Cell" x="1320" y="168" width="328" height="330" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+<g id="Seal-Large">
+<circle id="Ring-Outer" cx="1427" cy="306" r="73.5" fill="none" stroke="#F75440" stroke-width="3"/>
+<circle id="Ring-Inner" cx="1427" cy="306" r="51" fill="none" stroke="#F75440" stroke-width="1.5"/>
+<g id="Ring-Text">
+<text x="1427" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#F75440" text-anchor="middle" transform="rotate(0 1427 306)">S</text>
+<text x="1427" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#F75440" text-anchor="middle" transform="rotate(9.47 1427 306)">T</text>
+<text x="1427" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#F75440" text-anchor="middle" transform="rotate(18.95 1427 306)">A</text>
+<text x="1427" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#F75440" text-anchor="middle" transform="rotate(28.42 1427 306)">M</text>
+<text x="1427" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#F75440" text-anchor="middle" transform="rotate(37.89 1427 306)">P</text>
+<text x="1427" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#F75440" text-anchor="middle" transform="rotate(47.37 1427 306)">E</text>
+<text x="1427" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#F75440" text-anchor="middle" transform="rotate(56.84 1427 306)">D</text>
+<text x="1427" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#F75440" text-anchor="middle" transform="rotate(85.26 1427 306)">·</text>
+<text x="1427" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#F75440" text-anchor="middle" transform="rotate(113.68 1427 306)">A</text>
+<text x="1427" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#F75440" text-anchor="middle" transform="rotate(123.16 1427 306)">P</text>
+<text x="1427" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#F75440" text-anchor="middle" transform="rotate(132.63 1427 306)">P</text>
+<text x="1427" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#F75440" text-anchor="middle" transform="rotate(142.11 1427 306)">R</text>
+<text x="1427" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#F75440" text-anchor="middle" transform="rotate(151.58 1427 306)">O</text>
+<text x="1427" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#F75440" text-anchor="middle" transform="rotate(161.05 1427 306)">V</text>
+<text x="1427" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#F75440" text-anchor="middle" transform="rotate(170.53 1427 306)">E</text>
+<text x="1427" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#F75440" text-anchor="middle" transform="rotate(180 1427 306)">D</text>
+<text x="1427" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#F75440" text-anchor="middle" transform="rotate(198.95 1427 306)">B</text>
+<text x="1427" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#F75440" text-anchor="middle" transform="rotate(208.42 1427 306)">Y</text>
+<text x="1427" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#F75440" text-anchor="middle" transform="rotate(227.37 1427 306)">Y</text>
+<text x="1427" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#F75440" text-anchor="middle" transform="rotate(236.84 1427 306)">O</text>
+<text x="1427" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#F75440" text-anchor="middle" transform="rotate(246.32 1427 306)">U</text>
+<text x="1427" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#F75440" text-anchor="middle" transform="rotate(255.79 1427 306)">R</text>
+<text x="1427" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#F75440" text-anchor="middle" transform="rotate(274.74 1427 306)">T</text>
+<text x="1427" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#F75440" text-anchor="middle" transform="rotate(284.21 1427 306)">E</text>
+<text x="1427" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#F75440" text-anchor="middle" transform="rotate(293.68 1427 306)">A</text>
+<text x="1427" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#F75440" text-anchor="middle" transform="rotate(303.16 1427 306)">M</text>
+<text x="1427" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#F75440" text-anchor="middle" transform="rotate(331.58 1427 306)">·</text>
+</g>
+<text id="S" x="1427" y="328.58" font-family="Archivo" font-weight="800" font-size="64.5" letter-spacing="0" fill="#F75440" text-anchor="middle">S</text>
+</g>
+<text x="1516" y="315" font-family="Archivo" font-weight="700" font-size="25" letter-spacing="-0.75" fill="#0B0E11">Stamped</text>
+<g id="Seal-Small">
+<circle id="Ring-Outer" cx="1366" cy="434" r="13" fill="none" stroke="#F75440" stroke-width="2"/>
+<circle id="Ring-Inner" cx="1366" cy="434" r="9" fill="none" stroke="#F75440" stroke-width="1"/>
+<text id="S" x="1366" y="438.12" font-family="Archivo" font-weight="800" font-size="11.76" letter-spacing="0" fill="#F75440" text-anchor="middle">S</text>
+</g>
+<text x="1390" y="441" font-family="Archivo" font-weight="700" font-size="20" letter-spacing="-0.6" fill="#0B0E11">Stamped</text>
+<text x="1352" y="478" font-family="IBM Plex Mono" font-weight="400" font-size="10.5" letter-spacing="1.05" fill="#64748B">ON WHITE</text>
+</g>
+<g id="Lockup-Obsidian">
+<rect id="Cell" x="1656" y="168" width="328" height="330" fill="#0B0E11"/>
+<g id="Seal-Large">
+<circle id="Ring-Outer" cx="1763" cy="306" r="73.5" fill="none" stroke="#F75440" stroke-width="3"/>
+<circle id="Ring-Inner" cx="1763" cy="306" r="51" fill="none" stroke="#F75440" stroke-width="1.5"/>
+<g id="Ring-Text">
+<text x="1763" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#F75440" text-anchor="middle" transform="rotate(0 1763 306)">S</text>
+<text x="1763" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#F75440" text-anchor="middle" transform="rotate(9.47 1763 306)">T</text>
+<text x="1763" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#F75440" text-anchor="middle" transform="rotate(18.95 1763 306)">A</text>
+<text x="1763" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#F75440" text-anchor="middle" transform="rotate(28.42 1763 306)">M</text>
+<text x="1763" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#F75440" text-anchor="middle" transform="rotate(37.89 1763 306)">P</text>
+<text x="1763" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#F75440" text-anchor="middle" transform="rotate(47.37 1763 306)">E</text>
+<text x="1763" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#F75440" text-anchor="middle" transform="rotate(56.84 1763 306)">D</text>
+<text x="1763" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#F75440" text-anchor="middle" transform="rotate(85.26 1763 306)">·</text>
+<text x="1763" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#F75440" text-anchor="middle" transform="rotate(113.68 1763 306)">A</text>
+<text x="1763" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#F75440" text-anchor="middle" transform="rotate(123.16 1763 306)">P</text>
+<text x="1763" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#F75440" text-anchor="middle" transform="rotate(132.63 1763 306)">P</text>
+<text x="1763" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#F75440" text-anchor="middle" transform="rotate(142.11 1763 306)">R</text>
+<text x="1763" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#F75440" text-anchor="middle" transform="rotate(151.58 1763 306)">O</text>
+<text x="1763" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#F75440" text-anchor="middle" transform="rotate(161.05 1763 306)">V</text>
+<text x="1763" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#F75440" text-anchor="middle" transform="rotate(170.53 1763 306)">E</text>
+<text x="1763" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#F75440" text-anchor="middle" transform="rotate(180 1763 306)">D</text>
+<text x="1763" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#F75440" text-anchor="middle" transform="rotate(198.95 1763 306)">B</text>
+<text x="1763" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#F75440" text-anchor="middle" transform="rotate(208.42 1763 306)">Y</text>
+<text x="1763" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#F75440" text-anchor="middle" transform="rotate(227.37 1763 306)">Y</text>
+<text x="1763" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#F75440" text-anchor="middle" transform="rotate(236.84 1763 306)">O</text>
+<text x="1763" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#F75440" text-anchor="middle" transform="rotate(246.32 1763 306)">U</text>
+<text x="1763" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#F75440" text-anchor="middle" transform="rotate(255.79 1763 306)">R</text>
+<text x="1763" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#F75440" text-anchor="middle" transform="rotate(274.74 1763 306)">T</text>
+<text x="1763" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#F75440" text-anchor="middle" transform="rotate(284.21 1763 306)">E</text>
+<text x="1763" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#F75440" text-anchor="middle" transform="rotate(293.68 1763 306)">A</text>
+<text x="1763" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#F75440" text-anchor="middle" transform="rotate(303.16 1763 306)">M</text>
+<text x="1763" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#F75440" text-anchor="middle" transform="rotate(331.58 1763 306)">·</text>
+</g>
+<text id="S" x="1763" y="328.58" font-family="Archivo" font-weight="800" font-size="64.5" letter-spacing="0" fill="#F75440" text-anchor="middle">S</text>
+</g>
+<text x="1852" y="315" font-family="Archivo" font-weight="700" font-size="25" letter-spacing="-0.75" fill="#FFFFFF">Stamped</text>
+<g id="Seal-Small">
+<circle id="Ring-Outer" cx="1702" cy="434" r="13" fill="none" stroke="#F75440" stroke-width="2"/>
+<circle id="Ring-Inner" cx="1702" cy="434" r="9" fill="none" stroke="#F75440" stroke-width="1"/>
+<text id="S" x="1702" y="438.12" font-family="Archivo" font-weight="800" font-size="11.76" letter-spacing="0" fill="#F75440" text-anchor="middle">S</text>
+</g>
+<text x="1726" y="441" font-family="Archivo" font-weight="700" font-size="20" letter-spacing="-0.6" fill="#FFFFFF">Stamped</text>
+<text x="1688" y="478" font-family="IBM Plex Mono" font-weight="400" font-size="10.5" letter-spacing="1.05" fill="#64748B">ON OBSIDIAN</text>
+</g>
+<g id="Lockup-Orange">
+<rect id="Cell" x="1992" y="168" width="328" height="330" fill="#F75440"/>
+<g id="Seal-Large">
+<circle id="Ring-Outer" cx="2099" cy="306" r="73.5" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+<circle id="Ring-Inner" cx="2099" cy="306" r="51" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
+<g id="Ring-Text">
+<text x="2099" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#FFFFFF" text-anchor="middle" transform="rotate(0 2099 306)">S</text>
+<text x="2099" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#FFFFFF" text-anchor="middle" transform="rotate(9.47 2099 306)">T</text>
+<text x="2099" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#FFFFFF" text-anchor="middle" transform="rotate(18.95 2099 306)">A</text>
+<text x="2099" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#FFFFFF" text-anchor="middle" transform="rotate(28.42 2099 306)">M</text>
+<text x="2099" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#FFFFFF" text-anchor="middle" transform="rotate(37.89 2099 306)">P</text>
+<text x="2099" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#FFFFFF" text-anchor="middle" transform="rotate(47.37 2099 306)">E</text>
+<text x="2099" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#FFFFFF" text-anchor="middle" transform="rotate(56.84 2099 306)">D</text>
+<text x="2099" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#FFFFFF" text-anchor="middle" transform="rotate(85.26 2099 306)">·</text>
+<text x="2099" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#FFFFFF" text-anchor="middle" transform="rotate(113.68 2099 306)">A</text>
+<text x="2099" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#FFFFFF" text-anchor="middle" transform="rotate(123.16 2099 306)">P</text>
+<text x="2099" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#FFFFFF" text-anchor="middle" transform="rotate(132.63 2099 306)">P</text>
+<text x="2099" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#FFFFFF" text-anchor="middle" transform="rotate(142.11 2099 306)">R</text>
+<text x="2099" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#FFFFFF" text-anchor="middle" transform="rotate(151.58 2099 306)">O</text>
+<text x="2099" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#FFFFFF" text-anchor="middle" transform="rotate(161.05 2099 306)">V</text>
+<text x="2099" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#FFFFFF" text-anchor="middle" transform="rotate(170.53 2099 306)">E</text>
+<text x="2099" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#FFFFFF" text-anchor="middle" transform="rotate(180 2099 306)">D</text>
+<text x="2099" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#FFFFFF" text-anchor="middle" transform="rotate(198.95 2099 306)">B</text>
+<text x="2099" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#FFFFFF" text-anchor="middle" transform="rotate(208.42 2099 306)">Y</text>
+<text x="2099" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#FFFFFF" text-anchor="middle" transform="rotate(227.37 2099 306)">Y</text>
+<text x="2099" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#FFFFFF" text-anchor="middle" transform="rotate(236.84 2099 306)">O</text>
+<text x="2099" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#FFFFFF" text-anchor="middle" transform="rotate(246.32 2099 306)">U</text>
+<text x="2099" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#FFFFFF" text-anchor="middle" transform="rotate(255.79 2099 306)">R</text>
+<text x="2099" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#FFFFFF" text-anchor="middle" transform="rotate(274.74 2099 306)">T</text>
+<text x="2099" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#FFFFFF" text-anchor="middle" transform="rotate(284.21 2099 306)">E</text>
+<text x="2099" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#FFFFFF" text-anchor="middle" transform="rotate(293.68 2099 306)">A</text>
+<text x="2099" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#FFFFFF" text-anchor="middle" transform="rotate(303.16 2099 306)">M</text>
+<text x="2099" y="247.8" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#FFFFFF" text-anchor="middle" transform="rotate(331.58 2099 306)">·</text>
+</g>
+<text id="S" x="2099" y="328.58" font-family="Archivo" font-weight="800" font-size="64.5" letter-spacing="0" fill="#FFFFFF" text-anchor="middle">S</text>
+</g>
+<text x="2188" y="315" font-family="Archivo" font-weight="700" font-size="25" letter-spacing="-0.75" fill="#FFFFFF">Stamped</text>
+<g id="Seal-Small">
+<circle id="Ring-Outer" cx="2038" cy="434" r="13" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<circle id="Ring-Inner" cx="2038" cy="434" r="9" fill="none" stroke="#FFFFFF" stroke-width="1"/>
+<text id="S" x="2038" y="438.12" font-family="Archivo" font-weight="800" font-size="11.76" letter-spacing="0" fill="#FFFFFF" text-anchor="middle">S</text>
+</g>
+<text x="2062" y="441" font-family="Archivo" font-weight="700" font-size="20" letter-spacing="-0.6" fill="#FFFFFF">Stamped</text>
+<text x="2024" y="478" font-family="IBM Plex Mono" font-weight="400" font-size="10.5" letter-spacing="1.05" fill="#FFFFFF">ON SIGNAL ORANGE</text>
+</g>
+</g>
+<g id="P3-Type-Colour">
+<text x="1320" y="522" font-family="IBM Plex Mono" font-weight="400" font-size="11" letter-spacing="1.1" fill="#64748B">P3 / TYPE AND COLOUR / 1008 X 330</text>
+<g id="Specimens">
+<text x="1320" y="548" font-family="IBM Plex Mono" font-weight="400" font-size="10.5" letter-spacing="1.05" fill="#64748B">DISPLAY / ARCHIVO 700</text>
+<text x="1320" y="592" font-family="Archivo" font-weight="700" font-size="44" letter-spacing="-1.32" fill="#0B0E11">Turn plant data into action.</text>
+<text x="1320" y="626" font-family="IBM Plex Mono" font-weight="400" font-size="10.5" letter-spacing="1.05" fill="#64748B">BODY / ARCHIVO 400</text>
+<text x="1320" y="648" font-family="Archivo" font-weight="400" font-size="16" letter-spacing="0" fill="#334155">The AI proposes. Your plant's own physics decides.</text>
+<text x="1320" y="680" font-family="IBM Plex Mono" font-weight="400" font-size="10.5" letter-spacing="1.05" fill="#64748B">MONO / IBM PLEX MONO 500</text>
+<text x="1320" y="702" font-family="IBM Plex Mono" font-weight="500" font-size="16" letter-spacing="0.8" fill="#0B0E11" xml:space="preserve">CHG-114  /  90 TO 110 MIN  /  14:32:05</text>
+<text x="1320" y="728" font-family="IBM Plex Mono" font-weight="500" font-size="10.5" letter-spacing="0.5" fill="#D9381E">WHITE ON #F75440 3.3:1, LARGE ONLY. WHITE ON #D9381E 4.6:1, PASSES AA.</text>
+</g>
+<g id="Colour-Chips">
+<g id="Chip-Obsidian">
+<rect id="Swatch" x="1320" y="752" width="64" height="64" fill="#0B0E11"/>
+<text x="1320" y="838" font-family="Archivo" font-weight="600" font-size="12.5" letter-spacing="0" fill="#0B0E11">Obsidian</text>
+<text x="1320" y="854" font-family="IBM Plex Mono" font-weight="400" font-size="10.5" letter-spacing="0.5" fill="#64748B">#0B0E11</text>
+</g>
+<g id="Chip-White">
+<rect x="1446" y="752" width="64" height="64" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+<text x="1446" y="838" font-family="Archivo" font-weight="600" font-size="12.5" letter-spacing="0" fill="#0B0E11">White</text>
+<text x="1446" y="854" font-family="IBM Plex Mono" font-weight="400" font-size="10.5" letter-spacing="0.5" fill="#64748B">#FFFFFF</text>
+</g>
+<g id="Chip-Signal-Orange">
+<rect id="Swatch" x="1572" y="752" width="64" height="64" fill="#F75440"/>
+<text x="1572" y="838" font-family="Archivo" font-weight="600" font-size="12.5" letter-spacing="0" fill="#0B0E11">Signal Orange</text>
+<text x="1572" y="854" font-family="IBM Plex Mono" font-weight="400" font-size="10.5" letter-spacing="0.5" fill="#64748B">#F75440</text>
+</g>
+<g id="Chip-Ink-Orange">
+<rect id="Swatch" x="1698" y="752" width="64" height="64" fill="#D9381E"/>
+<text x="1698" y="838" font-family="Archivo" font-weight="600" font-size="12.5" letter-spacing="0" fill="#0B0E11">Ink Orange</text>
+<text x="1698" y="854" font-family="IBM Plex Mono" font-weight="400" font-size="10.5" letter-spacing="0.5" fill="#64748B">#D9381E</text>
+</g>
+<g id="Chip-Steel">
+<rect id="Swatch" x="1824" y="752" width="64" height="64" fill="#334155"/>
+<text x="1824" y="838" font-family="Archivo" font-weight="600" font-size="12.5" letter-spacing="0" fill="#0B0E11">Steel</text>
+<text x="1824" y="854" font-family="IBM Plex Mono" font-weight="400" font-size="10.5" letter-spacing="0.5" fill="#64748B">#334155</text>
+</g>
+<g id="Chip-Verified">
+<rect id="Swatch" x="1950" y="752" width="64" height="64" fill="#25774F"/>
+<text x="1950" y="838" font-family="Archivo" font-weight="600" font-size="12.5" letter-spacing="0" fill="#0B0E11">Verified</text>
+<text x="1950" y="854" font-family="IBM Plex Mono" font-weight="400" font-size="10.5" letter-spacing="0.5" fill="#64748B">#25774F</text>
+</g>
+<g id="Chip-Constraint">
+<rect id="Swatch" x="2076" y="752" width="64" height="64" fill="#1D4ED8"/>
+<text x="2076" y="838" font-family="Archivo" font-weight="600" font-size="12.5" letter-spacing="0" fill="#0B0E11">Constraint</text>
+<text x="2076" y="854" font-family="IBM Plex Mono" font-weight="400" font-size="10.5" letter-spacing="0.5" fill="#64748B">#1D4ED8</text>
+</g>
+<g id="Chip-Fault">
+<rect id="Swatch" x="2202" y="752" width="64" height="64" fill="#D0312D"/>
+<text x="2202" y="838" font-family="Archivo" font-weight="600" font-size="12.5" letter-spacing="0" fill="#0B0E11">Fault</text>
+<text x="2202" y="854" font-family="IBM Plex Mono" font-weight="400" font-size="10.5" letter-spacing="0.5" fill="#64748B">#D0312D</text>
+</g>
+</g>
+</g>
+<g id="P4-Approve-Card">
+<text x="72" y="900" font-family="IBM Plex Mono" font-weight="400" font-size="11" letter-spacing="1.1" fill="#64748B">P4 / APPROVE CARD / 720 X 560</text>
+<rect id="Panel" x="72" y="916" width="720" height="560" fill="#F4F5F7"/>
+<g id="Card-State-1">
+<text x="104" y="950" font-family="IBM Plex Mono" font-weight="400" font-size="10.5" letter-spacing="1.05" fill="#64748B">STATE 1 / WAITING FOR APPROVAL</text>
+<rect id="Card" x="104" y="960" width="656" height="224" rx="3" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+<text x="132" y="1000" font-family="IBM Plex Mono" font-weight="500" font-size="11" letter-spacing="1.1" fill="#334155" xml:space="preserve">CHG-114  /  HEAT TREAT / FURNACE F1</text>
+<circle id="Status-Dot" cx="580" cy="996" r="3" fill="#25774F"/>
+<text x="732" y="1000" font-family="IBM Plex Mono" font-weight="600" font-size="10" letter-spacing="1" fill="#25774F" text-anchor="end">PHYSICS CHECK PASSED</text>
+<text x="132" y="1042" font-family="Archivo" font-weight="600" font-size="22" letter-spacing="-0.55" fill="#0B0E11">Trial a 100 min soak cadence for one shift.</text>
+<text x="132" y="1074" font-family="IBM Plex Mono" font-weight="400" font-size="10" letter-spacing="1" fill="#64748B">CONSTRAINT WINDOW 90 TO 110 MIN</text>
+<line id="Track" x1="132" y1="1094" x2="512" y2="1094" stroke="#CBD5E1" stroke-width="2"/>
+<line id="Range-90-110" x1="258.66666666666663" y1="1094" x2="385.3333333333333" y2="1094" stroke="#1D4ED8" stroke-width="4"/>
+<line x1="258.66666666666663" y1="1089" x2="258.66666666666663" y2="1099" stroke="#1D4ED8" stroke-width="1.5"/>
+<line x1="385.3333333333333" y1="1089" x2="385.3333333333333" y2="1099" stroke="#1D4ED8" stroke-width="1.5"/>
+<circle id="Proposed-Point" cx="322" cy="1094" r="5" fill="#D9381E"/>
+<text x="322" y="1116" font-family="IBM Plex Mono" font-weight="600" font-size="9.5" letter-spacing="0.95" fill="#D9381E" text-anchor="middle">PROPOSED 100</text>
+<text x="258.67" y="1116" font-family="IBM Plex Mono" font-weight="400" font-size="10" letter-spacing="1" fill="#64748B" text-anchor="middle">90</text>
+<text x="385.33" y="1116" font-family="IBM Plex Mono" font-weight="400" font-size="10" letter-spacing="1" fill="#64748B" text-anchor="middle">110</text>
+<rect id="Approve-Button" x="132" y="1132" width="120" height="38" rx="3" fill="#D9381E"/>
+<text x="192" y="1156" font-family="Archivo" font-weight="600" font-size="14" letter-spacing="0" fill="#FFFFFF" text-anchor="middle">Approve</text>
+<rect id="Decline-Button" x="264" y="1132.5" width="104" height="37" rx="3" fill="none" stroke="#334155" stroke-width="1"/>
+<text x="316" y="1156" font-family="Archivo" font-weight="600" font-size="14" letter-spacing="0" fill="#334155" text-anchor="middle">Decline</text>
+<text x="732" y="1156" font-family="Archivo" font-weight="400" font-size="13" letter-spacing="0" fill="#64748B" text-anchor="end">Auto-restore at shift end</text>
+</g>
+<g id="Card-State-2">
+<text x="104" y="1202" font-family="IBM Plex Mono" font-weight="400" font-size="10.5" letter-spacing="1.05" fill="#64748B">STATE 2 / APPROVED</text>
+<rect id="Card" x="104" y="1212" width="656" height="224" rx="3" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+<text x="132" y="1252" font-family="IBM Plex Mono" font-weight="500" font-size="11" letter-spacing="1.1" fill="#334155" xml:space="preserve">CHG-114  /  HEAT TREAT / FURNACE F1</text>
+<circle id="Status-Dot" cx="580" cy="1248" r="3" fill="#25774F"/>
+<text x="732" y="1252" font-family="IBM Plex Mono" font-weight="600" font-size="10" letter-spacing="1" fill="#25774F" text-anchor="end">PHYSICS CHECK PASSED</text>
+<text x="132" y="1294" font-family="Archivo" font-weight="600" font-size="22" letter-spacing="-0.55" fill="#0B0E11">Trial a 100 min soak cadence for one shift.</text>
+<text x="132" y="1326" font-family="IBM Plex Mono" font-weight="400" font-size="10" letter-spacing="1" fill="#64748B">CONSTRAINT WINDOW 90 TO 110 MIN</text>
+<line id="Track" x1="132" y1="1346" x2="512" y2="1346" stroke="#CBD5E1" stroke-width="2"/>
+<line id="Range-90-110" x1="258.66666666666663" y1="1346" x2="385.3333333333333" y2="1346" stroke="#1D4ED8" stroke-width="4"/>
+<line x1="258.66666666666663" y1="1341" x2="258.66666666666663" y2="1351" stroke="#1D4ED8" stroke-width="1.5"/>
+<line x1="385.3333333333333" y1="1341" x2="385.3333333333333" y2="1351" stroke="#1D4ED8" stroke-width="1.5"/>
+<circle id="Proposed-Point" cx="322" cy="1346" r="5" fill="#D9381E"/>
+<text x="322" y="1368" font-family="IBM Plex Mono" font-weight="600" font-size="9.5" letter-spacing="0.95" fill="#D9381E" text-anchor="middle">PROPOSED 100</text>
+<text x="258.67" y="1368" font-family="IBM Plex Mono" font-weight="400" font-size="10" letter-spacing="1" fill="#64748B" text-anchor="middle">90</text>
+<text x="385.33" y="1368" font-family="IBM Plex Mono" font-weight="400" font-size="10" letter-spacing="1" fill="#64748B" text-anchor="middle">110</text>
+<text x="132" y="1408" font-family="Archivo" font-weight="400" font-size="13" letter-spacing="0" fill="#64748B">Auto-restore at shift end</text>
+<g id="Approval-Impression" transform="rotate(-4 634 1370)">
+<rect id="Border-Outer" x="536" y="1312" width="196" height="116" rx="6" fill="none" stroke="#D9381E" stroke-width="3"/>
+<rect id="Border-Inner" x="541" y="1317" width="186" height="106" rx="3" fill="none" stroke="#D9381E" stroke-width="1"/>
+<text x="634" y="1353.29" font-family="IBM Plex Mono" font-weight="600" font-size="22" letter-spacing="2.2" fill="#D9381E" text-anchor="middle">APPROVED</text>
+<text x="634" y="1374.45" font-family="IBM Plex Mono" font-weight="600" font-size="10.5" letter-spacing="1.05" fill="#D9381E" text-anchor="middle" xml:space="preserve">21 DEC 2026  14:32</text>
+<text x="634" y="1390.73" font-family="IBM Plex Mono" font-weight="600" font-size="10.5" letter-spacing="1.05" fill="#D9381E" text-anchor="middle">PLANT HEAD</text>
+<text x="634" y="1407" font-family="IBM Plex Mono" font-weight="600" font-size="10.5" letter-spacing="1.05" fill="#D9381E" text-anchor="middle">CHG-114</text>
+</g>
+</g>
+</g>
+<g id="P5-Deck-Cover">
+<text x="832" y="900" font-family="IBM Plex Mono" font-weight="400" font-size="11" letter-spacing="1.1" fill="#64748B">P5 / DECK COVER / 720 X 405</text>
+<rect id="Cover-Ground" x="832" y="916" width="720" height="405" fill="#0B0E11"/>
+<g id="Seal-Small">
+<circle id="Ring-Outer" cx="886" cy="970" r="13" fill="none" stroke="#F75440" stroke-width="2"/>
+<circle id="Ring-Inner" cx="886" cy="970" r="9" fill="none" stroke="#F75440" stroke-width="1"/>
+<text id="S" x="886" y="974.12" font-family="Archivo" font-weight="800" font-size="11.76" letter-spacing="0" fill="#F75440" text-anchor="middle">S</text>
+</g>
+<text x="910" y="977" font-family="Archivo" font-weight="700" font-size="18" letter-spacing="-0.54" fill="#FFFFFF">Stamped</text>
+<text x="872" y="1066" font-family="Archivo" font-weight="700" font-size="52" letter-spacing="-1.56" fill="#FFFFFF">Plant Operations</text>
+<text x="872" y="1128" font-family="Archivo" font-weight="700" font-size="52" letter-spacing="-1.56" fill="#FFFFFF">Architecture</text>
+<text x="872" y="1172" font-family="Archivo" font-weight="400" font-size="18" letter-spacing="0" fill="#FFFFFF">How Stamped tests a change before the line moves.</text>
+<g id="Review-Impression" transform="rotate(-4 1424 1233)">
+<rect id="Border-Outer" x="1336" y="1185" width="176" height="96" rx="6" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+<rect id="Border-Inner" x="1341" y="1190" width="166" height="86" rx="3" fill="none" stroke="#FFFFFF" stroke-width="1"/>
+<text x="1424" y="1223.72" font-family="IBM Plex Mono" font-weight="600" font-size="20" letter-spacing="2" fill="#FFFFFF" text-anchor="middle">REVIEWED</text>
+<text x="1424" y="1244.04" font-family="IBM Plex Mono" font-weight="600" font-size="10.5" letter-spacing="1.05" fill="#FFFFFF" text-anchor="middle">21 DEC 2026</text>
+<text x="1424" y="1260.31" font-family="IBM Plex Mono" font-weight="600" font-size="10.5" letter-spacing="1.05" fill="#FFFFFF" text-anchor="middle">STAMPED</text>
+</g>
+<g id="Deck-Description">
+<text x="832" y="1361" font-family="Archivo" font-weight="400" font-size="14" letter-spacing="0" fill="#334155">Deck cover. Obsidian ground, white type, and the approval impression</text>
+<text x="832" y="1383" font-family="Archivo" font-weight="400" font-size="14" letter-spacing="0" fill="#334155">in white outline. The one device appears where a document is reviewed.</text>
+</g>
+</g>
+<g id="P6-Poster">
+<text x="1592" y="900" font-family="IBM Plex Mono" font-weight="400" font-size="11" letter-spacing="1.1" fill="#64748B">P6 / POSTER / 420 X 560</text>
+<rect id="Poster-Ground" x="1592" y="916" width="420" height="560" fill="#F75440"/>
+<g id="Seal-Hero">
+<circle id="Ring-Outer" cx="1802" cy="1126" r="166.6" fill="none" stroke="#FFFFFF" stroke-width="6.8"/>
+<circle id="Ring-Inner" cx="1802" cy="1126" r="115.6" fill="none" stroke="#FFFFFF" stroke-width="3.4"/>
+<g id="Ring-Text">
+<text x="1802" y="994.07" font-family="IBM Plex Mono" font-weight="500" font-size="24.93" fill="#FFFFFF" text-anchor="middle" transform="rotate(0 1802 1126)">S</text>
+<text x="1802" y="994.07" font-family="IBM Plex Mono" font-weight="500" font-size="24.93" fill="#FFFFFF" text-anchor="middle" transform="rotate(9.47 1802 1126)">T</text>
+<text x="1802" y="994.07" font-family="IBM Plex Mono" font-weight="500" font-size="24.93" fill="#FFFFFF" text-anchor="middle" transform="rotate(18.95 1802 1126)">A</text>
+<text x="1802" y="994.07" font-family="IBM Plex Mono" font-weight="500" font-size="24.93" fill="#FFFFFF" text-anchor="middle" transform="rotate(28.42 1802 1126)">M</text>
+<text x="1802" y="994.07" font-family="IBM Plex Mono" font-weight="500" font-size="24.93" fill="#FFFFFF" text-anchor="middle" transform="rotate(37.89 1802 1126)">P</text>
+<text x="1802" y="994.07" font-family="IBM Plex Mono" font-weight="500" font-size="24.93" fill="#FFFFFF" text-anchor="middle" transform="rotate(47.37 1802 1126)">E</text>
+<text x="1802" y="994.07" font-family="IBM Plex Mono" font-weight="500" font-size="24.93" fill="#FFFFFF" text-anchor="middle" transform="rotate(56.84 1802 1126)">D</text>
+<text x="1802" y="994.07" font-family="IBM Plex Mono" font-weight="500" font-size="24.93" fill="#FFFFFF" text-anchor="middle" transform="rotate(85.26 1802 1126)">·</text>
+<text x="1802" y="994.07" font-family="IBM Plex Mono" font-weight="500" font-size="24.93" fill="#FFFFFF" text-anchor="middle" transform="rotate(113.68 1802 1126)">A</text>
+<text x="1802" y="994.07" font-family="IBM Plex Mono" font-weight="500" font-size="24.93" fill="#FFFFFF" text-anchor="middle" transform="rotate(123.16 1802 1126)">P</text>
+<text x="1802" y="994.07" font-family="IBM Plex Mono" font-weight="500" font-size="24.93" fill="#FFFFFF" text-anchor="middle" transform="rotate(132.63 1802 1126)">P</text>
+<text x="1802" y="994.07" font-family="IBM Plex Mono" font-weight="500" font-size="24.93" fill="#FFFFFF" text-anchor="middle" transform="rotate(142.11 1802 1126)">R</text>
+<text x="1802" y="994.07" font-family="IBM Plex Mono" font-weight="500" font-size="24.93" fill="#FFFFFF" text-anchor="middle" transform="rotate(151.58 1802 1126)">O</text>
+<text x="1802" y="994.07" font-family="IBM Plex Mono" font-weight="500" font-size="24.93" fill="#FFFFFF" text-anchor="middle" transform="rotate(161.05 1802 1126)">V</text>
+<text x="1802" y="994.07" font-family="IBM Plex Mono" font-weight="500" font-size="24.93" fill="#FFFFFF" text-anchor="middle" transform="rotate(170.53 1802 1126)">E</text>
+<text x="1802" y="994.07" font-family="IBM Plex Mono" font-weight="500" font-size="24.93" fill="#FFFFFF" text-anchor="middle" transform="rotate(180 1802 1126)">D</text>
+<text x="1802" y="994.07" font-family="IBM Plex Mono" font-weight="500" font-size="24.93" fill="#FFFFFF" text-anchor="middle" transform="rotate(198.95 1802 1126)">B</text>
+<text x="1802" y="994.07" font-family="IBM Plex Mono" font-weight="500" font-size="24.93" fill="#FFFFFF" text-anchor="middle" transform="rotate(208.42 1802 1126)">Y</text>
+<text x="1802" y="994.07" font-family="IBM Plex Mono" font-weight="500" font-size="24.93" fill="#FFFFFF" text-anchor="middle" transform="rotate(227.37 1802 1126)">Y</text>
+<text x="1802" y="994.07" font-family="IBM Plex Mono" font-weight="500" font-size="24.93" fill="#FFFFFF" text-anchor="middle" transform="rotate(236.84 1802 1126)">O</text>
+<text x="1802" y="994.07" font-family="IBM Plex Mono" font-weight="500" font-size="24.93" fill="#FFFFFF" text-anchor="middle" transform="rotate(246.32 1802 1126)">U</text>
+<text x="1802" y="994.07" font-family="IBM Plex Mono" font-weight="500" font-size="24.93" fill="#FFFFFF" text-anchor="middle" transform="rotate(255.79 1802 1126)">R</text>
+<text x="1802" y="994.07" font-family="IBM Plex Mono" font-weight="500" font-size="24.93" fill="#FFFFFF" text-anchor="middle" transform="rotate(274.74 1802 1126)">T</text>
+<text x="1802" y="994.07" font-family="IBM Plex Mono" font-weight="500" font-size="24.93" fill="#FFFFFF" text-anchor="middle" transform="rotate(284.21 1802 1126)">E</text>
+<text x="1802" y="994.07" font-family="IBM Plex Mono" font-weight="500" font-size="24.93" fill="#FFFFFF" text-anchor="middle" transform="rotate(293.68 1802 1126)">A</text>
+<text x="1802" y="994.07" font-family="IBM Plex Mono" font-weight="500" font-size="24.93" fill="#FFFFFF" text-anchor="middle" transform="rotate(303.16 1802 1126)">M</text>
+<text x="1802" y="994.07" font-family="IBM Plex Mono" font-weight="500" font-size="24.93" fill="#FFFFFF" text-anchor="middle" transform="rotate(331.58 1802 1126)">·</text>
+</g>
+<text id="S" x="1802" y="1177.17" font-family="Archivo" font-weight="800" font-size="146.2" letter-spacing="0" fill="#FFFFFF" text-anchor="middle">S</text>
+</g>
+<text x="1802" y="1352" font-family="Archivo" font-weight="700" font-size="36" letter-spacing="-1.08" fill="#FFFFFF" text-anchor="middle">Your team approves</text>
+<text x="1802" y="1396" font-family="Archivo" font-weight="700" font-size="36" letter-spacing="-1.08" fill="#FFFFFF" text-anchor="middle">each change.</text>
+<text x="1802" y="1448" font-family="IBM Plex Mono" font-weight="500" font-size="11" letter-spacing="1.65" fill="#FFFFFF" text-anchor="middle">STAMPED.WORK</text>
+</g>
+<g id="P7-Notes">
+<text x="2052" y="900" font-family="IBM Plex Mono" font-weight="400" font-size="11" letter-spacing="1.1" fill="#64748B">P7 / NOTES / 276 X 560</text>
+<rect id="Panel" x="2052" y="916" width="276" height="560" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+<text x="2076" y="956" font-family="IBM Plex Mono" font-weight="600" font-size="11" letter-spacing="1.1" fill="#D9381E">WHY IT WORKS</text>
+<text x="2076" y="986" font-family="IBM Plex Mono" font-weight="500" font-size="11" letter-spacing="1.1" fill="#64748B">1</text>
+<text x="2098" y="986" font-family="Archivo" font-weight="400" font-size="13" letter-spacing="0" fill="#0B0E11">The name becomes the system:</text>
+<text x="2098" y="1005" font-family="Archivo" font-weight="400" font-size="13" letter-spacing="0" fill="#0B0E11">one device, the approval.</text>
+<text x="2076" y="1034" font-family="IBM Plex Mono" font-weight="500" font-size="11" letter-spacing="1.1" fill="#64748B">2</text>
+<text x="2098" y="1034" font-family="Archivo" font-weight="400" font-size="13" letter-spacing="0" fill="#0B0E11">It sits in the product exactly</text>
+<text x="2098" y="1053" font-family="Archivo" font-weight="400" font-size="13" letter-spacing="0" fill="#0B0E11">where the human gate is, so the</text>
+<text x="2098" y="1072" font-family="Archivo" font-weight="400" font-size="13" letter-spacing="0" fill="#0B0E11">website, deck and UI share one</text>
+<text x="2098" y="1091" font-family="Archivo" font-weight="400" font-size="13" letter-spacing="0" fill="#0B0E11">moment.</text>
+<text x="2076" y="1120" font-family="IBM Plex Mono" font-weight="500" font-size="11" letter-spacing="1.1" fill="#64748B">3</text>
+<text x="2098" y="1120" font-family="Archivo" font-weight="400" font-size="13" letter-spacing="0" fill="#0B0E11">Ownable: no other industrial AI</text>
+<text x="2098" y="1139" font-family="Archivo" font-weight="400" font-size="13" letter-spacing="0" fill="#0B0E11">company stamps its decisions.</text>
+<line id="Divider" x1="2076" y1="1166" x2="2304" y2="1166" stroke="#E5E7EB" stroke-width="1"/>
+<text x="2076" y="1198" font-family="IBM Plex Mono" font-weight="600" font-size="11" letter-spacing="1.1" fill="#D9381E">WHERE IT COULD FAIL</text>
+<text x="2076" y="1228" font-family="IBM Plex Mono" font-weight="500" font-size="11" letter-spacing="1.1" fill="#64748B">1</text>
+<text x="2098" y="1228" font-family="Archivo" font-weight="400" font-size="13" letter-spacing="0" fill="#0B0E11">A stamp can read bureaucratic or</text>
+<text x="2098" y="1247" font-family="Archivo" font-weight="400" font-size="13" letter-spacing="0" fill="#0B0E11">old-fashioned if overused.</text>
+<text x="2076" y="1276" font-family="IBM Plex Mono" font-weight="500" font-size="11" letter-spacing="1.1" fill="#64748B">2</text>
+<text x="2098" y="1276" font-family="Archivo" font-weight="400" font-size="13" letter-spacing="0" fill="#0B0E11">Ring text is illegible below</text>
+<text x="2098" y="1295" font-family="Archivo" font-weight="400" font-size="13" letter-spacing="0" fill="#0B0E11">about 60px, so the small mark</text>
+<text x="2098" y="1314" font-family="Archivo" font-weight="400" font-size="13" letter-spacing="0" fill="#0B0E11">must stand without it.</text>
+</g>
+<g id="Footer">
+<line id="Footer-Rule" x1="72" y1="1520" x2="2328" y2="1520" stroke="#E5E7EB" stroke-width="1"/>
+<text x="72" y="1552" font-family="IBM Plex Mono" font-weight="400" font-size="11" letter-spacing="1.1" fill="#64748B">STAMPED BRAND V3 / EDITABLE FIGMA BOARD</text>
+<text x="2328" y="1552" font-family="IBM Plex Mono" font-weight="400" font-size="11" letter-spacing="1.1" fill="#64748B" text-anchor="end">BOARD A OF 3</text>
+</g>
+</svg>

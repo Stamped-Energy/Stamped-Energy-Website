@@ -1,0 +1,350 @@
+{
+  "lot-3307": {
+    "name": "lot-3307",
+    "source": "https://demo-six-eta-67.vercel.app",
+    "route": "/quality/lots/lot-a-3307",
+    "role": "quality-head",
+    "scale": 2,
+    "width": 872,
+    "height": 431,
+    "boxes": {
+      "band": {
+        "x": 17,
+        "y": 142.3,
+        "w": 274,
+        "h": 114
+      },
+      "title": {
+        "x": 17,
+        "y": 82,
+        "w": 838,
+        "h": 20.3
+      },
+      "hold": {
+        "x": 17,
+        "y": 392,
+        "w": 93.8,
+        "h": 26
+      }
+    }
+  },
+  "action-ex-p2": {
+    "name": "action-ex-p2",
+    "source": "https://demo-six-eta-67.vercel.app",
+    "route": "/process/actions/ex-p2",
+    "role": "plant-head",
+    "scale": 2,
+    "width": 1320,
+    "height": 765.2,
+    "boxes": {
+      "signed": {
+        "x": 668,
+        "y": 395.5,
+        "w": 627,
+        "h": 136
+      },
+      "stop": {
+        "x": 17,
+        "y": 720.2,
+        "w": 109.4,
+        "h": 32
+      },
+      "title": {
+        "x": 25,
+        "y": 43,
+        "w": 1270,
+        "h": 24.3
+      }
+    }
+  },
+  "ask-empty": {
+    "name": "ask-empty",
+    "source": "https://demo-six-eta-67.vercel.app",
+    "route": "/ask",
+    "role": "quality-head",
+    "scale": 2,
+    "width": 760,
+    "height": 620,
+    "boxes": {
+      "mascot": {
+        "x": 0,
+        "y": 75,
+        "w": 760,
+        "h": 128
+      },
+      "input": {
+        "x": 15,
+        "y": 299,
+        "w": 680.5,
+        "h": 32
+      },
+      "heading": {
+        "x": 0,
+        "y": 211,
+        "w": 760,
+        "h": 22
+      }
+    },
+    "font": {
+      "family": "Geist, \"Geist Fallback\", Geist, Inter, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "size": "17px",
+      "weight": "400",
+      "colour": "rgb(32, 32, 32)",
+      "paddingLeft": "2px"
+    }
+  },
+  "ask-answer": {
+    "name": "ask-answer",
+    "source": "https://demo-six-eta-67.vercel.app",
+    "route": "/ask?q=Which%20lots%20are%20at%20risk%20today%3F",
+    "role": "quality-head",
+    "scale": 2,
+    "width": 760,
+    "height": 854.6,
+    "boxes": {
+      "mascot": {
+        "x": 0,
+        "y": 50,
+        "w": 28,
+        "h": 30
+      },
+      "question": {
+        "x": 550.4,
+        "y": 0,
+        "w": 209.6,
+        "h": 38
+      },
+      "short": {
+        "x": 38,
+        "y": 50,
+        "w": 722,
+        "h": 46.5
+      },
+      "lines": [
+        {
+          "x": 38,
+          "y": 50,
+          "w": 722,
+          "h": 46.5
+        },
+        {
+          "x": 38,
+          "y": 104.5,
+          "w": 722,
+          "h": 22
+        },
+        {
+          "x": 38,
+          "y": 134.5,
+          "w": 722,
+          "h": 166
+        },
+        {
+          "x": 38,
+          "y": 308.5,
+          "w": 722,
+          "h": 38
+        },
+        {
+          "x": 38,
+          "y": 360.5,
+          "w": 722,
+          "h": 20.8
+        },
+        {
+          "x": 38,
+          "y": 389.3,
+          "w": 722,
+          "h": 133
+        },
+        {
+          "x": 38,
+          "y": 530.3,
+          "w": 722,
+          "h": 88.3
+        },
+        {
+          "x": 38,
+          "y": 626.6,
+          "w": 722,
+          "h": 96
+        },
+        {
+          "x": 38,
+          "y": 730.6,
+          "w": 722,
+          "h": 82
+        }
+      ],
+      "chips": [
+        {
+          "x": 38,
+          "y": 104.5,
+          "w": 70.9,
+          "h": 22
+        },
+        {
+          "x": 43,
+          "y": 629.6,
+          "w": 70.9,
+          "h": 22
+        },
+        {
+          "x": 43,
+          "y": 663.6,
+          "w": 73.9,
+          "h": 22
+        },
+        {
+          "x": 43,
+          "y": 697.6,
+          "w": 73.9,
+          "h": 22
+        }
+      ]
+    }
+  },
+  "lot-page": {
+    "name": "lot-page",
+    "source": "https://demo-six-eta-67.vercel.app",
+    "route": "/quality/lots/lot-a-3307",
+    "role": "quality-head",
+    "scale": 2,
+    "width": 1600,
+    "height": 1000,
+    "boxes": {
+      "band": {
+        "x": 273,
+        "y": 375.3,
+        "w": 274,
+        "h": 114
+      },
+      "hold": {
+        "x": 273,
+        "y": 625,
+        "w": 93.8,
+        "h": 26
+      }
+    }
+  },
+  "action-page": {
+    "name": "action-page",
+    "source": "https://demo-six-eta-67.vercel.app",
+    "route": "/process/actions/ex-p2",
+    "role": "plant-head",
+    "scale": 2,
+    "width": 1600,
+    "height": 1000,
+    "boxes": {
+      "signed": {
+        "x": 924,
+        "y": 643.5,
+        "w": 627,
+        "h": 136
+      },
+      "stop": {
+        "x": 273,
+        "y": 968.2,
+        "w": 109.4,
+        "h": 32
+      }
+    }
+  },
+  "ask-page": {
+    "name": "ask-page",
+    "source": "https://demo-six-eta-67.vercel.app",
+    "route": "/ask?q=Which%20lots%20are%20at%20risk%20today%3F",
+    "role": "quality-head",
+    "scale": 2,
+    "width": 1600,
+    "height": 1000,
+    "boxes": {
+      "question": {
+        "x": 1222.4,
+        "y": 68,
+        "w": 209.6,
+        "h": 38
+      },
+      "short": {
+        "x": 710,
+        "y": 118,
+        "w": 722,
+        "h": 46.5
+      },
+      "lines": [
+        {
+          "x": 710,
+          "y": 118,
+          "w": 722,
+          "h": 46.5
+        },
+        {
+          "x": 710,
+          "y": 172.5,
+          "w": 722,
+          "h": 22
+        },
+        {
+          "x": 710,
+          "y": 202.5,
+          "w": 722,
+          "h": 166
+        },
+        {
+          "x": 710,
+          "y": 376.5,
+          "w": 722,
+          "h": 38
+        },
+        {
+          "x": 710,
+          "y": 428.5,
+          "w": 722,
+          "h": 20.8
+        },
+        {
+          "x": 710,
+          "y": 457.3,
+          "w": 722,
+          "h": 133
+        },
+        {
+          "x": 710,
+          "y": 598.3,
+          "w": 722,
+          "h": 88.3
+        },
+        {
+          "x": 710,
+          "y": 694.6,
+          "w": 722,
+          "h": 96
+        },
+        {
+          "x": 710,
+          "y": 798.6,
+          "w": 722,
+          "h": 82
+        },
+        {
+          "x": 1649,
+          "y": 110,
+          "w": 355,
+          "h": 45.9
+        },
+        {
+          "x": 1649,
+          "y": 163.9,
+          "w": 162.4,
+          "h": 25.2
+        },
+        {
+          "x": 1649,
+          "y": 197.1,
+          "w": 355,
+          "h": 19.2
+        }
+      ]
+    }
+  }
+}

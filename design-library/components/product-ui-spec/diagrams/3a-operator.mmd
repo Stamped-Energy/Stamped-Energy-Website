@@ -1,0 +1,12 @@
+flowchart LR
+  A[Open My line now] --> B[Read current setting inside signed band]
+  B --> C{New proposal?}
+  C -- yes --> D[Read reason, confidence, what Stop does]
+  D --> E{Decide}
+  E -- Accept --> F[Writer sends, run proceeds]
+  E -- Adjust in band --> F
+  E -- Decline with reason --> G[Recorded, agent learns]
+  C -- no --> H[Run continues]
+  F --> I{Something wrong?}
+  I -- yes --> J[Stop: trial restores prior, stay keeps value]
+  I -- no --> H

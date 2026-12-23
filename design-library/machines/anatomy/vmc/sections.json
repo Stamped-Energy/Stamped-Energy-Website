@@ -1,0 +1,166 @@
+{
+  "figure": "vmc",
+  "sections": [
+    {
+      "name": "base",
+      "ids": [
+        "base",
+        "base-2",
+        "base-3",
+        "base-4",
+        "base-5",
+        "base-6",
+        "base-7",
+        "base-8",
+        "base-9",
+        "base-10"
+      ]
+    },
+    {
+      "name": "structure",
+      "ids": [
+        "structure",
+        "structure-2",
+        "structure-3",
+        "structure-4",
+        "structure-5",
+        "structure-6",
+        "structure-7",
+        "structure-8",
+        "structure-9",
+        "structure-10",
+        "structure-11",
+        "structure-12",
+        "structure-13",
+        "structure-14",
+        "structure-15",
+        "structure-16",
+        "structure-17",
+        "structure-18"
+      ]
+    },
+    {
+      "name": "utilities",
+      "ids": [
+        "utilities",
+        "utilities-2",
+        "utilities-3",
+        "utilities-4",
+        "utilities-5",
+        "utilities-6",
+        "utilities-7",
+        "utilities-8",
+        "utilities-9",
+        "utilities-10",
+        "utilities-11",
+        "utilities-12",
+        "utilities-13",
+        "utilities-14",
+        "utilities-15",
+        "utilities-16",
+        "utilities-17",
+        "utilities-18",
+        "utilities-19",
+        "utilities-20",
+        "utilities-21",
+        "utilities-22",
+        "utilities-23",
+        "utilities-24",
+        "utilities-25",
+        "utilities-26",
+        "utilities-27",
+        "utilities-28",
+        "utilities-29",
+        "utilities-30",
+        "utilities-31",
+        "utilities-32",
+        "utilities-33"
+      ]
+    },
+    {
+      "name": "controls",
+      "ids": [
+        "controls",
+        "controls-2",
+        "controls-3",
+        "controls-4",
+        "controls-5",
+        "controls-6",
+        "controls-7",
+        "controls-8",
+        "controls-9",
+        "controls-10",
+        "controls-11",
+        "controls-12",
+        "controls-13",
+        "controls-14"
+      ]
+    },
+    {
+      "name": "sensor",
+      "ids": [
+        "sensor",
+        "sensor-2",
+        "sensor-3",
+        "sensor-4",
+        "sensor-5",
+        "sensor-6"
+      ]
+    },
+    {
+      "name": "table",
+      "ids": [
+        "table",
+        "table-2",
+        "table-3",
+        "table-4",
+        "table-5",
+        "table-6",
+        "table-7",
+        "table-8",
+        "table-9",
+        "table-10",
+        "table-11",
+        "table-12",
+        "table-13"
+      ]
+    },
+    {
+      "name": "spindle",
+      "ids": [
+        "spindle",
+        "spindle-2",
+        "spindle-3",
+        "spindle-4",
+        "spindle-5",
+        "spindle-6",
+        "spindle-7",
+        "spindle-8",
+        "spindle-9"
+      ]
+    },
+    {
+      "name": "load",
+      "ids": [
+        "load"
+      ]
+    },
+    {
+      "name": "atc",
+      "ids": [
+        "atc",
+        "atc-2",
+        "atc-3",
+        "atc-4",
+        "atc-5",
+        "atc-6",
+        "atc-7",
+        "atc-8",
+        "atc-9",
+        "atc-10",
+        "atc-11",
+        "atc-12"
+      ]
+    }
+  ]
+}

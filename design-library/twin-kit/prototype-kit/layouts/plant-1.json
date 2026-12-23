@@ -1,0 +1,1259 @@
+{
+ "id": "p1",
+ "name": "Plant 1",
+ "role": "Forging and heat treatment",
+ "building": {
+  "x": [
+   0,
+   68
+  ],
+  "y": [
+   0,
+   38
+  ],
+  "wallH": 0.9
+ },
+ "columns": {
+  "x": [
+   0,
+   8.5,
+   17,
+   25.5,
+   34,
+   42.5,
+   51,
+   59.5,
+   68
+  ],
+  "y": [
+   0,
+   9.5,
+   19,
+   28.5,
+   38
+  ]
+ },
+ "depts": [
+  {
+   "id": "billet",
+   "label": "Billet store",
+   "x": [
+    1,
+    13
+   ],
+   "y": [
+    1,
+    20
+   ]
+  },
+  {
+   "id": "forge",
+   "label": "Forge shop",
+   "x": [
+    18,
+    34
+   ],
+   "y": [
+    1,
+    20
+   ]
+  },
+  {
+   "id": "fwip",
+   "label": "Forged WIP",
+   "x": [
+    35,
+    41
+   ],
+   "y": [
+    1,
+    20
+   ],
+   "kind": "buffer"
+  },
+  {
+   "id": "die",
+   "label": "Die store",
+   "x": [
+    42,
+    47.5
+   ],
+   "y": [
+    1,
+    20
+   ],
+   "kind": "support"
+  },
+  {
+   "id": "ht",
+   "label": "Heat treatment bay",
+   "x": [
+    50.5,
+    67
+   ],
+   "y": [
+    1,
+    20
+   ]
+  },
+  {
+   "id": "recv",
+   "label": "Receiving",
+   "x": [
+    1,
+    13
+   ],
+   "y": [
+    25,
+    37
+   ],
+   "kind": "buffer"
+  },
+  {
+   "id": "lab",
+   "label": "Inspection and lab",
+   "x": [
+    18,
+    32
+   ],
+   "y": [
+    25,
+    37
+   ]
+  },
+  {
+   "id": "util",
+   "label": "Maintenance",
+   "x": [
+    34,
+    47.5
+   ],
+   "y": [
+    25,
+    37
+   ],
+   "kind": "support"
+  },
+  {
+   "id": "disp",
+   "label": "Dispatch",
+   "x": [
+    52,
+    67
+   ],
+   "y": [
+    25,
+    37
+   ],
+   "kind": "buffer"
+  }
+ ],
+ "aisles": [
+  {
+   "x": [
+    1,
+    67
+   ],
+   "y": [
+    21,
+    24
+   ]
+  },
+  {
+   "x": [
+    14,
+    17
+   ],
+   "y": [
+    1,
+    37
+   ]
+  },
+  {
+   "x": [
+    48,
+    50
+   ],
+   "y": [
+    1,
+    21
+   ]
+  },
+  {
+   "x": [
+    48.5,
+    51.5
+   ],
+   "y": [
+    24,
+    37
+   ]
+  }
+ ],
+ "docks": [
+  {
+   "side": "left",
+   "at": [
+    27,
+    35
+   ],
+   "label": "Billet receiving"
+  },
+  {
+   "side": "right",
+   "at": [
+    25.5,
+    30.5
+   ],
+   "label": "To Plant 2"
+  },
+  {
+   "side": "right",
+   "at": [
+    31.5,
+    36.5
+   ],
+   "label": "To Plant 3"
+  }
+ ],
+ "machines": [
+  {
+   "id": "bs1",
+   "code": "BS1",
+   "name": "Billet rack",
+   "type": "pallets",
+   "dept": "billet",
+   "at": [
+    3,
+    3
+   ],
+   "params": {
+    "cargo": "billets"
+   },
+   "buffer": true
+  },
+  {
+   "id": "bs2",
+   "code": "BS2",
+   "name": "Billet rack",
+   "type": "pallets",
+   "dept": "billet",
+   "at": [
+    6.2,
+    3
+   ],
+   "params": {
+    "cargo": "billets"
+   },
+   "buffer": true
+  },
+  {
+   "id": "bs3",
+   "code": "BS3",
+   "name": "Billet rack",
+   "type": "pallets",
+   "dept": "billet",
+   "at": [
+    9.4,
+    3
+   ],
+   "params": {
+    "cargo": "billets"
+   },
+   "buffer": true
+  },
+  {
+   "id": "bs4",
+   "code": "BS4",
+   "name": "Billet rack",
+   "type": "pallets",
+   "dept": "billet",
+   "at": [
+    3,
+    6.2
+   ],
+   "params": {
+    "cargo": "billets"
+   },
+   "buffer": true
+  },
+  {
+   "id": "bs5",
+   "code": "BS5",
+   "name": "Billet rack",
+   "type": "pallets",
+   "dept": "billet",
+   "at": [
+    6.2,
+    6.2
+   ],
+   "params": {
+    "cargo": "billets"
+   },
+   "buffer": true
+  },
+  {
+   "id": "bs6",
+   "code": "BS6",
+   "name": "Billet rack",
+   "type": "pallets",
+   "dept": "billet",
+   "at": [
+    9.4,
+    6.2
+   ],
+   "params": {
+    "cargo": "billets"
+   },
+   "buffer": true
+  },
+  {
+   "id": "bs7",
+   "code": "BS7",
+   "name": "Billet rack",
+   "type": "pallets",
+   "dept": "billet",
+   "at": [
+    3,
+    9.4
+   ],
+   "params": {
+    "cargo": "billets"
+   },
+   "buffer": true
+  },
+  {
+   "id": "bs8",
+   "code": "BS8",
+   "name": "Billet rack",
+   "type": "pallets",
+   "dept": "billet",
+   "at": [
+    6.2,
+    9.4
+   ],
+   "params": {
+    "cargo": "billets"
+   },
+   "buffer": true
+  },
+  {
+   "id": "bs9",
+   "code": "BS9",
+   "name": "Billet rack",
+   "type": "pallets",
+   "dept": "billet",
+   "at": [
+    9.4,
+    9.4
+   ],
+   "params": {
+    "cargo": "billets"
+   },
+   "buffer": true
+  },
+  {
+   "id": "bs10",
+   "code": "BS10",
+   "name": "Billet rack",
+   "type": "pallets",
+   "dept": "billet",
+   "at": [
+    3,
+    12.6
+   ],
+   "params": {
+    "cargo": "billets"
+   },
+   "buffer": true
+  },
+  {
+   "id": "bs11",
+   "code": "BS11",
+   "name": "Billet rack",
+   "type": "pallets",
+   "dept": "billet",
+   "at": [
+    6.2,
+    12.6
+   ],
+   "params": {
+    "cargo": "billets"
+   },
+   "buffer": true
+  },
+  {
+   "id": "bs12",
+   "code": "BS12",
+   "name": "Billet rack",
+   "type": "pallets",
+   "dept": "billet",
+   "at": [
+    9.4,
+    12.6
+   ],
+   "params": {
+    "cargo": "billets"
+   },
+   "buffer": true
+  },
+  {
+   "id": "saw1",
+   "code": "SAW-1",
+   "name": "Billet saw",
+   "type": "saw-gantry",
+   "dept": "billet",
+   "at": [
+    7,
+    17.2
+   ]
+  },
+  {
+   "id": "ih1",
+   "code": "IH-1",
+   "name": "Induction heater",
+   "type": "heater",
+   "dept": "forge",
+   "at": [
+    20.7,
+    3.6
+   ]
+  },
+  {
+   "id": "pr1",
+   "code": "PR-1",
+   "name": "Forge press",
+   "type": "press",
+   "dept": "forge",
+   "at": [
+    25.2,
+    3.6
+   ]
+  },
+  {
+   "id": "tp1",
+   "code": "TP-1",
+   "name": "Trim press",
+   "type": "trim-press",
+   "dept": "forge",
+   "at": [
+    29.1,
+    3.6
+   ]
+  },
+  {
+   "id": "ih2",
+   "code": "IH-2",
+   "name": "Induction heater",
+   "type": "heater",
+   "dept": "forge",
+   "at": [
+    20.7,
+    10
+   ]
+  },
+  {
+   "id": "pr2",
+   "code": "PR-2",
+   "name": "Screw press",
+   "type": "screw-press",
+   "dept": "forge",
+   "at": [
+    25.1,
+    10
+   ]
+  },
+  {
+   "id": "tp2",
+   "code": "TP-2",
+   "name": "Trim press",
+   "type": "trim-press",
+   "dept": "forge",
+   "at": [
+    29.1,
+    10
+   ]
+  },
+  {
+   "id": "ih3",
+   "code": "IH-3",
+   "name": "Induction heater",
+   "type": "heater",
+   "dept": "forge",
+   "at": [
+    20.7,
+    16.4
+   ]
+  },
+  {
+   "id": "hm3",
+   "code": "HM-3",
+   "name": "Forging hammer",
+   "type": "hammer",
+   "dept": "forge",
+   "at": [
+    24.9,
+    16.4
+   ]
+  },
+  {
+   "id": "tp3",
+   "code": "TP-3",
+   "name": "Trim press",
+   "type": "trim-press",
+   "dept": "forge",
+   "at": [
+    29.1,
+    16.4
+   ]
+  },
+  {
+   "id": "cw1",
+   "code": "CW1",
+   "name": "WIP",
+   "type": "pallets",
+   "dept": "forge",
+   "at": [
+    32.6,
+    3.6
+   ],
+   "params": {},
+   "buffer": true
+  },
+  {
+   "id": "cw2",
+   "code": "CW2",
+   "name": "WIP",
+   "type": "pallets",
+   "dept": "forge",
+   "at": [
+    32.6,
+    10
+   ],
+   "params": {},
+   "buffer": true
+  },
+  {
+   "id": "cw3",
+   "code": "CW3",
+   "name": "WIP",
+   "type": "pallets",
+   "dept": "forge",
+   "at": [
+    32.6,
+    16.4
+   ],
+   "params": {},
+   "buffer": true
+  },
+  {
+   "id": "fw1",
+   "code": "FW1",
+   "name": "Forged WIP",
+   "type": "pallets",
+   "dept": "fwip",
+   "at": [
+    36.6,
+    4
+   ],
+   "params": {},
+   "buffer": true
+  },
+  {
+   "id": "fw2",
+   "code": "FW2",
+   "name": "Forged WIP",
+   "type": "pallets",
+   "dept": "fwip",
+   "at": [
+    39.6,
+    4
+   ],
+   "params": {},
+   "buffer": true
+  },
+  {
+   "id": "fw3",
+   "code": "FW3",
+   "name": "Forged WIP",
+   "type": "pallets",
+   "dept": "fwip",
+   "at": [
+    36.6,
+    9.5
+   ],
+   "params": {},
+   "buffer": true
+  },
+  {
+   "id": "fw4",
+   "code": "FW4",
+   "name": "Forged WIP",
+   "type": "pallets",
+   "dept": "fwip",
+   "at": [
+    39.6,
+    9.5
+   ],
+   "params": {},
+   "buffer": true
+  },
+  {
+   "id": "fw5",
+   "code": "FW5",
+   "name": "Forged WIP",
+   "type": "pallets",
+   "dept": "fwip",
+   "at": [
+    36.6,
+    15
+   ],
+   "params": {},
+   "buffer": true
+  },
+  {
+   "id": "fw6",
+   "code": "FW6",
+   "name": "Forged WIP",
+   "type": "pallets",
+   "dept": "fwip",
+   "at": [
+    39.6,
+    15
+   ],
+   "params": {},
+   "buffer": true
+  },
+  {
+   "id": "db1",
+   "code": "DS-1",
+   "name": "Die rack",
+   "type": "bench-station",
+   "dept": "die",
+   "at": [
+    44.8,
+    5
+   ]
+  },
+  {
+   "id": "db2",
+   "code": "DS-2",
+   "name": "Die prep",
+   "type": "bench-station",
+   "dept": "die",
+   "at": [
+    44.8,
+    9.5
+   ]
+  },
+  {
+   "id": "cf1",
+   "code": "CF-1",
+   "name": "Continuous furnace",
+   "type": "continuous-furnace",
+   "dept": "ht",
+   "at": [
+    55,
+    3.6
+   ]
+  },
+  {
+   "id": "qt1",
+   "code": "QT-1",
+   "name": "Quench tank",
+   "type": "quench",
+   "dept": "ht",
+   "at": [
+    63,
+    3.8
+   ]
+  },
+  {
+   "id": "bf1",
+   "code": "BF-1",
+   "name": "Batch furnace",
+   "type": "batch-furnace",
+   "dept": "ht",
+   "at": [
+    53.4,
+    10
+   ]
+  },
+  {
+   "id": "bf2",
+   "code": "BF-2",
+   "name": "Batch furnace",
+   "type": "batch-furnace",
+   "dept": "ht",
+   "at": [
+    57.8,
+    10
+   ]
+  },
+  {
+   "id": "qt2",
+   "code": "QT-2",
+   "name": "Quench tank",
+   "type": "quench",
+   "dept": "ht",
+   "at": [
+    62.6,
+    10
+   ]
+  },
+  {
+   "id": "tf1",
+   "code": "TF-1",
+   "name": "Tempering furnace",
+   "type": "pusher-furnace",
+   "dept": "ht",
+   "at": [
+    54.6,
+    16.4
+   ]
+  },
+  {
+   "id": "wa1",
+   "code": "WA-1",
+   "name": "Post-quench wash",
+   "type": "washer",
+   "dept": "ht",
+   "at": [
+    62,
+    16.4
+   ]
+  },
+  {
+   "id": "rv1",
+   "code": "RV1",
+   "name": "Billets in",
+   "type": "pallets",
+   "dept": "recv",
+   "at": [
+    4,
+    28
+   ],
+   "params": {
+    "cargo": "billets"
+   },
+   "buffer": true
+  },
+  {
+   "id": "rv2",
+   "code": "RV2",
+   "name": "Billets in",
+   "type": "pallets",
+   "dept": "recv",
+   "at": [
+    8.5,
+    28
+   ],
+   "params": {
+    "cargo": "billets"
+   },
+   "buffer": true
+  },
+  {
+   "id": "rv3",
+   "code": "RV3",
+   "name": "Billets in",
+   "type": "pallets",
+   "dept": "recv",
+   "at": [
+    4,
+    32.5
+   ],
+   "params": {
+    "cargo": "billets"
+   },
+   "buffer": true
+  },
+  {
+   "id": "rv4",
+   "code": "RV4",
+   "name": "Billets in",
+   "type": "pallets",
+   "dept": "recv",
+   "at": [
+    8.5,
+    32.5
+   ],
+   "params": {
+    "cargo": "billets"
+   },
+   "buffer": true
+  },
+  {
+   "id": "lab1",
+   "code": "LB-1",
+   "name": "Hardness lab",
+   "type": "lab",
+   "dept": "lab",
+   "at": [
+    21,
+    28
+   ]
+  },
+  {
+   "id": "cmm1",
+   "code": "MT-1",
+   "name": "Metallurgy and gauge",
+   "type": "inspection",
+   "dept": "lab",
+   "at": [
+    26.5,
+    28.4
+   ]
+  },
+  {
+   "id": "lb2",
+   "code": "LB-2",
+   "name": "Crack test bench",
+   "type": "bench-station",
+   "dept": "lab",
+   "at": [
+    21.6,
+    33.5
+   ]
+  },
+  {
+   "id": "lb3",
+   "code": "LB-3",
+   "name": "Sample bench",
+   "type": "bench-station",
+   "dept": "lab",
+   "at": [
+    25,
+    33.5
+   ]
+  },
+  {
+   "id": "cp1",
+   "code": "UT-1",
+   "name": "Compressor",
+   "type": "compressor",
+   "dept": "util",
+   "at": [
+    38,
+    28
+   ],
+   "support": true
+  },
+  {
+   "id": "pu1",
+   "code": "UT-2",
+   "name": "Cooling water pump",
+   "type": "pump",
+   "dept": "util",
+   "at": [
+    42.6,
+    28
+   ],
+   "support": true
+  },
+  {
+   "id": "mb1",
+   "code": "MS-1",
+   "name": "Maintenance bench",
+   "type": "bench-station",
+   "dept": "util",
+   "at": [
+    38,
+    32.5
+   ],
+   "support": true
+  },
+  {
+   "id": "dr1",
+   "code": "DR-1",
+   "name": "Die repair",
+   "type": "grinder",
+   "dept": "util",
+   "at": [
+    43,
+    32.8
+   ],
+   "support": true
+  },
+  {
+   "id": "d21",
+   "code": "D21",
+   "name": "Lane to Plant 2",
+   "type": "pallets",
+   "dept": "disp",
+   "at": [
+    55,
+    28
+   ],
+   "params": {},
+   "buffer": true
+  },
+  {
+   "id": "d22",
+   "code": "D22",
+   "name": "Lane to Plant 2",
+   "type": "pallets",
+   "dept": "disp",
+   "at": [
+    58.2,
+    28
+   ],
+   "params": {},
+   "buffer": true
+  },
+  {
+   "id": "d23",
+   "code": "D23",
+   "name": "Lane to Plant 2",
+   "type": "pallets",
+   "dept": "disp",
+   "at": [
+    61.4,
+    28
+   ],
+   "params": {},
+   "buffer": true
+  },
+  {
+   "id": "d31",
+   "code": "D31",
+   "name": "Lane to Plant 3",
+   "type": "pallets",
+   "dept": "disp",
+   "at": [
+    55,
+    33.5
+   ],
+   "params": {},
+   "buffer": true
+  },
+  {
+   "id": "d32",
+   "code": "D32",
+   "name": "Lane to Plant 3",
+   "type": "pallets",
+   "dept": "disp",
+   "at": [
+    58.2,
+    33.5
+   ],
+   "params": {},
+   "buffer": true
+  },
+  {
+   "id": "d33",
+   "code": "D33",
+   "name": "Lane to Plant 3",
+   "type": "pallets",
+   "dept": "disp",
+   "at": [
+    61.4,
+    33.5
+   ],
+   "params": {},
+   "buffer": true
+  }
+ ],
+ "flows": [
+  {
+   "id": "p1-in",
+   "path": [
+    [
+     -2.5,
+     31
+    ],
+    [
+     2.6,
+     31
+    ]
+   ],
+   "kind": "transfer"
+  },
+  {
+   "id": "p1-rv-bs",
+   "path": [
+    [
+     6,
+     26.2
+    ],
+    [
+     6,
+     22.5
+    ],
+    [
+     11,
+     22.5
+    ],
+    [
+     11,
+     18.8
+    ]
+   ]
+  },
+  {
+   "id": "p1-saw-forge",
+   "path": [
+    [
+     9.6,
+     15.4
+    ],
+    [
+     15.5,
+     15.4
+    ],
+    [
+     15.5,
+     9.6
+    ],
+    [
+     18.4,
+     9.6
+    ]
+   ]
+  },
+  {
+   "id": "p1-cell1",
+   "path": [
+    [
+     20.7,
+     4.8
+    ],
+    [
+     20.7,
+     6.1
+    ],
+    [
+     32.6,
+     6.1
+    ],
+    [
+     32.6,
+     4.8
+    ]
+   ],
+   "cell": true
+  },
+  {
+   "id": "p1-cell2",
+   "path": [
+    [
+     20.7,
+     11.2
+    ],
+    [
+     20.7,
+     12.5
+    ],
+    [
+     32.6,
+     12.5
+    ],
+    [
+     32.6,
+     11.2
+    ]
+   ],
+   "cell": true
+  },
+  {
+   "id": "p1-cell3",
+   "path": [
+    [
+     20.7,
+     17.6
+    ],
+    [
+     20.7,
+     18.9
+    ],
+    [
+     32.6,
+     18.9
+    ],
+    [
+     32.6,
+     17.6
+    ]
+   ],
+   "cell": true
+  },
+  {
+   "id": "p1-forge-fwip",
+   "path": [
+    [
+     33.7,
+     9.6
+    ],
+    [
+     35.4,
+     9.6
+    ]
+   ]
+  },
+  {
+   "id": "p1-fwip-ht",
+   "path": [
+    [
+     38,
+     17.6
+    ],
+    [
+     38,
+     22
+    ],
+    [
+     49,
+     22
+    ],
+    [
+     49,
+     13.4
+    ],
+    [
+     50.8,
+     13.4
+    ]
+   ]
+  },
+  {
+   "id": "p1-ht-int1",
+   "path": [
+    [
+     58.4,
+     5
+    ],
+    [
+     58.4,
+     6
+    ],
+    [
+     61.5,
+     6
+    ],
+    [
+     61.5,
+     5.2
+    ]
+   ],
+   "cell": true
+  },
+  {
+   "id": "p1-ht-int2",
+   "path": [
+    [
+     59.6,
+     11.6
+    ],
+    [
+     59.6,
+     12.6
+    ],
+    [
+     61.2,
+     12.6
+    ],
+    [
+     61.2,
+     11.6
+    ]
+   ],
+   "cell": true
+  },
+  {
+   "id": "p1-ht-disp",
+   "path": [
+    [
+     64.6,
+     17.6
+    ],
+    [
+     64.6,
+     22.5
+    ],
+    [
+     64.6,
+     33.5
+    ],
+    [
+     62.8,
+     33.5
+    ]
+   ]
+  },
+  {
+   "id": "p1-fwip-disp",
+   "path": [
+    [
+     40.4,
+     17.6
+    ],
+    [
+     40.4,
+     23
+    ],
+    [
+     57,
+     23
+    ],
+    [
+     57,
+     26.6
+    ]
+   ]
+  },
+  {
+   "id": "p1-forge-lab",
+   "path": [
+    [
+     26,
+     19.4
+    ],
+    [
+     26,
+     25.4
+    ]
+   ],
+   "kind": "sample"
+  },
+  {
+   "id": "p1-out2",
+   "path": [
+    [
+     63,
+     27.4
+    ],
+    [
+     70.5,
+     27.4
+    ]
+   ],
+   "kind": "transfer"
+  },
+  {
+   "id": "p1-out3",
+   "path": [
+    [
+     63,
+     34.6
+    ],
+    [
+     70.5,
+     34.6
+    ]
+   ],
+   "kind": "transfer"
+  }
+ ],
+ "coverage": {
+  "saw1": "history",
+  "hm3": "history",
+  "cf1": "stale",
+  "lab1": "missing",
+  "cmm1": "missing",
+  "lb2": "missing",
+  "lb3": "missing"
+ },
+ "assumed": [
+  "wa1"
+ ]
+}

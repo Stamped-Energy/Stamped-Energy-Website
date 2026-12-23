@@ -1,0 +1,153 @@
+{
+  "version": 1,
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fit": {
+      "x": 70,
+      "y": 100,
+      "w": 1780,
+      "h": 930
+    },
+    "stroke": 1,
+    "fitMachines": true
+  },
+  "line": {
+    "id": "jbm",
+    "title": "JBM",
+    "subtitle": "One press and one fastener heat-treatment furnace",
+    "note": [
+      "Illustrative twin of the client's trial scope, not a live deployment",
+      "Press and furnace type not confirmed; drawn generic"
+    ],
+    "category": "Press and fastener heat treatment",
+    "sheetOrder": 4
+  },
+  "layout": {
+    "gap": 1.3,
+    "zoneGap": 1.4,
+    "zonePad": 0.8,
+    "depth": [
+      -2.4,
+      3.0
+    ]
+  },
+  "floor": {
+    "walls": {
+      "height": 0.9
+    }
+  },
+  "zones": [
+    {
+      "id": "press",
+      "label": "Press shop"
+    },
+    {
+      "id": "ht",
+      "label": "Fastener heat treatment"
+    },
+    {
+      "id": "out",
+      "label": "Out"
+    }
+  ],
+  "machines": [
+    {
+      "id": "press-in",
+      "code": "IN",
+      "type": "pallets",
+      "name": "Blanks",
+      "zone": "press",
+      "params": {
+        "cargo": "plates"
+      }
+    },
+    {
+      "id": "press-1",
+      "code": "PR",
+      "type": "press",
+      "name": "Press",
+      "zone": "press"
+    },
+    {
+      "id": "press-out",
+      "code": "OUT",
+      "type": "pallets",
+      "name": "Pressed parts",
+      "zone": "press",
+      "params": {
+        "cargo": "bins"
+      }
+    },
+    {
+      "id": "ht-in",
+      "code": "IN",
+      "type": "pallets",
+      "name": "Fasteners in",
+      "zone": "ht",
+      "params": {
+        "cargo": "bins"
+      }
+    },
+    {
+      "id": "ht-1",
+      "code": "HT",
+      "type": "furnace",
+      "name": "Heat-treatment furnace",
+      "zone": "ht"
+    },
+    {
+      "id": "bins",
+      "code": "OUT",
+      "type": "pallets",
+      "name": "Pallets and bins",
+      "zone": "out",
+      "params": {
+        "cargo": "bins",
+        "count": 2
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": "press-in",
+      "to": "press-1"
+    },
+    {
+      "from": "press-1",
+      "to": "press-out"
+    },
+    {
+      "from": "ht-in",
+      "to": "ht-1"
+    },
+    {
+      "from": "ht-1",
+      "to": "bins"
+    }
+  ],
+  "views": {
+    "normal": {
+      "caption": "Trial scope, both assets in normal state"
+    },
+    "furnace-zones": {
+      "scenario": "furnace zone drifting (example)",
+      "states": {
+        "ht-1": "constraint"
+      },
+      "callouts": [
+        {
+          "machine": "ht-1",
+          "offset": [
+            80,
+            -230
+          ],
+          "tag": "Constraint",
+          "title": "Fastener heat-treatment furnace",
+          "rows": [],
+          "footnote": "Example scenario, not plant data"
+        }
+      ]
+    }
+  }
+}

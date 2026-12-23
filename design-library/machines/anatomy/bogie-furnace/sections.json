@@ -1,0 +1,112 @@
+{
+  "figure": "bogie-furnace",
+  "sections": [
+    {
+      "name": "base",
+      "ids": [
+        "base",
+        "base-2"
+      ]
+    },
+    {
+      "name": "structure",
+      "ids": [
+        "structure",
+        "structure-2",
+        "structure-3",
+        "structure-4",
+        "structure-5",
+        "structure-6",
+        "structure-7",
+        "structure-8",
+        "structure-9",
+        "structure-10",
+        "structure-11",
+        "structure-12",
+        "structure-13"
+      ]
+    },
+    {
+      "name": "bogie",
+      "ids": [
+        "bogie",
+        "bogie-2"
+      ]
+    },
+    {
+      "name": "utilities",
+      "ids": [
+        "utilities",
+        "utilities-2",
+        "utilities-3",
+        "utilities-4",
+        "utilities-5",
+        "utilities-6",
+        "utilities-7",
+        "utilities-8",
+        "utilities-9",
+        "utilities-10",
+        "utilities-11",
+        "utilities-12",
+        "utilities-13",
+        "utilities-14",
+        "utilities-15",
+        "utilities-16",
+        "utilities-17",
+        "utilities-18",
+        "utilities-19",
+        "utilities-20"
+      ]
+    },
+    {
+      "name": "instruments",
+      "ids": [
+        "instruments",
+        "instruments-2"
+      ]
+    },
+    {
+      "name": "sensor",
+      "ids": [
+        "sensor"
+      ]
+    },
+    {
+      "name": "burners",
+      "ids": [
+        "burners",
+        "burners-2",
+        "burners-3",
+        "burners-4",
+        "burners-5",
+        "burners-6"
+      ]
+    },
+    {
+      "name": "controls",
+      "ids": [
+        "controls",
+        "controls-2"
+      ]
+    },
+    {
+      "name": "load",
+      "ids": [
+        "load"
+      ]
+    },
+    {
+      "name": "door",
+      "ids": [
+        "door",
+        "door-2",
+        "door-3",
+        "door-4",
+        "door-5",
+        "door-6",
+        "door-7",
+        "door-8"
+      ]
+    }
+  ]
+}

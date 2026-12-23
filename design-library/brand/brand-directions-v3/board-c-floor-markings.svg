@@ -1,0 +1,310 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1600" viewBox="0 0 2400 1600" id="Board-C-Floor-Markings">
+<rect id="Board-Background" x="0" y="0" width="2400" height="1600" fill="#FFFFFF"/>
+<g id="Header">
+<text id="Header-Index" x="72" y="66" font-family="JetBrains Mono" font-weight="400" font-size="12" letter-spacing="1.2" fill="#64748B" xml:space="preserve">DIRECTION C / FLOOR MARKINGS</text>
+<text id="Header-Title" x="72" y="104" font-family="Barlow Condensed" font-weight="800" font-size="36" letter-spacing="-0.36" fill="#0B0E11" xml:space="preserve">THE LANGUAGE OF THE PLANT FLOOR: ZONE NUMERALS, FLOOR LINES, NAMEPLATES.</text>
+<text id="Header-Meta" x="2328" y="66" font-family="JetBrains Mono" font-weight="400" font-size="12" letter-spacing="1.2" fill="#64748B" text-anchor="end" xml:space="preserve">STAMPED BRAND V3 / 21 DEC 2026</text>
+<rect id="Header-Rule" x="72" y="120" width="2256" height="1" fill="#E5E7EB"/>
+</g>
+<g id="Captions">
+<text x="72" y="152" font-family="JetBrains Mono" font-weight="400" font-size="11" letter-spacing="1.1" fill="#64748B" xml:space="preserve">P1 / WEBSITE HERO / 1200 X 700</text>
+<text x="1320" y="152" font-family="JetBrains Mono" font-weight="400" font-size="11" letter-spacing="1.1" fill="#64748B" xml:space="preserve">P2 / IDENTITY / 1008 X 330</text>
+<text x="1320" y="522" font-family="JetBrains Mono" font-weight="400" font-size="11" letter-spacing="1.1" fill="#64748B" xml:space="preserve">P3 / TYPE AND COLOUR / 1008 X 330</text>
+<text x="72" y="900" font-family="JetBrains Mono" font-weight="400" font-size="11" letter-spacing="1.1" fill="#64748B" xml:space="preserve">P4 / APPROVE CARD / 720 X 560</text>
+<text x="832" y="900" font-family="JetBrains Mono" font-weight="400" font-size="11" letter-spacing="1.1" fill="#64748B" xml:space="preserve">P5 / DECK COVER / 720 X 405</text>
+<text x="1592" y="900" font-family="JetBrains Mono" font-weight="400" font-size="11" letter-spacing="1.1" fill="#64748B" xml:space="preserve">P6 / POSTER / 420 X 560</text>
+<text x="2052" y="900" font-family="JetBrains Mono" font-weight="400" font-size="11" letter-spacing="1.1" fill="#64748B" xml:space="preserve">P7 / NOTES</text>
+</g>
+<g id="P1-Website-Hero" transform="translate(72,168)">
+<rect id="Photo-Slot-hero-plant-hall" x="0" y="0" width="1200" height="700" fill="#1A1F24"/>
+<text id="Photo-Slot-Label" x="1152" y="620" font-family="JetBrains Mono" font-weight="400" font-size="11" letter-spacing="0.5" fill="#9AA4B2" text-anchor="end" xml:space="preserve">PHOTO / hero-plant-hall.png</text>
+<g id="Nav">
+<g id="Nav-Symbol">
+<rect x="48" y="28" width="32" height="32" fill="#D9381E" rx="2"/>
+<circle cx="52" cy="44" r="1.4" fill="#FFFFFF"/>
+<circle cx="76" cy="44" r="1.4" fill="#FFFFFF"/>
+<text x="64" y="52.32" font-family="Barlow Condensed" font-weight="800" font-size="24" letter-spacing="-0.24" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">S</text>
+</g>
+<text x="92" y="53" font-family="Barlow Condensed" font-weight="800" font-size="26" letter-spacing="1.2" fill="#FFFFFF" xml:space="preserve">STAMPED</text>
+<text x="884" y="50" font-family="Barlow" font-weight="500" font-size="14" letter-spacing="1.4" fill="#FFFFFF" text-anchor="end" xml:space="preserve">PRODUCT</text>
+<text x="1042" y="50" font-family="Barlow" font-weight="500" font-size="14" letter-spacing="1.4" fill="#FFFFFF" text-anchor="end" xml:space="preserve">HOW IT WORKS</text>
+<text x="1152" y="50" font-family="Barlow" font-weight="500" font-size="14" letter-spacing="1.4" fill="#FFFFFF" text-anchor="end" xml:space="preserve">COMPANY</text>
+</g>
+<text id="Hero-Zone-Label" x="1152" y="100" font-family="JetBrains Mono" font-weight="400" font-size="11" letter-spacing="1.1" fill="#9AA4B2" text-anchor="end" xml:space="preserve">ZONE 01  /  STAMPED.WORK</text>
+<g id="Hero-Headline">
+<text id="H1-Line-1" x="48" y="420" font-family="Barlow Condensed" font-weight="800" font-size="120" letter-spacing="-1.2" fill="#FFFFFF" xml:space="preserve">TURN PLANT DATA</text>
+<text id="H1-Line-2" x="48" y="530" font-family="Barlow Condensed" font-weight="800" font-size="120" letter-spacing="-1.2" fill="#FFFFFF" xml:space="preserve">INTO ACTION.</text>
+</g>
+<g id="Hero-CTA">
+<rect id="CTA-Fill" x="48" y="566" width="224" height="48" fill="#D9381E"/>
+<text x="160" y="596" font-family="Barlow" font-weight="600" font-size="16" letter-spacing="0" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">Request walkthrough</text>
+</g>
+<g id="Floor-Line">
+<rect id="Floor-Line-Seg-1" x="0" y="650" width="44" height="20" fill="#F75440"/>
+<rect id="Floor-Line-Seg-2" x="44" y="650" width="180" height="20" fill="#FFFFFF"/>
+<rect id="Floor-Line-Seg-3" x="224" y="650" width="44" height="20" fill="#F75440"/>
+<rect id="Floor-Line-Seg-4" x="268" y="650" width="180" height="20" fill="#FFFFFF"/>
+<rect id="Floor-Line-Seg-5" x="448" y="650" width="44" height="20" fill="#F75440"/>
+<rect id="Floor-Line-Seg-6" x="492" y="650" width="180" height="20" fill="#FFFFFF"/>
+<rect id="Floor-Line-Seg-7" x="672" y="650" width="44" height="20" fill="#F75440"/>
+<rect id="Floor-Line-Seg-8" x="716" y="650" width="180" height="20" fill="#FFFFFF"/>
+<rect id="Floor-Line-Seg-9" x="896" y="650" width="44" height="20" fill="#F75440"/>
+<rect id="Floor-Line-Seg-10" x="940" y="650" width="180" height="20" fill="#FFFFFF"/>
+<rect id="Floor-Line-Seg-11" x="1120" y="650" width="44" height="20" fill="#F75440"/>
+<rect id="Floor-Line-Seg-12" x="1164" y="650" width="36" height="20" fill="#FFFFFF"/>
+</g>
+</g>
+<g id="P2-Identity" transform="translate(1320,168)">
+<g id="Lockup-ON-WHITE">
+<rect x="0" y="0" width="336" height="330" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+<text x="24" y="36" font-family="JetBrains Mono" font-weight="400" font-size="11" letter-spacing="1.1" fill="#64748B" xml:space="preserve">ON WHITE</text>
+<g id="Wordmark-ON-WHITE">
+<rect x="24" y="64" width="216" height="64" fill="#D9381E" rx="2"/>
+<circle cx="40" cy="96" r="3.5" fill="#FFFFFF"/>
+<circle cx="224" cy="96" r="3.5" fill="#FFFFFF"/>
+<text x="132" y="110" font-family="Barlow Condensed" font-weight="800" font-size="40" letter-spacing="1.2" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">STAMPED</text>
+</g>
+<g id="Symbol-Large-ON-WHITE">
+<rect x="24" y="160" width="96" height="96" fill="#D9381E" rx="2"/>
+<circle cx="36" cy="208" r="3.84" fill="#FFFFFF"/>
+<circle cx="108" cy="208" r="3.84" fill="#FFFFFF"/>
+<text x="72" y="232.96" font-family="Barlow Condensed" font-weight="800" font-size="72" letter-spacing="-0.72" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">S</text>
+</g>
+<g id="Symbol-28-ON-WHITE">
+<rect x="152" y="228" width="28" height="28" fill="#D9381E" rx="2"/>
+<circle cx="155.5" cy="242" r="1.4" fill="#FFFFFF"/>
+<circle cx="176.5" cy="242" r="1.4" fill="#FFFFFF"/>
+<text x="166" y="249.28" font-family="Barlow Condensed" font-weight="800" font-size="21" letter-spacing="-0.21" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">S</text>
+</g>
+<text x="190" y="248" font-family="JetBrains Mono" font-weight="400" font-size="10" letter-spacing="0.8" fill="#64748B" xml:space="preserve">28 PX</text>
+<text x="24" y="296" font-family="JetBrains Mono" font-weight="400" font-size="10" letter-spacing="0.8" fill="#64748B" xml:space="preserve">SYMBOL / 96 PX AND 28 PX</text>
+</g>
+<g id="Lockup-ON-OBSIDIAN">
+<rect x="336" y="0" width="336" height="330" fill="#0B0E11"/>
+<text x="360" y="36" font-family="JetBrains Mono" font-weight="400" font-size="11" letter-spacing="1.1" fill="#9AA4B2" xml:space="preserve">ON OBSIDIAN</text>
+<g id="Wordmark-ON-OBSIDIAN">
+<rect x="360" y="64" width="216" height="64" fill="#D9381E" rx="2"/>
+<circle cx="376" cy="96" r="3.5" fill="#FFFFFF"/>
+<circle cx="560" cy="96" r="3.5" fill="#FFFFFF"/>
+<text x="468" y="110" font-family="Barlow Condensed" font-weight="800" font-size="40" letter-spacing="1.2" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">STAMPED</text>
+</g>
+<g id="Symbol-Large-ON-OBSIDIAN">
+<rect x="360" y="160" width="96" height="96" fill="#D9381E" rx="2"/>
+<circle cx="372" cy="208" r="3.84" fill="#FFFFFF"/>
+<circle cx="444" cy="208" r="3.84" fill="#FFFFFF"/>
+<text x="408" y="232.96" font-family="Barlow Condensed" font-weight="800" font-size="72" letter-spacing="-0.72" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">S</text>
+</g>
+<g id="Symbol-28-ON-OBSIDIAN">
+<rect x="488" y="228" width="28" height="28" fill="#D9381E" rx="2"/>
+<circle cx="491.5" cy="242" r="1.4" fill="#FFFFFF"/>
+<circle cx="512.5" cy="242" r="1.4" fill="#FFFFFF"/>
+<text x="502" y="249.28" font-family="Barlow Condensed" font-weight="800" font-size="21" letter-spacing="-0.21" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">S</text>
+</g>
+<text x="526" y="248" font-family="JetBrains Mono" font-weight="400" font-size="10" letter-spacing="0.8" fill="#9AA4B2" xml:space="preserve">28 PX</text>
+<text x="360" y="296" font-family="JetBrains Mono" font-weight="400" font-size="10" letter-spacing="0.8" fill="#9AA4B2" xml:space="preserve">SYMBOL / 96 PX AND 28 PX</text>
+</g>
+<g id="Lockup-ON-ORANGE">
+<rect x="672" y="0" width="336" height="330" fill="#F75440"/>
+<text x="696" y="36" font-family="JetBrains Mono" font-weight="400" font-size="11" letter-spacing="1.1" fill="#FFFFFF" xml:space="preserve">ON ORANGE</text>
+<g id="Wordmark-ON-ORANGE">
+<rect x="696" y="64" width="216" height="64" fill="none" rx="2" stroke="#FFFFFF" stroke-width="2"/>
+<circle cx="712" cy="96" r="3.5" fill="#FFFFFF"/>
+<circle cx="896" cy="96" r="3.5" fill="#FFFFFF"/>
+<text x="804" y="110" font-family="Barlow Condensed" font-weight="800" font-size="40" letter-spacing="1.2" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">STAMPED</text>
+</g>
+<g id="Symbol-Large-ON-ORANGE">
+<rect x="696" y="160" width="96" height="96" fill="none" rx="2" stroke="#FFFFFF" stroke-width="2"/>
+<circle cx="708" cy="208" r="3.84" fill="#FFFFFF"/>
+<circle cx="780" cy="208" r="3.84" fill="#FFFFFF"/>
+<text x="744" y="232.96" font-family="Barlow Condensed" font-weight="800" font-size="72" letter-spacing="-0.72" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">S</text>
+</g>
+<g id="Symbol-28-ON-ORANGE">
+<rect x="824" y="228" width="28" height="28" fill="none" rx="2" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="827.5" cy="242" r="1.4" fill="#FFFFFF"/>
+<circle cx="848.5" cy="242" r="1.4" fill="#FFFFFF"/>
+<text x="838" y="249.28" font-family="Barlow Condensed" font-weight="800" font-size="21" letter-spacing="-0.21" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">S</text>
+</g>
+<text x="862" y="248" font-family="JetBrains Mono" font-weight="400" font-size="10" letter-spacing="0.8" fill="#FFFFFF" xml:space="preserve">28 PX</text>
+<text x="696" y="296" font-family="JetBrains Mono" font-weight="400" font-size="10" letter-spacing="0.8" fill="#FFFFFF" xml:space="preserve">SYMBOL / 96 PX AND 28 PX</text>
+</g>
+</g>
+<g id="P3-Type-Colour" transform="translate(1320,538)">
+<rect id="P3-Panel" x="0" y="0" width="1008" height="330" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+<text x="24" y="36" font-family="JetBrains Mono" font-weight="400" font-size="11" letter-spacing="1.1" fill="#64748B" xml:space="preserve">TYPE</text>
+<text x="560" y="36" font-family="JetBrains Mono" font-weight="400" font-size="11" letter-spacing="1.1" fill="#64748B" xml:space="preserve">COLOUR</text>
+<text x="24" y="64" font-family="JetBrains Mono" font-weight="400" font-size="10" letter-spacing="0.8" fill="#64748B" xml:space="preserve">DISPLAY / BARLOW CONDENSED 800</text>
+<text id="Specimen-Display" x="24" y="106" font-family="Barlow Condensed" font-weight="800" font-size="36" letter-spacing="-0.36" fill="#0B0E11" xml:space="preserve">TURN PLANT DATA INTO ACTION.</text>
+<text x="24" y="148" font-family="JetBrains Mono" font-weight="400" font-size="10" letter-spacing="0.8" fill="#64748B" xml:space="preserve">BODY / BARLOW 400</text>
+<text id="Specimen-Body" x="24" y="176" font-family="Barlow" font-weight="400" font-size="16" letter-spacing="0" fill="#334155" xml:space="preserve">The AI proposes. Your plant's own physics decides.</text>
+<text x="24" y="220" font-family="JetBrains Mono" font-weight="400" font-size="10" letter-spacing="0.8" fill="#64748B" xml:space="preserve">MONO / JETBRAINS MONO 500</text>
+<text id="Specimen-Mono" x="24" y="248" font-family="JetBrains Mono" font-weight="500" font-size="14" letter-spacing="0" fill="#0B0E11" xml:space="preserve">CHG-114  /  ZONE 02  /  90 TO 110 MIN</text>
+<text id="Specimen-Note" x="24" y="306" font-family="JetBrains Mono" font-weight="400" font-size="10.5" letter-spacing="0.6" fill="#D9381E" xml:space="preserve">NO STRIPES, NO AMBER. FLOOR LINES ARE SOLID PAINT.</text>
+<g id="Chip-Obsidian">
+<rect x="560" y="60" width="64" height="64" fill="#0B0E11"/>
+<text x="560" y="144" font-family="Barlow" font-weight="600" font-size="12" letter-spacing="0" fill="#0B0E11" xml:space="preserve">Obsidian</text>
+<text x="560" y="160" font-family="JetBrains Mono" font-weight="400" font-size="10" letter-spacing="0" fill="#64748B" xml:space="preserve">#0B0E11</text>
+</g>
+<g id="Chip-White">
+<rect x="664" y="60" width="64" height="64" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+<text x="664" y="144" font-family="Barlow" font-weight="600" font-size="12" letter-spacing="0" fill="#0B0E11" xml:space="preserve">White</text>
+<text x="664" y="160" font-family="JetBrains Mono" font-weight="400" font-size="10" letter-spacing="0" fill="#64748B" xml:space="preserve">#FFFFFF</text>
+</g>
+<g id="Chip-Signal-Orange">
+<rect x="768" y="60" width="64" height="64" fill="#F75440"/>
+<text x="768" y="144" font-family="Barlow" font-weight="600" font-size="12" letter-spacing="0" fill="#0B0E11" xml:space="preserve">Signal Orange</text>
+<text x="768" y="160" font-family="JetBrains Mono" font-weight="400" font-size="10" letter-spacing="0" fill="#64748B" xml:space="preserve">#F75440</text>
+</g>
+<g id="Chip-Ink-Orange">
+<rect x="872" y="60" width="64" height="64" fill="#D9381E"/>
+<text x="872" y="144" font-family="Barlow" font-weight="600" font-size="12" letter-spacing="0" fill="#0B0E11" xml:space="preserve">Ink Orange</text>
+<text x="872" y="160" font-family="JetBrains Mono" font-weight="400" font-size="10" letter-spacing="0" fill="#64748B" xml:space="preserve">#D9381E</text>
+</g>
+<g id="Chip-Steel">
+<rect x="560" y="190" width="64" height="64" fill="#334155"/>
+<text x="560" y="274" font-family="Barlow" font-weight="600" font-size="12" letter-spacing="0" fill="#0B0E11" xml:space="preserve">Steel</text>
+<text x="560" y="290" font-family="JetBrains Mono" font-weight="400" font-size="10" letter-spacing="0" fill="#64748B" xml:space="preserve">#334155</text>
+</g>
+<g id="Chip-Verified">
+<rect x="664" y="190" width="64" height="64" fill="#25774F"/>
+<text x="664" y="274" font-family="Barlow" font-weight="600" font-size="12" letter-spacing="0" fill="#0B0E11" xml:space="preserve">Verified</text>
+<text x="664" y="290" font-family="JetBrains Mono" font-weight="400" font-size="10" letter-spacing="0" fill="#64748B" xml:space="preserve">#25774F</text>
+</g>
+<g id="Chip-Constraint">
+<rect x="768" y="190" width="64" height="64" fill="#1D4ED8"/>
+<text x="768" y="274" font-family="Barlow" font-weight="600" font-size="12" letter-spacing="0" fill="#0B0E11" xml:space="preserve">Constraint</text>
+<text x="768" y="290" font-family="JetBrains Mono" font-weight="400" font-size="10" letter-spacing="0" fill="#64748B" xml:space="preserve">#1D4ED8</text>
+</g>
+<g id="Chip-Fault">
+<rect x="872" y="190" width="64" height="64" fill="#D0312D"/>
+<text x="872" y="274" font-family="Barlow" font-weight="600" font-size="12" letter-spacing="0" fill="#0B0E11" xml:space="preserve">Fault</text>
+<text x="872" y="290" font-family="JetBrains Mono" font-weight="400" font-size="10" letter-spacing="0" fill="#64748B" xml:space="preserve">#D0312D</text>
+</g>
+</g>
+<g id="P4-Approve-Card" transform="translate(72,916)">
+<rect id="Card-Surface" x="0" y="0" width="720" height="560" fill="#FFFFFF" rx="2" stroke="#E5E7EB" stroke-width="1"/>
+<rect id="Card-Top-Bar" x="0" y="0" width="720" height="4" fill="#F75440"/>
+<text id="Card-Header" x="32" y="48" font-family="JetBrains Mono" font-weight="400" font-size="12" letter-spacing="0.6" fill="#334155" xml:space="preserve">CHG-114  /  HEAT TREAT / FURNACE F1</text>
+<text id="Zone-Numeral-02" x="688" y="108" font-family="Barlow Condensed" font-weight="800" font-size="64" letter-spacing="0" fill="none" stroke="#0B0E11" stroke-width="2" text-anchor="end" xml:space="preserve">02</text>
+<text x="688" y="128" font-family="JetBrains Mono" font-weight="400" font-size="10" letter-spacing="0.8" fill="#64748B" text-anchor="end" xml:space="preserve">ZONE 02  /  HEAT TREAT</text>
+<text id="Card-Title-1" x="32" y="104" font-family="Barlow Condensed" font-weight="700" font-size="30" letter-spacing="-0.3" fill="#0B0E11" xml:space="preserve">TRIAL A 100 MIN SOAK</text>
+<text id="Card-Title-2" x="32" y="140" font-family="Barlow Condensed" font-weight="700" font-size="30" letter-spacing="-0.3" fill="#0B0E11" xml:space="preserve">CADENCE FOR ONE SHIFT.</text>
+<g id="Nameplate">
+<rect id="Plate-Border" x="32" y="170" width="656" height="128" fill="#FFFFFF" stroke="#0B0E11" stroke-width="1"/>
+<circle cx="48" cy="234" r="4" fill="#FFFFFF" stroke="#0B0E11" stroke-width="1"/>
+<circle cx="672" cy="234" r="4" fill="#FFFFFF" stroke="#0B0E11" stroke-width="1"/>
+<text x="72" y="206" font-family="JetBrains Mono" font-weight="400" font-size="12" letter-spacing="0.6" fill="#64748B" xml:space="preserve">CONSTRAINT WINDOW</text>
+<text x="300" y="206" font-family="JetBrains Mono" font-weight="500" font-size="13" letter-spacing="0" fill="#0B0E11" xml:space="preserve">90 TO 110 MIN</text>
+<rect x="72" y="220" width="576" height="1" fill="#E5E7EB"/>
+<text x="72" y="242" font-family="JetBrains Mono" font-weight="400" font-size="12" letter-spacing="0.6" fill="#64748B" xml:space="preserve">PROPOSED</text>
+<text x="300" y="242" font-family="JetBrains Mono" font-weight="500" font-size="13" letter-spacing="0" fill="#0B0E11" xml:space="preserve">100 MIN</text>
+<rect x="72" y="256" width="576" height="1" fill="#E5E7EB"/>
+<text x="72" y="278" font-family="JetBrains Mono" font-weight="400" font-size="12" letter-spacing="0.6" fill="#64748B" xml:space="preserve">STATUS</text>
+<circle cx="303" cy="274" r="3" fill="#25774F"/>
+<text x="314" y="278" font-family="JetBrains Mono" font-weight="500" font-size="13" letter-spacing="0" fill="#25774F" xml:space="preserve">PHYSICS CHECK PASSED</text>
+</g>
+<g id="Window-Gauge">
+<text x="32" y="334" font-family="JetBrains Mono" font-weight="400" font-size="10" letter-spacing="0.8" fill="#64748B" xml:space="preserve">CADENCE WINDOW / MINUTES</text>
+<rect id="Gauge-Track" x="32" y="368" width="656" height="12" fill="#E5E7EB"/>
+<rect id="Gauge-Range" x="196" y="368" width="328" height="12" fill="#1D4ED8"/>
+<rect id="Gauge-Proposed" x="358" y="360" width="4" height="28" fill="#D9381E"/>
+<text x="360" y="352" font-family="JetBrains Mono" font-weight="400" font-size="10" letter-spacing="0.6" fill="#D9381E" text-anchor="middle" xml:space="preserve">PROPOSED 100</text>
+<text x="32" y="410" font-family="JetBrains Mono" font-weight="400" font-size="10" letter-spacing="0" fill="#64748B" text-anchor="start" xml:space="preserve">80</text>
+<text x="196" y="410" font-family="JetBrains Mono" font-weight="400" font-size="10" letter-spacing="0" fill="#64748B" text-anchor="middle" xml:space="preserve">90</text>
+<text x="360" y="410" font-family="JetBrains Mono" font-weight="400" font-size="10" letter-spacing="0" fill="#64748B" text-anchor="middle" xml:space="preserve">100</text>
+<text x="524" y="410" font-family="JetBrains Mono" font-weight="400" font-size="10" letter-spacing="0" fill="#64748B" text-anchor="middle" xml:space="preserve">110</text>
+<text x="688" y="410" font-family="JetBrains Mono" font-weight="400" font-size="10" letter-spacing="0" fill="#64748B" text-anchor="end" xml:space="preserve">120</text>
+</g>
+<rect x="32" y="432" width="656" height="1" fill="#E5E7EB"/>
+<text id="Card-Footer" x="32" y="462" font-family="Barlow" font-weight="400" font-size="15" letter-spacing="0" fill="#334155" xml:space="preserve">Auto-restore at shift end</text>
+<g id="Buttons">
+<rect id="Approve-Fill" x="32" y="484" width="200" height="48" fill="#D9381E"/>
+<text x="132" y="516" font-family="Barlow Condensed" font-weight="700" font-size="20" letter-spacing="1.4" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">APPROVE</text>
+<rect id="Decline-Outline" x="248.5" y="484.5" width="199" height="47" fill="#FFFFFF" stroke="#334155" stroke-width="1"/>
+<text x="348" y="516" font-family="Barlow Condensed" font-weight="700" font-size="20" letter-spacing="1.4" fill="#0B0E11" text-anchor="middle" xml:space="preserve">DECLINE</text>
+</g>
+<text x="688" y="512" font-family="JetBrains Mono" font-weight="400" font-size="11" letter-spacing="0.8" fill="#64748B" text-anchor="end" xml:space="preserve">APPROVER / PLANT HEAD</text>
+</g>
+<g id="P5-Deck-Cover" transform="translate(832,916)">
+<rect id="Deck-Ground" x="0" y="0" width="720" height="405" fill="#0B0E11"/>
+<g id="Deck-Symbol">
+<rect x="48" y="32" width="28" height="28" fill="#D9381E" rx="2"/>
+<circle cx="51.5" cy="46" r="1.4" fill="#FFFFFF"/>
+<circle cx="72.5" cy="46" r="1.4" fill="#FFFFFF"/>
+<text x="62" y="53.28" font-family="Barlow Condensed" font-weight="800" font-size="21" letter-spacing="-0.21" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">S</text>
+</g>
+<text x="84" y="52" font-family="Barlow Condensed" font-weight="800" font-size="18" letter-spacing="1" fill="#FFFFFF" xml:space="preserve">STAMPED</text>
+<text id="Zone-Numeral-01" x="672" y="200" font-family="Barlow Condensed" font-weight="800" font-size="240" letter-spacing="0" fill="none" stroke="#FFFFFF" stroke-width="2" text-anchor="end" xml:space="preserve">01</text>
+<text x="672" y="224" font-family="JetBrains Mono" font-weight="400" font-size="11" letter-spacing="1.1" fill="#9AA4B2" text-anchor="end" xml:space="preserve">ZONE 01  /  ARCHITECTURE</text>
+<text id="Deck-Title-1" x="48" y="248" font-family="Barlow Condensed" font-weight="800" font-size="56" letter-spacing="-0.56" fill="#FFFFFF" xml:space="preserve">PLANT OPERATIONS</text>
+<text id="Deck-Title-2" x="48" y="308" font-family="Barlow Condensed" font-weight="800" font-size="56" letter-spacing="-0.56" fill="#FFFFFF" xml:space="preserve">ARCHITECTURE</text>
+<text id="Deck-Subtitle" x="48" y="340" font-family="Barlow" font-weight="400" font-size="15" letter-spacing="0" fill="#9AA4B2" xml:space="preserve">How Stamped tests a change before the line moves.</text>
+<g id="Floor-Line">
+<rect id="Floor-Line-Seg-1" x="0" y="365" width="44" height="20" fill="#F75440"/>
+<rect id="Floor-Line-Seg-2" x="44" y="365" width="180" height="20" fill="#FFFFFF"/>
+<rect id="Floor-Line-Seg-3" x="224" y="365" width="44" height="20" fill="#F75440"/>
+<rect id="Floor-Line-Seg-4" x="268" y="365" width="180" height="20" fill="#FFFFFF"/>
+<rect id="Floor-Line-Seg-5" x="448" y="365" width="44" height="20" fill="#F75440"/>
+<rect id="Floor-Line-Seg-6" x="492" y="365" width="180" height="20" fill="#FFFFFF"/>
+<rect id="Floor-Line-Seg-7" x="672" y="365" width="44" height="20" fill="#F75440"/>
+<rect id="Floor-Line-Seg-8" x="716" y="365" width="4" height="20" fill="#FFFFFF"/>
+</g>
+</g>
+<g id="P5-Description">
+<text x="832" y="1356" font-family="Barlow" font-weight="400" font-size="13" letter-spacing="0" fill="#334155" xml:space="preserve">Deck cover. Obsidian ground, an outlined zone numeral marks the chapter,</text>
+<text x="832" y="1376" font-family="Barlow" font-weight="400" font-size="13" letter-spacing="0" fill="#334155" xml:space="preserve">and a solid floor line closes the page.</text>
+</g>
+<g id="P6-Poster" transform="translate(1592,916)">
+<rect id="Poster-Ground" x="0" y="0" width="420" height="560" fill="#0B0E11"/>
+<rect id="Poster-Band" x="0" y="0" width="56" height="560" fill="#F75440"/>
+<text x="88" y="44" font-family="JetBrains Mono" font-weight="400" font-size="11" letter-spacing="1.1" fill="#9AA4B2" xml:space="preserve">ZONE 02  /  HEAT TREAT</text>
+<text id="Zone-Numeral-02" x="88" y="214" font-family="Barlow Condensed" font-weight="800" font-size="210" letter-spacing="-2.1" fill="#FFFFFF" xml:space="preserve">02</text>
+<text id="Poster-Line-1" x="88" y="290" font-family="Barlow Condensed" font-weight="800" font-size="54" letter-spacing="-0.54" fill="#FFFFFF" xml:space="preserve">YOUR TEAM</text>
+<text id="Poster-Line-2" x="88" y="352" font-family="Barlow Condensed" font-weight="800" font-size="54" letter-spacing="-0.54" fill="#FFFFFF" xml:space="preserve">APPROVES</text>
+<text id="Poster-Line-3" x="88" y="414" font-family="Barlow Condensed" font-weight="800" font-size="54" letter-spacing="-0.54" fill="#FFFFFF" xml:space="preserve">EACH CHANGE.</text>
+<g id="Nameplate">
+<rect id="Plate-Border" x="88.5" y="436.5" width="260" height="66" fill="none" stroke="#FFFFFF" stroke-width="1"/>
+<circle cx="102" cy="469.5" r="3" fill="#FFFFFF"/>
+<circle cx="335" cy="469.5" r="3" fill="#FFFFFF"/>
+<text x="118" y="458" font-family="JetBrains Mono" font-weight="400" font-size="10" letter-spacing="0" fill="#FFFFFF" xml:space="preserve">MODEL  STP / LIVE ACTIONS</text>
+<text x="118" y="474" font-family="JetBrains Mono" font-weight="400" font-size="10" letter-spacing="0" fill="#FFFFFF" xml:space="preserve">LINE  02</text>
+<text x="118" y="490" font-family="JetBrains Mono" font-weight="400" font-size="10" letter-spacing="0" fill="#FFFFFF" xml:space="preserve">RATED  HUMAN APPROVED</text>
+</g>
+<g id="Floor-Line">
+<rect id="Floor-Line-Seg-1" x="56" y="524" width="36" height="20" fill="#F75440"/>
+<rect id="Floor-Line-Seg-2" x="92" y="524" width="140" height="20" fill="#FFFFFF"/>
+<rect id="Floor-Line-Seg-3" x="232" y="524" width="36" height="20" fill="#F75440"/>
+<rect id="Floor-Line-Seg-4" x="268" y="524" width="140" height="20" fill="#FFFFFF"/>
+<rect id="Floor-Line-Seg-5" x="408" y="524" width="12" height="20" fill="#F75440"/>
+</g>
+</g>
+<g id="P7-Notes" transform="translate(2052,916)">
+<text x="0" y="16" font-family="JetBrains Mono" font-weight="500" font-size="11" letter-spacing="1.1" fill="#0B0E11" xml:space="preserve">WHY IT WORKS</text>
+<rect x="0" y="26" width="276" height="1" fill="#E5E7EB"/>
+<text x="0" y="56" font-family="JetBrains Mono" font-weight="500" font-size="12" letter-spacing="0" fill="#D9381E" xml:space="preserve">1</text>
+<text x="24" y="56" font-family="Barlow" font-weight="400" font-size="13" letter-spacing="0" fill="#334155" xml:space="preserve">Feels like heavy industry, not</text>
+<text x="24" y="76" font-family="Barlow" font-weight="400" font-size="13" letter-spacing="0" fill="#334155" xml:space="preserve">software: plant heads recognise</text>
+<text x="24" y="96" font-family="Barlow" font-weight="400" font-size="13" letter-spacing="0" fill="#334155" xml:space="preserve">their own floor.</text>
+<text x="0" y="136" font-family="JetBrains Mono" font-weight="500" font-size="12" letter-spacing="0" fill="#D9381E" xml:space="preserve">2</text>
+<text x="24" y="136" font-family="Barlow" font-weight="400" font-size="13" letter-spacing="0" fill="#334155" xml:space="preserve">Condensed type gives huge scale</text>
+<text x="24" y="156" font-family="Barlow" font-weight="400" font-size="13" letter-spacing="0" fill="#334155" xml:space="preserve">on posters and stands, and fits</text>
+<text x="24" y="176" font-family="Barlow" font-weight="400" font-size="13" letter-spacing="0" fill="#334155" xml:space="preserve">dense UI.</text>
+<text x="0" y="216" font-family="JetBrains Mono" font-weight="500" font-size="12" letter-spacing="0" fill="#D9381E" xml:space="preserve">3</text>
+<text x="24" y="216" font-family="Barlow" font-weight="400" font-size="13" letter-spacing="0" fill="#334155" xml:space="preserve">Zone numerals give every surface</text>
+<text x="24" y="236" font-family="Barlow" font-weight="400" font-size="13" letter-spacing="0" fill="#334155" xml:space="preserve">a structure: chapters, lines,</text>
+<text x="24" y="256" font-family="Barlow" font-weight="400" font-size="13" letter-spacing="0" fill="#334155" xml:space="preserve">sites.</text>
+<text x="0" y="316" font-family="JetBrains Mono" font-weight="500" font-size="11" letter-spacing="1.1" fill="#0B0E11" xml:space="preserve">WHERE IT COULD FAIL</text>
+<rect x="0" y="326" width="276" height="1" fill="#E5E7EB"/>
+<text x="0" y="356" font-family="JetBrains Mono" font-weight="500" font-size="12" letter-spacing="0" fill="#D9381E" xml:space="preserve">1</text>
+<text x="24" y="356" font-family="Barlow" font-weight="400" font-size="13" letter-spacing="0" fill="#334155" xml:space="preserve">Can tip into safety signage or</text>
+<text x="24" y="376" font-family="Barlow" font-weight="400" font-size="13" letter-spacing="0" fill="#334155" xml:space="preserve">gym-brand cliché if the orange</text>
+<text x="24" y="396" font-family="Barlow" font-weight="400" font-size="13" letter-spacing="0" fill="#334155" xml:space="preserve">gets louder.</text>
+<text x="0" y="436" font-family="JetBrains Mono" font-weight="500" font-size="12" letter-spacing="0" fill="#D9381E" xml:space="preserve">2</text>
+<text x="24" y="436" font-family="Barlow" font-weight="400" font-size="13" letter-spacing="0" fill="#334155" xml:space="preserve">Less refined for investor and</text>
+<text x="24" y="456" font-family="Barlow" font-weight="400" font-size="13" letter-spacing="0" fill="#334155" xml:space="preserve">board audiences.</text>
+</g>
+<g id="Footer">
+<rect id="Footer-Rule" x="72" y="1520" width="2256" height="1" fill="#E5E7EB"/>
+<text x="72" y="1554" font-family="JetBrains Mono" font-weight="400" font-size="11" letter-spacing="1.1" fill="#64748B" xml:space="preserve">STAMPED BRAND V3 / EDITABLE FIGMA BOARD</text>
+<text x="2328" y="1554" font-family="JetBrains Mono" font-weight="400" font-size="11" letter-spacing="1.1" fill="#64748B" text-anchor="end" xml:space="preserve">BOARD C OF 3</text>
+</g>
+</svg>

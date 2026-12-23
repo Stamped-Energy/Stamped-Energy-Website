@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-part="zones/lettering" data-kind="template" data-params="matrix size fill opacity text">
+<!-- Department name painted on the floor along the near edge. Fill is ink-680 for process zones, ink-500 for buffers and support. -->
+<text opacity="{{opacity}}" transform="matrix({{matrix}})" font-family="'Space Grotesk', sans-serif" font-weight="500" font-size="{{size}}" fill="{{fill}}">{{text}}</text>
+</svg>

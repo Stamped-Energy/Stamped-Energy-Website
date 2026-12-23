@@ -1,0 +1,834 @@
+{
+  "figure": "cooling-tower",
+  "viewBox": "0 0 760 560",
+  "ariaLabel": "An induced-draft counterflow cooling tower cell on a water basin. The front wall is cut away to show the fill pack, the hot-water distribution header with spray nozzles and the drift eliminators; louvres close the lower casing. A fan stack on the roof holds the fan, driven through a slotted coupling by a motor and right-angle gearbox on beams across the stack. A hot-water riser and a cold-water outlet run off to a pump skid, an access ladder and handrail serve the fan deck, and one accelerometer on the gearbox housing, cabled to a junction box on the handrail, is the only highlighted part.",
+  "sourceRepo": "Stamped-Energy/stamped-external",
+  "sourceCommit": "eafa12fd438481b01cb7466b58fa36fcee7a7011",
+  "assembledLight": "assembled-light.svg",
+  "assembledDark": "assembled-dark.svg",
+  "buildScript": "build.mjs",
+  "sectionsFile": "sections.json",
+  "partCount": 8,
+  "totalTopLevelElements": 91,
+  "unassignedCount": 0,
+  "reassemblyExactMatch": true,
+  "reassemblyNote": "Top-level groups interleave across sections for painter's order. Reassemble by sorting each section's <g> nodes by zOrder index.",
+  "sections": [
+    {
+      "name": "base",
+      "file": "parts/base.svg",
+      "groupCount": 3,
+      "groupIds": [
+        "base",
+        "base-2",
+        "base-3"
+      ],
+      "zOrderIndices": [
+        1,
+        12,
+        44
+      ],
+      "bytes": 14116
+    },
+    {
+      "name": "structure",
+      "file": "parts/structure.svg",
+      "groupCount": 21,
+      "groupIds": [
+        "structure",
+        "structure-2",
+        "structure-3",
+        "structure-4",
+        "structure-5",
+        "structure-6",
+        "structure-7",
+        "structure-8",
+        "structure-9",
+        "structure-10",
+        "structure-11",
+        "structure-12",
+        "structure-13",
+        "structure-14",
+        "structure-15",
+        "structure-16",
+        "structure-17",
+        "structure-18",
+        "structure-19",
+        "structure-20",
+        "structure-21"
+      ],
+      "zOrderIndices": [
+        2,
+        11,
+        14,
+        17,
+        19,
+        22,
+        24,
+        27,
+        29,
+        38,
+        40,
+        43,
+        45,
+        47,
+        50,
+        52,
+        54,
+        56,
+        58,
+        60,
+        63
+      ],
+      "bytes": 54773
+    },
+    {
+      "name": "process",
+      "file": "parts/process.svg",
+      "groupCount": 12,
+      "groupIds": [
+        "process",
+        "process-2",
+        "process-3",
+        "process-4",
+        "process-5",
+        "process-6",
+        "process-7",
+        "process-8",
+        "process-9",
+        "process-10",
+        "process-11",
+        "process-12"
+      ],
+      "zOrderIndices": [
+        3,
+        5,
+        7,
+        9,
+        16,
+        18,
+        21,
+        25,
+        30,
+        32,
+        34,
+        37
+      ],
+      "bytes": 58610
+    },
+    {
+      "name": "utilities",
+      "file": "parts/utilities.svg",
+      "groupCount": 14,
+      "groupIds": [
+        "utilities",
+        "utilities-2",
+        "utilities-3",
+        "utilities-4",
+        "utilities-5",
+        "utilities-6",
+        "utilities-7",
+        "utilities-8",
+        "utilities-9",
+        "utilities-10",
+        "utilities-11",
+        "utilities-12",
+        "utilities-13",
+        "utilities-14"
+      ],
+      "zOrderIndices": [
+        4,
+        6,
+        8,
+        10,
+        13,
+        15,
+        20,
+        33,
+        36,
+        39,
+        41,
+        46,
+        49,
+        51
+      ],
+      "bytes": 80700
+    },
+    {
+      "name": "access",
+      "file": "parts/access.svg",
+      "groupCount": 14,
+      "groupIds": [
+        "access",
+        "access-2",
+        "access-3",
+        "access-4",
+        "access-5",
+        "access-6",
+        "access-7",
+        "access-8",
+        "access-9",
+        "access-10",
+        "access-11",
+        "access-12",
+        "access-13",
+        "access-14"
+      ],
+      "zOrderIndices": [
+        23,
+        26,
+        28,
+        31,
+        35,
+        42,
+        48,
+        62,
+        76,
+        78,
+        82,
+        85,
+        87,
+        90
+      ],
+      "bytes": 101875
+    },
+    {
+      "name": "drive",
+      "file": "parts/drive.svg",
+      "groupCount": 13,
+      "groupIds": [
+        "drive",
+        "drive-2",
+        "drive-3",
+        "drive-4",
+        "drive-5",
+        "drive-6",
+        "drive-7",
+        "drive-8",
+        "drive-9",
+        "drive-10",
+        "drive-11",
+        "drive-12",
+        "drive-13"
+      ],
+      "zOrderIndices": [
+        53,
+        55,
+        57,
+        59,
+        61,
+        64,
+        66,
+        68,
+        70,
+        72,
+        74,
+        77,
+        80
+      ],
+      "bytes": 79255
+    },
+    {
+      "name": "sensor",
+      "file": "parts/sensor.svg",
+      "groupCount": 11,
+      "groupIds": [
+        "sensor",
+        "sensor-2",
+        "sensor-3",
+        "sensor-4",
+        "sensor-5",
+        "sensor-6",
+        "sensor-7",
+        "sensor-8",
+        "sensor-9",
+        "sensor-10",
+        "sensor-11"
+      ],
+      "zOrderIndices": [
+        65,
+        67,
+        69,
+        71,
+        73,
+        75,
+        79,
+        84,
+        86,
+        89,
+        91
+      ],
+      "bytes": 53649
+    },
+    {
+      "name": "controls",
+      "file": "parts/controls.svg",
+      "groupCount": 3,
+      "groupIds": [
+        "controls",
+        "controls-2",
+        "controls-3"
+      ],
+      "zOrderIndices": [
+        81,
+        83,
+        88
+      ],
+      "bytes": 11331
+    }
+  ],
+  "zOrder": [
+    {
+      "index": 0,
+      "tag": "defs",
+      "id": null,
+      "section": "_defs"
+    },
+    {
+      "index": 1,
+      "tag": "g",
+      "id": "base",
+      "section": "base"
+    },
+    {
+      "index": 2,
+      "tag": "g",
+      "id": "structure",
+      "section": "structure"
+    },
+    {
+      "index": 3,
+      "tag": "g",
+      "id": "process",
+      "section": "process"
+    },
+    {
+      "index": 4,
+      "tag": "g",
+      "id": "utilities",
+      "section": "utilities"
+    },
+    {
+      "index": 5,
+      "tag": "g",
+      "id": "process-2",
+      "section": "process"
+    },
+    {
+      "index": 6,
+      "tag": "g",
+      "id": "utilities-2",
+      "section": "utilities"
+    },
+    {
+      "index": 7,
+      "tag": "g",
+      "id": "process-3",
+      "section": "process"
+    },
+    {
+      "index": 8,
+      "tag": "g",
+      "id": "utilities-3",
+      "section": "utilities"
+    },
+    {
+      "index": 9,
+      "tag": "g",
+      "id": "process-4",
+      "section": "process"
+    },
+    {
+      "index": 10,
+      "tag": "g",
+      "id": "utilities-4",
+      "section": "utilities"
+    },
+    {
+      "index": 11,
+      "tag": "g",
+      "id": "structure-2",
+      "section": "structure"
+    },
+    {
+      "index": 12,
+      "tag": "g",
+      "id": "base-2",
+      "section": "base"
+    },
+    {
+      "index": 13,
+      "tag": "g",
+      "id": "utilities-5",
+      "section": "utilities"
+    },
+    {
+      "index": 14,
+      "tag": "g",
+      "id": "structure-3",
+      "section": "structure"
+    },
+    {
+      "index": 15,
+      "tag": "g",
+      "id": "utilities-6",
+      "section": "utilities"
+    },
+    {
+      "index": 16,
+      "tag": "g",
+      "id": "process-5",
+      "section": "process"
+    },
+    {
+      "index": 17,
+      "tag": "g",
+      "id": "structure-4",
+      "section": "structure"
+    },
+    {
+      "index": 18,
+      "tag": "g",
+      "id": "process-6",
+      "section": "process"
+    },
+    {
+      "index": 19,
+      "tag": "g",
+      "id": "structure-5",
+      "section": "structure"
+    },
+    {
+      "index": 20,
+      "tag": "g",
+      "id": "utilities-7",
+      "section": "utilities"
+    },
+    {
+      "index": 21,
+      "tag": "g",
+      "id": "process-7",
+      "section": "process"
+    },
+    {
+      "index": 22,
+      "tag": "g",
+      "id": "structure-6",
+      "section": "structure"
+    },
+    {
+      "index": 23,
+      "tag": "g",
+      "id": "access",
+      "section": "access"
+    },
+    {
+      "index": 24,
+      "tag": "g",
+      "id": "structure-7",
+      "section": "structure"
+    },
+    {
+      "index": 25,
+      "tag": "g",
+      "id": "process-8",
+      "section": "process"
+    },
+    {
+      "index": 26,
+      "tag": "g",
+      "id": "access-2",
+      "section": "access"
+    },
+    {
+      "index": 27,
+      "tag": "g",
+      "id": "structure-8",
+      "section": "structure"
+    },
+    {
+      "index": 28,
+      "tag": "g",
+      "id": "access-3",
+      "section": "access"
+    },
+    {
+      "index": 29,
+      "tag": "g",
+      "id": "structure-9",
+      "section": "structure"
+    },
+    {
+      "index": 30,
+      "tag": "g",
+      "id": "process-9",
+      "section": "process"
+    },
+    {
+      "index": 31,
+      "tag": "g",
+      "id": "access-4",
+      "section": "access"
+    },
+    {
+      "index": 32,
+      "tag": "g",
+      "id": "process-10",
+      "section": "process"
+    },
+    {
+      "index": 33,
+      "tag": "g",
+      "id": "utilities-8",
+      "section": "utilities"
+    },
+    {
+      "index": 34,
+      "tag": "g",
+      "id": "process-11",
+      "section": "process"
+    },
+    {
+      "index": 35,
+      "tag": "g",
+      "id": "access-5",
+      "section": "access"
+    },
+    {
+      "index": 36,
+      "tag": "g",
+      "id": "utilities-9",
+      "section": "utilities"
+    },
+    {
+      "index": 37,
+      "tag": "g",
+      "id": "process-12",
+      "section": "process"
+    },
+    {
+      "index": 38,
+      "tag": "g",
+      "id": "structure-10",
+      "section": "structure"
+    },
+    {
+      "index": 39,
+      "tag": "g",
+      "id": "utilities-10",
+      "section": "utilities"
+    },
+    {
+      "index": 40,
+      "tag": "g",
+      "id": "structure-11",
+      "section": "structure"
+    },
+    {
+      "index": 41,
+      "tag": "g",
+      "id": "utilities-11",
+      "section": "utilities"
+    },
+    {
+      "index": 42,
+      "tag": "g",
+      "id": "access-6",
+      "section": "access"
+    },
+    {
+      "index": 43,
+      "tag": "g",
+      "id": "structure-12",
+      "section": "structure"
+    },
+    {
+      "index": 44,
+      "tag": "g",
+      "id": "base-3",
+      "section": "base"
+    },
+    {
+      "index": 45,
+      "tag": "g",
+      "id": "structure-13",
+      "section": "structure"
+    },
+    {
+      "index": 46,
+      "tag": "g",
+      "id": "utilities-12",
+      "section": "utilities"
+    },
+    {
+      "index": 47,
+      "tag": "g",
+      "id": "structure-14",
+      "section": "structure"
+    },
+    {
+      "index": 48,
+      "tag": "g",
+      "id": "access-7",
+      "section": "access"
+    },
+    {
+      "index": 49,
+      "tag": "g",
+      "id": "utilities-13",
+      "section": "utilities"
+    },
+    {
+      "index": 50,
+      "tag": "g",
+      "id": "structure-15",
+      "section": "structure"
+    },
+    {
+      "index": 51,
+      "tag": "g",
+      "id": "utilities-14",
+      "section": "utilities"
+    },
+    {
+      "index": 52,
+      "tag": "g",
+      "id": "structure-16",
+      "section": "structure"
+    },
+    {
+      "index": 53,
+      "tag": "g",
+      "id": "drive",
+      "section": "drive"
+    },
+    {
+      "index": 54,
+      "tag": "g",
+      "id": "structure-17",
+      "section": "structure"
+    },
+    {
+      "index": 55,
+      "tag": "g",
+      "id": "drive-2",
+      "section": "drive"
+    },
+    {
+      "index": 56,
+      "tag": "g",
+      "id": "structure-18",
+      "section": "structure"
+    },
+    {
+      "index": 57,
+      "tag": "g",
+      "id": "drive-3",
+      "section": "drive"
+    },
+    {
+      "index": 58,
+      "tag": "g",
+      "id": "structure-19",
+      "section": "structure"
+    },
+    {
+      "index": 59,
+      "tag": "g",
+      "id": "drive-4",
+      "section": "drive"
+    },
+    {
+      "index": 60,
+      "tag": "g",
+      "id": "structure-20",
+      "section": "structure"
+    },
+    {
+      "index": 61,
+      "tag": "g",
+      "id": "drive-5",
+      "section": "drive"
+    },
+    {
+      "index": 62,
+      "tag": "g",
+      "id": "access-8",
+      "section": "access"
+    },
+    {
+      "index": 63,
+      "tag": "g",
+      "id": "structure-21",
+      "section": "structure"
+    },
+    {
+      "index": 64,
+      "tag": "g",
+      "id": "drive-6",
+      "section": "drive"
+    },
+    {
+      "index": 65,
+      "tag": "g",
+      "id": "sensor",
+      "section": "sensor"
+    },
+    {
+      "index": 66,
+      "tag": "g",
+      "id": "drive-7",
+      "section": "drive"
+    },
+    {
+      "index": 67,
+      "tag": "g",
+      "id": "sensor-2",
+      "section": "sensor"
+    },
+    {
+      "index": 68,
+      "tag": "g",
+      "id": "drive-8",
+      "section": "drive"
+    },
+    {
+      "index": 69,
+      "tag": "g",
+      "id": "sensor-3",
+      "section": "sensor"
+    },
+    {
+      "index": 70,
+      "tag": "g",
+      "id": "drive-9",
+      "section": "drive"
+    },
+    {
+      "index": 71,
+      "tag": "g",
+      "id": "sensor-4",
+      "section": "sensor"
+    },
+    {
+      "index": 72,
+      "tag": "g",
+      "id": "drive-10",
+      "section": "drive"
+    },
+    {
+      "index": 73,
+      "tag": "g",
+      "id": "sensor-5",
+      "section": "sensor"
+    },
+    {
+      "index": 74,
+      "tag": "g",
+      "id": "drive-11",
+      "section": "drive"
+    },
+    {
+      "index": 75,
+      "tag": "g",
+      "id": "sensor-6",
+      "section": "sensor"
+    },
+    {
+      "index": 76,
+      "tag": "g",
+      "id": "access-9",
+      "section": "access"
+    },
+    {
+      "index": 77,
+      "tag": "g",
+      "id": "drive-12",
+      "section": "drive"
+    },
+    {
+      "index": 78,
+      "tag": "g",
+      "id": "access-10",
+      "section": "access"
+    },
+    {
+      "index": 79,
+      "tag": "g",
+      "id": "sensor-7",
+      "section": "sensor"
+    },
+    {
+      "index": 80,
+      "tag": "g",
+      "id": "drive-13",
+      "section": "drive"
+    },
+    {
+      "index": 81,
+      "tag": "g",
+      "id": "controls",
+      "section": "controls"
+    },
+    {
+      "index": 82,
+      "tag": "g",
+      "id": "access-11",
+      "section": "access"
+    },
+    {
+      "index": 83,
+      "tag": "g",
+      "id": "controls-2",
+      "section": "controls"
+    },
+    {
+      "index": 84,
+      "tag": "g",
+      "id": "sensor-8",
+      "section": "sensor"
+    },
+    {
+      "index": 85,
+      "tag": "g",
+      "id": "access-12",
+      "section": "access"
+    },
+    {
+      "index": 86,
+      "tag": "g",
+      "id": "sensor-9",
+      "section": "sensor"
+    },
+    {
+      "index": 87,
+      "tag": "g",
+      "id": "access-13",
+      "section": "access"
+    },
+    {
+      "index": 88,
+      "tag": "g",
+      "id": "controls-3",
+      "section": "controls"
+    },
+    {
+      "index": 89,
+      "tag": "g",
+      "id": "sensor-10",
+      "section": "sensor"
+    },
+    {
+      "index": 90,
+      "tag": "g",
+      "id": "access-14",
+      "section": "access"
+    },
+    {
+      "index": 91,
+      "tag": "g",
+      "id": "sensor-11",
+      "section": "sensor"
+    }
+  ]
+}
