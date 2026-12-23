@@ -50,7 +50,7 @@ const variantClasses: Record<ButtonVariant, string> = {
 };
 
 const baseClasses =
-  "inline-flex h-11 items-center justify-center rounded-md px-5 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface sm:h-12 sm:px-6";
+  "inline-flex h-11 items-center justify-center rounded-full px-6 font-display text-[0.875rem] font-medium tracking-[-0.005em] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface sm:h-12 sm:px-7";
 
 function isLinkProps(props: ButtonProps): props is ButtonAsLink {
   return "href" in props && Boolean(props.href);

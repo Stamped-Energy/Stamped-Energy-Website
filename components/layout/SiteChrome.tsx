@@ -2,8 +2,8 @@
 
 import { usePathname } from "next/navigation";
 
-import { Footer } from "@/components/layout/Footer";
-import { Navbar } from "@/components/layout/Navbar";
+import { EditorialFooter } from "@/components/v2/layout/EditorialFooter";
+import { EditorialNavbar } from "@/components/v2/layout/EditorialNavbar";
 import { RouteMotionSync } from "@/components/motion/RouteMotionSync";
 
 type SiteChromeProps = {
@@ -21,9 +21,9 @@ export function SiteChrome({ children }: SiteChromeProps) {
   return (
     <>
       <RouteMotionSync />
-      <Navbar />
+      <EditorialNavbar />
       <main className="min-w-0 overflow-x-clip">{children}</main>
-      <Footer />
+      <EditorialFooter />
     </>
   );
 }

@@ -1,9 +1,7 @@
 import type { ReactNode } from "react";
 
 import { SolutionMediaSlot } from "@/components/solutions/SolutionMediaSlot";
-import { Container } from "@/components/ui/Container";
-import { Reveal } from "@/components/ui/Reveal";
-import { SectionBadge } from "@/components/ui/SectionBadge";
+import { ScrollDriftCard } from "@/components/v2/shared/ScrollMotion";
 import { cn } from "@/lib/utils";
 
 type StepsVisualSectionProps = {
@@ -16,39 +14,40 @@ type StepsVisualSectionProps = {
   className?: string;
 };
 
-/** Text with numbered steps on the left, an animation on the right (text first on phones). */
-export function StepsVisualSection({ id, badge, heading, paragraph, steps, visual, className }: StepsVisualSectionProps) {
+/** Sequential steps on the left, live visual plate on the right. */
+export function StepsVisualSection({ id, heading, paragraph, steps, visual, className }: StepsVisualSectionProps) {
   return (
-    <section id={id} className={cn("border-b border-outline-variant/30 bg-surface-low section-y", className)}>
-      <Container>
-        <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-14">
-          <Reveal className="min-w-0">
-            <SectionBadge label={badge} />
-            <h2 className="mt-5 max-w-xl font-display text-2xl font-bold tracking-tight text-on-surface md:text-3xl">
+    <section id={id} data-nav-theme="light" className={cn("bg-[#F6F6F7] py-24 md:py-32", className)}>
+      <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
+        <div className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
+          <div className="min-w-0">
+            <h2 className="max-w-xl text-balance font-display text-[clamp(1.9rem,3.3vw,2.85rem)] font-medium leading-[1.06] tracking-[-0.028em] text-on-surface">
               {heading}
             </h2>
-            <p className="mt-4 max-w-xl text-[15px] leading-7 text-on-surface-variant md:text-base md:leading-8">
+            <p className="mt-5 max-w-xl text-[0.98rem] leading-8 text-on-surface-variant">
               {paragraph}
             </p>
-            <ol className="mt-8 space-y-5">
+            <ol className="mt-10 space-y-5">
               {steps.map((step, i) => (
-                <li key={step.title} className="flex gap-4">
-                  <span className="font-mono text-sm font-semibold text-primary">{String(i + 1).padStart(2, "0")}</span>
+                <li key={step.title} className="flex gap-4 rounded-2xl bg-white p-5 shadow-[0_1px_2px_rgba(11,14,17,0.03)]">
+                  <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#FFF2F0] font-mono text-[0.64rem] font-semibold text-primary">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
                   <div className="min-w-0">
-                    <p className="font-display text-base font-bold text-on-surface">{step.title}</p>
-                    <p className="mt-1 text-sm leading-6 text-on-surface-variant md:text-[15px] md:leading-7">
+                    <p className="font-display text-[1.06rem] font-medium tracking-[-0.015em] text-on-surface">{step.title}</p>
+                    <p className="mt-1 text-[0.92rem] leading-6 text-on-surface-variant">
                       {step.text}
                     </p>
                   </div>
                 </li>
               ))}
             </ol>
-          </Reveal>
-          <div className="min-w-0">
-            <SolutionMediaSlot label={heading}>{visual}</SolutionMediaSlot>
           </div>
+          <ScrollDriftCard yFrom={22} yTo={0} className="min-w-0 overflow-hidden rounded-3xl bg-white p-3 shadow-[0_12px_40px_rgba(11,14,17,0.06)]">
+            <SolutionMediaSlot label={heading}>{visual}</SolutionMediaSlot>
+          </ScrollDriftCard>
         </div>
-      </Container>
+      </div>
     </section>
   );
 }

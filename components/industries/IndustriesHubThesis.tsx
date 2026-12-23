@@ -1,25 +1,22 @@
-import { Container } from "@/components/ui/Container";
-import { SectionBadge } from "@/components/ui/SectionBadge";
+import { ScrollRuleDraw } from "@/components/v2/shared/ScrollMotion";
 import { industriesContent } from "@/lib/content";
 
 export function IndustriesHubThesis() {
   const { thesis } = industriesContent.hub;
 
   return (
-    <section className="bg-surface section-y">
-      <Container>
-        <div className="grid gap-6 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-5">
-            <SectionBadge label={thesis.eyebrow} />
-            <h2 className="mt-5 max-w-xl font-display text-2xl font-bold tracking-tight text-balance text-on-surface md:text-3xl lg:text-[2.25rem] lg:leading-[1.15]">
-              {thesis.title}
-            </h2>
-          </div>
-          <p className="max-w-2xl text-sm leading-7 text-on-surface-variant md:text-base md:leading-8 lg:col-span-7 lg:pt-12">
+    <section data-nav-theme="light" className="bg-white py-24 md:py-32">
+      <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-end lg:gap-16">
+          <h2 className="max-w-xl text-balance font-display text-[clamp(2rem,3.6vw,3.15rem)] font-medium leading-[1.06] tracking-[-0.03em] text-on-surface">
+            {thesis.title}
+          </h2>
+          <p className="max-w-2xl text-[1.02rem] leading-8 text-on-surface-variant lg:justify-self-end">
             {thesis.body}
           </p>
         </div>
-      </Container>
+        <ScrollRuleDraw className="mt-14" />
+      </div>
     </section>
   );
 }

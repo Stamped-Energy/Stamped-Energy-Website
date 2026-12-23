@@ -52,12 +52,12 @@ export function BlogMarkdown({ content, className }: BlogMarkdownProps) {
             </a>
           ),
           blockquote: ({ children }) => (
-            <blockquote className="mt-6 border-l-4 border-primary/40 pl-4 italic text-on-surface-variant">
+            <blockquote className="mt-6 border-y border-outline-variant py-4 text-on-surface-variant">
               {children}
             </blockquote>
           ),
           table: ({ children }) => (
-            <div className="mt-6 overflow-x-auto rounded-xl border border-outline-variant/50">
+            <div className="mt-6 overflow-x-auto rounded-2xl border border-outline-variant">
               <table className="min-w-full text-sm">{children}</table>
             </div>
           ),

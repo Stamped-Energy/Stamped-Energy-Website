@@ -110,7 +110,7 @@ export const cementPage: VerticalPageContent = {
         area: "Process",
         title: "Kiln, for the process engineer",
         description:
-          "Back-end oxygen has run above its usual band for [N] hours, which on this line usually means false air at the inlet seal, so a seal check and a small draught correction are ready for review.",
+          "Back-end oxygen has run above its usual band for several hours, which on this line usually means false air at the inlet seal, so a seal check and a small draught correction are ready for review.",
         impactRange: "Example",
       },
       {
@@ -118,7 +118,7 @@ export const cementPage: VerticalPageContent = {
         area: "Quality",
         title: "Kiln, for the shift in-charge",
         description:
-          "Kiln conditions over the last [N] hours look like the run before last week's high free-lime results, so an extra clinker sample this shift would show early whether the burning zone needs attention.",
+          "Recent kiln conditions look like the run before last week's high free-lime results, so an extra clinker sample this shift would show early whether the burning zone needs attention.",
         impactRange: "Example",
       },
       {
@@ -134,7 +134,7 @@ export const cementPage: VerticalPageContent = {
         area: "Planning",
         title: "Planning, for the planner",
         description:
-          "Kiln 1 is expected to be down for about [N] hours, and the proposed mill and dispatch plan keeps today's trucks on time using clinker already in the silo.",
+          "Kiln 1 is scheduled down for a planned stop, and the proposed mill and dispatch plan keeps today's trucks on time using clinker already in the silo.",
         impactRange: "Example",
       },
       {
@@ -142,7 +142,7 @@ export const cementPage: VerticalPageContent = {
         area: "Maintenance",
         title: "Kiln, for the maintenance lead",
         description:
-          "Shell temperature in zone 3 has crept up by about [N]°C over the past few days, which is worth checking against the last refractory survey before it becomes a hot spot.",
+          "Shell temperature in zone 3 has crept up over the past few days, which is worth checking against the last refractory survey before it becomes a hot spot.",
         impactRange: "Example",
       },
       {

@@ -59,7 +59,7 @@ const areas: SolutionArea[] = [
     homeSummary:
       "Better settings, control rules and restart routines for each line, tried on a model first and applied inside limits set beforehand.",
     intro:
-      "Stamped learns how each machine in your process behaves from the data you already log and tries the next setting on a model before the line sees it. Once a change has proved itself, Stamped applies it on its own, inside limits set beforehand.",
+      "Stamped learns how each machine in your process behaves from the data you already log and tries the next setting on a model before the line sees it. Your team approves each change, and the ones that prove themselves keep running inside your limits.",
     method: {
       heading: "How a change reaches your line",
       paragraph:
@@ -76,7 +76,7 @@ const areas: SolutionArea[] = [
         },
         {
           title: "Keep on",
-          text: "Once it has proved itself, Stamped applies it from then on, and it becomes part of how that line runs.",
+          text: "Your team approves each change, and the ones that prove themselves keep running inside your limits.",
         },
       ],
     },
@@ -119,7 +119,7 @@ const areas: SolutionArea[] = [
       },
       {
         id: "decides",
-        question: "Does Stamped change settings on the line by itself?",
+        question: "How are setting changes approved on the line?",
         answer:
           "Yes, once your engineer has approved that kind of change, and only inside limits set beforehand. Your plant head sets the limits, every change is logged, and loads that must stay on stay with you.",
       },
@@ -146,7 +146,7 @@ const areas: SolutionArea[] = [
     method: {
       heading: "How Stamped catches it early",
       paragraph:
-        "Every lot carries its own process record, gathered from the machines and registers it passed through. Models trained on your past rejections score each batch as it moves, and where there is a written limit, the check is a plain yes or no.",
+        "Every lot carries its own process record, gathered from the machines and registers it passed through. Models trained on your past scrap score each batch as it moves, and where there is a written limit, the check is a plain yes or no.",
       steps: [
         { title: "Link", text: "Process data is joined to each lot and batch as it moves through the plant." },
         { title: "Watch", text: "Each batch is compared with the runs that passed, where the data is connected." },
@@ -184,21 +184,21 @@ const areas: SolutionArea[] = [
     faq: [
       {
         id: "how",
-        question: "How does Stamped help reduce rejections?",
+        question: "How does Stamped help reduce scrap?",
         answer:
-          "Stamped links process data to each lot and batch and learns which conditions came before past rejections. Where live data is connected, it watches each batch as it moves and warns the right person while there is still time to act, so the batch is saved instead of sorted afterwards.",
+          "Stamped links process data to each lot and batch and learns which conditions came before past scrap. Where live data is connected, it watches each batch as it moves and warns the right person while there is still time to act, so the batch is saved instead of sorted afterwards.",
       },
       {
         id: "alerts",
         question: "What kind of warnings does the team get?",
         answer:
-          "For example, a batch drifting toward the conditions seen before past rejections, or a sensor that has stopped moving. Where a check is against a written limit, the card gives a clear yes or no, and where it is a prediction, the card shows how confident the model is.",
+          "For example, a batch drifting toward the conditions seen before past scrap, or a sensor that has stopped moving. Where a check is against a written limit, the card gives a clear yes or no, and where it is a prediction, the card shows how confident the model is.",
       },
       {
         id: "correct",
-        question: "Can Stamped correct a batch on its own?",
+        question: "How does Stamped apply a correction during a batch?",
         answer:
-          "Where a process setting is the cause, yes, inside limits set beforehand. Holding and releasing lots stays with your quality team.",
+          "Your team approves each change, and the ones that prove themselves keep running inside your limits. Holding and releasing lots stays with your quality team.",
       },
       {
         id: "audit",
@@ -335,12 +335,12 @@ export const solutionsContent = {
     eyebrow: "Energy and load",
     heading: "Energy follows every operating decision.",
     intro:
-      "A reheat or an hour of a furnace sitting hot and empty uses energy that never ends up in a good part. Because most of the saving comes from running the plant better, Stamped counts energy inside every action described above and measures it against your own baseline, with tariff windows and demand peaks treated as one input among many. On the utilities side it looks at compressors, air, steam and cooling, and moves load away from demand peaks where the plan allows. Less energy in every good part is also the most practical step toward decarbonisation, and for plants electrifying process heat, Stamped counts electricity per good part the same way.",
+      "Every hour a furnace sits hot and empty burns energy that never reaches a good part. Stamped tracks energy inside process, quality and planning decisions against your own baseline, shifting utility loads away from demand peaks when the schedule allows.",
     examples: [
       {
         id: "idle-furnace",
         role: "For the shift lead",
-        copy: "Furnace 2 has been idle and hot for [N] hours with no load due before the shift change, so it can be set back now.",
+        copy: "Furnace 2 has been sitting idle and hot with no load due before the shift change, so it can be set back now.",
       },
       {
         id: "stagger",

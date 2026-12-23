@@ -31,7 +31,7 @@ typography:
     fontWeight: 500
     letterSpacing: "-0.03em"
     lineHeight: 1.06
-    weightsLoaded: "300 400 500"
+    weightsLoaded: "300 400 500 600"
     minSizePx: 28
   body:
     fontFamily: "DM Sans, ui-sans-serif, system-ui, sans-serif"
@@ -61,6 +61,7 @@ spacing:
 
 **Locked:** 22 Dec 2026 (Vinayak Raizada)  
 **Handoff:** [`docs/design/v2-handoff/`](docs/design/v2-handoff/) — spec, Forgis motion study, SVG motifs, motion prototype, preview boards  
+**Inspiration & reference ledger:** [`docs/design/INSPIRATION.md`](docs/design/INSPIRATION.md)  
 **Figma:** [01 Stamped Brand — Foundations](https://www.figma.com/design/aJM33Oss85AWqtaUQ27hvB/01-Stamped-Brand---Foundations?node-id=12-3) (Page 2, v2 section Y=14200)
 
 ## Sources of truth
@@ -82,7 +83,7 @@ spacing:
 
 **Visual vocabulary (one job each):**
 
-1. Full-bleed dark ambient plant **video hero** (directional scrim, floating nav, monumental Hanken Light 300 headline). **No circular arcs** in hero.
+1. Full-bleed dark ambient plant **video hero** (directional scrim, retracting frosted capsule nav, Hanken Grotesk Medium 500 headline). **No circular arcs** in hero.
 2. **Vernier** datum rulers and calibration grids on white chapters (`v2-03-vernier-datum-ruler.svg`).
 3. **Signal-path** orthogonal routing with square orange nodes (`v2-04-signal-path-world-model.svg`) — stroke-dashoffset draws.
 4. **30° isometric anatomy** pure-vector plates (`stamped-external` `design/machine-anatomy/`); web highlight stroke ~1.4px on `#F75440`.
@@ -139,7 +140,7 @@ Loaded in `app/layout.tsx`; wired in `app/globals.css`.
 
 | Role | Family | CSS | Weights | Use |
 |------|--------|-----|---------|-----|
-| Display | **Hanken Grotesk** | `--font-hanken-grotesk` → `--font-display` | 300, 400, 500 | H1–H4, wordmark, display ≥28px |
+| Display | **Hanken Grotesk** | `--font-hanken-grotesk` → `--font-display` | 300, 400, 500, 600 | H1–H4, wordmark (`600`), display ≥28px |
 | Body / UI | **DM Sans** | `--font-dm-sans` → `--font-sans` | 400, 500 | Body, buttons, forms, UI ≤20px |
 | Plate / telemetry | **Azeret Mono** | `--font-azeret-mono` → `--font-mono` | 400, 500, 600 | Badges, LIVE chips, instrument data; `tabular-nums` |
 
@@ -151,7 +152,7 @@ Loaded in `app/layout.tsx`; wired in `app/globals.css`.
 
 ### Hierarchy (new editorial pages)
 
-- **Monumental display:** Hanken 300, 72–112px, tracking ~-0.038em, leading ~0.94.
+- **Monumental display:** Hanken 500 (Light 300 retired per Brand Book v1.1), 40–80px responsive hero scale, tracking ~-0.038em, leading ~1.01.
 - **Section display:** Hanken 400–500, tracking ~-0.03em, leading ~1.06.
 - **Body:** DM Sans 400, 1rem, max ~65–75ch.
 - **Plate labels:** Azeret Mono uppercase, ~0.68–0.75rem, tracking ~0.12em.
@@ -183,7 +184,7 @@ Flat / tonal. Depth from white vs `#F6F6F7` plates and 1px `#E5E7EB` borders —
 
 - **Buttons:** Primary coral + white text; secondary obsidian + white; outline transparent + 2px primary border. Focus: `ring-primary`.
 - **Section badge:** Mono uppercase label, thin bordered pill, primary ticks.
-- **Navbar:** Fixed; translucent over video hero; solid surface on scroll.
+- **Navbar:** Fixed frosted bar at top; retracts on scroll down past `96px` to a centered `48px×48px` frosted capsule showing only the rotating vector mark; expands on scroll up, hover, focus, or tap (`EditorialNavbar.tsx`).
 - **Rhythm:** `.section-y` and `.container-page` in `globals.css`.
 
 Component behaviour for the **current** v1 homepage/nav is unchanged until editorial layouts land; tokens above apply immediately to chrome colours and type.

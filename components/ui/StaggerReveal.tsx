@@ -3,13 +3,7 @@
 import { useRef, type ReactNode } from "react";
 
 import { useMotion } from "@/components/motion/MotionProvider";
-import {
-  easeOut,
-  revealDuration,
-  scrollTriggerDefaults,
-  staggerDelay,
-  staggerGap,
-} from "@/lib/motion/config";
+import { revealDuration, scrollTriggerDefaults, staggerDelay, staggerGap } from "@/lib/motion/config";
 import { gsap, useGSAP } from "@/lib/motion/gsap";
 import { cn } from "@/lib/utils";
 
@@ -23,6 +17,10 @@ type StaggerItemProps = {
   className?: string;
 };
 
+/**
+ * Spatial stagger reveal: animates y-displacement only so items remain
+ * legible on SSR, fast scrolling, and anchor navigation.
+ */
 export function StaggerReveal({ children, className }: StaggerRevealProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const { isReady, prefersReducedMotion } = useMotion();
@@ -43,19 +41,27 @@ export function StaggerReveal({ children, className }: StaggerRevealProps) {
         return;
       }
 
-      gsap.set(items, { autoAlpha: 0, y: 24 });
-      gsap.to(items, {
-        autoAlpha: 1,
-        y: 0,
-        duration: revealDuration,
-        ease: easeOut,
-        stagger: staggerGap,
-        delay: staggerDelay,
-        scrollTrigger: {
-          trigger: container,
-          ...scrollTriggerDefaults,
+      const tween = gsap.fromTo(
+        items,
+        { y: 18 },
+        {
+          y: 0,
+          duration: revealDuration,
+          ease: "expo.out",
+          stagger: staggerGap,
+          delay: staggerDelay,
+          clearProps: "transform",
+          scrollTrigger: {
+            trigger: container,
+            ...scrollTriggerDefaults,
+          },
         },
-      });
+      );
+
+      return () => {
+        tween.scrollTrigger?.kill();
+        tween.kill();
+      };
     },
     {
       scope: containerRef,

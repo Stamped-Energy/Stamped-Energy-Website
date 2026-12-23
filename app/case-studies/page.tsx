@@ -3,7 +3,8 @@ import { Suspense } from "react";
 
 import { BlogCatalog } from "@/components/blog/BlogCatalog";
 import { BlogFeatured } from "@/components/blog/BlogFeatured";
-import { BlogHero } from "@/components/blog/BlogHero";
+import { CaseStudiesArchitecturalBand } from "@/components/v2/case-studies/CaseStudiesArchitecturalBand";
+import { EditorialPageHero } from "@/components/v2/pages/EditorialPageHero";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { listPublishedPosts, listPublishedPostsForSitemap } from "@/lib/blog/posts";
 import { caseStudiesContent } from "@/lib/content/caseStudies";
@@ -52,13 +53,16 @@ export default async function CaseStudiesRoute() {
           ...(itemListSchema ? [itemListSchema] : []),
         ]}
       />
-      <BlogHero
-        eyebrow={caseStudiesContent.hero.eyebrow}
+      <EditorialPageHero
+        index={caseStudiesContent.hero.eyebrow}
         title={caseStudiesContent.hero.title}
         description={caseStudiesContent.hero.description}
-        heroImageSrc={caseStudiesContent.hero.heroImageSrc}
-        heroImageAlt={caseStudiesContent.hero.heroImageAlt}
+        imageSrc="/images/stock/substation-wide.jpg"
+        imageAlt="Wide view of an industrial electrical substation and switchgear yard"
+        cta={caseStudiesContent.hero.primaryCta}
+        secondaryCta={caseStudiesContent.hero.secondaryCta}
       />
+      <CaseStudiesArchitecturalBand />
       <BlogFeatured posts={featuredResult.data.posts} databaseError={databaseError} />
       <Suspense fallback={null}>
         <BlogCatalog

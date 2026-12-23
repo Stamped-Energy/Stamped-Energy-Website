@@ -5,6 +5,7 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useLayoutEffect,
   useMemo,
   useRef,
@@ -53,9 +54,7 @@ export function MotionProvider({ children }: MotionProviderProps) {
 
   const lockPageScroll = useCallback(() => {
     pageScrollLockDepth.current += 1;
-    if (pageScrollLockDepth.current !== 1) {
-      return;
-    }
+    if (pageScrollLockDepth.current !== 1) return;
 
     document.documentElement.dataset.pageScrollLocked = "true";
     document.documentElement.style.overflow = "hidden";
@@ -64,14 +63,10 @@ export function MotionProvider({ children }: MotionProviderProps) {
   }, []);
 
   const unlockPageScroll = useCallback(() => {
-    if (pageScrollLockDepth.current === 0) {
-      return;
-    }
+    if (pageScrollLockDepth.current === 0) return;
 
     pageScrollLockDepth.current -= 1;
-    if (pageScrollLockDepth.current !== 0) {
-      return;
-    }
+    if (pageScrollLockDepth.current !== 0) return;
 
     delete document.documentElement.dataset.pageScrollLocked;
     document.documentElement.style.overflow = "";
@@ -79,30 +74,36 @@ export function MotionProvider({ children }: MotionProviderProps) {
     lenisRef.current?.start();
   }, []);
 
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const onChange = (event: MediaQueryListEvent) => {
+      setPrefersReducedMotion(event.matches);
+    };
+    setPrefersReducedMotion(mq.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
   useLayoutEffect(() => {
     registerGsap();
     ScrollTrigger.config({ ignoreMobileResize: true });
+    ScrollTrigger.defaults({ scroller: window });
 
-    const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const isReducedMotion = reducedMotionQuery.matches;
+    const isReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     setPrefersReducedMotion(isReducedMotion);
-
-    if (isReducedMotion) {
-      document.documentElement.removeAttribute("data-motion-pending");
-    }
+    document.documentElement.removeAttribute("data-motion-pending");
 
     const enableLenis = !isReducedMotion && shouldUseLenis();
 
     if (!enableLenis) {
-      ScrollTrigger.defaults({ scroller: window });
       ScrollTrigger.refresh();
       setIsReady(true);
-
       return;
     }
 
+    // Standard Lenis + ScrollTrigger integration directly on window (no scrollerProxy).
     const lenis = new Lenis({
-      duration: 1.1,
+      duration: 1.05,
       smoothWheel: true,
       syncTouch: false,
     });
@@ -119,36 +120,19 @@ export function MotionProvider({ children }: MotionProviderProps) {
     gsap.ticker.add(onTicker);
     gsap.ticker.lagSmoothing(0);
 
-    ScrollTrigger.scrollerProxy(document.documentElement, {
-      scrollTop(value) {
-        if (typeof value === "number") {
-          lenis.scrollTo(value, { immediate: true });
-        }
-
-        return lenis.scroll;
-      },
-      getBoundingClientRect() {
-        return {
-          top: 0,
-          left: 0,
-          width: window.innerWidth,
-          height: window.innerHeight,
-        };
-      },
-    });
-
-    ScrollTrigger.defaults({ scroller: document.documentElement });
-
     const onRefresh = () => {
       lenis.resize();
     };
-
     ScrollTrigger.addEventListener("refresh", onRefresh);
+
+    const refreshAfterFonts = () => {
+      ScrollTrigger.refresh();
+    };
+    document.fonts?.ready?.then(refreshAfterFonts).catch(() => undefined);
 
     const onResize = () => {
       ScrollTrigger.refresh();
     };
-
     window.addEventListener("resize", onResize);
 
     ScrollTrigger.refresh();
@@ -161,18 +145,9 @@ export function MotionProvider({ children }: MotionProviderProps) {
       lenis.destroy();
       lenisRef.current = null;
       document.documentElement.classList.remove("lenis");
-      ScrollTrigger.defaults({ scroller: window });
       ScrollTrigger.clearScrollMemory();
     };
-  }, []);
-
-  useLayoutEffect(() => {
-    if (!isReady || prefersReducedMotion) {
-      return;
-    }
-
-    document.documentElement.removeAttribute("data-motion-pending");
-  }, [isReady, prefersReducedMotion]);
+  }, [prefersReducedMotion]);
 
   const value = useMemo(
     () => ({

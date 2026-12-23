@@ -16,7 +16,7 @@ export const automotivePage: VerticalPageContent = {
   slug: "automotive",
   hero: {
     eyebrow: "Auto components",
-    title: "Fewer rejections reach your OEM.",
+    title: "Less scrap reaches your OEM.",
     description:
       "We are starting with forging, heat-treatment and machining plants that supply OEMs, where a single rejection can cost far more than the part itself, and the same approach covers the die-casting and rubber-moulding lines in that supply chain.",
     primaryCta: SURVEY_CTA,
@@ -67,7 +67,7 @@ export const automotivePage: VerticalPageContent = {
         id: "forging",
         title: "Forging",
         description:
-          "In a forge shop the losses usually sit in billet temperature, restarts, die temperature and press pacing, so Stamped links each of them to the lots made under those conditions, flags the bins that look like past rejections while they are still in the plant, and tracks die life against the conditions each die has run under.",
+          "In a forge shop the losses usually sit in billet temperature, restarts, die temperature and press pacing, so Stamped links each of them to the lots made under those conditions, flags the bins that look like past scrap while they are still in the plant, and tracks die life against the conditions each die has run under.",
         imageSrc: "/industries/forging.jpg",
         imageAlt: "Forging press line",
       },
@@ -84,7 +84,7 @@ export const automotivePage: VerticalPageContent = {
         title: "Precision machining",
         description:
           "On a machining floor the questions are about tool life, first-off rejection and setups, and Stamped ranks the stops by the output and time they cost, compares each tool's life with its own history on the same part, and shows the setter and the maintenance lead which problem to fix first.",
-        imageSrc: "/blog/cnc-energy-decomposition.jpg",
+        imageSrc: "/images/stock/caliper-inspection.jpg",
         imageAlt: "CNC machining centre",
       },
       {
@@ -125,7 +125,7 @@ export const automotivePage: VerticalPageContent = {
         area: "Process",
         title: "Forging, for the shift lead",
         description:
-          "Keep the heater warm during short stops, starting from A shift, because last month's restarts sent [N] parts out of window.",
+          "Keep the heater warm during short stops, starting from A shift, because last month's restarts repeatedly sent parts out of window.",
         impactRange: "Example",
       },
       {
@@ -133,7 +133,7 @@ export const automotivePage: VerticalPageContent = {
         area: "Quality",
         title: "Heat treatment, for the heat-treatment lead",
         description:
-          "Basket B-07 reached ageing [N] minutes after quench, past its written limit, and its full record is attached for the audit file.",
+          "Basket B-07 reached ageing past its written time limit after quench, and its full record is attached for the audit file.",
         impactRange: "Example",
       },
       {
@@ -149,7 +149,7 @@ export const automotivePage: VerticalPageContent = {
         area: "Energy",
         title: "Heat treatment, for the shift lead",
         description:
-          "Furnace 3 reached temperature about [N] minutes before the next charge was ready on most days last week, so heat-up can start later without moving the load time.",
+          "Furnace 3 reached temperature well before the next charge was ready on most days last week, so heat-up can start later without moving the load time.",
         impactRange: "Example",
       },
       {
@@ -157,7 +157,7 @@ export const automotivePage: VerticalPageContent = {
         area: "Maintenance",
         title: "Machining, for the tool room",
         description:
-          "The current tool on VMC 3 is lasting about [N] parts fewer than the last few on the same part, so the insert and the coolant are worth checking before it shows up as first-off rejections.",
+          "The current tool on VMC 3 is wearing out sooner than the last few on the same part, so the insert and the coolant are worth checking before it shows up as first-off scrap.",
         impactRange: "Example",
       },
       {
@@ -181,7 +181,7 @@ export const automotivePage: VerticalPageContent = {
         area: "Planning",
         title: "Planning, for the planner",
         description:
-          "Press 3 will be down for about [N] hours, and the proposed re-plan keeps today's dispatches on time if it is confirmed before the shift change.",
+          "Press 3 is planned down this shift, and the proposed re-plan keeps today's dispatches on time if it is confirmed before the shift change.",
         impactRange: "Example",
       },
     ],
