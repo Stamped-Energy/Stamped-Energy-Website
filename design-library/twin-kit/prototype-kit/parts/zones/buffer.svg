@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-part="zones/buffer" data-kind="template" data-params="ring">
+<!-- Buffer or store zone outline (WIP, raw stores, dispatch lanes). -->
+<polygon points="{{ring}}" fill="none" stroke="#b5b6b6" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 3"/>
+</svg>

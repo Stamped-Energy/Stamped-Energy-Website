@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-part="coverage/missing-fill" data-kind="template" data-params="ring">
+<!-- Backing for a not-modelled area. -->
+<polygon points="{{ring}}" fill="#f6f6f6" stroke="none" stroke-width="0" stroke-linejoin="round" />
+</svg>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stamped, Living Digital Twin, line mockup</title>
+<style>
+  @font-face { font-family: 'DM Sans'; src: url('fonts/DMSans-Regular.ttf') format('truetype'); font-weight: 400; }
+  @font-face { font-family: 'DM Sans'; src: url('fonts/DMSans-Medium.ttf') format('truetype'); font-weight: 500; }
+  @font-face { font-family: 'DM Sans'; src: url('fonts/DMSans-SemiBold.ttf') format('truetype'); font-weight: 600; }
+  @font-face { font-family: 'Spline Sans Mono'; src: url('fonts/SplineSansMono-Regular.ttf') format('truetype'); font-weight: 400; }
+  @font-face { font-family: 'Spline Sans Mono'; src: url('fonts/SplineSansMono-Medium.ttf') format('truetype'); font-weight: 500; }
+  @font-face { font-family: 'Spline Sans Mono'; src: url('fonts/SplineSansMono-SemiBold.ttf') format('truetype'); font-weight: 600; }
+  html, body { margin: 0; background: #FAFAF9; }
+  #stage { width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script type="module">
+  import { renderTwin } from './src/renderer.js';
+  const q = new URLSearchParams(location.search);
+  const spec = await (await fetch(q.get('spec') ?? 'spec/line-a.json')).json();
+  // anon=1 replaces the client name with the line category (used for the shared contact sheet).
+  if (q.get('anon') === '1' && spec.line.category) spec.line.title = spec.line.category;
+  let view = q.get('view') ?? 'normal';
+  let override = {};
+  const stage = document.getElementById('stage');
+  const draw = () => { stage.innerHTML = renderTwin(spec, view, { override }); };
+  await document.fonts.load("400 34px 'DM Sans'");
+  await document.fonts.load("500 13px 'DM Sans'");
+  await document.fonts.load("400 12px 'Spline Sans Mono'");
+  draw();
+  // Click a machine to select it; click the floor to clear.
+  stage.addEventListener('click', (e) => {
+    const g = e.target.closest('.machine');
+    override = g ? { selected: g.dataset.machineId, dimOthers: true, callouts: [], states: {} } : {};
+    draw();
+  });
+  window.__ready = true;
+</script>
+</body>
+</html>

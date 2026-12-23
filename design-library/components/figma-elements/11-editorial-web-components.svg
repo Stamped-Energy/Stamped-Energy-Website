@@ -1,0 +1,399 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="3268" viewBox="0 0 1600 3268" id="Board-11-Editorial-Web-Components">
+<rect id="Board-11-Background" x="0" y="0" width="1600" height="3268" fill="#FFFFFF"/>
+<g id="Board-Header-11  /  COMPONENTS">
+<text id="Board-Index" x="72" y="64" font-family="IBM Plex Mono" font-weight="400" font-size="12" fill="#F75440" letter-spacing="1.2" xml:space="preserve">11  /  COMPONENTS</text>
+<text id="Board-Title" x="244" y="65" font-family="Inter Tight" font-weight="600" font-size="22" fill="#0B0E11" letter-spacing="-0.4">Editorial web components: the pieces between the hero and the footer</text>
+<text id="Board-Meta" x="1528" y="64" font-family="IBM Plex Mono" font-weight="400" font-size="11" fill="#64748B" letter-spacing="1.1" text-anchor="end">ASSET KIT</text>
+<line x1="72" y1="86" x2="1528" y2="86" stroke="#E5E7EB" stroke-width="1"/>
+</g>
+<g id="C01-Ticker-Bar">
+<text id="Label-C01" x="72" y="126" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#F75440" letter-spacing="1" xml:space="preserve">C01  /  TICKER</text>
+<g id="Ticker-On-White">
+<rect id="Ticker-On-White-Surface" x="72" y="142" width="1456" height="28" fill="#FFFFFF"/>
+<line x1="72" y1="142" x2="1528" y2="142" stroke="#E5E7EB" stroke-width="1"/>
+<line x1="72" y1="170" x2="1528" y2="170" stroke="#E5E7EB" stroke-width="1"/>
+<text x="92" y="159.5" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#64748B" letter-spacing="0.9">AI FOR PLANT OPERATIONS</text>
+<text x="254.9" y="159.5" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#F75440" letter-spacing="0.9">/</text>
+<text x="280.9" y="159.5" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#0B0E11" letter-spacing="0.9">NEW: THE PLANT TWIN</text>
+<text x="418.6" y="159.5" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#F75440" letter-spacing="0.9">/</text>
+<text x="444.6" y="159.5" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#64748B" letter-spacing="0.9">STAMPED.WORK</text>
+<text x="538.2" y="159.5" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#F75440" letter-spacing="0.9">/</text>
+<text x="564.2" y="159.5" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#64748B" letter-spacing="0.9">AI FOR PLANT OPERATIONS</text>
+<text x="727.1" y="159.5" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#F75440" letter-spacing="0.9">/</text>
+<text x="753.1" y="159.5" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#0B0E11" letter-spacing="0.9">NEW: THE PLANT TWIN</text>
+<text x="890.8000000000001" y="159.5" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#F75440" letter-spacing="0.9">/</text>
+<text x="916.8000000000001" y="159.5" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#64748B" letter-spacing="0.9">STAMPED.WORK</text>
+<text x="1010.4000000000001" y="159.5" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#F75440" letter-spacing="0.9">/</text>
+<text x="1036.4" y="159.5" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#64748B" letter-spacing="0.9">AI FOR PLANT OPERATIONS</text>
+<text x="1199.3000000000002" y="159.5" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#F75440" letter-spacing="0.9">/</text>
+<text x="1225.3000000000002" y="159.5" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#0B0E11" letter-spacing="0.9">NEW: THE PLANT TWIN</text>
+<text x="1363.0000000000002" y="159.5" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#F75440" letter-spacing="0.9">/</text>
+<text x="1389.0000000000002" y="159.5" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#64748B" letter-spacing="0.9">STAMPED.WORK</text>
+<text x="1482.6000000000001" y="159.5" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#F75440" letter-spacing="0.9">/</text>
+</g>
+<g id="Ticker-On-Obsidian">
+<rect id="Ticker-On-Obsidian-Surface" x="72" y="182" width="1456" height="28" fill="#0B0E11"/>
+<text x="92" y="199.5" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#8A94A3" letter-spacing="0.9">AI FOR PLANT OPERATIONS</text>
+<text x="254.9" y="199.5" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#F75440" letter-spacing="0.9">/</text>
+<text x="280.9" y="199.5" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#FFFFFF" letter-spacing="0.9">NEW: THE PLANT TWIN</text>
+<text x="418.6" y="199.5" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#F75440" letter-spacing="0.9">/</text>
+<text x="444.6" y="199.5" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#8A94A3" letter-spacing="0.9">STAMPED.WORK</text>
+<text x="538.2" y="199.5" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#F75440" letter-spacing="0.9">/</text>
+<text x="564.2" y="199.5" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#8A94A3" letter-spacing="0.9">AI FOR PLANT OPERATIONS</text>
+<text x="727.1" y="199.5" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#F75440" letter-spacing="0.9">/</text>
+<text x="753.1" y="199.5" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#FFFFFF" letter-spacing="0.9">NEW: THE PLANT TWIN</text>
+<text x="890.8000000000001" y="199.5" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#F75440" letter-spacing="0.9">/</text>
+<text x="916.8000000000001" y="199.5" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#8A94A3" letter-spacing="0.9">STAMPED.WORK</text>
+<text x="1010.4000000000001" y="199.5" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#F75440" letter-spacing="0.9">/</text>
+<text x="1036.4" y="199.5" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#8A94A3" letter-spacing="0.9">AI FOR PLANT OPERATIONS</text>
+<text x="1199.3000000000002" y="199.5" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#F75440" letter-spacing="0.9">/</text>
+<text x="1225.3000000000002" y="199.5" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#FFFFFF" letter-spacing="0.9">NEW: THE PLANT TWIN</text>
+<text x="1363.0000000000002" y="199.5" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#F75440" letter-spacing="0.9">/</text>
+<text x="1389.0000000000002" y="199.5" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#8A94A3" letter-spacing="0.9">STAMPED.WORK</text>
+<text x="1482.6000000000001" y="199.5" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#F75440" letter-spacing="0.9">/</text>
+</g>
+<text x="72" y="232" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#64748B" letter-spacing="0.9" xml:space="preserve">LIGHT  /  28 PX</text>
+<text x="1528" y="232" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#64748B" letter-spacing="0.9" text-anchor="end" xml:space="preserve">OBSIDIAN  /  28 PX</text>
+</g>
+<g id="C02-Section-Index-System">
+<text id="Label-C02" x="72" y="282" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#F75440" letter-spacing="1" xml:space="preserve">C02  /  SECTION INDEX STAMP SYSTEM</text>
+<g id="Stamp-First">
+<rect x="72" y="312" width="70" height="24" fill="none" stroke="#0B0E11" stroke-width="1"/>
+<text x="107" y="328" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#0B0E11" letter-spacing="1" text-anchor="middle" xml:space="preserve">01  /  09</text>
+</g>
+<g id="Stamp-Mid">
+<rect x="158" y="312" width="70" height="24" fill="none" stroke="#0B0E11" stroke-width="1"/>
+<text x="193" y="328" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#0B0E11" letter-spacing="1" text-anchor="middle" xml:space="preserve">04  /  09</text>
+</g>
+<g id="Stamp-Current">
+<rect x="244" y="312" width="70" height="24" fill="#F75440"/>
+<text x="279" y="328" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#FFFFFF" letter-spacing="1" text-anchor="middle" xml:space="preserve">09  /  09</text>
+</g>
+<g id="Stamp-Inverse">
+<rect x="330" y="312" width="70" height="24" fill="#0B0E11"/>
+<text x="365" y="328" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#FFFFFF" letter-spacing="1" text-anchor="middle" xml:space="preserve">05  /  09</text>
+</g>
+<text x="72" y="352" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#64748B" letter-spacing="0.9">DEFAULT</text>
+<text x="158" y="352" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#64748B" letter-spacing="0.9">DEFAULT</text>
+<text x="244" y="352" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#64748B" letter-spacing="0.9">CURRENT</text>
+<text x="330" y="352" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#64748B" letter-spacing="0.9">INVERSE</text>
+<g id="Section-Kicker">
+<line x1="72" y1="400" x2="96" y2="400" stroke="#0B0E11" stroke-width="1"/>
+<text x="108" y="404" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#0B0E11" letter-spacing="1">HOW IT WORKS</text>
+<text x="72" y="440" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#C2361F" letter-spacing="1" xml:space="preserve">03  /  09</text>
+<line x1="140" y1="436" x2="164" y2="436" stroke="#0B0E11" stroke-width="1"/>
+<text x="176" y="440" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#0B0E11" letter-spacing="1">THE PLANT TWIN</text>
+</g>
+<text x="72" y="470" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#64748B" letter-spacing="0.9" xml:space="preserve">SECTION KICKER  /  24 PX HAIRLINE</text>
+<g id="Chapter-Divider">
+<line x1="828" y1="312" x2="1528" y2="312" stroke="#E5E7EB" stroke-width="1"/>
+<text id="Chapter-Numeral" x="828" y="428" font-family="Inter Tight" font-weight="600" font-size="120" fill="#0B0E11" letter-spacing="-3.6">03</text>
+<line x1="1030" y1="344" x2="1030" y2="428" stroke="#E5E7EB" stroke-width="1"/>
+<text x="1062" y="366" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#F75440" letter-spacing="1">CHAPTER</text>
+<text x="1062" y="410" font-family="Inter Tight" font-weight="500" font-size="28" fill="#0B0E11" letter-spacing="-0.56">How it works</text>
+<line x1="828" y1="462" x2="1528" y2="462" stroke="#E5E7EB" stroke-width="1"/>
+<text x="828" y="486" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#64748B" letter-spacing="0.9" xml:space="preserve">CHAPTER DIVIDER  /  NUMERAL 120 PX, HAIRLINE COLUMN</text>
+</g>
+</g>
+<g id="C03-Corner-Telemetry-Layer">
+<text id="Label-C03" x="72" y="548" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#F75440" letter-spacing="1" xml:space="preserve">C03  /  CORNER TELEMETRY LAYER</text>
+<g id="Telemetry-On-Obsidian">
+<rect id="Telemetry-On-Obsidian-Surface" x="72" y="568" width="480" height="270" fill="#0B0E11" stroke="#262B31" stroke-width="1"/>
+<line x1="112" y1="703" x2="512" y2="703" stroke="#262B31" stroke-width="1"/>
+<line x1="312" y1="624" x2="312" y2="782" stroke="#262B31" stroke-width="1"/>
+<path id="Mark-Ghost" d="M-45.33 -146.16 L-44.22 -128.04 L-18.12 -105.21 L-0.05 -48.90 L46.61 -129.29 L46.57 -145.02ZM71.30 -135.40 L59.27 -121.80 L61.58 -87.20 L34.54 -34.61 L124.37 -58.46 L135.47 -69.61ZM146.16 -45.33 L128.04 -44.22 L105.21 -18.12 L48.90 -0.05 L129.29 46.61 L145.02 46.57ZM135.40 71.30 L121.80 59.27 L87.20 61.58 L34.61 34.54 L58.46 124.37 L69.61 135.47ZM45.33 146.16 L44.22 128.04 L18.12 105.21 L0.05 48.90 L-46.61 129.29 L-46.57 145.02ZM-71.30 135.40 L-59.27 121.80 L-61.58 87.20 L-34.54 34.61 L-124.37 58.46 L-135.47 69.61ZM-146.16 45.33 L-128.04 44.22 L-105.21 18.12 L-48.90 0.05 L-129.29 -46.61 L-145.02 -46.57ZM-135.40 -71.30 L-121.80 -59.27 L-87.20 -61.58 L-34.61 -34.54 L-58.46 -124.37 L-69.61 -135.47Z" fill="#262B31" transform="translate(312 703) scale(0.1)"/>
+<line x1="90" y1="592" x2="102" y2="592" stroke="#8A94A3" stroke-width="1"/>
+<line x1="96" y1="586" x2="96" y2="598" stroke="#8A94A3" stroke-width="1"/>
+<line x1="522" y1="592" x2="534" y2="592" stroke="#8A94A3" stroke-width="1"/>
+<line x1="528" y1="586" x2="528" y2="598" stroke="#8A94A3" stroke-width="1"/>
+<line x1="90" y1="814" x2="102" y2="814" stroke="#8A94A3" stroke-width="1"/>
+<line x1="96" y1="808" x2="96" y2="820" stroke="#8A94A3" stroke-width="1"/>
+<line x1="522" y1="814" x2="534" y2="814" stroke="#8A94A3" stroke-width="1"/>
+<line x1="528" y1="808" x2="528" y2="820" stroke="#8A94A3" stroke-width="1"/>
+<text x="116" y="596" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#8A94A3" letter-spacing="0.9">LINE 02</text>
+<text x="508" y="596" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#8A94A3" letter-spacing="0.9" text-anchor="end">ZONE TEMP 1180 C</text>
+<text x="116" y="817" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#8A94A3" letter-spacing="0.9">SHIFT B</text>
+<text x="508" y="817" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#8A94A3" letter-spacing="0.9" text-anchor="end">14:32:05</text>
+</g>
+<g id="Telemetry-On-White">
+<rect id="Telemetry-On-White-Surface" x="600" y="568" width="480" height="270" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+<line x1="640" y1="703" x2="1040" y2="703" stroke="#E5E7EB" stroke-width="1"/>
+<line x1="840" y1="624" x2="840" y2="782" stroke="#E5E7EB" stroke-width="1"/>
+<path id="Mark-Ghost" d="M-45.33 -146.16 L-44.22 -128.04 L-18.12 -105.21 L-0.05 -48.90 L46.61 -129.29 L46.57 -145.02ZM71.30 -135.40 L59.27 -121.80 L61.58 -87.20 L34.54 -34.61 L124.37 -58.46 L135.47 -69.61ZM146.16 -45.33 L128.04 -44.22 L105.21 -18.12 L48.90 -0.05 L129.29 46.61 L145.02 46.57ZM135.40 71.30 L121.80 59.27 L87.20 61.58 L34.61 34.54 L58.46 124.37 L69.61 135.47ZM45.33 146.16 L44.22 128.04 L18.12 105.21 L0.05 48.90 L-46.61 129.29 L-46.57 145.02ZM-71.30 135.40 L-59.27 121.80 L-61.58 87.20 L-34.54 34.61 L-124.37 58.46 L-135.47 69.61ZM-146.16 45.33 L-128.04 44.22 L-105.21 18.12 L-48.90 0.05 L-129.29 -46.61 L-145.02 -46.57ZM-135.40 -71.30 L-121.80 -59.27 L-87.20 -61.58 L-34.61 -34.54 L-58.46 -124.37 L-69.61 -135.47Z" fill="#E5E7EB" transform="translate(840 703) scale(0.1)"/>
+<line x1="618" y1="592" x2="630" y2="592" stroke="#64748B" stroke-width="1"/>
+<line x1="624" y1="586" x2="624" y2="598" stroke="#64748B" stroke-width="1"/>
+<line x1="1050" y1="592" x2="1062" y2="592" stroke="#64748B" stroke-width="1"/>
+<line x1="1056" y1="586" x2="1056" y2="598" stroke="#64748B" stroke-width="1"/>
+<line x1="618" y1="814" x2="630" y2="814" stroke="#64748B" stroke-width="1"/>
+<line x1="624" y1="808" x2="624" y2="820" stroke="#64748B" stroke-width="1"/>
+<line x1="1050" y1="814" x2="1062" y2="814" stroke="#64748B" stroke-width="1"/>
+<line x1="1056" y1="808" x2="1056" y2="820" stroke="#64748B" stroke-width="1"/>
+<text x="644" y="596" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#64748B" letter-spacing="0.9">LINE 02</text>
+<text x="1036" y="596" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#64748B" letter-spacing="0.9" text-anchor="end">ZONE TEMP 1180 C</text>
+<text x="644" y="817" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#64748B" letter-spacing="0.9">SHIFT B</text>
+<text x="1036" y="817" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#64748B" letter-spacing="0.9" text-anchor="end">14:32:05</text>
+</g>
+<text x="72" y="862" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#64748B" letter-spacing="0.9" xml:space="preserve">OBSIDIAN  /  480 X 270</text>
+<text x="600" y="862" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#64748B" letter-spacing="0.9" xml:space="preserve">WHITE  /  480 X 270</text>
+<text x="1128" y="588" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#64748B" letter-spacing="0.9" xml:space="preserve">REGISTRATION MARK  12 PX</text>
+<text x="1128" y="606" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#64748B" letter-spacing="0.9" xml:space="preserve">INSET  24 PX</text>
+<text x="1128" y="624" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#64748B" letter-spacing="0.9" xml:space="preserve">READOUTS  MONO 9 PX</text>
+<text x="1128" y="642" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#64748B" letter-spacing="0.9">ONE READOUT PER CORNER</text>
+<text x="1128" y="660" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#64748B" letter-spacing="0.9">LAYER SITS ABOVE PHOTO OR DRAWING</text>
+</g>
+<g id="C04-Hotspot-Markers">
+<text id="Label-C04" x="72" y="922" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#F75440" letter-spacing="1" xml:space="preserve">C04  /  HOTSPOT MARKERS</text>
+<g id="Hotspot-Default">
+<circle cx="140" cy="988" r="9" fill="#FFFFFF" stroke="#F75440" stroke-width="1.5"/>
+<line x1="136" y1="988" x2="144" y2="988" stroke="#F75440" stroke-width="1.5"/>
+<line x1="140" y1="984" x2="140" y2="992" stroke="#F75440" stroke-width="1.5"/>
+</g>
+<g id="Hotspot-Hover">
+<circle cx="310" cy="988" r="9" fill="#F75440"/>
+<line x1="306" y1="988" x2="314" y2="988" stroke="#FFFFFF" stroke-width="1.5"/>
+<line x1="310" y1="984" x2="310" y2="992" stroke="#FFFFFF" stroke-width="1.5"/>
+</g>
+<g id="Hotspot-Active">
+<circle cx="480" cy="988" r="14" fill="none" stroke="#F75440" stroke-width="1"/>
+<circle cx="480" cy="988" r="9" fill="#F75440"/>
+<line x1="476" y1="988" x2="484" y2="988" stroke="#FFFFFF" stroke-width="1.5"/>
+<line x1="480" y1="984" x2="480" y2="992" stroke="#FFFFFF" stroke-width="1.5"/>
+</g>
+<text x="140" y="1030" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#64748B" letter-spacing="0.9" text-anchor="middle" xml:space="preserve">DEFAULT  /  18 PX</text>
+<text x="310" y="1030" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#64748B" letter-spacing="0.9" text-anchor="middle" xml:space="preserve">HOVER  /  FILLED</text>
+<text x="480" y="1030" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#64748B" letter-spacing="0.9" text-anchor="middle" xml:space="preserve">ACTIVE  /  28 PX</text>
+<g id="Hotspot-With-Leader">
+<g id="Furnace-F101-Elevation">
+<line x1="604" y1="1026" x2="788" y2="1026" stroke="#0B0E11" stroke-width="1.25"/>
+<rect x="618" y="1016" width="8" height="10" fill="#FFFFFF" stroke="#0B0E11" stroke-width="1.1"/>
+<rect x="654" y="1016" width="8" height="10" fill="#FFFFFF" stroke="#0B0E11" stroke-width="1.1"/>
+<rect x="690" y="1016" width="8" height="10" fill="#FFFFFF" stroke="#0B0E11" stroke-width="1.1"/>
+<rect x="726" y="1016" width="8" height="10" fill="#FFFFFF" stroke="#0B0E11" stroke-width="1.1"/>
+<rect x="762" y="1016" width="8" height="10" fill="#FFFFFF" stroke="#0B0E11" stroke-width="1.1"/>
+<rect x="612" y="1012" width="166" height="4" fill="#FFFFFF" stroke="#0B0E11" stroke-width="1.1"/>
+<rect x="616" y="970" width="158" height="42" fill="#FFFFFF" stroke="#0B0E11" stroke-width="1.25"/>
+<rect x="613" y="966" width="164" height="4" fill="#FFFFFF" stroke="#0B0E11" stroke-width="1.1"/>
+<rect x="648.5" y="970" width="3" height="42" fill="#FFFFFF" stroke="#0B0E11" stroke-width="0.9"/>
+<rect x="674.5" y="970" width="3" height="42" fill="#FFFFFF" stroke="#0B0E11" stroke-width="0.9"/>
+<rect x="700.5" y="970" width="3" height="42" fill="#FFFFFF" stroke="#0B0E11" stroke-width="0.9"/>
+<rect x="720.5" y="970" width="3" height="42" fill="#FFFFFF" stroke="#0B0E11" stroke-width="0.9"/>
+<rect x="622" y="977" width="24" height="30" fill="#FFFFFF" stroke="#0B0E11" stroke-width="1.1"/>
+<rect x="625" y="980" width="18" height="24" fill="none" stroke="#0B0E11" stroke-width="0.85"/>
+<line x1="634" y1="977" x2="634" y2="960" stroke="#0B0E11" stroke-width="0.75"/>
+<circle cx="634" cy="958" r="3" fill="#FFFFFF" stroke="#0B0E11" stroke-width="0.9"/>
+<rect x="661" y="982" width="10" height="12" fill="#FFFFFF" stroke="#0B0E11" stroke-width="0.9"/>
+<circle cx="666" cy="988" r="2.5" fill="none" stroke="#0B0E11" stroke-width="0.85"/>
+<rect x="693" y="982" width="10" height="12" fill="#FFFFFF" stroke="#0B0E11" stroke-width="0.9"/>
+<circle cx="698" cy="988" r="2.5" fill="none" stroke="#0B0E11" stroke-width="0.85"/>
+<rect x="731" y="982" width="10" height="12" fill="#FFFFFF" stroke="#0B0E11" stroke-width="0.9"/>
+<circle cx="736" cy="988" r="2.5" fill="none" stroke="#0B0E11" stroke-width="0.85"/>
+<rect x="752" y="932" width="13" height="34" fill="#FFFFFF" stroke="#0B0E11" stroke-width="1.15"/>
+<rect x="749" y="929" width="19" height="3" fill="#FFFFFF" stroke="#0B0E11" stroke-width="1"/>
+<line x1="620" y1="996" x2="770" y2="996" stroke="#0B0E11" stroke-width="0.85" stroke-dasharray="4 3"/>
+<line x1="608" y1="991" x2="782" y2="991" stroke="#64748B" stroke-width="0.75" stroke-dasharray="10 3 2 3"/>
+</g>
+<circle cx="706" cy="984" r="9" fill="#F75440"/>
+<line x1="702" y1="984" x2="710" y2="984" stroke="#FFFFFF" stroke-width="1.5"/>
+<line x1="706" y1="980" x2="706" y2="988" stroke="#FFFFFF" stroke-width="1.5"/>
+<polyline points="715,984 800,940 860,940" fill="none" stroke="#0B0E11" stroke-width="1"/>
+<rect id="Hotspot-Label" x="860" y="928" width="164" height="24" fill="#FFFFFF" stroke="#0B0E11" stroke-width="1"/>
+<text x="874" y="944" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#0B0E11" letter-spacing="1" xml:space="preserve">F-101  /  FURNACE</text>
+<text x="696" y="1050" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#64748B" letter-spacing="0.9" text-anchor="middle" xml:space="preserve">HOTSPOT  +  LEADER  +  LABEL</text>
+</g>
+<text x="1128" y="950" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#64748B" letter-spacing="0.9" xml:space="preserve">RING  1.5 PX  #F75440</text>
+<text x="1128" y="968" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#64748B" letter-spacing="0.9" xml:space="preserve">LEADER  1 PX  INK</text>
+<text x="1128" y="986" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#64748B" letter-spacing="0.9" xml:space="preserve">LABEL  MONO 10 PX</text>
+</g>
+<g id="C05-Anchored-Proposal-Callout">
+<text id="Label-C05" x="72" y="1124" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#F75440" letter-spacing="1" xml:space="preserve">C05  /  ANCHORED PROPOSAL CALLOUT</text>
+<text x="132" y="1166" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#64748B" letter-spacing="0.9" xml:space="preserve">STATE 01  /  WAITING</text>
+<text x="576" y="1166" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#64748B" letter-spacing="0.9" xml:space="preserve">STATE 02  /  APPROVED</text>
+<g id="Callout-Waiting">
+<line x1="88" y1="1284" x2="132" y2="1284" stroke="#F75440" stroke-width="1"/>
+<circle cx="88" cy="1284" r="4" fill="#F75440"/>
+<rect id="Callout-Waiting-Surface" x="132" y="1184" width="300" height="212" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+<text x="152" y="1218" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#64748B" letter-spacing="1" xml:space="preserve">CHG-114  /  FURNACE F1</text>
+<text x="152" y="1246" font-family="Inter Tight" font-weight="600" font-size="15" fill="#0B0E11" letter-spacing="-0.3">Trial a 100 min soak cadence</text>
+<text x="152" y="1266" font-family="Inter Tight" font-weight="600" font-size="15" fill="#0B0E11" letter-spacing="-0.3">for one shift.</text>
+<text x="152" y="1296" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#334155" letter-spacing="1" xml:space="preserve">WINDOW  90 TO 110 MIN</text>
+<circle cx="156" cy="1314" r="4" fill="#25774F"/>
+<text x="168" y="1318" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#25774F" letter-spacing="1">PHYSICS CHECK PASSED</text>
+<rect id="Approve-Button" x="152" y="1340" width="124" height="36" fill="#F75440" rx="3"/>
+<text x="214" y="1363" font-family="DM Sans" font-weight="600" font-size="14" fill="#FFFFFF" text-anchor="middle">Approve</text>
+<rect id="Decline-Button" x="288" y="1340" width="100" height="36" fill="none" stroke="#0B0E11" stroke-width="1" rx="3"/>
+<text x="338" y="1363" font-family="DM Sans" font-weight="600" font-size="14" fill="#0B0E11" text-anchor="middle">Decline</text>
+</g>
+<g id="Callout-Approved">
+<line x1="532" y1="1284" x2="576" y2="1284" stroke="#0B0E11" stroke-width="1"/>
+<circle cx="532" cy="1284" r="4" fill="#0B0E11"/>
+<rect id="Callout-Approved-Surface" x="576" y="1184" width="300" height="212" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+<text x="596" y="1218" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#64748B" letter-spacing="1" xml:space="preserve">CHG-114  /  FURNACE F1</text>
+<text x="596" y="1246" font-family="Inter Tight" font-weight="600" font-size="15" fill="#0B0E11" letter-spacing="-0.3">Trial a 100 min soak cadence</text>
+<text x="596" y="1266" font-family="Inter Tight" font-weight="600" font-size="15" fill="#0B0E11" letter-spacing="-0.3">for one shift.</text>
+<text x="596" y="1296" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#334155" letter-spacing="1" xml:space="preserve">WINDOW  90 TO 110 MIN</text>
+<circle cx="600" cy="1314" r="4" fill="#25774F"/>
+<text x="612" y="1318" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#25774F" letter-spacing="1">PHYSICS CHECK PASSED</text>
+<line x1="596" y1="1336" x2="856" y2="1336" stroke="#E5E7EB" stroke-width="1"/>
+<circle cx="600" cy="1362" r="4" fill="#25774F"/>
+<text x="612" y="1366" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#25774F" letter-spacing="1" xml:space="preserve">APPROVED  /  PLANT HEAD  /  14:32</text>
+</g>
+</g>
+<g id="C06-Pillar-Card">
+<text id="Label-C06" x="1010" y="1124" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#F75440" letter-spacing="1" xml:space="preserve">C06  /  PILLAR CARD</text>
+<line x1="1010" y1="1184" x2="1528" y2="1184" stroke="#0B0E11" stroke-width="1"/>
+<text x="1010" y="1216" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#0B0E11" letter-spacing="1">P01</text>
+<g id="Pillar-Glyph">
+<circle cx="1028" cy="1262" r="18" fill="none" stroke="#0B0E11" stroke-width="1.25"/>
+<polyline points="1014,1264 1022,1264 1026,1252 1032,1272 1036,1262 1042,1262" fill="none" stroke="#0B0E11" stroke-width="1.25"/>
+<circle cx="1042" cy="1262" r="2.5" fill="#F75440"/>
+</g>
+<text x="1010" y="1328" font-family="Inter Tight" font-weight="600" font-size="26" fill="#0B0E11" letter-spacing="-0.52">Live actions</text>
+<text x="1010" y="1358" font-family="DM Sans" font-weight="400" font-size="14" fill="#64748B">Real-time actions from predictive, physics-based models.</text>
+<text x="1010" y="1380" font-family="DM Sans" font-weight="400" font-size="14" fill="#64748B">Quality and maintenance flags from the same twin.</text>
+<text x="1010" y="1416" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#0B0E11" letter-spacing="1" xml:space="preserve">READ MORE  -&gt;</text>
+</g>
+<g id="C07-Problem-Row">
+<text id="Label-C07" x="72" y="1476" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#F75440" letter-spacing="1" xml:space="preserve">C07  /  PROBLEM ROW</text>
+<line x1="72" y1="1496" x2="1528" y2="1496" stroke="#0B0E11" stroke-width="1"/>
+<text id="Row-Index" x="72" y="1566" font-family="Inter Tight" font-weight="600" font-size="64" fill="#CBD2DA" letter-spacing="-1.9">02</text>
+<text x="220" y="1540" font-family="Inter Tight" font-weight="600" font-size="18" fill="#0B0E11" letter-spacing="-0.36">Changes are tried on the live line</text>
+<text x="220" y="1568" font-family="DM Sans" font-weight="400" font-size="14" fill="#64748B">Process changes are trialled on the running plant, one shift at a time.</text>
+<text x="900" y="1536" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#C2361F" letter-spacing="1">WITH STAMPED:</text>
+<text x="900" y="1566" font-family="Inter Tight" font-weight="500" font-size="18" fill="#0B0E11" letter-spacing="-0.36">every change is tested before the line moves.</text>
+<line x1="72" y1="1604" x2="1528" y2="1604" stroke="#E5E7EB" stroke-width="1"/>
+<text x="72" y="1632" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#64748B" letter-spacing="0.9" xml:space="preserve">INDEX  64 PX  #CBD2DA   /   PROBLEM  18 PX   /   ANSWER  MONO KICKER + 18 PX</text>
+</g>
+<g id="C08-Photo-CTA-Cards">
+<text id="Label-C08" x="72" y="1688" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#F75440" letter-spacing="1" xml:space="preserve">C08  /  PHOTO CTA CARDS</text>
+<g id="CTA-Card-How-It-Works">
+<rect id="Photo-Slot-macro-machined-steel" x="72" y="1708" width="520" height="300" fill="#1A1F24"/>
+<text x="92" y="1732" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#8A94A3" letter-spacing="0.9">PHOTO / macro-machined-steel.png</text>
+<text x="96" y="1894" font-family="Inter Tight" font-weight="600" font-size="24" fill="#FFFFFF" letter-spacing="-0.48">How it works</text>
+<text x="96" y="1924" font-family="DM Sans" font-weight="400" font-size="14" fill="#FFFFFF">From plant records to a change your team can approve.</text>
+<line x1="96" y1="1960" x2="568" y2="1960" stroke="#8A94A3" stroke-width="1"/>
+<text x="568" y="1988" font-family="IBM Plex Mono" font-weight="400" font-size="14" fill="#FFFFFF" text-anchor="end">-&gt;</text>
+<text x="96" y="1988" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#8A94A3" letter-spacing="0.9">EXPLORE</text>
+</g>
+<g id="CTA-Card-Plant-Twin">
+<rect id="Photo-Slot-floor-warm-stone-light" x="616" y="1708" width="520" height="300" fill="#1A1F24"/>
+<text x="636" y="1732" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#8A94A3" letter-spacing="0.9">PHOTO / floor-warm-stone-light.png</text>
+<text x="640" y="1894" font-family="Inter Tight" font-weight="600" font-size="24" fill="#FFFFFF" letter-spacing="-0.48">The plant twin</text>
+<text x="640" y="1924" font-family="DM Sans" font-weight="400" font-size="14" fill="#FFFFFF">A living model of the whole plant, tried before it changes.</text>
+<line x1="640" y1="1960" x2="1112" y2="1960" stroke="#8A94A3" stroke-width="1"/>
+<text x="1112" y="1988" font-family="IBM Plex Mono" font-weight="400" font-size="14" fill="#FFFFFF" text-anchor="end">-&gt;</text>
+<text x="640" y="1988" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#8A94A3" letter-spacing="0.9">EXPLORE</text>
+</g>
+<text x="1184" y="1728" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#64748B" letter-spacing="0.9" xml:space="preserve">CARD  520 X 300</text>
+<text x="1184" y="1746" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#64748B" letter-spacing="0.9" xml:space="preserve">TITLE  INTER TIGHT 600 24 PX</text>
+<text x="1184" y="1764" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#64748B" letter-spacing="0.9" xml:space="preserve">LINE  DM SANS 14 PX</text>
+<text x="1184" y="1782" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#64748B" letter-spacing="0.9" xml:space="preserve">ARROW  MONO, BOTTOM RIGHT</text>
+<text x="1184" y="1800" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#64748B" letter-spacing="0.9" xml:space="preserve">HAIRLINE BAR  1 PX</text>
+</g>
+<g id="C09-Writing-Insight-Card">
+<text id="Label-C09" x="72" y="2052" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#F75440" letter-spacing="1" xml:space="preserve">C09  /  WRITING AND INSIGHT</text>
+<g id="Insight-Card">
+<rect id="Insight-Card-Surface" x="72" y="2072" width="340" height="330" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+<rect id="Photo-Slot-macro-machined-steel" x="72" y="2072" width="340" height="150" fill="#1A1F24"/>
+<text x="88" y="2208" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#8A94A3" letter-spacing="0.9">PHOTO / macro-machined-steel.png</text>
+<text x="92" y="2256" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#64748B" letter-spacing="1" xml:space="preserve">NOTE  /  21 DEC 2026</text>
+<text x="92" y="2286" font-family="Inter Tight" font-weight="600" font-size="18" fill="#0B0E11" letter-spacing="-0.36">Why every change is tested</text>
+<text x="92" y="2310" font-family="Inter Tight" font-weight="600" font-size="18" fill="#0B0E11" letter-spacing="-0.36">before the line moves</text>
+<text x="92" y="2372" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#0B0E11" letter-spacing="1" xml:space="preserve">READ  -&gt;</text>
+</g>
+<g id="Insight-List">
+<text x="480" y="2090" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#64748B" letter-spacing="0.9">LIST VERSION</text>
+<line x1="480" y1="2108" x2="1528" y2="2108" stroke="#0B0E11" stroke-width="1"/>
+<text x="480" y="2150" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#64748B" letter-spacing="1">21 DEC 2026</text>
+<text x="660" y="2151" font-family="Inter Tight" font-weight="500" font-size="18" fill="#0B0E11" letter-spacing="-0.36">Why every change is tested before the line moves</text>
+<text x="1528" y="2150" font-family="IBM Plex Mono" font-weight="400" font-size="14" fill="#0B0E11" text-anchor="end">-&gt;</text>
+<line x1="480" y1="2180" x2="1528" y2="2180" stroke="#E5E7EB" stroke-width="1"/>
+<text x="480" y="2222" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#64748B" letter-spacing="1">14 DEC 2026</text>
+<text x="660" y="2223" font-family="Inter Tight" font-weight="500" font-size="18" fill="#0B0E11" letter-spacing="-0.36">What a plant twin is, and what it is not</text>
+<text x="1528" y="2222" font-family="IBM Plex Mono" font-weight="400" font-size="14" fill="#0B0E11" text-anchor="end">-&gt;</text>
+<line x1="480" y1="2252" x2="1528" y2="2252" stroke="#E5E7EB" stroke-width="1"/>
+<text x="480" y="2294" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#64748B" letter-spacing="1">07 DEC 2026</text>
+<text x="660" y="2295" font-family="Inter Tight" font-weight="500" font-size="18" fill="#0B0E11" letter-spacing="-0.36">How the AI proposes and the physics decides</text>
+<text x="1528" y="2294" font-family="IBM Plex Mono" font-weight="400" font-size="14" fill="#0B0E11" text-anchor="end">-&gt;</text>
+<line x1="480" y1="2324" x2="1528" y2="2324" stroke="#E5E7EB" stroke-width="1"/>
+<text x="480" y="2366" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#64748B" letter-spacing="1">30 NOV 2026</text>
+<text x="660" y="2367" font-family="Inter Tight" font-weight="500" font-size="18" fill="#0B0E11" letter-spacing="-0.36">Reading a proposal: window, check, approval</text>
+<text x="1528" y="2366" font-family="IBM Plex Mono" font-weight="400" font-size="14" fill="#0B0E11" text-anchor="end">-&gt;</text>
+<line x1="480" y1="2396" x2="1528" y2="2396" stroke="#E5E7EB" stroke-width="1"/>
+</g>
+</g>
+<g id="C10-Reading-Block">
+<text id="Label-C10" x="72" y="2466" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#F75440" letter-spacing="1" xml:space="preserve">C10  /  READING BLOCK</text>
+<text id="Reading-Value" x="72" y="2580" font-family="Inter Tight" font-weight="600" font-size="96" fill="#0B0E11" letter-spacing="-2.88">100</text>
+<text x="264" y="2580" font-family="IBM Plex Mono" font-weight="400" font-size="16" fill="#64748B" letter-spacing="1.6">MIN</text>
+<line x1="72" y1="2620" x2="772" y2="2620" stroke="#0B0E11" stroke-width="1"/>
+<text x="72" y="2644" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#64748B" letter-spacing="0.9">ASSET</text>
+<text x="72" y="2666" font-family="IBM Plex Mono" font-weight="400" font-size="12" fill="#0B0E11" letter-spacing="1.2">F-101</text>
+<text x="248" y="2644" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#64748B" letter-spacing="0.9">SIGNAL</text>
+<text x="248" y="2666" font-family="IBM Plex Mono" font-weight="400" font-size="12" fill="#0B0E11" letter-spacing="1.2">SOAK TIME</text>
+<text x="424" y="2644" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#64748B" letter-spacing="0.9">WINDOW</text>
+<text x="424" y="2666" font-family="IBM Plex Mono" font-weight="400" font-size="12" fill="#0B0E11" letter-spacing="1.2">90 TO 110</text>
+<text x="600" y="2644" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#64748B" letter-spacing="0.9">STATUS</text>
+<text x="600" y="2666" font-family="IBM Plex Mono" font-weight="400" font-size="12" fill="#0B0E11" letter-spacing="1.2">PROPOSED</text>
+<line x1="72" y1="2688" x2="772" y2="2688" stroke="#E5E7EB" stroke-width="1"/>
+<text x="900" y="2540" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#64748B" letter-spacing="0.9">ONE FIGURE PER VIEW</text>
+<text x="900" y="2558" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#64748B" letter-spacing="0.9" xml:space="preserve">VALUE  INTER TIGHT 600 96 PX</text>
+<text x="900" y="2576" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#64748B" letter-spacing="0.9" xml:space="preserve">UNIT  MONO, BESIDE THE VALUE</text>
+<text x="900" y="2594" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#64748B" letter-spacing="0.9" xml:space="preserve">STRIP  MONO 9 / 12 PX</text>
+</g>
+<g id="C11-Buttons-And-Links">
+<text id="Label-C11" x="72" y="2744" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#F75440" letter-spacing="1" xml:space="preserve">C11  /  BUTTONS AND LINKS</text>
+<text x="72" y="2776" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#64748B" letter-spacing="0.9">PRIMARY</text>
+<g id="Button-Primary">
+<rect id="Button-Primary-Surface" x="72" y="2808" width="200" height="44" fill="#F75440" rx="3"/>
+<text x="172" y="2835" font-family="DM Sans" font-weight="600" font-size="14" fill="#FFFFFF" text-anchor="middle">Request walkthrough</text>
+</g>
+<text x="312" y="2776" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#64748B" letter-spacing="0.9">SECONDARY</text>
+<g id="Button-Secondary">
+<rect id="Button-Secondary-Surface" x="312" y="2808" width="200" height="44" fill="none" stroke="#0B0E11" stroke-width="1" rx="3"/>
+<text x="412" y="2835" font-family="DM Sans" font-weight="600" font-size="14" fill="#0B0E11" text-anchor="middle">Request walkthrough</text>
+</g>
+<text x="552" y="2776" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#64748B" letter-spacing="0.9">ON OBSIDIAN</text>
+<rect id="Panel-Obsidian" x="552" y="2788" width="260" height="84" fill="#0B0E11"/>
+<g id="Button-On-Obsidian">
+<rect id="Button-On-Obsidian-Surface" x="572" y="2808" width="220" height="44" fill="#FFFFFF" rx="3"/>
+<text x="682" y="2835" font-family="DM Sans" font-weight="600" font-size="14" fill="#0B0E11" text-anchor="middle">Request walkthrough</text>
+</g>
+<text x="852" y="2776" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#64748B" letter-spacing="0.9">ON ORANGE</text>
+<rect id="Panel-Orange" x="852" y="2788" width="260" height="84" fill="#F75440"/>
+<g id="Button-On-Orange">
+<rect id="Button-On-Orange-Surface" x="872" y="2808" width="220" height="44" fill="#FFFFFF" rx="3"/>
+<text x="982" y="2835" font-family="DM Sans" font-weight="600" font-size="14" fill="#0B0E11" text-anchor="middle">Request walkthrough</text>
+</g>
+<text x="1152" y="2776" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#64748B" letter-spacing="0.9">TEXT LINK</text>
+<g id="Text-Link">
+<text x="1152" y="2835" font-family="DM Sans" font-weight="600" font-size="14" fill="#0B0E11">How it works</text>
+<line x1="1152" y1="2842" x2="1241" y2="2842" stroke="#0B0E11" stroke-width="1"/>
+<text x="1254" y="2835" font-family="IBM Plex Mono" font-weight="400" font-size="14" fill="#C2361F">-&gt;</text>
+</g>
+<text x="72" y="2908" font-family="DM Sans" font-weight="400" font-size="12" fill="#64748B">White on #F75440 is 3.3:1. Keep button labels 14px 600 or larger; consider #D9381E behind small text.</text>
+</g>
+<g id="C12-FAQ-Row">
+<text id="Label-C12" x="72" y="2962" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#F75440" letter-spacing="1" xml:space="preserve">C12  /  FAQ ROW</text>
+<line x1="72" y1="2982" x2="972" y2="2982" stroke="#0B0E11" stroke-width="1"/>
+<text x="72" y="3018" font-family="Inter Tight" font-weight="500" font-size="18" fill="#0B0E11" letter-spacing="-0.36">Does Stamped change my line on its own?</text>
+<line x1="952" y1="3012" x2="964" y2="3012" stroke="#0B0E11" stroke-width="1.25"/>
+<text x="72" y="3046" font-family="DM Sans" font-weight="400" font-size="14" fill="#334155">No. The AI proposes, your plant's own physics decides, and your team approves each change.</text>
+<line x1="72" y1="3070" x2="972" y2="3070" stroke="#E5E7EB" stroke-width="1"/>
+<text x="72" y="3106" font-family="Inter Tight" font-weight="500" font-size="18" fill="#0B0E11" letter-spacing="-0.36">What data does Stamped need?</text>
+<line x1="952" y1="3100" x2="964" y2="3100" stroke="#0B0E11" stroke-width="1.25"/>
+<line x1="958" y1="3094" x2="958" y2="3106" stroke="#0B0E11" stroke-width="1.25"/>
+<line x1="72" y1="3128" x2="972" y2="3128" stroke="#E5E7EB" stroke-width="1"/>
+<text x="72" y="3164" font-family="Inter Tight" font-weight="500" font-size="18" fill="#0B0E11" letter-spacing="-0.36">How is a change tested?</text>
+<line x1="952" y1="3158" x2="964" y2="3158" stroke="#0B0E11" stroke-width="1.25"/>
+<line x1="958" y1="3152" x2="958" y2="3164" stroke="#0B0E11" stroke-width="1.25"/>
+<line x1="72" y1="3186" x2="972" y2="3186" stroke="#E5E7EB" stroke-width="1"/>
+<text x="1100" y="3002" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#64748B" letter-spacing="0.9" xml:space="preserve">QUESTION  INTER TIGHT 500 18 PX</text>
+<text x="1100" y="3020" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#64748B" letter-spacing="0.9" xml:space="preserve">ANSWER  DM SANS 14 PX</text>
+<text x="1100" y="3038" font-family="IBM Plex Mono" font-weight="400" font-size="9" fill="#64748B" letter-spacing="0.9" xml:space="preserve">ROW  HAIRLINE, NO BOX</text>
+</g>
+<g id="Board-Footer">
+<line x1="72" y1="3214" x2="1528" y2="3214" stroke="#E5E7EB" stroke-width="1"/>
+<text x="72" y="3234" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#64748B" letter-spacing="1" xml:space="preserve">STAMPED BRAND SYSTEM  /  EDITABLE FIGMA ELEMENT BOARD</text>
+<text x="1528" y="3234" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#64748B" letter-spacing="1" text-anchor="end" xml:space="preserve">BOARD 11  /  ASSET KIT</text>
+</g>
+</svg>

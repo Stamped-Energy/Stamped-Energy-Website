@@ -1,0 +1,14 @@
+import { createRequire } from 'node:module';
+const require = createRequire('/tmp/pw/');
+const { chromium } = require('playwright');
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome' });
+const p = await (await b.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
+p.on('pageerror', (e) => console.log('ERR', String(e)));
+await p.goto('http://localhost:4177/twin/co'); await p.waitForFunction(() => window.__init);
+await p.evaluate(() => { document.querySelector('#stage').addEventListener('dblclick', () => console.log('DBL')); });
+p.on('console', (m) => console.log('C', m.text()));
+const xy = await p.evaluate(() => { const T = window.__twin, c = T.camNow(), n = T.N.p2, r = document.querySelector('#stage').getBoundingClientRect(); return [r.left + r.width / 2 + ((n.bbox[0] + n.bbox[2]) / 2 - c.x) * c.k, r.top + r.height / 2 + ((n.bbox[1] + n.bbox[3]) / 2 - c.y) * c.k]; });
+console.log(xy);
+await p.mouse.dblclick(...xy); await p.waitForTimeout(1500);
+console.log(await p.evaluate(() => [window.__twin.S.focus, location.pathname]));
+await b.close();

@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-part="zones/highlight" data-kind="template" data-params="ring">
+<!-- Selected department (ink). -->
+<polygon points="{{ring}}" fill="rgba(25,28,26,0.03)" stroke="#191C1A" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="7 4"/>
+</svg>

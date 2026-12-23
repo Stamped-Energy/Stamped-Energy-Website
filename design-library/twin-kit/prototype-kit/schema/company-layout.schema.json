@@ -1,0 +1,24 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "company-layout.schema.json",
+ "title": "Company layout",
+ "description": "Several plant layouts placed on one ground plane, with roads, transfers between plants and trucks. Roads are not to scale.",
+ "type": "object",
+ "required": ["id", "name", "sites"],
+ "additionalProperties": false,
+ "$defs": { "point": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 } },
+ "properties": {
+  "$schema": { "type": "string" },
+  "id": { "type": "string" }, "name": { "type": "string" }, "note": { "type": "string" },
+  "sites": {
+   "type": "array", "items": {
+    "type": "object", "required": ["plant", "at"], "additionalProperties": false,
+    "properties": { "plant": { "type": "string", "description": "Plant id, e.g. p2" }, "layout": { "type": "string", "description": "Layout file name in layouts/, default plant-<n> from the plant id" }, "at": { "$ref": "#/$defs/point", "description": "Offset of the plant's grid origin on the ground plane" } }
+   }
+  },
+  "roads": { "type": "array", "items": { "type": "object", "required": ["id", "path"], "properties": { "id": { "type": "string" }, "path": { "type": "array", "items": { "$ref": "#/$defs/point" } }, "label": { "type": "string" } } } },
+  "transfers": { "type": "array", "items": { "type": "object", "required": ["id", "path"], "properties": { "id": { "type": "string" }, "from": { "type": "string" }, "to": { "type": "string" }, "label": { "type": "string" }, "path": { "type": "array", "items": { "$ref": "#/$defs/point" } } } } },
+  "trucks": { "type": "array", "items": { "type": "object", "required": ["at"], "properties": { "at": { "$ref": "#/$defs/point" }, "dir": { "enum": ["x", "y"] }, "label": { "type": "string" } } } },
+  "view": { "$ref": "view.schema.json" }
+ }
+}

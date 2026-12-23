@@ -1,0 +1,184 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useRef } from "react";
+
+import { useMotion } from "@/components/motion/MotionProvider";
+import { v2HomeContent } from "@/lib/content";
+import { gsap, useGSAP } from "@/lib/motion/gsap";
+
+const { hero } = v2HomeContent;
+
+export function V2HomeHero() {
+  const trackRef = useRef<HTMLElement>(null);
+  const frameRef = useRef<HTMLDivElement>(null);
+  const mediaRef = useRef<HTMLDivElement>(null);
+  const copyRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const { isReady, prefersReducedMotion } = useMotion();
+
+  // Pause video immediately when reduced motion is active.
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    if (prefersReducedMotion) {
+      v.pause();
+    } else {
+      v.play().catch(() => undefined);
+    }
+  }, [prefersReducedMotion]);
+
+  // Continuous Forgis-style hero contraction into a rounded dark frame on scroll.
+  useGSAP(
+    () => {
+      if (!isReady || prefersReducedMotion || !trackRef.current || !frameRef.current) {
+        return;
+      }
+
+      const mm = gsap.matchMedia();
+
+      mm.add("(min-width: 768px)", () => {
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: trackRef.current,
+            start: "top top",
+            end: "bottom top",
+            scrub: 0.45,
+          },
+        });
+
+        tl.fromTo(
+          frameRef.current,
+          { scale: 1, borderRadius: "0px" },
+          { scale: 0.92, borderRadius: "36px", ease: "none" },
+          0,
+        );
+
+        if (mediaRef.current) {
+          tl.fromTo(
+            mediaRef.current,
+            { scale: 1.0, yPercent: 0 },
+            { scale: 1.12, yPercent: 8, ease: "none" },
+            0,
+          );
+        }
+
+        if (copyRef.current) {
+          tl.fromTo(
+            copyRef.current,
+            { y: 0, opacity: 1 },
+            { y: -34, opacity: 0.65, ease: "none" },
+            0,
+          );
+        }
+      });
+
+      mm.add("(max-width: 767px)", () => {
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: trackRef.current,
+            start: "top top",
+            end: "bottom top",
+            scrub: 0.35,
+          },
+        });
+
+        tl.fromTo(
+          frameRef.current,
+          { scale: 1, borderRadius: "0px" },
+          { scale: 0.95, borderRadius: "24px", ease: "none" },
+          0,
+        );
+
+        if (mediaRef.current) {
+          tl.fromTo(
+            mediaRef.current,
+            { scale: 1.0, yPercent: 0 },
+            { scale: 1.08, yPercent: 5, ease: "none" },
+            0,
+          );
+        }
+      });
+
+      return () => mm.revert();
+    },
+    { scope: trackRef, dependencies: [isReady, prefersReducedMotion] },
+  );
+
+  return (
+    <section
+      ref={trackRef}
+      data-nav-theme="transparent-dark"
+      className="relative bg-white"
+    >
+      <div
+        ref={frameRef}
+        className="relative min-h-[100svh] w-full origin-top overflow-hidden bg-secondary text-white will-change-transform"
+      >
+        {/* Background industrial night-plant video (atmospheric only, never a customer plant) */}
+        <div ref={mediaRef} className="absolute inset-0 will-change-transform">
+          <Image
+            src={hero.poster}
+            alt="Aerial night view of a large lit industrial manufacturing plant"
+            fill
+            priority
+            className="object-cover object-center"
+            sizes="100vw"
+          />
+          {!prefersReducedMotion && "video" in hero && hero.video ? (
+            <video
+              ref={videoRef}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              poster={hero.poster}
+              aria-hidden="true"
+              className="absolute inset-0 h-full w-full object-cover object-center"
+            >
+              <source src={hero.video} type="video/webm" />
+            </video>
+          ) : null}
+          {/* Grounded tonal scrims for clean display-type legibility */}
+          <div
+            className="absolute inset-0 bg-gradient-to-t from-secondary/95 via-secondary/42 to-secondary/28"
+            aria-hidden
+          />
+          <div
+            className="absolute inset-0 bg-gradient-to-r from-secondary/74 via-secondary/24 to-transparent"
+            aria-hidden
+          />
+        </div>
+
+        {/* Minimal foreground hero composition */}
+        <div
+          ref={copyRef}
+          className="relative mx-auto flex min-h-[100svh] max-w-[1400px] flex-col justify-end px-5 pb-14 pt-28 will-change-transform sm:px-6 md:pb-20 lg:px-10 lg:pb-24"
+        >
+          <h1 className="hero-headline max-w-[17ch] text-balance font-display text-[clamp(2.45rem,5.4vw,4.95rem)] font-medium leading-[1.01] tracking-[-0.036em]">
+            {hero.headline}
+          </h1>
+          <p className="value-proposition mt-5 max-w-[46ch] text-[0.98rem] leading-7 text-white/84 md:mt-6 md:text-[1.12rem] md:leading-8">
+            {hero.valueProposition}
+          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-3.5 md:mt-9">
+            <Link
+              href={hero.primaryCta.href}
+              className="v2-cta-pill v2-cta-wipe inline-flex h-12 items-center bg-primary px-7 font-display text-[0.9rem] font-medium text-on-primary transition-all hover:brightness-[1.05]"
+            >
+              {hero.primaryCta.label}
+            </Link>
+            <Link
+              href={hero.secondaryCta.href}
+              className="inline-flex h-12 items-center rounded-full border border-white/26 bg-white/[0.08] px-7 font-display text-[0.9rem] font-medium text-white backdrop-blur-md transition-colors hover:border-white/44 hover:bg-white/[0.16]"
+            >
+              {hero.secondaryCta.label}
+            </Link>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

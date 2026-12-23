@@ -10,7 +10,7 @@ export function DatabaseFetchNotice({ className }: DatabaseFetchNoticeProps) {
     <p
       role="status"
       className={cn(
-        "rounded-lg border border-outline-variant/50 bg-surface-dim/40 px-3 py-2 text-center text-xs text-on-surface-variant",
+        "rounded-full px-5 py-2.5 border border-outline-variant bg-surface-low px-4 py-3 text-center font-display text-[0.86rem] uppercase tracking-[0.1em] text-on-surface-variant",
         className,
       )}
     >

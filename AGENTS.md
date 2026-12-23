@@ -2,7 +2,7 @@
 
 ## Project
 
-Main website for Stamped Energy. **Editorial design system (locked 22 Dec 2026):** [`DESIGN.md`](DESIGN.md), [`docs/design/brand-tokens.md`](docs/design/brand-tokens.md), and handoff assets in [`docs/design/v2-handoff/`](docs/design/v2-handoff/) (`STAMPED_WEBSITE_DESIGN_SYSTEM.md`, `FORGIS_MOTION_STUDY.md`, SVGs, motion prototype).
+Main website for Stamped Energy. Read [`docs/design/INSPIRATION.md`](docs/design/INSPIRATION.md) before design work, and add an entry when a new reference is used. **Editorial design system (locked 22 Dec 2026):** [`DESIGN.md`](DESIGN.md), [`docs/design/brand-tokens.md`](docs/design/brand-tokens.md), and handoff assets in [`docs/design/v2-handoff/`](docs/design/v2-handoff/) (`STAMPED_WEBSITE_DESIGN_SYSTEM.md`, `FORGIS_MOTION_STUDY.md`, SVGs, motion prototype).
 
 ## Copy SSOT
 
@@ -59,3 +59,7 @@ Hero (A00), problem (A01–A03), product (A04), How it works pin with stage visu
 If a rule is not auto-loaded, reference it with `@execution` or `@quality-gates` in chat.
 
 Thinking skills install: [docs/THINKING_SKILLS_INSTALL.md](docs/THINKING_SKILLS_INSTALL.md).
+
+## Design Library
+
+Check [`design-library/`](design-library/README.md) (`index.json`) first for machines, split parts, twin-kit icons, mascot, motion references, boards, and tokens, and add new shared assets there; keep `design-library/` strictly out of `public/` and the site bundle.

@@ -1,0 +1,25 @@
+sequenceDiagram
+  participant D as Data and models
+  participant Ag as Agent
+  participant Op as Optimiser and safety filter
+  participant H as Person with the RBAC right
+  participant Sg as Plant's signer
+  participant W as Send path and writer
+  participant Pr as Causal engine, result shown in Process or Quality
+  D->>Ag: run ends, drift or lot at risk
+  Ag->>Op: intent
+  Op-->>Ag: number inside signed window, predicted band
+  Ag->>H: card with reason, confidence, limits, mode
+  alt per-run proposal
+    H->>W: accept, adjust in band, or decline
+  else trial
+    H->>Sg: request trial signature
+    Sg->>W: signed trial order with restore target
+  end
+  W-->>H: written, or skipped and recorded
+  opt someone presses Stop
+    H->>W: Stop
+    W-->>H: trial restores prior, stay writes nothing
+  end
+  W->>Pr: outcomes by batch
+  Pr-->>H: verdict, interval, rung

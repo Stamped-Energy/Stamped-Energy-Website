@@ -1,0 +1,10 @@
+import { createRequire } from 'node:module';
+const require = createRequire('/tmp/pw/');
+const { chromium } = require('playwright');
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome' });
+const p = await (await b.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
+p.on('pageerror', (e) => console.log('ERR', String(e))); p.on('console', (m) => console.log('C', m.text()));
+await p.goto('http://localhost:4177/twin/co'); await p.waitForFunction(() => window.__init);
+console.log(await p.evaluate(()=>{const T=window.__twin;const c=T.camNow();return JSON.stringify(T.hit(T.camNow ? [c.x+ (900-360)/c.k, c.y+(400-400)/c.k]:[0,0]))}));await p.mouse.dblclick(900, 400); await p.waitForTimeout(1500);
+console.log(await p.evaluate(() => [window.__twin.S.focus, JSON.stringify(window.__twin.camNow()), location.pathname]));
+await b.close();

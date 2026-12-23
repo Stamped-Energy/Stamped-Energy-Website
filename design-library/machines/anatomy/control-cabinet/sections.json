@@ -1,0 +1,125 @@
+{
+  "figure": "control-cabinet",
+  "sections": [
+    {
+      "name": "base",
+      "ids": [
+        "base"
+      ]
+    },
+    {
+      "name": "structure",
+      "ids": [
+        "structure",
+        "structure-2",
+        "structure-3",
+        "structure-4",
+        "structure-5",
+        "structure-6",
+        "structure-7",
+        "structure-8",
+        "structure-9",
+        "structure-10",
+        "structure-11",
+        "structure-12",
+        "structure-13",
+        "structure-14",
+        "structure-15"
+      ]
+    },
+    {
+      "name": "wiring",
+      "ids": [
+        "wiring",
+        "wiring-2",
+        "wiring-3",
+        "wiring-4",
+        "wiring-5",
+        "wiring-6",
+        "wiring-7",
+        "wiring-8",
+        "wiring-9",
+        "wiring-10",
+        "wiring-11",
+        "wiring-12"
+      ]
+    },
+    {
+      "name": "network",
+      "ids": [
+        "network"
+      ]
+    },
+    {
+      "name": "terminals",
+      "ids": [
+        "terminals",
+        "terminals-2",
+        "terminals-3",
+        "terminals-4",
+        "terminals-5",
+        "terminals-6",
+        "terminals-7",
+        "terminals-8",
+        "terminals-9"
+      ]
+    },
+    {
+      "name": "sensor",
+      "ids": [
+        "sensor",
+        "sensor-2",
+        "sensor-3",
+        "sensor-4",
+        "sensor-5",
+        "sensor-6"
+      ]
+    },
+    {
+      "name": "door-devices",
+      "ids": [
+        "door-devices",
+        "door-devices-2",
+        "door-devices-3",
+        "door-devices-4",
+        "door-devices-5",
+        "door-devices-6",
+        "door-devices-7",
+        "door-devices-8",
+        "door-devices-9",
+        "door-devices-10"
+      ]
+    },
+    {
+      "name": "plc",
+      "ids": [
+        "plc",
+        "plc-2",
+        "plc-3",
+        "plc-4",
+        "plc-5",
+        "plc-6",
+        "plc-7",
+        "plc-8",
+        "plc-9"
+      ]
+    },
+    {
+      "name": "power",
+      "ids": [
+        "power",
+        "power-2",
+        "power-3",
+        "power-4",
+        "power-5",
+        "power-6",
+        "power-7",
+        "power-8",
+        "power-9",
+        "power-10",
+        "power-11",
+        "power-12"
+      ]
+    }
+  ]
+}

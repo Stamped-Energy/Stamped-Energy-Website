@@ -1,0 +1,14 @@
+{
+  "name": "stamped-living-digital-twin",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Stamped Living Digital Twin: isometric line renderer, machine archetypes and components",
+  "type": "module",
+  "scripts": {
+    "render": "node render.mjs 2",
+    "components": "node export-components.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.65.1"
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "figure": "heat-exchanger",
+  "sections": [
+    {
+      "name": "base",
+      "ids": [
+        "base",
+        "base-2",
+        "base-3",
+        "base-4",
+        "base-5",
+        "base-6",
+        "base-7",
+        "base-8",
+        "base-9",
+        "base-10",
+        "base-11",
+        "base-12",
+        "base-13",
+        "base-14",
+        "base-15",
+        "base-16"
+      ]
+    },
+    {
+      "name": "shell-side",
+      "ids": [
+        "shell-side",
+        "shell-side-2",
+        "shell-side-3",
+        "shell-side-4",
+        "shell-side-5",
+        "shell-side-6",
+        "shell-side-7",
+        "shell-side-8",
+        "shell-side-9",
+        "shell-side-10",
+        "shell-side-11",
+        "shell-side-12",
+        "shell-side-13",
+        "shell-side-14",
+        "shell-side-15",
+        "shell-side-16",
+        "shell-side-17",
+        "shell-side-18",
+        "shell-side-19",
+        "shell-side-20",
+        "shell-side-21",
+        "shell-side-22"
+      ]
+    },
+    {
+      "name": "structure",
+      "ids": [
+        "structure",
+        "structure-2",
+        "structure-3",
+        "structure-4",
+        "structure-5",
+        "structure-6",
+        "structure-7",
+        "structure-8",
+        "structure-9",
+        "structure-10",
+        "structure-11",
+        "structure-12",
+        "structure-13",
+        "structure-14",
+        "structure-15",
+        "structure-16",
+        "structure-17",
+        "structure-18",
+        "structure-19",
+        "structure-20",
+        "structure-21",
+        "structure-22",
+        "structure-23",
+        "structure-24",
+        "structure-25",
+        "structure-26",
+        "structure-27",
+        "structure-28",
+        "structure-29",
+        "structure-30"
+      ]
+    },
+    {
+      "name": "manifold",
+      "ids": [
+        "manifold",
+        "manifold-2",
+        "manifold-3",
+        "manifold-4",
+        "manifold-5",
+        "manifold-6",
+        "manifold-7",
+        "manifold-8",
+        "manifold-9",
+        "manifold-10",
+        "manifold-11",
+        "manifold-12",
+        "manifold-13",
+        "manifold-14",
+        "manifold-15",
+        "manifold-16",
+        "manifold-17",
+        "manifold-18",
+        "manifold-19",
+        "manifold-20",
+        "manifold-21",
+        "manifold-22",
+        "manifold-23",
+        "manifold-24",
+        "manifold-25",
+        "manifold-26",
+        "manifold-27",
+        "manifold-28",
+        "manifold-29",
+        "manifold-30",
+        "manifold-31",
+        "manifold-32",
+        "manifold-33",
+        "manifold-34",
+        "manifold-35"
+      ]
+    },
+    {
+      "name": "controls",
+      "ids": [
+        "controls",
+        "controls-2",
+        "controls-3",
+        "controls-4",
+        "controls-5"
+      ]
+    },
+    {
+      "name": "process",
+      "ids": [
+        "process",
+        "process-2"
+      ]
+    },
+    {
+      "name": "tube-side",
+      "ids": [
+        "tube-side",
+        "tube-side-2",
+        "tube-side-3",
+        "tube-side-4",
+        "tube-side-5",
+        "tube-side-6",
+        "tube-side-7",
+        "tube-side-8",
+        "tube-side-9",
+        "tube-side-10",
+        "tube-side-11",
+        "tube-side-12",
+        "tube-side-13",
+        "tube-side-14",
+        "tube-side-15",
+        "tube-side-16",
+        "tube-side-17",
+        "tube-side-18",
+        "tube-side-19"
+      ]
+    },
+    {
+      "name": "sensor",
+      "ids": [
+        "sensor",
+        "sensor-2",
+        "sensor-3",
+        "sensor-4",
+        "sensor-5",
+        "sensor-6",
+        "sensor-7",
+        "sensor-8",
+        "sensor-9",
+        "sensor-10",
+        "sensor-11"
+      ]
+    }
+  ]
+}

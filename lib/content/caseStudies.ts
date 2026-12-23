@@ -40,9 +40,9 @@ const CASE_IMAGES = {
 export const caseStudiesContent = {
   hero: {
     eyebrow: "Resources",
-    title: "Notes from the plant floor",
+    title: "How Stamped works on real plant lines.",
     description:
-      "Field notes and write-ups from Indian plant floors, on process, quality, planning, maintenance and energy.",
+      "Walkthroughs from the shop floor showing how process drift, energy waste and equipment wear are caught and tested before a batch is lost.",
     primaryCta: { label: "Book a site survey", href: "/contact" },
     secondaryCta: { label: "See how it works", href: "/platform" },
     heroImageSrc: CASE_IMAGES.forging,

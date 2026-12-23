@@ -1,0 +1,946 @@
+{
+  "figure": "pump-skid",
+  "viewBox": "0 0 760 480",
+  "ariaLabel": "An end-suction centrifugal pump driven by a totally enclosed motor on a grouted steel baseplate with drip rim, anchor bolts and leveling screws. A slotted coupling guard sits between motor and pump; the suction line runs off to the right through an isolation gate valve and eccentric-style reducer, the discharge line rises from the casing through an expander, check valve and gate valve. A single accelerometer on the drive-end bearing housing is the only highlighted part.",
+  "sourceRepo": "Stamped-Energy/stamped-external",
+  "sourceCommit": "eafa12fd438481b01cb7466b58fa36fcee7a7011",
+  "assembledLight": "assembled-light.svg",
+  "assembledDark": "assembled-dark.svg",
+  "buildScript": "build.mjs",
+  "sectionsFile": "sections.json",
+  "partCount": 8,
+  "totalTopLevelElements": 105,
+  "unassignedCount": 0,
+  "reassemblyExactMatch": true,
+  "reassemblyNote": "Top-level groups interleave across sections for painter's order. Reassemble by sorting each section's <g> nodes by zOrder index.",
+  "sections": [
+    {
+      "name": "base",
+      "file": "parts/base.svg",
+      "groupCount": 29,
+      "groupIds": [
+        "base",
+        "base-2",
+        "base-3",
+        "base-4",
+        "base-5",
+        "base-6",
+        "base-7",
+        "base-8",
+        "base-9",
+        "base-10",
+        "base-11",
+        "base-12",
+        "base-13",
+        "base-14",
+        "base-15",
+        "base-16",
+        "base-17",
+        "base-18",
+        "base-19",
+        "base-20",
+        "base-21",
+        "base-22",
+        "base-23",
+        "base-24",
+        "base-25",
+        "base-26",
+        "base-27",
+        "base-28",
+        "base-29"
+      ],
+      "zOrderIndices": [
+        1,
+        3,
+        5,
+        7,
+        10,
+        14,
+        17,
+        19,
+        21,
+        23,
+        25,
+        27,
+        34,
+        36,
+        38,
+        40,
+        42,
+        44,
+        48,
+        50,
+        52,
+        59,
+        63,
+        66,
+        68,
+        72,
+        76,
+        78,
+        80
+      ],
+      "bytes": 180333
+    },
+    {
+      "name": "drive",
+      "file": "parts/drive.svg",
+      "groupCount": 4,
+      "groupIds": [
+        "drive",
+        "drive-2",
+        "drive-3",
+        "drive-4"
+      ],
+      "zOrderIndices": [
+        2,
+        9,
+        12,
+        29
+      ],
+      "bytes": 46157
+    },
+    {
+      "name": "controls",
+      "file": "parts/controls.svg",
+      "groupCount": 13,
+      "groupIds": [
+        "controls",
+        "controls-2",
+        "controls-3",
+        "controls-4",
+        "controls-5",
+        "controls-6",
+        "controls-7",
+        "controls-8",
+        "controls-9",
+        "controls-10",
+        "controls-11",
+        "controls-12",
+        "controls-13"
+      ],
+      "zOrderIndices": [
+        4,
+        11,
+        15,
+        18,
+        20,
+        24,
+        26,
+        28,
+        31,
+        33,
+        35,
+        37,
+        43
+      ],
+      "bytes": 28813
+    },
+    {
+      "name": "coupling",
+      "file": "parts/coupling.svg",
+      "groupCount": 6,
+      "groupIds": [
+        "coupling",
+        "coupling-2",
+        "coupling-3",
+        "coupling-4",
+        "coupling-5",
+        "coupling-6"
+      ],
+      "zOrderIndices": [
+        6,
+        8,
+        13,
+        16,
+        22,
+        30
+      ],
+      "bytes": 36511
+    },
+    {
+      "name": "process",
+      "file": "parts/process.svg",
+      "groupCount": 14,
+      "groupIds": [
+        "process",
+        "process-2",
+        "process-3",
+        "process-4",
+        "process-5",
+        "process-6",
+        "process-7",
+        "process-8",
+        "process-9",
+        "process-10",
+        "process-11",
+        "process-12",
+        "process-13",
+        "process-14"
+      ],
+      "zOrderIndices": [
+        32,
+        41,
+        46,
+        54,
+        56,
+        58,
+        60,
+        62,
+        67,
+        70,
+        73,
+        75,
+        81,
+        83
+      ],
+      "bytes": 141349
+    },
+    {
+      "name": "sensor",
+      "file": "parts/sensor.svg",
+      "groupCount": 8,
+      "groupIds": [
+        "sensor",
+        "sensor-2",
+        "sensor-3",
+        "sensor-4",
+        "sensor-5",
+        "sensor-6",
+        "sensor-7",
+        "sensor-8"
+      ],
+      "zOrderIndices": [
+        39,
+        45,
+        47,
+        49,
+        51,
+        53,
+        55,
+        57
+      ],
+      "bytes": 24448
+    },
+    {
+      "name": "suction",
+      "file": "parts/suction.svg",
+      "groupCount": 17,
+      "groupIds": [
+        "suction",
+        "suction-2",
+        "suction-3",
+        "suction-4",
+        "suction-5",
+        "suction-6",
+        "suction-7",
+        "suction-8",
+        "suction-9",
+        "suction-10",
+        "suction-11",
+        "suction-12",
+        "suction-13",
+        "suction-14",
+        "suction-15",
+        "suction-16",
+        "suction-17"
+      ],
+      "zOrderIndices": [
+        61,
+        64,
+        69,
+        74,
+        77,
+        82,
+        84,
+        86,
+        88,
+        90,
+        92,
+        94,
+        96,
+        98,
+        100,
+        102,
+        104
+      ],
+      "bytes": 144730
+    },
+    {
+      "name": "discharge",
+      "file": "parts/discharge.svg",
+      "groupCount": 14,
+      "groupIds": [
+        "discharge",
+        "discharge-2",
+        "discharge-3",
+        "discharge-4",
+        "discharge-5",
+        "discharge-6",
+        "discharge-7",
+        "discharge-8",
+        "discharge-9",
+        "discharge-10",
+        "discharge-11",
+        "discharge-12",
+        "discharge-13",
+        "discharge-14"
+      ],
+      "zOrderIndices": [
+        65,
+        71,
+        79,
+        85,
+        87,
+        89,
+        91,
+        93,
+        95,
+        97,
+        99,
+        101,
+        103,
+        105
+      ],
+      "bytes": 198953
+    }
+  ],
+  "zOrder": [
+    {
+      "index": 0,
+      "tag": "defs",
+      "id": null,
+      "section": "_defs"
+    },
+    {
+      "index": 1,
+      "tag": "g",
+      "id": "base",
+      "section": "base"
+    },
+    {
+      "index": 2,
+      "tag": "g",
+      "id": "drive",
+      "section": "drive"
+    },
+    {
+      "index": 3,
+      "tag": "g",
+      "id": "base-2",
+      "section": "base"
+    },
+    {
+      "index": 4,
+      "tag": "g",
+      "id": "controls",
+      "section": "controls"
+    },
+    {
+      "index": 5,
+      "tag": "g",
+      "id": "base-3",
+      "section": "base"
+    },
+    {
+      "index": 6,
+      "tag": "g",
+      "id": "coupling",
+      "section": "coupling"
+    },
+    {
+      "index": 7,
+      "tag": "g",
+      "id": "base-4",
+      "section": "base"
+    },
+    {
+      "index": 8,
+      "tag": "g",
+      "id": "coupling-2",
+      "section": "coupling"
+    },
+    {
+      "index": 9,
+      "tag": "g",
+      "id": "drive-2",
+      "section": "drive"
+    },
+    {
+      "index": 10,
+      "tag": "g",
+      "id": "base-5",
+      "section": "base"
+    },
+    {
+      "index": 11,
+      "tag": "g",
+      "id": "controls-2",
+      "section": "controls"
+    },
+    {
+      "index": 12,
+      "tag": "g",
+      "id": "drive-3",
+      "section": "drive"
+    },
+    {
+      "index": 13,
+      "tag": "g",
+      "id": "coupling-3",
+      "section": "coupling"
+    },
+    {
+      "index": 14,
+      "tag": "g",
+      "id": "base-6",
+      "section": "base"
+    },
+    {
+      "index": 15,
+      "tag": "g",
+      "id": "controls-3",
+      "section": "controls"
+    },
+    {
+      "index": 16,
+      "tag": "g",
+      "id": "coupling-4",
+      "section": "coupling"
+    },
+    {
+      "index": 17,
+      "tag": "g",
+      "id": "base-7",
+      "section": "base"
+    },
+    {
+      "index": 18,
+      "tag": "g",
+      "id": "controls-4",
+      "section": "controls"
+    },
+    {
+      "index": 19,
+      "tag": "g",
+      "id": "base-8",
+      "section": "base"
+    },
+    {
+      "index": 20,
+      "tag": "g",
+      "id": "controls-5",
+      "section": "controls"
+    },
+    {
+      "index": 21,
+      "tag": "g",
+      "id": "base-9",
+      "section": "base"
+    },
+    {
+      "index": 22,
+      "tag": "g",
+      "id": "coupling-5",
+      "section": "coupling"
+    },
+    {
+      "index": 23,
+      "tag": "g",
+      "id": "base-10",
+      "section": "base"
+    },
+    {
+      "index": 24,
+      "tag": "g",
+      "id": "controls-6",
+      "section": "controls"
+    },
+    {
+      "index": 25,
+      "tag": "g",
+      "id": "base-11",
+      "section": "base"
+    },
+    {
+      "index": 26,
+      "tag": "g",
+      "id": "controls-7",
+      "section": "controls"
+    },
+    {
+      "index": 27,
+      "tag": "g",
+      "id": "base-12",
+      "section": "base"
+    },
+    {
+      "index": 28,
+      "tag": "g",
+      "id": "controls-8",
+      "section": "controls"
+    },
+    {
+      "index": 29,
+      "tag": "g",
+      "id": "drive-4",
+      "section": "drive"
+    },
+    {
+      "index": 30,
+      "tag": "g",
+      "id": "coupling-6",
+      "section": "coupling"
+    },
+    {
+      "index": 31,
+      "tag": "g",
+      "id": "controls-9",
+      "section": "controls"
+    },
+    {
+      "index": 32,
+      "tag": "g",
+      "id": "process",
+      "section": "process"
+    },
+    {
+      "index": 33,
+      "tag": "g",
+      "id": "controls-10",
+      "section": "controls"
+    },
+    {
+      "index": 34,
+      "tag": "g",
+      "id": "base-13",
+      "section": "base"
+    },
+    {
+      "index": 35,
+      "tag": "g",
+      "id": "controls-11",
+      "section": "controls"
+    },
+    {
+      "index": 36,
+      "tag": "g",
+      "id": "base-14",
+      "section": "base"
+    },
+    {
+      "index": 37,
+      "tag": "g",
+      "id": "controls-12",
+      "section": "controls"
+    },
+    {
+      "index": 38,
+      "tag": "g",
+      "id": "base-15",
+      "section": "base"
+    },
+    {
+      "index": 39,
+      "tag": "g",
+      "id": "sensor",
+      "section": "sensor"
+    },
+    {
+      "index": 40,
+      "tag": "g",
+      "id": "base-16",
+      "section": "base"
+    },
+    {
+      "index": 41,
+      "tag": "g",
+      "id": "process-2",
+      "section": "process"
+    },
+    {
+      "index": 42,
+      "tag": "g",
+      "id": "base-17",
+      "section": "base"
+    },
+    {
+      "index": 43,
+      "tag": "g",
+      "id": "controls-13",
+      "section": "controls"
+    },
+    {
+      "index": 44,
+      "tag": "g",
+      "id": "base-18",
+      "section": "base"
+    },
+    {
+      "index": 45,
+      "tag": "g",
+      "id": "sensor-2",
+      "section": "sensor"
+    },
+    {
+      "index": 46,
+      "tag": "g",
+      "id": "process-3",
+      "section": "process"
+    },
+    {
+      "index": 47,
+      "tag": "g",
+      "id": "sensor-3",
+      "section": "sensor"
+    },
+    {
+      "index": 48,
+      "tag": "g",
+      "id": "base-19",
+      "section": "base"
+    },
+    {
+      "index": 49,
+      "tag": "g",
+      "id": "sensor-4",
+      "section": "sensor"
+    },
+    {
+      "index": 50,
+      "tag": "g",
+      "id": "base-20",
+      "section": "base"
+    },
+    {
+      "index": 51,
+      "tag": "g",
+      "id": "sensor-5",
+      "section": "sensor"
+    },
+    {
+      "index": 52,
+      "tag": "g",
+      "id": "base-21",
+      "section": "base"
+    },
+    {
+      "index": 53,
+      "tag": "g",
+      "id": "sensor-6",
+      "section": "sensor"
+    },
+    {
+      "index": 54,
+      "tag": "g",
+      "id": "process-4",
+      "section": "process"
+    },
+    {
+      "index": 55,
+      "tag": "g",
+      "id": "sensor-7",
+      "section": "sensor"
+    },
+    {
+      "index": 56,
+      "tag": "g",
+      "id": "process-5",
+      "section": "process"
+    },
+    {
+      "index": 57,
+      "tag": "g",
+      "id": "sensor-8",
+      "section": "sensor"
+    },
+    {
+      "index": 58,
+      "tag": "g",
+      "id": "process-6",
+      "section": "process"
+    },
+    {
+      "index": 59,
+      "tag": "g",
+      "id": "base-22",
+      "section": "base"
+    },
+    {
+      "index": 60,
+      "tag": "g",
+      "id": "process-7",
+      "section": "process"
+    },
+    {
+      "index": 61,
+      "tag": "g",
+      "id": "suction",
+      "section": "suction"
+    },
+    {
+      "index": 62,
+      "tag": "g",
+      "id": "process-8",
+      "section": "process"
+    },
+    {
+      "index": 63,
+      "tag": "g",
+      "id": "base-23",
+      "section": "base"
+    },
+    {
+      "index": 64,
+      "tag": "g",
+      "id": "suction-2",
+      "section": "suction"
+    },
+    {
+      "index": 65,
+      "tag": "g",
+      "id": "discharge",
+      "section": "discharge"
+    },
+    {
+      "index": 66,
+      "tag": "g",
+      "id": "base-24",
+      "section": "base"
+    },
+    {
+      "index": 67,
+      "tag": "g",
+      "id": "process-9",
+      "section": "process"
+    },
+    {
+      "index": 68,
+      "tag": "g",
+      "id": "base-25",
+      "section": "base"
+    },
+    {
+      "index": 69,
+      "tag": "g",
+      "id": "suction-3",
+      "section": "suction"
+    },
+    {
+      "index": 70,
+      "tag": "g",
+      "id": "process-10",
+      "section": "process"
+    },
+    {
+      "index": 71,
+      "tag": "g",
+      "id": "discharge-2",
+      "section": "discharge"
+    },
+    {
+      "index": 72,
+      "tag": "g",
+      "id": "base-26",
+      "section": "base"
+    },
+    {
+      "index": 73,
+      "tag": "g",
+      "id": "process-11",
+      "section": "process"
+    },
+    {
+      "index": 74,
+      "tag": "g",
+      "id": "suction-4",
+      "section": "suction"
+    },
+    {
+      "index": 75,
+      "tag": "g",
+      "id": "process-12",
+      "section": "process"
+    },
+    {
+      "index": 76,
+      "tag": "g",
+      "id": "base-27",
+      "section": "base"
+    },
+    {
+      "index": 77,
+      "tag": "g",
+      "id": "suction-5",
+      "section": "suction"
+    },
+    {
+      "index": 78,
+      "tag": "g",
+      "id": "base-28",
+      "section": "base"
+    },
+    {
+      "index": 79,
+      "tag": "g",
+      "id": "discharge-3",
+      "section": "discharge"
+    },
+    {
+      "index": 80,
+      "tag": "g",
+      "id": "base-29",
+      "section": "base"
+    },
+    {
+      "index": 81,
+      "tag": "g",
+      "id": "process-13",
+      "section": "process"
+    },
+    {
+      "index": 82,
+      "tag": "g",
+      "id": "suction-6",
+      "section": "suction"
+    },
+    {
+      "index": 83,
+      "tag": "g",
+      "id": "process-14",
+      "section": "process"
+    },
+    {
+      "index": 84,
+      "tag": "g",
+      "id": "suction-7",
+      "section": "suction"
+    },
+    {
+      "index": 85,
+      "tag": "g",
+      "id": "discharge-4",
+      "section": "discharge"
+    },
+    {
+      "index": 86,
+      "tag": "g",
+      "id": "suction-8",
+      "section": "suction"
+    },
+    {
+      "index": 87,
+      "tag": "g",
+      "id": "discharge-5",
+      "section": "discharge"
+    },
+    {
+      "index": 88,
+      "tag": "g",
+      "id": "suction-9",
+      "section": "suction"
+    },
+    {
+      "index": 89,
+      "tag": "g",
+      "id": "discharge-6",
+      "section": "discharge"
+    },
+    {
+      "index": 90,
+      "tag": "g",
+      "id": "suction-10",
+      "section": "suction"
+    },
+    {
+      "index": 91,
+      "tag": "g",
+      "id": "discharge-7",
+      "section": "discharge"
+    },
+    {
+      "index": 92,
+      "tag": "g",
+      "id": "suction-11",
+      "section": "suction"
+    },
+    {
+      "index": 93,
+      "tag": "g",
+      "id": "discharge-8",
+      "section": "discharge"
+    },
+    {
+      "index": 94,
+      "tag": "g",
+      "id": "suction-12",
+      "section": "suction"
+    },
+    {
+      "index": 95,
+      "tag": "g",
+      "id": "discharge-9",
+      "section": "discharge"
+    },
+    {
+      "index": 96,
+      "tag": "g",
+      "id": "suction-13",
+      "section": "suction"
+    },
+    {
+      "index": 97,
+      "tag": "g",
+      "id": "discharge-10",
+      "section": "discharge"
+    },
+    {
+      "index": 98,
+      "tag": "g",
+      "id": "suction-14",
+      "section": "suction"
+    },
+    {
+      "index": 99,
+      "tag": "g",
+      "id": "discharge-11",
+      "section": "discharge"
+    },
+    {
+      "index": 100,
+      "tag": "g",
+      "id": "suction-15",
+      "section": "suction"
+    },
+    {
+      "index": 101,
+      "tag": "g",
+      "id": "discharge-12",
+      "section": "discharge"
+    },
+    {
+      "index": 102,
+      "tag": "g",
+      "id": "suction-16",
+      "section": "suction"
+    },
+    {
+      "index": 103,
+      "tag": "g",
+      "id": "discharge-13",
+      "section": "discharge"
+    },
+    {
+      "index": 104,
+      "tag": "g",
+      "id": "suction-17",
+      "section": "suction"
+    },
+    {
+      "index": 105,
+      "tag": "g",
+      "id": "discharge-14",
+      "section": "discharge"
+    }
+  ]
+}

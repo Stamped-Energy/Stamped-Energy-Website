@@ -1,0 +1,1191 @@
+{
+  "figure": "heat-exchanger",
+  "viewBox": "0 0 760 520",
+  "ariaLabel": "A shell-and-tube heat exchanger on two saddle supports bolted to a plinth: a bolted channel head with a pass partition at the near end, a floating-head bonnet at the far end, shell-side nozzles on top and toward the viewer, and a cutaway window in the shell showing baffles and a tube bundle with darker fouled patches. A second window in the channel shows the tubesheet with tube ends. A valve manifold carries isolation valves on all four streams and a bypass line with its valve on the tube side. A single outlet temperature transmitter on a thermowell in the shell-side outlet pipe, wired to a junction box, is the only highlighted part.",
+  "sourceRepo": "Stamped-Energy/stamped-external",
+  "sourceCommit": "eafa12fd438481b01cb7466b58fa36fcee7a7011",
+  "assembledLight": "assembled-light.svg",
+  "assembledDark": "assembled-dark.svg",
+  "buildScript": "build.mjs",
+  "sectionsFile": "sections.json",
+  "partCount": 8,
+  "totalTopLevelElements": 136,
+  "unassignedCount": 2,
+  "reassemblyExactMatch": true,
+  "reassemblyNote": "Top-level groups interleave across sections for painter's order. Reassemble by sorting each section's <g> nodes by zOrder index.",
+  "sections": [
+    {
+      "name": "base",
+      "file": "parts/base.svg",
+      "groupCount": 16,
+      "groupIds": [
+        "base",
+        "base-2",
+        "base-3",
+        "base-4",
+        "base-5",
+        "base-6",
+        "base-7",
+        "base-8",
+        "base-9",
+        "base-10",
+        "base-11",
+        "base-12",
+        "base-13",
+        "base-14",
+        "base-15",
+        "base-16"
+      ],
+      "zOrderIndices": [
+        1,
+        3,
+        5,
+        7,
+        10,
+        13,
+        15,
+        17,
+        22,
+        28,
+        31,
+        33,
+        36,
+        39,
+        41,
+        55
+      ],
+      "bytes": 47673
+    },
+    {
+      "name": "shell-side",
+      "file": "parts/shell-side.svg",
+      "groupCount": 22,
+      "groupIds": [
+        "shell-side",
+        "shell-side-2",
+        "shell-side-3",
+        "shell-side-4",
+        "shell-side-5",
+        "shell-side-6",
+        "shell-side-7",
+        "shell-side-8",
+        "shell-side-9",
+        "shell-side-10",
+        "shell-side-11",
+        "shell-side-12",
+        "shell-side-13",
+        "shell-side-14",
+        "shell-side-15",
+        "shell-side-16",
+        "shell-side-17",
+        "shell-side-18",
+        "shell-side-19",
+        "shell-side-20",
+        "shell-side-21",
+        "shell-side-22"
+      ],
+      "zOrderIndices": [
+        2,
+        4,
+        6,
+        9,
+        12,
+        19,
+        24,
+        26,
+        35,
+        38,
+        43,
+        46,
+        50,
+        54,
+        57,
+        72,
+        76,
+        107,
+        109,
+        115,
+        122,
+        124
+      ],
+      "bytes": 71145
+    },
+    {
+      "name": "structure",
+      "file": "parts/structure.svg",
+      "groupCount": 26,
+      "groupIds": [
+        "structure",
+        "structure-2",
+        "structure-3",
+        "structure-4",
+        "structure-5",
+        "structure-6",
+        "structure-9",
+        "structure-10",
+        "structure-11",
+        "structure-12",
+        "structure-13",
+        "structure-14",
+        "structure-15",
+        "structure-18",
+        "structure-19",
+        "structure-20",
+        "structure-21",
+        "structure-22",
+        "structure-23",
+        "structure-24",
+        "structure-25",
+        "structure-26",
+        "structure-27",
+        "structure-28",
+        "structure-29",
+        "structure-30"
+      ],
+      "zOrderIndices": [
+        8,
+        11,
+        14,
+        16,
+        18,
+        21,
+        34,
+        37,
+        40,
+        48,
+        52,
+        56,
+        58,
+        74,
+        78,
+        81,
+        83,
+        87,
+        90,
+        95,
+        97,
+        104,
+        118,
+        123,
+        127,
+        129
+      ],
+      "bytes": 158425
+    },
+    {
+      "name": "manifold",
+      "file": "parts/manifold.svg",
+      "groupCount": 35,
+      "groupIds": [
+        "manifold",
+        "manifold-2",
+        "manifold-3",
+        "manifold-4",
+        "manifold-5",
+        "manifold-6",
+        "manifold-7",
+        "manifold-8",
+        "manifold-9",
+        "manifold-10",
+        "manifold-11",
+        "manifold-12",
+        "manifold-13",
+        "manifold-14",
+        "manifold-15",
+        "manifold-16",
+        "manifold-17",
+        "manifold-18",
+        "manifold-19",
+        "manifold-20",
+        "manifold-21",
+        "manifold-22",
+        "manifold-23",
+        "manifold-24",
+        "manifold-25",
+        "manifold-26",
+        "manifold-27",
+        "manifold-28",
+        "manifold-29",
+        "manifold-30",
+        "manifold-31",
+        "manifold-32",
+        "manifold-33",
+        "manifold-34",
+        "manifold-35"
+      ],
+      "zOrderIndices": [
+        20,
+        23,
+        25,
+        27,
+        29,
+        51,
+        53,
+        59,
+        61,
+        63,
+        65,
+        69,
+        71,
+        73,
+        75,
+        77,
+        82,
+        86,
+        91,
+        94,
+        98,
+        100,
+        103,
+        105,
+        110,
+        112,
+        114,
+        117,
+        119,
+        121,
+        125,
+        128,
+        131,
+        133,
+        135
+      ],
+      "bytes": 338171
+    },
+    {
+      "name": "controls",
+      "file": "parts/controls.svg",
+      "groupCount": 5,
+      "groupIds": [
+        "controls",
+        "controls-2",
+        "controls-3",
+        "controls-4",
+        "controls-5"
+      ],
+      "zOrderIndices": [
+        30,
+        44,
+        67,
+        106,
+        113
+      ],
+      "bytes": 17768
+    },
+    {
+      "name": "tube-side",
+      "file": "parts/tube-side.svg",
+      "groupCount": 19,
+      "groupIds": [
+        "tube-side",
+        "tube-side-2",
+        "tube-side-3",
+        "tube-side-4",
+        "tube-side-5",
+        "tube-side-6",
+        "tube-side-7",
+        "tube-side-8",
+        "tube-side-9",
+        "tube-side-10",
+        "tube-side-11",
+        "tube-side-12",
+        "tube-side-13",
+        "tube-side-14",
+        "tube-side-15",
+        "tube-side-16",
+        "tube-side-17",
+        "tube-side-18",
+        "tube-side-19"
+      ],
+      "zOrderIndices": [
+        42,
+        45,
+        47,
+        49,
+        62,
+        68,
+        80,
+        85,
+        88,
+        92,
+        96,
+        99,
+        102,
+        111,
+        126,
+        130,
+        132,
+        134,
+        136
+      ],
+      "bytes": 66756
+    },
+    {
+      "name": "sensor",
+      "file": "parts/sensor.svg",
+      "groupCount": 11,
+      "groupIds": [
+        "sensor",
+        "sensor-2",
+        "sensor-3",
+        "sensor-4",
+        "sensor-5",
+        "sensor-6",
+        "sensor-7",
+        "sensor-8",
+        "sensor-9",
+        "sensor-10",
+        "sensor-11"
+      ],
+      "zOrderIndices": [
+        60,
+        64,
+        70,
+        79,
+        84,
+        89,
+        93,
+        101,
+        108,
+        116,
+        120
+      ],
+      "bytes": 31816
+    },
+    {
+      "name": "unassigned",
+      "file": "parts/unassigned.svg",
+      "groupCount": 2,
+      "groupIds": [],
+      "zOrderIndices": [
+        32,
+        66
+      ],
+      "bytes": 50334
+    }
+  ],
+  "zOrder": [
+    {
+      "index": 0,
+      "tag": "defs",
+      "id": null,
+      "section": "_defs"
+    },
+    {
+      "index": 1,
+      "tag": "g",
+      "id": "base",
+      "section": "base"
+    },
+    {
+      "index": 2,
+      "tag": "g",
+      "id": "shell-side",
+      "section": "shell-side"
+    },
+    {
+      "index": 3,
+      "tag": "g",
+      "id": "base-2",
+      "section": "base"
+    },
+    {
+      "index": 4,
+      "tag": "g",
+      "id": "shell-side-2",
+      "section": "shell-side"
+    },
+    {
+      "index": 5,
+      "tag": "g",
+      "id": "base-3",
+      "section": "base"
+    },
+    {
+      "index": 6,
+      "tag": "g",
+      "id": "shell-side-3",
+      "section": "shell-side"
+    },
+    {
+      "index": 7,
+      "tag": "g",
+      "id": "base-4",
+      "section": "base"
+    },
+    {
+      "index": 8,
+      "tag": "g",
+      "id": "structure",
+      "section": "structure"
+    },
+    {
+      "index": 9,
+      "tag": "g",
+      "id": "shell-side-4",
+      "section": "shell-side"
+    },
+    {
+      "index": 10,
+      "tag": "g",
+      "id": "base-5",
+      "section": "base"
+    },
+    {
+      "index": 11,
+      "tag": "g",
+      "id": "structure-2",
+      "section": "structure"
+    },
+    {
+      "index": 12,
+      "tag": "g",
+      "id": "shell-side-5",
+      "section": "shell-side"
+    },
+    {
+      "index": 13,
+      "tag": "g",
+      "id": "base-6",
+      "section": "base"
+    },
+    {
+      "index": 14,
+      "tag": "g",
+      "id": "structure-3",
+      "section": "structure"
+    },
+    {
+      "index": 15,
+      "tag": "g",
+      "id": "base-7",
+      "section": "base"
+    },
+    {
+      "index": 16,
+      "tag": "g",
+      "id": "structure-4",
+      "section": "structure"
+    },
+    {
+      "index": 17,
+      "tag": "g",
+      "id": "base-8",
+      "section": "base"
+    },
+    {
+      "index": 18,
+      "tag": "g",
+      "id": "structure-5",
+      "section": "structure"
+    },
+    {
+      "index": 19,
+      "tag": "g",
+      "id": "shell-side-6",
+      "section": "shell-side"
+    },
+    {
+      "index": 20,
+      "tag": "g",
+      "id": "manifold",
+      "section": "manifold"
+    },
+    {
+      "index": 21,
+      "tag": "g",
+      "id": "structure-6",
+      "section": "structure"
+    },
+    {
+      "index": 22,
+      "tag": "g",
+      "id": "base-9",
+      "section": "base"
+    },
+    {
+      "index": 23,
+      "tag": "g",
+      "id": "manifold-2",
+      "section": "manifold"
+    },
+    {
+      "index": 24,
+      "tag": "g",
+      "id": "shell-side-7",
+      "section": "shell-side"
+    },
+    {
+      "index": 25,
+      "tag": "g",
+      "id": "manifold-3",
+      "section": "manifold"
+    },
+    {
+      "index": 26,
+      "tag": "g",
+      "id": "shell-side-8",
+      "section": "shell-side"
+    },
+    {
+      "index": 27,
+      "tag": "g",
+      "id": "manifold-4",
+      "section": "manifold"
+    },
+    {
+      "index": 28,
+      "tag": "g",
+      "id": "base-10",
+      "section": "base"
+    },
+    {
+      "index": 29,
+      "tag": "g",
+      "id": "manifold-5",
+      "section": "manifold"
+    },
+    {
+      "index": 30,
+      "tag": "g",
+      "id": "controls",
+      "section": "controls"
+    },
+    {
+      "index": 31,
+      "tag": "g",
+      "id": "base-11",
+      "section": "base"
+    },
+    {
+      "index": 32,
+      "tag": "g",
+      "id": null,
+      "section": "unassigned"
+    },
+    {
+      "index": 33,
+      "tag": "g",
+      "id": "base-12",
+      "section": "base"
+    },
+    {
+      "index": 34,
+      "tag": "g",
+      "id": "structure-9",
+      "section": "structure"
+    },
+    {
+      "index": 35,
+      "tag": "g",
+      "id": "shell-side-9",
+      "section": "shell-side"
+    },
+    {
+      "index": 36,
+      "tag": "g",
+      "id": "base-13",
+      "section": "base"
+    },
+    {
+      "index": 37,
+      "tag": "g",
+      "id": "structure-10",
+      "section": "structure"
+    },
+    {
+      "index": 38,
+      "tag": "g",
+      "id": "shell-side-10",
+      "section": "shell-side"
+    },
+    {
+      "index": 39,
+      "tag": "g",
+      "id": "base-14",
+      "section": "base"
+    },
+    {
+      "index": 40,
+      "tag": "g",
+      "id": "structure-11",
+      "section": "structure"
+    },
+    {
+      "index": 41,
+      "tag": "g",
+      "id": "base-15",
+      "section": "base"
+    },
+    {
+      "index": 42,
+      "tag": "g",
+      "id": "tube-side",
+      "section": "tube-side"
+    },
+    {
+      "index": 43,
+      "tag": "g",
+      "id": "shell-side-11",
+      "section": "shell-side"
+    },
+    {
+      "index": 44,
+      "tag": "g",
+      "id": "controls-2",
+      "section": "controls"
+    },
+    {
+      "index": 45,
+      "tag": "g",
+      "id": "tube-side-2",
+      "section": "tube-side"
+    },
+    {
+      "index": 46,
+      "tag": "g",
+      "id": "shell-side-12",
+      "section": "shell-side"
+    },
+    {
+      "index": 47,
+      "tag": "g",
+      "id": "tube-side-3",
+      "section": "tube-side"
+    },
+    {
+      "index": 48,
+      "tag": "g",
+      "id": "structure-12",
+      "section": "structure"
+    },
+    {
+      "index": 49,
+      "tag": "g",
+      "id": "tube-side-4",
+      "section": "tube-side"
+    },
+    {
+      "index": 50,
+      "tag": "g",
+      "id": "shell-side-13",
+      "section": "shell-side"
+    },
+    {
+      "index": 51,
+      "tag": "g",
+      "id": "manifold-6",
+      "section": "manifold"
+    },
+    {
+      "index": 52,
+      "tag": "g",
+      "id": "structure-13",
+      "section": "structure"
+    },
+    {
+      "index": 53,
+      "tag": "g",
+      "id": "manifold-7",
+      "section": "manifold"
+    },
+    {
+      "index": 54,
+      "tag": "g",
+      "id": "shell-side-14",
+      "section": "shell-side"
+    },
+    {
+      "index": 55,
+      "tag": "g",
+      "id": "base-16",
+      "section": "base"
+    },
+    {
+      "index": 56,
+      "tag": "g",
+      "id": "structure-14",
+      "section": "structure"
+    },
+    {
+      "index": 57,
+      "tag": "g",
+      "id": "shell-side-15",
+      "section": "shell-side"
+    },
+    {
+      "index": 58,
+      "tag": "g",
+      "id": "structure-15",
+      "section": "structure"
+    },
+    {
+      "index": 59,
+      "tag": "g",
+      "id": "manifold-8",
+      "section": "manifold"
+    },
+    {
+      "index": 60,
+      "tag": "g",
+      "id": "sensor",
+      "section": "sensor"
+    },
+    {
+      "index": 61,
+      "tag": "g",
+      "id": "manifold-9",
+      "section": "manifold"
+    },
+    {
+      "index": 62,
+      "tag": "g",
+      "id": "tube-side-5",
+      "section": "tube-side"
+    },
+    {
+      "index": 63,
+      "tag": "g",
+      "id": "manifold-10",
+      "section": "manifold"
+    },
+    {
+      "index": 64,
+      "tag": "g",
+      "id": "sensor-2",
+      "section": "sensor"
+    },
+    {
+      "index": 65,
+      "tag": "g",
+      "id": "manifold-11",
+      "section": "manifold"
+    },
+    {
+      "index": 66,
+      "tag": "g",
+      "id": null,
+      "section": "unassigned"
+    },
+    {
+      "index": 67,
+      "tag": "g",
+      "id": "controls-3",
+      "section": "controls"
+    },
+    {
+      "index": 68,
+      "tag": "g",
+      "id": "tube-side-6",
+      "section": "tube-side"
+    },
+    {
+      "index": 69,
+      "tag": "g",
+      "id": "manifold-12",
+      "section": "manifold"
+    },
+    {
+      "index": 70,
+      "tag": "g",
+      "id": "sensor-3",
+      "section": "sensor"
+    },
+    {
+      "index": 71,
+      "tag": "g",
+      "id": "manifold-13",
+      "section": "manifold"
+    },
+    {
+      "index": 72,
+      "tag": "g",
+      "id": "shell-side-16",
+      "section": "shell-side"
+    },
+    {
+      "index": 73,
+      "tag": "g",
+      "id": "manifold-14",
+      "section": "manifold"
+    },
+    {
+      "index": 74,
+      "tag": "g",
+      "id": "structure-18",
+      "section": "structure"
+    },
+    {
+      "index": 75,
+      "tag": "g",
+      "id": "manifold-15",
+      "section": "manifold"
+    },
+    {
+      "index": 76,
+      "tag": "g",
+      "id": "shell-side-17",
+      "section": "shell-side"
+    },
+    {
+      "index": 77,
+      "tag": "g",
+      "id": "manifold-16",
+      "section": "manifold"
+    },
+    {
+      "index": 78,
+      "tag": "g",
+      "id": "structure-19",
+      "section": "structure"
+    },
+    {
+      "index": 79,
+      "tag": "g",
+      "id": "sensor-4",
+      "section": "sensor"
+    },
+    {
+      "index": 80,
+      "tag": "g",
+      "id": "tube-side-7",
+      "section": "tube-side"
+    },
+    {
+      "index": 81,
+      "tag": "g",
+      "id": "structure-20",
+      "section": "structure"
+    },
+    {
+      "index": 82,
+      "tag": "g",
+      "id": "manifold-17",
+      "section": "manifold"
+    },
+    {
+      "index": 83,
+      "tag": "g",
+      "id": "structure-21",
+      "section": "structure"
+    },
+    {
+      "index": 84,
+      "tag": "g",
+      "id": "sensor-5",
+      "section": "sensor"
+    },
+    {
+      "index": 85,
+      "tag": "g",
+      "id": "tube-side-8",
+      "section": "tube-side"
+    },
+    {
+      "index": 86,
+      "tag": "g",
+      "id": "manifold-18",
+      "section": "manifold"
+    },
+    {
+      "index": 87,
+      "tag": "g",
+      "id": "structure-22",
+      "section": "structure"
+    },
+    {
+      "index": 88,
+      "tag": "g",
+      "id": "tube-side-9",
+      "section": "tube-side"
+    },
+    {
+      "index": 89,
+      "tag": "g",
+      "id": "sensor-6",
+      "section": "sensor"
+    },
+    {
+      "index": 90,
+      "tag": "g",
+      "id": "structure-23",
+      "section": "structure"
+    },
+    {
+      "index": 91,
+      "tag": "g",
+      "id": "manifold-19",
+      "section": "manifold"
+    },
+    {
+      "index": 92,
+      "tag": "g",
+      "id": "tube-side-10",
+      "section": "tube-side"
+    },
+    {
+      "index": 93,
+      "tag": "g",
+      "id": "sensor-7",
+      "section": "sensor"
+    },
+    {
+      "index": 94,
+      "tag": "g",
+      "id": "manifold-20",
+      "section": "manifold"
+    },
+    {
+      "index": 95,
+      "tag": "g",
+      "id": "structure-24",
+      "section": "structure"
+    },
+    {
+      "index": 96,
+      "tag": "g",
+      "id": "tube-side-11",
+      "section": "tube-side"
+    },
+    {
+      "index": 97,
+      "tag": "g",
+      "id": "structure-25",
+      "section": "structure"
+    },
+    {
+      "index": 98,
+      "tag": "g",
+      "id": "manifold-21",
+      "section": "manifold"
+    },
+    {
+      "index": 99,
+      "tag": "g",
+      "id": "tube-side-12",
+      "section": "tube-side"
+    },
+    {
+      "index": 100,
+      "tag": "g",
+      "id": "manifold-22",
+      "section": "manifold"
+    },
+    {
+      "index": 101,
+      "tag": "g",
+      "id": "sensor-8",
+      "section": "sensor"
+    },
+    {
+      "index": 102,
+      "tag": "g",
+      "id": "tube-side-13",
+      "section": "tube-side"
+    },
+    {
+      "index": 103,
+      "tag": "g",
+      "id": "manifold-23",
+      "section": "manifold"
+    },
+    {
+      "index": 104,
+      "tag": "g",
+      "id": "structure-26",
+      "section": "structure"
+    },
+    {
+      "index": 105,
+      "tag": "g",
+      "id": "manifold-24",
+      "section": "manifold"
+    },
+    {
+      "index": 106,
+      "tag": "g",
+      "id": "controls-4",
+      "section": "controls"
+    },
+    {
+      "index": 107,
+      "tag": "g",
+      "id": "shell-side-18",
+      "section": "shell-side"
+    },
+    {
+      "index": 108,
+      "tag": "g",
+      "id": "sensor-9",
+      "section": "sensor"
+    },
+    {
+      "index": 109,
+      "tag": "g",
+      "id": "shell-side-19",
+      "section": "shell-side"
+    },
+    {
+      "index": 110,
+      "tag": "g",
+      "id": "manifold-25",
+      "section": "manifold"
+    },
+    {
+      "index": 111,
+      "tag": "g",
+      "id": "tube-side-14",
+      "section": "tube-side"
+    },
+    {
+      "index": 112,
+      "tag": "g",
+      "id": "manifold-26",
+      "section": "manifold"
+    },
+    {
+      "index": 113,
+      "tag": "g",
+      "id": "controls-5",
+      "section": "controls"
+    },
+    {
+      "index": 114,
+      "tag": "g",
+      "id": "manifold-27",
+      "section": "manifold"
+    },
+    {
+      "index": 115,
+      "tag": "g",
+      "id": "shell-side-20",
+      "section": "shell-side"
+    },
+    {
+      "index": 116,
+      "tag": "g",
+      "id": "sensor-10",
+      "section": "sensor"
+    },
+    {
+      "index": 117,
+      "tag": "g",
+      "id": "manifold-28",
+      "section": "manifold"
+    },
+    {
+      "index": 118,
+      "tag": "g",
+      "id": "structure-27",
+      "section": "structure"
+    },
+    {
+      "index": 119,
+      "tag": "g",
+      "id": "manifold-29",
+      "section": "manifold"
+    },
+    {
+      "index": 120,
+      "tag": "g",
+      "id": "sensor-11",
+      "section": "sensor"
+    },
+    {
+      "index": 121,
+      "tag": "g",
+      "id": "manifold-30",
+      "section": "manifold"
+    },
+    {
+      "index": 122,
+      "tag": "g",
+      "id": "shell-side-21",
+      "section": "shell-side"
+    },
+    {
+      "index": 123,
+      "tag": "g",
+      "id": "structure-28",
+      "section": "structure"
+    },
+    {
+      "index": 124,
+      "tag": "g",
+      "id": "shell-side-22",
+      "section": "shell-side"
+    },
+    {
+      "index": 125,
+      "tag": "g",
+      "id": "manifold-31",
+      "section": "manifold"
+    },
+    {
+      "index": 126,
+      "tag": "g",
+      "id": "tube-side-15",
+      "section": "tube-side"
+    },
+    {
+      "index": 127,
+      "tag": "g",
+      "id": "structure-29",
+      "section": "structure"
+    },
+    {
+      "index": 128,
+      "tag": "g",
+      "id": "manifold-32",
+      "section": "manifold"
+    },
+    {
+      "index": 129,
+      "tag": "g",
+      "id": "structure-30",
+      "section": "structure"
+    },
+    {
+      "index": 130,
+      "tag": "g",
+      "id": "tube-side-16",
+      "section": "tube-side"
+    },
+    {
+      "index": 131,
+      "tag": "g",
+      "id": "manifold-33",
+      "section": "manifold"
+    },
+    {
+      "index": 132,
+      "tag": "g",
+      "id": "tube-side-17",
+      "section": "tube-side"
+    },
+    {
+      "index": 133,
+      "tag": "g",
+      "id": "manifold-34",
+      "section": "manifold"
+    },
+    {
+      "index": 134,
+      "tag": "g",
+      "id": "tube-side-18",
+      "section": "tube-side"
+    },
+    {
+      "index": 135,
+      "tag": "g",
+      "id": "manifold-35",
+      "section": "manifold"
+    },
+    {
+      "index": 136,
+      "tag": "g",
+      "id": "tube-side-19",
+      "section": "tube-side"
+    }
+  ]
+}

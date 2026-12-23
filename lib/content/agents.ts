@@ -37,14 +37,14 @@ export type AgentArea = {
 export const agentStepLabels: Record<AgentStep, string> = {
   monitoring: "Monitoring",
   decision: "Decision making",
-  autonomous: "Acts on its own",
+  autonomous: "Inside approved limits",
 };
 
 export const agentsSection = {
   badge: "Agents",
   title: "Agents for every part of the plant.",
   intro:
-    "Each agent does one job, from the records your plant already keeps. In process and quality, a change that has proved itself is applied on its own, within the limits your plant head has set.",
+    "Each agent does one job from the records your plant already keeps. Your team approves each change, and the ones that prove themselves keep running inside your limits.",
   sampleLabel: "Sample finding",
   sampleCaption: "Illustrative. Written from the kind of records a plant already keeps.",
   findLabels: { found: "What we found", opportunity: "The opportunity", capture: "How we capture it" },
@@ -101,8 +101,8 @@ export const agentAreas: AgentArea[] = [
         jobs: [
           {
             id: "apply",
-            name: "Applies proven changes on its own",
-            line: "Once a change has proved itself, Stamped applies it to the process settings by itself, and never outside the range you allowed.",
+            name: "Keeps approved changes inside limits",
+            line: "Your team approves each change, and the ones that prove themselves keep running inside your limits.",
           },
           {
             id: "product-settings",
@@ -119,7 +119,7 @@ export const agentAreas: AgentArea[] = [
       found: "The settings on this run have moved away from where your best runs held them.",
       opportunity: "Brought back now, the rest of the run stays in spec and uses less energy per good part.",
       capture:
-        "You approve once. After that, Stamped applies this change on its own whenever the run drifts this way, within the range you signed off.",
+        "Your team approves each change, and once it proves itself it keeps running inside your limits whenever the run drifts this way.",
       actions: ["Evidence", "Approve", "Comment"],
     },
     pageSample: {
@@ -128,7 +128,7 @@ export const agentAreas: AgentArea[] = [
       found: "The settings from this product's last good run differ from what the line is running now.",
       opportunity: "Started on the right settings, the first parts of the run are good parts.",
       capture:
-        "You approve once. After that, Stamped loads the right settings on its own each time this product comes up, within the range you signed off.",
+        "Your team approves each change, and once it proves itself the right settings keep running inside your limits each time this product comes up.",
       actions: ["Evidence", "Approve", "Comment"],
     },
   },
@@ -143,7 +143,7 @@ export const agentAreas: AgentArea[] = [
           {
             id: "warn",
             name: "Warns while the batch can still be saved",
-            line: "A batch drifting toward the conditions seen before past rejections is flagged to the person who can act.",
+            line: "A batch drifting toward the conditions seen before past scrap is flagged to the person who can act.",
           },
           {
             id: "records",
@@ -173,7 +173,7 @@ export const agentAreas: AgentArea[] = [
           {
             id: "reject-cost",
             name: "Counts what a reject really cost",
-            line: "The energy and material in parts that never ship sit next to your rejections.",
+            line: "The energy and material in parts that never ship sit next to your scrap.",
           },
         ],
       },
@@ -183,7 +183,7 @@ export const agentAreas: AgentArea[] = [
           {
             id: "correct",
             name: "Corrects the run that is drifting",
-            line: "Where a process setting is the cause, Stamped brings it back on its own, within the range your team has set.",
+            line: "Where a process setting is the cause, your team approves the correction, and proven changes keep running inside your limits.",
           },
         ],
       },
@@ -192,7 +192,7 @@ export const agentAreas: AgentArea[] = [
     homeSample: {
       tag: "Quality · A batch heading for rejection",
       headline: "This batch looks like the ones that failed. It has not left the line yet.",
-      found: "The signals on this batch are following the pattern seen before past rejections.",
+      found: "The signals on this batch are following the pattern seen before past scrap.",
       opportunity: "Fixed now, the material and energy already in it go into parts you can ship.",
       capture:
         "The shift lead gets the warning with the evidence. Where a process setting is the cause, Stamped corrects it within the range your team has set.",

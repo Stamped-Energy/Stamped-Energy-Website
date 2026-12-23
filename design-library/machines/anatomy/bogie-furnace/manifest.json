@@ -1,0 +1,582 @@
+{
+  "figure": "bogie-furnace",
+  "viewBox": "0 0 760 520",
+  "ariaLabel": "A bogie-hearth (car-bottom) heat-treatment furnace. A refractory-lined steel casing with stiffener channels, an expansion-jointed roof, a vertical-lift door raised on chains and counterweights, and six side-fired burners fed from a combustion air main. The bogie car is rolled about a third of the way out on rails, carrying two forged rings and a shaft on refractory piers. Three roof thermocouples, one per zone, read the temperature; the zone 2 control thermocouple is highlighted.",
+  "sourceRepo": "Stamped-Energy/stamped-external",
+  "sourceCommit": "eafa12fd438481b01cb7466b58fa36fcee7a7011",
+  "assembledLight": "assembled-light.svg",
+  "assembledDark": "assembled-dark.svg",
+  "buildScript": "build.mjs",
+  "sectionsFile": "sections.json",
+  "partCount": 11,
+  "totalTopLevelElements": 56,
+  "unassignedCount": 1,
+  "reassemblyExactMatch": true,
+  "reassemblyNote": "Top-level groups interleave across sections for painter's order. Reassemble by sorting each section's <g> nodes by zOrder index.",
+  "sections": [
+    {
+      "name": "base",
+      "file": "parts/base.svg",
+      "groupCount": 1,
+      "groupIds": [
+        "base"
+      ],
+      "zOrderIndices": [
+        1
+      ],
+      "bytes": 51342
+    },
+    {
+      "name": "structure",
+      "file": "parts/structure.svg",
+      "groupCount": 13,
+      "groupIds": [
+        "structure",
+        "structure-2",
+        "structure-3",
+        "structure-4",
+        "structure-5",
+        "structure-6",
+        "structure-7",
+        "structure-8",
+        "structure-9",
+        "structure-10",
+        "structure-11",
+        "structure-12",
+        "structure-13"
+      ],
+      "zOrderIndices": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        19,
+        22,
+        27,
+        52,
+        55
+      ],
+      "bytes": 93131
+    },
+    {
+      "name": "bogie",
+      "file": "parts/bogie.svg",
+      "groupCount": 1,
+      "groupIds": [
+        "bogie-2"
+      ],
+      "zOrderIndices": [
+        31
+      ],
+      "bytes": 90908
+    },
+    {
+      "name": "utilities",
+      "file": "parts/utilities.svg",
+      "groupCount": 20,
+      "groupIds": [
+        "utilities",
+        "utilities-2",
+        "utilities-3",
+        "utilities-4",
+        "utilities-5",
+        "utilities-6",
+        "utilities-7",
+        "utilities-8",
+        "utilities-9",
+        "utilities-10",
+        "utilities-11",
+        "utilities-12",
+        "utilities-13",
+        "utilities-14",
+        "utilities-15",
+        "utilities-16",
+        "utilities-17",
+        "utilities-18",
+        "utilities-19",
+        "utilities-20"
+      ],
+      "zOrderIndices": [
+        5,
+        9,
+        11,
+        15,
+        21,
+        23,
+        25,
+        28,
+        30,
+        32,
+        35,
+        37,
+        39,
+        41,
+        43,
+        45,
+        47,
+        49,
+        51,
+        53
+      ],
+      "bytes": 223422
+    },
+    {
+      "name": "instruments",
+      "file": "parts/instruments.svg",
+      "groupCount": 2,
+      "groupIds": [
+        "instruments",
+        "instruments-2"
+      ],
+      "zOrderIndices": [
+        7,
+        18
+      ],
+      "bytes": 33739
+    },
+    {
+      "name": "sensor",
+      "file": "parts/sensor.svg",
+      "groupCount": 1,
+      "groupIds": [
+        "sensor"
+      ],
+      "zOrderIndices": [
+        13
+      ],
+      "bytes": 17084
+    },
+    {
+      "name": "burners",
+      "file": "parts/burners.svg",
+      "groupCount": 6,
+      "groupIds": [
+        "burners",
+        "burners-2",
+        "burners-3",
+        "burners-4",
+        "burners-5",
+        "burners-6"
+      ],
+      "zOrderIndices": [
+        17,
+        20,
+        24,
+        29,
+        36,
+        42
+      ],
+      "bytes": 230724
+    },
+    {
+      "name": "controls",
+      "file": "parts/controls.svg",
+      "groupCount": 2,
+      "groupIds": [
+        "controls",
+        "controls-2"
+      ],
+      "zOrderIndices": [
+        26,
+        34
+      ],
+      "bytes": 24121
+    },
+    {
+      "name": "load",
+      "file": "parts/load.svg",
+      "groupCount": 1,
+      "groupIds": [
+        "load"
+      ],
+      "zOrderIndices": [
+        33
+      ],
+      "bytes": 51772
+    },
+    {
+      "name": "door",
+      "file": "parts/door.svg",
+      "groupCount": 8,
+      "groupIds": [
+        "door",
+        "door-2",
+        "door-3",
+        "door-4",
+        "door-5",
+        "door-6",
+        "door-7",
+        "door-8"
+      ],
+      "zOrderIndices": [
+        38,
+        40,
+        44,
+        46,
+        48,
+        50,
+        54,
+        56
+      ],
+      "bytes": 74078
+    },
+    {
+      "name": "unassigned",
+      "file": "parts/unassigned.svg",
+      "groupCount": 1,
+      "groupIds": [],
+      "zOrderIndices": [
+        3
+      ],
+      "bytes": 60357
+    }
+  ],
+  "zOrder": [
+    {
+      "index": 0,
+      "tag": "defs",
+      "id": null,
+      "section": "_defs"
+    },
+    {
+      "index": 1,
+      "tag": "g",
+      "id": "base",
+      "section": "base"
+    },
+    {
+      "index": 2,
+      "tag": "g",
+      "id": "structure",
+      "section": "structure"
+    },
+    {
+      "index": 3,
+      "tag": "g",
+      "id": null,
+      "section": "unassigned"
+    },
+    {
+      "index": 4,
+      "tag": "g",
+      "id": "structure-2",
+      "section": "structure"
+    },
+    {
+      "index": 5,
+      "tag": "g",
+      "id": "utilities",
+      "section": "utilities"
+    },
+    {
+      "index": 6,
+      "tag": "g",
+      "id": "structure-3",
+      "section": "structure"
+    },
+    {
+      "index": 7,
+      "tag": "g",
+      "id": "instruments",
+      "section": "instruments"
+    },
+    {
+      "index": 8,
+      "tag": "g",
+      "id": "structure-4",
+      "section": "structure"
+    },
+    {
+      "index": 9,
+      "tag": "g",
+      "id": "utilities-2",
+      "section": "utilities"
+    },
+    {
+      "index": 10,
+      "tag": "g",
+      "id": "structure-5",
+      "section": "structure"
+    },
+    {
+      "index": 11,
+      "tag": "g",
+      "id": "utilities-3",
+      "section": "utilities"
+    },
+    {
+      "index": 12,
+      "tag": "g",
+      "id": "structure-6",
+      "section": "structure"
+    },
+    {
+      "index": 13,
+      "tag": "g",
+      "id": "sensor",
+      "section": "sensor"
+    },
+    {
+      "index": 14,
+      "tag": "g",
+      "id": "structure-7",
+      "section": "structure"
+    },
+    {
+      "index": 15,
+      "tag": "g",
+      "id": "utilities-4",
+      "section": "utilities"
+    },
+    {
+      "index": 16,
+      "tag": "g",
+      "id": "structure-8",
+      "section": "structure"
+    },
+    {
+      "index": 17,
+      "tag": "g",
+      "id": "burners",
+      "section": "burners"
+    },
+    {
+      "index": 18,
+      "tag": "g",
+      "id": "instruments-2",
+      "section": "instruments"
+    },
+    {
+      "index": 19,
+      "tag": "g",
+      "id": "structure-9",
+      "section": "structure"
+    },
+    {
+      "index": 20,
+      "tag": "g",
+      "id": "burners-2",
+      "section": "burners"
+    },
+    {
+      "index": 21,
+      "tag": "g",
+      "id": "utilities-5",
+      "section": "utilities"
+    },
+    {
+      "index": 22,
+      "tag": "g",
+      "id": "structure-10",
+      "section": "structure"
+    },
+    {
+      "index": 23,
+      "tag": "g",
+      "id": "utilities-6",
+      "section": "utilities"
+    },
+    {
+      "index": 24,
+      "tag": "g",
+      "id": "burners-3",
+      "section": "burners"
+    },
+    {
+      "index": 25,
+      "tag": "g",
+      "id": "utilities-7",
+      "section": "utilities"
+    },
+    {
+      "index": 26,
+      "tag": "g",
+      "id": "controls",
+      "section": "controls"
+    },
+    {
+      "index": 27,
+      "tag": "g",
+      "id": "structure-11",
+      "section": "structure"
+    },
+    {
+      "index": 28,
+      "tag": "g",
+      "id": "utilities-8",
+      "section": "utilities"
+    },
+    {
+      "index": 29,
+      "tag": "g",
+      "id": "burners-4",
+      "section": "burners"
+    },
+    {
+      "index": 30,
+      "tag": "g",
+      "id": "utilities-9",
+      "section": "utilities"
+    },
+    {
+      "index": 31,
+      "tag": "g",
+      "id": "bogie-2",
+      "section": "bogie"
+    },
+    {
+      "index": 32,
+      "tag": "g",
+      "id": "utilities-10",
+      "section": "utilities"
+    },
+    {
+      "index": 33,
+      "tag": "g",
+      "id": "load",
+      "section": "load"
+    },
+    {
+      "index": 34,
+      "tag": "g",
+      "id": "controls-2",
+      "section": "controls"
+    },
+    {
+      "index": 35,
+      "tag": "g",
+      "id": "utilities-11",
+      "section": "utilities"
+    },
+    {
+      "index": 36,
+      "tag": "g",
+      "id": "burners-5",
+      "section": "burners"
+    },
+    {
+      "index": 37,
+      "tag": "g",
+      "id": "utilities-12",
+      "section": "utilities"
+    },
+    {
+      "index": 38,
+      "tag": "g",
+      "id": "door",
+      "section": "door"
+    },
+    {
+      "index": 39,
+      "tag": "g",
+      "id": "utilities-13",
+      "section": "utilities"
+    },
+    {
+      "index": 40,
+      "tag": "g",
+      "id": "door-2",
+      "section": "door"
+    },
+    {
+      "index": 41,
+      "tag": "g",
+      "id": "utilities-14",
+      "section": "utilities"
+    },
+    {
+      "index": 42,
+      "tag": "g",
+      "id": "burners-6",
+      "section": "burners"
+    },
+    {
+      "index": 43,
+      "tag": "g",
+      "id": "utilities-15",
+      "section": "utilities"
+    },
+    {
+      "index": 44,
+      "tag": "g",
+      "id": "door-3",
+      "section": "door"
+    },
+    {
+      "index": 45,
+      "tag": "g",
+      "id": "utilities-16",
+      "section": "utilities"
+    },
+    {
+      "index": 46,
+      "tag": "g",
+      "id": "door-4",
+      "section": "door"
+    },
+    {
+      "index": 47,
+      "tag": "g",
+      "id": "utilities-17",
+      "section": "utilities"
+    },
+    {
+      "index": 48,
+      "tag": "g",
+      "id": "door-5",
+      "section": "door"
+    },
+    {
+      "index": 49,
+      "tag": "g",
+      "id": "utilities-18",
+      "section": "utilities"
+    },
+    {
+      "index": 50,
+      "tag": "g",
+      "id": "door-6",
+      "section": "door"
+    },
+    {
+      "index": 51,
+      "tag": "g",
+      "id": "utilities-19",
+      "section": "utilities"
+    },
+    {
+      "index": 52,
+      "tag": "g",
+      "id": "structure-12",
+      "section": "structure"
+    },
+    {
+      "index": 53,
+      "tag": "g",
+      "id": "utilities-20",
+      "section": "utilities"
+    },
+    {
+      "index": 54,
+      "tag": "g",
+      "id": "door-7",
+      "section": "door"
+    },
+    {
+      "index": 55,
+      "tag": "g",
+      "id": "structure-13",
+      "section": "structure"
+    },
+    {
+      "index": 56,
+      "tag": "g",
+      "id": "door-8",
+      "section": "door"
+    }
+  ]
+}

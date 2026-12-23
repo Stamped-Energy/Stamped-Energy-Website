@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "../styles/theme.css";
+@import "../styles/v2-editorial.css";
 
 /*
  * Tailwind token mapping.
@@ -118,26 +119,9 @@
   }
 
   /*
-   * Match GSAP intro/reveal initial states during SSR + first client paint so hydrated
-   * motion does not flash full content before hiding and replaying animations.
+   * Keep SSR HTML 100% visible to search engines, AI crawlers, and slow devices.
+   * Spatial motion animations run post-hydration without hiding text at opacity: 0.
    */
-  @media (prefers-reduced-motion: no-preference) {
-    html[data-motion-pending] [data-hero-animate] {
-      opacity: 0;
-      visibility: hidden;
-      transform: translate3d(0, 18px, 0);
-    }
-
-    html[data-motion-pending] [data-reveal] {
-      opacity: 0;
-      visibility: hidden;
-    }
-
-    html[data-motion-pending] [data-stagger-item] {
-      opacity: 0;
-      visibility: hidden;
-    }
-  }
 }
 
 @layer components {

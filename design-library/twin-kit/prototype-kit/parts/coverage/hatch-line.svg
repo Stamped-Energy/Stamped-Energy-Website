@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-part="coverage/hatch-line" data-kind="template" data-params="a b stroke">
+<!-- Hatch stroke. One direction = recorded history only; both directions = not modelled. -->
+<line {{a}} {{b}} stroke="{{stroke}}" stroke-width="0.7" stroke-linecap="round" />
+</svg>

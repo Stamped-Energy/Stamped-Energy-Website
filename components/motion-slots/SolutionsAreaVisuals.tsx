@@ -129,7 +129,7 @@ function ProcessVisual() {
   return (
     <StageShell className="hiw-forest sa-slot" label="A process setting drifts under today's control rule, and a better rule tested on a digital twin brings it back into an improved band." start={startProcess}>
       <svg viewBox="0 0 640 280" xmlns="http://www.w3.org/2000/svg">
-        <rect width="640" height="280" fill="#4A634D" />
+        <rect width="640" height="280" fill="#0B0E11" />
         <rect className="chip" x="20" y="20" width="380" height="240" rx="8" />
         <text className="lbl" x="36" y="44">
           Line 2 · heater aim
@@ -196,7 +196,7 @@ function QualityVisual() {
   return (
     <StageShell className="hiw-acid sa-slot" label="A live alert fires while a lot can still be saved, such as ageing running over or quench water out of band, and the lot is saved in time." start={startQuality}>
       <svg viewBox="0 0 640 280" xmlns="http://www.w3.org/2000/svg">
-        <rect width="640" height="280" fill="#EEF981" />
+        <rect width="640" height="280" fill="#F6F6F7" />
         <rect className="chip" x="20" y="20" width="380" height="240" rx="8" />
         <text className="lbl" x="36" y="44">
           Lots on the floor
@@ -252,7 +252,7 @@ function PlanningVisual() {
   return (
     <StageShell className="hiw-ember sa-slot" label="A press goes down and its job moves to another press in a re-plan checked against the whole plant." start={startPlanning}>
       <svg viewBox="0 0 640 280" xmlns="http://www.w3.org/2000/svg">
-        <rect width="640" height="280" fill="#E35F3F" />
+        <rect width="640" height="280" fill="#F75440" />
         <rect className="chip" x="20" y="20" width="380" height="240" rx="8" />
         <text className="lbl" x="36" y="44">
           Today&apos;s plan
@@ -336,7 +336,7 @@ function MaintenanceVisual() {
   return (
     <StageShell className="hiw-wine sa-slot" label="Gas per kilo creeps up on the same recipe and maintenance gets a prescribed burner check, timed before the next changeover." start={startMaintenance}>
       <svg viewBox="0 0 640 280" xmlns="http://www.w3.org/2000/svg">
-        <rect width="640" height="280" fill="#761438" />
+        <rect width="640" height="280" fill="#1E252D" />
         <rect className="chip" x="20" y="20" width="380" height="240" rx="8" />
         <text className="lbl" x="36" y="44">
           Gas per kg · same recipe

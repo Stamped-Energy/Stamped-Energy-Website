@@ -1,0 +1,22 @@
+{
+  "name": "stamped-twin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Plant twin shell. Interactive HTML beside the design prototype. Sample values only.",
+  "scripts": {
+    "dev": "vite --port 3020",
+    "build": "vite build",
+    "preview": "vite preview --port 3020",
+    "test": "node --test tests/route.test.mjs tests/detail.test.mjs"
+  },
+  "dependencies": {
+    "@panzoom/panzoom": "^4.6.2"
+  },
+  "devDependencies": {
+    "vite": "^6.4.1"
+  },
+  "engines": {
+    "node": ">=22.14.0"
+  }
+}

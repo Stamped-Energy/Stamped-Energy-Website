@@ -1,0 +1,204 @@
+{
+  "version": 1,
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fit": {
+      "x": 70,
+      "y": 100,
+      "w": 1780,
+      "h": 930
+    },
+    "stroke": 1,
+    "fitMachines": true
+  },
+  "line": {
+    "id": "bharat-gears",
+    "title": "Bharat Gears",
+    "subtitle": "Carburising heat treatment, one plant slice",
+    "note": [
+      "Illustrative twin of the client's line, not a live deployment",
+      "Furnace count is representative, not the plant's"
+    ],
+    "category": "Gear carburising",
+    "sheetOrder": 3
+  },
+  "layout": {
+    "gap": 1.1,
+    "zoneGap": 0.9,
+    "zonePad": 0.6,
+    "depth": [
+      -2.3,
+      3.0
+    ]
+  },
+  "floor": {
+    "walls": {
+      "height": 0.9
+    }
+  },
+  "zones": [
+    {
+      "id": "load",
+      "label": "Load"
+    },
+    {
+      "id": "carburising",
+      "label": "Carburising",
+      "sublabel": "Batch integral-quench and continuous"
+    },
+    {
+      "id": "wash",
+      "label": "Wash"
+    },
+    {
+      "id": "temper",
+      "label": "Temper"
+    },
+    {
+      "id": "out",
+      "label": "Out"
+    }
+  ],
+  "machines": [
+    {
+      "id": "load",
+      "code": "IN",
+      "type": "pallets",
+      "name": "Green parts",
+      "zone": "load",
+      "params": {
+        "cargo": "bins"
+      }
+    },
+    {
+      "id": "bq-1",
+      "code": "BQ",
+      "type": "batch-furnace",
+      "name": "Integral-quench batch furnace",
+      "zone": "carburising"
+    },
+    {
+      "id": "bq-2",
+      "code": "BQ",
+      "type": "batch-furnace",
+      "name": "Integral-quench batch furnace",
+      "zone": "carburising",
+      "label": false
+    },
+    {
+      "id": "cc-1",
+      "code": "CC",
+      "type": "continuous-furnace",
+      "name": "Continuous carburiser",
+      "zone": "carburising",
+      "params": {
+        "length": 7
+      }
+    },
+    {
+      "id": "wash-1",
+      "code": "WM",
+      "type": "washer",
+      "name": "Washing",
+      "zone": "wash"
+    },
+    {
+      "id": "temper-1",
+      "code": "TF",
+      "type": "furnace",
+      "name": "Tempering furnace",
+      "zone": "temper"
+    },
+    {
+      "id": "out",
+      "code": "OUT",
+      "type": "pallets",
+      "name": "To machining",
+      "zone": "out",
+      "params": {
+        "cargo": "bins"
+      }
+    },
+    {
+      "id": "scada",
+      "code": "SCADA",
+      "type": "dcs",
+      "name": "Furnace SCADA",
+      "zone": "carburising",
+      "near": {
+        "machine": "cc-1",
+        "dx": 1.2,
+        "dy": 6.4
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": "load",
+      "to": "bq-1"
+    },
+    {
+      "from": "bq-1",
+      "to": "wash-1"
+    },
+    {
+      "from": "bq-2",
+      "to": "wash-1"
+    },
+    {
+      "from": "cc-1",
+      "to": "wash-1"
+    },
+    {
+      "from": "wash-1",
+      "to": "temper-1"
+    },
+    {
+      "from": "temper-1",
+      "to": "out"
+    },
+    {
+      "from": "scada",
+      "to": "cc-1",
+      "kind": "data"
+    }
+  ],
+  "views": {
+    "normal": {
+      "caption": "All assets in normal flow"
+    },
+    "carburiser-hold": {
+      "scenario": "continuous carburiser as the bottleneck (example)",
+      "states": {
+        "cc-1": "bottleneck",
+        "temper-1": "constraint"
+      },
+      "connections": {
+        "cc-1>wash-1": "bottleneck"
+      },
+      "callouts": [
+        {
+          "machine": "cc-1",
+          "offset": [
+            60,
+            -240
+          ],
+          "tag": "Bottleneck",
+          "title": "Continuous carburiser",
+          "footnote": "Example scenario, not plant data"
+        },
+        {
+          "machine": "temper-1",
+          "offset": [
+            70,
+            -190
+          ],
+          "tag": "Constraint",
+          "title": "Tempering furnace",
+          "footnote": "Example scenario, not plant data"
+        }
+      ]
+    }
+  }
+}

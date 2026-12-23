@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-part="roads/surface" data-kind="template" data-params="ring">
+<!-- Road surface between plants, one rectangle per segment. -->
+<polygon points="{{ring}}" fill="#f5f5f5" stroke="none" stroke-width="0" stroke-linejoin="round" />
+</svg>

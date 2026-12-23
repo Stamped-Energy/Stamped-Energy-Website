@@ -1,0 +1,178 @@
+{
+  "version": 1,
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fit": {
+      "x": 70,
+      "y": 100,
+      "w": 1780,
+      "h": 930
+    },
+    "stroke": 1,
+    "fitMachines": true
+  },
+  "line": {
+    "id": "lloyds-engineering",
+    "title": "Lloyds Engineering Works",
+    "subtitle": "Heavy fabrication, plate to hydro test",
+    "note": [
+      "Illustrative twin from public sources, not a live deployment",
+      "All equipment assumed; vessels move on stands, not a conveyor"
+    ],
+    "category": "Heavy fabrication",
+    "sheetOrder": 6
+  },
+  "layout": {
+    "gap": 1.3,
+    "zoneGap": 0.9,
+    "zonePad": 0.6,
+    "depth": [
+      -2.6,
+      3.2
+    ]
+  },
+  "floor": {
+    "walls": {
+      "height": 0.9
+    }
+  },
+  "zones": [
+    {
+      "id": "plate",
+      "label": "Plate"
+    },
+    {
+      "id": "welding",
+      "label": "SAW and panel welding"
+    },
+    {
+      "id": "ndt",
+      "label": "Radiography"
+    },
+    {
+      "id": "pwht",
+      "label": "PWHT"
+    },
+    {
+      "id": "hydro",
+      "label": "Hydro test"
+    }
+  ],
+  "machines": [
+    {
+      "id": "plate-in",
+      "code": "PL",
+      "type": "pallets",
+      "name": "Plate",
+      "zone": "plate",
+      "params": {
+        "cargo": "plates",
+        "count": 2
+      }
+    },
+    {
+      "id": "saw",
+      "code": "SAW",
+      "type": "saw-gantry",
+      "name": "SAW column and boom",
+      "zone": "welding"
+    },
+    {
+      "id": "panel",
+      "code": "PW",
+      "type": "weld-cell",
+      "name": "Panel welding",
+      "zone": "welding"
+    },
+    {
+      "id": "ndt",
+      "code": "RT",
+      "type": "booth",
+      "name": "Radiography and NDT bay",
+      "zone": "ndt"
+    },
+    {
+      "id": "pwht",
+      "code": "PF",
+      "type": "bogie-furnace",
+      "name": "PWHT furnace, oil-fired",
+      "zone": "pwht"
+    },
+    {
+      "id": "hydro-vessel",
+      "code": "HT",
+      "type": "vessel",
+      "name": "Vessel on test stands",
+      "zone": "hydro"
+    },
+    {
+      "id": "hydro-pump",
+      "code": "HP",
+      "type": "pump",
+      "name": "Test pump",
+      "zone": "hydro"
+    }
+  ],
+  "connections": [
+    {
+      "from": "plate-in",
+      "to": "saw"
+    },
+    {
+      "from": "saw",
+      "to": "panel"
+    },
+    {
+      "from": "panel",
+      "to": "ndt"
+    },
+    {
+      "from": "ndt",
+      "to": "pwht"
+    },
+    {
+      "from": "pwht",
+      "to": "hydro-vessel"
+    }
+  ],
+  "views": {
+    "normal": {
+      "caption": "All assets in normal flow"
+    },
+    "pwht-hold": {
+      "scenario": "PWHT furnace as the bottleneck (example)",
+      "states": {
+        "pwht": "bottleneck",
+        "ndt": "constraint"
+      },
+      "connections": {
+        "ndt>pwht": "bottleneck"
+      },
+      "callouts": [
+        {
+          "machine": "pwht",
+          "offset": [
+            90,
+            -250
+          ],
+          "tag": "Bottleneck",
+          "title": "PWHT furnace",
+          "footnote": "Example scenario, not plant data"
+        },
+        {
+          "machine": "ndt",
+          "offset": [
+            -330,
+            130
+          ],
+          "anchor": "front",
+          "tag": "Constraint",
+          "title": "Radiography bay",
+          "footnote": "Example scenario, not plant data"
+        }
+      ]
+    }
+  },
+  "assumedAll": true
+}

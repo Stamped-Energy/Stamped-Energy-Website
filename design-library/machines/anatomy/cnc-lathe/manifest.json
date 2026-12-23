@@ -1,0 +1,1158 @@
+{
+  "figure": "cnc-lathe",
+  "viewBox": "0 0 760 520",
+  "ariaLabel": "A slant-bed CNC turning centre with its front door slid open and the enclosure cut away at the front. A forged flange blank is gripped in the hydraulic chuck on the headstock, with a 12-station turret on the slant-bed cross slide, a tailstock, chip conveyor and bin, coolant tank, hydraulic unit, swivel control panel, stack light and electrical cabinet. A vibration sensor on the headstock is the only highlighted part.",
+  "sourceRepo": "Stamped-Energy/stamped-external",
+  "sourceCommit": "eafa12fd438481b01cb7466b58fa36fcee7a7011",
+  "assembledLight": "assembled-light.svg",
+  "assembledDark": "assembled-dark.svg",
+  "buildScript": "build.mjs",
+  "sectionsFile": "sections.json",
+  "partCount": 10,
+  "totalTopLevelElements": 129,
+  "unassignedCount": 0,
+  "reassemblyExactMatch": true,
+  "reassemblyNote": "Top-level groups interleave across sections for painter's order. Reassemble by sorting each section's <g> nodes by zOrder index.",
+  "sections": [
+    {
+      "name": "base",
+      "file": "parts/base.svg",
+      "groupCount": 10,
+      "groupIds": [
+        "base",
+        "base-2",
+        "base-3",
+        "base-4",
+        "base-5",
+        "base-6",
+        "base-7",
+        "base-8",
+        "base-9",
+        "base-10"
+      ],
+      "zOrderIndices": [
+        1,
+        8,
+        13,
+        16,
+        18,
+        75,
+        79,
+        82,
+        111,
+        113
+      ],
+      "bytes": 28892
+    },
+    {
+      "name": "utilities",
+      "file": "parts/utilities.svg",
+      "groupCount": 23,
+      "groupIds": [
+        "utilities",
+        "utilities-2",
+        "utilities-3",
+        "utilities-4",
+        "utilities-5",
+        "utilities-6",
+        "utilities-7",
+        "utilities-8",
+        "utilities-9",
+        "utilities-10",
+        "utilities-11",
+        "utilities-12",
+        "utilities-13",
+        "utilities-14",
+        "utilities-15",
+        "utilities-16",
+        "utilities-17",
+        "utilities-18",
+        "utilities-19",
+        "utilities-20",
+        "utilities-21",
+        "utilities-22",
+        "utilities-23"
+      ],
+      "zOrderIndices": [
+        2,
+        4,
+        6,
+        10,
+        12,
+        15,
+        17,
+        19,
+        21,
+        23,
+        25,
+        27,
+        34,
+        57,
+        62,
+        64,
+        69,
+        71,
+        73,
+        92,
+        94,
+        96,
+        98
+      ],
+      "bytes": 105628
+    },
+    {
+      "name": "controls",
+      "file": "parts/controls.svg",
+      "groupCount": 17,
+      "groupIds": [
+        "controls",
+        "controls-2",
+        "controls-3",
+        "controls-4",
+        "controls-5",
+        "controls-6",
+        "controls-7",
+        "controls-8",
+        "controls-9",
+        "controls-10",
+        "controls-11",
+        "controls-12",
+        "controls-13",
+        "controls-14",
+        "controls-15",
+        "controls-16",
+        "controls-17"
+      ],
+      "zOrderIndices": [
+        3,
+        5,
+        7,
+        11,
+        63,
+        80,
+        83,
+        88,
+        100,
+        109,
+        112,
+        114,
+        116,
+        118,
+        122,
+        124,
+        129
+      ],
+      "bytes": 51795
+    },
+    {
+      "name": "structure",
+      "file": "parts/structure.svg",
+      "groupCount": 23,
+      "groupIds": [
+        "structure",
+        "structure-2",
+        "structure-3",
+        "structure-4",
+        "structure-5",
+        "structure-6",
+        "structure-7",
+        "structure-8",
+        "structure-9",
+        "structure-10",
+        "structure-11",
+        "structure-12",
+        "structure-13",
+        "structure-14",
+        "structure-15",
+        "structure-16",
+        "structure-17",
+        "structure-18",
+        "structure-19",
+        "structure-20",
+        "structure-21",
+        "structure-22",
+        "structure-23"
+      ],
+      "zOrderIndices": [
+        9,
+        28,
+        30,
+        35,
+        39,
+        43,
+        47,
+        59,
+        68,
+        78,
+        85,
+        90,
+        93,
+        95,
+        97,
+        101,
+        103,
+        105,
+        107,
+        119,
+        121,
+        125,
+        127
+      ],
+      "bytes": 74412
+    },
+    {
+      "name": "turret",
+      "file": "parts/turret.svg",
+      "groupCount": 21,
+      "groupIds": [
+        "turret",
+        "turret-2",
+        "turret-3",
+        "turret-4",
+        "turret-5",
+        "turret-6",
+        "turret-7",
+        "turret-8",
+        "turret-9",
+        "turret-10",
+        "turret-11",
+        "turret-12",
+        "turret-13",
+        "turret-14",
+        "turret-15",
+        "turret-16",
+        "turret-17",
+        "turret-18",
+        "turret-19",
+        "turret-20",
+        "turret-21"
+      ],
+      "zOrderIndices": [
+        14,
+        20,
+        22,
+        24,
+        26,
+        33,
+        38,
+        42,
+        46,
+        50,
+        52,
+        54,
+        56,
+        60,
+        67,
+        70,
+        72,
+        74,
+        77,
+        81,
+        86
+      ],
+      "bytes": 57991
+    },
+    {
+      "name": "spindle",
+      "file": "parts/spindle.svg",
+      "groupCount": 10,
+      "groupIds": [
+        "spindle",
+        "spindle-2",
+        "spindle-3",
+        "spindle-4",
+        "spindle-5",
+        "spindle-6",
+        "spindle-7",
+        "spindle-8",
+        "spindle-9",
+        "spindle-10"
+      ],
+      "zOrderIndices": [
+        29,
+        31,
+        36,
+        40,
+        44,
+        48,
+        51,
+        53,
+        58,
+        65
+      ],
+      "bytes": 57820
+    },
+    {
+      "name": "drive",
+      "file": "parts/drive.svg",
+      "groupCount": 5,
+      "groupIds": [
+        "drive",
+        "drive-2",
+        "drive-3",
+        "drive-4",
+        "drive-5"
+      ],
+      "zOrderIndices": [
+        32,
+        37,
+        41,
+        45,
+        61
+      ],
+      "bytes": 33819
+    },
+    {
+      "name": "load",
+      "file": "parts/load.svg",
+      "groupCount": 2,
+      "groupIds": [
+        "load",
+        "load-2"
+      ],
+      "zOrderIndices": [
+        49,
+        55
+      ],
+      "bytes": 17126
+    },
+    {
+      "name": "sensor",
+      "file": "parts/sensor.svg",
+      "groupCount": 6,
+      "groupIds": [
+        "sensor",
+        "sensor-2",
+        "sensor-3",
+        "sensor-4",
+        "sensor-5",
+        "sensor-6"
+      ],
+      "zOrderIndices": [
+        66,
+        76,
+        87,
+        89,
+        99,
+        106
+      ],
+      "bytes": 18928
+    },
+    {
+      "name": "chip-conveyor",
+      "file": "parts/chip-conveyor.svg",
+      "groupCount": 12,
+      "groupIds": [
+        "chip-conveyor",
+        "chip-conveyor-2",
+        "chip-conveyor-3",
+        "chip-conveyor-4",
+        "chip-conveyor-5",
+        "chip-conveyor-6",
+        "chip-conveyor-7",
+        "chip-conveyor-8",
+        "chip-conveyor-9",
+        "chip-conveyor-10",
+        "chip-conveyor-11",
+        "chip-conveyor-12"
+      ],
+      "zOrderIndices": [
+        84,
+        91,
+        102,
+        104,
+        108,
+        110,
+        115,
+        117,
+        120,
+        123,
+        126,
+        128
+      ],
+      "bytes": 65219
+    }
+  ],
+  "zOrder": [
+    {
+      "index": 0,
+      "tag": "defs",
+      "id": null,
+      "section": "_defs"
+    },
+    {
+      "index": 1,
+      "tag": "g",
+      "id": "base",
+      "section": "base"
+    },
+    {
+      "index": 2,
+      "tag": "g",
+      "id": "utilities",
+      "section": "utilities"
+    },
+    {
+      "index": 3,
+      "tag": "g",
+      "id": "controls",
+      "section": "controls"
+    },
+    {
+      "index": 4,
+      "tag": "g",
+      "id": "utilities-2",
+      "section": "utilities"
+    },
+    {
+      "index": 5,
+      "tag": "g",
+      "id": "controls-2",
+      "section": "controls"
+    },
+    {
+      "index": 6,
+      "tag": "g",
+      "id": "utilities-3",
+      "section": "utilities"
+    },
+    {
+      "index": 7,
+      "tag": "g",
+      "id": "controls-3",
+      "section": "controls"
+    },
+    {
+      "index": 8,
+      "tag": "g",
+      "id": "base-2",
+      "section": "base"
+    },
+    {
+      "index": 9,
+      "tag": "g",
+      "id": "structure",
+      "section": "structure"
+    },
+    {
+      "index": 10,
+      "tag": "g",
+      "id": "utilities-4",
+      "section": "utilities"
+    },
+    {
+      "index": 11,
+      "tag": "g",
+      "id": "controls-4",
+      "section": "controls"
+    },
+    {
+      "index": 12,
+      "tag": "g",
+      "id": "utilities-5",
+      "section": "utilities"
+    },
+    {
+      "index": 13,
+      "tag": "g",
+      "id": "base-3",
+      "section": "base"
+    },
+    {
+      "index": 14,
+      "tag": "g",
+      "id": "turret",
+      "section": "turret"
+    },
+    {
+      "index": 15,
+      "tag": "g",
+      "id": "utilities-6",
+      "section": "utilities"
+    },
+    {
+      "index": 16,
+      "tag": "g",
+      "id": "base-4",
+      "section": "base"
+    },
+    {
+      "index": 17,
+      "tag": "g",
+      "id": "utilities-7",
+      "section": "utilities"
+    },
+    {
+      "index": 18,
+      "tag": "g",
+      "id": "base-5",
+      "section": "base"
+    },
+    {
+      "index": 19,
+      "tag": "g",
+      "id": "utilities-8",
+      "section": "utilities"
+    },
+    {
+      "index": 20,
+      "tag": "g",
+      "id": "turret-2",
+      "section": "turret"
+    },
+    {
+      "index": 21,
+      "tag": "g",
+      "id": "utilities-9",
+      "section": "utilities"
+    },
+    {
+      "index": 22,
+      "tag": "g",
+      "id": "turret-3",
+      "section": "turret"
+    },
+    {
+      "index": 23,
+      "tag": "g",
+      "id": "utilities-10",
+      "section": "utilities"
+    },
+    {
+      "index": 24,
+      "tag": "g",
+      "id": "turret-4",
+      "section": "turret"
+    },
+    {
+      "index": 25,
+      "tag": "g",
+      "id": "utilities-11",
+      "section": "utilities"
+    },
+    {
+      "index": 26,
+      "tag": "g",
+      "id": "turret-5",
+      "section": "turret"
+    },
+    {
+      "index": 27,
+      "tag": "g",
+      "id": "utilities-12",
+      "section": "utilities"
+    },
+    {
+      "index": 28,
+      "tag": "g",
+      "id": "structure-2",
+      "section": "structure"
+    },
+    {
+      "index": 29,
+      "tag": "g",
+      "id": "spindle",
+      "section": "spindle"
+    },
+    {
+      "index": 30,
+      "tag": "g",
+      "id": "structure-3",
+      "section": "structure"
+    },
+    {
+      "index": 31,
+      "tag": "g",
+      "id": "spindle-2",
+      "section": "spindle"
+    },
+    {
+      "index": 32,
+      "tag": "g",
+      "id": "drive",
+      "section": "drive"
+    },
+    {
+      "index": 33,
+      "tag": "g",
+      "id": "turret-6",
+      "section": "turret"
+    },
+    {
+      "index": 34,
+      "tag": "g",
+      "id": "utilities-13",
+      "section": "utilities"
+    },
+    {
+      "index": 35,
+      "tag": "g",
+      "id": "structure-4",
+      "section": "structure"
+    },
+    {
+      "index": 36,
+      "tag": "g",
+      "id": "spindle-3",
+      "section": "spindle"
+    },
+    {
+      "index": 37,
+      "tag": "g",
+      "id": "drive-2",
+      "section": "drive"
+    },
+    {
+      "index": 38,
+      "tag": "g",
+      "id": "turret-7",
+      "section": "turret"
+    },
+    {
+      "index": 39,
+      "tag": "g",
+      "id": "structure-5",
+      "section": "structure"
+    },
+    {
+      "index": 40,
+      "tag": "g",
+      "id": "spindle-4",
+      "section": "spindle"
+    },
+    {
+      "index": 41,
+      "tag": "g",
+      "id": "drive-3",
+      "section": "drive"
+    },
+    {
+      "index": 42,
+      "tag": "g",
+      "id": "turret-8",
+      "section": "turret"
+    },
+    {
+      "index": 43,
+      "tag": "g",
+      "id": "structure-6",
+      "section": "structure"
+    },
+    {
+      "index": 44,
+      "tag": "g",
+      "id": "spindle-5",
+      "section": "spindle"
+    },
+    {
+      "index": 45,
+      "tag": "g",
+      "id": "drive-4",
+      "section": "drive"
+    },
+    {
+      "index": 46,
+      "tag": "g",
+      "id": "turret-9",
+      "section": "turret"
+    },
+    {
+      "index": 47,
+      "tag": "g",
+      "id": "structure-7",
+      "section": "structure"
+    },
+    {
+      "index": 48,
+      "tag": "g",
+      "id": "spindle-6",
+      "section": "spindle"
+    },
+    {
+      "index": 49,
+      "tag": "g",
+      "id": "load",
+      "section": "load"
+    },
+    {
+      "index": 50,
+      "tag": "g",
+      "id": "turret-10",
+      "section": "turret"
+    },
+    {
+      "index": 51,
+      "tag": "g",
+      "id": "spindle-7",
+      "section": "spindle"
+    },
+    {
+      "index": 52,
+      "tag": "g",
+      "id": "turret-11",
+      "section": "turret"
+    },
+    {
+      "index": 53,
+      "tag": "g",
+      "id": "spindle-8",
+      "section": "spindle"
+    },
+    {
+      "index": 54,
+      "tag": "g",
+      "id": "turret-12",
+      "section": "turret"
+    },
+    {
+      "index": 55,
+      "tag": "g",
+      "id": "load-2",
+      "section": "load"
+    },
+    {
+      "index": 56,
+      "tag": "g",
+      "id": "turret-13",
+      "section": "turret"
+    },
+    {
+      "index": 57,
+      "tag": "g",
+      "id": "utilities-14",
+      "section": "utilities"
+    },
+    {
+      "index": 58,
+      "tag": "g",
+      "id": "spindle-9",
+      "section": "spindle"
+    },
+    {
+      "index": 59,
+      "tag": "g",
+      "id": "structure-8",
+      "section": "structure"
+    },
+    {
+      "index": 60,
+      "tag": "g",
+      "id": "turret-14",
+      "section": "turret"
+    },
+    {
+      "index": 61,
+      "tag": "g",
+      "id": "drive-5",
+      "section": "drive"
+    },
+    {
+      "index": 62,
+      "tag": "g",
+      "id": "utilities-15",
+      "section": "utilities"
+    },
+    {
+      "index": 63,
+      "tag": "g",
+      "id": "controls-5",
+      "section": "controls"
+    },
+    {
+      "index": 64,
+      "tag": "g",
+      "id": "utilities-16",
+      "section": "utilities"
+    },
+    {
+      "index": 65,
+      "tag": "g",
+      "id": "spindle-10",
+      "section": "spindle"
+    },
+    {
+      "index": 66,
+      "tag": "g",
+      "id": "sensor",
+      "section": "sensor"
+    },
+    {
+      "index": 67,
+      "tag": "g",
+      "id": "turret-15",
+      "section": "turret"
+    },
+    {
+      "index": 68,
+      "tag": "g",
+      "id": "structure-9",
+      "section": "structure"
+    },
+    {
+      "index": 69,
+      "tag": "g",
+      "id": "utilities-17",
+      "section": "utilities"
+    },
+    {
+      "index": 70,
+      "tag": "g",
+      "id": "turret-16",
+      "section": "turret"
+    },
+    {
+      "index": 71,
+      "tag": "g",
+      "id": "utilities-18",
+      "section": "utilities"
+    },
+    {
+      "index": 72,
+      "tag": "g",
+      "id": "turret-17",
+      "section": "turret"
+    },
+    {
+      "index": 73,
+      "tag": "g",
+      "id": "utilities-19",
+      "section": "utilities"
+    },
+    {
+      "index": 74,
+      "tag": "g",
+      "id": "turret-18",
+      "section": "turret"
+    },
+    {
+      "index": 75,
+      "tag": "g",
+      "id": "base-6",
+      "section": "base"
+    },
+    {
+      "index": 76,
+      "tag": "g",
+      "id": "sensor-2",
+      "section": "sensor"
+    },
+    {
+      "index": 77,
+      "tag": "g",
+      "id": "turret-19",
+      "section": "turret"
+    },
+    {
+      "index": 78,
+      "tag": "g",
+      "id": "structure-10",
+      "section": "structure"
+    },
+    {
+      "index": 79,
+      "tag": "g",
+      "id": "base-7",
+      "section": "base"
+    },
+    {
+      "index": 80,
+      "tag": "g",
+      "id": "controls-6",
+      "section": "controls"
+    },
+    {
+      "index": 81,
+      "tag": "g",
+      "id": "turret-20",
+      "section": "turret"
+    },
+    {
+      "index": 82,
+      "tag": "g",
+      "id": "base-8",
+      "section": "base"
+    },
+    {
+      "index": 83,
+      "tag": "g",
+      "id": "controls-7",
+      "section": "controls"
+    },
+    {
+      "index": 84,
+      "tag": "g",
+      "id": "chip-conveyor",
+      "section": "chip-conveyor"
+    },
+    {
+      "index": 85,
+      "tag": "g",
+      "id": "structure-11",
+      "section": "structure"
+    },
+    {
+      "index": 86,
+      "tag": "g",
+      "id": "turret-21",
+      "section": "turret"
+    },
+    {
+      "index": 87,
+      "tag": "g",
+      "id": "sensor-3",
+      "section": "sensor"
+    },
+    {
+      "index": 88,
+      "tag": "g",
+      "id": "controls-8",
+      "section": "controls"
+    },
+    {
+      "index": 89,
+      "tag": "g",
+      "id": "sensor-4",
+      "section": "sensor"
+    },
+    {
+      "index": 90,
+      "tag": "g",
+      "id": "structure-12",
+      "section": "structure"
+    },
+    {
+      "index": 91,
+      "tag": "g",
+      "id": "chip-conveyor-2",
+      "section": "chip-conveyor"
+    },
+    {
+      "index": 92,
+      "tag": "g",
+      "id": "utilities-20",
+      "section": "utilities"
+    },
+    {
+      "index": 93,
+      "tag": "g",
+      "id": "structure-13",
+      "section": "structure"
+    },
+    {
+      "index": 94,
+      "tag": "g",
+      "id": "utilities-21",
+      "section": "utilities"
+    },
+    {
+      "index": 95,
+      "tag": "g",
+      "id": "structure-14",
+      "section": "structure"
+    },
+    {
+      "index": 96,
+      "tag": "g",
+      "id": "utilities-22",
+      "section": "utilities"
+    },
+    {
+      "index": 97,
+      "tag": "g",
+      "id": "structure-15",
+      "section": "structure"
+    },
+    {
+      "index": 98,
+      "tag": "g",
+      "id": "utilities-23",
+      "section": "utilities"
+    },
+    {
+      "index": 99,
+      "tag": "g",
+      "id": "sensor-5",
+      "section": "sensor"
+    },
+    {
+      "index": 100,
+      "tag": "g",
+      "id": "controls-9",
+      "section": "controls"
+    },
+    {
+      "index": 101,
+      "tag": "g",
+      "id": "structure-16",
+      "section": "structure"
+    },
+    {
+      "index": 102,
+      "tag": "g",
+      "id": "chip-conveyor-3",
+      "section": "chip-conveyor"
+    },
+    {
+      "index": 103,
+      "tag": "g",
+      "id": "structure-17",
+      "section": "structure"
+    },
+    {
+      "index": 104,
+      "tag": "g",
+      "id": "chip-conveyor-4",
+      "section": "chip-conveyor"
+    },
+    {
+      "index": 105,
+      "tag": "g",
+      "id": "structure-18",
+      "section": "structure"
+    },
+    {
+      "index": 106,
+      "tag": "g",
+      "id": "sensor-6",
+      "section": "sensor"
+    },
+    {
+      "index": 107,
+      "tag": "g",
+      "id": "structure-19",
+      "section": "structure"
+    },
+    {
+      "index": 108,
+      "tag": "g",
+      "id": "chip-conveyor-5",
+      "section": "chip-conveyor"
+    },
+    {
+      "index": 109,
+      "tag": "g",
+      "id": "controls-10",
+      "section": "controls"
+    },
+    {
+      "index": 110,
+      "tag": "g",
+      "id": "chip-conveyor-6",
+      "section": "chip-conveyor"
+    },
+    {
+      "index": 111,
+      "tag": "g",
+      "id": "base-9",
+      "section": "base"
+    },
+    {
+      "index": 112,
+      "tag": "g",
+      "id": "controls-11",
+      "section": "controls"
+    },
+    {
+      "index": 113,
+      "tag": "g",
+      "id": "base-10",
+      "section": "base"
+    },
+    {
+      "index": 114,
+      "tag": "g",
+      "id": "controls-12",
+      "section": "controls"
+    },
+    {
+      "index": 115,
+      "tag": "g",
+      "id": "chip-conveyor-7",
+      "section": "chip-conveyor"
+    },
+    {
+      "index": 116,
+      "tag": "g",
+      "id": "controls-13",
+      "section": "controls"
+    },
+    {
+      "index": 117,
+      "tag": "g",
+      "id": "chip-conveyor-8",
+      "section": "chip-conveyor"
+    },
+    {
+      "index": 118,
+      "tag": "g",
+      "id": "controls-14",
+      "section": "controls"
+    },
+    {
+      "index": 119,
+      "tag": "g",
+      "id": "structure-20",
+      "section": "structure"
+    },
+    {
+      "index": 120,
+      "tag": "g",
+      "id": "chip-conveyor-9",
+      "section": "chip-conveyor"
+    },
+    {
+      "index": 121,
+      "tag": "g",
+      "id": "structure-21",
+      "section": "structure"
+    },
+    {
+      "index": 122,
+      "tag": "g",
+      "id": "controls-15",
+      "section": "controls"
+    },
+    {
+      "index": 123,
+      "tag": "g",
+      "id": "chip-conveyor-10",
+      "section": "chip-conveyor"
+    },
+    {
+      "index": 124,
+      "tag": "g",
+      "id": "controls-16",
+      "section": "controls"
+    },
+    {
+      "index": 125,
+      "tag": "g",
+      "id": "structure-22",
+      "section": "structure"
+    },
+    {
+      "index": 126,
+      "tag": "g",
+      "id": "chip-conveyor-11",
+      "section": "chip-conveyor"
+    },
+    {
+      "index": 127,
+      "tag": "g",
+      "id": "structure-23",
+      "section": "structure"
+    },
+    {
+      "index": 128,
+      "tag": "g",
+      "id": "chip-conveyor-12",
+      "section": "chip-conveyor"
+    },
+    {
+      "index": 129,
+      "tag": "g",
+      "id": "controls-17",
+      "section": "controls"
+    }
+  ]
+}

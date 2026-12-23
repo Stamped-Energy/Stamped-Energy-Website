@@ -1,0 +1,4539 @@
+{
+ "name": "Stamped plant twin SVG kit",
+ "version": 1,
+ "generated": "tools/build-index.mjs",
+ "unit": 32,
+ "projection": "True isometric, 30 degrees. Screen x = (x - y) * cos30 * u, screen y = (x + y) * 0.5 * u - z * u. Grid x runs to the right and down, grid y to the left and down, z up.",
+ "anchorRule": "Sprite anchor = the projected back corner (x = 0, y = 0, z = 0) of the footprint, in sprite pixels at unit 32. Place a sprite with its anchor on Pg(gx, gy, 0) and scale by u / 32.",
+ "portRule": "Ports are footprint edge midpoints at floor level: in = west face (x = 0), out = east face (x = w), back (y = 0), front (y = d). grid = footprint-local grid units; px = sprite pixels.",
+ "states": {
+  "normal": "Default clay grey",
+  "selected": "Ink selection",
+  "bottleneck": "Coral, the step that limits the answer",
+  "constraint": "Amber, stale or constrained",
+  "dimmed": "Context, out of focus"
+ },
+ "tokens": "tokens.json",
+ "schemas": {
+  "plant": "schema/plant-layout.schema.json",
+  "company": "schema/company-layout.schema.json",
+  "view": "schema/view.schema.json"
+ },
+ "composer": "composer/compose.mjs",
+ "parts": [
+  {
+   "id": "machines/batch-furnace",
+   "category": "machines",
+   "kind": "sprite",
+   "archetype": "batch-furnace",
+   "params": {},
+   "footprint": {
+    "w": 3.6,
+    "d": 2.8
+   },
+   "height": 3.6,
+   "size": {
+    "width": 169,
+    "height": 202
+   },
+   "anchor": {
+    "x": 75,
+    "y": 102
+   },
+   "states": [
+    "normal",
+    "selected",
+    "bottleneck",
+    "constraint",
+    "dimmed"
+   ],
+   "ports": {
+    "in": {
+     "grid": [
+      0,
+      1.4
+     ],
+     "px": [
+      36.2,
+      124.4
+     ]
+    },
+    "out": {
+     "grid": [
+      3.6,
+      1.4
+     ],
+     "px": [
+      136,
+      182
+     ]
+    },
+    "back": {
+     "grid": [
+      1.8,
+      0
+     ],
+     "px": [
+      124.9,
+      130.8
+     ]
+    },
+    "front": {
+     "grid": [
+      1.8,
+      2.8
+     ],
+     "px": [
+      47.3,
+      175.6
+     ]
+    }
+   },
+   "colourTokens": {
+    "normal": "palettes.normal",
+    "selected": "palettes.selected",
+    "bottleneck": "palettes.bottleneck",
+    "constraint": "palettes.constraint",
+    "dimmed": "palettes.dimmed"
+   },
+   "files": {
+    "normal": "parts/machines/batch-furnace--normal.svg",
+    "selected": "parts/machines/batch-furnace--selected.svg",
+    "bottleneck": "parts/machines/batch-furnace--bottleneck.svg",
+    "constraint": "parts/machines/batch-furnace--constraint.svg",
+    "dimmed": "parts/machines/batch-furnace--dimmed.svg"
+   }
+  },
+  {
+   "id": "machines/bench-station",
+   "category": "machines",
+   "kind": "sprite",
+   "archetype": "bench-station",
+   "params": {},
+   "footprint": {
+    "w": 1.8,
+    "d": 1.2
+   },
+   "height": 1.9,
+   "size": {
+    "width": 88,
+    "height": 107
+   },
+   "anchor": {
+    "x": 36,
+    "y": 56
+   },
+   "states": [
+    "normal",
+    "selected",
+    "bottleneck",
+    "constraint",
+    "dimmed"
+   ],
+   "ports": {
+    "in": {
+     "grid": [
+      0,
+      0.6
+     ],
+     "px": [
+      19.4,
+      65.6
+     ]
+    },
+    "out": {
+     "grid": [
+      1.8,
+      0.6
+     ],
+     "px": [
+      69.3,
+      94.4
+     ]
+    },
+    "back": {
+     "grid": [
+      0.9,
+      0
+     ],
+     "px": [
+      60.9,
+      70.4
+     ]
+    },
+    "front": {
+     "grid": [
+      0.9,
+      1.2
+     ],
+     "px": [
+      27.7,
+      89.6
+     ]
+    }
+   },
+   "colourTokens": {
+    "normal": "palettes.normal",
+    "selected": "palettes.selected",
+    "bottleneck": "palettes.bottleneck",
+    "constraint": "palettes.constraint",
+    "dimmed": "palettes.dimmed"
+   },
+   "files": {
+    "normal": "parts/machines/bench-station--normal.svg",
+    "selected": "parts/machines/bench-station--selected.svg",
+    "bottleneck": "parts/machines/bench-station--bottleneck.svg",
+    "constraint": "parts/machines/bench-station--constraint.svg",
+    "dimmed": "parts/machines/bench-station--dimmed.svg"
+   }
+  },
+  {
+   "id": "machines/bogie-furnace",
+   "category": "machines",
+   "kind": "sprite",
+   "archetype": "bogie-furnace",
+   "params": {},
+   "footprint": {
+    "w": 5.4,
+    "d": 3.2
+   },
+   "height": 4,
+   "size": {
+    "width": 218,
+    "height": 231
+   },
+   "anchor": {
+    "x": 91,
+    "y": 105
+   },
+   "states": [
+    "normal",
+    "selected",
+    "bottleneck",
+    "constraint",
+    "dimmed"
+   ],
+   "ports": {
+    "in": {
+     "grid": [
+      0,
+      1.6
+     ],
+     "px": [
+      46.7,
+      130.6
+     ]
+    },
+    "out": {
+     "grid": [
+      5.4,
+      1.6
+     ],
+     "px": [
+      196.3,
+      217
+     ]
+    },
+    "back": {
+     "grid": [
+      2.7,
+      0
+     ],
+     "px": [
+      165.8,
+      148.2
+     ]
+    },
+    "front": {
+     "grid": [
+      2.7,
+      3.2
+     ],
+     "px": [
+      77.1,
+      199.4
+     ]
+    }
+   },
+   "colourTokens": {
+    "normal": "palettes.normal",
+    "selected": "palettes.selected",
+    "bottleneck": "palettes.bottleneck",
+    "constraint": "palettes.constraint",
+    "dimmed": "palettes.dimmed"
+   },
+   "files": {
+    "normal": "parts/machines/bogie-furnace--normal.svg",
+    "selected": "parts/machines/bogie-furnace--selected.svg",
+    "bottleneck": "parts/machines/bogie-furnace--bottleneck.svg",
+    "constraint": "parts/machines/bogie-furnace--constraint.svg",
+    "dimmed": "parts/machines/bogie-furnace--dimmed.svg"
+   }
+  },
+  {
+   "id": "machines/boiler",
+   "category": "machines",
+   "kind": "sprite",
+   "archetype": "boiler",
+   "params": {},
+   "footprint": {
+    "w": 4.4,
+    "d": 2
+   },
+   "height": 3.8,
+   "size": {
+    "width": 153,
+    "height": 199
+   },
+   "anchor": {
+    "x": 44,
+    "y": 105
+   },
+   "states": [
+    "normal",
+    "selected",
+    "bottleneck",
+    "constraint",
+    "dimmed"
+   ],
+   "ports": {
+    "in": {
+     "grid": [
+      0,
+      1
+     ],
+     "px": [
+      16.3,
+      121
+     ]
+    },
+    "out": {
+     "grid": [
+      4.4,
+      1
+     ],
+     "px": [
+      138.2,
+      191.4
+     ]
+    },
+    "back": {
+     "grid": [
+      2.2,
+      0
+     ],
+     "px": [
+      105,
+      140.2
+     ]
+    },
+    "front": {
+     "grid": [
+      2.2,
+      2
+     ],
+     "px": [
+      49.5,
+      172.2
+     ]
+    }
+   },
+   "colourTokens": {
+    "normal": "palettes.normal",
+    "selected": "palettes.selected",
+    "bottleneck": "palettes.bottleneck",
+    "constraint": "palettes.constraint",
+    "dimmed": "palettes.dimmed"
+   },
+   "files": {
+    "normal": "parts/machines/boiler--normal.svg",
+    "selected": "parts/machines/boiler--selected.svg",
+    "bottleneck": "parts/machines/boiler--bottleneck.svg",
+    "constraint": "parts/machines/boiler--constraint.svg",
+    "dimmed": "parts/machines/boiler--dimmed.svg"
+   }
+  },
+  {
+   "id": "machines/booth",
+   "category": "machines",
+   "kind": "sprite",
+   "archetype": "booth",
+   "params": {},
+   "footprint": {
+    "w": 3.4,
+    "d": 2.8
+   },
+   "height": 2.6,
+   "size": {
+    "width": 166,
+    "height": 174
+   },
+   "anchor": {
+    "x": 80,
+    "y": 79
+   },
+   "states": [
+    "normal",
+    "selected",
+    "bottleneck",
+    "constraint",
+    "dimmed"
+   ],
+   "ports": {
+    "in": {
+     "grid": [
+      0,
+      1.4
+     ],
+     "px": [
+      41.2,
+      101.4
+     ]
+    },
+    "out": {
+     "grid": [
+      3.4,
+      1.4
+     ],
+     "px": [
+      135.4,
+      155.8
+     ]
+    },
+    "back": {
+     "grid": [
+      1.7,
+      0
+     ],
+     "px": [
+      127.1,
+      106.2
+     ]
+    },
+    "front": {
+     "grid": [
+      1.7,
+      2.8
+     ],
+     "px": [
+      49.5,
+      151
+     ]
+    }
+   },
+   "colourTokens": {
+    "normal": "palettes.normal",
+    "selected": "palettes.selected",
+    "bottleneck": "palettes.bottleneck",
+    "constraint": "palettes.constraint",
+    "dimmed": "palettes.dimmed"
+   },
+   "files": {
+    "normal": "parts/machines/booth--normal.svg",
+    "selected": "parts/machines/booth--selected.svg",
+    "bottleneck": "parts/machines/booth--bottleneck.svg",
+    "constraint": "parts/machines/booth--constraint.svg",
+    "dimmed": "parts/machines/booth--dimmed.svg"
+   }
+  },
+  {
+   "id": "machines/broach",
+   "category": "machines",
+   "kind": "sprite",
+   "archetype": "broach",
+   "params": {},
+   "footprint": {
+    "w": 2,
+    "d": 2
+   },
+   "height": 4.8,
+   "size": {
+    "width": 116,
+    "height": 214
+   },
+   "anchor": {
+    "x": 58,
+    "y": 148
+   },
+   "states": [
+    "normal",
+    "selected",
+    "bottleneck",
+    "constraint",
+    "dimmed"
+   ],
+   "ports": {
+    "in": {
+     "grid": [
+      0,
+      1
+     ],
+     "px": [
+      30.3,
+      164
+     ]
+    },
+    "out": {
+     "grid": [
+      2,
+      1
+     ],
+     "px": [
+      85.7,
+      196
+     ]
+    },
+    "back": {
+     "grid": [
+      1,
+      0
+     ],
+     "px": [
+      85.7,
+      164
+     ]
+    },
+    "front": {
+     "grid": [
+      1,
+      2
+     ],
+     "px": [
+      30.3,
+      196
+     ]
+    }
+   },
+   "colourTokens": {
+    "normal": "palettes.normal",
+    "selected": "palettes.selected",
+    "bottleneck": "palettes.bottleneck",
+    "constraint": "palettes.constraint",
+    "dimmed": "palettes.dimmed"
+   },
+   "files": {
+    "normal": "parts/machines/broach--normal.svg",
+    "selected": "parts/machines/broach--selected.svg",
+    "bottleneck": "parts/machines/broach--bottleneck.svg",
+    "constraint": "parts/machines/broach--constraint.svg",
+    "dimmed": "parts/machines/broach--dimmed.svg"
+   }
+  },
+  {
+   "id": "machines/centreless-grinder",
+   "category": "machines",
+   "kind": "sprite",
+   "archetype": "centreless-grinder",
+   "params": {},
+   "footprint": {
+    "w": 2.8,
+    "d": 2
+   },
+   "height": 2,
+   "size": {
+    "width": 138,
+    "height": 133
+   },
+   "anchor": {
+    "x": 58,
+    "y": 54
+   },
+   "states": [
+    "normal",
+    "selected",
+    "bottleneck",
+    "constraint",
+    "dimmed"
+   ],
+   "ports": {
+    "in": {
+     "grid": [
+      0,
+      1
+     ],
+     "px": [
+      30.3,
+      70
+     ]
+    },
+    "out": {
+     "grid": [
+      2.8,
+      1
+     ],
+     "px": [
+      107.9,
+      114.8
+     ]
+    },
+    "back": {
+     "grid": [
+      1.4,
+      0
+     ],
+     "px": [
+      96.8,
+      76.4
+     ]
+    },
+    "front": {
+     "grid": [
+      1.4,
+      2
+     ],
+     "px": [
+      41.4,
+      108.4
+     ]
+    }
+   },
+   "colourTokens": {
+    "normal": "palettes.normal",
+    "selected": "palettes.selected",
+    "bottleneck": "palettes.bottleneck",
+    "constraint": "palettes.constraint",
+    "dimmed": "palettes.dimmed"
+   },
+   "files": {
+    "normal": "parts/machines/centreless-grinder--normal.svg",
+    "selected": "parts/machines/centreless-grinder--selected.svg",
+    "bottleneck": "parts/machines/centreless-grinder--bottleneck.svg",
+    "constraint": "parts/machines/centreless-grinder--constraint.svg",
+    "dimmed": "parts/machines/centreless-grinder--dimmed.svg"
+   }
+  },
+  {
+   "id": "machines/cnc",
+   "category": "machines",
+   "kind": "sprite",
+   "archetype": "cnc",
+   "params": {},
+   "footprint": {
+    "w": 3.4,
+    "d": 2.4
+   },
+   "height": 2.9,
+   "size": {
+    "width": 160,
+    "height": 160
+   },
+   "anchor": {
+    "x": 69,
+    "y": 76
+   },
+   "states": [
+    "normal",
+    "selected",
+    "bottleneck",
+    "constraint",
+    "dimmed"
+   ],
+   "ports": {
+    "in": {
+     "grid": [
+      0,
+      1.2
+     ],
+     "px": [
+      35.7,
+      95.2
+     ]
+    },
+    "out": {
+     "grid": [
+      3.4,
+      1.2
+     ],
+     "px": [
+      130,
+      149.6
+     ]
+    },
+    "back": {
+     "grid": [
+      1.7,
+      0
+     ],
+     "px": [
+      116.1,
+      103.2
+     ]
+    },
+    "front": {
+     "grid": [
+      1.7,
+      2.4
+     ],
+     "px": [
+      49.6,
+      141.6
+     ]
+    }
+   },
+   "colourTokens": {
+    "normal": "palettes.normal",
+    "selected": "palettes.selected",
+    "bottleneck": "palettes.bottleneck",
+    "constraint": "palettes.constraint",
+    "dimmed": "palettes.dimmed"
+   },
+   "files": {
+    "normal": "parts/machines/cnc--normal.svg",
+    "selected": "parts/machines/cnc--selected.svg",
+    "bottleneck": "parts/machines/cnc--bottleneck.svg",
+    "constraint": "parts/machines/cnc--constraint.svg",
+    "dimmed": "parts/machines/cnc--dimmed.svg"
+   }
+  },
+  {
+   "id": "machines/column",
+   "category": "machines",
+   "kind": "sprite",
+   "archetype": "column",
+   "params": {},
+   "footprint": {
+    "w": 1.6,
+    "d": 1.6
+   },
+   "height": 5.4,
+   "size": {
+    "width": 54,
+    "height": 191
+   },
+   "anchor": {
+    "x": 27,
+    "y": 152
+   },
+   "states": [
+    "normal",
+    "selected",
+    "bottleneck",
+    "constraint",
+    "dimmed"
+   ],
+   "ports": {
+    "in": {
+     "grid": [
+      0,
+      0.8
+     ],
+     "px": [
+      4.8,
+      164.8
+     ]
+    },
+    "out": {
+     "grid": [
+      1.6,
+      0.8
+     ],
+     "px": [
+      49.2,
+      190.4
+     ]
+    },
+    "back": {
+     "grid": [
+      0.8,
+      0
+     ],
+     "px": [
+      49.2,
+      164.8
+     ]
+    },
+    "front": {
+     "grid": [
+      0.8,
+      1.6
+     ],
+     "px": [
+      4.8,
+      190.4
+     ]
+    }
+   },
+   "colourTokens": {
+    "normal": "palettes.normal",
+    "selected": "palettes.selected",
+    "bottleneck": "palettes.bottleneck",
+    "constraint": "palettes.constraint",
+    "dimmed": "palettes.dimmed"
+   },
+   "files": {
+    "normal": "parts/machines/column--normal.svg",
+    "selected": "parts/machines/column--selected.svg",
+    "bottleneck": "parts/machines/column--bottleneck.svg",
+    "constraint": "parts/machines/column--constraint.svg",
+    "dimmed": "parts/machines/column--dimmed.svg"
+   }
+  },
+  {
+   "id": "machines/compressor",
+   "category": "machines",
+   "kind": "sprite",
+   "archetype": "compressor",
+   "params": {},
+   "footprint": {
+    "w": 2.8,
+    "d": 1.6
+   },
+   "height": 2.4,
+   "size": {
+    "width": 104,
+    "height": 139
+   },
+   "anchor": {
+    "x": 27,
+    "y": 68
+   },
+   "states": [
+    "normal",
+    "selected",
+    "bottleneck",
+    "constraint",
+    "dimmed"
+   ],
+   "ports": {
+    "in": {
+     "grid": [
+      0,
+      0.8
+     ],
+     "px": [
+      4.8,
+      80.8
+     ]
+    },
+    "out": {
+     "grid": [
+      2.8,
+      0.8
+     ],
+     "px": [
+      82.4,
+      125.6
+     ]
+    },
+    "back": {
+     "grid": [
+      1.4,
+      0
+     ],
+     "px": [
+      65.8,
+      90.4
+     ]
+    },
+    "front": {
+     "grid": [
+      1.4,
+      1.6
+     ],
+     "px": [
+      21.5,
+      116
+     ]
+    }
+   },
+   "colourTokens": {
+    "normal": "palettes.normal",
+    "selected": "palettes.selected",
+    "bottleneck": "palettes.bottleneck",
+    "constraint": "palettes.constraint",
+    "dimmed": "palettes.dimmed"
+   },
+   "files": {
+    "normal": "parts/machines/compressor--normal.svg",
+    "selected": "parts/machines/compressor--selected.svg",
+    "bottleneck": "parts/machines/compressor--bottleneck.svg",
+    "constraint": "parts/machines/compressor--constraint.svg",
+    "dimmed": "parts/machines/compressor--dimmed.svg"
+   }
+  },
+  {
+   "id": "machines/continuous-furnace",
+   "category": "machines",
+   "kind": "sprite",
+   "archetype": "continuous-furnace",
+   "params": {},
+   "footprint": {
+    "w": 7,
+    "d": 2.4
+   },
+   "height": 3.1,
+   "size": {
+    "width": 240,
+    "height": 208
+   },
+   "anchor": {
+    "x": 52,
+    "y": 60
+   },
+   "states": [
+    "normal",
+    "selected",
+    "bottleneck",
+    "constraint",
+    "dimmed"
+   ],
+   "ports": {
+    "in": {
+     "grid": [
+      0,
+      1.2
+     ],
+     "px": [
+      18.7,
+      79.2
+     ]
+    },
+    "out": {
+     "grid": [
+      7,
+      1.2
+     ],
+     "px": [
+      212.7,
+      191.2
+     ]
+    },
+    "back": {
+     "grid": [
+      3.5,
+      0
+     ],
+     "px": [
+      149,
+      116
+     ]
+    },
+    "front": {
+     "grid": [
+      3.5,
+      2.4
+     ],
+     "px": [
+      82.5,
+      154.4
+     ]
+    }
+   },
+   "colourTokens": {
+    "normal": "palettes.normal",
+    "selected": "palettes.selected",
+    "bottleneck": "palettes.bottleneck",
+    "constraint": "palettes.constraint",
+    "dimmed": "palettes.dimmed"
+   },
+   "files": {
+    "normal": "parts/machines/continuous-furnace--normal.svg",
+    "selected": "parts/machines/continuous-furnace--selected.svg",
+    "bottleneck": "parts/machines/continuous-furnace--bottleneck.svg",
+    "constraint": "parts/machines/continuous-furnace--constraint.svg",
+    "dimmed": "parts/machines/continuous-furnace--dimmed.svg"
+   }
+  },
+  {
+   "id": "machines/conveyor",
+   "category": "machines",
+   "kind": "sprite",
+   "archetype": "conveyor",
+   "params": {
+    "length": 4
+   },
+   "footprint": {
+    "w": 4,
+    "d": 1
+   },
+   "height": 0.75,
+   "size": {
+    "width": 138,
+    "height": 93
+   },
+   "anchor": {
+    "x": 27,
+    "y": 25
+   },
+   "states": [
+    "normal",
+    "selected",
+    "bottleneck",
+    "constraint",
+    "dimmed"
+   ],
+   "ports": {
+    "in": {
+     "grid": [
+      0,
+      0.5
+     ],
+     "px": [
+      13.1,
+      33
+     ]
+    },
+    "out": {
+     "grid": [
+      4,
+      0.5
+     ],
+     "px": [
+      124,
+      97
+     ]
+    },
+    "back": {
+     "grid": [
+      2,
+      0
+     ],
+     "px": [
+      82.4,
+      57
+     ]
+    },
+    "front": {
+     "grid": [
+      2,
+      1
+     ],
+     "px": [
+      54.7,
+      73
+     ]
+    }
+   },
+   "colourTokens": {
+    "normal": "palettes.normal",
+    "selected": "palettes.selected",
+    "bottleneck": "palettes.bottleneck",
+    "constraint": "palettes.constraint",
+    "dimmed": "palettes.dimmed"
+   },
+   "files": {
+    "normal": "parts/machines/conveyor--normal.svg",
+    "selected": "parts/machines/conveyor--selected.svg",
+    "bottleneck": "parts/machines/conveyor--bottleneck.svg",
+    "constraint": "parts/machines/conveyor--constraint.svg",
+    "dimmed": "parts/machines/conveyor--dimmed.svg"
+   }
+  },
+  {
+   "id": "machines/cooling-tower",
+   "category": "machines",
+   "kind": "sprite",
+   "archetype": "cooling-tower",
+   "params": {},
+   "footprint": {
+    "w": 2.8,
+    "d": 2.8
+   },
+   "height": 3,
+   "size": {
+    "width": 160,
+    "height": 166
+   },
+   "anchor": {
+    "x": 80,
+    "y": 74
+   },
+   "states": [
+    "normal",
+    "selected",
+    "bottleneck",
+    "constraint",
+    "dimmed"
+   ],
+   "ports": {
+    "in": {
+     "grid": [
+      0,
+      1.4
+     ],
+     "px": [
+      41.2,
+      96.4
+     ]
+    },
+    "out": {
+     "grid": [
+      2.8,
+      1.4
+     ],
+     "px": [
+      118.8,
+      141.2
+     ]
+    },
+    "back": {
+     "grid": [
+      1.4,
+      0
+     ],
+     "px": [
+      118.8,
+      96.4
+     ]
+    },
+    "front": {
+     "grid": [
+      1.4,
+      2.8
+     ],
+     "px": [
+      41.2,
+      141.2
+     ]
+    }
+   },
+   "colourTokens": {
+    "normal": "palettes.normal",
+    "selected": "palettes.selected",
+    "bottleneck": "palettes.bottleneck",
+    "constraint": "palettes.constraint",
+    "dimmed": "palettes.dimmed"
+   },
+   "files": {
+    "normal": "parts/machines/cooling-tower--normal.svg",
+    "selected": "parts/machines/cooling-tower--selected.svg",
+    "bottleneck": "parts/machines/cooling-tower--bottleneck.svg",
+    "constraint": "parts/machines/cooling-tower--constraint.svg",
+    "dimmed": "parts/machines/cooling-tower--dimmed.svg"
+   }
+  },
+  {
+   "id": "machines/core-shooter",
+   "category": "machines",
+   "kind": "sprite",
+   "archetype": "core-shooter",
+   "params": {},
+   "footprint": {
+    "w": 2.6,
+    "d": 2.2
+   },
+   "height": 3.6,
+   "size": {
+    "width": 138,
+    "height": 192
+   },
+   "anchor": {
+    "x": 63,
+    "y": 113
+   },
+   "states": [
+    "normal",
+    "selected",
+    "bottleneck",
+    "constraint",
+    "dimmed"
+   ],
+   "ports": {
+    "in": {
+     "grid": [
+      0,
+      1.1
+     ],
+     "px": [
+      32.5,
+      130.6
+     ]
+    },
+    "out": {
+     "grid": [
+      2.6,
+      1.1
+     ],
+     "px": [
+      104.6,
+      172.2
+     ]
+    },
+    "back": {
+     "grid": [
+      1.3,
+      0
+     ],
+     "px": [
+      99,
+      133.8
+     ]
+    },
+    "front": {
+     "grid": [
+      1.3,
+      2.2
+     ],
+     "px": [
+      38.1,
+      169
+     ]
+    }
+   },
+   "colourTokens": {
+    "normal": "palettes.normal",
+    "selected": "palettes.selected",
+    "bottleneck": "palettes.bottleneck",
+    "constraint": "palettes.constraint",
+    "dimmed": "palettes.dimmed"
+   },
+   "files": {
+    "normal": "parts/machines/core-shooter--normal.svg",
+    "selected": "parts/machines/core-shooter--selected.svg",
+    "bottleneck": "parts/machines/core-shooter--bottleneck.svg",
+    "constraint": "parts/machines/core-shooter--constraint.svg",
+    "dimmed": "parts/machines/core-shooter--dimmed.svg"
+   }
+  },
+  {
+   "id": "machines/dcs",
+   "category": "machines",
+   "kind": "sprite",
+   "archetype": "dcs",
+   "params": {},
+   "footprint": {
+    "w": 1.2,
+    "d": 0.8
+   },
+   "height": 1.8,
+   "size": {
+    "width": 61,
+    "height": 95
+   },
+   "anchor": {
+    "x": 25,
+    "y": 60
+   },
+   "states": [
+    "normal",
+    "selected",
+    "bottleneck",
+    "constraint",
+    "dimmed"
+   ],
+   "ports": {
+    "in": {
+     "grid": [
+      0,
+      0.4
+     ],
+     "px": [
+      13.9,
+      66.4
+     ]
+    },
+    "out": {
+     "grid": [
+      1.2,
+      0.4
+     ],
+     "px": [
+      47.2,
+      85.6
+     ]
+    },
+    "back": {
+     "grid": [
+      0.6,
+      0
+     ],
+     "px": [
+      41.6,
+      69.6
+     ]
+    },
+    "front": {
+     "grid": [
+      0.6,
+      0.8
+     ],
+     "px": [
+      19.5,
+      82.4
+     ]
+    }
+   },
+   "colourTokens": {
+    "normal": "palettes.normal",
+    "selected": "palettes.selected",
+    "bottleneck": "palettes.bottleneck",
+    "constraint": "palettes.constraint",
+    "dimmed": "palettes.dimmed"
+   },
+   "files": {
+    "normal": "parts/machines/dcs--normal.svg",
+    "selected": "parts/machines/dcs--selected.svg",
+    "bottleneck": "parts/machines/dcs--bottleneck.svg",
+    "constraint": "parts/machines/dcs--constraint.svg",
+    "dimmed": "parts/machines/dcs--dimmed.svg"
+   }
+  },
+  {
+   "id": "machines/dryer",
+   "category": "machines",
+   "kind": "sprite",
+   "archetype": "dryer",
+   "params": {},
+   "footprint": {
+    "w": 5.2,
+    "d": 1.8
+   },
+   "height": 2.1,
+   "size": {
+    "width": 175,
+    "height": 142
+   },
+   "anchor": {
+    "x": 44,
+    "y": 49
+   },
+   "states": [
+    "normal",
+    "selected",
+    "bottleneck",
+    "constraint",
+    "dimmed"
+   ],
+   "ports": {
+    "in": {
+     "grid": [
+      0,
+      0.9
+     ],
+     "px": [
+      19.1,
+      63.4
+     ]
+    },
+    "out": {
+     "grid": [
+      5.2,
+      0.9
+     ],
+     "px": [
+      163.2,
+      146.6
+     ]
+    },
+    "back": {
+     "grid": [
+      2.6,
+      0
+     ],
+     "px": [
+      116.1,
+      90.6
+     ]
+    },
+    "front": {
+     "grid": [
+      2.6,
+      1.8
+     ],
+     "px": [
+      66.2,
+      119.4
+     ]
+    }
+   },
+   "colourTokens": {
+    "normal": "palettes.normal",
+    "selected": "palettes.selected",
+    "bottleneck": "palettes.bottleneck",
+    "constraint": "palettes.constraint",
+    "dimmed": "palettes.dimmed"
+   },
+   "files": {
+    "normal": "parts/machines/dryer--normal.svg",
+    "selected": "parts/machines/dryer--selected.svg",
+    "bottleneck": "parts/machines/dryer--bottleneck.svg",
+    "constraint": "parts/machines/dryer--constraint.svg",
+    "dimmed": "parts/machines/dryer--dimmed.svg"
+   }
+  },
+  {
+   "id": "machines/extruder",
+   "category": "machines",
+   "kind": "sprite",
+   "archetype": "extruder",
+   "params": {},
+   "footprint": {
+    "w": 5,
+    "d": 1.4
+   },
+   "height": 2.2,
+   "size": {
+    "width": 170,
+    "height": 141
+   },
+   "anchor": {
+    "x": 39,
+    "y": 42
+   },
+   "states": [
+    "normal",
+    "selected",
+    "bottleneck",
+    "constraint",
+    "dimmed"
+   ],
+   "ports": {
+    "in": {
+     "grid": [
+      0,
+      0.7
+     ],
+     "px": [
+      19.6,
+      53.2
+     ]
+    },
+    "out": {
+     "grid": [
+      5,
+      0.7
+     ],
+     "px": [
+      158.2,
+      133.2
+     ]
+    },
+    "back": {
+     "grid": [
+      2.5,
+      0
+     ],
+     "px": [
+      108.3,
+      82
+     ]
+    },
+    "front": {
+     "grid": [
+      2.5,
+      1.4
+     ],
+     "px": [
+      69.5,
+      104.4
+     ]
+    }
+   },
+   "colourTokens": {
+    "normal": "palettes.normal",
+    "selected": "palettes.selected",
+    "bottleneck": "palettes.bottleneck",
+    "constraint": "palettes.constraint",
+    "dimmed": "palettes.dimmed"
+   },
+   "files": {
+    "normal": "parts/machines/extruder--normal.svg",
+    "selected": "parts/machines/extruder--selected.svg",
+    "bottleneck": "parts/machines/extruder--bottleneck.svg",
+    "constraint": "parts/machines/extruder--constraint.svg",
+    "dimmed": "parts/machines/extruder--dimmed.svg"
+   }
+  },
+  {
+   "id": "machines/furnace",
+   "category": "machines",
+   "kind": "sprite",
+   "archetype": "furnace",
+   "params": {},
+   "footprint": {
+    "w": 4.6,
+    "d": 2.6
+   },
+   "height": 3.4,
+   "size": {
+    "width": 205,
+    "height": 206
+   },
+   "anchor": {
+    "x": 75,
+    "y": 88
+   },
+   "states": [
+    "normal",
+    "selected",
+    "bottleneck",
+    "constraint",
+    "dimmed"
+   ],
+   "ports": {
+    "in": {
+     "grid": [
+      0,
+      1.3
+     ],
+     "px": [
+      39,
+      108.8
+     ]
+    },
+    "out": {
+     "grid": [
+      4.6,
+      1.3
+     ],
+     "px": [
+      166.5,
+      182.4
+     ]
+    },
+    "back": {
+     "grid": [
+      2.3,
+      0
+     ],
+     "px": [
+      138.7,
+      124.8
+     ]
+    },
+    "front": {
+     "grid": [
+      2.3,
+      2.6
+     ],
+     "px": [
+      66.7,
+      166.4
+     ]
+    }
+   },
+   "colourTokens": {
+    "normal": "palettes.normal",
+    "selected": "palettes.selected",
+    "bottleneck": "palettes.bottleneck",
+    "constraint": "palettes.constraint",
+    "dimmed": "palettes.dimmed"
+   },
+   "files": {
+    "normal": "parts/machines/furnace--normal.svg",
+    "selected": "parts/machines/furnace--selected.svg",
+    "bottleneck": "parts/machines/furnace--bottleneck.svg",
+    "constraint": "parts/machines/furnace--constraint.svg",
+    "dimmed": "parts/machines/furnace--dimmed.svg"
+   }
+  },
+  {
+   "id": "machines/grinder",
+   "category": "machines",
+   "kind": "sprite",
+   "archetype": "grinder",
+   "params": {},
+   "footprint": {
+    "w": 3.4,
+    "d": 2.2
+   },
+   "height": 2.2,
+   "size": {
+    "width": 138,
+    "height": 149
+   },
+   "anchor": {
+    "x": 63,
+    "y": 57
+   },
+   "states": [
+    "normal",
+    "selected",
+    "bottleneck",
+    "constraint",
+    "dimmed"
+   ],
+   "ports": {
+    "in": {
+     "grid": [
+      0,
+      1.1
+     ],
+     "px": [
+      32.5,
+      74.6
+     ]
+    },
+    "out": {
+     "grid": [
+      3.4,
+      1.1
+     ],
+     "px": [
+      126.7,
+      129
+     ]
+    },
+    "back": {
+     "grid": [
+      1.7,
+      0
+     ],
+     "px": [
+      110.1,
+      84.2
+     ]
+    },
+    "front": {
+     "grid": [
+      1.7,
+      2.2
+     ],
+     "px": [
+      49.1,
+      119.4
+     ]
+    }
+   },
+   "colourTokens": {
+    "normal": "palettes.normal",
+    "selected": "palettes.selected",
+    "bottleneck": "palettes.bottleneck",
+    "constraint": "palettes.constraint",
+    "dimmed": "palettes.dimmed"
+   },
+   "files": {
+    "normal": "parts/machines/grinder--normal.svg",
+    "selected": "parts/machines/grinder--selected.svg",
+    "bottleneck": "parts/machines/grinder--bottleneck.svg",
+    "constraint": "parts/machines/grinder--constraint.svg",
+    "dimmed": "parts/machines/grinder--dimmed.svg"
+   }
+  },
+  {
+   "id": "machines/hammer",
+   "category": "machines",
+   "kind": "sprite",
+   "archetype": "hammer",
+   "params": {},
+   "footprint": {
+    "w": 2.6,
+    "d": 2.4
+   },
+   "height": 5.2,
+   "size": {
+    "width": 144,
+    "height": 224
+   },
+   "anchor": {
+    "x": 69,
+    "y": 141
+   },
+   "states": [
+    "normal",
+    "selected",
+    "bottleneck",
+    "constraint",
+    "dimmed"
+   ],
+   "ports": {
+    "in": {
+     "grid": [
+      0,
+      1.2
+     ],
+     "px": [
+      35.7,
+      160.2
+     ]
+    },
+    "out": {
+     "grid": [
+      2.6,
+      1.2
+     ],
+     "px": [
+      107.8,
+      201.8
+     ]
+    },
+    "back": {
+     "grid": [
+      1.3,
+      0
+     ],
+     "px": [
+      105,
+      161.8
+     ]
+    },
+    "front": {
+     "grid": [
+      1.3,
+      2.4
+     ],
+     "px": [
+      38.5,
+      200.2
+     ]
+    }
+   },
+   "colourTokens": {
+    "normal": "palettes.normal",
+    "selected": "palettes.selected",
+    "bottleneck": "palettes.bottleneck",
+    "constraint": "palettes.constraint",
+    "dimmed": "palettes.dimmed"
+   },
+   "files": {
+    "normal": "parts/machines/hammer--normal.svg",
+    "selected": "parts/machines/hammer--selected.svg",
+    "bottleneck": "parts/machines/hammer--bottleneck.svg",
+    "constraint": "parts/machines/hammer--constraint.svg",
+    "dimmed": "parts/machines/hammer--dimmed.svg"
+   }
+  },
+  {
+   "id": "machines/heater",
+   "category": "machines",
+   "kind": "sprite",
+   "archetype": "heater",
+   "params": {},
+   "footprint": {
+    "w": 3.4,
+    "d": 2.2
+   },
+   "height": 2.1,
+   "size": {
+    "width": 143,
+    "height": 152
+   },
+   "anchor": {
+    "x": 63,
+    "y": 70
+   },
+   "states": [
+    "normal",
+    "selected",
+    "bottleneck",
+    "constraint",
+    "dimmed"
+   ],
+   "ports": {
+    "in": {
+     "grid": [
+      0,
+      1.1
+     ],
+     "px": [
+      32.5,
+      87.6
+     ]
+    },
+    "out": {
+     "grid": [
+      3.4,
+      1.1
+     ],
+     "px": [
+      126.7,
+      142
+     ]
+    },
+    "back": {
+     "grid": [
+      1.7,
+      0
+     ],
+     "px": [
+      110.1,
+      97.2
+     ]
+    },
+    "front": {
+     "grid": [
+      1.7,
+      2.2
+     ],
+     "px": [
+      49.1,
+      132.4
+     ]
+    }
+   },
+   "colourTokens": {
+    "normal": "palettes.normal",
+    "selected": "palettes.selected",
+    "bottleneck": "palettes.bottleneck",
+    "constraint": "palettes.constraint",
+    "dimmed": "palettes.dimmed"
+   },
+   "files": {
+    "normal": "parts/machines/heater--normal.svg",
+    "selected": "parts/machines/heater--selected.svg",
+    "bottleneck": "parts/machines/heater--bottleneck.svg",
+    "constraint": "parts/machines/heater--constraint.svg",
+    "dimmed": "parts/machines/heater--dimmed.svg"
+   }
+  },
+  {
+   "id": "machines/hobber",
+   "category": "machines",
+   "kind": "sprite",
+   "archetype": "hobber",
+   "params": {},
+   "footprint": {
+    "w": 2.8,
+    "d": 2
+   },
+   "height": 2.7,
+   "size": {
+    "width": 138,
+    "height": 163
+   },
+   "anchor": {
+    "x": 58,
+    "y": 84
+   },
+   "states": [
+    "normal",
+    "selected",
+    "bottleneck",
+    "constraint",
+    "dimmed"
+   ],
+   "ports": {
+    "in": {
+     "grid": [
+      0,
+      1
+     ],
+     "px": [
+      30.3,
+      100
+     ]
+    },
+    "out": {
+     "grid": [
+      2.8,
+      1
+     ],
+     "px": [
+      107.9,
+      144.8
+     ]
+    },
+    "back": {
+     "grid": [
+      1.4,
+      0
+     ],
+     "px": [
+      96.8,
+      106.4
+     ]
+    },
+    "front": {
+     "grid": [
+      1.4,
+      2
+     ],
+     "px": [
+      41.4,
+      138.4
+     ]
+    }
+   },
+   "colourTokens": {
+    "normal": "palettes.normal",
+    "selected": "palettes.selected",
+    "bottleneck": "palettes.bottleneck",
+    "constraint": "palettes.constraint",
+    "dimmed": "palettes.dimmed"
+   },
+   "files": {
+    "normal": "parts/machines/hobber--normal.svg",
+    "selected": "parts/machines/hobber--selected.svg",
+    "bottleneck": "parts/machines/hobber--bottleneck.svg",
+    "constraint": "parts/machines/hobber--constraint.svg",
+    "dimmed": "parts/machines/hobber--dimmed.svg"
+   }
+  },
+  {
+   "id": "machines/induction-hardener",
+   "category": "machines",
+   "kind": "sprite",
+   "archetype": "induction-hardener",
+   "params": {},
+   "footprint": {
+    "w": 2.4,
+    "d": 2
+   },
+   "height": 3.2,
+   "size": {
+    "width": 116,
+    "height": 147
+   },
+   "anchor": {
+    "x": 58,
+    "y": 77
+   },
+   "states": [
+    "normal",
+    "selected",
+    "bottleneck",
+    "constraint",
+    "dimmed"
+   ],
+   "ports": {
+    "in": {
+     "grid": [
+      0,
+      1
+     ],
+     "px": [
+      30.3,
+      93
+     ]
+    },
+    "out": {
+     "grid": [
+      2.4,
+      1
+     ],
+     "px": [
+      96.8,
+      131.4
+     ]
+    },
+    "back": {
+     "grid": [
+      1.2,
+      0
+     ],
+     "px": [
+      91.3,
+      96.2
+     ]
+    },
+    "front": {
+     "grid": [
+      1.2,
+      2
+     ],
+     "px": [
+      35.8,
+      128.2
+     ]
+    }
+   },
+   "colourTokens": {
+    "normal": "palettes.normal",
+    "selected": "palettes.selected",
+    "bottleneck": "palettes.bottleneck",
+    "constraint": "palettes.constraint",
+    "dimmed": "palettes.dimmed"
+   },
+   "files": {
+    "normal": "parts/machines/induction-hardener--normal.svg",
+    "selected": "parts/machines/induction-hardener--selected.svg",
+    "bottleneck": "parts/machines/induction-hardener--bottleneck.svg",
+    "constraint": "parts/machines/induction-hardener--constraint.svg",
+    "dimmed": "parts/machines/induction-hardener--dimmed.svg"
+   }
+  },
+  {
+   "id": "machines/injection-moulder",
+   "category": "machines",
+   "kind": "sprite",
+   "archetype": "injection-moulder",
+   "params": {},
+   "footprint": {
+    "w": 3.8,
+    "d": 1.6
+   },
+   "height": 2.1,
+   "size": {
+    "width": 149,
+    "height": 144
+   },
+   "anchor": {
+    "x": 44,
+    "y": 57
+   },
+   "states": [
+    "normal",
+    "selected",
+    "bottleneck",
+    "constraint",
+    "dimmed"
+   ],
+   "ports": {
+    "in": {
+     "grid": [
+      0,
+      0.8
+     ],
+     "px": [
+      21.8,
+      69.8
+     ]
+    },
+    "out": {
+     "grid": [
+      3.8,
+      0.8
+     ],
+     "px": [
+      127.1,
+      130.6
+     ]
+    },
+    "back": {
+     "grid": [
+      1.9,
+      0
+     ],
+     "px": [
+      96.7,
+      87.4
+     ]
+    },
+    "front": {
+     "grid": [
+      1.9,
+      1.6
+     ],
+     "px": [
+      52.3,
+      113
+     ]
+    }
+   },
+   "colourTokens": {
+    "normal": "palettes.normal",
+    "selected": "palettes.selected",
+    "bottleneck": "palettes.bottleneck",
+    "constraint": "palettes.constraint",
+    "dimmed": "palettes.dimmed"
+   },
+   "files": {
+    "normal": "parts/machines/injection-moulder--normal.svg",
+    "selected": "parts/machines/injection-moulder--selected.svg",
+    "bottleneck": "parts/machines/injection-moulder--bottleneck.svg",
+    "constraint": "parts/machines/injection-moulder--constraint.svg",
+    "dimmed": "parts/machines/injection-moulder--dimmed.svg"
+   }
+  },
+  {
+   "id": "machines/injection-moulder-diecast",
+   "category": "machines",
+   "kind": "sprite",
+   "archetype": "injection-moulder",
+   "params": {
+    "variant": "diecast"
+   },
+   "footprint": {
+    "w": 3.8,
+    "d": 1.6
+   },
+   "height": 2.1,
+   "size": {
+    "width": 149,
+    "height": 144
+   },
+   "anchor": {
+    "x": 44,
+    "y": 57
+   },
+   "states": [
+    "normal",
+    "selected",
+    "bottleneck",
+    "constraint",
+    "dimmed"
+   ],
+   "ports": {
+    "in": {
+     "grid": [
+      0,
+      0.8
+     ],
+     "px": [
+      21.8,
+      69.8
+     ]
+    },
+    "out": {
+     "grid": [
+      3.8,
+      0.8
+     ],
+     "px": [
+      127.1,
+      130.6
+     ]
+    },
+    "back": {
+     "grid": [
+      1.9,
+      0
+     ],
+     "px": [
+      96.7,
+      87.4
+     ]
+    },
+    "front": {
+     "grid": [
+      1.9,
+      1.6
+     ],
+     "px": [
+      52.3,
+      113
+     ]
+    }
+   },
+   "colourTokens": {
+    "normal": "palettes.normal",
+    "selected": "palettes.selected",
+    "bottleneck": "palettes.bottleneck",
+    "constraint": "palettes.constraint",
+    "dimmed": "palettes.dimmed"
+   },
+   "files": {
+    "normal": "parts/machines/injection-moulder-diecast--normal.svg",
+    "selected": "parts/machines/injection-moulder-diecast--selected.svg",
+    "bottleneck": "parts/machines/injection-moulder-diecast--bottleneck.svg",
+    "constraint": "parts/machines/injection-moulder-diecast--constraint.svg",
+    "dimmed": "parts/machines/injection-moulder-diecast--dimmed.svg"
+   }
+  },
+  {
+   "id": "machines/inspection",
+   "category": "machines",
+   "kind": "sprite",
+   "archetype": "inspection",
+   "params": {},
+   "footprint": {
+    "w": 3,
+    "d": 2.6
+   },
+   "height": 2.9,
+   "size": {
+    "width": 138,
+    "height": 165
+   },
+   "anchor": {
+    "x": 63,
+    "y": 79
+   },
+   "states": [
+    "normal",
+    "selected",
+    "bottleneck",
+    "constraint",
+    "dimmed"
+   ],
+   "ports": {
+    "in": {
+     "grid": [
+      0,
+      1.3
+     ],
+     "px": [
+      27,
+      99.8
+     ]
+    },
+    "out": {
+     "grid": [
+      3,
+      1.3
+     ],
+     "px": [
+      110.1,
+      147.8
+     ]
+    },
+    "back": {
+     "grid": [
+      1.5,
+      0
+     ],
+     "px": [
+      104.6,
+      103
+     ]
+    },
+    "front": {
+     "grid": [
+      1.5,
+      2.6
+     ],
+     "px": [
+      32.5,
+      144.6
+     ]
+    }
+   },
+   "colourTokens": {
+    "normal": "palettes.normal",
+    "selected": "palettes.selected",
+    "bottleneck": "palettes.bottleneck",
+    "constraint": "palettes.constraint",
+    "dimmed": "palettes.dimmed"
+   },
+   "files": {
+    "normal": "parts/machines/inspection--normal.svg",
+    "selected": "parts/machines/inspection--selected.svg",
+    "bottleneck": "parts/machines/inspection--bottleneck.svg",
+    "constraint": "parts/machines/inspection--constraint.svg",
+    "dimmed": "parts/machines/inspection--dimmed.svg"
+   }
+  },
+  {
+   "id": "machines/lab",
+   "category": "machines",
+   "kind": "sprite",
+   "archetype": "lab",
+   "params": {},
+   "footprint": {
+    "w": 2.6,
+    "d": 1.8
+   },
+   "height": 2.2,
+   "size": {
+    "width": 105,
+    "height": 146
+   },
+   "anchor": {
+    "x": 30,
+    "y": 73
+   },
+   "states": [
+    "normal",
+    "selected",
+    "bottleneck",
+    "constraint",
+    "dimmed"
+   ],
+   "ports": {
+    "in": {
+     "grid": [
+      0,
+      0.9
+     ],
+     "px": [
+      5.1,
+      87.4
+     ]
+    },
+    "out": {
+     "grid": [
+      2.6,
+      0.9
+     ],
+     "px": [
+      77.1,
+      129
+     ]
+    },
+    "back": {
+     "grid": [
+      1.3,
+      0
+     ],
+     "px": [
+      66,
+      93.8
+     ]
+    },
+    "front": {
+     "grid": [
+      1.3,
+      1.8
+     ],
+     "px": [
+      16.1,
+      122.6
+     ]
+    }
+   },
+   "colourTokens": {
+    "normal": "palettes.normal",
+    "selected": "palettes.selected",
+    "bottleneck": "palettes.bottleneck",
+    "constraint": "palettes.constraint",
+    "dimmed": "palettes.dimmed"
+   },
+   "files": {
+    "normal": "parts/machines/lab--normal.svg",
+    "selected": "parts/machines/lab--selected.svg",
+    "bottleneck": "parts/machines/lab--bottleneck.svg",
+    "constraint": "parts/machines/lab--constraint.svg",
+    "dimmed": "parts/machines/lab--dimmed.svg"
+   }
+  },
+  {
+   "id": "machines/melt-furnace",
+   "category": "machines",
+   "kind": "sprite",
+   "archetype": "melt-furnace",
+   "params": {
+    "count": 2
+   },
+   "footprint": {
+    "w": 4.6,
+    "d": 2.4
+   },
+   "height": 2.3,
+   "size": {
+    "width": 196,
+    "height": 189
+   },
+   "anchor": {
+    "x": 69,
+    "y": 76
+   },
+   "states": [
+    "normal",
+    "selected",
+    "bottleneck",
+    "constraint",
+    "dimmed"
+   ],
+   "ports": {
+    "in": {
+     "grid": [
+      0,
+      1.2
+     ],
+     "px": [
+      35.7,
+      95.2
+     ]
+    },
+    "out": {
+     "grid": [
+      4.6,
+      1.2
+     ],
+     "px": [
+      163.2,
+      168.8
+     ]
+    },
+    "back": {
+     "grid": [
+      2.3,
+      0
+     ],
+     "px": [
+      132.7,
+      112.8
+     ]
+    },
+    "front": {
+     "grid": [
+      2.3,
+      2.4
+     ],
+     "px": [
+      66.2,
+      151.2
+     ]
+    }
+   },
+   "colourTokens": {
+    "normal": "palettes.normal",
+    "selected": "palettes.selected",
+    "bottleneck": "palettes.bottleneck",
+    "constraint": "palettes.constraint",
+    "dimmed": "palettes.dimmed"
+   },
+   "files": {
+    "normal": "parts/machines/melt-furnace--normal.svg",
+    "selected": "parts/machines/melt-furnace--selected.svg",
+    "bottleneck": "parts/machines/melt-furnace--bottleneck.svg",
+    "constraint": "parts/machines/melt-furnace--constraint.svg",
+    "dimmed": "parts/machines/melt-furnace--dimmed.svg"
+   }
+  },
+  {
+   "id": "machines/moulding-line",
+   "category": "machines",
+   "kind": "sprite",
+   "archetype": "moulding-line",
+   "params": {},
+   "footprint": {
+    "w": 7,
+    "d": 2.6
+   },
+   "height": 2.6,
+   "size": {
+    "width": 260,
+    "height": 235
+   },
+   "anchor": {
+    "x": 69,
+    "y": 82
+   },
+   "states": [
+    "normal",
+    "selected",
+    "bottleneck",
+    "constraint",
+    "dimmed"
+   ],
+   "ports": {
+    "in": {
+     "grid": [
+      0,
+      1.3
+     ],
+     "px": [
+      33,
+      102.8
+     ]
+    },
+    "out": {
+     "grid": [
+      7,
+      1.3
+     ],
+     "px": [
+      227,
+      214.8
+     ]
+    },
+    "back": {
+     "grid": [
+      3.5,
+      0
+     ],
+     "px": [
+      166,
+      138
+     ]
+    },
+    "front": {
+     "grid": [
+      3.5,
+      2.6
+     ],
+     "px": [
+      93.9,
+      179.6
+     ]
+    }
+   },
+   "colourTokens": {
+    "normal": "palettes.normal",
+    "selected": "palettes.selected",
+    "bottleneck": "palettes.bottleneck",
+    "constraint": "palettes.constraint",
+    "dimmed": "palettes.dimmed"
+   },
+   "files": {
+    "normal": "parts/machines/moulding-line--normal.svg",
+    "selected": "parts/machines/moulding-line--selected.svg",
+    "bottleneck": "parts/machines/moulding-line--bottleneck.svg",
+    "constraint": "parts/machines/moulding-line--constraint.svg",
+    "dimmed": "parts/machines/moulding-line--dimmed.svg"
+   }
+  },
+  {
+   "id": "machines/pallets",
+   "category": "machines",
+   "kind": "sprite",
+   "archetype": "pallets",
+   "params": {
+    "count": 1,
+    "cargo": "boxes"
+   },
+   "footprint": {
+    "w": 2,
+    "d": 2
+   },
+   "height": 1.4,
+   "size": {
+    "width": 104,
+    "height": 104
+   },
+   "anchor": {
+    "x": 52,
+    "y": 41
+   },
+   "states": [
+    "normal",
+    "selected",
+    "bottleneck",
+    "constraint",
+    "dimmed"
+   ],
+   "ports": {
+    "in": {
+     "grid": [
+      0,
+      1
+     ],
+     "px": [
+      24.3,
+      57
+     ]
+    },
+    "out": {
+     "grid": [
+      2,
+      1
+     ],
+     "px": [
+      79.7,
+      89
+     ]
+    },
+    "back": {
+     "grid": [
+      1,
+      0
+     ],
+     "px": [
+      79.7,
+      57
+     ]
+    },
+    "front": {
+     "grid": [
+      1,
+      2
+     ],
+     "px": [
+      24.3,
+      89
+     ]
+    }
+   },
+   "colourTokens": {
+    "normal": "palettes.normal",
+    "selected": "palettes.selected",
+    "bottleneck": "palettes.bottleneck",
+    "constraint": "palettes.constraint",
+    "dimmed": "palettes.dimmed"
+   },
+   "files": {
+    "normal": "parts/machines/pallets--normal.svg",
+    "selected": "parts/machines/pallets--selected.svg",
+    "bottleneck": "parts/machines/pallets--bottleneck.svg",
+    "constraint": "parts/machines/pallets--constraint.svg",
+    "dimmed": "parts/machines/pallets--dimmed.svg"
+   }
+  },
+  {
+   "id": "machines/pallets-billets",
+   "category": "machines",
+   "kind": "sprite",
+   "archetype": "pallets",
+   "params": {
+    "count": 1,
+    "cargo": "billets"
+   },
+   "footprint": {
+    "w": 2,
+    "d": 2
+   },
+   "height": 1,
+   "size": {
+    "width": 104,
+    "height": 88
+   },
+   "anchor": {
+    "x": 52,
+    "y": 25
+   },
+   "states": [
+    "normal",
+    "selected",
+    "bottleneck",
+    "constraint",
+    "dimmed"
+   ],
+   "ports": {
+    "in": {
+     "grid": [
+      0,
+      1
+     ],
+     "px": [
+      24.3,
+      41
+     ]
+    },
+    "out": {
+     "grid": [
+      2,
+      1
+     ],
+     "px": [
+      79.7,
+      73
+     ]
+    },
+    "back": {
+     "grid": [
+      1,
+      0
+     ],
+     "px": [
+      79.7,
+      41
+     ]
+    },
+    "front": {
+     "grid": [
+      1,
+      2
+     ],
+     "px": [
+      24.3,
+      73
+     ]
+    }
+   },
+   "colourTokens": {
+    "normal": "palettes.normal",
+    "selected": "palettes.selected",
+    "bottleneck": "palettes.bottleneck",
+    "constraint": "palettes.constraint",
+    "dimmed": "palettes.dimmed"
+   },
+   "files": {
+    "normal": "parts/machines/pallets-billets--normal.svg",
+    "selected": "parts/machines/pallets-billets--selected.svg",
+    "bottleneck": "parts/machines/pallets-billets--bottleneck.svg",
+    "constraint": "parts/machines/pallets-billets--constraint.svg",
+    "dimmed": "parts/machines/pallets-billets--dimmed.svg"
+   }
+  },
+  {
+   "id": "machines/pallets-plates",
+   "category": "machines",
+   "kind": "sprite",
+   "archetype": "pallets",
+   "params": {
+    "count": 1,
+    "cargo": "plates"
+   },
+   "footprint": {
+    "w": 2,
+    "d": 2
+   },
+   "height": 0.9,
+   "size": {
+    "width": 104,
+    "height": 88
+   },
+   "anchor": {
+    "x": 52,
+    "y": 25
+   },
+   "states": [
+    "normal",
+    "selected",
+    "bottleneck",
+    "constraint",
+    "dimmed"
+   ],
+   "ports": {
+    "in": {
+     "grid": [
+      0,
+      1
+     ],
+     "px": [
+      24.3,
+      41
+     ]
+    },
+    "out": {
+     "grid": [
+      2,
+      1
+     ],
+     "px": [
+      79.7,
+      73
+     ]
+    },
+    "back": {
+     "grid": [
+      1,
+      0
+     ],
+     "px": [
+      79.7,
+      41
+     ]
+    },
+    "front": {
+     "grid": [
+      1,
+      2
+     ],
+     "px": [
+      24.3,
+      73
+     ]
+    }
+   },
+   "colourTokens": {
+    "normal": "palettes.normal",
+    "selected": "palettes.selected",
+    "bottleneck": "palettes.bottleneck",
+    "constraint": "palettes.constraint",
+    "dimmed": "palettes.dimmed"
+   },
+   "files": {
+    "normal": "parts/machines/pallets-plates--normal.svg",
+    "selected": "parts/machines/pallets-plates--selected.svg",
+    "bottleneck": "parts/machines/pallets-plates--bottleneck.svg",
+    "constraint": "parts/machines/pallets-plates--constraint.svg",
+    "dimmed": "parts/machines/pallets-plates--dimmed.svg"
+   }
+  },
+  {
+   "id": "machines/press",
+   "category": "machines",
+   "kind": "sprite",
+   "archetype": "press",
+   "params": {},
+   "footprint": {
+    "w": 3.2,
+    "d": 3
+   },
+   "height": 5.6,
+   "size": {
+    "width": 177,
+    "height": 270
+   },
+   "anchor": {
+    "x": 86,
+    "y": 168
+   },
+   "states": [
+    "normal",
+    "selected",
+    "bottleneck",
+    "constraint",
+    "dimmed"
+   ],
+   "ports": {
+    "in": {
+     "grid": [
+      0,
+      1.5
+     ],
+     "px": [
+      44.4,
+      192
+     ]
+    },
+    "out": {
+     "grid": [
+      3.2,
+      1.5
+     ],
+     "px": [
+      133.1,
+      243.2
+     ]
+    },
+    "back": {
+     "grid": [
+      1.6,
+      0
+     ],
+     "px": [
+      130.3,
+      193.6
+     ]
+    },
+    "front": {
+     "grid": [
+      1.6,
+      3
+     ],
+     "px": [
+      47.2,
+      241.6
+     ]
+    }
+   },
+   "colourTokens": {
+    "normal": "palettes.normal",
+    "selected": "palettes.selected",
+    "bottleneck": "palettes.bottleneck",
+    "constraint": "palettes.constraint",
+    "dimmed": "palettes.dimmed"
+   },
+   "files": {
+    "normal": "parts/machines/press--normal.svg",
+    "selected": "parts/machines/press--selected.svg",
+    "bottleneck": "parts/machines/press--bottleneck.svg",
+    "constraint": "parts/machines/press--constraint.svg",
+    "dimmed": "parts/machines/press--dimmed.svg"
+   }
+  },
+  {
+   "id": "machines/pump",
+   "category": "machines",
+   "kind": "sprite",
+   "archetype": "pump",
+   "params": {},
+   "footprint": {
+    "w": 2,
+    "d": 1.2
+   },
+   "height": 0.95,
+   "size": {
+    "width": 94,
+    "height": 71
+   },
+   "anchor": {
+    "x": 36,
+    "y": 17
+   },
+   "states": [
+    "normal",
+    "selected",
+    "bottleneck",
+    "constraint",
+    "dimmed"
+   ],
+   "ports": {
+    "in": {
+     "grid": [
+      0,
+      0.6
+     ],
+     "px": [
+      19.4,
+      26.6
+     ]
+    },
+    "out": {
+     "grid": [
+      2,
+      0.6
+     ],
+     "px": [
+      74.8,
+      58.6
+     ]
+    },
+    "back": {
+     "grid": [
+      1,
+      0
+     ],
+     "px": [
+      63.7,
+      33
+     ]
+    },
+    "front": {
+     "grid": [
+      1,
+      1.2
+     ],
+     "px": [
+      30.5,
+      52.2
+     ]
+    }
+   },
+   "colourTokens": {
+    "normal": "palettes.normal",
+    "selected": "palettes.selected",
+    "bottleneck": "palettes.bottleneck",
+    "constraint": "palettes.constraint",
+    "dimmed": "palettes.dimmed"
+   },
+   "files": {
+    "normal": "parts/machines/pump--normal.svg",
+    "selected": "parts/machines/pump--selected.svg",
+    "bottleneck": "parts/machines/pump--bottleneck.svg",
+    "constraint": "parts/machines/pump--constraint.svg",
+    "dimmed": "parts/machines/pump--dimmed.svg"
+   }
+  },
+  {
+   "id": "machines/pusher-furnace",
+   "category": "machines",
+   "kind": "sprite",
+   "archetype": "pusher-furnace",
+   "params": {},
+   "footprint": {
+    "w": 6,
+    "d": 2.4
+   },
+   "height": 3.1,
+   "size": {
+    "width": 208,
+    "height": 188
+   },
+   "anchor": {
+    "x": 52,
+    "y": 58
+   },
+   "states": [
+    "normal",
+    "selected",
+    "bottleneck",
+    "constraint",
+    "dimmed"
+   ],
+   "ports": {
+    "in": {
+     "grid": [
+      0,
+      1.2
+     ],
+     "px": [
+      18.7,
+      77.2
+     ]
+    },
+    "out": {
+     "grid": [
+      6,
+      1.2
+     ],
+     "px": [
+      185,
+      173.2
+     ]
+    },
+    "back": {
+     "grid": [
+      3,
+      0
+     ],
+     "px": [
+      135.1,
+      106
+     ]
+    },
+    "front": {
+     "grid": [
+      3,
+      2.4
+     ],
+     "px": [
+      68.6,
+      144.4
+     ]
+    }
+   },
+   "colourTokens": {
+    "normal": "palettes.normal",
+    "selected": "palettes.selected",
+    "bottleneck": "palettes.bottleneck",
+    "constraint": "palettes.constraint",
+    "dimmed": "palettes.dimmed"
+   },
+   "files": {
+    "normal": "parts/machines/pusher-furnace--normal.svg",
+    "selected": "parts/machines/pusher-furnace--selected.svg",
+    "bottleneck": "parts/machines/pusher-furnace--bottleneck.svg",
+    "constraint": "parts/machines/pusher-furnace--constraint.svg",
+    "dimmed": "parts/machines/pusher-furnace--dimmed.svg"
+   }
+  },
+  {
+   "id": "machines/quench",
+   "category": "machines",
+   "kind": "sprite",
+   "archetype": "quench",
+   "params": {},
+   "footprint": {
+    "w": 2.8,
+    "d": 2.8
+   },
+   "height": 3.3,
+   "size": {
+    "width": 138,
+    "height": 174
+   },
+   "anchor": {
+    "x": 69,
+    "y": 88
+   },
+   "states": [
+    "normal",
+    "selected",
+    "bottleneck",
+    "constraint",
+    "dimmed"
+   ],
+   "ports": {
+    "in": {
+     "grid": [
+      0,
+      1.4
+     ],
+     "px": [
+      30.2,
+      110.4
+     ]
+    },
+    "out": {
+     "grid": [
+      2.8,
+      1.4
+     ],
+     "px": [
+      107.8,
+      155.2
+     ]
+    },
+    "back": {
+     "grid": [
+      1.4,
+      0
+     ],
+     "px": [
+      107.8,
+      110.4
+     ]
+    },
+    "front": {
+     "grid": [
+      1.4,
+      2.8
+     ],
+     "px": [
+      30.2,
+      155.2
+     ]
+    }
+   },
+   "colourTokens": {
+    "normal": "palettes.normal",
+    "selected": "palettes.selected",
+    "bottleneck": "palettes.bottleneck",
+    "constraint": "palettes.constraint",
+    "dimmed": "palettes.dimmed"
+   },
+   "files": {
+    "normal": "parts/machines/quench--normal.svg",
+    "selected": "parts/machines/quench--selected.svg",
+    "bottleneck": "parts/machines/quench--bottleneck.svg",
+    "constraint": "parts/machines/quench--constraint.svg",
+    "dimmed": "parts/machines/quench--dimmed.svg"
+   }
+  },
+  {
+   "id": "machines/reactor",
+   "category": "machines",
+   "kind": "sprite",
+   "archetype": "reactor",
+   "params": {},
+   "footprint": {
+    "w": 2,
+    "d": 2
+   },
+   "height": 3.7,
+   "size": {
+    "width": 78,
+    "height": 149
+   },
+   "anchor": {
+    "x": 39,
+    "y": 94
+   },
+   "states": [
+    "normal",
+    "selected",
+    "bottleneck",
+    "constraint",
+    "dimmed"
+   ],
+   "ports": {
+    "in": {
+     "grid": [
+      0,
+      1
+     ],
+     "px": [
+      11.3,
+      110
+     ]
+    },
+    "out": {
+     "grid": [
+      2,
+      1
+     ],
+     "px": [
+      66.7,
+      142
+     ]
+    },
+    "back": {
+     "grid": [
+      1,
+      0
+     ],
+     "px": [
+      66.7,
+      110
+     ]
+    },
+    "front": {
+     "grid": [
+      1,
+      2
+     ],
+     "px": [
+      11.3,
+      142
+     ]
+    }
+   },
+   "colourTokens": {
+    "normal": "palettes.normal",
+    "selected": "palettes.selected",
+    "bottleneck": "palettes.bottleneck",
+    "constraint": "palettes.constraint",
+    "dimmed": "palettes.dimmed"
+   },
+   "files": {
+    "normal": "parts/machines/reactor--normal.svg",
+    "selected": "parts/machines/reactor--selected.svg",
+    "bottleneck": "parts/machines/reactor--bottleneck.svg",
+    "constraint": "parts/machines/reactor--constraint.svg",
+    "dimmed": "parts/machines/reactor--dimmed.svg"
+   }
+  },
+  {
+   "id": "machines/records",
+   "category": "machines",
+   "kind": "sprite",
+   "archetype": "records",
+   "params": {},
+   "footprint": {
+    "w": 1.1,
+    "d": 0.9
+   },
+   "height": 0.55,
+   "size": {
+    "width": 56,
+    "height": 49
+   },
+   "anchor": {
+    "x": 25,
+    "y": 17
+   },
+   "states": [
+    "normal",
+    "selected",
+    "bottleneck",
+    "constraint",
+    "dimmed"
+   ],
+   "ports": {
+    "in": {
+     "grid": [
+      0,
+      0.5
+     ],
+     "px": [
+      12.5,
+      24.2
+     ]
+    },
+    "out": {
+     "grid": [
+      1.1,
+      0.5
+     ],
+     "px": [
+      43,
+      41.8
+     ]
+    },
+    "back": {
+     "grid": [
+      0.6,
+      0
+     ],
+     "px": [
+      40.2,
+      25.8
+     ]
+    },
+    "front": {
+     "grid": [
+      0.6,
+      0.9
+     ],
+     "px": [
+      15.3,
+      40.2
+     ]
+    }
+   },
+   "colourTokens": {
+    "normal": "palettes.normal",
+    "selected": "palettes.selected",
+    "bottleneck": "palettes.bottleneck",
+    "constraint": "palettes.constraint",
+    "dimmed": "palettes.dimmed"
+   },
+   "files": {
+    "normal": "parts/machines/records--normal.svg",
+    "selected": "parts/machines/records--selected.svg",
+    "bottleneck": "parts/machines/records--bottleneck.svg",
+    "constraint": "parts/machines/records--constraint.svg",
+    "dimmed": "parts/machines/records--dimmed.svg"
+   }
+  },
+  {
+   "id": "machines/saw-gantry",
+   "category": "machines",
+   "kind": "sprite",
+   "archetype": "saw-gantry",
+   "params": {},
+   "footprint": {
+    "w": 5,
+    "d": 2.8
+   },
+   "height": 3.9,
+   "size": {
+    "width": 154,
+    "height": 228
+   },
+   "anchor": {
+    "x": 45,
+    "y": 113
+   },
+   "states": [
+    "normal",
+    "selected",
+    "bottleneck",
+    "constraint",
+    "dimmed"
+   ],
+   "ports": {
+    "in": {
+     "grid": [
+      0,
+      1.4
+     ],
+     "px": [
+      6.2,
+      135.4
+     ]
+    },
+    "out": {
+     "grid": [
+      5,
+      1.4
+     ],
+     "px": [
+      144.8,
+      215.4
+     ]
+    },
+    "back": {
+     "grid": [
+      2.5,
+      0
+     ],
+     "px": [
+      114.3,
+      153
+     ]
+    },
+    "front": {
+     "grid": [
+      2.5,
+      2.8
+     ],
+     "px": [
+      36.7,
+      197.8
+     ]
+    }
+   },
+   "colourTokens": {
+    "normal": "palettes.normal",
+    "selected": "palettes.selected",
+    "bottleneck": "palettes.bottleneck",
+    "constraint": "palettes.constraint",
+    "dimmed": "palettes.dimmed"
+   },
+   "files": {
+    "normal": "parts/machines/saw-gantry--normal.svg",
+    "selected": "parts/machines/saw-gantry--selected.svg",
+    "bottleneck": "parts/machines/saw-gantry--bottleneck.svg",
+    "constraint": "parts/machines/saw-gantry--constraint.svg",
+    "dimmed": "parts/machines/saw-gantry--dimmed.svg"
+   }
+  },
+  {
+   "id": "machines/screw-press",
+   "category": "machines",
+   "kind": "sprite",
+   "archetype": "screw-press",
+   "params": {},
+   "footprint": {
+    "w": 3,
+    "d": 2.6
+   },
+   "height": 5.4,
+   "size": {
+    "width": 161,
+    "height": 242
+   },
+   "anchor": {
+    "x": 75,
+    "y": 150
+   },
+   "states": [
+    "normal",
+    "selected",
+    "bottleneck",
+    "constraint",
+    "dimmed"
+   ],
+   "ports": {
+    "in": {
+     "grid": [
+      0,
+      1.3
+     ],
+     "px": [
+      39,
+      170.8
+     ]
+    },
+    "out": {
+     "grid": [
+      3,
+      1.3
+     ],
+     "px": [
+      122.1,
+      218.8
+     ]
+    },
+    "back": {
+     "grid": [
+      1.5,
+      0
+     ],
+     "px": [
+      116.6,
+      174
+     ]
+    },
+    "front": {
+     "grid": [
+      1.5,
+      2.6
+     ],
+     "px": [
+      44.5,
+      215.6
+     ]
+    }
+   },
+   "colourTokens": {
+    "normal": "palettes.normal",
+    "selected": "palettes.selected",
+    "bottleneck": "palettes.bottleneck",
+    "constraint": "palettes.constraint",
+    "dimmed": "palettes.dimmed"
+   },
+   "files": {
+    "normal": "parts/machines/screw-press--normal.svg",
+    "selected": "parts/machines/screw-press--selected.svg",
+    "bottleneck": "parts/machines/screw-press--bottleneck.svg",
+    "constraint": "parts/machines/screw-press--constraint.svg",
+    "dimmed": "parts/machines/screw-press--dimmed.svg"
+   }
+  },
+  {
+   "id": "machines/shot-peen",
+   "category": "machines",
+   "kind": "sprite",
+   "archetype": "shot-peen",
+   "params": {},
+   "footprint": {
+    "w": 3.2,
+    "d": 2.2
+   },
+   "height": 3.4,
+   "size": {
+    "width": 124,
+    "height": 160
+   },
+   "anchor": {
+    "x": 61,
+    "y": 87
+   },
+   "states": [
+    "normal",
+    "selected",
+    "bottleneck",
+    "constraint",
+    "dimmed"
+   ],
+   "ports": {
+    "in": {
+     "grid": [
+      0,
+      1.1
+     ],
+     "px": [
+      30.5,
+      104.6
+     ]
+    },
+    "out": {
+     "grid": [
+      3.2,
+      1.1
+     ],
+     "px": [
+      119.2,
+      155.8
+     ]
+    },
+    "back": {
+     "grid": [
+      1.6,
+      0
+     ],
+     "px": [
+      105.3,
+      112.6
+     ]
+    },
+    "front": {
+     "grid": [
+      1.6,
+      2.2
+     ],
+     "px": [
+      44.4,
+      147.8
+     ]
+    }
+   },
+   "colourTokens": {
+    "normal": "palettes.normal",
+    "selected": "palettes.selected",
+    "bottleneck": "palettes.bottleneck",
+    "constraint": "palettes.constraint",
+    "dimmed": "palettes.dimmed"
+   },
+   "files": {
+    "normal": "parts/machines/shot-peen--normal.svg",
+    "selected": "parts/machines/shot-peen--selected.svg",
+    "bottleneck": "parts/machines/shot-peen--bottleneck.svg",
+    "constraint": "parts/machines/shot-peen--constraint.svg",
+    "dimmed": "parts/machines/shot-peen--dimmed.svg"
+   }
+  },
+  {
+   "id": "machines/strander",
+   "category": "machines",
+   "kind": "sprite",
+   "archetype": "strander",
+   "params": {},
+   "footprint": {
+    "w": 4.4,
+    "d": 1.8
+   },
+   "height": 2,
+   "size": {
+    "width": 166,
+    "height": 137
+   },
+   "anchor": {
+    "x": 47,
+    "y": 38
+   },
+   "states": [
+    "normal",
+    "selected",
+    "bottleneck",
+    "constraint",
+    "dimmed"
+   ],
+   "ports": {
+    "in": {
+     "grid": [
+      0,
+      0.9
+     ],
+     "px": [
+      22.1,
+      52.4
+     ]
+    },
+    "out": {
+     "grid": [
+      4.4,
+      0.9
+     ],
+     "px": [
+      144,
+      122.8
+     ]
+    },
+    "back": {
+     "grid": [
+      2.2,
+      0
+     ],
+     "px": [
+      108,
+      73.2
+     ]
+    },
+    "front": {
+     "grid": [
+      2.2,
+      1.8
+     ],
+     "px": [
+      58.1,
+      102
+     ]
+    }
+   },
+   "colourTokens": {
+    "normal": "palettes.normal",
+    "selected": "palettes.selected",
+    "bottleneck": "palettes.bottleneck",
+    "constraint": "palettes.constraint",
+    "dimmed": "palettes.dimmed"
+   },
+   "files": {
+    "normal": "parts/machines/strander--normal.svg",
+    "selected": "parts/machines/strander--selected.svg",
+    "bottleneck": "parts/machines/strander--bottleneck.svg",
+    "constraint": "parts/machines/strander--constraint.svg",
+    "dimmed": "parts/machines/strander--dimmed.svg"
+   }
+  },
+  {
+   "id": "machines/tank-line",
+   "category": "machines",
+   "kind": "sprite",
+   "archetype": "tank-line",
+   "params": {
+    "count": 4
+   },
+   "footprint": {
+    "w": 6.2,
+    "d": 2.2
+   },
+   "height": 2.6,
+   "size": {
+    "width": 235,
+    "height": 220
+   },
+   "anchor": {
+    "x": 63,
+    "y": 83
+   },
+   "states": [
+    "normal",
+    "selected",
+    "bottleneck",
+    "constraint",
+    "dimmed"
+   ],
+   "ports": {
+    "in": {
+     "grid": [
+      0,
+      1.1
+     ],
+     "px": [
+      32.5,
+      100.6
+     ]
+    },
+    "out": {
+     "grid": [
+      6.2,
+      1.1
+     ],
+     "px": [
+      204.3,
+      199.8
+     ]
+    },
+    "back": {
+     "grid": [
+      3.1,
+      0
+     ],
+     "px": [
+      148.9,
+      132.6
+     ]
+    },
+    "front": {
+     "grid": [
+      3.1,
+      2.2
+     ],
+     "px": [
+      87.9,
+      167.8
+     ]
+    }
+   },
+   "colourTokens": {
+    "normal": "palettes.normal",
+    "selected": "palettes.selected",
+    "bottleneck": "palettes.bottleneck",
+    "constraint": "palettes.constraint",
+    "dimmed": "palettes.dimmed"
+   },
+   "files": {
+    "normal": "parts/machines/tank-line--normal.svg",
+    "selected": "parts/machines/tank-line--selected.svg",
+    "bottleneck": "parts/machines/tank-line--bottleneck.svg",
+    "constraint": "parts/machines/tank-line--constraint.svg",
+    "dimmed": "parts/machines/tank-line--dimmed.svg"
+   }
+  },
+  {
+   "id": "machines/test-rig",
+   "category": "machines",
+   "kind": "sprite",
+   "archetype": "test-rig",
+   "params": {},
+   "footprint": {
+    "w": 2.6,
+    "d": 1.4
+   },
+   "height": 2.6,
+   "size": {
+    "width": 105,
+    "height": 132
+   },
+   "anchor": {
+    "x": 39,
+    "y": 70
+   },
+   "states": [
+    "normal",
+    "selected",
+    "bottleneck",
+    "constraint",
+    "dimmed"
+   ],
+   "ports": {
+    "in": {
+     "grid": [
+      0,
+      0.7
+     ],
+     "px": [
+      19.6,
+      81.2
+     ]
+    },
+    "out": {
+     "grid": [
+      2.6,
+      0.7
+     ],
+     "px": [
+      91.7,
+      122.8
+     ]
+    },
+    "back": {
+     "grid": [
+      1.3,
+      0
+     ],
+     "px": [
+      75,
+      90.8
+     ]
+    },
+    "front": {
+     "grid": [
+      1.3,
+      1.4
+     ],
+     "px": [
+      36.2,
+      113.2
+     ]
+    }
+   },
+   "colourTokens": {
+    "normal": "palettes.normal",
+    "selected": "palettes.selected",
+    "bottleneck": "palettes.bottleneck",
+    "constraint": "palettes.constraint",
+    "dimmed": "palettes.dimmed"
+   },
+   "files": {
+    "normal": "parts/machines/test-rig--normal.svg",
+    "selected": "parts/machines/test-rig--selected.svg",
+    "bottleneck": "parts/machines/test-rig--bottleneck.svg",
+    "constraint": "parts/machines/test-rig--constraint.svg",
+    "dimmed": "parts/machines/test-rig--dimmed.svg"
+   }
+  },
+  {
+   "id": "machines/trim-press",
+   "category": "machines",
+   "kind": "sprite",
+   "archetype": "trim-press",
+   "params": {},
+   "footprint": {
+    "w": 2.2,
+    "d": 2
+   },
+   "height": 3.4,
+   "size": {
+    "width": 121,
+    "height": 178
+   },
+   "anchor": {
+    "x": 58,
+    "y": 108
+   },
+   "states": [
+    "normal",
+    "selected",
+    "bottleneck",
+    "constraint",
+    "dimmed"
+   ],
+   "ports": {
+    "in": {
+     "grid": [
+      0,
+      1
+     ],
+     "px": [
+      30.3,
+      124
+     ]
+    },
+    "out": {
+     "grid": [
+      2.2,
+      1
+     ],
+     "px": [
+      91.3,
+      159.2
+     ]
+    },
+    "back": {
+     "grid": [
+      1.1,
+      0
+     ],
+     "px": [
+      88.5,
+      125.6
+     ]
+    },
+    "front": {
+     "grid": [
+      1.1,
+      2
+     ],
+     "px": [
+      33.1,
+      157.6
+     ]
+    }
+   },
+   "colourTokens": {
+    "normal": "palettes.normal",
+    "selected": "palettes.selected",
+    "bottleneck": "palettes.bottleneck",
+    "constraint": "palettes.constraint",
+    "dimmed": "palettes.dimmed"
+   },
+   "files": {
+    "normal": "parts/machines/trim-press--normal.svg",
+    "selected": "parts/machines/trim-press--selected.svg",
+    "bottleneck": "parts/machines/trim-press--bottleneck.svg",
+    "constraint": "parts/machines/trim-press--constraint.svg",
+    "dimmed": "parts/machines/trim-press--dimmed.svg"
+   }
+  },
+  {
+   "id": "machines/vessel",
+   "category": "machines",
+   "kind": "sprite",
+   "archetype": "vessel",
+   "params": {},
+   "footprint": {
+    "w": 4.2,
+    "d": 1.8
+   },
+   "height": 2.1,
+   "size": {
+    "width": 169,
+    "height": 140
+   },
+   "anchor": {
+    "x": 51,
+    "y": 57
+   },
+   "states": [
+    "normal",
+    "selected",
+    "bottleneck",
+    "constraint",
+    "dimmed"
+   ],
+   "ports": {
+    "in": {
+     "grid": [
+      0,
+      0.9
+     ],
+     "px": [
+      26.1,
+      71.4
+     ]
+    },
+    "out": {
+     "grid": [
+      4.2,
+      0.9
+     ],
+     "px": [
+      142.5,
+      138.6
+     ]
+    },
+    "back": {
+     "grid": [
+      2.1,
+      0
+     ],
+     "px": [
+      109.2,
+      90.6
+     ]
+    },
+    "front": {
+     "grid": [
+      2.1,
+      1.8
+     ],
+     "px": [
+      59.3,
+      119.4
+     ]
+    }
+   },
+   "colourTokens": {
+    "normal": "palettes.normal",
+    "selected": "palettes.selected",
+    "bottleneck": "palettes.bottleneck",
+    "constraint": "palettes.constraint",
+    "dimmed": "palettes.dimmed"
+   },
+   "files": {
+    "normal": "parts/machines/vessel--normal.svg",
+    "selected": "parts/machines/vessel--selected.svg",
+    "bottleneck": "parts/machines/vessel--bottleneck.svg",
+    "constraint": "parts/machines/vessel--constraint.svg",
+    "dimmed": "parts/machines/vessel--dimmed.svg"
+   }
+  },
+  {
+   "id": "machines/vmc",
+   "category": "machines",
+   "kind": "sprite",
+   "archetype": "vmc",
+   "params": {},
+   "footprint": {
+    "w": 2.4,
+    "d": 2.2
+   },
+   "height": 3.1,
+   "size": {
+    "width": 132,
+    "height": 166
+   },
+   "anchor": {
+    "x": 63,
+    "y": 90
+   },
+   "states": [
+    "normal",
+    "selected",
+    "bottleneck",
+    "constraint",
+    "dimmed"
+   ],
+   "ports": {
+    "in": {
+     "grid": [
+      0,
+      1.1
+     ],
+     "px": [
+      32.5,
+      107.6
+     ]
+    },
+    "out": {
+     "grid": [
+      2.4,
+      1.1
+     ],
+     "px": [
+      99,
+      146
+     ]
+    },
+    "back": {
+     "grid": [
+      1.2,
+      0
+     ],
+     "px": [
+      96.3,
+      109.2
+     ]
+    },
+    "front": {
+     "grid": [
+      1.2,
+      2.2
+     ],
+     "px": [
+      35.3,
+      144.4
+     ]
+    }
+   },
+   "colourTokens": {
+    "normal": "palettes.normal",
+    "selected": "palettes.selected",
+    "bottleneck": "palettes.bottleneck",
+    "constraint": "palettes.constraint",
+    "dimmed": "palettes.dimmed"
+   },
+   "files": {
+    "normal": "parts/machines/vmc--normal.svg",
+    "selected": "parts/machines/vmc--selected.svg",
+    "bottleneck": "parts/machines/vmc--bottleneck.svg",
+    "constraint": "parts/machines/vmc--constraint.svg",
+    "dimmed": "parts/machines/vmc--dimmed.svg"
+   }
+  },
+  {
+   "id": "machines/washer",
+   "category": "machines",
+   "kind": "sprite",
+   "archetype": "washer",
+   "params": {},
+   "footprint": {
+    "w": 3.6,
+    "d": 1.8
+   },
+   "height": 2.6,
+   "size": {
+    "width": 127,
+    "height": 135
+   },
+   "anchor": {
+    "x": 39,
+    "y": 54
+   },
+   "states": [
+    "normal",
+    "selected",
+    "bottleneck",
+    "constraint",
+    "dimmed"
+   ],
+   "ports": {
+    "in": {
+     "grid": [
+      0,
+      0.9
+     ],
+     "px": [
+      14.1,
+      68.4
+     ]
+    },
+    "out": {
+     "grid": [
+      3.6,
+      0.9
+     ],
+     "px": [
+      113.8,
+      126
+     ]
+    },
+    "back": {
+     "grid": [
+      1.8,
+      0
+     ],
+     "px": [
+      88.9,
+      82.8
+     ]
+    },
+    "front": {
+     "grid": [
+      1.8,
+      1.8
+     ],
+     "px": [
+      39,
+      111.6
+     ]
+    }
+   },
+   "colourTokens": {
+    "normal": "palettes.normal",
+    "selected": "palettes.selected",
+    "bottleneck": "palettes.bottleneck",
+    "constraint": "palettes.constraint",
+    "dimmed": "palettes.dimmed"
+   },
+   "files": {
+    "normal": "parts/machines/washer--normal.svg",
+    "selected": "parts/machines/washer--selected.svg",
+    "bottleneck": "parts/machines/washer--bottleneck.svg",
+    "constraint": "parts/machines/washer--constraint.svg",
+    "dimmed": "parts/machines/washer--dimmed.svg"
+   }
+  },
+  {
+   "id": "machines/weld-cell",
+   "category": "machines",
+   "kind": "sprite",
+   "archetype": "weld-cell",
+   "params": {},
+   "footprint": {
+    "w": 3.4,
+    "d": 3
+   },
+   "height": 2.6,
+   "size": {
+    "width": 183,
+    "height": 157
+   },
+   "anchor": {
+    "x": 86,
+    "y": 57
+   },
+   "states": [
+    "normal",
+    "selected",
+    "bottleneck",
+    "constraint",
+    "dimmed"
+   ],
+   "ports": {
+    "in": {
+     "grid": [
+      0,
+      1.5
+     ],
+     "px": [
+      44.4,
+      81
+     ]
+    },
+    "out": {
+     "grid": [
+      3.4,
+      1.5
+     ],
+     "px": [
+      138.7,
+      135.4
+     ]
+    },
+    "back": {
+     "grid": [
+      1.7,
+      0
+     ],
+     "px": [
+      133.1,
+      84.2
+     ]
+    },
+    "front": {
+     "grid": [
+      1.7,
+      3
+     ],
+     "px": [
+      50,
+      132.2
+     ]
+    }
+   },
+   "colourTokens": {
+    "normal": "palettes.normal",
+    "selected": "palettes.selected",
+    "bottleneck": "palettes.bottleneck",
+    "constraint": "palettes.constraint",
+    "dimmed": "palettes.dimmed"
+   },
+   "files": {
+    "normal": "parts/machines/weld-cell--normal.svg",
+    "selected": "parts/machines/weld-cell--selected.svg",
+    "bottleneck": "parts/machines/weld-cell--bottleneck.svg",
+    "constraint": "parts/machines/weld-cell--constraint.svg",
+    "dimmed": "parts/machines/weld-cell--dimmed.svg"
+   }
+  },
+  {
+   "id": "floor/slab",
+   "category": "floor",
+   "kind": "template",
+   "file": "parts/floor/slab.svg",
+   "params": [
+    "top",
+    "left",
+    "right",
+    "sw"
+   ],
+   "description": "Building floor slab: top face and the two visible edges. Geometry from building.x and building.y.",
+   "anchor": "Template geometry is absolute; the composer fills {{params}} with projected points."
+  },
+  {
+   "id": "floor/grid-line",
+   "category": "floor",
+   "kind": "template",
+   "file": "parts/floor/grid-line.svg",
+   "params": [
+    "a",
+    "b"
+   ],
+   "description": "One metre grid line on the floor (drawn when the scale allows).",
+   "anchor": "Template geometry is absolute; the composer fills {{params}} with projected points."
+  },
+  {
+   "id": "floor/aisle-fill",
+   "category": "floor",
+   "kind": "template",
+   "file": "parts/floor/aisle-fill.svg",
+   "params": [
+    "ring"
+   ],
+   "description": "Aisle surface.",
+   "anchor": "Template geometry is absolute; the composer fills {{params}} with projected points."
+  },
+  {
+   "id": "floor/aisle-edge",
+   "category": "floor",
+   "kind": "template",
+   "file": "parts/floor/aisle-edge.svg",
+   "params": [
+    "a",
+    "b"
+   ],
+   "description": "Painted aisle edge line.",
+   "anchor": "Template geometry is absolute; the composer fills {{params}} with projected points."
+  },
+  {
+   "id": "floor/grid-ref",
+   "category": "labels",
+   "kind": "template",
+   "file": "parts/floor/grid-ref.svg",
+   "params": [
+    "x",
+    "y",
+    "text"
+   ],
+   "description": "Column grid reference (1, 2, 3 along x; A, B, C along y).",
+   "anchor": "Template geometry is absolute; the composer fills {{params}} with projected points."
+  },
+  {
+   "id": "building/wall",
+   "category": "building",
+   "kind": "template",
+   "file": "parts/building/wall.svg",
+   "params": [
+    "top",
+    "left",
+    "right",
+    "sw"
+   ],
+   "description": "Low back wall segment (box). Two per building: along the back x edge and the back y edge.",
+   "anchor": "Template geometry is absolute; the composer fills {{params}} with projected points."
+  },
+  {
+   "id": "building/column",
+   "category": "building",
+   "kind": "template",
+   "file": "parts/building/column.svg",
+   "params": [
+    "top",
+    "left",
+    "right",
+    "sw"
+   ],
+   "description": "Structural column on the bay grid. Skipped where a machine stands.",
+   "anchor": "Template geometry is absolute; the composer fills {{params}} with projected points."
+  },
+  {
+   "id": "building/room-wall",
+   "category": "building",
+   "kind": "template",
+   "file": "parts/building/room-wall.svg",
+   "params": [
+    "top",
+    "left",
+    "right",
+    "sw"
+   ],
+   "description": "Partition wall for an enclosed room (zone with room: true).",
+   "anchor": "Template geometry is absolute; the composer fills {{params}} with projected points."
+  },
+  {
+   "id": "building/dock-in",
+   "category": "building",
+   "kind": "template",
+   "file": "parts/building/dock-in.svg",
+   "params": [
+    "quad"
+   ],
+   "description": "Dock door on the left (receiving) wall, one per 2.4 grid units.",
+   "anchor": "Template geometry is absolute; the composer fills {{params}} with projected points."
+  },
+  {
+   "id": "building/dock-out",
+   "category": "building",
+   "kind": "template",
+   "file": "parts/building/dock-out.svg",
+   "params": [
+    "quad"
+   ],
+   "description": "Dock leveller on the right (dispatch) side, one per 2.4 grid units.",
+   "anchor": "Template geometry is absolute; the composer fills {{params}} with projected points."
+  },
+  {
+   "id": "zones/department",
+   "category": "zones",
+   "kind": "template",
+   "file": "parts/zones/department.svg",
+   "params": [
+    "ring"
+   ],
+   "description": "Process department outline.",
+   "anchor": "Template geometry is absolute; the composer fills {{params}} with projected points."
+  },
+  {
+   "id": "zones/buffer",
+   "category": "zones",
+   "kind": "template",
+   "file": "parts/zones/buffer.svg",
+   "params": [
+    "ring"
+   ],
+   "description": "Buffer or store zone outline (WIP, raw stores, dispatch lanes).",
+   "anchor": "Template geometry is absolute; the composer fills {{params}} with projected points."
+  },
+  {
+   "id": "zones/support",
+   "category": "zones",
+   "kind": "template",
+   "file": "parts/zones/support.svg",
+   "params": [
+    "ring"
+   ],
+   "description": "Support zone outline (maintenance, tool room, utilities). Not on any route.",
+   "anchor": "Template geometry is absolute; the composer fills {{params}} with projected points."
+  },
+  {
+   "id": "zones/highlight",
+   "category": "zones",
+   "kind": "template",
+   "file": "parts/zones/highlight.svg",
+   "params": [
+    "ring"
+   ],
+   "description": "Selected department (ink).",
+   "anchor": "Template geometry is absolute; the composer fills {{params}} with projected points."
+  },
+  {
+   "id": "zones/lettering",
+   "category": "labels",
+   "kind": "template",
+   "file": "parts/zones/lettering.svg",
+   "params": [
+    "matrix",
+    "size",
+    "fill",
+    "opacity",
+    "text"
+   ],
+   "description": "Department name painted on the floor along the near edge. Fill is ink-680 for process zones, ink-500 for buffers and support.",
+   "anchor": "Template geometry is absolute; the composer fills {{params}} with projected points."
+  },
+  {
+   "id": "coverage/history-fill",
+   "category": "coverage",
+   "kind": "template",
+   "file": "parts/coverage/history-fill.svg",
+   "params": [
+    "ring"
+   ],
+   "description": "Backing for a recorded-history-only area.",
+   "anchor": "Template geometry is absolute; the composer fills {{params}} with projected points."
+  },
+  {
+   "id": "coverage/missing-fill",
+   "category": "coverage",
+   "kind": "template",
+   "file": "parts/coverage/missing-fill.svg",
+   "params": [
+    "ring"
+   ],
+   "description": "Backing for a not-modelled area.",
+   "anchor": "Template geometry is absolute; the composer fills {{params}} with projected points."
+  },
+  {
+   "id": "coverage/hatch-line",
+   "category": "coverage",
+   "kind": "template",
+   "file": "parts/coverage/hatch-line.svg",
+   "params": [
+    "a",
+    "b",
+    "stroke"
+   ],
+   "description": "Hatch stroke. One direction = recorded history only; both directions = not modelled.",
+   "anchor": "Template geometry is absolute; the composer fills {{params}} with projected points."
+  },
+  {
+   "id": "coverage/stale-dot",
+   "category": "coverage",
+   "kind": "template",
+   "file": "parts/coverage/stale-dot.svg",
+   "params": [
+    "cx",
+    "cy",
+    "r",
+    "fill"
+   ],
+   "description": "Dot screen for stale calibration.",
+   "anchor": "Template geometry is absolute; the composer fills {{params}} with projected points."
+  },
+  {
+   "id": "coverage/machine-outline",
+   "category": "coverage",
+   "kind": "template",
+   "file": "parts/coverage/machine-outline.svg",
+   "params": [
+    "ring",
+    "fill",
+    "stroke",
+    "dash"
+   ],
+   "description": "Outline around one machine whose coverage is not modelled (dashed for stale or history, solid for missing).",
+   "anchor": "Template geometry is absolute; the composer fills {{params}} with projected points."
+  },
+  {
+   "id": "coverage/assumed-outline",
+   "category": "coverage",
+   "kind": "template",
+   "file": "parts/coverage/assumed-outline.svg",
+   "params": [
+    "ring"
+   ],
+   "description": "Machine whose values are assumed, not fitted.",
+   "anchor": "Template geometry is absolute; the composer fills {{params}} with projected points."
+  },
+  {
+   "id": "flows/flow",
+   "category": "flows",
+   "kind": "template",
+   "file": "parts/flows/flow.svg",
+   "params": [
+    "points",
+    "color",
+    "width",
+    "dash",
+    "sx",
+    "sy",
+    "r",
+    "arrow"
+   ],
+   "description": "Material flow: polyline from a start dot to an arrowhead. Colour from tokens.flow by state (normal green, bottleneck coral, route ink, dim, ghost dashed).",
+   "states": [
+    "normal",
+    "bottleneck",
+    "constraint",
+    "route",
+    "dim",
+    "ghost"
+   ],
+   "anchor": "Template geometry is absolute; the composer fills {{params}} with projected points."
+  },
+  {
+   "id": "roads/surface",
+   "category": "roads",
+   "kind": "template",
+   "file": "parts/roads/surface.svg",
+   "params": [
+    "ring"
+   ],
+   "description": "Road surface between plants, one rectangle per segment.",
+   "anchor": "Template geometry is absolute; the composer fills {{params}} with projected points."
+  },
+  {
+   "id": "roads/centre-line",
+   "category": "roads",
+   "kind": "template",
+   "file": "parts/roads/centre-line.svg",
+   "params": [
+    "a",
+    "b"
+   ],
+   "description": "Dashed road centre line.",
+   "anchor": "Template geometry is absolute; the composer fills {{params}} with projected points."
+  },
+  {
+   "id": "vehicles/truck-body",
+   "category": "vehicles",
+   "kind": "template",
+   "file": "parts/vehicles/truck-body.svg",
+   "params": [
+    "top",
+    "left",
+    "right",
+    "sw"
+   ],
+   "description": "Truck load box (5.2 x 1.9 x 1.8). Paired with truck-cab.",
+   "footprint": {
+    "w": 6.8,
+    "d": 1.9
+   },
+   "anchor": "Template geometry is absolute; the composer fills {{params}} with projected points."
+  },
+  {
+   "id": "vehicles/truck-cab",
+   "category": "vehicles",
+   "kind": "template",
+   "file": "parts/vehicles/truck-cab.svg",
+   "params": [
+    "top",
+    "left",
+    "right",
+    "sw"
+   ],
+   "description": "Truck cab (1.4 x 1.7 x 1.45).",
+   "anchor": "Template geometry is absolute; the composer fills {{params}} with projected points."
+  },
+  {
+   "id": "markers/question-bottleneck",
+   "category": "markers",
+   "kind": "template",
+   "file": "parts/markers/question-bottleneck.svg",
+   "params": [
+    "ring",
+    "outer"
+   ],
+   "description": "Bottleneck for the current question: solid coral ring. Pair with a coral chip naming the question.",
+   "anchor": "Template geometry is absolute; the composer fills {{params}} with projected points."
+  },
+  {
+   "id": "markers/most-often",
+   "category": "markers",
+   "kind": "template",
+   "file": "parts/markers/most-often.svg",
+   "params": [
+    "ring",
+    "outer"
+   ],
+   "description": "Limits output most often across past runs and studies: dashed ink ring, set wider than the question ring so both can show.",
+   "anchor": "Template geometry is absolute; the composer fills {{params}} with projected points."
+  },
+  {
+   "id": "markers/both",
+   "category": "markers",
+   "kind": "template",
+   "file": "parts/markers/both.svg",
+   "params": [
+    "ring",
+    "outer"
+   ],
+   "description": "The same step limits this question and most often: both rings, concentric.",
+   "anchor": "Template geometry is absolute; the composer fills {{params}} with projected points."
+  },
+  {
+   "id": "markers/selection",
+   "category": "markers",
+   "kind": "template",
+   "file": "parts/markers/selection.svg",
+   "params": [
+    "ring",
+    "outer"
+   ],
+   "description": "Selected machine: thin solid ink ring.",
+   "anchor": "Template geometry is absolute; the composer fills {{params}} with projected points."
+  },
+  {
+   "id": "markers/constraint",
+   "category": "markers",
+   "kind": "template",
+   "file": "parts/markers/constraint.svg",
+   "params": [
+    "ring",
+    "outer"
+   ],
+   "description": "Stale or constraint step: amber ring.",
+   "anchor": "Template geometry is absolute; the composer fills {{params}} with projected points."
+  },
+  {
+   "id": "labels/machine",
+   "category": "labels",
+   "kind": "template",
+   "file": "parts/labels/machine.svg",
+   "params": [
+    "x",
+    "y",
+    "size",
+    "opacity",
+    "code",
+    "codeSize",
+    "rest"
+   ],
+   "description": "Machine code (mono) with optional name and tag, placed above the back-top corner; the composer avoids collisions with other labels and with floor lettering.",
+   "anchor": "Template geometry is absolute; the composer fills {{params}} with projected points."
+  },
+  {
+   "id": "labels/leader",
+   "category": "labels",
+   "kind": "template",
+   "file": "parts/labels/leader.svg",
+   "params": [
+    "a",
+    "b",
+    "opacity"
+   ],
+   "description": "Short leader from a machine to a raised label.",
+   "anchor": "Template geometry is absolute; the composer fills {{params}} with projected points."
+  }
+ ]
+}

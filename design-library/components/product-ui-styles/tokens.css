@@ -1,0 +1,215 @@
+/* Stamped product tokens (7 December 2026 design system).
+   The only place hex values live in this app.
+   next/font injects DM Sans as --font-geist and Spline Sans Mono as --font-geist-mono.
+   Those variable names stay so existing var() calls keep working. */
+:root {
+  color-scheme: light;
+  --canvas: #FAFAF9;
+  --surface: #FFFFFF;
+  --surface-subtle: #F5F5F4;
+  --surface-sunken: #EFEFED;
+  --border: #E4E4E2;
+  --border-strong: #D4D4D1;
+  --text-primary: #202020;
+  --text-secondary: #5F5F5C;
+  --text-muted: #71716B; /* 4.91:1 on white, 4.70:1 on canvas */
+  --text-inverse: #FFFFFF;
+  --ink: #202020;
+  --on-ink: #FFFFFF;
+
+  --accent: #F75440;
+  --accent-hover: #E23F2B;
+  --accent-50: #FFF2F0;
+  --accent-100: #FFE3DC;
+  --accent-200: #FBB4AB;
+  --accent-300: #FDA08E;
+  --accent-500: #F75440;
+  --accent-600: #E23F2B;
+  --accent-700: #C2361F;
+  --accent-800: #962A18;
+  --accent-fill: #F75440;
+  --accent-text: #C2361F; /* coral copy under 18px */
+  --accent-tint: #FFF2F0;
+  --accent-border: #FBB4AB;
+  --on-accent: #FFFFFF;
+  --ink-on-coral: #FFFFFF;
+  --focus-ring: #F75440;
+
+  --slate-text: #334155;
+  --slate: #475569;
+  --slate-border: #CBD5E1;
+  --slate-tint: #F1F5F9;
+  --slate-subtle: #F8FAFC;
+
+  /* Caution is ink and grey. The names stay so older classes do not paint amber. */
+  --warning: var(--text-secondary);
+  --warning-text: var(--text-secondary);
+  --warning-tint: var(--surface-subtle);
+
+  --critical: #D0312D;
+  --critical-text: #B0241F;
+  --critical-tint: #FCECEB;
+  --success: #28865A; /* mark only */
+  --success-text: #25774F;
+  --success-tint: #E8F5EE;
+
+  /* Model output. Not a second brand blue. */
+  --info: var(--slate);
+  --info-text: var(--slate-text);
+  --info-tint: var(--slate-tint);
+
+  /* Constraint. Cobalt is not used for buttons or decisions. */
+  --bottleneck: #1D4ED8;
+  --bottleneck-text: #1D4ED8;
+  --bottleneck-tint: #EFF6FF;
+  --bottleneck-border: #93C5FD;
+
+  /* Older status names, retargeted. Waiting is orange. Work is slate. Closed is neutral. */
+  --status-risk: var(--accent);
+  --status-risk-text: var(--accent-text);
+  --status-risk-tint: var(--accent-tint);
+  --status-risk-border: var(--accent-border);
+  --status-action: var(--accent);
+  --status-action-text: var(--accent-text);
+  --status-action-tint: var(--accent-tint);
+  --status-action-border: var(--accent-border);
+  --status-work: var(--slate);
+  --status-work-text: var(--slate-text);
+  --status-work-tint: var(--slate-subtle);
+  --status-work-border: var(--slate-border);
+  --status-resolved: var(--text-secondary);
+  --status-resolved-text: var(--text-secondary);
+  --status-resolved-tint: var(--surface-subtle);
+  --status-resolved-border: var(--border);
+
+  /* Series colours for charts with more than one subject. Not status. */
+  --cat-1: var(--accent-500); --cat-1-tint: var(--accent-tint); --cat-1-text: var(--accent-text);
+  --cat-2: #4A6FA5; --cat-2-tint: #E9EFF7; --cat-2-text: #2F4C77;
+  --cat-3: #2A9D8F; --cat-3-tint: #E3F4F1; --cat-3-text: #1C6B61;
+  --cat-4: #C99A2E; --cat-4-tint: #F8F0DC; --cat-4-text: #7A5B12;
+  --cat-5: #8E5B9A; --cat-5-tint: #F3ECF5; --cat-5-text: #62386D;
+  --cat-6: #7A8B3A; --cat-6-tint: #F0F3E3; --cat-6-text: #4E5A20;
+  --cat-other: #A3A3A0;
+  --chart-muted: #C4C4C2;
+  --scrollbar-thumb: var(--chart-muted);
+  --scrollbar-track: transparent;
+
+  --font-sans: var(--font-geist), "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-geist-mono), "Spline Sans Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-display: var(--font-sans);
+  --font-brand: var(--font-sans);
+
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px; --space-9: 96px;
+
+  --radius-sm: 4px; --radius-md: 6px; --radius-lg: 8px; --radius-full: 999px;
+  --elevation-1: 0 1px 2px rgba(32, 32, 32, 0.04), 0 4px 12px rgba(32, 32, 32, 0.05);
+  --overlay: rgba(32, 32, 32, 0.28);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 120ms; --duration: 180ms;
+  --z-rail: 10; --z-sticky: 20; --z-popover: 30; --z-dialog: 40; --z-toast: 50;
+
+  --section-pad: var(--space-5);
+  --row-h: 32px;
+  --feed-text: 16px;
+
+  --rail-w: 56px;
+  --rail-w-expanded: 208px;
+  --nav-w: 248px;
+  --reading-w: 760px;
+  --aside-w: 240px;
+  --crumb-h: 44px;
+  --read-w: var(--reading-w);
+  --wide-w: 1280px;
+
+  --selection-outline: var(--accent-border);
+  --selection-fill: var(--accent-tint);
+  --row-h-2: 56px;
+  --asset-max-w: 200px;
+  --lane-head-w: 168px;
+  --bottom-bar-h: 56px;
+  --ask-w: 420px;
+  --type-display: 22px; --lh-display: 28px;
+  --type-title: 15px;   --lh-title: 22px;
+  --type-heading: 15px; --lh-heading: 22px;
+  --type-body: 14px;    --lh-body: 22px;
+  --type-small: 13px;   --lh-small: 20px;
+  --type-meta: 12px;    --lh-meta: 16px;
+  --type-label: 11px;   --lh-label: 16px;
+  --type-figure: 22px;
+  --lh-figure: 28px;
+}
+
+/* Dark theme is opt-in (data-theme="dark"). The product default stays light stone. */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #0F1419;
+  --surface: #161D24;
+  --surface-subtle: #1D2630;
+  --surface-sunken: #0B0F13;
+  --border: #26313D;
+  --border-strong: #354352;
+  --text-primary: #F1F5F9;
+  --text-secondary: #B8C2CC;
+  --text-muted: #8C98A4;
+  --text-inverse: #0F1419;
+  --ink: #EDEBE9;
+  --on-ink: #0F1419;
+  --accent-50: #2B1816;
+  --accent-100: #3A1C16;
+  --accent-200: #7F2A1E;
+  --accent-300: #8A3A2A;
+  --accent-500: #F75440;
+  --accent-600: #E23F2B;
+  --accent-700: #FF8B7A;
+  --accent-800: #FFB3A6;
+  --accent-fill: #F75440;
+  --accent-text: #FF8B7A;
+  --accent-tint: #2B1816;
+  --accent-border: #7F2A1E;
+  --on-accent: #FFFFFF;
+  --focus-ring: #F75440;
+  --slate-text: #CBD5E1;
+  --slate: #94A3B8;
+  --slate-border: #475569;
+  --slate-tint: #1A222B;
+  --slate-subtle: #131920;
+  --critical: #F27470;
+  --critical-text: #F27470;
+  --critical-tint: #311716;
+  --success: #5CCB97;
+  --success-text: #5CCB97;
+  --success-tint: #14281F;
+  --bottleneck: #60A5FA;
+  --bottleneck-text: #60A5FA;
+  --bottleneck-tint: #172554;
+  --bottleneck-border: #1E40AF;
+  --cat-2: #7193C6; --cat-2-tint: #18212F; --cat-2-text: #A3BEE3;
+  --cat-3: #3FBBAB; --cat-3-tint: #122925; --cat-3-text: #7FD6CA;
+  --cat-4-tint: #2A2312; --cat-4-text: #E2BF6C;
+  --cat-5-tint: #261A2A; --cat-5-text: #C79AD2;
+  --cat-6-tint: #1F2414; --cat-6-text: #B9C77A;
+  --cat-other: #6E6A66;
+  --chart-muted: #3F4D5C;
+  --elevation-1: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 12px rgba(0, 0, 0, 0.25);
+  --overlay: rgba(0, 0, 0, 0.55);
+}
+
+/* Compact density for panel PCs. Toggled with data-density on <html>. */
+[data-density="compact"] {
+  --section-pad: var(--space-4);
+  --row-h: 32px;
+  --feed-text: 14px;
+  --type-body: 14px; --lh-body: 22px;
+}
+[data-density="compact"] .action-card { padding: 8px 10px; gap: 6px; }
+[data-density="compact"] .action-card-title { font-size: 13px; }
+[data-density="compact"] .action-card-body { font-size: 12px; }
+[data-density="compact"] .inbox-col-body { gap: 8px; padding: 8px; }
+[data-density="compact"] .home-now-row,
+[data-density="compact"] .home-alert-row { padding-block: 6px; }
+[data-density="compact"] .home-kpi { padding: 10px 12px; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --duration-fast: 0ms; --duration: 0ms; }
+}

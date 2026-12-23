@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-part="zones/department" data-kind="template" data-params="ring">
+<!-- Process department outline. -->
+<polygon points="{{ring}}" fill="none" stroke="#989998" stroke-width="1" stroke-linejoin="round" stroke-dasharray="6 4"/>
+</svg>

@@ -1,41 +1,12 @@
-"use client";
-
-import { useRef } from "react";
-
-import { useMotion } from "@/components/motion/MotionProvider";
-import { Container } from "@/components/ui/Container";
-import { Reveal } from "@/components/ui/Reveal";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getVerticalPage, type VerticalSlug } from "@/lib/content";
-import { scrollTriggerDefaults } from "@/lib/motion/config";
-import { gsap, useGSAP } from "@/lib/motion/gsap";
 
 type IndustryPrescriptionExamplesProps = {
   slug: VerticalSlug;
 };
 
+/** De-densified editorial accordion for illustrative industry examples (full SEO text kept in DOM). */
 export function IndustryPrescriptionExamples({ slug }: IndustryPrescriptionExamplesProps) {
-  const sectionRef = useRef<HTMLElement>(null);
   const page = getVerticalPage(slug);
-  const { isReady, prefersReducedMotion } = useMotion();
-
-  useGSAP(
-    () => {
-      if (!isReady || prefersReducedMotion) {
-        return;
-      }
-
-      gsap.from("[data-prescription-card]", {
-        autoAlpha: 0,
-        y: 24,
-        duration: 0.55,
-        stagger: 0.09,
-        ease: "power2.out",
-        scrollTrigger: { trigger: sectionRef.current, ...scrollTriggerDefaults },
-      });
-    },
-    { scope: sectionRef, dependencies: [isReady, prefersReducedMotion] },
-  );
 
   if (!page) {
     return null;
@@ -44,54 +15,72 @@ export function IndustryPrescriptionExamples({ slug }: IndustryPrescriptionExamp
   const { prescriptionExamples } = page;
 
   return (
-    <section ref={sectionRef} className="bg-surface section-y">
-      <Container>
-        <Reveal className="mx-auto">
-          <SectionHeading
-            eyebrow={prescriptionExamples.eyebrow}
-            title={prescriptionExamples.title}
-            description={prescriptionExamples.description}
-            align="center"
-            className="mx-auto"
-          />
-        </Reveal>
+    <section data-nav-theme="light" className="bg-[#F6F6F7] py-24 md:py-32">
+      <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-4 lg:sticky lg:top-28 lg:self-start">
+            <h2 className="text-balance font-display text-[clamp(1.9rem,3.3vw,2.75rem)] font-medium leading-[1.06] tracking-[-0.03em] text-on-surface">
+              {prescriptionExamples.title}
+            </h2>
+            {prescriptionExamples.description ? (
+              <p className="mt-4 text-[0.95rem] leading-7 text-on-surface-variant">
+                {prescriptionExamples.description}
+              </p>
+            ) : null}
+            <p className="mt-6 text-xs leading-5 text-on-surface-variant/75">
+              {prescriptionExamples.footnote}
+            </p>
+          </div>
 
-        <div className="mx-auto mt-8 grid max-w-6xl gap-4 md:mt-12 md:grid-cols-2 md:gap-5 lg:grid-cols-3">
-          {prescriptionExamples.items.map((item) => (
-            <article
-              key={item.id}
-              data-prescription-card
-              className="flex flex-col rounded-xl border border-outline-variant/50 bg-surface-lowest p-5 md:p-6"
-            >
-              {item.area ? (
-                <span className="self-start rounded-full border border-outline-variant/60 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-on-surface-variant">
-                  {item.area}
-                </span>
-              ) : null}
-              <h3 className="mt-4 text-xs font-semibold uppercase tracking-[0.1em] text-on-surface-variant">
-                {item.title}
-              </h3>
-              <p className="mt-2 flex-1 text-sm leading-7 text-on-surface md:text-base">{item.description}</p>
-              {item.assignee ? (
-                <p className="mt-4 border-t border-outline-variant/35 pt-4 text-xs text-on-surface-variant">
-                  Assigned: {item.assignee}
-                </p>
-              ) : null}
-            </article>
-          ))}
+          <div className="divide-y divide-outline-variant border-y border-outline-variant lg:col-span-8">
+            {prescriptionExamples.items.map((item, idx) => (
+              <details key={item.id} open={idx === 0} className="group py-6">
+                <summary className="flex cursor-pointer list-none items-start justify-between gap-6 [&::-webkit-details-marker]:hidden">
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      {item.area ? (
+                        <span className="font-mono text-[0.58rem] font-semibold uppercase tracking-[0.14em] text-primary">
+                          {item.area}
+                        </span>
+                      ) : null}
+                      <span className="font-mono text-[0.54rem] uppercase tracking-[0.12em] text-on-surface-variant/70">
+                        Illustrative
+                      </span>
+                    </div>
+                    <h3 className="mt-2 font-display text-[1.22rem] font-medium leading-snug tracking-[-0.015em] text-on-surface">
+                      {item.title}
+                    </h3>
+                  </div>
+                  <span
+                    className="mt-1 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-outline-variant bg-white text-base text-on-surface-variant transition-transform duration-300 group-open:rotate-45 group-open:border-primary group-open:text-primary"
+                    aria-hidden
+                  >
+                    +
+                  </span>
+                </summary>
+
+                <div className="mt-4 max-w-2xl pr-8">
+                  <p className="text-[0.94rem] leading-7 text-on-surface-variant">
+                    {item.description}
+                  </p>
+                  {item.assignee ? (
+                    <p className="mt-4 font-mono text-[0.6rem] uppercase tracking-[0.12em] text-on-surface-variant">
+                      Owner: {item.assignee}
+                    </p>
+                  ) : null}
+                </div>
+              </details>
+            ))}
+          </div>
         </div>
 
         {prescriptionExamples.attribution ? (
-          <p className="mx-auto mt-6 max-w-3xl text-center text-xs leading-5 text-on-surface-variant">
+          <p className="mt-8 max-w-3xl text-xs leading-5 text-on-surface-variant/80">
             {prescriptionExamples.attribution.text}{" "}
             <span className="italic">[{prescriptionExamples.attribution.source}]</span>
           </p>
         ) : null}
-
-        <p className="mx-auto mt-4 max-w-3xl text-center text-xs leading-5 text-on-surface-variant">
-          {prescriptionExamples.footnote}
-        </p>
-      </Container>
+      </div>
     </section>
   );
 }

@@ -1,0 +1,277 @@
+{
+  "version": 1,
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fit": {
+      "x": 70,
+      "y": 100,
+      "w": 1780,
+      "h": 930
+    },
+    "stroke": 1,
+    "fitMachines": true
+  },
+  "line": {
+    "id": "lnm-auto",
+    "title": "LNM Auto",
+    "subtitle": "CNC and grinding cell, induction hardening, forge (assumed)",
+    "note": [
+      "Illustrative twin of the client's line, not a live deployment",
+      "Cell layout is representative, not a machine count"
+    ],
+    "category": "Steel forging with CNC and grinding cell",
+    "sheetOrder": 2
+  },
+  "layout": {
+    "gap": 1.1,
+    "zoneGap": 1.2,
+    "zonePad": 0.6,
+    "depth": [
+      -2.3,
+      3.0
+    ],
+    "rowPitch": 8.5
+  },
+  "floor": {
+    "walls": {
+      "height": 0.9
+    }
+  },
+  "zones": [
+    {
+      "id": "forge",
+      "label": "Forge",
+      "assumed": true,
+      "row": 0
+    },
+    {
+      "id": "induction",
+      "label": "Induction hardening",
+      "row": 0
+    },
+    {
+      "id": "cell",
+      "label": "CNC and grinding cell",
+      "row": 1,
+      "grid": {
+        "cols": 5,
+        "gapX": 1.0,
+        "gapY": 1.5,
+        "y0": 0,
+        "frontPad": 1.2
+      },
+      "sublabel": "Vertical machining centres, CNC lathes, centreless grinders, CNC grinder"
+    }
+  ],
+  "machines": [
+    {
+      "id": "heater-a",
+      "code": "BH",
+      "type": "heater",
+      "name": "Billet heater",
+      "zone": "forge"
+    },
+    {
+      "id": "hammer",
+      "code": "FH",
+      "type": "hammer",
+      "name": "Forging hammer",
+      "zone": "forge"
+    },
+    {
+      "id": "heater-b",
+      "code": "BH",
+      "type": "heater",
+      "name": "Billet heater",
+      "zone": "forge",
+      "label": false
+    },
+    {
+      "id": "press",
+      "code": "FP",
+      "type": "press",
+      "name": "Forging press",
+      "zone": "forge"
+    },
+    {
+      "id": "ind-1",
+      "code": "IH",
+      "type": "induction-hardener",
+      "name": "Induction hardening",
+      "zone": "induction"
+    },
+    {
+      "id": "ind-2",
+      "code": "IH",
+      "type": "induction-hardener",
+      "name": "Induction hardening",
+      "zone": "induction",
+      "label": false
+    },
+    {
+      "id": "cell-01",
+      "code": "VMC",
+      "type": "vmc",
+      "name": "Vertical machining centre",
+      "zone": "cell",
+      "label": false
+    },
+    {
+      "id": "cell-02",
+      "code": "VMC",
+      "type": "vmc",
+      "name": "Vertical machining centre",
+      "zone": "cell",
+      "label": false
+    },
+    {
+      "id": "cell-03",
+      "code": "VMC",
+      "type": "vmc",
+      "name": "Vertical machining centre",
+      "zone": "cell",
+      "label": false
+    },
+    {
+      "id": "cell-04",
+      "code": "VMC",
+      "type": "vmc",
+      "name": "Vertical machining centre",
+      "zone": "cell",
+      "label": false
+    },
+    {
+      "id": "cell-05",
+      "code": "CNC",
+      "type": "cnc",
+      "name": "CNC lathe",
+      "zone": "cell",
+      "label": false
+    },
+    {
+      "id": "cell-06",
+      "code": "CNC",
+      "type": "cnc",
+      "name": "CNC lathe",
+      "zone": "cell",
+      "label": false
+    },
+    {
+      "id": "cell-07",
+      "code": "CNC",
+      "type": "cnc",
+      "name": "CNC lathe",
+      "zone": "cell",
+      "label": false
+    },
+    {
+      "id": "cell-08",
+      "code": "CNC",
+      "type": "cnc",
+      "name": "CNC lathe",
+      "zone": "cell",
+      "label": false
+    },
+    {
+      "id": "cell-09",
+      "code": "CNC",
+      "type": "cnc",
+      "name": "CNC lathe",
+      "zone": "cell",
+      "label": false
+    },
+    {
+      "id": "cell-10",
+      "code": "CNC",
+      "type": "cnc",
+      "name": "CNC lathe",
+      "zone": "cell",
+      "label": false
+    },
+    {
+      "id": "cell-11",
+      "code": "VMC",
+      "type": "vmc",
+      "name": "Vertical machining centre",
+      "zone": "cell",
+      "label": false
+    },
+    {
+      "id": "cell-12",
+      "code": "CNC",
+      "type": "cnc",
+      "name": "CNC lathe",
+      "zone": "cell",
+      "label": false
+    },
+    {
+      "id": "cell-13",
+      "code": "CG",
+      "type": "centreless-grinder",
+      "name": "Centreless grinder",
+      "zone": "cell",
+      "label": false
+    },
+    {
+      "id": "cell-14",
+      "code": "CG",
+      "type": "centreless-grinder",
+      "name": "Centreless grinder",
+      "zone": "cell",
+      "label": false
+    },
+    {
+      "id": "cell-15",
+      "code": "GR",
+      "type": "grinder",
+      "name": "CNC grinder",
+      "zone": "cell",
+      "label": false
+    }
+  ],
+  "connections": [
+    {
+      "from": "heater-a",
+      "to": "hammer"
+    },
+    {
+      "from": "heater-b",
+      "to": "press"
+    }
+  ],
+  "views": {
+    "normal": {
+      "caption": "All assets in normal state"
+    },
+    "cell-stop": {
+      "scenario": "one machining centre holding the cell (example)",
+      "states": {
+        "cell-08": "bottleneck",
+        "ind-2": "constraint"
+      },
+      "callouts": [
+        {
+          "machine": "cell-08",
+          "offset": [
+            -330,
+            -260
+          ],
+          "tag": "Bottleneck",
+          "title": "CNC lathe",
+          "footnote": "Example scenario, not plant data"
+        },
+        {
+          "machine": "ind-2",
+          "offset": [
+            90,
+            -200
+          ],
+          "tag": "Constraint",
+          "title": "Induction hardening",
+          "footnote": "Example scenario, not plant data"
+        }
+      ]
+    }
+  }
+}

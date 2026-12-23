@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1050" viewBox="0 0 1600 1050" id="Board-03-Typography-and-Mono-System">
+<rect id="Board-03-Typography-and-Mono-System-Background" x="0" y="0" width="1600" height="1050" fill="#FFFFFF"/>
+<g id="Board-Header-03  /  TYPE">
+<text id="Board-Index" x="72" y="64" font-family="IBM Plex Mono" font-weight="400" font-size="12" fill="#F75440" letter-spacing="1.2" xml:space="preserve">03  /  TYPE</text>
+<text id="Board-Title" x="222" y="65" font-family="Inter Tight" font-weight="600" font-size="22" fill="#0B0E11" letter-spacing="-0.4">Typography: Inter Tight display, DM Sans text, IBM Plex Mono telemetry</text>
+<text id="Board-Meta" x="1528" y="64" font-family="IBM Plex Mono" font-weight="400" font-size="11" fill="#64748B" letter-spacing="1.1" text-anchor="end">CHAPTER 03</text>
+<line id="Header-Rule" x1="72" y1="86" x2="1528" y2="86" stroke="#E5E7EB" stroke-width="1"/>
+</g>
+<g id="Type-System-Summary">
+<g id="System-Inter-Tight">
+<text x="72" y="118" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#F75440" letter-spacing="1">DISPLAY</text>
+<text x="72" y="150" font-family="Inter Tight" font-weight="600" font-size="26" fill="#0B0E11" letter-spacing="-0.5">Inter Tight</text>
+<text x="72" y="172" font-family="DM Sans" font-weight="400" font-size="12.5" fill="#64748B" xml:space="preserve">500 Medium / 600 Semibold   /   Headlines, posters, covers</text>
+</g>
+<g id="System-DM-Sans">
+<line x1="533.33" y1="108" x2="533.33" y2="176" stroke="#E5E7EB" stroke-width="1"/>
+<text x="557.33" y="118" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#F75440" letter-spacing="1">BODY AND UI</text>
+<text x="557.33" y="150" font-family="Inter Tight" font-weight="600" font-size="26" fill="#0B0E11" letter-spacing="-0.5">DM Sans</text>
+<text x="557.33" y="172" font-family="DM Sans" font-weight="400" font-size="12.5" fill="#64748B" xml:space="preserve">400 Regular / 500 Medium   /   Body copy and all product UI text</text>
+</g>
+<g id="System-IBM-Plex-Mono">
+<line x1="1018.67" y1="108" x2="1018.67" y2="176" stroke="#E5E7EB" stroke-width="1"/>
+<text x="1042.67" y="118" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#F75440" letter-spacing="1">TELEMETRY AND CODE</text>
+<text x="1042.67" y="150" font-family="Inter Tight" font-weight="600" font-size="26" fill="#0B0E11" letter-spacing="-0.5">IBM Plex Mono</text>
+<text x="1042.67" y="172" font-family="DM Sans" font-weight="400" font-size="12.5" fill="#64748B" xml:space="preserve">400 Regular / 500 Medium   /   Readings, indices, timestamps, labels</text>
+</g>
+<line x1="72" y1="196" x2="1528" y2="196" stroke="#E5E7EB" stroke-width="1"/>
+</g>
+<g id="Display-Comparison">
+<g id="Display-Lead-Inter-Tight">
+<rect id="Specimen-Frame" x="72" y="220" width="712" height="330" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+<text x="100" y="252" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#64748B" letter-spacing="1">DISPLAY LEAD</text>
+<text x="756" y="252" font-family="IBM Plex Mono" font-weight="500" font-size="10" fill="#25774F" letter-spacing="1" text-anchor="end">RECOMMENDED</text>
+<text x="100" y="290" font-family="Inter Tight" font-weight="500" font-size="18" fill="#0B0E11" letter-spacing="-0.2" xml:space="preserve">Inter Tight  500 / 600</text>
+<line x1="100" y1="308" x2="756" y2="308" stroke="#E5E7EB" stroke-width="1"/>
+<text id="Specimen-600-Line-1" x="98" y="368" font-family="Inter Tight" font-weight="600" font-size="58" fill="#0B0E11" letter-spacing="-2.1">Turn plant data</text>
+<text id="Specimen-600-Line-2" x="98" y="444" font-family="Inter Tight" font-weight="600" font-size="58" fill="#0B0E11" letter-spacing="-2.1">into action.</text>
+<text id="Specimen-500" x="100" y="490" font-family="Inter Tight" font-weight="500" font-size="22" fill="#334155" letter-spacing="-0.4">Calibrated plant physics. Calm industrial authority.</text>
+<text x="100" y="524" font-family="DM Sans" font-weight="400" font-size="13" fill="#64748B">Tight apertures and a narrow stance hold authority at hero scale.</text>
+</g>
+<g id="Display-Comparison-DM-Sans">
+<rect id="Specimen-Frame" x="816" y="220" width="712" height="330" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+<text x="844" y="252" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#64748B" letter-spacing="1">BODY AND UI FAMILY AT DISPLAY SIZE</text>
+<text x="1500" y="252" font-family="IBM Plex Mono" font-weight="500" font-size="10" fill="#64748B" letter-spacing="1" text-anchor="end">COMPARISON</text>
+<text x="844" y="290" font-family="DM Sans" font-weight="500" font-size="18" fill="#0B0E11" letter-spacing="-0.2" xml:space="preserve">DM Sans  500 / 600</text>
+<line x1="844" y1="308" x2="1500" y2="308" stroke="#E5E7EB" stroke-width="1"/>
+<text id="Specimen-600-Line-1" x="842" y="368" font-family="DM Sans" font-weight="600" font-size="58" fill="#0B0E11" letter-spacing="-2.1">Turn plant data</text>
+<text id="Specimen-600-Line-2" x="842" y="444" font-family="DM Sans" font-weight="600" font-size="58" fill="#0B0E11" letter-spacing="-2.1">into action.</text>
+<text id="Specimen-500" x="844" y="490" font-family="DM Sans" font-weight="500" font-size="22" fill="#334155" letter-spacing="-0.4">Calibrated plant physics. Calm industrial authority.</text>
+<text x="844" y="524" font-family="DM Sans" font-weight="400" font-size="13" fill="#64748B">Wider and softer at display size. Kept for body copy and product UI.</text>
+</g>
+</g>
+<g id="Body-Specimen-DM-Sans">
+<rect id="Body-Panel" x="72" y="578" width="560" height="390" fill="#F8F9FA"/>
+<text x="100" y="612" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#F75440" letter-spacing="1" xml:space="preserve">BODY AND PRODUCT UI  /  DM SANS 400 AND 500</text>
+<text x="100" y="654" font-family="DM Sans" font-weight="500" font-size="34" fill="#0B0E11" letter-spacing="-0.4">Aa Bb Cc 0123456789</text>
+<text x="100" y="696" font-family="DM Sans" font-weight="400" font-size="17" fill="#0B0E11">Stamped finds what could run better in your plant,</text>
+<text x="100" y="721.5" font-family="DM Sans" font-weight="400" font-size="17" fill="#0B0E11">recommends improvements and tests them before</text>
+<text x="100" y="747" font-family="DM Sans" font-weight="400" font-size="17" fill="#0B0E11">the line changes.</text>
+<line x1="100" y1="768" x2="604" y2="768" stroke="#E5E7EB" stroke-width="1"/>
+<text x="100" y="798" font-family="DM Sans" font-weight="500" font-size="14" fill="#334155">Medium 500 carries labels, table headers, tabs and</text>
+<text x="100" y="819" font-family="DM Sans" font-weight="500" font-size="14" fill="#334155">secondary buttons. Regular 400 carries paragraphs.</text>
+<line x1="100" y1="850" x2="604" y2="850" stroke="#E5E7EB" stroke-width="1"/>
+<text x="100" y="878" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#64748B" letter-spacing="1">SCALE RULES</text>
+<text x="100" y="904" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#334155">HERO 600</text>
+<text x="212" y="904" font-family="IBM Plex Mono" font-weight="400" font-size="11" fill="#64748B" xml:space="preserve">-0.036em  /  1.00 LH</text>
+<text x="100" y="921" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#334155">HEAD 500</text>
+<text x="212" y="921" font-family="IBM Plex Mono" font-weight="400" font-size="11" fill="#64748B" xml:space="preserve">-0.025em  /  1.10 LH</text>
+<text x="100" y="938" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#334155">BODY 400</text>
+<text x="212" y="938" font-family="IBM Plex Mono" font-weight="400" font-size="11" fill="#64748B" xml:space="preserve">-0.010em  /  1.50 LH</text>
+<text x="100" y="955" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#334155">LABEL MONO</text>
+<text x="212" y="955" font-family="IBM Plex Mono" font-weight="400" font-size="11" fill="#64748B" xml:space="preserve">+0.120em  /  UPPERCASE</text>
+</g>
+<g id="Mono-Comparison">
+<g id="Mono-Primary-IBM-Plex-Mono">
+<rect id="Mono-Specimen-Surface" x="664" y="578" width="864" height="186" fill="#0B0E11"/>
+<text x="692" y="608" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#F75440" letter-spacing="1">PRIMARY TELEMETRY MONO</text>
+<text x="1500" y="608" font-family="IBM Plex Mono" font-weight="500" font-size="10" fill="#7FD1A6" letter-spacing="1" text-anchor="end">ADOPTED</text>
+<text x="692" y="638" font-family="IBM Plex Mono" font-weight="500" font-size="18" fill="#FFFFFF">IBM Plex Mono</text>
+<text id="Reading-Label-1" x="692" y="674" font-family="IBM Plex Mono" font-weight="400" font-size="16" fill="#A7AFB9">QT-1 OIL TEMP</text>
+<text id="Reading-Value-1" x="964" y="674" font-family="IBM Plex Mono" font-weight="500" font-size="16" fill="#FFFFFF" xml:space="preserve">70.0 C  -&gt;  67.0 C</text>
+<text id="Reading-Label-2" x="692" y="702" font-family="IBM Plex Mono" font-weight="400" font-size="16" fill="#A7AFB9">CYCLE FP-1</text>
+<text id="Reading-Value-2" x="964" y="702" font-family="IBM Plex Mono" font-weight="500" font-size="16" fill="#FFFFFF">38.3 s</text>
+<text id="Reading-Label-3" x="692" y="730" font-family="IBM Plex Mono" font-weight="400" font-size="16" fill="#A7AFB9" xml:space="preserve">LINE 02  /  SHIFT B</text>
+<text id="Reading-Value-3" x="964" y="730" font-family="IBM Plex Mono" font-weight="500" font-size="16" fill="#FFFFFF" xml:space="preserve">14:00  IST</text>
+</g>
+<g id="Mono-Secondary-JetBrains-Mono">
+<rect id="Mono-Specimen-Surface" x="664" y="782" width="864" height="186" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+<text x="692" y="812" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#64748B" letter-spacing="1">SECONDARY COMPARISON</text>
+<text x="1500" y="812" font-family="IBM Plex Mono" font-weight="500" font-size="10" fill="#64748B" letter-spacing="1" text-anchor="end">ALTERNATE</text>
+<text x="692" y="842" font-family="JetBrains Mono" font-weight="500" font-size="18" fill="#0B0E11">JetBrains Mono</text>
+<text id="Reading-Label-1" x="692" y="878" font-family="JetBrains Mono" font-weight="400" font-size="16" fill="#334155">QT-1 OIL TEMP</text>
+<text id="Reading-Value-1" x="964" y="878" font-family="JetBrains Mono" font-weight="500" font-size="16" fill="#0B0E11" xml:space="preserve">70.0 C  -&gt;  67.0 C</text>
+<text id="Reading-Label-2" x="692" y="906" font-family="JetBrains Mono" font-weight="400" font-size="16" fill="#334155">CYCLE FP-1</text>
+<text id="Reading-Value-2" x="964" y="906" font-family="JetBrains Mono" font-weight="500" font-size="16" fill="#0B0E11">38.3 s</text>
+<text id="Reading-Label-3" x="692" y="934" font-family="JetBrains Mono" font-weight="400" font-size="16" fill="#334155" xml:space="preserve">LINE 02  /  SHIFT B</text>
+<text id="Reading-Value-3" x="964" y="934" font-family="JetBrains Mono" font-weight="500" font-size="16" fill="#0B0E11" xml:space="preserve">14:00  IST</text>
+</g>
+</g>
+<g id="Board-Footer">
+<line x1="72" y1="996" x2="1528" y2="996" stroke="#E5E7EB" stroke-width="1"/>
+<text x="72" y="1016" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#64748B" letter-spacing="1" xml:space="preserve">STAMPED BRAND SYSTEM  /  EDITABLE FIGMA ELEMENT BOARD</text>
+<text x="1528" y="1016" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#64748B" letter-spacing="1" text-anchor="end" xml:space="preserve">BOARD 03 / 07   PAGE 02 STYLE TILES AND FOUNDATIONS</text>
+</g>
+</svg>

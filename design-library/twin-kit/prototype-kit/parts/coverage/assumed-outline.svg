@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-part="coverage/assumed-outline" data-kind="template" data-params="ring">
+<!-- Machine whose values are assumed, not fitted. -->
+<polygon points="{{ring}}" fill="none" stroke="#818281" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 3"/>
+</svg>

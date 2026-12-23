@@ -72,7 +72,7 @@ export function ImproveLoopVisual() {
       start={startImprove}
     >
       <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg">
-        <rect width="640" height="400" fill="#4A634D" />
+        <rect width="640" height="400" fill="#0B0E11" />
         <rect className="chip" x="20" y="20" width="380" height="170" rx="8" />
         <text className="lbl" x="36" y="44">
           Last week&apos;s decisions
@@ -172,7 +172,7 @@ export function AskPlantVisual() {
       start={startAsk}
     >
       <svg viewBox="0 0 720 450" xmlns="http://www.w3.org/2000/svg">
-        <rect width="720" height="450" fill="#EEF981" />
+        <rect width="720" height="450" fill="#F6F6F7" />
         <g>
           <rect className="rx" x="228" y="28" width="464" height="56" rx="8" />
           <text className="val" x="248" y="62" {...BOLD} fontSize="18">
@@ -196,7 +196,7 @@ export function AskPlantVisual() {
             Restarts on Press 2
           </text>
           <text className="mute-txt" x="48" y="268" fontSize="16">
-            [N] parts out of window after short stops, mostly on night shift
+            Parts drifting out of window after short stops, mostly on night shift
           </text>
           <text className="mute-txt" x="48" y="306" fontFamily="IBM Plex Mono, monospace" fontSize="13" letterSpacing="0.4">
             Every number checked against the records

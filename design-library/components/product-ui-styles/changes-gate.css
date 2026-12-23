@@ -1,0 +1,50 @@
+/* Commit pair picker. The rest of Changes and Commit uses the Live Actions classes. */
+
+.commit-choice-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.commit-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--text-primary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.commit-choice[aria-checked="true"] {
+  border-color: var(--accent-border);
+  background: var(--accent-tint);
+}
+
+.commit-choice:disabled { cursor: default; }
+
+.la-queue > .ar-other-list { padding: 0 var(--space-5) var(--space-3); }
+.la-queue-table .la-queue-action { white-space: nowrap; }
+.gate-stack { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.gate-stack > span { white-space: nowrap; }
+.commit-evidence .ar-evidence-list li { grid-template-columns: auto minmax(0, 1fr); }
+
+.commit-simulated {
+  background: var(--slate-subtle);
+  border-color: var(--slate-border);
+  box-shadow: inset 3px 0 0 var(--slate-border);
+}
+.commit-checks .ar-saw-grid { margin: 0; padding: 0; border: 0; background: transparent; }
+
+.commit-model {
+  font-family: var(--font-mono); font-size: 12px; line-height: 16px; color: var(--slate-text);
+}
+
+.commit-spark { min-height: 86px; }
+.commit-spark .la-vis-plot { width: 100%; height: 86px; }

@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-part="labels/machine" data-kind="template" data-params="x y size opacity code codeSize rest">
+<!-- Machine code (mono) with optional name and tag, placed above the back-top corner; the composer avoids collisions with other labels and with floor lettering. -->
+<text x="{{x}}" y="{{y}}" opacity="{{opacity}}" font-family="'Geist', sans-serif" font-size="{{size}}" fill="#474948"><tspan font-family="'Geist Mono', monospace" font-size="{{codeSize}}" fill="#707271">{{code}}</tspan>{{rest}}</text>
+</svg>

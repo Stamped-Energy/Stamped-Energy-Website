@@ -17,39 +17,41 @@ export function BlogPostCard({ post, className, dataAttr }: BlogPostCardProps) {
       href={`/blog/${post.slug}`}
       {...(dataAttr ? { [dataAttr]: true } : {})}
       className={cn(
-        "group flex h-full flex-col overflow-hidden rounded-2xl border border-outline-variant/50 bg-surface-lowest shadow-sm transition-shadow hover:shadow-md",
+        "group flex h-full flex-col overflow-hidden rounded-3xl border border-outline-variant bg-white transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/55 hover:shadow-[0_12px_32px_rgba(11,14,17,0.06)]",
         className,
       )}
     >
-      <div className="relative aspect-[16/9] overflow-hidden bg-surface-container sm:aspect-[16/10]">
+      <div className="relative aspect-[16/10] overflow-hidden bg-[#F6F6F7]">
         {post.coverImage ? (
           <ContentImage
             src={post.coverImage}
             alt={post.title}
             fill
-            className="object-cover transition-transform duration-300 group-hover:scale-105"
+            className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:scale-[1.04]"
             sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
           />
         ) : (
-          <div className="flex h-full items-center justify-center bg-secondary/10 text-xs font-semibold uppercase tracking-wide text-on-surface-variant">
+          <div className="flex h-full items-center justify-center bg-secondary/[0.06] font-mono text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-on-surface-variant">
             {post.categoryLabel}
           </div>
         )}
-        <span className="absolute left-3 top-3 rounded-full bg-secondary/90 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-on-secondary">
+        <span className="absolute left-4 top-4 rounded-full bg-[#0B0E11]/82 px-3 py-1 font-mono text-[0.58rem] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-md">
           {post.categoryLabel}
         </span>
       </div>
-      <div className="flex flex-1 flex-col p-4 sm:p-5 md:p-6">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-primary sm:text-[10px]">
+      <div className="flex flex-1 flex-col p-6">
+        <p className="font-mono text-[0.6rem] font-medium uppercase tracking-[0.14em] text-on-surface-variant">
           {formatBlogDate(post.publishedAt)} · {post.readTimeMin} min read
         </p>
-        <h3 className="mt-1.5 text-[1.05rem] font-bold leading-snug text-on-surface group-hover:text-primary sm:mt-1 sm:text-base md:text-lg">
+        <h3 className="mt-2.5 font-display text-[1.22rem] font-medium leading-snug tracking-[-0.015em] text-on-surface transition-colors group-hover:text-primary">
           {post.title}
         </h3>
-        <p className="mt-2 flex-1 text-sm leading-6 text-on-surface-variant line-clamp-3">
+        <p className="mt-2.5 flex-1 text-[0.9rem] leading-6 text-on-surface-variant line-clamp-3">
           {post.excerpt}
         </p>
-        <span className="mt-4 text-sm font-semibold text-primary">Read more →</span>
+        <span className="mt-5 inline-flex items-center gap-1.5 font-display text-[0.86rem] font-medium text-primary">
+          Read note <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
+        </span>
       </div>
     </Link>
   );

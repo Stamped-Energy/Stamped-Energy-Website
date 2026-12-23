@@ -1,0 +1,11 @@
+flowchart LR
+  A[Process: Lines] --> B[Line detail and last runs]
+  B --> C[Model fit card]
+  C --> D[Proposal and test on the model]
+  D --> E{Worth a trial?}
+  E -- yes --> F[Draft trial: plan, restore target, schedule]
+  F --> G[Request signature from the plant's signer]
+  E -- no --> H[Decline or adjust]
+  G --> I[Trial detail: switches, skips]
+  I --> J[Evidence on demand: proof record in the run view]
+  F --> K[Measurement plan locked in Process]

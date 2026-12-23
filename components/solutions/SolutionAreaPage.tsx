@@ -5,11 +5,10 @@ import { AgentJobGroups } from "@/components/agents/AgentJobGroups";
 import { SolutionAgentsBlock } from "@/components/solutions/SolutionAgentsBlock";
 import { SolutionExampleCards } from "@/components/solutions/SolutionExampleCards";
 import { SolutionMethodSection } from "@/components/solutions/SolutionMethodSection";
-import { SolutionsHero } from "@/components/solutions/SolutionsHero";
-import { Container } from "@/components/ui/Container";
+import { EditorialPageHero } from "@/components/v2/pages/EditorialPageHero";
+import { SolutionMachineScrollStage } from "@/components/v2/solutions/SolutionMachineScrollStage";
+import { ScrollRuleDraw } from "@/components/v2/shared/ScrollMotion";
 import { FaqSection } from "@/components/ui/FaqSection";
-import { Reveal } from "@/components/ui/Reveal";
-import { SectionBadge } from "@/components/ui/SectionBadge";
 import { getAgentArea } from "@/lib/content/agents";
 import { industriesContent } from "@/lib/content/industries";
 import { solutionsContent, type SolutionArea } from "@/lib/content/solutions";
@@ -20,46 +19,50 @@ export function SolutionAreaPage({ area }: { area: SolutionArea }) {
   const agentArea = getAgentArea(area.slug);
   const comingSoon = area.status === "coming-soon";
 
+  const SOLUTION_HERO_MEDIA: Record<string, { src: string; alt: string }> = {
+    process: { src: "/images/stock/control-panel-gauges.jpg", alt: "Industrial process control panel and analog gauges" },
+    quality: { src: "/images/stock/caliper-inspection.jpg", alt: "Precision shaft inspection with vernier caliper" },
+    planning: { src: "/images/stock/factory-floor-crates.jpg", alt: "Production floor bays and queued batch crates" },
+    maintenance: { src: "/images/stock/kw-volt-amp-meters.jpg", alt: "Electrical metering rack monitoring machine load" },
+  };
+  const heroMedia = SOLUTION_HERO_MEDIA[area.slug] ?? SOLUTION_HERO_MEDIA.process;
+
   const hero = (
-      <SolutionsHero
-        eyebrow={comingSoon ? `${area.title} · ${solutionsContent.comingSoonLabel}` : area.title}
-        title={area.heading}
-        description={area.intro}
-        heroImageSrc={area.heroImageSrc}
-        heroImageAlt={area.heroImageAlt}
-        heroObjectPosition={area.heroObjectPosition}
-        primaryCta={primaryCta}
-        secondaryCta={secondaryCta}
-      />
+    <EditorialPageHero
+      index={comingSoon ? `${area.title} · ${solutionsContent.comingSoonLabel}` : area.title}
+      title={area.heading}
+      description={area.intro}
+      imageSrc={heroMedia.src}
+      imageAlt={heroMedia.alt}
+      cta={primaryCta}
+      secondaryCta={secondaryCta}
+    />
   );
 
   if (comingSoon) {
     return (
       <>
         {hero}
-        <section className="border-b border-outline-variant/30 bg-surface section-y">
-          <Container>
-            <Reveal>
-              <SectionBadge label={area.method.heading} />
-              <p className="mt-5 max-w-3xl text-base leading-8 text-on-surface md:text-lg">{area.method.paragraph}</p>
-            </Reveal>
-            {agentArea ? (
-              <Reveal>
-                <AgentJobGroups area={agentArea} className="mt-10 max-w-4xl" />
-              </Reveal>
-            ) : null}
-            <Reveal>
-              <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-3">
-                {otherAreas.map((item) => (
-                  <li key={item.slug}>
-                    <Link href={item.href} className="font-display text-lg font-semibold text-primary hover:underline">
-                      {item.title} »
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-          </Container>
+        <section data-nav-theme="light" className="bg-white py-24 md:py-32">
+          <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
+            <h2 className="max-w-2xl font-display text-[clamp(1.9rem,3.2vw,2.75rem)] font-medium tracking-[-0.028em] text-on-surface">
+              {area.method.heading}
+            </h2>
+            <p className="mt-5 max-w-3xl text-[1rem] leading-8 text-on-surface-variant">{area.method.paragraph}</p>
+            {agentArea ? <AgentJobGroups area={agentArea} className="mt-12 max-w-4xl" /> : null}
+            <ul className="mt-12 flex flex-wrap gap-3">
+              {otherAreas.map((item) => (
+                <li key={item.slug}>
+                  <Link
+                    href={item.href}
+                    className="v2-cta-pill inline-flex h-10 items-center gap-2 border border-outline-variant bg-white px-5 font-display text-[0.86rem] font-medium text-on-surface transition-colors hover:border-primary hover:text-primary"
+                  >
+                    {item.title} →
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
         <BeforeYouBook />
       </>
@@ -69,95 +72,97 @@ export function SolutionAreaPage({ area }: { area: SolutionArea }) {
   return (
     <>
       {hero}
-      {agentArea ? <SolutionAgentsBlock area={agentArea} /> : null}
+      {agentArea ? <SolutionMachineScrollStage area={agentArea} /> : null}
+      {agentArea ? <SolutionAgentsBlock area={agentArea} hideSampleCard /> : null}
 
-      <section className="border-b border-outline-variant/30 bg-surface section-y">
-        <Container>
-          <Reveal>
-            <SectionBadge label={examplesLabel} />
-            <h2 className="mt-5 max-w-2xl font-display text-2xl font-bold tracking-tight text-on-surface md:text-3xl">
-              What the people who own the problem receive
-            </h2>
-          </Reveal>
-          <SolutionExampleCards items={area.examples} className="mt-8 md:mt-10" />
+      <section data-nav-theme="light" className="bg-white py-24 md:py-32">
+        <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
+          <h2 className="max-w-2xl text-balance font-display text-[clamp(1.9rem,3.2vw,2.8rem)] font-medium leading-[1.08] tracking-[-0.028em] text-on-surface">
+            What the people who own the problem receive
+          </h2>
+          <SolutionExampleCards label={examplesLabel} items={area.examples} className="mt-10 md:mt-12" />
           {area.note ? (
-            <p className="mt-6 max-w-3xl text-sm leading-7 text-on-surface-variant md:text-base">{area.note}</p>
+            <p className="mt-6 max-w-3xl text-[0.94rem] leading-7 text-on-surface-variant">{area.note}</p>
           ) : null}
           <p className="mt-4 max-w-3xl text-xs leading-6 text-on-surface-variant">{examplesNote}</p>
-        </Container>
+        </div>
       </section>
 
       <SolutionMethodSection area={area} />
 
-      <section className="border-b border-outline-variant/30 bg-surface section-y">
-        <Container>
-          <Reveal>
-            <SectionBadge label={energy.eyebrow} />
-            <h2 className="mt-5 max-w-2xl font-display text-2xl font-bold tracking-tight text-on-surface md:text-3xl">
+      <section
+        data-nav-theme="dark"
+        className="mx-2 rounded-[28px] bg-secondary py-20 text-white sm:mx-3 md:mx-4 md:rounded-[36px] md:py-28"
+      >
+        <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
+            <h2 className="text-balance font-display text-[clamp(1.9rem,3.4vw,3rem)] font-medium leading-[1.06] tracking-[-0.03em] text-white">
               {energy.heading}
             </h2>
-            <p className="mt-4 max-w-3xl text-sm leading-7 text-on-surface-variant md:text-base md:leading-8">
+            <p className="max-w-xl text-[0.98rem] leading-8 text-white/70 lg:justify-self-end">
               {energy.intro}
             </p>
-            <p className="mt-6 max-w-3xl border-l-2 border-primary pl-4 text-sm leading-7 text-on-surface md:text-base md:leading-8">
-              <span className="font-semibold">In {area.title.toLowerCase()}: </span>
-              {area.energyNote}
-            </p>
-          </Reveal>
-        </Container>
+          </div>
+          <ScrollRuleDraw className="mt-12 bg-white/[0.14]" />
+          <p className="mt-8 max-w-3xl text-[1.02rem] leading-8 text-white/88">
+            <span className="font-medium text-primary">In {area.title.toLowerCase()}: </span>
+            {area.energyNote}
+          </p>
+        </div>
       </section>
 
-      <section className="border-b border-outline-variant/30 bg-surface-low section-y">
-        <Container>
-          <Reveal>
-            <SectionBadge label="By industry" />
-            <h2 className="mt-5 max-w-2xl font-display text-2xl font-bold tracking-tight text-on-surface md:text-3xl">
-              What {area.title.toLowerCase()} looks at in each industry
-            </h2>
-          </Reveal>
-          <ul className="mt-8 divide-y divide-outline-variant/40 border-y border-outline-variant/40">
+      <section data-nav-theme="light" className="bg-white py-24 md:py-32">
+        <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
+          <h2 className="max-w-2xl text-balance font-display text-[clamp(1.9rem,3.2vw,2.75rem)] font-medium leading-[1.08] tracking-[-0.028em] text-on-surface">
+            What {area.title.toLowerCase()} looks at in each industry
+          </h2>
+          <ScrollRuleDraw className="mt-10" />
+          <ul className="divide-y divide-outline-variant border-b border-outline-variant">
             {industriesContent.hub.matrix.rows.map((row) => (
               <li key={row.id}>
                 <Link
                   href={row.href}
-                  className="group grid gap-1 py-4 md:grid-cols-[14rem_1fr_auto] md:items-center md:gap-6"
+                  className="group my-1 grid gap-2 rounded-2xl px-4 py-6 transition-colors hover:bg-[#F6F6F7] md:grid-cols-[15rem_1fr_auto] md:items-center md:gap-8 md:px-6"
                 >
-                  <span className="font-display text-base font-bold text-on-surface transition-colors group-hover:text-primary">
+                  <span className="font-display text-xl font-medium tracking-[-0.015em] text-on-surface transition-colors group-hover:text-primary">
                     {row.name}
                   </span>
-                  <span className="text-sm leading-6 text-on-surface-variant md:text-base">{row.cells[area.slug]}</span>
-                  <span className="hidden text-sm font-semibold text-primary md:inline" aria-hidden>
-                    »
+                  <span className="text-[0.94rem] leading-7 text-on-surface-variant">{row.cells[area.slug]}</span>
+                  <span
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-black/[0.04] text-on-surface transition-all group-hover:translate-x-0.5 group-hover:bg-primary group-hover:text-white"
+                    aria-hidden
+                  >
+                    →
                   </span>
                 </Link>
               </li>
             ))}
           </ul>
-        </Container>
-      </section>
 
-      <section className="bg-surface section-y">
-        <Container>
-          <Reveal>
-            <p className="text-sm font-semibold uppercase tracking-[0.12em] text-on-surface-variant">
+          <div className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-outline-variant pt-8">
+            <span className="font-mono text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-on-surface-variant">
               Also across the plant
-            </p>
-            <ul className="mt-5 flex flex-wrap gap-x-8 gap-y-3">
+            </span>
+            <ul className="flex flex-wrap gap-2.5">
               {otherAreas.map((item) => (
                 <li key={item.slug}>
-                  <Link href={item.href} className="font-display text-lg font-semibold text-primary hover:underline">
-                    {item.title} »
+                  <Link
+                    href={item.href}
+                    className="v2-cta-pill inline-flex h-10 items-center gap-2 border border-outline-variant bg-white px-5 font-display text-[0.86rem] font-medium text-on-surface transition-colors hover:border-primary hover:bg-primary hover:text-white"
+                  >
+                    {item.title} →
                   </Link>
                 </li>
               ))}
             </ul>
-          </Reveal>
-        </Container>
+          </div>
+        </div>
       </section>
+
       <FaqSection
         items={area.faq}
         title={`Questions about ${area.title.toLowerCase()}`}
-        className="border-t border-outline-variant/30 bg-surface-low"
+        className="bg-[#F6F6F7]"
       />
       <BeforeYouBook />
     </>

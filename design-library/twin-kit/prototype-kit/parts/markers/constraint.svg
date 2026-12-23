@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-part="markers/constraint" data-kind="template" data-params="ring outer">
+<!-- Stale or constraint step: amber ring. -->
+<polygon points="{{ring}}" fill="rgba(224,165,38,0.08)" stroke="#E0A526" stroke-width="1.4" stroke-linejoin="round" />
+</svg>

@@ -6,18 +6,19 @@ export const SITE_URL = SITE_ORIGIN.replace(/\/$/, "");
 export const DEFAULT_OG_IMAGE_PATH = "/og-default.png";
 
 /** Bump when replacing public/og-default.png so social crawlers refetch the asset. */
-export const DEFAULT_OG_IMAGE_VERSION = "20261004-turn-data";
+export const DEFAULT_OG_IMAGE_VERSION = "20261222-v2-editorial";
 
 export const DEFAULT_OG_IMAGE = `${SITE_URL}${DEFAULT_OG_IMAGE_PATH}?v=${DEFAULT_OG_IMAGE_VERSION}`;
 
-export const DEFAULT_OG_IMAGE_ALT = "Stamped · AI for industrial plants. Turn plant data into action.";
+export const DEFAULT_OG_IMAGE_ALT =
+  "Stamped · AI for plant operations. Find and test better ways to run your plant.";
 
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 
 export const WEBSITE_ID = `${SITE_URL}/#website`;
 
 /** Last substantive edit to the static marketing pages. Bump with copy changes; feeds sitemap lastmod and WebPage dateModified. */
-export const CONTENT_UPDATED = "2026-10-08";
+export const CONTENT_UPDATED = "2026-12-22";
 
 export const GEO_METADATA = {
   "geo.region": "IN",

@@ -105,7 +105,7 @@ export const landingContent = {
         id: "dashboards",
         title: "Dashboards tell you what happened.",
         description:
-          "When rejections go up, the dashboard shows the number, but it rarely tells you whether the cause was the night-shift restarts, a die running cold or a batch that waited too long for heat treatment, and working that out is the hard part.",
+          "When scrap goes up, the dashboard shows the number, but it rarely tells you whether the cause was the night-shift restarts, a die running cold or a batch that waited too long for heat treatment, and working that out is the hard part.",
       },
       {
         id: "after-the-decision",
@@ -118,10 +118,10 @@ export const landingContent = {
 
   whatIs: {
     badge: "What Stamped does",
-    title: "Fewer rejections, more output, less energy in every good part.",
+    title: "Less scrap, more output, less energy in every good part.",
     /** Homepage cut of the approved outcomes-and-how text (ADR-036). Full version: platform.ts. The last item renders as the kicker. */
     paragraphs: [
-      "Stamped helps plants cut rejections, get more output from the lines they already have, and use less energy in every good part. It brings data from separate systems into one view, builds a model of how your plant actually runs and turns hidden losses into specific actions for the person who can fix them. It learns from every result, so its advice gets sharper the longer it runs.",
+      "Stamped helps plants cut scrap, get more output from the lines they already have, and use less energy in every good part. It brings data from separate systems into one view, builds a model of how your plant actually runs and turns hidden losses into specific actions for the person who can fix them. It learns from every result, so its advice gets sharper the longer it runs.",
       "Your plant head sets the limits Stamped works within, and every change is checked against your own baseline.",
     ],
     motionSlotLabel: "Product visual",
@@ -151,10 +151,10 @@ export const landingContent = {
       {
         id: "execution",
         step: 3,
-        label: "Autonomous execution",
-        title: "Proven changes, run on their own.",
+        label: "Approved execution",
+        title: "Proven changes stay inside limits.",
         description:
-          "Once a change to a process setting has already worked on your line, Stamped can apply it on its own, always inside limits set beforehand.",
+          "Your team approves each change, and the ones that prove themselves keep running inside your limits.",
       },
     ],
     /** Labels inside the pipeline visual. No numbers by design. */
@@ -233,7 +233,7 @@ export const landingContent = {
     items: [
       {
         id: "rejections",
-        title: "Fewer rejections reach the customer,",
+        title: "Less scrap reaches the customer,",
         detail: "because lots at risk are caught in real time, while they can still be saved.",
       },
       {
@@ -287,8 +287,8 @@ export const landingContent = {
       {
         id: "automotive",
         name: "Auto components",
-        focus: "Forging, heat treatment and machining: rejections, audits and on-time delivery.",
-        description: "Forging, heat treatment and machining: rejections, audits and on-time delivery.",
+        focus: "Forging, heat treatment and machining: scrap, audits and on-time delivery.",
+        description: "Forging, heat treatment and machining: scrap, audits and on-time delivery.",
         href: "/industries/automotive",
         imageSrc: "/industries/forging.jpg",
         imageAlt: "Forging press line on an auto-component plant floor",

@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-part="coverage/history-fill" data-kind="template" data-params="ring">
+<!-- Backing for a recorded-history-only area. -->
+<polygon points="{{ring}}" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-linejoin="round" />
+</svg>

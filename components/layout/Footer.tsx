@@ -53,11 +53,9 @@ export function Footer() {
             <p className="mt-3 text-sm font-semibold uppercase tracking-[0.12em] text-inverse-primary">
               {siteConfig.tagline}
             </p>
-            <h2 className="mt-6 font-display text-2xl font-bold tracking-tight text-balance md:text-3xl">
-              Turn plant data into action.
-            </h2>
-            <p className="mt-4 text-sm leading-7 text-on-secondary/75 md:text-base">
-              There is nothing new to install to start, and Stamped recommends and your team decides.
+            <p className="mt-6 text-sm leading-7 text-on-secondary/75 md:text-base">
+              AI for plant operations. Find and test better ways to run your plant. Stamped recommends and your
+              team decides.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link

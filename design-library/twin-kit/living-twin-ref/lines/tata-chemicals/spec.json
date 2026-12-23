@@ -1,0 +1,209 @@
+{
+  "version": 1,
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fit": {
+      "x": 70,
+      "y": 100,
+      "w": 1780,
+      "h": 930
+    },
+    "stroke": 1,
+    "fitMachines": true
+  },
+  "line": {
+    "id": "tata-chemicals",
+    "title": "Tata Chemicals",
+    "subtitle": "Generic chemical process, reaction to drying",
+    "note": [
+      "Illustrative generic process, not a specific site or product",
+      "All equipment assumed; not a live deployment"
+    ],
+    "category": "Chemical process",
+    "sheetOrder": 8
+  },
+  "layout": {
+    "gap": 1.4,
+    "zoneGap": 1.0,
+    "zonePad": 0.7,
+    "depth": [
+      -2.2,
+      2.8
+    ]
+  },
+  "floor": {
+    "walls": {
+      "height": 0.9
+    }
+  },
+  "zones": [
+    {
+      "id": "reaction",
+      "label": "Reaction and batch"
+    },
+    {
+      "id": "downstream",
+      "label": "Separation and drying"
+    },
+    {
+      "id": "utilities",
+      "label": "Energy and utilities"
+    }
+  ],
+  "machines": [
+    {
+      "id": "r-1",
+      "code": "R",
+      "type": "reactor",
+      "name": "Reaction vessel",
+      "zone": "reaction"
+    },
+    {
+      "id": "r-2",
+      "code": "B",
+      "type": "reactor",
+      "name": "Batch vessel",
+      "zone": "reaction"
+    },
+    {
+      "id": "col",
+      "code": "SC",
+      "type": "column",
+      "name": "Separation",
+      "zone": "downstream"
+    },
+    {
+      "id": "dry",
+      "code": "DR",
+      "type": "dryer",
+      "name": "Drying",
+      "zone": "downstream"
+    },
+    {
+      "id": "boiler",
+      "code": "BL",
+      "type": "boiler",
+      "name": "Boiler",
+      "zone": "utilities"
+    },
+    {
+      "id": "ct",
+      "code": "CT",
+      "type": "cooling-tower",
+      "name": "Cooling",
+      "zone": "utilities"
+    },
+    {
+      "id": "src-records",
+      "code": "DATA",
+      "type": "records",
+      "name": "Batch records",
+      "zone": "reaction",
+      "near": {
+        "machine": "r-1",
+        "dx": -1.0,
+        "dy": 7.0
+      },
+      "labelPosition": "front"
+    },
+    {
+      "id": "src-dcs",
+      "code": "DATA",
+      "type": "dcs",
+      "name": "DCS tags",
+      "zone": "reaction",
+      "near": {
+        "machine": "r-1",
+        "dx": 2.2,
+        "dy": 7.0
+      },
+      "labelPosition": "front"
+    },
+    {
+      "id": "src-lab",
+      "code": "DATA",
+      "type": "lab",
+      "name": "Lab results",
+      "zone": "reaction",
+      "near": {
+        "machine": "r-2",
+        "dx": 2.6,
+        "dy": 7.0
+      },
+      "labelPosition": "front"
+    }
+  ],
+  "connections": [
+    {
+      "from": "r-1",
+      "to": "r-2"
+    },
+    {
+      "from": "r-2",
+      "to": "col"
+    },
+    {
+      "from": "col",
+      "to": "dry"
+    },
+    {
+      "from": "src-records",
+      "to": "r-1",
+      "kind": "data"
+    },
+    {
+      "from": "src-dcs",
+      "to": "r-1",
+      "kind": "data"
+    },
+    {
+      "from": "src-lab",
+      "to": "r-2",
+      "kind": "data"
+    }
+  ],
+  "views": {
+    "normal": {
+      "caption": "All assets in normal state"
+    },
+    "reactor-selected": {
+      "caption": "Reaction vessel selected with its data sources",
+      "selected": "r-1",
+      "dimOthers": true,
+      "keep": [
+        "src-records",
+        "src-dcs",
+        "src-lab"
+      ],
+      "callouts": [
+        {
+          "machine": "r-1",
+          "offset": [
+            220,
+            -150
+          ],
+          "title": "Reaction vessel",
+          "rows": [
+            [
+              "Inputs",
+              "Batch records"
+            ],
+            [
+              "",
+              "DCS tags"
+            ],
+            [
+              "",
+              "Lab results"
+            ]
+          ],
+          "footnote": "Illustrative, no plant data",
+          "action": "Open process model",
+          "width": 320
+        }
+      ]
+    }
+  },
+  "assumedAll": true
+}

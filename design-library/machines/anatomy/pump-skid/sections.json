@@ -1,0 +1,150 @@
+{
+  "figure": "pump-skid",
+  "sections": [
+    {
+      "name": "base",
+      "ids": [
+        "base",
+        "base-2",
+        "base-3",
+        "base-4",
+        "base-5",
+        "base-6",
+        "base-7",
+        "base-8",
+        "base-9",
+        "base-10",
+        "base-11",
+        "base-12",
+        "base-13",
+        "base-14",
+        "base-15",
+        "base-16",
+        "base-17",
+        "base-18",
+        "base-19",
+        "base-20",
+        "base-21",
+        "base-22",
+        "base-23",
+        "base-24",
+        "base-25",
+        "base-26",
+        "base-27",
+        "base-28",
+        "base-29"
+      ]
+    },
+    {
+      "name": "drive",
+      "ids": [
+        "drive",
+        "drive-2",
+        "drive-3",
+        "drive-4"
+      ]
+    },
+    {
+      "name": "controls",
+      "ids": [
+        "controls",
+        "controls-2",
+        "controls-3",
+        "controls-4",
+        "controls-5",
+        "controls-6",
+        "controls-7",
+        "controls-8",
+        "controls-9",
+        "controls-10",
+        "controls-11",
+        "controls-12",
+        "controls-13"
+      ]
+    },
+    {
+      "name": "coupling",
+      "ids": [
+        "coupling",
+        "coupling-2",
+        "coupling-3",
+        "coupling-4",
+        "coupling-5",
+        "coupling-6"
+      ]
+    },
+    {
+      "name": "process",
+      "ids": [
+        "process",
+        "process-2",
+        "process-3",
+        "process-4",
+        "process-5",
+        "process-6",
+        "process-7",
+        "process-8",
+        "process-9",
+        "process-10",
+        "process-11",
+        "process-12",
+        "process-13",
+        "process-14"
+      ]
+    },
+    {
+      "name": "sensor",
+      "ids": [
+        "sensor",
+        "sensor-2",
+        "sensor-3",
+        "sensor-4",
+        "sensor-5",
+        "sensor-6",
+        "sensor-7",
+        "sensor-8"
+      ]
+    },
+    {
+      "name": "suction",
+      "ids": [
+        "suction",
+        "suction-2",
+        "suction-3",
+        "suction-4",
+        "suction-5",
+        "suction-6",
+        "suction-7",
+        "suction-8",
+        "suction-9",
+        "suction-10",
+        "suction-11",
+        "suction-12",
+        "suction-13",
+        "suction-14",
+        "suction-15",
+        "suction-16",
+        "suction-17"
+      ]
+    },
+    {
+      "name": "discharge",
+      "ids": [
+        "discharge",
+        "discharge-2",
+        "discharge-3",
+        "discharge-4",
+        "discharge-5",
+        "discharge-6",
+        "discharge-7",
+        "discharge-8",
+        "discharge-9",
+        "discharge-10",
+        "discharge-11",
+        "discharge-12",
+        "discharge-13",
+        "discharge-14"
+      ]
+    }
+  ]
+}

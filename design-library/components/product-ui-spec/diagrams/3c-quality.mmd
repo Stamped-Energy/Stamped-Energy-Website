@@ -1,0 +1,10 @@
+flowchart LR
+  A[Quality: Lots at risk] --> B[Lot detail: join and property band]
+  B --> C{Links confident?}
+  C -- no --> D[Link confirmations task]
+  D --> B
+  C -- yes --> E[Investigation and evidence]
+  E --> E2[Evidence on demand: proof record on the lot]
+  E --> F[Send correction to process as recommendation]
+  E --> G[Hold or release in the plant's own quality system]
+  F --> H[See what process did with it]

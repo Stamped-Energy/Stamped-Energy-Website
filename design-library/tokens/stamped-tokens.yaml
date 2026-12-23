@@ -1,0 +1,209 @@
+# Stamped Industrial Workbench tokens
+# Canonical spec: design-system.md (7 Dec 2026)
+# CSS implementation for the architecture site: site/src/styles/tokens.css
+
+name: Stamped Industrial Workbench
+synced: "2026-12-07"
+
+colors:
+  accent: "#F75440"
+  accent-hover: "#E23F2B"
+  accent-fill: "#F75440"
+  on-accent: "#FFFFFF"
+  on-accent-fill: "#FFFFFF"
+  accent-fill-hover: "#E23F2B"
+  focus-ring: "#F75440"
+  light:
+    canvas: "#FAFAF9"
+    surface: "#FFFFFF"
+    surface-subtle: "#F5F5F4"
+    surface-sunken: "#EFEFED"
+    border: "#E4E4E2"
+    border-strong: "#D4D4D1"
+    primary: "#202020"
+    on-primary: "#FFFFFF"
+    on-surface: "#202020"
+    on-surface-secondary: "#5F5F5C"
+    on-surface-muted: "#71716B"
+    chart-muted: "#C4C4C2"
+    accent-text: "#C2361F" # small coral text under 18px
+    accent-tint: "#FFF2F0"
+    accent-border: "#FBB4AB"
+    slate-text: "#334155"
+    slate-stroke: "#475569"
+    slate-border: "#CBD5E1"
+    slate-tint: "#F1F5F9"
+    slate-subtle: "#F8FAFC"
+    bottleneck: "#1D4ED8"
+    bottleneck-tint: "#EFF6FF"
+    bottleneck-border: "#93C5FD"
+    critical: "#D0312D"
+    critical-text: "#B0241F"
+    critical-tint: "#FCECEB"
+    success: "#28865A"
+    success-text: "#25774F"
+    success-tint: "#E8F5EE"
+  dark:
+    canvas: "#0F1419"
+    surface: "#161D24"
+    surface-subtle: "#1D2630"
+    surface-sunken: "#0B0F13"
+    border: "#26313D"
+    border-strong: "#354352"
+    primary: "#EDEBE9"
+    on-primary: "#0F1419"
+    on-surface: "#F1F5F9"
+    on-surface-secondary: "#B8C2CC"
+    on-surface-muted: "#8C98A4"
+    chart-muted: "#3F4D5C"
+    accent-text: "#FF8B7A"
+    accent-tint: "#2B1816"
+    accent-border: "#7F2A1E"
+    slate-text: "#CBD5E1"
+    slate-stroke: "#94A3B8"
+    slate-border: "#475569"
+    slate-tint: "#1A222B"
+    slate-subtle: "#131920"
+    bottleneck: "#60A5FA"
+    bottleneck-tint: "#172554"
+    bottleneck-border: "#1E40AF"
+    critical: "#F27470"
+    critical-text: "#F27470"
+    critical-tint: "#311716"
+    success: "#5CCB97"
+    success-text: "#5CCB97"
+    success-tint: "#14281F"
+
+# No amber and no warning hue. Caution, stale, and running are ink and grey.
+# Orange is proposed, tested, waiting on a person, and the primary button.
+# Cobalt is the line's constraint only. Green is the Improved verdict only.
+# Red is a hard stop or a fault only. Slate is model output.
+
+typography:
+  sans: "DM Sans, system-ui, sans-serif"
+  mono: "Spline Sans Mono, ui-monospace, monospace"
+  weights:
+    sans: [400, 500, 600]
+    mono: [400, 600]
+  display-lg:
+    fontFamily: "DM Sans"
+    fontSize: 64px
+    fontWeight: 400
+    lineHeight: 66px
+    letterSpacing: -1.8px
+  display-lg-mobile:
+    fontFamily: "DM Sans"
+    fontSize: 38px
+    fontWeight: 400
+    lineHeight: 40px
+    letterSpacing: -1.0px
+  headline-lg:
+    fontFamily: "DM Sans"
+    fontSize: 34px
+    fontWeight: 400
+    lineHeight: 38px
+    letterSpacing: -0.8px
+  headline-md:
+    fontFamily: "DM Sans"
+    fontSize: 22px
+    fontWeight: 500
+    lineHeight: 28px
+    letterSpacing: -0.3px
+  title-md:
+    fontFamily: "DM Sans"
+    fontSize: 15px
+    fontWeight: 500
+    lineHeight: 22px
+  body-md:
+    fontFamily: "DM Sans"
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 22px
+  body-sm:
+    fontFamily: "DM Sans"
+    fontSize: 13px
+    fontWeight: 400
+    lineHeight: 20px
+  label-lg:
+    fontFamily: "DM Sans"
+    fontSize: 13px
+    fontWeight: 500
+    lineHeight: 20px
+  label-md:
+    fontFamily: "DM Sans"
+    fontSize: 12px
+    fontWeight: 500
+    lineHeight: 16px
+  label-sm:
+    fontFamily: "DM Sans"
+    fontSize: 11px
+    fontWeight: 500
+    lineHeight: 16px
+    letterSpacing: 0.4px
+    textTransform: uppercase
+  mono-lg:
+    fontFamily: "Spline Sans Mono"
+    fontSize: 22px
+    fontWeight: 600
+    lineHeight: 28px
+  mono-md:
+    fontFamily: "Spline Sans Mono"
+    fontSize: 13px
+    fontWeight: 400
+    lineHeight: 20px
+  mono-sm:
+    fontFamily: "Spline Sans Mono"
+    fontSize: 12px
+    fontWeight: 400
+    lineHeight: 16px
+
+spacing:
+  space-1: 4px
+  space-2: 8px
+  space-3: 12px
+  space-4: 16px
+  space-5: 24px
+  space-6: 32px
+  space-7: 48px
+  space-8: 64px
+  space-9: 96px
+
+rounded:
+  sm: 4px
+  DEFAULT: 4px
+  md: 6px
+  lg: 8px
+  full: 9999px
+
+motion:
+  state-change:
+    duration: 120ms
+    delay: 0ms
+    timingFunction: cubic-bezier(0.22, 1, 0.36, 1)
+  surface-enter:
+    duration: 180ms
+    delay: 0ms
+    timingFunction: cubic-bezier(0.22, 1, 0.36, 1)
+
+components:
+  button-primary:
+    backgroundColor: "{colors.accent-fill}"
+    textColor: "{colors.on-accent}"
+    hover: "{colors.accent-fill-hover}"
+    fontSize: 14px
+    fontWeight: 600
+    rounded: "{rounded.sm}"
+  button-ink:
+    backgroundColor: "{colors.light.primary}"
+    textColor: "{colors.light.on-primary}"
+  button-quiet:
+    backgroundColor: "{colors.light.surface}"
+    textColor: "{colors.light.on-surface}"
+    border: "1px solid {colors.light.border-strong}"
+  button-stop:
+    backgroundColor: "{colors.light.surface}"
+    textColor: "{colors.light.critical-text}"
+    border: "1px solid {colors.light.critical}"
+  selection:
+    backgroundColor: "{colors.light.accent-tint}"
+    border: "1px solid {colors.light.accent-border}"

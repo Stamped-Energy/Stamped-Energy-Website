@@ -110,7 +110,7 @@ export const steelPage: VerticalPageContent = {
         area: "Process",
         title: "Melt shop, for the melt-shop in-charge",
         description:
-          "Heats on Furnace 1 this week tapped about [N]°C hotter than the grade needs, compared with the best crew's practice, so a lower tap-temperature aim is ready for your review.",
+          "Heats on Furnace 1 this week tapped hotter than the grade needs, compared with the best crew's practice, so a lower tap-temperature aim is ready for your review.",
         impactRange: "Example",
       },
       {
@@ -118,7 +118,7 @@ export const steelPage: VerticalPageContent = {
         area: "Quality",
         title: "Melt shop, for the quality in-charge",
         description:
-          "Heat [N] was charged with a scrap mix similar to the heats behind last month's residual copper misses, so a chemistry check before casting is worth doing.",
+          "The current heat was charged with a scrap mix similar to the heats behind last month's residual copper misses, so a chemistry check before casting is worth doing.",
         impactRange: "Example",
       },
       {
@@ -126,7 +126,7 @@ export const steelPage: VerticalPageContent = {
         area: "Planning",
         title: "Rolling, for the mill planner",
         description:
-          "The mill is expected to stop for about [N] minutes, so holding the next billets at the caster and rolling the angle order first keeps hot charging going for most of the shift.",
+          "The mill has an expected short stop ahead, so holding the next billets at the caster and rolling the angle order first keeps hot charging going for most of the shift.",
         impactRange: "Example",
       },
       {
@@ -134,7 +134,7 @@ export const steelPage: VerticalPageContent = {
         area: "Energy",
         title: "Reheating, for the furnace operator",
         description:
-          "Billets sat in the furnace about [N] minutes longer than the mill needed during last week's delays, so lowering zone setpoints during long delays is ready for review.",
+          "Billets sat in the furnace longer than the mill needed during last week's delays, so lowering zone setpoints during long delays is ready for review.",
         impactRange: "Example",
       },
       {
@@ -142,7 +142,7 @@ export const steelPage: VerticalPageContent = {
         area: "Maintenance",
         title: "Rolling, for the mill maintenance lead",
         description:
-          "Stand 6 has had [N] cobbles this month on the same section, mostly soon after a guide change, so the guide setup is the first thing to check.",
+          "Stand 6 has had repeated cobbles this month on the same section, mostly soon after a guide change, so the guide setup is the first thing to check.",
         impactRange: "Example",
       },
       {
