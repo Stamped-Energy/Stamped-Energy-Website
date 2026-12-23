@@ -1,0 +1,69 @@
+"use client";
+
+import { useEffect, useRef, type RefObject } from "react";
+
+/**
+ * Runs a canvas only while it is on screen, at the screen's own pixel density.
+ * `draw` gets the size in CSS pixels and the seconds passed since the canvas first ran.
+ * With reduced motion it draws once, and again only when the size or scroll position changes.
+ */
+export function usePlantCanvas(
+  canvasRef: RefObject<HTMLCanvasElement | null>,
+  draw: (ctx: CanvasRenderingContext2D, w: number, h: number, seconds: number) => void,
+) {
+  const drawRef = useRef(draw);
+  useEffect(() => {
+    drawRef.current = draw;
+  });
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const ctx = canvas?.getContext("2d");
+    if (!canvas || !ctx) return;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let frame = 0;
+    let seconds = 0;
+    let last = 0;
+
+    const paint = () => {
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      if (!w || !h) return;
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const bw = Math.round(w * dpr);
+      const bh = Math.round(h * dpr);
+      if (canvas.width !== bw || canvas.height !== bh) {
+        canvas.width = bw;
+        canvas.height = bh;
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      drawRef.current(ctx, w, h, seconds);
+    };
+    const tick = (now: number) => {
+      seconds += last ? Math.min(0.05, (now - last) / 1000) : 0;
+      last = now;
+      paint();
+      frame = requestAnimationFrame(tick);
+    };
+
+    const observer = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(frame);
+      last = 0;
+      if (!entry.isIntersecting) return;
+      if (still) paint();
+      else frame = requestAnimationFrame(tick);
+    });
+    observer.observe(canvas);
+    const resize = new ResizeObserver(paint);
+    resize.observe(canvas);
+    if (still) window.addEventListener("scroll", paint, { passive: true });
+
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      resize.disconnect();
+      window.removeEventListener("scroll", paint);
+    };
+  }, [canvasRef]);
+}
