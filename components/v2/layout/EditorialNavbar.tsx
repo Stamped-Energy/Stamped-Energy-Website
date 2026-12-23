@@ -418,7 +418,7 @@ export function EditorialNavbar() {
           {/* SINGLE continuous centered brand mark + wordmark (never unmounted, zero jump!) */}
           <div
             ref={brandCenterRef}
-            className="relative z-10 flex shrink-0 items-center justify-center gap-[7px] will-change-transform absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
+            className="z-10 flex shrink-0 items-center justify-center gap-[7px] will-change-transform absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
           >
             <Link
               href="/"

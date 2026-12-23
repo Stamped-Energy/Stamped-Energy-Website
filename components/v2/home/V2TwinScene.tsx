@@ -4,9 +4,10 @@ import { useRef } from "react";
 
 import { RevealHeading } from "@/components/v2/shared/RevealHeading";
 import { usePlantCanvas } from "@/components/v2/plant/usePlantCanvas";
+import { usePlantSprites } from "@/components/v2/plant/usePlantSprites";
 import { clamp, lerp, sampleWindow, smootherstep } from "@/lib/motion/scroll-curve";
 import { useTrack } from "@/lib/motion/useTrack";
-import { drawPlant, LIGHT_PLANT, type PlantGroup, type PlantView } from "@/lib/plant/engine";
+import { centreOf, drawAnatomyPlant, fitScale, FORGE, type AnatomyView, type Finish, type MachineId, type Plant } from "@/lib/plant/anatomy";
 
 /**
  * Three decisions tried on the plant model before anyone commits.
@@ -45,7 +46,17 @@ const DECISIONS = [
   },
 ] as const;
 
-const LINE: readonly PlantGroup[] = ["store", "heater", "press", "furnace", "quench", "inspect", "dispatch"];
+const LINE: readonly MachineId[] = FORGE.machines.map((m) => m.id);
+const FINISHES: readonly Finish[] = ["ink", "hot"];
+/** The second line stands behind the first, on its own floor. */
+const BEHIND = 1130;
+const SECOND: Plant = {
+  ...FORGE,
+  floor: [FORGE.floor[0], FORGE.floor[1] - BEHIND, FORGE.floor[2], FORGE.floor[3] - BEHIND],
+  machines: FORGE.machines.map((m) => ({ ...m, y: m.y - BEHIND })),
+  route: FORGE.route.map(([x, y]) => [x, y - BEHIND] as const),
+};
+const mix = (a: readonly number[], b: readonly number[], t: number) => a.map((v, i) => lerp(v, b[i], t)) as [number, number, number];
 /** Reduced motion: one finished picture per question. */
 const STILLS = [0.28, 0.61, 1] as const;
 const step = (p: number, from: number, to: number) => smootherstep((p - from) / (to - from));
@@ -55,6 +66,8 @@ export function V2TwinScene() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const questionRefs = useRef<(HTMLLIElement | null)[]>([]);
   const tableRefs = useRef<(HTMLDivElement | null)[]>([]);
+
+  usePlantSprites(trackRef, FORGE, FINISHES);
 
   const progress = useTrack(trackRef, (p) => {
     DECISIONS.forEach((_, i) => {
@@ -75,30 +88,48 @@ export function V2TwinScene() {
     const p = progress.current * 3;
     const second = step(p, 1, 1.4) * (1 - step(p, 1.96, 2.12));
     const tripped = step(p, 2.05, 2.2) * (1 - step(p, 2.7, 2.85));
-    // Each case is one pass of the order through the line.
+    // Each case is one pass of the order through the line, and the camera walks along with it.
     const local = p % 1;
     const trial = sampleWindow(local, [0.1, 0.16, 0.62, 0.7]) * (1 - tripped);
-    const pass = ((local - 0.14) / 0.17) * LINE.length;
-    const view: PlantView = {
-      azimuth: lerp(0.62, 0.36, progress.current) + Math.sin(seconds * 0.2) * 0.02,
-      elevation: lerp(0.5, 0.62, second),
-      scale: Math.min(w / 30.5, h / (11.6 + second * 2.4)),
+    const pass = clamp((local - 0.14) / 0.51) * 3 * LINE.length;
+    const walking = p < 1 ? sampleWindow(local, [0.06, 0.2, 0.6, 0.74]) : 0;
+    const f = (pass % LINE.length) - 0.5;
+    const from = FORGE.machines[clamp(Math.floor(f), 0, LINE.length - 1)];
+    const to = FORGE.machines[clamp(Math.floor(f) + 1, 0, LINE.length - 1)];
+    const k = smootherstep(f - Math.floor(f));
+    const centre = centreOf(FORGE);
+    const furnace = FORGE.machines[3];
+    let focus = mix(centre, [lerp(from.x, to.x, k), lerp(from.y, to.y, k), 60], walking * 0.42);
+    focus = mix(focus, [centre[0], centre[1] - BEHIND / 2, 0], second);
+    focus = mix(focus, [furnace.x - 60, furnace.y - 40, 90], tripped);
+    const fit = fitScale(FORGE, w * 1.04, h * 1.04);
+    const view: AnatomyView = {
+      scale: fit * lerp(1 + walking * 0.42, 0.7, second) * lerp(1, 1.75, tripped),
       cx: w * 0.5,
-      cy: h * lerp(0.5, 0.46, second),
-      focus: [0, 1.2, -0.8 + second * 1.4],
-      flow: seconds * 0.45,
-      parts: 1 - tripped * 0.8,
-      build: (g) => (g === "line2" ? second : g === "frame" ? 0 : 1),
-      hot: (g) => {
-        if (g === "furnace" && tripped > 0) return tripped;
-        const i = LINE.indexOf(g);
-        if (i < 0) return 0;
-        const d = ((((pass % LINE.length) - i) % LINE.length) + LINE.length) % LINE.length;
-        return trial * Math.max(0, 1 - Math.min(d, LINE.length - d) / 1.1);
-      },
-      strength: (g) => (tripped > 0 && g !== "furnace" ? lerp(1, 0.55, tripped) : 1),
+      cy: h * 0.56,
+      focus,
     };
-    drawPlant(ctx, view, LIGHT_PLANT);
+    if (second > 0) {
+      drawAnatomyPlant(ctx, SECOND, view, {
+        finish: "ink",
+        floor: second,
+        build: (_, i) => step(p, 1.08 + i * 0.03, 1.3 + i * 0.03) * (1 - step(p, 1.96, 2.1)),
+        hot: (_, i) => sampleWindow(p, [1.1 + i * 0.03, 1.3 + i * 0.03, 1.42 + i * 0.03, 1.6 + i * 0.03]) * 0.8,
+        flow: seconds * 0.014,
+        parts: step(p, 1.5, 1.62) * second,
+      });
+    }
+    drawAnatomyPlant(ctx, FORGE, view, {
+      finish: "ink",
+      flow: tripped > 0.5 ? 0 : seconds * 0.014,
+      parts: 1 - tripped,
+      hot: (id, i) => {
+        if (id === "bogie-furnace" && tripped > 0) return tripped * (0.72 + Math.sin(seconds * 3) * 0.28);
+        const d = (((pass % LINE.length) - i) % LINE.length + LINE.length) % LINE.length;
+        return p < 1 ? trial * Math.max(0, 1 - Math.min(d, LINE.length - d) / 1.1) : 0;
+      },
+      strength: (id) => (tripped > 0 && id !== "bogie-furnace" ? lerp(1, 0.45, tripped) : 1),
+    });
   });
 
   return (
@@ -144,7 +175,7 @@ export function V2TwinScene() {
 
           <div className="flex min-h-0 flex-col">
             <div className="relative min-h-0 flex-1">
-              <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" role="img" aria-label="Line drawing of a forge line used to try decisions" />
+              <canvas ref={canvasRef} className="absolute -left-6 -top-6 h-[calc(100%+1.5rem)] w-[calc(100%+3rem)] [mask-composite:intersect] [mask-image:linear-gradient(to_right,transparent,#000_9%,#000_94%,transparent),linear-gradient(to_top,transparent,#000_9%)] lg:-top-16 lg:h-[calc(100%+4rem)]" role="img" aria-label="A detailed model of a forge line, used to try decisions" />
             </div>
             <div className="relative h-[13.6rem] shrink-0 md:h-[13rem]">
               {DECISIONS.map((d, i) => (

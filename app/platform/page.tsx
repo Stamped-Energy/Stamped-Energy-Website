@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 
 import { V2ClosingBand } from "@/components/v2/home/V2ClosingBand";
 import { DriftScene } from "@/components/v2/platform/DriftScene";
+import { PlugInScene } from "@/components/v2/platform/PlugInScene";
 import { PlatformPlantStage } from "@/components/v2/platform/PlatformPlantStage";
 import { TryList } from "@/components/v2/platform/TryList";
-import { AskAiShowcase } from "@/components/v2/shared/AskAiShowcase";
 import { RevealHeading } from "@/components/v2/shared/RevealHeading";
 import { FaqSection } from "@/components/ui/FaqSection";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -42,7 +42,7 @@ export default function PlatformPage() {
       <PlatformPlantStage />
       <DriftScene />
       <TryList />
-      <AskAiShowcase id="platform-ask-ai" surface="muted" />
+      <PlugInScene />
 
       <section data-nav-theme="dark" className="bg-secondary py-28 text-white md:py-44">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">

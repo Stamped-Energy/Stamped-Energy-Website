@@ -3,18 +3,19 @@
 import { useRef } from "react";
 
 import { usePlantCanvas } from "@/components/v2/plant/usePlantCanvas";
+import { usePlantSprites } from "@/components/v2/plant/usePlantSprites";
 import { clamp, lerp, smootherstep } from "@/lib/motion/scroll-curve";
 import { useTrack } from "@/lib/motion/useTrack";
-import { BUILD_ORDER, DARK_PLANT, drawPlant, projectPoint, STATIONS, type PlantGroup, type PlantView, type Vec3 } from "@/lib/plant/engine";
+import { centreOf, drawAnatomyPlant, fitScale, sensorOf, WORKSHOP, type AnatomyView, type Finish, type MachineId } from "@/lib/plant/anatomy";
 
-type Label = { id: string; name: string; at: Vec3; lift: number; hot: readonly PlantGroup[] };
+const FINISHES: readonly Finish[] = ["dark", "hot"];
 
-/** Where each agent does most of its work on the line. */
-const LABELS: readonly Label[] = [
-  { id: "planning", name: "Planning", at: STATIONS.store, lift: 0.3, hot: ["store", "dispatch"] },
-  { id: "process", name: "Process", at: STATIONS.heater, lift: 0.44, hot: ["heater"] },
-  { id: "maintenance", name: "Maintenance", at: STATIONS.press, lift: 0.2, hot: ["press"] },
-  { id: "quality", name: "Quality", at: STATIONS.inspect, lift: 0.36, hot: ["quench", "inspect"] },
+/** The machine each agent is shown with further down the page. */
+const LABELS: readonly { id: string; name: string; at: MachineId; lift: number }[] = [
+  { id: "planning", name: "Planning", at: "conveyor", lift: 0.3 },
+  { id: "process", name: "Process", at: "injection-moulding", lift: 0.15 },
+  { id: "quality", name: "Quality", at: "cnc-lathe", lift: 0.1 },
+  { id: "maintenance", name: "Maintenance", at: "air-compressor", lift: 0.24 },
 ];
 
 /** One plant, four agents. Pointing at a name lights the machines it watches. */
@@ -24,6 +25,7 @@ export function AgentsHeroScene() {
   const linkRefs = useRef<(HTMLAnchorElement | null)[]>([]);
   const active = useRef(-1);
   const heat = useRef([0, 0, 0, 0]);
+  usePlantSprites(wrapRef, WORKSHOP, FINISHES);
   const progress = useTrack(wrapRef, undefined, { restAt: 0.4, start: "top bottom", end: "bottom top" });
 
   usePlantCanvas(canvasRef, (ctx, w, h, seconds) => {
@@ -34,25 +36,27 @@ export function AgentsHeroScene() {
     });
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const drawn = still ? 9 : seconds;
-    const view: PlantView = {
-      azimuth: lerp(0.62, 0.3, p) + Math.sin(seconds * 0.2) * 0.02,
-      elevation: 0.46,
-      scale: wide ? Math.min(w / 33, h / 13) : w / 28,
+    const [fx, fy] = centreOf(WORKSHOP);
+    const view: AnatomyView = {
+      scale: fitScale(WORKSHOP, w * (wide ? 0.94 : 1.35), h * (wide ? 1.02 : 0.8)) * lerp(1.06, 1, p),
       cx: w * 0.5,
-      cy: h * 0.66,
-      focus: [0, 1, -0.4],
-      flow: seconds * 0.4,
-      parts: smootherstep(drawn - 1.6),
-      build: (g) => (g === "line2" || g === "frame" ? 0 : smootherstep((drawn - 0.1 - BUILD_ORDER.indexOf(g) * 0.1) / 1.2)),
-      hot: (g) => LABELS.reduce((sum, l, i) => sum + (l.hot.includes(g) ? heat.current[i] : 0), 0),
+      cy: h * 0.62,
+      focus: [fx + Math.sin(seconds * 0.2) * 8, fy, 0],
     };
-    drawPlant(ctx, view, DARK_PLANT);
+    drawAnatomyPlant(ctx, WORKSHOP, view, {
+      finish: "dark",
+      flow: seconds * 0.018,
+      parts: smootherstep(drawn - 1.6),
+      floor: smootherstep(drawn / 0.8),
+      build: (_, i) => smootherstep((drawn - 0.25 - i * 0.18) / 1.2),
+      hot: (id) => LABELS.reduce((sum, l, i) => sum + (l.at === id ? heat.current[i] : 0), 0),
+    });
 
     LABELS.forEach((label, i) => {
-      const end = projectPoint(label.at, view);
+      const end = sensorOf(WORKSHOP, label.at, view);
       const link = linkRefs.current[i];
       const show = smootherstep((drawn - 1.2 - i * 0.14) / 0.6);
-      const y = h * (wide ? label.lift * 0.62 : 0.08 + label.lift * 0.62);
+      const y = Math.max(h * 0.09, end.y - (wide ? h * (0.1 + label.lift * 0.3) : 34 + i * 16));
       const width = link?.offsetWidth ?? 0;
       const x = clamp(end.x, 14, w - width - 14);
       if (link) {

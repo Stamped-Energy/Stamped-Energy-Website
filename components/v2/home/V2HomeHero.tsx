@@ -117,12 +117,12 @@ export function V2HomeHero() {
         ref={frameRef}
         className="relative min-h-[100svh] w-full origin-top overflow-hidden bg-secondary text-white will-change-transform"
       >
-        {/* Background industrial night-plant video (atmospheric only, never a customer plant) */}
+        {/* Background film cut from six licensed clips (atmospheric only, never a customer plant) */}
         <div ref={mediaRef} className="absolute inset-0 will-change-transform">
           <div className="v2-settle absolute inset-0">
           <Image
             src={hero.poster}
-            alt="Aerial night view of a large lit industrial manufacturing plant"
+            alt="Molten steel pouring in a steel works"
             fill
             priority
             className="object-cover object-center"
@@ -140,6 +140,7 @@ export function V2HomeHero() {
               aria-hidden="true"
               className="absolute inset-0 h-full w-full object-cover object-center"
             >
+              <source src={hero.videoSmall} type="video/webm" media="(max-width: 767px)" />
               <source src={hero.video} type="video/webm" />
             </video>
           ) : null}

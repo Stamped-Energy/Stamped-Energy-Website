@@ -8,8 +8,9 @@ export const v2HomeContent = {
       "Stamped finds what could run better in your plant, recommends improvements and tests them before the line changes.",
     primaryCta: { label: "Book a site survey", href: "/contact" },
     secondaryCta: { label: "See how it works", href: "/platform" },
-    poster: "/brand/v2/hero-plant-night-poster.jpg",
-    video: "/brand/v2/hero-plant-night.webm",
+    poster: "/brand/v2/hero-film-poster.jpg",
+    video: "/brand/v2/hero-film-1080.webm",
+    videoSmall: "/brand/v2/hero-film-540.webm",
   },
   thesis: {
     index: "THE GAP",
@@ -155,8 +156,19 @@ export const v2HomeContent = {
     press: {
       date: "2 December 2026",
       title: "IIT Roorkee duo is using AI to cut factory waste, power bills and production losses",
+      outlet: "India Today",
       href: "https://www.indiatoday.in/education-today/news/story/iit-roorkees-stamped-wants-to-help-factories-reduce-scrap-and-electricity-bills-using-ai-3052243-2026-12-02",
     },
+  },
+  /** Approved figures. The wording and the source line travel together. */
+  figures: {
+    source: "Seen across plants using Stamped.",
+    items: [
+      { value: "40%", label: "less scrap", note: "Drifting lots are caught while they can still be saved.", machine: "cmm" },
+      { value: "30%", label: "less downtime", note: "Wear is seen early and fixed at a planned stop.", machine: "forging-press" },
+      { value: "15%", label: "better process efficiency", note: "Each machine runs nearer its own best setting.", machine: "induction-heater" },
+      { value: "10%", label: "lower energy costs", note: "Less heat is held for parts that are still waiting.", machine: "bogie-furnace" },
+    ],
   },
   closing: {
     title: "Start with the line that costs you the most.",

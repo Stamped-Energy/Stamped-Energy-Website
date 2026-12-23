@@ -2,11 +2,13 @@
 
 import { useRef } from "react";
 
+import { usePlantSprites } from "@/components/v2/plant/usePlantSprites";
 import { usePlantCanvas } from "@/components/v2/plant/usePlantCanvas";
 import { RevealHeading } from "@/components/v2/shared/RevealHeading";
 import { v2HomeContent } from "@/lib/content";
 import { clamp, lerp, smootherstep } from "@/lib/motion/scroll-curve";
 import { useTrack } from "@/lib/motion/useTrack";
+import { drawMachine, FORGE, sizeOf, type Finish } from "@/lib/plant/anatomy";
 
 const { verification } = v2HomeContent;
 
@@ -17,6 +19,8 @@ const GATES = [
   { label: "Part spec", x: 0.62, at: 0.42, gap: 0.19 },
   { label: "Equipment load", x: 0.82, at: 0.54, gap: 0.09 },
 ] as const;
+
+const FINISHES: readonly Finish[] = ["dark", "hot"];
 
 const TOTAL = 30;
 const CHOSEN = 14;
@@ -40,10 +44,15 @@ const PROPOSALS = Array.from({ length: TOTAL }, (_, i) => {
   return { start: 0.5 + lane * 0.46, cross, stop, chosen };
 });
 
+/** How many proposals are still alive after each limit. */
+const LEFT = GATES.map((_, n) => PROPOSALS.filter((q) => q.stop > n).length);
+
 export function V2VerificationBand() {
   const trackRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
+
+  usePlantSprites(trackRef, FORGE, FINISHES);
 
   const progress = useTrack(trackRef, (p) => {
     if (!endRef.current) return;
@@ -55,8 +64,12 @@ export function V2VerificationBand() {
   usePlantCanvas(canvasRef, (ctx, w, h) => {
     const wide = w >= 640;
     // On phones the proposals fall from top to bottom instead of running across.
-    const L = wide ? w : h;
-    const S = wide ? h - 34 : w;
+    const press = sizeOf("forging-press");
+    const S = wide ? h - 58 : w;
+    // The change that passes ends at the press sensor, on the real machine.
+    const k = wide ? Math.min((S * 0.94) / press.h, (w * 0.3) / press.w) : 0;
+    const L = wide ? w - (press.w - 406) * k : h;
+    const endY = wide ? (S * 0.98 - (press.h - 15) * k) / S : 0.5;
     const at = (x: number, y: number): [number, number] => (wide ? [x * L, y * S] : [y * S, x * L]);
     const head = smootherstep(progress.current / 0.84) * 1.02;
 
@@ -65,7 +78,7 @@ export function V2VerificationBand() {
       const ys = [q.start, ...q.cross];
       if (q.chosen) {
         xs.push(1);
-        ys.push(0.5);
+        ys.push(endY);
       }
       const last = q.chosen ? 1 : GATES[q.stop].x;
       const to = Math.min(head, last);
@@ -98,8 +111,20 @@ export function V2VerificationBand() {
       }
     });
 
+    const arrived = smootherstep((head - 0.97) / 0.05);
+    if (wide) {
+      drawMachine(ctx, "home", "forging-press", {
+        finish: "dark",
+        cx: L + (press.w / 2 - 406) * k,
+        cy: S * 0.98 - (press.h * k) / 2,
+        scale: k,
+        alpha: lerp(0.55, 1, arrived),
+        hot: arrived,
+      });
+    }
+
     ctx.font = `500 ${wide ? 15 : 13}px ${getComputedStyle(canvasRef.current!).fontFamily}`;
-    GATES.forEach((g) => {
+    GATES.forEach((g, n) => {
       const reached = smootherstep((head - g.x + 0.16) / 0.16);
       ctx.strokeStyle = `rgba(255,255,255,${lerp(0.25, 0.9, reached)})`;
       ctx.lineWidth = 2;
@@ -113,16 +138,24 @@ export function V2VerificationBand() {
       }
       ctx.fillStyle = `rgba(255,255,255,${lerp(0.45, 0.95, reached)})`;
       ctx.textAlign = wide ? "center" : "left";
-      if (wide) ctx.fillText(g.label, g.x * L, h - 6);
-      else ctx.fillText(g.label, 0, g.x * L - 9);
+      const count = LEFT[n] === 1 ? "1 passes" : `${LEFT[n]} pass`;
+      if (wide) {
+        ctx.fillText(g.label, g.x * L, h - 28);
+        ctx.fillStyle = `rgba(255,255,255,${(0.68 * smootherstep((head - g.x) / 0.05)).toFixed(3)})`;
+        ctx.fillText(count, g.x * L, h - 6);
+      } else {
+        ctx.fillText(g.label, 0, g.x * L - 9);
+        ctx.textAlign = "right";
+        ctx.fillStyle = `rgba(255,255,255,${(0.68 * smootherstep((head - g.x) / 0.05)).toFixed(3)})`;
+        ctx.fillText(count, w, g.x * L - 9);
+      }
     });
 
-    const done = smootherstep((head - 0.97) / 0.05);
-    if (done > 0) {
-      const [px, py] = at(1, 0.5);
+    if (arrived > 0) {
+      const [px, py] = at(1, endY);
       ctx.fillStyle = "#F75440";
       ctx.beginPath();
-      ctx.arc(px - (wide ? 9 : 0), py - (wide ? 0 : 9), 9 * done, 0, Math.PI * 2);
+      ctx.arc(px, py - (wide ? 0 : 9), (wide ? 6 : 9) * arrived, 0, Math.PI * 2);
       ctx.fill();
     }
   });
@@ -139,12 +172,12 @@ export function V2VerificationBand() {
               ref={canvasRef}
               className="absolute inset-0 h-full w-full font-display"
               role="img"
-              aria-label="Thirty proposed changes meet four plant limits. One passes all of them."
+              aria-label="Example. Thirty proposed changes meet four plant limits, and the one that passes them all reaches the press."
             />
           </div>
           <div ref={endRef} style={{ opacity: 0 }} className="key-numbers mt-7 flex flex-col gap-1 md:flex-row md:items-baseline md:justify-between md:gap-10">
             <p className="font-display text-[1.35rem] font-medium tracking-[-0.022em] md:text-[1.8rem]">Your team approves what is left.</p>
-            <p className="max-w-[46ch] text-[0.98rem] leading-7 text-white/72">{verification.body}</p>
+            <p className="max-w-[46ch] text-[0.98rem] leading-7 text-white/72">{verification.body} <span className="text-white/60">Example drawing.</span></p>
           </div>
         </div>
       </div>

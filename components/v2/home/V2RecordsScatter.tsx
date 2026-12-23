@@ -4,12 +4,13 @@ import { useRef } from "react";
 
 import { RevealHeading } from "@/components/v2/shared/RevealHeading";
 import { usePlantCanvas } from "@/components/v2/plant/usePlantCanvas";
+import { usePlantSprites } from "@/components/v2/plant/usePlantSprites";
 import { lerp, smootherstep } from "@/lib/motion/scroll-curve";
 import { useTrack } from "@/lib/motion/useTrack";
-import { BUILD_ORDER, drawPlant, LIGHT_PLANT, projectPoint, STATIONS, type PlantGroup, type PlantView } from "@/lib/plant/engine";
+import { centreOf, drawAnatomyPlant, fitScale, FORGE, sensorOf, type AnatomyView, type Finish, type MachineId } from "@/lib/plant/anatomy";
 
 /**
- * Six loose shop-floor records straighten onto one clock, then run into a model of the plant and draw it.
+ * Six loose shop-floor records straighten onto one clock, then plug into the machines they came from and build the plant.
  * Every trace shares the same time axis (x 0 to 1000), so the drift around lot 3307 lines up once
  * the sheets are in order. Example data, matching the lot used in the Ask AI scene.
  */
@@ -120,8 +121,9 @@ function Trace({ strip, className }: { strip: RecordStrip; className: string }) 
   );
 }
 
-/** Which part of the plant each record feeds, in row order. */
-const FEEDS: readonly (keyof typeof STATIONS)[] = ["heater", "press", "power", "furnace", "quench", "inspect"];
+/** The machine whose sensor each record plugs into, in row order. */
+const FEEDS: readonly MachineId[] = ["induction-heater", "forging-press", "bogie-furnace", "dispatch", "quench-tank", "cmm"];
+const FINISHES: readonly Finish[] = ["ink", "hot"];
 
 /** Records in order by 0.32, shared moment by 0.46, rows step aside by 0.6, plant drawn by 0.94. */
 const step = (p: number, from: number, to: number) => smootherstep((p - from) / (to - from));
@@ -135,6 +137,8 @@ export function V2RecordsScatter() {
   const noteRefs = useRef<(HTMLParagraphElement | null)[]>([]);
   const stripRefs = useRef<(HTMLDivElement | null)[]>([]);
   const rows = useRef({ right: 0, rowH: 0 });
+
+  usePlantSprites(trackRef, FORGE, FINISHES);
 
   const progress = useTrack(trackRef, (p) => {
     const stage = stageRef.current;
@@ -195,22 +199,26 @@ export function V2RecordsScatter() {
     if (p < 0.5) return;
     const wide = window.innerWidth >= 768;
     const grown = step(p, 0.6, 1);
-    const view: PlantView = {
-      azimuth: lerp(0.86, 0.52, grown) + Math.sin(seconds * 0.22) * 0.025,
-      elevation: 0.5,
-      scale: wide ? Math.min((w * 0.66) / 29, h / 14.5) : Math.min(w / 28, (h * 0.58) / 14),
-      cx: wide ? w * 0.67 : w * 0.5,
-      cy: wide ? h * 0.56 : h * 0.72,
-      focus: [0, 1.2, -0.8],
-      flow: seconds * 0.35,
-      parts: step(p, 0.9, 0.97),
-      build: (g: PlantGroup) => {
-        if (g === "line2") return 0;
-        const i = BUILD_ORDER.indexOf(g);
-        return step(p, 0.62 + i * 0.016, 0.78 + i * 0.016);
-      },
+    const boxW = wide ? w * 0.7 : w * 1.12;
+    const boxH = wide ? h * 1.04 : h * 0.6;
+    const view: AnatomyView = {
+      scale: fitScale(FORGE, boxW, boxH) * lerp(1.16, 1, grown),
+      cx: wide ? w * 0.66 : w * 0.5,
+      cy: wide ? h * 0.6 : h * 0.76,
+      focus: centreOf(FORGE),
     };
-    drawPlant(ctx, view, LIGHT_PLANT);
+    drawAnatomyPlant(ctx, FORGE, view, {
+      finish: "ink",
+      floor: step(p, 0.56, 0.68),
+      flow: seconds * 0.012,
+      parts: step(p, 0.88, 0.96),
+      build: (_, i) => step(p, 0.63 + i * 0.022, 0.75 + i * 0.022),
+      // A machine lights up as its record arrives, then settles.
+      hot: (id) => {
+        const i = FEEDS.indexOf(id);
+        return i < 0 ? 0 : step(p, 0.72 + i * 0.012, 0.77 + i * 0.012) * (1 - step(p, 0.84 + i * 0.01, 0.93 + i * 0.01)) * 0.85;
+      },
+    });
 
     // Each record leaves its row and runs to the machine it describes.
     const { right, rowH } = rows.current;
@@ -218,7 +226,7 @@ export function V2RecordsScatter() {
     FEEDS.forEach((station, i) => {
       const reach = step(p, 0.54 + i * 0.012, 0.7 + i * 0.012);
       if (reach <= 0) return;
-      const end = projectPoint(STATIONS[station], view);
+      const end = sensorOf(FORGE, station, view);
       const start = wide ? { x: right + 8, y: rowH * (i + 0.5) } : { x: w * (0.12 + i * 0.152), y: rowH * 6 + 4 };
       const c1 = wide ? { x: lerp(start.x, end.x, 0.55), y: start.y } : { x: start.x, y: lerp(start.y, end.y, 0.6) };
       const c2 = { x: end.x, y: lerp(start.y, end.y, 0.35) };

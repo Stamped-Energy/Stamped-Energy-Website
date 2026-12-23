@@ -57,13 +57,17 @@ export function usePlantCanvas(
     observer.observe(canvas);
     const resize = new ResizeObserver(paint);
     resize.observe(canvas);
-    if (still) window.addEventListener("scroll", paint, { passive: true });
+    if (still) {
+      window.addEventListener("scroll", paint, { passive: true });
+      window.addEventListener("plant-sprite", paint);
+    }
 
     return () => {
       cancelAnimationFrame(frame);
       observer.disconnect();
       resize.disconnect();
       window.removeEventListener("scroll", paint);
+      window.removeEventListener("plant-sprite", paint);
     };
   }, [canvasRef]);
 }

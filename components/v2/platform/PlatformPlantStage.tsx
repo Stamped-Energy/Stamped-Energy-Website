@@ -7,60 +7,66 @@ import { usePlantCanvas } from "@/components/v2/plant/usePlantCanvas";
 import { RevealHeading } from "@/components/v2/shared/RevealHeading";
 import { clamp, lerp, sampleWindow, smootherstep } from "@/lib/motion/scroll-curve";
 import { useTrack } from "@/lib/motion/useTrack";
-import { BUILD_ORDER, drawPlant, LIGHT_PLANT, type PlantGroup, type PlantView, type Vec3 } from "@/lib/plant/engine";
+import { usePlantSprites } from "@/components/v2/plant/usePlantSprites";
+import { centreOf, drawAnatomyPlant, fitScale, PROCESS, sensorOf, type AnatomyView, type Finish, type MachineId } from "@/lib/plant/anatomy";
+import { drawTag } from "@/lib/plant/tag";
 
 type Stop = {
   id: string;
   name: string;
   line: string;
   example: string;
-  hot: readonly PlantGroup[];
-  focus: Vec3;
-  azimuth: number;
+  /** Machines the agent is reading, and what it sees at the first one. */
+  hot: readonly MachineId[];
+  reads: string;
+  focus: readonly [number, number, number];
   zoom: number;
 };
 
-/** The camera walks the line from the heater to the finished parts. */
+const FINISHES: readonly Finish[] = ["ink", "hot"];
+const MIDDLE = centreOf(PROCESS);
+
+/** The camera walks a heat and utilities plant, one agent at a time. */
 const STOPS: readonly Stop[] = [
   {
     id: "process",
     name: "Process",
     line: "Finds the setting each machine runs best at.",
-    example: "Heater H1 runs hot while the press waits. Drop it back during the stop.",
-    hot: ["heater"],
-    focus: [-6.6, 1, 0.6],
-    azimuth: 0.72,
-    zoom: 2.5,
+    example: "The boiler holds full fire while the kiln waits. Ease it back until the next batch is ready.",
+    hot: ["steam-boiler"],
+    reads: "Flue gas oxygen",
+    focus: [-40, -20, 60],
+    zoom: 2.3,
   },
   {
     id: "maintenance",
     name: "Maintenance",
     line: "Hears a machine wearing before it stops.",
-    example: "The press is taking longer to build force. Look at the seal this week.",
-    hot: ["press"],
-    focus: [-2.6, 2.4, 0.6],
-    azimuth: 0.36,
-    zoom: 2.4,
+    example: "The drive-end bearing on the cooling pump is getting louder. Look at it at Sunday's stop.",
+    hot: ["pump-skid"],
+    reads: "Bearing vibration",
+    focus: [70, 430, 50],
+    zoom: 2.5,
   },
   {
     id: "quality",
     name: "Quality",
     line: "Catches a batch while it can still be saved.",
-    example: "Lot 3307 is drifting towards the hardness limit. Hold it before quench.",
-    hot: ["furnace", "quench", "inspect"],
-    focus: [6, 1.4, 0.8],
-    azimuth: -0.28,
-    zoom: 2,
+    example: "The kiln shell is running cooler than your best runs. Correct it before this batch comes out soft.",
+    hot: ["rotary-kiln"],
+    reads: "Shell temperature",
+    focus: [610, 0, 90],
+    zoom: 1.9,
   },
   {
     id: "planning",
     name: "Planning",
     line: "Rebuilds the plan when the shift changes.",
-    example: "Run the light parts while the die is changed, and Friday's order still ships.",
-    hot: ["store", "dispatch"],
-    focus: [0, 1, -0.6],
-    azimuth: 0.1,
-    zoom: 0.68,
+    example: "Clean the heat exchanger between two grades, and Friday's order still ships.",
+    hot: ["heat-exchanger"],
+    reads: "Outlet temperature",
+    focus: [MIDDLE[0], MIDDLE[1], 40],
+    zoom: 0.98,
   },
 ];
 
@@ -82,6 +88,8 @@ export function PlatformPlantStage() {
   const heroRef = useRef<HTMLDivElement>(null);
   const shadeRef = useRef<HTMLDivElement>(null);
   const stopRefs = useRef<(HTMLDivElement | null)[]>([]);
+
+  usePlantSprites(trackRef, PROCESS, FINISHES);
 
   const progress = useTrack(
     trackRef,
@@ -111,37 +119,51 @@ export function PlatformPlantStage() {
     const walk = readWalk(progress.current);
     const a = Math.floor(walk);
     const k = walk - a;
-    const open: Stop = { ...STOPS[3], focus: [0, 1, -0.8], azimuth: 0.56, zoom: 1.06, hot: [] };
+    const open: Stop = { ...STOPS[3], focus: [MIDDLE[0], MIDDLE[1], 0], zoom: 1.2, hot: [] };
     const from = a === 0 ? open : STOPS[a - 1];
     const to = a >= STOPS.length ? from : STOPS[a];
     const mix = (u: number, v: number) => lerp(u, v, k);
     // The camera lifts a little between machines, the way a person steps back to look along the line.
     const lift = a === 0 ? 0 : Math.sin(k * Math.PI) * 0.22;
-    const base = wide ? Math.min(w / 32, h / 15) : Math.min(w / 25, h / 24);
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const drawn = still ? 9 : seconds;
-    const reach = (z: number) => (wide ? z : Math.max(0.86, z * 0.9));
-    const zoom = mix(reach(from.zoom), reach(to.zoom)) * (1 - lift);
-    const view: PlantView = {
-      azimuth: mix(from.azimuth, to.azimuth) + Math.sin(seconds * 0.2) * 0.02,
-      elevation: 0.48,
-      scale: base * zoom,
-      cx: wide ? lerp(w * 0.5, w * 0.69, clamp(walk)) : w * 0.5,
-      cy: wide ? lerp(h * 0.67, h * 0.54, clamp(walk)) : lerp(h * 0.68, h * 0.42, clamp(walk)),
-      focus: [mix(from.focus[0], to.focus[0]), mix(from.focus[1], to.focus[1]), mix(from.focus[2], to.focus[2])],
-      flow: seconds * 0.4,
-      parts: smootherstep(drawn - 1.8),
-      build: (g) => (g === "line2" || g === "frame" ? 0 : smootherstep((drawn - 0.15 - BUILD_ORDER.indexOf(g) * 0.11) / 1.3)),
-      hot: (g) => (from.hot.includes(g) ? 1 - k : 0) + (to.hot.includes(g) ? k : 0),
-      strength: (g) => (from.hot.includes(g) || to.hot.includes(g) ? 1 : lerp(1, 0.42, clamp(walk))),
+    const away = clamp(walk);
+    const base = wide ? fitScale(PROCESS, w * 0.66, h * 0.86) : fitScale(PROCESS, w * 1.25, h * 0.6);
+    const reach = (z: number) => (wide ? z : Math.max(0.86, z * 0.72));
+    const view: AnatomyView = {
+      scale: base * mix(reach(from.zoom), reach(to.zoom)) * (1 - lift),
+      cx: wide ? lerp(w * 0.6, w * 0.68, away) : w * 0.5,
+      cy: wide ? lerp(h * 0.75, h * 0.55, away) : lerp(h * 0.72, h * 0.4, away),
+      focus: [mix(from.focus[0], to.focus[0]) + Math.sin(seconds * 0.22) * 6, mix(from.focus[1], to.focus[1]), mix(from.focus[2], to.focus[2])],
     };
-    drawPlant(ctx, view, LIGHT_PLANT);
+    const lit = (id: MachineId) => (from.hot.includes(id) ? 1 - k : 0) + (to.hot.includes(id) ? k : 0);
+    drawAnatomyPlant(ctx, PROCESS, view, {
+      finish: "ink",
+      floor: smootherstep(drawn / 0.9),
+      flow: seconds * 0.014,
+      parts: smootherstep(drawn - 1.8),
+      build: (_, i) => smootherstep((drawn - 0.25 - i * 0.16) / 1.2),
+      hot: (id) => lit(id) * 0.8,
+      strength: (id) => (lit(id) > 0 ? 1 : lerp(1, 0.42, away)),
+    });
+    const font = getComputedStyle(canvasRef.current!).fontFamily;
+    STOPS.forEach((stop, i) => {
+      const show = sampleWindow(walk, [i + 0.7, i + 1, i + 1.04, i === STOPS.length - 1 ? 9 : i + 1.3]);
+      drawTag(ctx, sensorOf(PROCESS, stop.hot[0], view), stop.reads, {
+        font,
+        size: wide ? 15 : 12,
+        stem: wide ? 52 : 28,
+        show,
+        tone: "white",
+        trace: { seed: i + 5, t: seconds },
+      });
+    });
   });
 
   return (
     <section ref={trackRef} data-nav-theme="light" className="relative min-h-[480svh] bg-white md:min-h-[540svh]">
       <div className="sticky top-0 h-[100svh] min-h-[640px] overflow-hidden">
-        <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" role="img" aria-label="Line drawing of a forge line, from raw stock to finished parts" />
+        <canvas ref={canvasRef} className="absolute inset-0 h-full w-full font-display" role="img" aria-label="A detailed model of a boiler, a rotary kiln, a cooling tower, a pump, a heat exchanger and a control cabinet on one floor" />
         <div className="relative mx-auto h-full max-w-[1400px] px-5 sm:px-6 lg:px-10">
           <div
             ref={shadeRef}
