@@ -100,7 +100,7 @@ export function V2VerificationBand() {
               <div className="relative flex items-center gap-4">
                 <div
                   ref={arcRef}
-                  className="pointer-events-none relative aspect-square w-[112px] shrink-0 select-none opacity-92 will-change-transform sm:w-[140px]"
+                  className="pointer-events-none relative hidden aspect-square w-[140px] shrink-0 select-none opacity-92 will-change-transform sm:block"
                   aria-hidden
                 >
                   <Image
@@ -117,7 +117,7 @@ export function V2VerificationBand() {
                   </p>
                   <p
                     className={cn(
-                      "mt-1 font-display text-[1.15rem] font-medium transition-colors duration-200",
+                      "mt-1 whitespace-nowrap font-display text-[1.05rem] font-medium transition-colors duration-200 sm:text-[1.15rem]",
                       allPassed ? "text-emerald-300" : insideWindow ? "text-white" : "text-primary",
                     )}
                   >

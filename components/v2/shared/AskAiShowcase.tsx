@@ -290,13 +290,19 @@ export function AskAiShowcase({
                       Matching SCADA, lab and handover records
                     </p>
                   </div>
+                ) : isTyping ? (
+                  <div className="space-y-4 pt-2" aria-hidden>
+                    <div className="h-5 w-4/5 rounded-full bg-black/[0.05]" />
+                    <div className="h-3.5 w-3/5 rounded-full bg-black/[0.04]" />
+                    <div className="h-28 rounded-2xl bg-black/[0.03]" />
+                  </div>
                 ) : (
                   <div
+                    key={scenario.id}
                     style={{
-                      opacity: Math.max(isTyping ? 0.16 : 0, revealFactor),
+                      opacity: revealFactor,
                       transform: prefersReducedMotion ? undefined : `translate3d(0, ${((1 - revealFactor) * 10).toFixed(1)}px, 0)`,
                     }}
-                    className="transition-opacity duration-200"
                   >
                     <p className="font-display text-[1.18rem] font-medium leading-snug tracking-[-0.02em] text-on-surface sm:text-[1.35rem]">
                       {scenario.lead}
