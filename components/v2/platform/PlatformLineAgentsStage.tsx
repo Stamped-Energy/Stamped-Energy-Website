@@ -501,7 +501,7 @@ export function PlatformLineAgentsStage() {
             ref={overviewCopyRef}
             className="absolute inset-x-0 top-[96px] z-20 mx-auto flex max-w-[1400px] items-end justify-between gap-10 px-10 transition-none"
           >
-            <div className="max-w-xl">
+            <div className="max-w-2xl">
               <h2 className="font-display text-[clamp(2rem,3.4vw,3.15rem)] font-medium leading-[1.04] tracking-[-0.03em] text-[#0B0E11]">
                 One plant line. Four live agents.
               </h2>
@@ -747,18 +747,18 @@ export function PlatformLineAgentsStage() {
                     {unit.agent}
                   </h3>
                 </div>
-                <span className="rounded-full bg-[#F4F4F1] px-2 py-0.5 font-mono text-[0.58rem] font-medium uppercase tracking-[0.1em] text-[#0B0E11]/56">
+                <span className="rounded-full bg-[#F6F6F7] px-2 py-0.5 font-display text-[0.8rem] font-medium text-[#0B0E11]/68">
                   Illustrative
                 </span>
               </div>
 
-              <div className="mt-1.5 flex items-center justify-between gap-2 font-mono text-[0.63rem] uppercase tracking-[0.1em] text-[#0B0E11]/48">
+              <div className="mt-1.5 flex items-center justify-between gap-2 font-display text-[0.8rem] font-medium text-[#0B0E11]/68">
                 <span className="truncate">{unit.code} · {unit.machine}</span>
                 <span className="shrink-0">{unit.zoneCode}</span>
               </div>
 
-              <div className="mt-4 rounded-xl bg-[#F6F6F3] p-3">
-                <p className="flex items-center gap-1.5 font-mono text-[0.64rem] font-semibold uppercase tracking-[0.06em] text-[#F75440]">
+              <div className="mt-4 rounded-xl bg-[#F6F6F7] p-3">
+                <p className="flex items-center gap-1.5 font-display text-[0.8rem] font-medium text-[#F75440]">
                   <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M8 2.2L14.2 13H1.8L8 2.2Z" /><path d="M8 6.4v3" /><circle cx="8" cy="11.2" r="0.6" fill="currentColor" stroke="none" /></svg>
                   {unit.alertTitle}
                 </p>
@@ -790,7 +790,7 @@ export function PlatformLineAgentsStage() {
               className="absolute bottom-[106px] left-10 z-30 grid max-w-[590px] grid-cols-2 gap-8 xl:left-14"
             >
               <div>
-                <p className="font-mono text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-[#0B0E11]/45">
+                <p className="font-display text-[0.8rem] font-medium text-[#0B0E11]/68">
                   Context
                 </p>
                 <p className="mt-2 text-[0.86rem] leading-[1.52] text-[#0B0E11]/74">
@@ -798,13 +798,13 @@ export function PlatformLineAgentsStage() {
                 </p>
               </div>
               <div>
-                <p className="font-mono text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-[#F75440]">
+                <p className="font-display text-[0.8rem] font-medium text-[#F75440]">
                   What it does
                 </p>
                 <p className="mt-2 text-[0.86rem] leading-[1.52] text-[#0B0E11]/86">
                   {unit.solution}
                 </p>
-                <div className="mt-3.5 inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-[#0B0E11]/[0.06] bg-[#F4F4F1] px-3.5 py-1.5 text-[0.76rem] font-medium text-[#0B0E11]">
+                <div className="mt-3.5 inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-[#0B0E11]/[0.06] bg-[#F6F6F7] px-3.5 py-1.5 text-[0.76rem] font-medium text-[#0B0E11]">
                   <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#F75440]" aria-hidden />
                   <span>{unit.outcome}</span>
                 </div>
@@ -835,7 +835,7 @@ export function PlatformLineAgentsStage() {
                 aria-current={activeBeat === -1 ? "step" : undefined}
                 className={cn(
                   "rounded-full px-4 py-1.5 text-[0.8rem] font-medium transition-colors",
-                  activeBeat === -1 ? "bg-[#0B0E11] text-white" : "text-[#0B0E11]/56",
+                  activeBeat === -1 ? "bg-[#0B0E11] text-white" : "text-[#0B0E11]/68",
                 )}
               >
                 Overview
@@ -848,7 +848,7 @@ export function PlatformLineAgentsStage() {
                     aria-current={isActive ? "step" : undefined}
                     className={cn(
                       "inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-[0.8rem] font-medium transition-colors",
-                      isActive ? "bg-[#0B0E11] text-white" : "text-[#0B0E11]/56",
+                      isActive ? "bg-[#0B0E11] text-white" : "text-[#0B0E11]/68",
                     )}
                   >
                     <span
@@ -898,7 +898,7 @@ export function PlatformLineAgentsStage() {
                       : "border-[#0B0E11]/12 bg-white text-[#0B0E11]/72",
                   )}
                 >
-                  <span className={cn("font-mono text-[0.6rem]", isActive ? "text-[#F75440]" : "text-[#0B0E11]/45")}>
+                  <span className={cn("font-mono text-[0.6rem]", isActive ? "text-[#F75440]" : "text-[#0B0E11]/68")}>
                     {unit.code}
                   </span>
                   <span>{unit.shortLabel}</span>
@@ -945,13 +945,13 @@ export function PlatformLineAgentsStage() {
                   {activeMobileUnit.agent}
                 </h3>
               </div>
-              <span className="font-mono text-[0.6rem] uppercase tracking-[0.1em] text-[#0B0E11]/48">
+              <span className="font-display text-[0.8rem] font-medium text-[#0B0E11]/68">
                 {activeMobileUnit.machine}
               </span>
             </div>
 
-            <div className="mt-3.5 rounded-xl bg-[#F6F6F3] p-3">
-              <p className="font-mono text-[0.62rem] font-semibold uppercase tracking-[0.06em] text-[#F75440]">
+            <div className="mt-3.5 rounded-xl bg-[#F6F6F7] p-3">
+              <p className="font-display text-[0.8rem] font-medium text-[#F75440]">
                 {activeMobileUnit.alertTitle}
               </p>
               <p className="mt-1.5 text-[0.84rem] font-medium leading-[1.4] text-[#0B0E11]">
@@ -969,7 +969,7 @@ export function PlatformLineAgentsStage() {
             <p className="mt-4 text-[0.88rem] leading-6 text-[#0B0E11]/78">
               {activeMobileUnit.solution}
             </p>
-            <div className="mt-3 inline-flex items-center gap-2 rounded-full bg-[#F4F4F1] px-3 py-1.5 text-[0.75rem] font-medium text-[#0B0E11]">
+            <div className="mt-3 inline-flex items-center gap-2 rounded-full bg-[#F6F6F7] px-3 py-1.5 text-[0.75rem] font-medium text-[#0B0E11]">
               <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#F75440]" aria-hidden />
               <span>{activeMobileUnit.outcome}</span>
             </div>

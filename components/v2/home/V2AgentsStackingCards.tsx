@@ -62,9 +62,9 @@ function ProcessDrawing({ p }: { p: number }) {
       <circle cx={44 + (0.2 + s * 0.78) * 472} cy={148 + Math.sin((0.2 + s * 0.78) * 18.4) * 9 * (1 - s * 0.6)} r="5.5" fill="#F75440" />
       <circle cx={44 + (0.2 + s * 0.78) * 472} cy={148 + Math.sin((0.2 + s * 0.78) * 18.4) * 9 * (1 - s * 0.6)} r="12" fill="none" stroke="#F75440" strokeOpacity="0.35" strokeWidth="1.5" />
       {/* Technical labels */}
-      <text x="44" y="42" fill="#0B0E11" fillOpacity="0.52" fontSize="11" fontFamily="var(--font-data), monospace" letterSpacing="0.2">Zone temp profile (example)</text>
-      <text x="44" y="268" fill="#0B0E11" fillOpacity="0.52" fontSize="11" fontFamily="var(--font-data), monospace">Start</text>
-      <text x="442" y="268" fill="#F75440" fontSize="11" fontFamily="var(--font-data), monospace" fontWeight="600">Settled band</text>
+      <text x="44" y="42" fill="#0B0E11" fillOpacity="0.52" fontSize="12.5" fontFamily="var(--font-display), sans-serif">Zone temp profile (example)</text>
+      <text x="44" y="268" fill="#0B0E11" fillOpacity="0.52" fontSize="12.5" fontFamily="var(--font-display), sans-serif">Start</text>
+      <text x="442" y="268" fill="#F75440" fontSize="12.5" fontFamily="var(--font-display), sans-serif" fontWeight="600">Settled band</text>
     </svg>
   );
 }
@@ -94,7 +94,7 @@ function QualityDrawing({ p }: { p: number }) {
       ))}
       {/* Upper spec limit line */}
       <line x1="186" y1="74" x2="334" y2="74" stroke="#F75440" strokeWidth="1.5" strokeDasharray="4 4" />
-      <text x="342" y="78" fill="#F75440" fontSize="11" fontFamily="var(--font-data), monospace" fontWeight="600">UPPER LIMIT</text>
+      <text x="342" y="78" fill="#F75440" fontSize="12.5" fontFamily="var(--font-display), sans-serif" fontWeight="600">Upper limit</text>
       {/* Live caliper / inspection jaw reacting to drift */}
       <g transform={`translate(0, ${(gaugeY - 104).toFixed(1)})`}>
         <line x1="259" y1="62" x2="259" y2="106" stroke={isNearLimit ? "#F75440" : "#FFFFFF"} strokeWidth="2" />
@@ -106,19 +106,19 @@ function QualityDrawing({ p }: { p: number }) {
           y="53"
           textAnchor="middle"
           fill={isNearLimit ? "#FFFFFF" : "#0B0E11"}
-          fontSize="9.5"
-          fontFamily="monospace"
+          fontSize="12.5"
+          fontFamily="var(--font-display), sans-serif"
           fontWeight="600"
         >
-          {isNearLimit ? "DRIFT CAUGHT" : "IN SPEC"}
+          {isNearLimit ? "Drift caught" : "In spec"}
         </text>
       </g>
       {/* Lower dimension bracket */}
       <line x1="96" y1="236" x2="444" y2="236" stroke="#FFFFFF" strokeOpacity="0.35" strokeWidth="1" />
       <line x1="96" y1="228" x2="96" y2="244" stroke="#FFFFFF" strokeOpacity="0.35" strokeWidth="1" />
       <line x1="444" y1="228" x2="444" y2="244" stroke="#FFFFFF" strokeOpacity="0.35" strokeWidth="1" />
-      <text x="270" y="254" textAnchor="middle" fill="#FFFFFF" fillOpacity="0.62" fontSize="11" fontFamily="var(--font-data), monospace" letterSpacing="1">
-        CRITICAL OUTER DIAMETER (ILLUSTRATIVE)
+      <text x="270" y="254" textAnchor="middle" fill="#FFFFFF" fillOpacity="0.62" fontSize="12.5" fontFamily="var(--font-display), sans-serif">
+        Critical outer diameter (example)
       </text>
     </svg>
   );
@@ -136,13 +136,13 @@ function PlanningDrawing({ p }: { p: number }) {
     { lane: 3, label: "LINE 4", x0: 224, x1: 186, w: 178 },
   ];
   const laneY = [84, 134, 184, 234];
-  const laneNames = ["FURNACE", "PRESS A", "QUENCH", "MACHINING"];
+  const laneNames = ["Furnace", "Press A", "Quench", "Machining"];
 
   return (
     <svg viewBox="0 0 560 300" className="h-full w-full" role="img" aria-label="Production schedule re-sequencing jobs across four lines">
       <rect x="20" y="20" width="520" height="260" rx="16" fill="none" stroke="#FFFFFF" strokeOpacity="0.28" />
-      <text x="44" y="46" fill="#FFFFFF" fillOpacity="0.88" fontSize="11" fontFamily="var(--font-data), monospace" letterSpacing="0.2">
-        {s > 0.55 ? "SCHEDULE RE-SEQUENCED (ILLUSTRATIVE)" : "CHANGEOVER CONFLICT (ILLUSTRATIVE)"}
+      <text x="44" y="46" fill="#FFFFFF" fillOpacity="0.88" fontSize="12.5" fontFamily="var(--font-display), sans-serif">
+        {s > 0.55 ? "Schedule re-sequenced (example)" : "Changeover conflict (example)"}
       </text>
       {/* Vertical shift ticks */}
       {[112, 198, 284, 370, 456].map((x) => (
@@ -151,7 +151,7 @@ function PlanningDrawing({ p }: { p: number }) {
       {/* Horizontal machine rails */}
       {laneY.map((y, idx) => (
         <g key={idx}>
-          <text x="44" y={y + 16} fill="#FFFFFF" fillOpacity="0.84" fontSize="11" fontFamily="var(--font-data), monospace">
+          <text x="44" y={y + 16} fill="#FFFFFF" fillOpacity="0.84" fontSize="12.5" fontFamily="var(--font-display), sans-serif">
             {laneNames[idx]}
           </text>
           <line x1="112" y1={y + 12} x2="508" y2={y + 12} stroke="#FFFFFF" strokeOpacity="0.24" strokeWidth="1" />
@@ -210,8 +210,8 @@ function MaintenanceDrawing({ p }: { p: number }) {
   return (
     <svg viewBox="0 0 560 300" className="h-full w-full" role="img" aria-label="Radial ball bearing cross-section with early vibration peak trace">
       <rect x="20" y="20" width="520" height="260" rx="16" fill="none" stroke="#0B0E11" strokeOpacity="0.12" />
-      <text x="44" y="46" fill="#0B0E11" fillOpacity="0.54" fontSize="11" fontFamily="var(--font-data), monospace" letterSpacing="0.2">
-        BEARING & VIBRATION SIGNATURE (ILLUSTRATIVE)
+      <text x="44" y="46" fill="#0B0E11" fillOpacity="0.54" fontSize="12.5" fontFamily="var(--font-display), sans-serif">
+        Bearing & vibration signature (example)
       </text>
       {/* Technical radial ball bearing drawing */}
       <g>
@@ -238,16 +238,16 @@ function MaintenanceDrawing({ p }: { p: number }) {
       <line x1="242" y1="74" x2="242" y2="236" stroke="#0B0E11" strokeOpacity="0.1" />
       {/* Vibration threshold + oscilloscope trace */}
       <line x1="262" y1="112" x2="508" y2="112" stroke="#F75440" strokeDasharray="4 4" strokeWidth="1.2" />
-      <text x="508" y="104" textAnchor="end" fill="#F75440" fontSize="9" fontFamily="monospace" fontWeight="600">
-        WATCH BAND
+      <text x="508" y="104" textAnchor="end" fill="#F75440" fontSize="12.5" fontFamily="var(--font-display), sans-serif" fontWeight="600">
+        Watch band
       </text>
       <line x1="262" y1="152" x2="508" y2="152" stroke="#0B0E11" strokeOpacity="0.16" />
       <path d={vibPts} fill="none" stroke="#0B0E11" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
       {s > 0.35 ? (
         <circle cx={406} cy={152 - 38 * (0.4 + 0.6 * s)} r="5.5" fill="#F75440" />
       ) : null}
-      <text x="262" y="246" fill="#0B0E11" fillOpacity="0.54" fontSize="11" fontFamily="var(--font-data), monospace">
-        {s > 0.45 ? "EARLY WEAR SIGNATURE FLAGGED" : "BASELINE LOAD TRACE"}
+      <text x="262" y="246" fill="#0B0E11" fillOpacity="0.54" fontSize="12.5" fontFamily="var(--font-display), sans-serif">
+        {s > 0.45 ? "Early wear signature flagged" : "Baseline load trace"}
       </text>
     </svg>
   );
@@ -358,7 +358,7 @@ export function V2AgentsStackingCards() {
     <section id="agents" data-nav-theme="light" className="scroll-mt-20 bg-white pb-20 pt-24 md:pb-24 md:pt-28 lg:pb-28 lg:pt-32">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-          <RevealHeading className="max-w-[14ch] font-display text-[clamp(2.2rem,4.6vw,4.1rem)] font-medium leading-[1.01] tracking-[-0.038em] text-on-surface">
+          <RevealHeading className="max-w-[18ch] text-balance font-display text-[clamp(2.2rem,4.6vw,4.1rem)] font-medium leading-[1.01] tracking-[-0.038em] text-on-surface">
             Specialised agents across the whole plant.
           </RevealHeading>
           <Link

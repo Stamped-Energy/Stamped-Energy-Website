@@ -3,6 +3,7 @@ import Link from "next/link";
 import { RevealHeading } from "@/components/v2/shared/RevealHeading";
 import { BeforeYouBook } from "@/components/engagement/BeforeYouBook";
 import { SolutionExampleCards } from "@/components/solutions/SolutionExampleCards";
+import { V2ClosingBand } from "@/components/v2/home/V2ClosingBand";
 import { EditorialPageHero } from "@/components/v2/pages/EditorialPageHero";
 import { SolutionsAgentsOrbitStage } from "@/components/v2/solutions/SolutionsAgentsOrbitStage";
 import { ScrollDriftCard, ScrollRuleDraw } from "@/components/v2/shared/ScrollMotion";
@@ -45,7 +46,7 @@ export function SolutionsHub() {
                       <span className="font-mono text-[0.68rem] font-semibold tracking-[0.14em] text-primary">
                         {number}
                       </span>
-                      <span className="font-mono text-[0.64rem] font-semibold uppercase tracking-[0.16em] text-on-surface-variant">
+                      <span className="font-display text-[0.8rem] font-medium text-on-surface-variant">
                         {area.title}
                       </span>
                     </div>
@@ -99,6 +100,7 @@ export function SolutionsHub() {
       </section>
 
       <BeforeYouBook />
+      <V2ClosingBand />
     </>
   );
 }

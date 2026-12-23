@@ -22,7 +22,7 @@ export function V2ClosingBand() {
       if (!isReady || prefersReducedMotion || !wrapRef.current) return;
       gsap.fromTo(
         panelRef.current,
-        { clipPath: "inset(9% 7% 0% 7% round 36px)" },
+        { clipPath: "inset(7% 1.4% 0% 1.4% round 36px)" },
         {
           clipPath: "inset(0% 0% 0% 0% round 0px)",
           ease: "none",
@@ -54,7 +54,7 @@ export function V2ClosingBand() {
         </div>
 
         <div className="relative mx-auto flex min-h-[84svh] max-w-[1400px] flex-col justify-between gap-16 px-5 pb-14 pt-28 sm:px-6 md:pb-20 md:pt-36 lg:px-10">
-          <RevealHeading className="max-w-[13ch] font-display text-[clamp(2.9rem,8vw,7.25rem)] font-medium leading-[0.97] tracking-[-0.045em]">
+          <RevealHeading className="max-w-[18ch] text-balance font-display text-[clamp(2.9rem,8vw,7.25rem)] font-medium leading-[0.97] tracking-[-0.045em]">
             {closing.title}
           </RevealHeading>
           <div className="flex flex-col items-start gap-8 md:flex-row md:items-end md:gap-14">

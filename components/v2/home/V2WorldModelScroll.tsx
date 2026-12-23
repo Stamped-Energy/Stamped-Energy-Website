@@ -185,12 +185,12 @@ export function V2WorldModelScroll() {
       ref={trackRef}
       id="world-model"
       data-nav-theme="dark"
-      className="relative min-h-[340svh] scroll-mt-20 bg-secondary text-white md:min-h-[400svh]"
+      className="relative min-h-[300svh] scroll-mt-20 bg-secondary text-white md:min-h-[340svh]"
     >
       <div className="sticky top-0 flex h-[100svh] min-h-[640px] flex-col overflow-hidden pb-8 pt-20 md:pb-12 md:pt-28">
         <div className="mx-auto grid w-full max-w-[1400px] flex-1 grid-rows-[auto_minmax(0,1fr)] gap-6 px-5 sm:px-6 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] lg:grid-rows-1 lg:gap-16 lg:px-10">
           <div className="flex flex-col lg:justify-between">
-            <RevealHeading className="max-w-[12ch] font-display text-[clamp(2.2rem,4.6vw,4.1rem)] font-medium leading-[1.01] tracking-[-0.038em]">
+            <RevealHeading className="max-w-[16ch] text-balance font-display text-[clamp(2.2rem,4.3vw,3.9rem)] font-medium leading-[1.01] tracking-[-0.038em]">
               One world model of your plant.
             </RevealHeading>
 
@@ -270,8 +270,8 @@ export function V2WorldModelScroll() {
                 Upper limit
               </span>
               <span
-                className={cn(label, "left-0 text-white")}
-                style={{ top: pct(base(0.12) + 105, H), opacity: "calc(1 - var(--modelled, 0) * 1.6)" }}
+                className={cn(label, "text-white")}
+                style={{ left: "16%", top: pct(base(0.16) + 150, H), opacity: "calc(1 - var(--modelled, 0) * 1.6)" }}
               >
                 Past runs
               </span>

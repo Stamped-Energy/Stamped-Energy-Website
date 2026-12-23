@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 
 /** Live-animated isometric plant-connection schematic paired with the three engagement steps. */
 export function ContactConnectionSchematic() {
-  const PHASE_LABELS = ["Site survey", "8-week pilot", "Rollout"] as const;
+  const PHASE_LABELS = ["Site survey", "Paid pilot", "Rollout"] as const;
 
   const containerRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef<SVGLineElement>(null);
@@ -68,7 +68,7 @@ export function ContactConnectionSchematic() {
                   className="block h-full w-full object-contain"
                 />
               </div>
-              <span className="mt-2 font-mono text-[0.58rem] font-semibold uppercase tracking-[0.12em] text-[#0B0E11]/62">
+              <span className="mt-2 font-display text-[0.8rem] font-medium text-[#0B0E11]/62">
                 Plant records
               </span>
             </div>
@@ -100,7 +100,7 @@ export function ContactConnectionSchematic() {
                   className="block h-full w-full object-contain"
                 />
               </div>
-              <span className="mt-2 font-mono text-[0.58rem] font-semibold uppercase tracking-[0.12em] text-[#0B0E11]/62">
+              <span className="mt-2 font-display text-[0.8rem] font-medium text-[#0B0E11]/62">
                 One pilot line
               </span>
             </div>
@@ -124,13 +124,13 @@ export function ContactConnectionSchematic() {
                 strokeLinecap="round"
               />
             </svg>
-            <div className="mt-3 flex items-center justify-between gap-2 font-mono text-[0.54rem] uppercase tracking-[0.09em] sm:text-[0.6rem] sm:tracking-[0.12em]">
+            <div className="mt-3 flex items-center justify-between gap-2 font-display text-[0.8rem] font-medium">
               {ENGAGEMENT_STEPS.map((step, idx) => (
                 <span
                   key={step.id + "-lbl"}
                   className={cn(
                     "transition-colors duration-300",
-                    idx <= activeStep ? "font-semibold text-[#F75440]" : "text-[#0B0E11]/42",
+                    idx <= activeStep ? "font-semibold text-[#F75440]" : "text-[#0B0E11]/68",
                   )}
                 >
                   0{idx + 1} {PHASE_LABELS[idx] ?? step.label}
@@ -156,7 +156,7 @@ export function ContactConnectionSchematic() {
                 >
                   0{idx + 1}
                 </span>
-                <span className="font-mono text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-on-surface-variant">
+                <span className="font-display text-[0.8rem] font-medium text-on-surface-variant">
                   {step.label}
                 </span>
               </div>

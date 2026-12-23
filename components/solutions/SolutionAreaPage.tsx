@@ -141,7 +141,7 @@ export function SolutionAreaPage({ area }: { area: SolutionArea }) {
           </ul>
 
           <div className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-outline-variant pt-8">
-            <span className="font-mono text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-on-surface-variant">
+            <span className="font-display text-[0.8rem] font-medium text-on-surface-variant">
               Also across the plant
             </span>
             <ul className="flex flex-wrap gap-2.5">

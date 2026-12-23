@@ -170,7 +170,7 @@ export function IndustriesScrollShowcase() {
                     }}
                     className="col-start-1 row-start-1 flex flex-col justify-start"
                   >
-                    <div className="flex items-center gap-3 font-mono text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-primary">
+                    <div className="flex items-center gap-3 font-display text-[0.8rem] font-medium text-primary">
                       <span>0{idx + 1} / 0{count}</span>
                       <span className="h-px w-8 bg-primary/50" aria-hidden />
                       <span className="text-white/55">{row.footerNote}</span>
@@ -182,7 +182,7 @@ export function IndustriesScrollShowcase() {
                       {row.equipment.map((tag) => (
                         <span
                           key={tag}
-                          className="rounded-full border border-white/[0.16] bg-white/[0.06] px-3 py-1 font-mono text-[0.58rem] uppercase tracking-[0.11em] text-white/80"
+                          className="rounded-full border border-white/[0.16] bg-white/[0.06] px-3 py-1 font-display text-[0.8rem] font-medium text-white/80"
                         >
                           {tag}
                         </span>
@@ -243,7 +243,7 @@ export function IndustriesScrollShowcase() {
               ))}
 
               {/* Subtle architectural corner index ticks */}
-              <div className="pointer-events-none absolute left-5 top-5 flex items-center gap-2 rounded-full bg-secondary/72 px-3 py-1 font-mono text-[0.6rem] uppercase tracking-[0.12em] text-white/86 backdrop-blur-md">
+              <div className="pointer-events-none absolute left-5 top-5 flex items-center gap-2 rounded-full bg-secondary/72 px-3 py-1 font-display text-[0.8rem] font-medium text-white/86 backdrop-blur-md">
                 <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden />
                 {rows[activeIdx]?.name}
               </div>
@@ -270,7 +270,7 @@ export function IndustriesScrollShowcase() {
                     <Image src={row.imageSrc} alt={row.imageAlt} fill sizes="100vw" className="object-cover" />
                   </div>
                   <div className="p-6">
-                    <p className="font-mono text-[0.6rem] font-semibold uppercase tracking-[0.14em] text-primary">
+                    <p className="font-display text-[0.8rem] font-medium text-primary">
                       0{idx + 1} · {row.footerNote}
                     </p>
                     <h3 className="mt-2 font-display text-[1.4rem] font-medium text-white">{row.name}</h3>

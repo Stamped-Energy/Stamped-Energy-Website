@@ -37,13 +37,13 @@ export function SolutionExampleCards({
             <div className="flex flex-wrap items-center gap-2.5">
               <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden />
               {label ? (
-                <span className="font-mono text-[0.58rem] font-semibold uppercase tracking-[0.14em] text-primary">
+                <span className="font-display text-[0.8rem] font-medium text-primary">
                   {label}
                 </span>
               ) : null}
               <span
                 className={cn(
-                  "font-mono text-[0.6rem] uppercase tracking-[0.12em]",
+                  "font-display text-[0.8rem] font-medium",
                   dark ? "text-white/55" : "text-on-surface-variant",
                 )}
               >

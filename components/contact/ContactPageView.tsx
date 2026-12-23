@@ -13,8 +13,7 @@ export function ContactPageView() {
         index="Contact"
         title="See Stamped on your own plant data."
         description="Book a site survey to walk one line with our team, agree on a baseline and see where scrap, downtime or energy can be recovered."
-        imageSrc="/images/stock/hot-metal-worker.jpg"
-        imageAlt="Foundry floor workers pouring molten metal"
+        navTheme="light"
         cta={{ label: "Fill the survey form", href: "#survey" }}
         secondaryCta={{ label: siteConfig.contactEmail, href: `mailto:${siteConfig.contactEmail}` }}
       />
@@ -35,7 +34,7 @@ export function ContactPageView() {
 
             <div className="mt-10 flex items-center justify-between gap-4 border-t border-outline-variant pt-7">
               <div>
-                <p className="font-mono text-[0.6rem] font-semibold uppercase tracking-[0.16em] text-on-surface-variant">
+                <p className="font-display text-[0.8rem] font-medium text-on-surface-variant">
                   Direct inbox
                 </p>
                 <a
@@ -49,7 +48,7 @@ export function ContactPageView() {
             </div>
           </div>
 
-          <ScrollDriftCard yFrom={20} yTo={0} className="rounded-[28px] border border-[#0B0E11]/[0.07] bg-[#FBFBFA] p-7 shadow-[0_20px_56px_-24px_rgba(11,14,17,0.1)] sm:p-10 lg:sticky lg:top-28 lg:self-start lg:p-12">
+          <ScrollDriftCard yFrom={20} yTo={0} className="rounded-[28px] border border-[#0B0E11]/[0.07] bg-white p-7 shadow-[0_20px_56px_-24px_rgba(11,14,17,0.1)] sm:p-10 lg:sticky lg:top-28 lg:self-start lg:p-12">
             <div className="mb-8 flex items-center justify-between gap-4 border-b border-outline-variant pb-6">
               <div>
                 <h3 className="font-display text-[1.45rem] font-medium tracking-[-0.02em] text-on-surface">

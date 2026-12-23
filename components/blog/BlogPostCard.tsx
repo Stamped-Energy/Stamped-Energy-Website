@@ -31,16 +31,16 @@ export function BlogPostCard({ post, className, dataAttr }: BlogPostCardProps) {
             sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
           />
         ) : (
-          <div className="flex h-full items-center justify-center bg-secondary/[0.06] font-mono text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-on-surface-variant">
+          <div className="flex h-full items-center justify-center bg-secondary/[0.06] font-display text-[0.8rem] font-medium text-on-surface-variant">
             {post.categoryLabel}
           </div>
         )}
-        <span className="absolute left-4 top-4 rounded-full bg-[#0B0E11]/82 px-3 py-1 font-mono text-[0.58rem] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-md">
+        <span className="absolute left-4 top-4 rounded-full bg-[#0B0E11]/82 px-3 py-1 font-display text-[0.8rem] font-medium text-white backdrop-blur-md">
           {post.categoryLabel}
         </span>
       </div>
       <div className="flex flex-1 flex-col p-6">
-        <p className="font-mono text-[0.6rem] font-medium uppercase tracking-[0.14em] text-on-surface-variant">
+        <p className="font-display text-[0.8rem] font-medium text-on-surface-variant">
           {formatBlogDate(post.publishedAt)} · {post.readTimeMin} min read
         </p>
         <h3 className="mt-2.5 font-display text-[1.22rem] font-medium leading-snug tracking-[-0.015em] text-on-surface transition-colors group-hover:text-primary">

@@ -110,7 +110,7 @@ export function BlogCatalog({
 
   const filterButtonClass = (isActive: boolean) =>
     cn(
-      "shrink-0 whitespace-nowrap rounded-full border px-4 py-2 font-mono text-[0.62rem] font-semibold uppercase tracking-[0.12em] transition-colors",
+      "shrink-0 whitespace-nowrap rounded-full border px-4 py-2 font-display text-[0.8rem] font-medium transition-colors",
       isActive
         ? "border-secondary bg-secondary text-white"
         : "border-outline-variant bg-white text-on-surface-variant hover:border-on-surface/40 hover:text-on-surface",

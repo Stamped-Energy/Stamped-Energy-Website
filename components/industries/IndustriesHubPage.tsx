@@ -1,4 +1,5 @@
 import { IndustriesHubFaq } from "@/components/industries/IndustriesHubFaq";
+import { V2ClosingBand } from "@/components/v2/home/V2ClosingBand";
 import { EditorialPageHero } from "@/components/v2/pages/EditorialPageHero";
 import { IndustriesScrollShowcase } from "@/components/v2/industries/IndustriesScrollShowcase";
 import { industriesContent } from "@/lib/content";
@@ -22,6 +23,7 @@ export function IndustriesHubPage() {
       <IndustriesScrollShowcase />
       <IndustriesHubProcesses />
       <IndustriesHubFaq />
+      <V2ClosingBand />
     </>
   );
 }

@@ -132,7 +132,7 @@ export function AboutOriginChoreography() {
                   className="absolute -left-[29px] top-7 h-3 w-3 rounded-full border-2 border-primary bg-white sm:-left-[45px]"
                   aria-hidden
                 />
-                <p className="rounded-3xl border border-[#0B0E11]/[0.07] bg-[#FBFBFA] p-6 font-display text-[1.35rem] font-medium leading-snug tracking-[-0.018em] text-on-surface sm:p-8 sm:text-[1.48rem]">
+                <p className="rounded-3xl border border-[#0B0E11]/[0.07] bg-white p-6 font-display text-[1.35rem] font-medium leading-snug tracking-[-0.018em] text-on-surface sm:p-8 sm:text-[1.48rem]">
                   Being wrong in a factory carries a real cost, so every recommendation stays grounded in your own baseline and limits.
                 </p>
               </div>
@@ -190,7 +190,7 @@ export function AboutOriginChoreography() {
                     )}
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-mono text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-white/48">
+                      <span className="font-display text-[0.8rem] font-medium text-white/48">
                         0{i + 1}
                       </span>
                       <span

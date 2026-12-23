@@ -99,7 +99,7 @@ export function IndustryScrollRail({ slug }: { slug: VerticalSlug }) {
                       <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#FFF2F0] font-mono text-[0.62rem] font-semibold text-[#F75440]">
                         0{idx + 1}
                       </span>
-                      <span className="font-mono text-[0.6rem] font-semibold uppercase tracking-[0.14em] text-[#0B0E11]/48 transition-colors group-hover:text-[#F75440]">
+                      <span className="font-display text-[0.8rem] font-medium text-[#0B0E11]/68 transition-colors group-hover:text-[#F75440]">
                         {meta.label}
                       </span>
                     </div>
@@ -136,7 +136,7 @@ export function IndustryScrollRail({ slug }: { slug: VerticalSlug }) {
                     <span className="truncate font-display text-[0.92rem] font-medium text-[#0B0E11] group-hover:text-[#F75440]">
                       {item.title}
                     </span>
-                    <span className="shrink-0 font-mono text-[0.65rem] text-[#0B0E11]/40 group-hover:text-[#F75440]" aria-hidden>
+                    <span className="shrink-0 font-mono text-[0.65rem] text-[#0B0E11]/68 group-hover:text-[#F75440]" aria-hidden>
                       ↓
                     </span>
                   </div>

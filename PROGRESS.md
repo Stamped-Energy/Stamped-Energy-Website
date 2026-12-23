@@ -2,6 +2,8 @@
 
 ## Current Phase
 
+**Site audit and polish pass (ADR-051)** on branch `feat/editorial-polish-pass`: the homepage follows one example lot from records to model to limits, headings rise line by line, the closing section is full width, and inner pages lose their tiny uppercase labels and warm off-white grounds. Notes in `docs/design-notes/2026-12-23-site-audit-and-polish-pass.md`.
+
 **Self-improving system on the site (ADR-042):** `/platform` has a new section, "A system that gets better every week.", with its own animation, and an "Ask your plant" item; How it works mentions the once-a-shift sweep; the homepage calls Stamped a self-improving agentic system, says the models retrain on each result, and adds the FAQ "Does Stamped get better over time?".
 
 **Motion, mobile and solution pages (ADR-041):** the What Stamped does animation resumes instead of replaying after scrolling away; How it works and `/platform` no longer run past a phone screen; solution pages have two-sentence intros, four example actions each and a new "How Stamped ..." section with an animation per area.

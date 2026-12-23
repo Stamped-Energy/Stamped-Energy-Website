@@ -865,3 +865,13 @@ Architecture and workflow decisions for this project.
 **Rationale:** Single source of truth in-repo before back-porting finalized docs to `stamped-external`. Preserving CSS variable names avoids breaking `/admin` and shipped pages while new editorial pages are built on top.
 
 **Impact:** `DESIGN.md`, `docs/design/brand-tokens.md`, `AGENTS.md`, `styles/theme.css`, `app/globals.css`, `app/layout.tsx`, `docs/design/v2-handoff/*`. Supersedes warm beige + Space Grotesk / Inter / IBM Plex Mono as the **site chrome** standard (ADR-017 typography on marketing chrome). Does not change `lib/content/` copy in this ADR.
+
+## ADR-051: Homepage follows one example lot (23 Dec 2026)
+
+**Context:** The audit in `docs/design-notes/2026-12-23-site-audit-and-polish-pass.md` found that the homepage described its story in cards and stock photos without showing it, and that no headline used the masked reveal in our motion spec.
+
+**Decision:** Lot 3307, already the example in Ask AI, now runs through the records, world model and limits scenes. The records grid and the four stock photos are replaced by drawings that change as the visitor scrolls. Headings use `RevealHeading`. The closing call to action is a full-width orange section on the homepage and inner pages.
+
+**Rules:** Example data is always labelled. Text is hidden only by script, only below the fold, and never with reduced motion. The 16-band arc appears once on the homepage, in the limits scene. Small uppercase mono labels are replaced by sentence-case labels, except in the footer.
+
+**Unchanged:** Main headline, SEO titles, schemas, routes, photos and video.

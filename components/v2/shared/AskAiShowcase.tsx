@@ -212,7 +212,7 @@ export function AskAiShowcase({
                 </span>
               </div>
 
-              <RevealHeading className="mt-4 text-balance font-display text-[clamp(2rem,3.6vw,3.15rem)] font-medium leading-[1.05] tracking-[-0.032em] text-on-surface">
+              <RevealHeading bySentence className="mt-4 text-balance font-display text-[clamp(2rem,3.6vw,3.15rem)] font-medium leading-[1.05] tracking-[-0.032em] text-on-surface">
                 {heading}
               </RevealHeading>
               <p className="mt-4 max-w-md text-[0.95rem] leading-7 text-on-surface-variant">

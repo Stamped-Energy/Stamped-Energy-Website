@@ -169,7 +169,7 @@
 
 /* Platform 4-Machine Isometric Floor Canvas & Live Machine Animations */
 .iso-floor-canvas {
-  background-color: #fbfbfa;
+  background-color: #ffffff;
   background-image:
     radial-gradient(circle, rgba(11, 14, 17, 0.14) 1.05px, transparent 1.15px);
   background-size: 26px 26px;

@@ -163,7 +163,7 @@ export function V2HomeHero() {
           <RevealHeading
             as="h1"
             immediate
-            className="hero-headline max-w-[15ch] font-display text-[clamp(2.7rem,6vw,5rem)] font-medium leading-[0.99] tracking-[-0.04em]"
+            className="hero-headline max-w-[22ch] text-balance font-display text-[clamp(2.7rem,6vw,5rem)] font-medium leading-[0.99] tracking-[-0.04em]"
           >
             {hero.headline}
           </RevealHeading>

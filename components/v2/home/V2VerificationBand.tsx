@@ -73,7 +73,7 @@ export function V2VerificationBand() {
 
   return (
     <div id="verification" data-nav-theme="dark" className="scroll-mt-20 bg-secondary text-white">
-      <section ref={trackRef} className="relative min-h-[230svh] motion-reduce:min-h-0 md:min-h-[260svh]">
+      <section ref={trackRef} className="relative min-h-[210svh] motion-reduce:min-h-0 md:min-h-[230svh]">
         <div className="sticky top-0 flex h-[100svh] min-h-[660px] flex-col overflow-hidden pb-8 pt-24 md:pb-12 md:pt-28">
           {/* The page's single 16-band arc, cropped by the edge */}
           <div
@@ -86,7 +86,7 @@ export function V2VerificationBand() {
 
           <div className="relative mx-auto flex w-full max-w-[1400px] flex-1 flex-col justify-between gap-6 px-5 sm:px-6 lg:px-10">
             <div>
-              <RevealHeading className="max-w-[17ch] font-display text-[clamp(2.2rem,5vw,4.5rem)] font-medium leading-[1.01] tracking-[-0.038em]">
+              <RevealHeading bySentence className="max-w-[24ch] text-balance font-display text-[clamp(2.2rem,4.6vw,4.1rem)] font-medium leading-[1.01] tracking-[-0.038em]">
                 {verification.title}
               </RevealHeading>
               <p className="mt-4 max-w-[50ch] text-[0.95rem] leading-6 text-white/76 md:mt-6 md:text-[1.06rem] md:leading-8">

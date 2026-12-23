@@ -1,5 +1,6 @@
 import { BeforeYouBook } from "@/components/engagement/BeforeYouBook";
 import { IndustryFaq } from "@/components/industries/vertical/IndustryFaq";
+import { V2ClosingBand } from "@/components/v2/home/V2ClosingBand";
 import { IndustryEditorialHero } from "@/components/v2/pages/IndustryEditorialHero";
 import { IndustryScrollRail } from "@/components/v2/industries/IndustryScrollRail";
 import { IndustryImprovementAreas } from "@/components/industries/vertical/IndustryImprovementAreas";
@@ -36,6 +37,7 @@ export function IndustryVerticalPage({ slug }: IndustryVerticalPageProps) {
       <IndustryOutcomes slug={slug} />
       <BeforeYouBook />
       <IndustryFaq slug={slug} />
+      <V2ClosingBand />
     </>
   );
 }

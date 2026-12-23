@@ -346,7 +346,7 @@ export function ExplodedMachineStage({
 
             <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_310px] lg:items-center lg:gap-7">
               {/* Dominant pure-white technical drawing plate, optically centered */}
-              <div className="relative flex flex-col overflow-hidden rounded-[24px] border border-black/[0.08] bg-white px-4 py-3.5 sm:px-7 sm:py-5 md:rounded-[32px]">
+              <div className="relative flex flex-col bg-white py-3.5">
                 <div className="flex items-center justify-between gap-3 text-[0.8rem] text-on-surface-variant">
                   <span className="shrink-0 whitespace-nowrap font-display font-medium text-on-surface">
                     {activeSpec.title}
@@ -368,7 +368,7 @@ export function ExplodedMachineStage({
                 <div className="flex w-full flex-1 items-center justify-center py-2">
                   <div
                     className={cn(
-                      "relative w-full max-w-[680px] lg:h-[60svh] lg:max-h-[560px] lg:w-auto lg:max-w-[88%]",
+                      "relative w-full max-w-[680px] lg:h-[64svh] lg:max-h-[660px] lg:w-auto lg:max-w-[96%]",
                       activeSpec.scrollAspectClass,
                     )}
                   >
@@ -429,7 +429,7 @@ export function ExplodedMachineStage({
               </div>
 
               {/* Dedicated non-overlapping side rail (desktop) / below-stage card (mobile) */}
-              <div className="flex flex-col gap-5 rounded-[24px] border border-black/[0.08] bg-[#F6F6F8] p-5 md:p-6">
+              <div className="flex flex-col gap-5 border-t border-outline-variant pt-5 lg:border-t-0 lg:pt-0">
                 <div>
                   <p className="font-display text-[0.78rem] font-medium text-on-surface-variant">
                     Example unit

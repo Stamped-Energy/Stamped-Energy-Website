@@ -87,7 +87,7 @@ export function BlogArticleView({ post, related }: BlogArticleViewProps) {
               data-blog-hero
               className="mt-4 flex flex-col gap-2.5 text-on-surface-variant sm:mt-6 sm:flex-row sm:flex-wrap sm:items-center sm:gap-2"
             >
-              <span className="w-fit border border-outline-variant px-2.5 py-1 font-mono text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-on-surface">
+              <span className="w-fit border border-outline-variant px-2.5 py-1 font-display text-[0.8rem] font-medium text-on-surface">
                 {post.categoryLabel}
               </span>
               <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs">
@@ -123,7 +123,7 @@ export function BlogArticleView({ post, related }: BlogArticleViewProps) {
                 {post.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="border border-outline-variant px-2.5 py-1 font-mono text-[0.6rem] uppercase tracking-[0.1em] text-on-surface-variant"
+                    className="border border-outline-variant px-2.5 py-1 font-display text-[0.8rem] font-medium text-on-surface-variant"
                   >
                     {tag}
                   </span>

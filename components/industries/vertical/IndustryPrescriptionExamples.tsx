@@ -28,7 +28,7 @@ export function IndustryPrescriptionExamples({ slug }: IndustryPrescriptionExamp
                 {prescriptionExamples.description}
               </p>
             ) : null}
-            <p className="mt-6 text-xs leading-5 text-on-surface-variant/75">
+            <p className="mt-6 text-xs leading-5 text-on-surface-variant">
               {prescriptionExamples.footnote}
             </p>
           </div>
@@ -40,11 +40,11 @@ export function IndustryPrescriptionExamples({ slug }: IndustryPrescriptionExamp
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2.5">
                       {item.area ? (
-                        <span className="font-mono text-[0.58rem] font-semibold uppercase tracking-[0.14em] text-primary">
+                        <span className="font-display text-[0.8rem] font-medium text-primary">
                           {item.area}
                         </span>
                       ) : null}
-                      <span className="font-mono text-[0.54rem] uppercase tracking-[0.12em] text-on-surface-variant/70">
+                      <span className="font-display text-[0.8rem] font-medium text-on-surface-variant">
                         Illustrative
                       </span>
                     </div>
@@ -65,7 +65,7 @@ export function IndustryPrescriptionExamples({ slug }: IndustryPrescriptionExamp
                     {item.description}
                   </p>
                   {item.assignee ? (
-                    <p className="mt-4 font-mono text-[0.6rem] uppercase tracking-[0.12em] text-on-surface-variant">
+                    <p className="mt-4 font-display text-[0.8rem] font-medium text-on-surface-variant">
                       Owner: {item.assignee}
                     </p>
                   ) : null}

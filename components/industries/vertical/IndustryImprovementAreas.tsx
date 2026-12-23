@@ -43,13 +43,13 @@ export function IndustryImprovementAreas({ slug }: IndustryImprovementAreasProps
                   className="flex h-full flex-col border-t border-outline-variant pt-7"
                 >
                   <div className="flex items-center justify-between gap-3">
-                    <span className="inline-flex items-center gap-2 font-mono text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-primary">
+                    <span className="inline-flex items-center gap-2 font-display text-[0.8rem] font-medium text-primary">
                       <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden />
                       {meta.label}
                     </span>
                     <Link
                       href={meta.href}
-                      className="font-mono text-[0.6rem] font-semibold uppercase tracking-[0.12em] text-on-surface-variant transition-colors hover:text-primary"
+                      className="font-display text-[0.8rem] font-medium text-on-surface-variant transition-colors hover:text-primary"
                       aria-label={`Learn more about ${meta.label}`}
                     >
                       Explore →
@@ -62,7 +62,7 @@ export function IndustryImprovementAreas({ slug }: IndustryImprovementAreasProps
                     {item.description}
                   </p>
                   <p className="mt-6 flex items-baseline gap-2.5 text-[0.88rem] leading-6 text-on-surface-variant">
-                    <span className="shrink-0 font-mono text-[0.58rem] font-semibold uppercase tracking-[0.14em] text-primary">
+                    <span className="shrink-0 font-display text-[0.8rem] font-medium text-primary">
                       Energy
                     </span>
                     <span>{item.energy}</span>

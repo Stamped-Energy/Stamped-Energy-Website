@@ -105,7 +105,7 @@ const ORBIT_NODES: readonly OrbitNode[] = [
 
 type CameraState = { wx: number; wy: number; zoom: number; ox: number; oy: number };
 
-const WIDE_CAM: CameraState = { wx: 820, wy: 430, zoom: 1.0, ox: 0, oy: 0.11 };
+const WIDE_CAM: CameraState = { wx: 820, wy: 430, zoom: 0.94, ox: 0.15, oy: 0.07 };
 const SYNC_CAM: CameraState = { wx: 820, wy: 440, zoom: 1.04, ox: 0, oy: 0.09 };
 
 const KEYFRAMES: { p: number; cam: CameraState }[] = [
@@ -327,7 +327,7 @@ export function SolutionsAgentsOrbitStage({ areas }: { areas: readonly SolutionA
       id="connected-agents"
       data-nav-theme="light"
       aria-label="Four plant agents connected through one shared world model"
-      className="relative bg-[#FBFBFA]"
+      className="relative bg-white"
     >
       {/* Desktop pinned scroll-choreographed floor hub */}
       <div ref={trackRef} className="relative hidden lg:block" style={{ height: "340vh" }}>
@@ -358,10 +358,10 @@ export function SolutionsAgentsOrbitStage({ areas }: { areas: readonly SolutionA
             ref={overviewRef}
             className="absolute inset-x-0 top-[96px] z-20 mx-auto max-w-[1400px] px-10 transition-none"
           >
-            <h2 className="max-w-2xl font-display text-[clamp(2rem,3.3vw,3.1rem)] font-medium leading-[1.04] tracking-[-0.03em] text-[#0B0E11]">
+            <h2 className="max-w-[13ch] text-balance font-display text-[clamp(2.2rem,3.7vw,3.5rem)] font-medium leading-[1.01] tracking-[-0.038em] text-[#0B0E11]">
               Four agents. One shared plant model.
             </h2>
-            <p className="mt-2.5 max-w-xl text-[0.98rem] leading-6 text-[#0B0E11]/64">
+            <p className="mt-6 max-w-[17rem] text-[1rem] leading-7 text-[#0B0E11]/64">
               Every recommendation passes through the same baseline, so a gain in one section never pushes scrap, wear or energy cost onto another.
             </p>
           </div>
@@ -480,7 +480,7 @@ export function SolutionsAgentsOrbitStage({ areas }: { areas: readonly SolutionA
                 <span className="mt-2 font-display text-[1rem] font-medium leading-tight tracking-[-0.015em] text-[#0B0E11]">
                   Shared world model
                 </span>
-                <span className="mt-0.5 font-mono text-[0.58rem] uppercase tracking-[0.14em] text-[#0B0E11]/48">
+                <span className="mt-0.5 font-display text-[0.8rem] font-medium text-[#0B0E11]/68">
                   One baseline
                 </span>
               </div>
@@ -538,7 +538,7 @@ export function SolutionsAgentsOrbitStage({ areas }: { areas: readonly SolutionA
                       ref={(el) => {
                         tagRefs.current[idx] = el;
                       }}
-                      className="absolute left-1/2 -bottom-2 -translate-x-1/2 whitespace-nowrap rounded-full border border-[#0B0E11]/10 bg-white/92 px-3 py-1 font-mono text-[0.6rem] font-medium uppercase tracking-[0.12em] text-[#0B0E11]/72 shadow-[0_6px_18px_rgba(11,14,17,0.06)] backdrop-blur-sm"
+                      className="absolute left-1/2 -bottom-2 -translate-x-1/2 whitespace-nowrap rounded-full border border-[#0B0E11]/10 bg-white/92 px-3 py-1 font-display text-[0.8rem] font-medium text-[#0B0E11]/72 shadow-[0_6px_18px_rgba(11,14,17,0.06)] backdrop-blur-sm"
                     >
                       <span className="mr-1.5 text-[#F75440]">{n.code}</span>
                       {n.shortLabel}
@@ -563,10 +563,10 @@ export function SolutionsAgentsOrbitStage({ areas }: { areas: readonly SolutionA
                 className="absolute left-10 top-1/2 z-30 w-[372px] -translate-y-1/2 rounded-3xl border border-[#0B0E11]/[0.07] bg-white/96 p-7 shadow-[0_24px_60px_-16px_rgba(11,14,17,0.14)] backdrop-blur-md xl:left-14"
               >
                 <div className="flex items-center gap-2.5">
-                  <span className="inline-flex h-6 items-center rounded-full bg-[#FFF2F0] px-2.5 font-mono text-[0.6rem] font-semibold uppercase tracking-[0.12em] text-[#F75440]">
+                  <span className="inline-flex h-6 items-center rounded-full bg-[#FFF2F0] px-2.5 font-display text-[0.8rem] font-medium text-[#F75440]">
                     {n.code}
                   </span>
-                  <span className="font-mono text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-[#0B0E11]/52">
+                  <span className="font-display text-[0.8rem] font-medium text-[#0B0E11]/68">
                     {area.title}
                   </span>
                 </div>
@@ -603,7 +603,7 @@ export function SolutionsAgentsOrbitStage({ areas }: { areas: readonly SolutionA
                 aria-current={activeBeat === -1 ? "step" : undefined}
                 className={cn(
                   "rounded-full px-3.5 py-1.5 font-display text-[0.76rem] font-medium transition-colors",
-                  activeBeat === -1 ? "bg-[#0B0E11] text-white" : "text-[#0B0E11]/56",
+                  activeBeat === -1 ? "bg-[#0B0E11] text-white" : "text-[#0B0E11]/68",
                 )}
               >
                 Overview
@@ -614,7 +614,7 @@ export function SolutionsAgentsOrbitStage({ areas }: { areas: readonly SolutionA
                   aria-current={activeBeat === idx ? "step" : undefined}
                   className={cn(
                     "rounded-full px-3.5 py-1.5 font-display text-[0.76rem] font-medium transition-colors",
-                    activeBeat === idx ? "bg-[#0B0E11] text-white" : "text-[#0B0E11]/56",
+                    activeBeat === idx ? "bg-[#0B0E11] text-white" : "text-[#0B0E11]/68",
                   )}
                 >
                   {n.shortLabel}
@@ -642,13 +642,13 @@ export function SolutionsAgentsOrbitStage({ areas }: { areas: readonly SolutionA
                 type="button"
                 onClick={() => setMobileIdx(idx)}
                 className={cn(
-                  "rounded-full border px-3.5 py-1.5 font-mono text-[0.62rem] font-medium uppercase tracking-[0.1em] transition-colors",
+                  "rounded-full border px-3.5 py-1.5 font-display text-[0.8rem] font-medium transition-colors",
                   mobileIdx === idx
                     ? "border-[#0B0E11] bg-[#0B0E11] text-white"
                     : "border-[#0B0E11]/12 bg-white text-[#0B0E11]/72",
                 )}
               >
-                <span className={cn("mr-1", mobileIdx === idx ? "text-[#F75440]" : "text-[#0B0E11]/40")}>{n.code}</span>
+                <span className={cn("mr-1", mobileIdx === idx ? "text-[#F75440]" : "text-[#0B0E11]/68")}>{n.code}</span>
                 {n.shortLabel}
               </button>
             ))}
@@ -667,7 +667,7 @@ export function SolutionsAgentsOrbitStage({ areas }: { areas: readonly SolutionA
 
           {mobileArea ? (
             <div className="mt-6 rounded-3xl border border-[#0B0E11]/[0.08] bg-white p-6 shadow-[0_14px_38px_-12px_rgba(11,14,17,0.1)]">
-              <p className="font-mono text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-[#F75440]">
+              <p className="font-display text-[0.8rem] font-medium text-[#F75440]">
                 {mobileArea.title}
               </p>
               <h3 className="mt-2 font-display text-[1.35rem] font-medium leading-snug tracking-[-0.02em] text-[#0B0E11]">

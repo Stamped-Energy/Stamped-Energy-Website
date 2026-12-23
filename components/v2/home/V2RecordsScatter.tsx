@@ -207,11 +207,11 @@ export function V2RecordsScatter() {
       ref={trackRef}
       id="records"
       data-nav-theme="light"
-      className="relative min-h-[260svh] scroll-mt-20 bg-white motion-reduce:min-h-0 md:min-h-[300svh]"
+      className="relative min-h-[230svh] scroll-mt-20 bg-white motion-reduce:min-h-0 md:min-h-[270svh]"
     >
       <div className="sticky top-0 flex h-[100svh] min-h-[620px] flex-col overflow-hidden pb-8 pt-24 md:pb-10 md:pt-28">
         <div className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col px-5 sm:px-6 lg:px-10">
-          <RevealHeading className="value-proposition relative z-10 max-w-[23ch] font-display text-[clamp(1.9rem,4.2vw,3.7rem)] font-medium leading-[1.03] tracking-[-0.036em] text-on-surface">
+          <RevealHeading className="value-proposition relative z-10 max-w-[25ch] text-balance font-display text-[clamp(1.9rem,4.2vw,3.7rem)] font-medium leading-[1.03] tracking-[-0.036em] text-on-surface">
             Your plant already keeps the records. Turn them into a working model.
           </RevealHeading>
 

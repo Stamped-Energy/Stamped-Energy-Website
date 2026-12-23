@@ -11,6 +11,8 @@ type RevealHeadingProps = {
   id?: string;
   /** Plays from first paint in CSS alone. Use only for a page's opening headline. */
   immediate?: boolean;
+  /** Starts each sentence on its own line from tablet up. */
+  bySentence?: boolean;
 };
 
 function toPlainText(node: ReactNode): string | null {
@@ -34,6 +36,7 @@ export function RevealHeading({
   className,
   id,
   immediate = false,
+  bySentence = false,
 }: RevealHeadingProps) {
   const ref = useRef<HTMLHeadingElement>(null);
   const text = toPlainText(children);
@@ -70,18 +73,19 @@ export function RevealHeading({
   }, [text, immediate]);
 
   return (
-    <Tag ref={ref} id={id} className={cn("rh", immediate && "rh-immediate", className)}>
+    <Tag ref={ref} id={id} aria-label={text ?? undefined} className={cn("rh", immediate && "rh-immediate", className)}>
       {text === null
         ? children
         : text
             .trim()
             .split(/\s+/)
-            .map((word, i) => (
+            .map((word, i, words) => (
               <Fragment key={`${word}-${i}`}>
                 {i > 0 ? " " : null}
                 <span className="rh-word" style={immediate ? { ["--rh-i" as string]: i } : undefined}>
                   <span className="rh-inner">{word}</span>
                 </span>
+                {bySentence && word.endsWith(".") && i < words.length - 1 ? <br className="hidden md:block" /> : null}
               </Fragment>
             ))}
     </Tag>

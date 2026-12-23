@@ -228,7 +228,7 @@ export function SolutionMachineScrollStage({ area }: { area: AgentArea }) {
       id="machine-deep-dive"
       data-nav-theme="light"
       aria-label={`${area.label} agent running on ${spec.machineName}`}
-      className="relative bg-[#FBFBFA]"
+      className="relative bg-white"
     >
       {/* Desktop pinned single-machine deep dive */}
       <div ref={trackRef} className="relative hidden lg:block" style={{ height: "275vh" }}>
@@ -241,10 +241,10 @@ export function SolutionMachineScrollStage({ area }: { area: AgentArea }) {
 
           {/* Top datum coordinate line */}
           <div className="pointer-events-none absolute inset-x-0 top-[92px] z-20 mx-auto flex max-w-[1400px] items-center justify-between px-10">
-            <span className="font-mono text-[0.64rem] font-semibold uppercase tracking-[0.14em] text-[#0B0E11]/48">
+            <span className="font-display text-[0.8rem] font-medium text-[#0B0E11]/68">
               {spec.machineName} · {spec.zoneLabel}
             </span>
-            <span className={cn("font-mono text-[0.64rem] font-semibold uppercase tracking-[0.14em] text-[#F75440] transition-opacity duration-300", activeBeat === 2 ? "opacity-0" : "opacity-100")}>
+            <span className={cn("font-display text-[0.8rem] font-medium text-[#F75440] transition-opacity duration-300", activeBeat === 2 ? "opacity-0" : "opacity-100")}>
               0{activeBeat + 1} / 03 · {BEAT_SHORT[activeBeat]}
             </span>
           </div>
@@ -306,10 +306,10 @@ export function SolutionMachineScrollStage({ area }: { area: AgentArea }) {
               className="absolute left-10 top-1/2 z-30 w-[410px] -translate-y-1/2 rounded-3xl border border-[#0B0E11]/[0.07] bg-white/95 p-7 shadow-[0_24px_60px_-16px_rgba(11,14,17,0.12)] backdrop-blur-md xl:left-14"
             >
               <div className="flex items-center gap-2.5">
-                <span className="inline-flex h-6 items-center rounded-full bg-[#FFF2F0] px-2.5 font-mono text-[0.6rem] font-semibold uppercase tracking-[0.12em] text-[#F75440]">
+                <span className="inline-flex h-6 items-center rounded-full bg-[#FFF2F0] px-2.5 font-display text-[0.8rem] font-medium text-[#F75440]">
                   0{idx + 1} · {BEAT_SHORT[idx]}
                 </span>
-                <span className="font-mono text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-[#0B0E11]/48">
+                <span className="font-display text-[0.8rem] font-medium text-[#0B0E11]/68">
                   {agentStepLabels[group.step]}
                 </span>
               </div>
@@ -351,7 +351,7 @@ export function SolutionMachineScrollStage({ area }: { area: AgentArea }) {
                   aria-current={activeBeat === idx ? "step" : undefined}
                   className={cn(
                     "rounded-full px-4 py-1.5 font-display text-[0.76rem] font-medium transition-colors",
-                    activeBeat === idx ? "bg-[#0B0E11] text-white" : "text-[#0B0E11]/56",
+                    activeBeat === idx ? "bg-[#0B0E11] text-white" : "text-[#0B0E11]/68",
                   )}
                 >
                   {label}
@@ -365,7 +365,7 @@ export function SolutionMachineScrollStage({ area }: { area: AgentArea }) {
       {/* Mobile clean interactive single-machine stage */}
       <div className="iso-floor-canvas border-y border-[#0B0E11]/[0.06] px-5 py-16 lg:hidden">
         <div className="mx-auto max-w-xl">
-          <p className="font-mono text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-[#0B0E11]/52">
+          <p className="font-display text-[0.8rem] font-medium text-[#0B0E11]/68">
             {spec.machineName} · {spec.zoneLabel}
           </p>
 
@@ -383,7 +383,7 @@ export function SolutionMachineScrollStage({ area }: { area: AgentArea }) {
                 type="button"
                 onClick={() => setMobileBeat(idx)}
                 className={cn(
-                  "rounded-full border px-3.5 py-1.5 font-mono text-[0.62rem] font-medium uppercase tracking-[0.1em] transition-colors",
+                  "rounded-full border px-3.5 py-1.5 font-display text-[0.8rem] font-medium transition-colors",
                   mobileBeat === idx
                     ? "border-[#0B0E11] bg-[#0B0E11] text-white"
                     : "border-[#0B0E11]/12 bg-white text-[#0B0E11]/72",
@@ -396,7 +396,7 @@ export function SolutionMachineScrollStage({ area }: { area: AgentArea }) {
 
           {mobileBeat < 2 && mobileGroup ? (
             <div className="mt-5 rounded-3xl border border-[#0B0E11]/[0.08] bg-white p-6 shadow-[0_14px_38px_-12px_rgba(11,14,17,0.1)]">
-              <p className="font-mono text-[0.6rem] font-semibold uppercase tracking-[0.14em] text-[#F75440]">
+              <p className="font-display text-[0.8rem] font-medium text-[#F75440]">
                 {agentStepLabels[mobileGroup.step]}
               </p>
               <ul className="mt-4 divide-y divide-[#0B0E11]/[0.08]">
