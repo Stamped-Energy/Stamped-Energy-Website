@@ -196,17 +196,17 @@ export function AskAiShowcase({
       id={id}
       data-nav-theme="light"
       className={cn(
-        "relative min-h-[280svh] md:min-h-[340svh]",
+        "relative min-h-[205svh] scroll-mt-20 md:min-h-[220svh]",
         surface === "muted" ? "bg-[#F6F6F8]" : "bg-white",
       )}
     >
-      <div className="sticky top-0 flex min-h-[100svh] flex-col justify-center overflow-hidden pb-10 pt-20 md:py-16">
+      <div className="sticky top-0 flex min-h-[100svh] flex-col justify-center overflow-hidden pb-10 pt-20 md:pb-12 md:pt-24">
         <div className="mx-auto w-full max-w-[1400px] px-5 sm:px-6 lg:px-10">
           <div className="grid items-center gap-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-14">
             {/* Left column: headline + pure scroll-driven question index (zero buttons) */}
             <div className="flex min-w-0 flex-col">
               <div className="flex items-center gap-3">
-                <span className="rounded-full bg-black/[0.06] px-3 py-1 font-mono text-[0.6rem] font-semibold uppercase tracking-[0.14em] text-on-surface-variant">
+                <span className="font-display text-[0.78rem] font-medium text-on-surface-variant">
                   Example data
                 </span>
               </div>
@@ -247,7 +247,7 @@ export function AskAiShowcase({
                       </span>
                       <span
                         className={cn(
-                          "shrink-0 rounded-full px-2.5 py-0.5 font-mono text-[0.58rem] uppercase tracking-[0.12em]",
+                          "shrink-0 rounded-full px-2.5 py-1 font-display text-[0.75rem] font-medium",
                           isActive ? "bg-primary text-white" : "bg-black/[0.05] text-on-surface-variant",
                         )}
                       >
@@ -265,7 +265,7 @@ export function AskAiShowcase({
               <div className="flex items-center gap-3.5 rounded-2xl border border-black/[0.08] bg-[#F6F6F8] px-4 py-3.5">
                 <StampedMascot mode={mascotMode} size={42} className="shrink-0" label="Stamped assistant" />
                 <div className="min-w-0 flex-1">
-                  <p className="font-mono text-[0.56rem] font-semibold uppercase tracking-[0.14em] text-on-surface-variant">
+                  <p className="font-display text-[0.76rem] font-medium text-on-surface-variant">
                     {isTyping ? "Reading question" : isThinking ? "Checking plant logs" : "Answer ready"}
                   </p>
                   <p className="mt-0.5 font-display text-[0.95rem] font-medium leading-snug text-on-surface sm:truncate sm:text-[1.1rem]">
@@ -286,7 +286,7 @@ export function AskAiShowcase({
                       <span className="h-2 w-2 animate-pulse rounded-full bg-primary [animation-delay:150ms]" />
                       <span className="h-2 w-2 animate-pulse rounded-full bg-primary [animation-delay:300ms]" />
                     </div>
-                    <p className="font-mono text-[0.62rem] uppercase tracking-[0.14em] text-on-surface-variant">
+                    <p className="font-sans text-[0.8rem] text-on-surface-variant">
                       Matching SCADA, lab and handover records
                     </p>
                   </div>
@@ -329,7 +329,7 @@ export function AskAiShowcase({
                       <div className="mt-5 hidden overflow-x-auto sm:block">
                         <table className="w-full min-w-[440px] border-collapse text-left text-[0.82rem]">
                           <thead>
-                            <tr className="border-b border-outline-variant font-mono text-[0.56rem] uppercase tracking-[0.12em] text-on-surface-variant">
+                            <tr className="border-b border-outline-variant font-display text-[0.76rem] font-medium text-on-surface-variant">
                               <th className="py-2 pr-3 font-medium">Lot</th>
                               <th className="py-2 pr-3 font-medium">Line</th>
                               <th className="py-2 pr-3 font-medium">Modelled</th>
@@ -368,7 +368,7 @@ export function AskAiShowcase({
                             <span className={cn("font-mono text-[0.74rem] font-semibold", ev.hot ? "text-primary" : "text-on-surface")}>
                               {ev.label}
                             </span>
-                            <span className="font-mono text-[0.64rem] uppercase tracking-[0.1em] text-on-surface-variant">
+                            <span className="font-sans text-[0.78rem] text-on-surface-variant">
                               {ev.record}
                             </span>
                             <span className="text-[0.84rem] leading-6 text-on-surface-variant">{ev.detail}</span>
@@ -386,13 +386,13 @@ export function AskAiShowcase({
                             className="flex flex-col justify-between gap-2 py-3.5 transition-opacity duration-300 sm:flex-row sm:items-center sm:gap-4"
                           >
                             <div>
-                              <span className="font-mono text-[0.58rem] font-semibold uppercase tracking-[0.12em] text-primary">
+                              <span className="font-display text-[0.76rem] font-medium text-primary">
                                 {q.area}
                               </span>
                               <p className="mt-0.5 text-[0.88rem] font-medium text-on-surface">{q.title}</p>
                               <p className="text-[0.76rem] text-on-surface-variant">{q.source}</p>
                             </div>
-                            <span className="w-fit shrink-0 rounded-full bg-black/[0.05] px-3 py-1 font-mono text-[0.58rem] uppercase tracking-[0.12em] text-on-surface-variant">
+                            <span className="w-fit shrink-0 rounded-full bg-black/[0.05] px-3 py-1 font-display text-[0.75rem] font-medium text-on-surface-variant">
                               {q.status}
                             </span>
                           </li>
@@ -402,7 +402,7 @@ export function AskAiShowcase({
 
                     {scenario.band ? (
                       <div className="mt-5 rounded-2xl bg-[#F6F6F8] p-4">
-                        <div className="flex items-center justify-between font-mono text-[0.58rem] uppercase tracking-[0.12em] text-on-surface-variant">
+                        <div className="flex items-center justify-between font-sans text-[0.76rem] text-on-surface-variant">
                           <span>{scenario.band.caption}</span>
                           <span className="text-primary">{scenario.band.limitLabel}</span>
                         </div>
@@ -434,7 +434,7 @@ export function AskAiShowcase({
                       {scenario.citations.map((c) => (
                         <span
                           key={c}
-                          className="rounded-full border border-outline-variant bg-white px-3 py-1 font-mono text-[0.58rem] text-on-surface-variant"
+                          className="rounded-full border border-outline-variant bg-white px-3 py-1 font-mono text-[0.75rem] text-on-surface-variant"
                         >
                           {c}
                         </span>

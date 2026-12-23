@@ -112,19 +112,6 @@ export function IndustriesScrollShowcase() {
     };
   }, [applyProgress, prefersReducedMotion]);
 
-  const jumpToSector = useCallback(
-    (idx: number) => {
-      const track = trackRef.current;
-      if (!track) return;
-      const rect = track.getBoundingClientRect();
-      const trackTop = rect.top + window.scrollY;
-      const totalScrollable = Math.max(1, rect.height - window.innerHeight);
-      const targetP = (idx + 0.5) / count;
-      window.scrollTo({ top: trackTop + targetP * totalScrollable, behavior: "smooth" });
-    },
-    [count],
-  );
-
   return (
     <section
       id="comparison"
@@ -215,19 +202,18 @@ export function IndustriesScrollShowcase() {
               {/* Sector selector rail */}
               <div className="mt-8 flex flex-wrap gap-2">
                 {rows.map((row, idx) => (
-                  <button
+                  <span
                     key={row.id + "-btn"}
-                    type="button"
-                    onClick={() => jumpToSector(idx)}
+                    aria-current={activeIdx === idx ? "step" : undefined}
                     className={cn(
-                      "rounded-full border px-3.5 py-1.5 font-mono text-[0.6rem] font-medium uppercase tracking-[0.11em] transition-colors",
+                      "rounded-full border px-3.5 py-1.5 font-display text-[0.76rem] font-medium transition-colors",
                       activeIdx === idx
                         ? "border-primary bg-primary text-white"
-                        : "border-white/15 bg-white/[0.04] text-white/62 hover:border-white/30 hover:text-white",
+                        : "border-white/15 bg-white/[0.04] text-white/58",
                     )}
                   >
-                    0{idx + 1} {row.name.split(" ")[0]}
-                  </button>
+                    {row.name.split(" ")[0]}
+                  </span>
                 ))}
               </div>
             </div>

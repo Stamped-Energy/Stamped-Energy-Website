@@ -457,16 +457,6 @@ export function PlatformLineAgentsStage() {
     };
   }, [applyProgress, prefersReducedMotion]);
 
-  const jumpToProgress = useCallback((targetP: number) => {
-    const track = trackRef.current;
-    if (!track) return;
-    const rect = track.getBoundingClientRect();
-    const trackTop = rect.top + window.scrollY;
-    const totalScrollable = Math.max(1, rect.height - window.innerHeight);
-    const y = trackTop + clamp(targetP) * totalScrollable;
-    window.scrollTo({ top: y, behavior: "smooth" });
-  }, []);
-
   const activeMobileUnit = LINE_UNITS[mobileIndex];
   const MobileOverlay = activeMobileUnit.Overlay;
 
@@ -841,42 +831,36 @@ export function PlatformLineAgentsStage() {
                 className="pointer-events-none absolute inset-x-4 bottom-0 h-[2px] rounded-full bg-[#F75440]"
                 aria-hidden
               />
-              <button
-                type="button"
-                onClick={() => jumpToProgress(0)}
+              <span
+                aria-current={activeBeat === -1 ? "step" : undefined}
                 className={cn(
                   "rounded-full px-4 py-1.5 text-[0.8rem] font-medium transition-colors",
-                  activeBeat === -1
-                    ? "bg-[#0B0E11] text-white"
-                    : "text-[#0B0E11]/64 hover:text-[#0B0E11]",
+                  activeBeat === -1 ? "bg-[#0B0E11] text-white" : "text-[#0B0E11]/56",
                 )}
               >
                 Overview
-              </button>
+              </span>
               {LINE_UNITS.map((unit, idx) => {
                 const isActive = activeBeat === idx;
                 return (
-                  <button
+                  <span
                     key={unit.id}
-                    type="button"
-                    onClick={() => jumpToProgress(unit.scrollMid)}
+                    aria-current={isActive ? "step" : undefined}
                     className={cn(
                       "inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-[0.8rem] font-medium transition-colors",
-                      isActive
-                        ? "bg-[#0B0E11] text-white"
-                        : "text-[#0B0E11]/64 hover:text-[#0B0E11]",
+                      isActive ? "bg-[#0B0E11] text-white" : "text-[#0B0E11]/56",
                     )}
                   >
                     <span
                       className={cn(
-                        "font-mono text-[0.66rem]",
+                        "font-mono text-[0.75rem]",
                         isActive ? "text-[#F75440]" : "text-[#0B0E11]/38",
                       )}
                     >
                       {unit.code}
                     </span>
                     {unit.shortLabel}
-                  </button>
+                  </span>
                 );
               })}
             </div>

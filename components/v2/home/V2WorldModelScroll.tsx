@@ -99,9 +99,9 @@ export function V2WorldModelScroll() {
       ref={trackRef}
       id="world-model"
       data-nav-theme="dark"
-      className="relative min-h-[260svh] bg-white px-2 py-2 sm:px-3 md:min-h-[320svh] md:px-4"
+      className="relative min-h-[195svh] scroll-mt-20 bg-white px-2 py-2 sm:px-3 md:min-h-[215svh] md:px-4"
     >
-      <div className="sticky top-2 flex min-h-[calc(100svh-1rem)] flex-col justify-center overflow-hidden rounded-[28px] bg-secondary px-5 pb-8 pt-16 text-white sm:px-8 md:top-4 md:min-h-[calc(100svh-2rem)] md:rounded-[36px] md:px-12 md:py-12 lg:px-14">
+      <div className="sticky top-2 flex min-h-[calc(100svh-1rem)] flex-col justify-center overflow-hidden rounded-[28px] bg-secondary px-5 pb-8 pt-20 text-white sm:px-8 md:top-4 md:min-h-[calc(100svh-2rem)] md:rounded-[36px] md:px-12 md:pb-12 md:pt-24 lg:px-14">
         <div className="mx-auto grid w-full max-w-[1360px] items-center gap-5 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-14">
           {/* Left: headline + pure scroll-driven stage readout (no buttons) */}
           <div className="flex flex-col">
@@ -161,7 +161,7 @@ export function V2WorldModelScroll() {
               >
                 Explore the platform
               </Link>
-              <span className="font-mono text-[0.66rem] uppercase tracking-[0.14em] text-white/56">
+              <span className="font-sans text-[0.82rem] text-white/68">
                 {current.caption}
               </span>
             </div>

@@ -12,10 +12,10 @@ import { cn } from "@/lib/utils";
 const { verification } = v2HomeContent;
 
 const CHECK_GATES = [
-  { id: "thermal", label: "Temperature limit", detail: "Modelled peak inside approved thermal ceiling" },
-  { id: "cycle", label: "Cycle window", detail: "Charge lands on schedule without holding downstream" },
-  { id: "hardness", label: "Spec window", detail: "Part quality stays within target hardness band" },
-  { id: "load", label: "Equipment load", detail: "Demand stays below feeder operating limit" },
+  { id: "thermal", label: "Temperature limit", detail: "Modelled peak inside approved thermal ceiling", at: 0.16 },
+  { id: "cycle", label: "Cycle window", detail: "Charge lands on schedule without holding downstream", at: 0.38 },
+  { id: "hardness", label: "Spec window", detail: "Part quality stays within target hardness band", at: 0.58 },
+  { id: "load", label: "Equipment load", detail: "Demand stays below feeder operating limit", at: 0.78 },
 ] as const;
 
 export function V2VerificationBand() {
@@ -33,8 +33,8 @@ export function V2VerificationBand() {
         setCheckP(p);
 
         if (!prefersReducedMotion && arcRef.current) {
-          const rot = 36 - p * 96;
-          const sc = 0.94 + p * 0.1;
+          const rot = 42 - p * 165;
+          const sc = 0.92 + p * 0.14;
           arcRef.current.style.transform = `rotate(${rot.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
         }
       };
@@ -43,7 +43,7 @@ export function V2VerificationBand() {
         trigger: trackRef.current,
         start: "top top",
         end: "bottom bottom",
-        scrub: prefersReducedMotion ? true : 0.35,
+        scrub: prefersReducedMotion ? true : 0.2,
         invalidateOnRefresh: true,
         onUpdate: (self) => update(self.progress),
       });
@@ -54,26 +54,28 @@ export function V2VerificationBand() {
     { scope: trackRef, dependencies: [isReady, prefersReducedMotion] },
   );
 
-  const sweep = smootherstep(checkP / 0.72);
-  const passedCount = prefersReducedMotion
-    ? checkP > 0.45
-      ? CHECK_GATES.length
-      : Math.min(2, Math.floor(checkP * 5))
-    : Math.min(CHECK_GATES.length, Math.floor(sweep * (CHECK_GATES.length + 0.5)));
+  // Smooth full-range progression across the entire pinned scroll
+  const sweep = prefersReducedMotion ? (checkP > 0.45 ? 1 : 0) : smootherstep(clamp((checkP - 0.04) / 0.84));
+  const passedCount = CHECK_GATES.filter((g) => (prefersReducedMotion ? checkP >= g.at : sweep >= g.at)).length;
   const allPassed = passedCount >= CHECK_GATES.length;
 
-  // Candidate setpoint dot slides from proposed edge toward verified center inside envelope.
-  const dotX = prefersReducedMotion ? (allPassed ? 54 : 84) : 84 - smootherstep(checkP / 0.65) * 30;
+  // Candidate marker travels noticeably from 90% (outside upper limit) to 48% (centered inside approved window)
+  const dotX = 90 - sweep * 42;
+  const trailLeft = Math.min(dotX, 90);
+  const trailWidth = Math.max(0, 90 - dotX);
+  const insideWindow = dotX <= 72 && dotX >= 22;
+  const progressPct = Math.round(sweep * 100);
+  const exampleMargin = (-(1 - sweep) * 4.2 + sweep * 1.6).toFixed(1);
 
   return (
     <section
       ref={trackRef}
       id="verification"
       data-nav-theme="dark"
-      className="relative min-h-[195svh] bg-white px-2 py-2 sm:px-3 md:min-h-[225svh] md:px-4"
+      className="relative min-h-[160svh] scroll-mt-20 bg-white px-2 py-2 sm:px-3 md:min-h-[180svh] md:px-4"
     >
-      <div className="sticky top-2 flex min-h-[calc(100svh-1rem)] flex-col justify-center overflow-hidden rounded-[28px] bg-secondary px-5 pb-10 pt-20 text-white sm:px-8 md:top-4 md:min-h-[calc(100svh-2rem)] md:rounded-[36px] md:px-12 md:py-12 lg:px-14">
-        <div className="relative mx-auto grid w-full max-w-[1360px] items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
+      <div className="sticky top-2 flex min-h-[calc(100svh-1rem)] flex-col justify-center overflow-hidden rounded-[28px] bg-secondary px-5 pb-10 pt-20 text-white sm:px-8 md:top-4 md:min-h-[calc(100svh-2rem)] md:rounded-[36px] md:px-12 md:pb-12 md:pt-24 lg:px-14">
+        <div className="relative mx-auto grid w-full max-w-[1360px] items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
           <div>
             <h2 className="text-balance font-display text-[clamp(2rem,3.8vw,3.35rem)] font-medium leading-[1.05] tracking-[-0.032em]">
               {verification.title}
@@ -93,87 +95,137 @@ export function V2VerificationBand() {
             </ul>
           </div>
 
-          <div className="relative flex flex-col gap-6">
-            {/* Beethoven 16-band arc turning subtly in background behind live check */}
-            <div className="relative flex items-center justify-center">
-              <div
-                ref={arcRef}
-                className="pointer-events-none relative aspect-square w-[160px] select-none opacity-88 will-change-transform sm:w-[200px]"
-                aria-hidden
-              >
-                <Image
-                  src={verification.beethovenSvg}
-                  alt=""
-                  fill
-                  className="object-contain"
-                  sizes="200px"
-                />
+          <div className="relative flex flex-col gap-5">
+            {/* Beethoven 16-band arc turning visibly with check progress */}
+            <div className="flex items-center justify-between gap-4">
+              <div className="relative flex items-center gap-4">
+                <div
+                  ref={arcRef}
+                  className="pointer-events-none relative aspect-square w-[112px] shrink-0 select-none opacity-92 will-change-transform sm:w-[140px]"
+                  aria-hidden
+                >
+                  <Image
+                    src={verification.beethovenSvg}
+                    alt=""
+                    fill
+                    className="object-contain"
+                    sizes="140px"
+                  />
+                </div>
+                <div>
+                  <p className="font-mono text-[0.75rem] tabular-nums text-white/62">
+                    Check progress {progressPct}%
+                  </p>
+                  <p
+                    className={cn(
+                      "mt-1 font-display text-[1.15rem] font-medium transition-colors duration-200",
+                      allPassed ? "text-emerald-300" : insideWindow ? "text-white" : "text-primary",
+                    )}
+                  >
+                    {allPassed
+                      ? "Envelope pass"
+                      : insideWindow
+                        ? "Inside operating limits"
+                        : "Outside upper limit"}
+                  </p>
+                </div>
               </div>
               <span
                 className={cn(
-                  "absolute bottom-0 right-0 rounded-full px-3.5 py-1.5 font-mono text-[0.62rem] font-semibold uppercase tracking-[0.14em] transition-colors duration-300",
-                  allPassed ? "bg-emerald-500/20 text-emerald-300" : "bg-white/[0.10] text-white/78",
+                  "shrink-0 rounded-full px-3.5 py-1.5 font-mono text-[0.75rem] font-medium tabular-nums transition-colors duration-200",
+                  allPassed ? "bg-emerald-500/20 text-emerald-300" : "bg-white/[0.10] text-white/82",
                 )}
               >
-                {allPassed ? "Envelope pass" : "Checking constraints"}
+                {passedCount}/{CHECK_GATES.length} cleared
               </span>
             </div>
 
             {/* Live scroll-driven physics envelope check panel */}
             <div className="rounded-3xl border border-white/[0.14] bg-white/[0.045] p-5 sm:p-7">
-              <div className="flex items-center justify-between font-mono text-[0.6rem] uppercase tracking-[0.14em] text-white/60">
+              <div className="flex items-center justify-between text-[0.8rem] text-white/68">
                 <span>Example check</span>
-                <span>{passedCount} / {CHECK_GATES.length} limits cleared</span>
+                <span className="font-mono text-[0.75rem] tabular-nums text-white/78">
+                  Headroom {Number(exampleMargin) >= 0 ? `+${exampleMargin}` : exampleMargin} units
+                </span>
               </div>
 
-              {/* Candidate sliding cleanly into approved operating envelope */}
+              {/* Candidate sliding cleanly from over-limit into approved operating envelope */}
               <div className="mt-4">
-                <div className="relative h-10 w-full overflow-hidden rounded-full bg-white/[0.06]">
+                <div className="relative h-11 w-full overflow-hidden rounded-full bg-white/[0.07]">
                   {/* Approved operating window */}
                   <div
-                    className="absolute inset-y-0 left-[22%] w-[50%] rounded-full border border-emerald-400/35 bg-emerald-400/12"
+                    className="absolute inset-y-0 left-[22%] w-[50%] rounded-full border border-emerald-400/40 bg-emerald-400/14"
                     aria-hidden
                   />
+                  {/* Upper limit marker tick */}
+                  <div
+                    className="absolute inset-y-0 left-[72%] w-[2px] bg-white/45"
+                    aria-hidden
+                  />
+                  {/* Continuous correction trail showing exact travel so far */}
+                  {trailWidth > 0.5 ? (
+                    <div
+                      style={{ left: `${trailLeft.toFixed(1)}%`, width: `${trailWidth.toFixed(1)}%` }}
+                      className={cn(
+                        "absolute top-1/2 h-2 -translate-y-1/2 rounded-full transition-colors duration-200",
+                        insideWindow ? "bg-emerald-400/55" : "bg-primary/55",
+                      )}
+                      aria-hidden
+                    />
+                  ) : null}
                   {/* Candidate proposal marker */}
                   <div
                     style={{ left: `${dotX.toFixed(1)}%` }}
                     className={cn(
-                      "absolute top-1/2 flex h-7 w-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full shadow-md transition-colors duration-300",
-                      allPassed ? "bg-emerald-400" : "bg-primary",
+                      "absolute top-1/2 flex h-7 w-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full shadow-md transition-colors duration-200",
+                      allPassed ? "bg-emerald-400" : insideWindow ? "bg-emerald-300" : "bg-primary",
                     )}
                     aria-hidden
                   >
-                    <span className="h-2 w-2 rounded-full bg-secondary" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-secondary" />
                   </div>
                 </div>
-                <div className="mt-2 flex justify-between font-mono text-[0.58rem] uppercase tracking-[0.12em] text-white/48">
+                <div className="mt-2 flex justify-between text-[0.76rem] text-white/58">
                   <span>Lower limit</span>
-                  <span className="text-emerald-300/80">Approved envelope</span>
+                  <span className="text-emerald-300/90">Approved envelope</span>
                   <span>Upper limit</span>
                 </div>
               </div>
 
-              {/* Sequential constraint gates */}
+              {/* Sequential constraint gates with live progress fill */}
               <ul className="mt-5 divide-y divide-white/[0.08] border-t border-white/[0.08]">
                 {CHECK_GATES.map((gate, i) => {
-                  const passed = i < passedCount;
+                  const prevAt = i === 0 ? 0 : CHECK_GATES[i - 1].at;
+                  const rowFill = clamp((sweep - prevAt) / (gate.at - prevAt));
+                  const passed = prefersReducedMotion ? checkP >= gate.at : sweep >= gate.at;
                   return (
-                    <li key={gate.id} className="flex items-center justify-between gap-4 py-3">
-                      <div>
+                    <li key={gate.id} className="relative flex items-center justify-between gap-4 py-3">
+                      <div className="min-w-0 flex-1">
                         <p className="font-display text-[0.95rem] font-medium text-white">
                           {gate.label}
                         </p>
-                        <p className="text-[0.78rem] text-white/58">{gate.detail}</p>
+                        <p className="text-[0.82rem] text-white/62">{gate.detail}</p>
+                        <div className="mt-2 h-[2px] w-full overflow-hidden rounded-full bg-white/[0.08]">
+                          <div
+                            className={cn(
+                              "h-full w-full origin-left",
+                              passed ? "bg-emerald-400" : "bg-primary",
+                            )}
+                            style={{ transform: `scaleX(${rowFill.toFixed(3)})` }}
+                          />
+                        </div>
                       </div>
                       <span
                         className={cn(
-                          "shrink-0 rounded-full px-3 py-1 font-mono text-[0.58rem] font-semibold uppercase tracking-[0.12em] transition-colors duration-300",
+                          "shrink-0 rounded-full px-3 py-1 font-display text-[0.76rem] font-medium transition-colors duration-200",
                           passed
-                            ? "bg-emerald-500/18 text-emerald-300"
-                            : "bg-white/[0.07] text-white/46",
+                            ? "bg-emerald-500/20 text-emerald-300"
+                            : rowFill > 0.05
+                              ? "bg-primary/20 text-white"
+                              : "bg-white/[0.07] text-white/54",
                         )}
                       >
-                        {passed ? "Pass" : "Pending"}
+                        {passed ? "Pass" : rowFill > 0.05 ? "Checking" : "Queued"}
                       </span>
                     </li>
                   );
@@ -182,8 +234,8 @@ export function V2VerificationBand() {
 
               <p
                 className={cn(
-                  "mt-4 border-t border-white/[0.08] pt-4 text-[0.86rem] leading-6 transition-opacity duration-300",
-                  allPassed ? "text-white/90 opacity-100" : "text-white/56 opacity-80",
+                  "mt-4 border-t border-white/[0.08] pt-4 text-[0.88rem] leading-6 transition-opacity duration-200",
+                  allPassed ? "text-white/94 opacity-100" : "text-white/60 opacity-85",
                 )}
               >
                 {verification.sampleCheck}

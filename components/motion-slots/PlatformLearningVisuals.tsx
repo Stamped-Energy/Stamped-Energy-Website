@@ -196,7 +196,7 @@ export function AskPlantVisual() {
             Restarts on Press 2
           </text>
           <text className="mute-txt" x="48" y="268" fontSize="16">
-            [N] parts out of window after short stops, mostly on night shift
+            Parts drifting out of window after short stops, mostly on night shift
           </text>
           <text className="mute-txt" x="48" y="306" fontFamily="IBM Plex Mono, monospace" fontSize="13" letterSpacing="0.4">
             Every number checked against the records

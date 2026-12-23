@@ -54,7 +54,7 @@
 /* Exploded Isometric Machine layers (PR #326 semantic <g> assemblies) */
 .ex-machine-svg {
   width: 100%;
-  height: auto;
+  height: 100%;
   display: block;
   overflow: visible;
 }
@@ -62,28 +62,53 @@
 .ex-layer {
   transform-box: view-box;
   will-change: transform, opacity;
-  transition: opacity 0.35s var(--ease-expo-out), filter 0.35s var(--ease-expo-out);
 }
 
-.ex-layer-sensor-fault * {
-  transition: stroke 0.35s ease, fill 0.35s ease, stroke-width 0.35s ease;
+/* Crisp technical plate contrast on pure white ground */
+.ex-machine-svg [stroke="#d4d4d1"],
+.ex-machine-svg [stroke="#D4D4D1"] {
+  stroke: #8d9198;
 }
 
-.ex-stage-exploded .ex-layer-sensor-fault {
-  filter: drop-shadow(0 0 8px rgba(247, 84, 64, 0.42));
+.ex-machine-svg [stroke="#b4b4b2"],
+.ex-machine-svg [stroke="#B4B4B2"] {
+  stroke: #6f737a;
+}
+
+.ex-machine-svg [stroke="#86868a"],
+.ex-machine-svg [stroke="#86868A"] {
+  stroke: #40444b;
+}
+
+.ex-machine-svg [stroke-width="0.6"] {
+  stroke-width: 0.9;
+}
+
+.ex-machine-svg [stroke-width="0.4"] {
+  stroke-width: 0.65;
+}
+
+.ex-layer-sensor-fault [stroke]:not([stroke="none"]) {
+  stroke: #f75440 !important;
+  stroke-width: 1.5 !important;
 }
 
 .ex-stage-exploded .ex-layer-sensor-fault [stroke]:not([stroke="none"]) {
   stroke: #f75440 !important;
-  stroke-width: 2 !important;
+  stroke-width: 2.1 !important;
 }
 
 .ex-stage-exploded .ex-layer-sensor-fault [fill="#FFFFFF"],
+.ex-stage-exploded .ex-layer-sensor-fault [fill="#ffffff"],
 .ex-stage-exploded .ex-layer-sensor-fault [fill="#EEEEEB"],
+.ex-stage-exploded .ex-layer-sensor-fault [fill="#eeeeeb"],
 .ex-stage-exploded .ex-layer-sensor-fault [fill="#DCDCD9"],
+.ex-stage-exploded .ex-layer-sensor-fault [fill="#dcdcd9"],
 .ex-stage-exploded .ex-layer-sensor-fault [fill="#F5F5F3"],
-.ex-stage-exploded .ex-layer-sensor-fault [fill="#E6E6E3"] {
-  fill: #ffe4df !important;
+.ex-stage-exploded .ex-layer-sensor-fault [fill="#f5f5f3"],
+.ex-stage-exploded .ex-layer-sensor-fault [fill="#E6E6E3"],
+.ex-stage-exploded .ex-layer-sensor-fault [fill="#e6e6e3"] {
+  fill: #ffe2dc !important;
 }
 
 .ex-stage-exploded .ex-layer-sensor-fault [fill="#202020"] {

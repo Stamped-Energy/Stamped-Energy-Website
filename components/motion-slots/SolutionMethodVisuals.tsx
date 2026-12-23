@@ -331,11 +331,11 @@ function PlanningMethodVisual() {
         <g data-job className="sm-move">
           <rect className="sm-job" x="188" y="154" width="110" height="30" rx="3" />
           <text className="lbl lbl-hi" x="198" y="174">
-            Lot [N]
+            Next lot
           </text>
         </g>
         <text data-late className="lbl lbl-hi sm-reveal" x="110" y="208">
-          Die change +[N] h
+          Die change running late
         </text>
         <text className="lbl" x="36" y="300">
           Track · Compare · Choose

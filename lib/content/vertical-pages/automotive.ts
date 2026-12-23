@@ -125,7 +125,7 @@ export const automotivePage: VerticalPageContent = {
         area: "Process",
         title: "Forging, for the shift lead",
         description:
-          "Keep the heater warm during short stops, starting from A shift, because last month's restarts sent [N] parts out of window.",
+          "Keep the heater warm during short stops, starting from A shift, because last month's restarts repeatedly sent parts out of window.",
         impactRange: "Example",
       },
       {
@@ -133,7 +133,7 @@ export const automotivePage: VerticalPageContent = {
         area: "Quality",
         title: "Heat treatment, for the heat-treatment lead",
         description:
-          "Basket B-07 reached ageing [N] minutes after quench, past its written limit, and its full record is attached for the audit file.",
+          "Basket B-07 reached ageing past its written time limit after quench, and its full record is attached for the audit file.",
         impactRange: "Example",
       },
       {
@@ -149,7 +149,7 @@ export const automotivePage: VerticalPageContent = {
         area: "Energy",
         title: "Heat treatment, for the shift lead",
         description:
-          "Furnace 3 reached temperature about [N] minutes before the next charge was ready on most days last week, so heat-up can start later without moving the load time.",
+          "Furnace 3 reached temperature well before the next charge was ready on most days last week, so heat-up can start later without moving the load time.",
         impactRange: "Example",
       },
       {
@@ -157,7 +157,7 @@ export const automotivePage: VerticalPageContent = {
         area: "Maintenance",
         title: "Machining, for the tool room",
         description:
-          "The current tool on VMC 3 is lasting about [N] parts fewer than the last few on the same part, so the insert and the coolant are worth checking before it shows up as first-off scrap.",
+          "The current tool on VMC 3 is wearing out sooner than the last few on the same part, so the insert and the coolant are worth checking before it shows up as first-off scrap.",
         impactRange: "Example",
       },
       {
@@ -181,7 +181,7 @@ export const automotivePage: VerticalPageContent = {
         area: "Planning",
         title: "Planning, for the planner",
         description:
-          "Press 3 will be down for about [N] hours, and the proposed re-plan keeps today's dispatches on time if it is confirmed before the shift change.",
+          "Press 3 is planned down this shift, and the proposed re-plan keeps today's dispatches on time if it is confirmed before the shift change.",
         impactRange: "Example",
       },
     ],

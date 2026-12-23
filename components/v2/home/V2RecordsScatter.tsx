@@ -202,9 +202,9 @@ export function V2RecordsScatter() {
       ref={trackRef}
       id="records"
       data-nav-theme="light"
-      className="relative min-h-[210svh] bg-white md:min-h-[250svh]"
+      className="relative min-h-[145svh] scroll-mt-20 bg-white md:min-h-[160svh]"
     >
-      <div className="sticky top-0 flex min-h-[100svh] flex-col justify-center overflow-hidden pb-14 pt-20 md:py-20">
+      <div className="sticky top-0 flex min-h-[100svh] flex-col justify-center overflow-hidden pb-12 pt-20 md:pb-14 md:pt-24">
         <div className="mx-auto w-full max-w-[1400px] px-5 sm:px-6 lg:px-10">
           <div className="relative z-20 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <h2 className="value-proposition max-w-3xl text-balance font-display text-[clamp(2rem,4vw,3.5rem)] font-medium leading-[1.05] tracking-[-0.034em] text-on-surface">
@@ -212,7 +212,7 @@ export function V2RecordsScatter() {
             </h2>
             <p
               aria-live="polite"
-              className="shrink-0 font-mono text-[0.68rem] font-medium uppercase tracking-[0.14em] text-primary transition-opacity duration-300"
+              className="shrink-0 font-display text-[0.84rem] font-medium text-primary transition-opacity duration-300"
             >
               {stageLabel}
             </p>
@@ -252,18 +252,18 @@ export function V2RecordsScatter() {
               >
                 <p
                   className={cn(
-                    "font-mono text-[0.6rem] font-semibold uppercase tracking-[0.14em]",
+                    "font-display text-[0.76rem] font-medium",
                     card.accent ? "text-white/70" : "text-on-surface-variant",
                   )}
                 >
                   {card.source}
                 </p>
-                <h3 className="mt-2.5 font-display text-[1rem] font-medium leading-snug tracking-[-0.018em] sm:text-[1.12rem]">
+                <h3 className="mt-1.5 font-display text-[1rem] font-medium leading-snug tracking-[-0.018em] sm:text-[1.12rem]">
                   {card.title}
                 </h3>
                 <p
                   className={cn(
-                    "mt-1.5 text-[0.78rem] leading-5 sm:text-[0.84rem] sm:leading-6",
+                    "mt-1.5 text-[0.82rem] leading-5 sm:text-[0.86rem] sm:leading-6",
                     card.accent ? "text-white/82" : "text-on-surface-variant",
                   )}
                 >

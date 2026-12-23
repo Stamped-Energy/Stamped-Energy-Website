@@ -61,9 +61,9 @@ function ProcessDrawing({ p }: { p: number }) {
       <circle cx={44 + (0.2 + s * 0.78) * 472} cy={148 + Math.sin((0.2 + s * 0.78) * 18.4) * 9 * (1 - s * 0.6)} r="5.5" fill="#F75440" />
       <circle cx={44 + (0.2 + s * 0.78) * 472} cy={148 + Math.sin((0.2 + s * 0.78) * 18.4) * 9 * (1 - s * 0.6)} r="12" fill="none" stroke="#F75440" strokeOpacity="0.35" strokeWidth="1.5" />
       {/* Technical labels */}
-      <text x="44" y="42" fill="#0B0E11" fillOpacity="0.52" fontSize="10" fontFamily="monospace" letterSpacing="1.2">ZONE TEMP PROFILE (ILLUSTRATIVE)</text>
-      <text x="44" y="268" fill="#0B0E11" fillOpacity="0.52" fontSize="10" fontFamily="monospace">START</text>
-      <text x="442" y="268" fill="#F75440" fontSize="10" fontFamily="monospace" fontWeight="600">SETTLED BAND</text>
+      <text x="44" y="42" fill="#0B0E11" fillOpacity="0.52" fontSize="11" fontFamily="var(--font-data), monospace" letterSpacing="0.2">Zone temp profile (example)</text>
+      <text x="44" y="268" fill="#0B0E11" fillOpacity="0.52" fontSize="11" fontFamily="var(--font-data), monospace">Start</text>
+      <text x="442" y="268" fill="#F75440" fontSize="11" fontFamily="var(--font-data), monospace" fontWeight="600">Settled band</text>
     </svg>
   );
 }
@@ -93,7 +93,7 @@ function QualityDrawing({ p }: { p: number }) {
       ))}
       {/* Upper spec limit line */}
       <line x1="186" y1="74" x2="334" y2="74" stroke="#F75440" strokeWidth="1.5" strokeDasharray="4 4" />
-      <text x="342" y="78" fill="#F75440" fontSize="10" fontFamily="monospace" fontWeight="600">UPPER LIMIT</text>
+      <text x="342" y="78" fill="#F75440" fontSize="11" fontFamily="var(--font-data), monospace" fontWeight="600">UPPER LIMIT</text>
       {/* Live caliper / inspection jaw reacting to drift */}
       <g transform={`translate(0, ${(gaugeY - 104).toFixed(1)})`}>
         <line x1="259" y1="62" x2="259" y2="106" stroke={isNearLimit ? "#F75440" : "#FFFFFF"} strokeWidth="2" />
@@ -116,7 +116,7 @@ function QualityDrawing({ p }: { p: number }) {
       <line x1="96" y1="236" x2="444" y2="236" stroke="#FFFFFF" strokeOpacity="0.35" strokeWidth="1" />
       <line x1="96" y1="228" x2="96" y2="244" stroke="#FFFFFF" strokeOpacity="0.35" strokeWidth="1" />
       <line x1="444" y1="228" x2="444" y2="244" stroke="#FFFFFF" strokeOpacity="0.35" strokeWidth="1" />
-      <text x="270" y="254" textAnchor="middle" fill="#FFFFFF" fillOpacity="0.62" fontSize="10" fontFamily="monospace" letterSpacing="1">
+      <text x="270" y="254" textAnchor="middle" fill="#FFFFFF" fillOpacity="0.62" fontSize="11" fontFamily="var(--font-data), monospace" letterSpacing="1">
         CRITICAL OUTER DIAMETER (ILLUSTRATIVE)
       </text>
     </svg>
@@ -140,7 +140,7 @@ function PlanningDrawing({ p }: { p: number }) {
   return (
     <svg viewBox="0 0 560 300" className="h-full w-full" role="img" aria-label="Production schedule re-sequencing jobs across four lines">
       <rect x="20" y="20" width="520" height="260" rx="16" fill="none" stroke="#FFFFFF" strokeOpacity="0.28" />
-      <text x="44" y="46" fill="#FFFFFF" fillOpacity="0.88" fontSize="10" fontFamily="monospace" letterSpacing="1.2">
+      <text x="44" y="46" fill="#FFFFFF" fillOpacity="0.88" fontSize="11" fontFamily="var(--font-data), monospace" letterSpacing="0.2">
         {s > 0.55 ? "SCHEDULE RE-SEQUENCED (ILLUSTRATIVE)" : "CHANGEOVER CONFLICT (ILLUSTRATIVE)"}
       </text>
       {/* Vertical shift ticks */}
@@ -150,7 +150,7 @@ function PlanningDrawing({ p }: { p: number }) {
       {/* Horizontal machine rails */}
       {laneY.map((y, idx) => (
         <g key={idx}>
-          <text x="44" y={y + 16} fill="#FFFFFF" fillOpacity="0.84" fontSize="9.5" fontFamily="monospace">
+          <text x="44" y={y + 16} fill="#FFFFFF" fillOpacity="0.84" fontSize="11" fontFamily="var(--font-data), monospace">
             {laneNames[idx]}
           </text>
           <line x1="112" y1={y + 12} x2="508" y2={y + 12} stroke="#FFFFFF" strokeOpacity="0.24" strokeWidth="1" />
@@ -209,7 +209,7 @@ function MaintenanceDrawing({ p }: { p: number }) {
   return (
     <svg viewBox="0 0 560 300" className="h-full w-full" role="img" aria-label="Radial ball bearing cross-section with early vibration peak trace">
       <rect x="20" y="20" width="520" height="260" rx="16" fill="none" stroke="#0B0E11" strokeOpacity="0.12" />
-      <text x="44" y="46" fill="#0B0E11" fillOpacity="0.54" fontSize="10" fontFamily="monospace" letterSpacing="1.2">
+      <text x="44" y="46" fill="#0B0E11" fillOpacity="0.54" fontSize="11" fontFamily="var(--font-data), monospace" letterSpacing="0.2">
         BEARING & VIBRATION SIGNATURE (ILLUSTRATIVE)
       </text>
       {/* Technical radial ball bearing drawing */}
@@ -245,7 +245,7 @@ function MaintenanceDrawing({ p }: { p: number }) {
       {s > 0.35 ? (
         <circle cx={406} cy={152 - 38 * (0.4 + 0.6 * s)} r="5.5" fill="#F75440" />
       ) : null}
-      <text x="262" y="246" fill="#0B0E11" fillOpacity="0.54" fontSize="9.5" fontFamily="monospace">
+      <text x="262" y="246" fill="#0B0E11" fillOpacity="0.54" fontSize="11" fontFamily="var(--font-data), monospace">
         {s > 0.45 ? "EARLY WEAR SIGNATURE FLAGGED" : "BASELINE LOAD TRACE"}
       </text>
     </svg>
@@ -298,12 +298,12 @@ function AgentStackCard({
   // Subtle stepped sticky offsets on desktop so the stacked deck reveals prior edges.
   const stickyTopClass =
     index === 0
-      ? "md:top-[5.25rem]"
+      ? "md:top-[6rem]"
       : index === 1
-        ? "md:top-[6.25rem]"
+        ? "md:top-[7rem]"
         : index === 2
-          ? "md:top-[7.25rem]"
-          : "md:top-[8.25rem]";
+          ? "md:top-[8rem]"
+          : "md:top-[9rem]";
 
   return (
     <div ref={cardRef} className={cn("md:sticky", stickyTopClass)} style={{ zIndex: 10 + index }}>
@@ -316,7 +316,7 @@ function AgentStackCard({
         <div className="flex flex-col">
           <p
             className={cn(
-              "font-mono text-[0.64rem] font-semibold uppercase tracking-[0.16em]",
+              "font-display text-[0.84rem] font-medium",
               meta.id === "process" || meta.id === "maintenance" ? "text-primary" : "text-white/74",
             )}
           >
@@ -354,7 +354,7 @@ function AgentStackCard({
 
 export function V2AgentsStackingCards() {
   return (
-    <section id="agents" data-nav-theme="light" className="bg-white py-20 md:py-28 lg:py-32">
+    <section id="agents" data-nav-theme="light" className="scroll-mt-20 bg-white pb-20 pt-24 md:pb-24 md:pt-28 lg:pb-28 lg:pt-32">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <h2 className="max-w-3xl text-balance font-display text-[clamp(2.15rem,4vw,3.5rem)] font-medium leading-[1.05] tracking-[-0.034em] text-on-surface">

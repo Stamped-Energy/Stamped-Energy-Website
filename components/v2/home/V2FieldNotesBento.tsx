@@ -46,7 +46,7 @@ export async function V2FieldNotesBento() {
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-secondary/92 via-secondary/30 to-transparent" />
               <div className="pointer-events-none absolute bottom-0 left-0 p-7 text-white sm:p-9">
                 {lead.tag ? (
-                  <span className="inline-flex rounded-full bg-white/14 px-3 py-1 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-white backdrop-blur-md">
+                  <span className="inline-flex rounded-full bg-white/16 px-3 py-1 font-display text-[0.78rem] font-medium text-white backdrop-blur-md">
                     {lead.tag}
                   </span>
                 ) : null}
@@ -65,7 +65,7 @@ export async function V2FieldNotesBento() {
                 rel="noopener noreferrer"
                 className="group flex flex-1 flex-col justify-between rounded-3xl bg-white p-7 transition-shadow duration-300 hover:shadow-[0_12px_32px_rgba(11,14,17,0.07)]"
               >
-                <p className="font-mono text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-primary">
+                <p className="font-display text-[0.8rem] font-medium text-primary">
                   {fieldNotes.press.date}
                 </p>
                 <h3 className="mt-4 font-display text-[1.18rem] font-medium leading-snug tracking-[-0.015em] text-on-surface">
@@ -83,7 +83,7 @@ export async function V2FieldNotesBento() {
                   href={posts[1].href}
                   className="group flex flex-1 flex-col justify-between rounded-3xl bg-white p-7 transition-shadow duration-300 hover:shadow-[0_12px_32px_rgba(11,14,17,0.07)]"
                 >
-                  <p className="font-mono text-[0.62rem] uppercase tracking-[0.16em] text-on-surface-variant">
+                  <p className="font-display text-[0.8rem] font-medium text-on-surface-variant">
                     Field note
                   </p>
                   <h3 className="mt-3 font-display text-[1.18rem] font-medium leading-snug tracking-[-0.015em] text-on-surface">

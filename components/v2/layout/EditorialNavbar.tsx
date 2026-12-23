@@ -72,7 +72,7 @@ function NavTextLink({
   );
 }
 
-const RETRACT_AFTER_PX = 96;
+const RETRACT_AFTER_PX = 72;
 
 export function EditorialNavbar() {
   const pathname = usePathname();
@@ -130,7 +130,7 @@ export function EditorialNavbar() {
       } else if (delta > 6) {
         setScrolledDown(true);
         setManualExpanded(false);
-      } else if (delta < -10) {
+      } else if (delta < -6) {
         setScrolledDown(false);
       }
 
@@ -216,12 +216,12 @@ export function EditorialNavbar() {
       <div
         data-nav-retracted={retracted ? "true" : "false"}
         className={cn(
-          "pointer-events-auto relative mx-auto flex items-center justify-center overflow-hidden rounded-full border backdrop-blur-2xl backdrop-saturate-[185%]",
-          "transition-[max-width,height,padding,background-color,border-color,box-shadow,color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+          "pointer-events-auto relative mx-auto flex items-center overflow-hidden rounded-full border backdrop-blur-2xl backdrop-saturate-[185%]",
+          "transition-[max-width,height,padding,background-color,border-color,box-shadow,color,opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
           barGlassClasses,
           retracted
-            ? "h-12 max-w-12 px-0"
-            : "h-[3.4rem] max-w-[min(100%,72rem)] justify-between px-3 sm:h-[3.65rem] sm:px-4 md:grid md:grid-cols-[1fr_auto_1fr] md:gap-4 md:pl-4 md:pr-2",
+            ? "h-12 max-w-12 justify-center px-0 max-md:pointer-events-none max-md:-translate-y-4 max-md:opacity-0"
+            : "h-[3.4rem] max-w-[min(100%,72rem)] justify-between px-4 sm:h-[3.65rem] sm:px-5 md:grid md:grid-cols-[1fr_auto_1fr] md:gap-4 md:pl-4 md:pr-2",
           menuOpen && "rounded-2xl",
         )}
       >
@@ -261,14 +261,14 @@ export function EditorialNavbar() {
           <Link
             href="/"
             aria-label="Stamped home"
-            className="flex shrink-0 items-center justify-center gap-[7px] pl-1 md:justify-self-center md:pl-0"
+            className="flex shrink-0 items-center justify-center gap-[7px] md:justify-self-center"
           >
             <div ref={logoMarkRef} data-nav-logo-mark className="flex h-6 w-6 shrink-0 items-center justify-center will-change-transform">
               <StampedMarkSvg size={22} />
             </div>
             <span
               className={cn(
-                "font-display text-[1.125rem] font-semibold leading-none tracking-[-0.035em] transition-colors duration-300",
+                "font-display text-[1.125rem] font-medium leading-none tracking-[-0.032em] transition-colors duration-300",
                 isLightGlass ? "text-on-surface" : "text-white",
               )}
             >
@@ -369,7 +369,7 @@ export function EditorialNavbar() {
 
             <div className={cn("grid grid-cols-2 gap-6 border-t pt-6", isLightGlass ? "border-outline-variant" : "border-white/[0.12]")}>
               <div>
-                <p className="font-mono text-[0.6rem] uppercase tracking-[0.16em] text-primary">
+                <p className="font-display text-[0.78rem] font-medium text-primary">
                   Solutions
                 </p>
                 <ul className="mt-3 space-y-2 text-sm">
@@ -387,7 +387,7 @@ export function EditorialNavbar() {
                 </ul>
               </div>
               <div>
-                <p className="font-mono text-[0.6rem] uppercase tracking-[0.16em] text-primary">
+                <p className="font-display text-[0.78rem] font-medium text-primary">
                   Industries
                 </p>
                 <ul className="mt-3 space-y-2 text-sm">

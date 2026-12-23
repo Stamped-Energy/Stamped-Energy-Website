@@ -110,7 +110,7 @@ export const chemicalPage: VerticalPageContent = {
         area: "Process",
         title: "Reactor, for the process engineer",
         description:
-          "Heat-up on Reactor R-3 has taken [N] minutes longer than the best batches of this product for the past week, so a jacket temperature ramp closer to those batches is ready for review.",
+          "Heat-up on Reactor R-3 has run slower than the best batches of this product for the past week, so a jacket temperature ramp closer to those batches is ready for review.",
         impactRange: "Example",
       },
       {
@@ -126,7 +126,7 @@ export const chemicalPage: VerticalPageContent = {
         area: "Planning",
         title: "Planning, for the planner",
         description:
-          "Reactor R-2 is waiting on QC release for about [N] hours, and moving the next batch to Reactor R-4 keeps this week's dispatches on time.",
+          "Reactor R-2 is waiting on QC release before the next charge, and moving the next batch to Reactor R-4 keeps this week's dispatches on time.",
         impactRange: "Example",
       },
       {
@@ -142,7 +142,7 @@ export const chemicalPage: VerticalPageContent = {
         area: "Maintenance",
         title: "Reactor, for the maintenance lead",
         description:
-          "Cooling on Reactor R-1 has crept up by about [N] minutes per batch over several weeks on the same recipe, which often points to jacket fouling, so it is worth inspecting at the next cleaning.",
+          "Cooling on Reactor R-1 has grown longer per batch over several weeks on the same recipe, which often points to jacket fouling, so it is worth inspecting at the next cleaning.",
         impactRange: "Example",
       },
       {
@@ -150,7 +150,7 @@ export const chemicalPage: VerticalPageContent = {
         area: "Quality",
         title: "Quality, for the quality head",
         description:
-          "Here is every process and lab record for batch [N], gathered in one place for the customer complaint that came in this morning.",
+          "Here is every process and lab record for the flagged batch, gathered in one place for the customer complaint that came in this morning.",
         impactRange: "Example",
       },
     ],

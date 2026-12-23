@@ -220,15 +220,6 @@ export function SolutionMachineScrollStage({ area }: { area: AgentArea }) {
     };
   }, [applyProgress, prefersReducedMotion]);
 
-  const jumpToBeat = useCallback((idx: number) => {
-    const track = trackRef.current;
-    if (!track) return;
-    const rect = track.getBoundingClientRect();
-    const trackTop = rect.top + window.scrollY;
-    const totalScrollable = Math.max(1, rect.height - window.innerHeight);
-    window.scrollTo({ top: trackTop + BEAT_MID[idx] * totalScrollable, behavior: "smooth" });
-  }, []);
-
   const groups = area.groups.slice(0, 3);
   const mobileGroup = groups[mobileBeat] ?? groups[0];
 
@@ -355,20 +346,16 @@ export function SolutionMachineScrollStage({ area }: { area: AgentArea }) {
                 aria-hidden
               />
               {BEAT_SHORT.map((label, idx) => (
-                <button
+                <span
                   key={label}
-                  type="button"
-                  onClick={() => jumpToBeat(idx)}
+                  aria-current={activeBeat === idx ? "step" : undefined}
                   className={cn(
-                    "rounded-full px-4 py-1.5 font-mono text-[0.62rem] font-medium uppercase tracking-[0.12em] transition-colors",
-                    activeBeat === idx ? "bg-[#0B0E11] text-white" : "text-[#0B0E11]/60 hover:text-[#0B0E11]",
+                    "rounded-full px-4 py-1.5 font-display text-[0.76rem] font-medium transition-colors",
+                    activeBeat === idx ? "bg-[#0B0E11] text-white" : "text-[#0B0E11]/56",
                   )}
                 >
-                  <span className={cn("mr-1.5", activeBeat === idx ? "text-[#F75440]" : "text-[#0B0E11]/40")}>
-                    0{idx + 1}
-                  </span>
                   {label}
-                </button>
+                </span>
               ))}
             </div>
           </div>

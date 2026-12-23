@@ -24,7 +24,7 @@ export function AboutPageView() {
       <AboutOriginChoreography />
 
       {/* Founders */}
-      <section id="founders" data-nav-theme="light" className="bg-white py-24 md:py-32">
+      <section id="founders" data-nav-theme="light" className="scroll-mt-24 bg-white pb-24 pt-28 md:pb-32 md:pt-32">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
           <div className="max-w-2xl">
             <h2 className="text-balance font-display text-[clamp(2rem,3.6vw,3.1rem)] font-medium leading-[1.06] tracking-[-0.03em] text-on-surface">
@@ -58,7 +58,7 @@ export function AboutPageView() {
                       href={member.linkedIn}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex h-8 items-center rounded-full border border-outline-variant px-3.5 font-mono text-[0.6rem] font-semibold uppercase tracking-[0.14em] text-on-surface-variant transition-colors hover:border-primary hover:text-primary"
+                      className="inline-flex h-8 items-center rounded-full border border-outline-variant px-3.5 font-display text-[0.78rem] font-medium text-on-surface-variant transition-colors hover:border-primary hover:text-primary"
                     >
                       LinkedIn →
                     </a>

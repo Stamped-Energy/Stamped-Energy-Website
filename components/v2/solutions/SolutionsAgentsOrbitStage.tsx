@@ -318,15 +318,6 @@ export function SolutionsAgentsOrbitStage({ areas }: { areas: readonly SolutionA
     };
   }, [applyProgress, prefersReducedMotion]);
 
-  const jumpToProgress = useCallback((targetP: number) => {
-    const track = trackRef.current;
-    if (!track) return;
-    const rect = track.getBoundingClientRect();
-    const trackTop = rect.top + window.scrollY;
-    const totalScrollable = Math.max(1, rect.height - window.innerHeight);
-    window.scrollTo({ top: trackTop + clamp(targetP) * totalScrollable, behavior: "smooth" });
-  }, []);
-
   const mobileNode = ORBIT_NODES[mobileIdx];
   const mobileArea = areaBySlug.get(mobileNode.slug);
   const MobileOverlay = mobileNode.Overlay;
@@ -608,31 +599,26 @@ export function SolutionsAgentsOrbitStage({ areas }: { areas: readonly SolutionA
                 className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-[#F75440]"
                 aria-hidden
               />
-              <button
-                type="button"
-                onClick={() => jumpToProgress(0.02)}
+              <span
+                aria-current={activeBeat === -1 ? "step" : undefined}
                 className={cn(
-                  "rounded-full px-3.5 py-1.5 font-mono text-[0.62rem] font-medium uppercase tracking-[0.12em] transition-colors",
-                  activeBeat === -1 ? "bg-[#0B0E11] text-white" : "text-[#0B0E11]/60 hover:text-[#0B0E11]",
+                  "rounded-full px-3.5 py-1.5 font-display text-[0.76rem] font-medium transition-colors",
+                  activeBeat === -1 ? "bg-[#0B0E11] text-white" : "text-[#0B0E11]/56",
                 )}
               >
                 Overview
-              </button>
+              </span>
               {ORBIT_NODES.map((n, idx) => (
-                <button
+                <span
                   key={n.slug + "-pill"}
-                  type="button"
-                  onClick={() => jumpToProgress(n.scrollMid)}
+                  aria-current={activeBeat === idx ? "step" : undefined}
                   className={cn(
-                    "rounded-full px-3.5 py-1.5 font-mono text-[0.62rem] font-medium uppercase tracking-[0.12em] transition-colors",
-                    activeBeat === idx ? "bg-[#0B0E11] text-white" : "text-[#0B0E11]/60 hover:text-[#0B0E11]",
+                    "rounded-full px-3.5 py-1.5 font-display text-[0.76rem] font-medium transition-colors",
+                    activeBeat === idx ? "bg-[#0B0E11] text-white" : "text-[#0B0E11]/56",
                   )}
                 >
-                  <span className={cn("mr-1.5", activeBeat === idx ? "text-[#F75440]" : "text-[#0B0E11]/40")}>
-                    {n.code}
-                  </span>
                   {n.shortLabel}
-                </button>
+                </span>
               ))}
             </div>
           </div>

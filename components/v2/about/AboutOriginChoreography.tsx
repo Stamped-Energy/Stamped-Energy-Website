@@ -71,7 +71,7 @@ export function AboutOriginChoreography() {
   return (
     <>
       {/* Origin spread with sticky parallax photo & continuously drawing datum line */}
-      <section ref={originRef} data-nav-theme="light" className="bg-white py-24 md:py-32">
+      <section ref={originRef} data-nav-theme="light" className="scroll-mt-24 bg-white pb-24 pt-28 md:pb-32 md:pt-32">
         <div className="mx-auto grid max-w-[1400px] gap-12 px-5 sm:px-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-20 lg:px-10">
           <div className="lg:sticky lg:top-32 lg:self-start">
             <h2 className="text-balance font-display text-[clamp(2rem,3.6vw,3.1rem)] font-medium leading-[1.06] tracking-[-0.03em] text-on-surface">

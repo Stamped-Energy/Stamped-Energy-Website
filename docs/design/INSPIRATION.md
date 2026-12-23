@@ -86,7 +86,7 @@ Companion docs:
 
 | Reference | URL / Location | What we take | Where it appears | Must not copy | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **`Vinayak-RZ/clapboard` Ask AI composition** | https://github.com/Vinayak-RZ/clapboard *(exact `S13Ask*` file paths not verified on `main` — see Section 10)* | Scroll-staged Ask AI choreography: typed prompt → reactive mascot (`listening → thinking → answering`) → cited answer + chart/table/timeline/queue | `components/v2/shared/AskAiShowcase.tsx` (`/` and `/platform`), commit `804f382` & 23 Dec scroll-only rebuild | Auto-timers, clickable tab buttons on homepage, fake claims without `Example data` label | **in use** |
+| **`Vinayak-RZ/clapboard` Ask AI composition** | https://github.com/Vinayak-RZ/clapboard (verified paths on `main`: `packages/remotion-templates/src/stamped-film/components/FrameMascot.tsx`, `packages/remotion-templates/src/stamped-film/scenes/S11AskMascot.tsx`, `packages/remotion-templates/src/stamped-film/scenes/S13AskLotsAtRisk.tsx`, `packages/remotion-templates/src/stamped-film/scenes/S13AskMascot8D.tsx`, `stamped/context/sources/ask-product.md`) | Scroll-staged Ask AI choreography: typed prompt → reactive mascot (`listening → thinking → answering`) → cited answer + chart/table/timeline/queue | `components/v2/shared/AskAiShowcase.tsx` (`/` and `/platform`), commit `804f382` & 23 Dec scroll-only rebuild | Auto-timers, clickable tab buttons on homepage, fake claims without `Example data` label | **in use** |
 | **`bloub` mascot expression engine (MIT, Jérémy Perret)** | Local vendored `lib/mascot/bloub/` (`LICENSE` retained) | Pure-function-of-time face, eye gaze, blink, and easing math adapted onto Stamped's octagon pinwheel mask | `lib/mascot/engine.ts`, `components/v2/mascot/StampedMascot.tsx` | Keep MIT license notice intact | **in use** |
 
 ---
@@ -249,8 +249,10 @@ Generated from `Stamped-Energy/stamped-external` `design/brand-moodboard/REFEREN
 
 - **CVector canonical URL**: not recorded inside `DECISIONS.md` or `REFERENCES.json`.
 - **Parley footer reference URL** (referenced in commit `ce7bdad`): no external URL recorded in repo docs.
-- **`machyniq.com` / `stamped.ai.studio` / Bedrock**: not found in checked repo/moodboard files; do not cite URLs or claims until verified.
-- **`Vinayak-RZ/clapboard` exact `S13Ask*` file paths**: repo contains `packages/hyperframes-templates`, `packages/remotion-templates`, `packages/shared`, `films/README.md`; exact paths for `S13AskLotsAtRisk.tsx`, `S13AskMascot8D.tsx`, and `FrameMascot.tsx` were not verified on `main`.
+- **`https://machyniq.com/` (owner-supplied):** given directly by Vinayak Raizada as a positioning and website reference alongside Forgis.
+- **`https://stamped.ai.studio/` (owner-supplied):** given directly by Vinayak Raizada; he likes **only** its navbar and footer, and wants our website to be far better overall.
+- **Bedrock**: not found in checked repo/moodboard files; still unconfirmed.
+- **`Vinayak-RZ/clapboard` Ask AI paths (verified via `gh api` on `main`, 23 Dec 2026):** `packages/remotion-templates/src/stamped-film/components/FrameMascot.tsx`, `packages/remotion-templates/src/stamped-film/scenes/S11AskMascot.tsx`, `packages/remotion-templates/src/stamped-film/scenes/S13AskLotsAtRisk.tsx`, `packages/remotion-templates/src/stamped-film/scenes/S13AskMascot8D.tsx`, `stamped/context/sources/ask-product.md`.
 - **`getdesign.md` and `designprompts.dev`**: listed in `REFERENCES.json` without `https://` URL fields.
 - **VeriCut 9.5 (2024) PDF source**: local brochure sheets in `stamped-external/brochure/old-versions/ref/` with no recorded public URL.
 - **Olivetti / Pintori Archive.org scans** (`lfapintori0042`, `lfapintori0026`): copyright status unknown; internal moodboard reference only.
