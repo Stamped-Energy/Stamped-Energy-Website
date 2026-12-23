@@ -923,8 +923,6 @@ Architecture and workflow decisions for this project.
 
 **Decision:**
 - **Records:** six paper records straighten onto one shift clock. The rows lie down as the bed of the model and the plant is built on top of them. The record trays and rollers are removed from the printer scene.
-- **Decisions:** one example each of an order, a process setting, a material and an investment, each with its own picture in `components/v2/home/decisions/`. The kinds come from the plant twin pages in the technical section of `stamped-external`.
+- **Decisions:** one example each of an order, a process setting, a material and an investment, each with its own picture in `components/v2/home/decisions/`.
 - **Results:** one pinned scene. The same hundred marks rearrange for each approved figure, and all four figures stay readable below.
 - **Article:** the bundled copy is a shorter edit with pictures drawn by `scripts/article-figures.mjs`. The database copy and its pictures in `public/blog/` are unchanged.
-
-**Watch:** the technical pages list some plant twin studies as planned or on request. Sales should confirm what is offered before promising them.
