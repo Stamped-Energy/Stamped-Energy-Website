@@ -2,6 +2,7 @@
 
 ## Current Phase
 
+**Review pass and design kit (ADR-057)** on branch `feat/editorial-polish-pass`: every page reviewed for design, shop-floor accuracy and code; a separate preview copy for outside opinions; reusable design material in `design-library/kit/`.
 **Refinement pass (ADR-056)** on branch `feat/editorial-polish-pass`: the opening builds a detailed forge line from its parts, the decisions section uses four real plant documents, quality and drift graphics are redrawn, planning has a target figure, and the quality bar is written down in `docs/design/QUALITY_BAR.md`.
 
 **Records opening and wider decisions (ADR-055)** on branch `feat/editorial-polish-pass`: Home opens with loose paper records that line up on one clock and become the ground of the plant model; the decisions scene covers orders, settings, material and investment; the results have their own scene; Platform describes each agent more fully; the Faridabad note is a four-minute read with its own pictures.

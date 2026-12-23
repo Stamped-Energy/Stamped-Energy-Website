@@ -43,3 +43,9 @@ The second form writes the bed, body and fittings separately, with `stages.json`
 ## Checking a drawing quickly
 
 A drawing is a plain function of a canvas, a size and progress. Bundle it with `esbuild` into a blank page and draw eight or so moments side by side, at desktop and phone size. This takes seconds, and shows faults in the middle of a movement that a full page visit hides. Then look at it once in the built site.
+
+## Start from the kit
+
+- `design-library/kit/templates/Scene.tsx` and `drawing.ts` are working copies of the pattern above.
+- `node design-library/kit/tools/draw.mjs sheet <name>` shows a drawing at several moments without the site running.
+- `node design-library/kit/tools/walk.mjs <name> <path> <width> <height> <step>` photographs a page as it scrolls.

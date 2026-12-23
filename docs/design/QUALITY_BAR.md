@@ -1,6 +1,6 @@
 # Stamped quality bar
 
-Read this before you design, write or build anything for Stamped. It describes the look the owner approved on 24 December 2026 and how to reach it again. `DESIGN.md` holds the tokens. This file holds the judgement.
+Read this before you design, write or build anything for Stamped. It describes the look the owner approved on 24 December 2026 and how to reach it again. `DESIGN.md` holds the tokens. This file holds the judgement. [`design-library/kit/`](../../design-library/kit/README.md) holds approved frames, starter files and preview tools.
 
 ## The feeling
 
@@ -51,10 +51,25 @@ Use a different kind of picture for each section. The isometric machines are one
 - Idle movement is slow and small. No bouncing, no particles, no dots running along lines.
 - With reduced motion, show finished still pictures through `restSteps` or `restAt`.
 
+## True to the shop floor
+
+A plant head forgives a plain picture and never forgives a wrong one.
+
+- **Check the process.** Each drawing must survive a question from the engineer who runs it. Pearlite and ferrite follow the cooling rate, so a steel picture about tempering cannot show them changing.
+- **Check the order of work.** Heat, press, harden, temper, check, dispatch. A forging does not quench before it is hardened.
+- **Count the marks.** If the page says 10%, ten marks in a hundred change. If it says 20% more orders on time, 75 becomes 90.
+- **Keep one story straight.** Lot 3307 stops at 11:40 everywhere. The picture, its caption and the text beside it must agree.
+- **Match the photograph to the industry.** A cement works has a preheater tower. A chemical works has columns. Look at the picture, not at its file name.
+- **The right person signs.** Process changes go to the process engineer. The shift lead gets checks to make on the floor.
+
 ## Layout and type
 
 - White ground, `#F6F6F7` plates, obsidian for one or two dark chapters. Orange fills carry white text only.
 - Headlines in Hanken Grotesk 500, tight, broken by hand into good lines. Body in DM Sans, about 45 characters wide.
+- Start every scene with something already moving. An empty stage at the top of a scroll looks broken.
+- Two pieces of text never share a place while they change over. The first is gone before the second arrives.
+- A headline stays clear of the drawing at 1280 by 720 and 1366 by 768, the common laptop sizes, as well as at 1440.
+- Body copy is 16 pixels or more, supporting labels 14 or more.
 - One headline, one picture, one line of supporting text. If a side column fills up with options, show one option at a time and give the picture the full width.
 - Photographs are real plants, sharp and wide, with one light source. Never use generated people.
 
@@ -72,8 +87,9 @@ Uppercase mono labels above headings, numbered sections used as decoration, grid
 
 ## Before you say it is done
 
-1. Look at each scene at five or more scroll positions, at 1440 and 390 pixels wide. Most faults are in the middle of a movement.
+1. Look at each scene at five or more scroll positions, at 1440 and 390 pixels wide, with `design-library/kit/tools/walk.mjs`. Most faults are in the middle of a movement. Check the first screen at 1366 by 768 too.
 2. Check with reduced motion on.
-3. Check that no label touches a line, leaves the drawing or falls below 11 pixels.
-4. Run the build, the type check and `node design-library/scripts/check-bundle-isolation.mjs`.
-5. Record new decisions in `DECISIONS.md` and new sources in `docs/media-licenses.md`.
+3. Compare it with the approved frames in `design-library/kit/reference/`.
+4. Check that no label touches a line, leaves the drawing or falls below 11 pixels.
+5. Run the build, the type check and `node design-library/scripts/check-bundle-isolation.mjs`.
+6. Record new decisions in `DECISIONS.md` and new sources in `docs/media-licenses.md`.

@@ -939,3 +939,14 @@ Architecture and workflow decisions for this project.
 - **Figures:** "Up to 20% more orders on time" is added for planning. It has not been measured, so it carries `target: true` and is labelled as our target.
 - **Documents:** `docs/design/QUALITY_BAR.md` and `docs/design/SCENE_GUIDE.md` are the reference for new work, linked from `DESIGN.md`, `AGENTS.md`, `CLAUDE.md` and an always-on Cursor rule.
 - **Follow-up, same day:** the furnace map's dots and thick line are replaced by a crosshair, a route that follows the slope and a live contour of equal results. Trays travel through the machines, steel grains glow as a recipe passes, and orders that make way leave a dotted trace. The planning agent now shows a job lifted off a stopped press and set down on another.
+
+## ADR-057: Review pass, preview copy and a design kit (24 Dec 2026)
+
+**Context:** The owner likes the look and asked for one more review of every page, a preview link to show other people before the site goes live, and design material that lets other agents reach the same quality.
+
+**Decision:**
+- **Shop-floor facts:** the steel case is about cooling rate, orders run heat to dispatch in the real sequence, examples agree with their pictures, and each figure changes the exact number of marks it claims.
+- **Clarity:** the limits scene opens with proposals already moving and a phone version of the signed slip. The ask-your-plant panel answers sooner and keeps its height. The second world model chapter is retitled "Try a change there first." Text never overlaps while scenes change.
+- **Layout:** the Platform opening clears its headline on small laptops, article figures are redrawn for phones, notes are shown large while there are fewer than four, and the mark leaves the column on article pages.
+- **Preview copy:** `SITE_PREVIEW=1` keeps a deployment out of search results and stops the enquiry form from saving or sending. The copy runs without database or mail settings, so it shows the bundled article. It must never be set on the live site.
+- **Design kit:** `design-library/kit/` holds approved frames, starters, vector drawings and preview tools.

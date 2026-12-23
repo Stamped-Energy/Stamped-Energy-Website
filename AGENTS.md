@@ -2,7 +2,7 @@
 
 ## Project
 
-**Anything a visitor will see is held to [`docs/design/QUALITY_BAR.md`](docs/design/QUALITY_BAR.md).** Read it first, then [`docs/design/SCENE_GUIDE.md`](docs/design/SCENE_GUIDE.md) if the work moves. The current site is the reference for look and finish.
+**Anything a visitor will see is held to [`docs/design/QUALITY_BAR.md`](docs/design/QUALITY_BAR.md).** Read it first, then [`docs/design/SCENE_GUIDE.md`](docs/design/SCENE_GUIDE.md) if the work moves. The current site is the reference for look and finish. Start new scenes from [`design-library/kit/`](design-library/kit/README.md), which has approved frames, starter files, editable drawings and preview tools.
 
 Main website for Stamped Energy. Read [`docs/design/INSPIRATION.md`](docs/design/INSPIRATION.md) before design work, and add an entry when a new reference is used. **Editorial design system (locked 22 Dec 2026):** [`DESIGN.md`](DESIGN.md), [`docs/design/brand-tokens.md`](docs/design/brand-tokens.md), and handoff assets in [`docs/design/v2-handoff/`](docs/design/v2-handoff/) (`STAMPED_WEBSITE_DESIGN_SYSTEM.md`, `FORGIS_MOTION_STUDY.md`, SVGs, motion prototype).
 

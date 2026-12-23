@@ -1,6 +1,6 @@
 # Stamped Design Library
 
-One self-contained library for agents and designers working on `Stamped-Energy/Stamped-Energy-Website` (private repository). Everything lives here so you do not have to clone `stamped-external`, `stamped`, or `clapboard` just to inspect a machine part, twin icon, mascot state, animation reference, token, or brand board.
+One self-contained library for agents and designers working on `Stamped-Energy/Stamped-Energy-Website` (a public repository, so commit nothing confidential here). Everything lives here so you do not have to clone `stamped-external`, `stamped`, or `clapboard` just to inspect a machine part, twin icon, mascot state, animation reference, token, or brand board.
 
 > **Public-site boundary:** Nothing inside `design-library/` may reach the live `stamped.work` site. It sits outside `public/`, `app/`, and the Next.js bundle, and is excluded from `tsconfig.json` and ESLint. Items flagged `"publicSafe": false` in `index.json` carry internal or client names and must never be copied to public pages.
 
@@ -8,6 +8,7 @@ One self-contained library for agents and designers working on `Stamped-Energy/S
 
 ## Quick start
 
+- **Building something new? Start with [`kit/`](kit/README.md):** approved frames, starter files, editable drawings and preview tools
 - **Search assets programmatically:** read `design-library/index.json`
 - **Open the local visual gallery:** run `npx serve design-library` or `python3 -m http.server 4173 --directory design-library` and open `http://localhost:4173/gallery/`
 - **Re-split machine SVGs into parts (lossless):** `node design-library/scripts/split-machines.mjs`
@@ -19,6 +20,7 @@ One self-contained library for agents and designers working on `Stamped-Energy/S
 
 | Folder | Contents | Primary source |
 |---|---|---|
+| `kit/` | Starter files, approved reference frames, nine plant drawings as SVG, and two preview tools | maintained here |
 | `machines/` | 18 detailed isometric anatomy machines (assembled light + dark SVGs, 156 split named part SVGs, `build.mjs`, `manifest.json`, vendored MIT anatomy kit) + exploded Figma SVG board | `stamped-external` (`eafa12f`), disk |
 | `twin-kit/` | Canonical living digital twin prototype kit (49 machine archetypes × 5 states = 245 SVGs, composer, layouts, zones, flows, building, coverage, tools), product UI twin components/lib/SVGs, living-twin reference specs (8 plant lines), zoom-motion scripts | `stamped` (`ab0f7657`), `stamped-external` (`eafa12f`) |
 | `mascot/` | Product UI mascot engine & React components (MIT bloub base, includes newer `calm` reduced-motion mode). Website copy in `components/v2/mascot/StampedMascot.tsx` is indexed in place | `stamped` (`ab0f7657`) |

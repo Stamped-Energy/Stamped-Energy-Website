@@ -515,8 +515,8 @@
 <g clip-path="url(#c0)"><path d="M1205 423.47L1205 430L1199.57 430L1199.45 429.48Z" fill="rgb(241,242,243)"/></g>
 <g clip-path="url(#c0)"><path d="M1205 426.74L1200.56 430" fill="none" stroke="rgba(11,14,17,0.620)" stroke-width="1.85" stroke-linecap="butt" stroke-linejoin="miter"/></g>
 <g clip-path="url(#c0)"><path d="M1205 423.47L1205 430L1199.57 430L1199.45 429.48Z" fill="none" stroke="#0B0E11" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter"/></g>
-<path d="M32 384L199.72 384A14 14 0 0 1 213.72 398L213.72 398A14 14 0 0 1 199.72 412L32 412A14 14 0 0 1 18 398L18 398A14 14 0 0 1 32 384Z" fill="#F75440"/>
-<text x="28.5" y="403.9" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="14" text-anchor="start" fill="#FFFFFF">Tempered slightly hotter</text>
+<path d="M32 384L185.16 384A14 14 0 0 1 199.16 398L199.16 398A14 14 0 0 1 185.16 412L32 412A14 14 0 0 1 18 398L18 398A14 14 0 0 1 32 384Z" fill="#F75440"/>
+<text x="28.5" y="403.9" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="14" text-anchor="start" fill="#FFFFFF">Cooled slightly slower</text>
 <text x="1152" y="17.25" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="start" fill="#0B0E11">Hardness</text>
 <path d="M1152 182.88L1192 182.88L1192 273.12L1152 273.12Z" fill="rgba(247,84,64,0.14)"/>
 <path d="M1152 416L1172 416" fill="none" stroke="rgba(11,14,17,0.800)" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter"/>
