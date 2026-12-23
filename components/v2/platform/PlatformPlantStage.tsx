@@ -17,6 +17,11 @@ type Stop = {
   id: string;
   name: string;
   line: string;
+  /** How it works, in two sentences. */
+  how: string;
+  /** The records it reads, and who hears from it. */
+  from: string;
+  to: string;
   example: string;
   /** Machines the agent is reading, and what it sees at the first one. */
   hot: readonly MachineId[];
@@ -37,6 +42,9 @@ const STOPS: readonly Stop[] = [
     id: "process",
     name: "Process",
     line: "Finds the setting each machine runs best at.",
+    how: "It learns from your best runs how each machine behaves, then tries the next setting on the model. Only a setting that stays inside your limits is put forward.",
+    from: "Temperatures, pressures, speeds, cycle times",
+    to: "Process engineer",
     example: "The boiler holds full fire while the kiln waits. Ease it back until the next batch is ready.",
     hot: ["steam-boiler"],
     reads: "Flue gas oxygen",
@@ -47,6 +55,9 @@ const STOPS: readonly Stop[] = [
     id: "maintenance",
     name: "Maintenance",
     line: "Hears a machine wearing before it stops.",
+    how: "It learns what healthy looks like for each machine from the signals it already gives. When one moves away and stays away, it names the likely part and the best hour to fix it.",
+    from: "Vibration, motor current, stop history",
+    to: "Maintenance lead",
     example: "The drive-end bearing on the cooling pump is getting louder. Look at it at Sunday's stop.",
     hot: ["pump-skid"],
     reads: "Bearing vibration",
@@ -57,6 +68,9 @@ const STOPS: readonly Stop[] = [
     id: "quality",
     name: "Quality",
     line: "Catches a batch while it can still be saved.",
+    how: "It joins process readings, material and lab results for every lot. A lot that starts to look like past scrap is flagged, with the likely causes ranked and the records beside them.",
+    from: "Process readings, material heats, lab results",
+    to: "Quality engineer",
     example: "The kiln shell is running cooler than your best runs. Correct it before this batch comes out soft.",
     hot: ["rotary-kiln"],
     reads: "Shell temperature",
@@ -67,6 +81,9 @@ const STOPS: readonly Stop[] = [
     id: "planning",
     name: "Planning",
     line: "Rebuilds the plan when the shift changes.",
+    how: "A breakdown, a rush order or late material changes everything after it. It tries the workable sequences on the model and shows what each does to output, energy and dates.",
+    from: "Orders, stock, machine status, due dates",
+    to: "Production planner",
     example: "Clean the heat exchanger between two grades, and Friday's order still ships.",
     hot: ["heat-exchanger"],
     reads: "Outlet temperature",
@@ -140,7 +157,7 @@ export function PlatformPlantStage() {
     const view: AnatomyView = {
       scale: base * mix(reach(from.zoom), reach(to.zoom)) * (1 - lift),
       cx: wide ? lerp(w * 0.6, w * 0.68, away) : w * 0.5,
-      cy: wide ? lerp(h * 0.7, h * 0.55, away) : lerp(h * 0.62, h * 0.4, away),
+      cy: wide ? lerp(h * 0.7, h * 0.55, away) : lerp(h * 0.62, h * 0.33, away),
       focus: [mix(from.focus[0], to.focus[0]) + Math.sin(seconds * 0.22) * 6, mix(from.focus[1], to.focus[1]), mix(from.focus[2], to.focus[2])],
     };
     const lit = (id: MachineId) => (from.hot.includes(id) ? 1 - k : 0) + (to.hot.includes(id) ? k : 0);
@@ -218,14 +235,23 @@ export function PlatformPlantStage() {
                 stopRefs.current[i] = el;
               }}
               style={{ opacity: 0 }}
-              className="absolute inset-x-5 bottom-8 sm:inset-x-6 lg:inset-x-auto lg:bottom-auto lg:left-10 lg:top-1/2 lg:w-[27rem] lg:-translate-y-1/2"
+              className="absolute inset-x-5 bottom-8 sm:inset-x-6 lg:inset-x-auto lg:bottom-auto lg:left-10 lg:top-1/2 lg:w-[29rem] lg:-translate-y-1/2"
             >
               <div className="bg-white/88 lg:bg-transparent">
-                <h2 className="font-display text-[clamp(2.6rem,5.4vw,5rem)] font-medium leading-none tracking-[-0.045em] text-on-surface">{stop.name}</h2>
+                <h2 className="font-display text-[clamp(2.3rem,5.4vw,5rem)] font-medium leading-none tracking-[-0.045em] text-on-surface">{stop.name}</h2>
                 <p className="mt-3 max-w-[24ch] font-display text-[1.2rem] font-medium leading-snug tracking-[-0.02em] text-on-surface md:mt-5 md:text-[1.45rem]">
                   {stop.line}
                 </p>
-                <p className="mt-3 max-w-[36ch] text-[0.98rem] leading-7 text-on-surface-variant md:mt-4">
+                <p className="mt-3 max-w-[46ch] text-[0.98rem] leading-[1.6] text-on-surface-variant md:mt-4 md:text-[1.04rem] md:leading-7">{stop.how}</p>
+                <dl className="mt-5 hidden max-w-[27rem] text-[0.98rem] leading-6 lg:block">
+                  {[["Reads", stop.from], ["Tells", stop.to]].map(([term, text]) => (
+                    <div key={term} className="grid grid-cols-[4.5rem_minmax(0,1fr)] border-t border-outline-variant py-2.5">
+                      <dt className="text-on-surface-variant">{term}</dt>
+                      <dd className="font-medium text-on-surface">{text}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <p className="mt-3 max-w-[46ch] text-[0.98rem] leading-[1.6] text-on-surface-variant md:mt-4 md:leading-7">
                   <span className="font-medium text-primary">Example.</span> {stop.example}
                 </p>
                 <Link

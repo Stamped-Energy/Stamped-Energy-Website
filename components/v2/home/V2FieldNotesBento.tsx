@@ -1,13 +1,12 @@
 import Link from "next/link";
 
 import { ContentImage } from "@/components/ui/ContentImage";
-import { FloorFigures } from "@/components/v2/home/FloorFigures";
 import { RevealHeading } from "@/components/v2/shared/RevealHeading";
 import { ScrollParallax } from "@/components/v2/shared/ScrollMotion";
 import { v2HomeContent } from "@/lib/content";
 import { getHomepageResourceContent } from "@/lib/content/homepage-spotlight";
 
-/** Press first, then the figures from the floor, then two field notes. */
+/** Press first, then two field notes. */
 export async function V2FieldNotesBento() {
   const { fieldNotes } = v2HomeContent;
   const { content } = await getHomepageResourceContent();
@@ -49,8 +48,6 @@ export async function V2FieldNotesBento() {
             />
           </ScrollParallax>
         </a>
-
-        <FloorFigures />
 
         <div className="mt-20 grid gap-12 md:mt-28 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] md:items-end md:gap-10 lg:gap-16">
           {[lead, second].map((item, i) =>

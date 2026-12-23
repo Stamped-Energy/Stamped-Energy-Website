@@ -4,60 +4,180 @@ import { useRef } from "react";
 
 import { usePlantCanvas } from "@/components/v2/plant/usePlantCanvas";
 import { v2HomeContent } from "@/lib/content";
-import { smootherstep } from "@/lib/motion/scroll-curve";
+import { clamp, lerp, sampleWindow, smootherstep } from "@/lib/motion/scroll-curve";
 import { useTrack } from "@/lib/motion/useTrack";
 
 const { items, source } = v2HomeContent.figures;
 
-/** A hundred strokes, one for each per cent. The share a plant saves drops away; the share it gains grows on the end. */
-function Strokes({ percent, gain }: { percent: number; gain: boolean }) {
-  const ref = useRef<HTMLDivElement>(null);
+/** A hundred marks, plus the fifteen that a better process adds. */
+const MARKS = 115;
+type Mark = { x: number; y: number; w: number; h: number; r: number; hot: number; hollow: number; show: number };
+type Layout = (i: number, done: number, w: number, h: number) => Mark;
+
+const mark = (m: Partial<Mark> & { x: number; y: number; w: number; h: number }): Mark => ({ r: 2, hot: 0, hollow: 0, show: 1, ...m });
+
+/** Scrap: a tray of a hundred bad parts. Forty of them never happen. */
+const scrap: Layout = (i, done, w, h) => {
+  const cols = w > h * 1.6 ? 20 : 10;
+  const rows = 100 / cols;
+  const cell = Math.min(w / cols, h / rows);
+  const d = cell * 0.7;
+  const n = Math.min(i, 99);
+  const [c, r] = [Math.floor(n / rows), n % rows];
+  const gone = i >= 60 ? done : 0;
+  const x = (w / cols) * (c + 0.5);
+  return mark({ x: x - d / 2, y: h / 2 + (r - (rows - 1) / 2) * cell - d / 2, w: d, h: d, r: d / 2, hot: gone, hollow: gone, show: i < 100 ? 1 : 0 });
+};
+
+/** Downtime: seven stops along a week, a hundred marks long in all. The ends of the stops fall flat, because the line is running. */
+const STOPS = [[0.02, 18, 5], [0.17, 9, 3], [0.28, 24, 8], [0.49, 7, 2], [0.59, 15, 4], [0.75, 11, 3], [0.88, 16, 5]] as const;
+const PLACE = STOPS.flatMap(([at, long, saved]) => Array.from({ length: long }, (_, n) => ({ at, n, saved: n >= long - saved })));
+const downtime: Layout = (i, done, w, h) => {
+  const { at, n, saved } = PLACE[Math.min(i, 99)];
+  const pitch = w / 160;
+  const flat = saved ? done : 0;
+  const tall = lerp(h * 0.72, Math.max(4, h * 0.022), flat);
+  return mark({ x: at * w + n * pitch, y: h * 0.86 - tall, w: lerp(pitch * 0.58, pitch * 1.05, flat), h: tall, r: 1, hot: flat, show: i < 100 ? 1 : 0 });
+};
+
+/** Process efficiency: five rows of good output from the same machines. Each row grows by three. */
+const output: Layout = (i, done, w, h) => {
+  const extra = i >= 100;
+  const row = i % 5;
+  const col = Math.floor(i / 5);
+  const pitch = w / 23;
+  const tall = Math.min(h / 5, pitch * (w > h * 1.6 ? 1.5 : 3.6));
+  return mark({ x: col * pitch, y: h / 2 + (row - 2) * tall - tall * 0.36, w: pitch * 0.72, h: tall * 0.72, r: Math.min(5, pitch * 0.14), hot: extra ? 1 : 0, show: extra ? done : 1 });
+};
+
+/** Energy: a load curve through the day, one block for each per cent. The peaks come off. */
+const LOAD = [3, 3, 4, 4, 6, 8, 8, 6, 5, 4, 4, 5, 7, 8, 7, 5, 4, 3, 3, 3] as const;
+const BLOCKS = LOAD.flatMap((tall, c) => Array.from({ length: tall }, (_, r) => ({ c, r, off: r >= 6 }))).sort((a, b) => Number(a.off) - Number(b.off));
+const energy: Layout = (i, done, w, h) => {
+  const { c, r, off } = BLOCKS[Math.min(i, BLOCKS.length - 1)];
+  const [cw, ch] = [w / LOAD.length, h / 8.6];
+  const gone = off ? done : 0;
+  return mark({ x: c * cw + cw * 0.08, y: h - (r + 1) * ch + ch * 0.1 - gone * ch * 0.45, w: cw * 0.84, h: ch * 0.8, r: Math.min(5, cw * 0.1), hot: gone, hollow: gone, show: i < BLOCKS.length ? 1 : 0 });
+};
+
+const LAYOUTS: readonly Layout[] = [scrap, downtime, output, energy];
+const UNITS = [
+  "Each mark is one per cent of today's scrap.",
+  "Each mark is one per cent of today's downtime.",
+  "Each mark is one per cent of what the process gives today.",
+  "Each mark is one per cent of today's energy cost.",
+] as const;
+/** Reduced motion: one finished picture per figure. */
+const STILLS = [0.17, 0.42, 0.67, 1] as const;
+
+const tint = (t: number) => `rgb(${[11, 14, 17].map((v, k) => Math.round(lerp(v, [247, 84, 64][k], clamp(t)))).join(",")})`;
+
+/** The approved figures. The same hundred marks rearrange into what each figure is about, and its share changes. */
+export function FloorFigures() {
+  const trackRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const progress = useTrack(ref, undefined, { start: "top 92%", end: "top 48%" });
+  const bigRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const listRefs = useRef<(HTMLLIElement | null)[]>([]);
+
+  const progress = useTrack(
+    trackRef,
+    (p) => {
+      const x = clamp(p, 0, 0.9999) * items.length;
+      items.forEach((_, i) => {
+        const on = sampleWindow(x - i, [i ? -0.1 : -2, i ? 0.06 : -1, i === items.length - 1 ? 8 : 0.82, i === items.length - 1 ? 9 : 0.94]);
+        const big = bigRefs.current[i];
+        if (big) {
+          big.style.opacity = on.toFixed(3);
+          big.style.transform = `translate3d(0, ${((1 - on) * (x > i ? -18 : 18)).toFixed(1)}px, 0)`;
+        }
+        listRefs.current[i]?.style.setProperty("--fill", clamp(x - i).toFixed(3));
+        listRefs.current[i]?.style.setProperty("--on", on.toFixed(3));
+      });
+    },
+    { restSteps: STILLS },
+  );
 
   usePlantCanvas(canvasRef, (ctx, w, h) => {
-    const total = gain ? 100 + percent : 100;
-    // Every row uses the same spacing, so the rows can be compared.
-    const pitch = w / 115;
-    for (let i = 0; i < total; i += 1) {
-      const n = i - (total - percent);
-      const on = n < 0 ? 0 : smootherstep((progress.current * 1.7 - (gain ? n / percent : 1 - n / percent) * 0.7) / 1);
-      const tall = n < 0 ? 1 : gain ? on : 1 - on * 0.78;
-      ctx.fillStyle = n < 0 || (!gain && on < 0.35) ? "#0B0E11" : "#F75440";
-      ctx.fillRect(i * pitch, h * (1 - tall), Math.max(1.4, pitch * 0.42), h * tall);
+    const x = clamp(progress.current, 0, 0.9999) * LAYOUTS.length;
+    const n = Math.floor(x);
+    const f = x - n;
+    const last = n === LAYOUTS.length - 1;
+    for (let i = 0; i < MARKS; i += 1) {
+      const late = ((i * 37) % 100) / 100;
+      const done = smootherstep((f - 0.16 - late * 0.16) / 0.26);
+      const a = LAYOUTS[n](i, done, w, h);
+      const go = last ? 0 : smootherstep((f - 0.74 - late * 0.08) / 0.18);
+      const b = go > 0 ? LAYOUTS[n + 1](i, 0, w, h) : a;
+      const m = go > 0 ? (Object.fromEntries((Object.keys(a) as (keyof Mark)[]).map((k) => [k, lerp(a[k], b[k], go)])) as Mark) : a;
+      if (m.show < 0.01) continue;
+      const colour = tint(m.hot);
+      ctx.globalAlpha = m.show;
+      ctx.beginPath();
+      ctx.roundRect(m.x, m.y, Math.max(1, m.w), Math.max(1, m.h), Math.max(0, m.r));
+      if (m.hollow < 0.99) {
+        ctx.globalAlpha = m.show * (1 - m.hollow);
+        ctx.fillStyle = colour;
+        ctx.fill();
+      }
+      if (m.hollow > 0.01) {
+        ctx.globalAlpha = m.show * m.hollow;
+        ctx.strokeStyle = colour;
+        ctx.lineWidth = 1.75;
+        ctx.stroke();
+      }
     }
+    ctx.globalAlpha = 1;
   });
 
   return (
-    <div ref={ref} className="relative h-14 w-full md:h-[5.5rem]" aria-hidden>
-      <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
-    </div>
-  );
-}
-
-/** The approved figures, each drawn as its share of a hundred. */
-export function FloorFigures() {
-  return (
-    <div className="mt-20 md:mt-32">
-      <ul className="key-numbers">
-        {items.map((item) => (
-          <li
-            key={item.label}
-            className="grid items-end gap-x-16 gap-y-7 border-t border-outline-variant py-9 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] md:py-10"
-          >
-            <div>
-              <p className="font-display font-medium tracking-[-0.03em] text-on-surface">
-                <span className="text-[1.15rem] tracking-[-0.02em] md:text-[1.4rem]">Up to </span>
-                <span className="text-[clamp(4rem,8.2vw,7.6rem)] leading-[0.86] tracking-[-0.06em] text-primary">{item.value}</span>
-                <span className="ml-3 text-[1.35rem] md:text-[1.8rem]">{item.label}</span>
-              </p>
-              <p className="mt-3 max-w-[44ch] text-[1.02rem] leading-7 text-on-surface-variant">{item.note}</p>
-            </div>
-            <Strokes percent={parseInt(item.value, 10)} gain={item.label.includes("better")} />
-          </li>
-        ))}
-      </ul>
-      <p className="border-t border-outline-variant pt-5 text-[0.98rem] text-on-surface-variant">{source}</p>
-    </div>
+    <section ref={trackRef} id="results" data-nav-theme="light" className="relative min-h-[380svh] scroll-mt-20 bg-white md:min-h-[440svh]">
+      <div className="sticky top-0 h-[100svh] min-h-[640px] overflow-hidden pb-7 pt-24 md:pb-10 md:pt-28">
+        <div className="mx-auto flex h-full max-w-[1400px] flex-col px-5 sm:px-6 lg:px-10">
+          <div className="relative h-[12.6rem] shrink-0 md:h-[13.5rem]" aria-hidden>
+            {items.map((item, i) => (
+              <div
+                key={item.label}
+                ref={(el) => {
+                  bigRefs.current[i] = el;
+                }}
+                style={{ opacity: i ? 0 : 1 }}
+                className="absolute inset-0 flex flex-col justify-between gap-3 md:flex-row md:items-end md:gap-12"
+              >
+                <p className="font-display font-medium leading-[0.86] tracking-[-0.03em] text-on-surface">
+                  <span className="block text-[1.3rem] leading-none tracking-[-0.02em] md:text-[1.8rem]">Up to</span>
+                  <span className="mt-2 inline-block text-[clamp(5.6rem,14vw,12rem)] leading-[0.82] tracking-[-0.065em] text-primary md:mt-3">{item.value}</span>
+                  <span className="mt-3 block text-[clamp(1.45rem,3.2vw,3rem)] leading-none tracking-[-0.035em] md:ml-6 md:mt-0 md:inline">{item.label}</span>
+                </p>
+                <div className="text-[1rem] leading-6 md:max-w-[19rem] md:text-[1.08rem] md:leading-7">
+                  <p className="text-on-surface">{item.note}</p>
+                  <p className="mt-1 hidden text-on-surface-variant md:block">{UNITS[i]}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="relative my-8 min-h-0 flex-1 md:my-10">
+            <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" role="img" aria-label="A hundred marks rearrange for each figure, and the share that a plant saves or gains turns orange." />
+          </div>
+          <ul className="key-numbers grid shrink-0 grid-cols-2 gap-x-5 gap-y-3 md:grid-cols-4 md:gap-x-8">
+            {items.map((item, i) => (
+              <li
+                key={item.label}
+                ref={(el) => {
+                  listRefs.current[i] = el;
+                }}
+                style={{ ["--on" as string]: i ? 0 : 1, ["--fill" as string]: 0 }}
+                className="relative border-t border-outline-variant pt-3 font-display font-medium tracking-[-0.018em]"
+              >
+                <span className="absolute -top-px left-0 h-0.5 w-full origin-left bg-primary" style={{ transform: "scaleX(var(--fill))" }} aria-hidden />
+                <p className="text-[0.95rem] leading-snug text-on-surface opacity-[calc(0.62+var(--on)*0.38)] md:text-[1.1rem]">
+                  Up to {item.value} {item.label}
+                </p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-4 shrink-0 text-[0.95rem] text-on-surface-variant">{source}</p>
+        </div>
+      </div>
+    </section>
   );
 }

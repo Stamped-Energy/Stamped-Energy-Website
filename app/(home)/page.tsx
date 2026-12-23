@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 
+import { FloorFigures } from "@/components/v2/home/FloorFigures";
 import { V2AgentsScene } from "@/components/v2/home/V2AgentsScene";
 import { V2ClosingBand } from "@/components/v2/home/V2ClosingBand";
 import { V2FieldNotesBento } from "@/components/v2/home/V2FieldNotesBento";
 import { V2HomeFaq } from "@/components/v2/home/V2HomeFaq";
 import { V2HomeHero } from "@/components/v2/home/V2HomeHero";
-import { V2RecordsPrinter } from "@/components/v2/home/V2RecordsPrinter";
+import { V2RecordsToModel } from "@/components/v2/home/V2RecordsToModel";
 import { V2PlanScene } from "@/components/v2/home/V2PlanScene";
 import { V2VerificationBand } from "@/components/v2/home/V2VerificationBand";
 import { V2WorldModelScroll } from "@/components/v2/home/V2WorldModelScroll";
@@ -37,12 +38,13 @@ export default function HomePage() {
         ]}
       />
       <V2HomeHero />
-      <V2RecordsPrinter />
+      <V2RecordsToModel />
       <V2WorldModelScroll />
       <V2PlanScene />
       <V2AgentsScene />
       <V2VerificationBand />
       <AskAiShowcase surface="muted" />
+      <FloorFigures />
       <V2FieldNotesBento />
       <V2HomeFaq />
       <V2ClosingBand />
