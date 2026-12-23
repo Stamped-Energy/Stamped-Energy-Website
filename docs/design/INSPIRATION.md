@@ -256,3 +256,9 @@ Generated from `Stamped-Energy/stamped-external` `design/brand-moodboard/REFEREN
 - **`getdesign.md` and `designprompts.dev`**: listed in `REFERENCES.json` without `https://` URL fields.
 - **VeriCut 9.5 (2024) PDF source**: local brochure sheets in `stamped-external/brochure/old-versions/ref/` with no recorded public URL.
 - **Olivetti / Pintori Archive.org scans** (`lfapintori0042`, `lfapintori0026`): copyright status unknown; internal moodboard reference only.
+
+## 23 Dec 2026: Polish pass (ADR-051)
+
+- **Used:** masked line reveals for headings, one scroll-driven scene per idea, large display type with open space, and a full-width closing section.
+- **Made our own:** the scenes draw one example forge lot moving from six records, to a model, to a change checked against limits. All artwork is drawn in code; nothing was imported from the design library.
+- **Left out:** glows, gradients, count-up numbers, autoplay scenes and stock photos inside the story.

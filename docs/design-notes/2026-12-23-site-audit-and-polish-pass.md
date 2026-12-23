@@ -40,3 +40,16 @@ The palette, type pairing, exploded kiln, stacking agent cards, retracting navba
 - Scroll drives the scenes. No tabs, timers or instructions.
 - Example data is labelled as example data. No customer names, savings or results are added.
 - The 16-band arc still appears once, in the limits scene.
+
+## Result and checks (23 Dec 2026)
+
+- Checked 16 pages on the production build at 390px and 1440px wide, and again at 1440px with reduced motion: no sideways scroll, no broken images, one `h1` per page, and every heading appears when it is in view.
+- `seo:check` and `seo:metadata-verify` pass.
+- A React hydration error (#418) appeared once in the desktop app's browser pane on an earlier build. It did not recur in the 48 page checks. Cause not confirmed.
+
+### Open
+
+- The two fallback field notes on the homepage link to posts that return 404 when the CMS is not connected. Check them against the live CMS.
+- `/platform` and `/solutions/process` share one hero photo.
+- The press date on the site and the year in the India Today link do not match.
+- Not checked: tablet widths, short laptop screens, Safari and real phones.

@@ -582,12 +582,6 @@ export function PlatformLineAgentsStage() {
               {/* Subtle etched floor zone frame lines (fade smoothly when zoomed in) */}
               <g ref={floorWatermarkRef}>
                 <path d="M 105 848 L 2285 848" fill="none" stroke="#0B0E11" strokeOpacity="0.06" strokeWidth="1.5" strokeDasharray="4 10" />
-                <text x="120" y="880" fill="#0B0E11" fillOpacity="0.22" fontSize="18" fontFamily="monospace" letterSpacing="4">
-                  LINE 01  //  CONNECTED WORLD MODEL
-                </text>
-                <text x="2060" y="880" fill="#0B0E11" fillOpacity="0.22" fontSize="18" fontFamily="monospace" letterSpacing="4">
-                  LOOP FEED
-                </text>
               </g>
 
               {/* Return telemetry feedback bus linking M4 back beneath the floor */}
