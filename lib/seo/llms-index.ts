@@ -47,16 +47,7 @@ const STATIC_SEO_ENTRIES: PageSeoConfig[] = [
   PAGE_SEO.home,
   PAGE_SEO.platform,
   PAGE_SEO.solutions,
-  PAGE_SEO.solutionsProcess,
-  PAGE_SEO.solutionsQuality,
-  PAGE_SEO.solutionsPlanning,
-  PAGE_SEO.solutionsMaintenance,
   PAGE_SEO.industries,
-  PAGE_SEO.industriesAutomotive,
-  PAGE_SEO.industriesSteel,
-  PAGE_SEO.industriesCement,
-  PAGE_SEO.industriesPharma,
-  PAGE_SEO.industriesChemical,
   PAGE_SEO.caseStudies,
   PAGE_SEO.about,
   PAGE_SEO.contact,
@@ -79,7 +70,7 @@ function pushAboutTheNameSection(lines: string[], siteUrl: string): void {
   lines.push(
     `- Suite: ${STAMPED_SUITE_NAME} — product lines cover process, quality, production and planning, maintenance, control and energy.`,
   );
-  lines.push("- Legacy URL /solutions/load-energy now redirects (308) to /solutions/process.");
+  lines.push("- Agent pages under /solutions/ and industry pages under /industries/ now redirect (308) to sections of /solutions and /industries.");
   pushBlank(lines);
 }
 
@@ -326,10 +317,10 @@ export async function buildLlmsFullTxtBody(): Promise<string> {
   lines.push("## Pages by plant question");
   pushBlank(lines);
   lines.push(
-    `- Rejection rate / process drift → [${PAGE_SEO.solutionsQuality.absoluteTitle}](${SITE_URL}${PAGE_SEO.solutionsQuality.path}): ${PAGE_SEO.solutionsQuality.description}`,
+    `- Rejection rate / process drift → [${PAGE_SEO.solutions.absoluteTitle}](${SITE_URL}${PAGE_SEO.solutions.path}): ${PAGE_SEO.solutions.description}`,
   );
   lines.push(
-    `- Process drift / set-point optimisation → [${PAGE_SEO.solutionsProcess.absoluteTitle}](${SITE_URL}${PAGE_SEO.solutionsProcess.path}): ${PAGE_SEO.solutionsProcess.description}`,
+    `- Process drift / set-point optimisation → [${PAGE_SEO.solutions.absoluteTitle}](${SITE_URL}${PAGE_SEO.solutions.path}): ${PAGE_SEO.solutions.description}`,
   );
   lines.push(
     `- Furnace idle / weekend holding energy → [Weekend furnace holding: the silent cost in heat treatment](${SITE_URL}/blog/weekend-furnace-holding-heat-treatment-cost): ${BLOG_POST_SEO_META_DESCRIPTION["weekend-furnace-holding-heat-treatment-cost"]}`,
@@ -341,7 +332,7 @@ export async function buildLlmsFullTxtBody(): Promise<string> {
     `- Using existing ERP / SCADA / quality data (no new hardware) → [${PAGE_SEO.platform.absoluteTitle}](${SITE_URL}${PAGE_SEO.platform.path}): ${PAGE_SEO.platform.description}`,
   );
   lines.push(
-    `- Forging and auto-component plants → [${PAGE_SEO.industriesAutomotive.absoluteTitle}](${SITE_URL}${PAGE_SEO.industriesAutomotive.path}): ${PAGE_SEO.industriesAutomotive.description}`,
+    `- Forging and auto-component plants → [${PAGE_SEO.industries.absoluteTitle}](${SITE_URL}${PAGE_SEO.industries.path}): ${PAGE_SEO.industries.description}`,
   );
   lines.push(
     `- Is Stamped an MES? → [${PAGE_SEO.platform.absoluteTitle}](${SITE_URL}${PAGE_SEO.platform.path}): ${PAGE_SEO.platform.description}`,

@@ -49,9 +49,9 @@ export const PAGE_SEO = {
   /** @deprecated Use PAGE_SEO.platform. Kept for transitional imports. */
   howItWorks: HOW_IT_WORKS_SEO,
   solutions: {
-    absoluteTitle: "What we improve | Industrial AI | Stamped",
+    absoluteTitle: "AI agents for manufacturing plants | Stamped",
     description:
-      "Stamped improves process, quality and planning from the data you already log, inside limits set beforehand, with energy counted in each.",
+      "Four AI agents for process, quality, planning and maintenance. Each tries its fix on a model of your plant first, inside limits your team sets.",
     path: "/solutions",
     keywords: [
       "process optimisation manufacturing",
@@ -61,65 +61,6 @@ export const PAGE_SEO = {
       "energy and load optimisation",
       "utilities energy manufacturing",
       "decarbonisation manufacturing",
-    ],
-  },
-  solutionsProcess: {
-    absoluteTitle: "Process drift detection for plants | Stamped Process",
-    description:
-      "Stamped detects process drift against your plant's best runs, tries the next setting on a model of the line first, and works only inside limits set beforehand.",
-    path: "/solutions/process",
-    keywords: [
-      "process optimisation manufacturing",
-      "control optimisation manufacturing",
-      "digital twin process control",
-      "induction billet heater temperature control",
-      "set point drift manufacturing",
-    ],
-  },
-  solutionsQuality: {
-    absoluteTitle: `${SOLUTION_AREA_PRODUCT_LINE_TITLE.quality} | Catch drift before a batch is rejected`,
-    description:
-      "Stamped Quality catches process drift before a forging or casting batch is rejected, then traces each reject to its root cause with the record behind it.",
-    path: "/solutions/quality",
-    keywords: [
-      "predictive quality manufacturing",
-      "quality and rejection reduction",
-      "real-time quality alarms",
-      "rejection reduction auto component",
-      "reduce rejection in forging",
-      "forging defect root cause analysis",
-      "CQI-9 heat treatment records",
-      "8D root cause data",
-    ],
-  },
-  solutionsPlanning: {
-    absoluteTitle: `${SOLUTION_AREA_PRODUCT_LINE_TITLE.planning} | Production planning AI for plants`,
-    description:
-      "Plan around how your plant really runs. Stamped warns when the plan is about to slip and suggests a better order of work for your planner.",
-    path: "/solutions/planning",
-    keywords: [
-      "production planning and scheduling",
-      "machine utilisation idle time",
-      "throughput bottleneck reduction",
-      "production re-planning manufacturing",
-      "dynamic production planning",
-      "furnace loading sequence",
-      "shop floor scheduling India",
-    ],
-  },
-  solutionsMaintenance: {
-    absoluteTitle: `${SOLUTION_AREA_PRODUCT_LINE_TITLE.maintenance} | Predictive maintenance, coming soon`,
-    description:
-      "Coming soon. Stamped will spot which machine is starting to wear and suggest the best window to fix it, planned around production.",
-    path: "/solutions/maintenance",
-    keywords: [
-      "predictive maintenance manufacturing",
-      "prescriptive maintenance manufacturing",
-      "operational continuity",
-      "power quality monitoring",
-      "reduce downtime CNC machining",
-      "maintenance stop ranking",
-      "specific energy consumption monitoring",
     ],
   },
   about: {
@@ -153,7 +94,7 @@ export const PAGE_SEO = {
   industries: {
     absoluteTitle: "Industries | Stamped",
     description:
-      "Built for auto-component, steel and cement plants in India, with the same four improvement areas in pharma and chemical plants.",
+      "AI for plant operations in auto components, steel, cement, pharma and chemicals. The process changes from plant to plant, the way we model it does not.",
     path: "/industries",
     keywords: [
       "industrial AI companies in India",
@@ -163,90 +104,5 @@ export const PAGE_SEO = {
       "steel cement pharma chemical plant software",
     ],
   },
-  industriesAutomotive: {
-    absoluteTitle: "Forging & auto-component plants: fewer OEM rejects | Stamped",
-    description:
-      "For auto-component plants in forging, heat treatment and machining that supply OEMs: fewer rejections reach your customer, from data you already record.",
-    path: "/industries/automotive",
-    keywords: [
-      "auto component manufacturing software",
-      "rejection reduction auto component",
-      "reduce rejection in forging",
-      "heat treatment quench delay",
-      "reduce downtime CNC machining",
-      "die casting porosity scrap",
-      "rubber moulding cure time",
-    ],
-  },
-  industriesSteel: {
-    absoluteTitle: "Steel plant operations | Stamped",
-    description:
-      "For induction and arc furnace melt shops and rolling mills: power per tonne, heat chemistry, yield and cobbles, improved from the data your plant records.",
-    path: "/industries/steel",
-    keywords: [
-      "steel plant software India",
-      "induction furnace power per tonne",
-      "rolling mill yield cobbles",
-      "AI for steel melt shops",
-    ],
-  },
-  industriesCement: {
-    absoluteTitle: "Cement plant operations | Stamped",
-    description:
-      "For cement plants: kiln stability, free lime, heat and power per tonne, mill throughput and kiln stops, improved from the data your plant already records.",
-    path: "/industries/cement",
-    keywords: [
-      "cement plant software India",
-      "kiln stability free lime",
-      "cement mill power per tonne",
-      "AI for cement plants",
-    ],
-  },
-  industriesPharma: {
-    absoluteTitle: "Pharmaceutical manufacturing operations | Stamped",
-    description:
-      "For pharma plants: right-first-time batches, deviations and batch records, campaign planning and HVAC utilities, with QA keeping every release decision.",
-    path: "/industries/pharma",
-    keywords: [
-      "pharma manufacturing software India",
-      "right first time batch",
-      "deviation investigation batch record",
-      "pharma HVAC utilities",
-    ],
-  },
-  industriesChemical: {
-    absoluteTitle: "Chemical plant operations | Stamped",
-    description:
-      "For batch and specialty chemical plants: reactor yield, cycle time, off-spec batches, steam and cooling, improved from the data your plant already records.",
-    path: "/industries/chemical",
-    keywords: [
-      "chemical plant software India",
-      "batch reactor cycle time",
-      "off-spec batch reduction",
-      "golden batch chemical",
-    ],
-  },
 } as const satisfies Record<string, PageSeoConfig>;
 
-const VERTICAL_SEO_MAP: Record<string, PageSeoConfig> = {
-  automotive: PAGE_SEO.industriesAutomotive,
-  steel: PAGE_SEO.industriesSteel,
-  cement: PAGE_SEO.industriesCement,
-  pharma: PAGE_SEO.industriesPharma,
-  chemical: PAGE_SEO.industriesChemical,
-};
-
-export function getVerticalPageSeo(slug: string): PageSeoConfig | undefined {
-  return VERTICAL_SEO_MAP[slug];
-}
-
-const SOLUTION_AREA_SEO_MAP: Record<string, PageSeoConfig> = {
-  process: PAGE_SEO.solutionsProcess,
-  quality: PAGE_SEO.solutionsQuality,
-  planning: PAGE_SEO.solutionsPlanning,
-  maintenance: PAGE_SEO.solutionsMaintenance,
-};
-
-export function getSolutionAreaSeo(slug: string): PageSeoConfig | undefined {
-  return SOLUTION_AREA_SEO_MAP[slug];
-}

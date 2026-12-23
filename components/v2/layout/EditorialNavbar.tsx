@@ -6,7 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import { useMotion } from "@/components/motion/MotionProvider";
 import { useEditorialNavTheme } from "@/components/v2/layout/useEditorialNavTheme";
-import { editorialNavLeft, editorialNavRight, footerLinks, siteConfig } from "@/lib/content";
+import { editorialNavLeft, editorialNavRight, siteConfig } from "@/lib/content";
 import { gsap } from "@/lib/motion/gsap";
 import { cn } from "@/lib/utils";
 
@@ -548,45 +548,6 @@ export function EditorialNavbar() {
                   {link.label}
                 </Link>
               ))}
-            </div>
-
-            <div className={cn("grid grid-cols-2 gap-6 border-t pt-6", isLightGlass ? "border-outline-variant" : "border-white/[0.12]")}>
-              <div>
-                <p className="font-display text-[0.78rem] font-medium text-primary">
-                  Solutions
-                </p>
-                <ul className="mt-3 space-y-2 text-sm">
-                  {footerLinks.solutions.map((l) => (
-                    <li key={l.href}>
-                      <Link
-                        href={l.href}
-                        onClick={() => setMenuOpen(false)}
-                        className={isLightGlass ? "text-on-surface-variant hover:text-on-surface" : "text-white/72 hover:text-white"}
-                      >
-                        {l.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <p className="font-display text-[0.78rem] font-medium text-primary">
-                  Industries
-                </p>
-                <ul className="mt-3 space-y-2 text-sm">
-                  {footerLinks.industries.map((l) => (
-                    <li key={l.href}>
-                      <Link
-                        href={l.href}
-                        onClick={() => setMenuOpen(false)}
-                        className={isLightGlass ? "text-on-surface-variant hover:text-on-surface" : "text-white/72 hover:text-white"}
-                      >
-                        {l.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
             </div>
 
             <Link

@@ -39,16 +39,14 @@ const nextConfig: NextConfig = {
         destination: "/case-studies",
         permanent: true,
       },
-      // Copy v3 (ADR-033): old solution pillars map to the new improvement areas.
-      { source: "/solutions/load-energy", destination: "/solutions/process", permanent: true },
-      { source: "/solutions/energy", destination: "/solutions/process", permanent: true },
-      { source: "/solutions/control", destination: "/solutions/process", permanent: true },
-      { source: "/solutions/production", destination: "/solutions/planning", permanent: true },
-      {
-        source: "/solutions/equipment-intelligence",
-        destination: "/solutions/maintenance",
-        permanent: true,
-      },
+      // One Agents page and one Industries page (ADR-052). Old addresses land on the matching section.
+      { source: "/solutions/:area(process|quality|planning|maintenance)", destination: "/solutions#:area", permanent: true },
+      { source: "/solutions/load-energy", destination: "/solutions#process", permanent: true },
+      { source: "/solutions/energy", destination: "/solutions#process", permanent: true },
+      { source: "/solutions/control", destination: "/solutions#process", permanent: true },
+      { source: "/solutions/production", destination: "/solutions#planning", permanent: true },
+      { source: "/solutions/equipment-intelligence", destination: "/solutions#maintenance", permanent: true },
+      { source: "/industries/:slug(automotive|steel|cement|pharma|chemical)", destination: "/industries#:slug", permanent: true },
       // Legacy blog slugs → the published posts (one hop, no chains).
       {
         source: "/blog/prescriptive-energy-forging-heat-treatment-plants",

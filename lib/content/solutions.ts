@@ -53,7 +53,7 @@ const HOW_CTA = { label: "See how it works", href: "/platform" } satisfies CtaLi
 const areas: SolutionArea[] = [
   {
     slug: "process",
-    href: "/solutions/process",
+    href: "/solutions#process",
     title: "Process",
     heading: "Run every process closer to its best.",
     homeSummary:
@@ -136,7 +136,7 @@ const areas: SolutionArea[] = [
   },
   {
     slug: "quality",
-    href: "/solutions/quality",
+    href: "/solutions#quality",
     title: "Quality",
     heading: "Catch the bad batch while it can still be saved.",
     homeSummary:
@@ -212,7 +212,7 @@ const areas: SolutionArea[] = [
   },
   {
     slug: "planning",
-    href: "/solutions/planning",
+    href: "/solutions#planning",
     title: "Planning",
     heading: "Plan around how your plant really runs.",
     homeSummary:
@@ -286,7 +286,7 @@ const areas: SolutionArea[] = [
   {
     slug: "maintenance",
     status: "coming-soon",
-    href: "/solutions/maintenance",
+    href: "/solutions#maintenance",
     title: "Maintenance",
     heading: "Know which machine is starting to wear before it stops.",
     homeSummary:

@@ -59,7 +59,7 @@ export const agentAreas: AgentArea[] = [
   {
     slug: "process",
     label: "Process",
-    href: "/solutions/process",
+    href: "/solutions#process",
     groups: [
       {
         step: "monitoring",
@@ -135,7 +135,7 @@ export const agentAreas: AgentArea[] = [
   {
     slug: "quality",
     label: "Quality",
-    href: "/solutions/quality",
+    href: "/solutions#quality",
     groups: [
       {
         step: "monitoring",
@@ -211,7 +211,7 @@ export const agentAreas: AgentArea[] = [
   {
     slug: "planning",
     label: "Planning",
-    href: "/solutions/planning",
+    href: "/solutions#planning",
     groups: [
       {
         step: "monitoring",
@@ -277,7 +277,7 @@ export const agentAreas: AgentArea[] = [
     slug: "maintenance",
     label: "Maintenance",
     comingSoon: true,
-    href: "/solutions/maintenance",
+    href: "/solutions#maintenance",
     groups: [
       {
         step: "monitoring",

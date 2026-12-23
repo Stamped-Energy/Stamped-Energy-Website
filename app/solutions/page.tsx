@@ -2,20 +2,19 @@ import type { Metadata } from "next";
 
 import { SolutionsHub } from "@/components/solutions/SolutionsHub";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { BEFORE_YOU_BOOK_FAQ_ITEMS } from "@/lib/content/engagement";
 import { solutionsContent } from "@/lib/content/solutions";
 import { breadcrumbHome, generateBreadcrumbSchema } from "@/lib/seo/breadcrumbs";
 import { buildPageMetadataFromConfig } from "@/lib/seo/metadata";
 import { PAGE_SEO } from "@/lib/seo/pages";
 import { SITE_URL } from "@/lib/seo/constants";
-import { buildFaqSchema, buildWebPageSchema } from "@/lib/seo/schemas";
+import { buildWebPageSchema } from "@/lib/seo/schemas";
 import type { WebPage } from "schema-dts";
 
 export const metadata: Metadata = buildPageMetadataFromConfig(PAGE_SEO.solutions);
 
 const breadcrumbSchema = generateBreadcrumbSchema([
   breadcrumbHome(),
-  { name: "What we improve", url: PAGE_SEO.solutions.path },
+  { name: "Agents", url: PAGE_SEO.solutions.path },
 ]);
 
 const collectionSchema = buildWebPageSchema(PAGE_SEO.solutions, {
@@ -27,12 +26,10 @@ const collectionSchema = buildWebPageSchema(PAGE_SEO.solutions, {
   })),
 } as Partial<WebPage>);
 
-const solutionsHubFaqSchema = buildFaqSchema(BEFORE_YOU_BOOK_FAQ_ITEMS);
-
 export default function SolutionsPage() {
   return (
     <>
-      <JsonLd data={[breadcrumbSchema, collectionSchema, ...(solutionsHubFaqSchema ? [solutionsHubFaqSchema] : [])]} />
+      <JsonLd data={[breadcrumbSchema, collectionSchema]} />
       <SolutionsHub />
     </>
   );

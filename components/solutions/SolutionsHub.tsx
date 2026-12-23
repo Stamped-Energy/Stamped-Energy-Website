@@ -1,105 +1,56 @@
-import Link from "next/link";
-
-import { RevealHeading } from "@/components/v2/shared/RevealHeading";
-import { BeforeYouBook } from "@/components/engagement/BeforeYouBook";
-import { SolutionExampleCards } from "@/components/solutions/SolutionExampleCards";
 import { V2ClosingBand } from "@/components/v2/home/V2ClosingBand";
+import { AgentPlate } from "@/components/v2/agents/AgentPlate";
+import { AgentsHeroScene } from "@/components/v2/agents/AgentsHeroScene";
 import { EditorialPageHero } from "@/components/v2/pages/EditorialPageHero";
-import { SolutionsAgentsOrbitStage } from "@/components/v2/solutions/SolutionsAgentsOrbitStage";
-import { ScrollDriftCard, ScrollRuleDraw } from "@/components/v2/shared/ScrollMotion";
-import { solutionsContent } from "@/lib/content/solutions";
+import { RevealHeading } from "@/components/v2/shared/RevealHeading";
+import { agentRows } from "@/lib/content/agent-rows";
 
 export function SolutionsHub() {
-  const { hub, areas, energy, examplesNote } = solutionsContent;
-
   return (
     <>
       <EditorialPageHero
-        index="Solutions"
-        title={hub.title}
-        description={hub.description}
-        imageSrc="/images/stock/factory-hall.jpg"
-        imageAlt="Modern manufacturing hall floor with steel truss structure"
-        cta={hub.primaryCta}
-        secondaryCta={hub.secondaryCta}
-      />
-
-      <SolutionsAgentsOrbitStage areas={areas} />
-
-      <section data-nav-theme="light" className="bg-white py-20 md:py-28">
-        <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
-          <div className="divide-y divide-outline-variant border-y border-outline-variant">
-            {areas.map((area, index) => {
-              const number = String(index + 1).padStart(2, "0");
-              return (
-                <article
-                  key={area.slug}
-                  id={area.slug}
-                  className="scroll-mt-28 py-12 md:py-16"
-                >
-                  <ScrollDriftCard
-                    yFrom={16}
-                    yTo={0}
-                    className="grid gap-6 lg:grid-cols-[12rem_minmax(0,1fr)_auto] lg:items-start lg:gap-12"
-                  >
-                    <div className="flex items-center gap-3 pt-1">
-                      <span className="font-mono text-[0.68rem] font-semibold tracking-[0.14em] text-primary">
-                        {number}
-                      </span>
-                      <span className="font-display text-[0.8rem] font-medium text-on-surface-variant">
-                        {area.title}
-                      </span>
-                    </div>
-
-                    <div className="min-w-0">
-                      <RevealHeading className="max-w-xl text-balance font-display text-[clamp(1.7rem,2.8vw,2.45rem)] font-medium leading-[1.08] tracking-[-0.028em] text-on-surface">
-                        {area.heading}
-                      </RevealHeading>
-                      <p className="mt-3 max-w-2xl text-[0.96rem] leading-7 text-on-surface-variant">
-                        {area.intro}
-                      </p>
-                    </div>
-
-                    <div className="lg:pt-1">
-                      <Link
-                        href={area.href}
-                        className="v2-cta-pill inline-flex h-11 items-center gap-2 border border-outline-variant bg-white px-6 font-display text-[0.86rem] font-medium text-on-surface transition-colors hover:border-primary hover:bg-primary hover:text-white"
-                      >
-                        {hub.areaCtaLabel}
-                        <span className="sr-only"> about {area.title.toLowerCase()}</span>
-                        <span aria-hidden>→</span>
-                      </Link>
-                    </div>
-                  </ScrollDriftCard>
-                </article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Unified dark obsidian energy spread (eliminates choppy extra white band) */}
-      <section
-        id="energy"
-        data-nav-theme="dark"
-        className="mx-2 rounded-[28px] bg-secondary py-24 text-white sm:mx-3 md:mx-4 md:rounded-[36px] md:py-32"
+        title="Four agents. One model of your plant."
+        description="Each one looks for a different kind of loss, tries the fix on the same model, and brings your team only what holds up."
       >
+        <AgentsHeroScene />
+      </EditorialPageHero>
+
+      <div data-nav-theme="light" className="bg-white">
+        {agentRows.map((agent, i) => (
+          <section key={agent.id} id={agent.id} className="scroll-mt-16 border-t border-outline-variant">
+            <div className="mx-auto grid max-w-[1400px] items-center gap-10 px-5 py-20 sm:px-6 md:py-32 lg:grid-cols-2 lg:gap-24 lg:px-10">
+              <div className={i % 2 ? "lg:order-2" : undefined}>
+                <RevealHeading className="font-display text-[clamp(3rem,7.4vw,7rem)] font-medium leading-[0.96] tracking-[-0.05em] text-on-surface">
+                  {agent.name}
+                </RevealHeading>
+                <p className="mt-6 max-w-[26ch] text-balance font-display text-[1.45rem] font-medium leading-[1.22] tracking-[-0.022em] text-on-surface md:text-[1.8rem]">
+                  {agent.promise}
+                </p>
+                <p className="mt-5 max-w-[46ch] text-[1.02rem] leading-7 text-on-surface-variant">{agent.how}</p>
+                {agent.note ? <p className="mt-4 font-display text-[1.02rem] font-medium text-primary">{agent.note}</p> : null}
+                <figure className="mt-9 max-w-[30rem] border-l-2 border-primary pl-5">
+                  <figcaption className="text-[0.9rem] text-on-surface-variant">Example, sent to the {agent.to}</figcaption>
+                  <blockquote className="mt-2 font-display text-[1.08rem] font-medium leading-[1.45] tracking-[-0.012em] text-on-surface">
+                    {agent.example}
+                  </blockquote>
+                </figure>
+              </div>
+              <AgentPlate stage={i as 0 | 1 | 2 | 3} label={agent.drawing} />
+            </div>
+          </section>
+        ))}
+      </div>
+
+      <section data-nav-theme="dark" className="bg-secondary py-28 text-white md:py-40">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
-          <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
-            <RevealHeading className="text-balance font-display text-[clamp(2rem,3.6vw,3.15rem)] font-medium leading-[1.06] tracking-[-0.03em] text-white">
-              {energy.heading}
-            </RevealHeading>
-            <p className="max-w-xl text-[1rem] leading-8 text-white/70 lg:justify-self-end">
-              {energy.intro}
-            </p>
-          </div>
-          <ScrollRuleDraw className="mt-14 bg-white/[0.14]" />
-          <SolutionExampleCards label="Example" items={energy.examples} tone="dark" className="mt-12" />
-          <p className="mt-10 max-w-3xl text-xs leading-6 text-white/45">{examplesNote}</p>
+          <RevealHeading className="max-w-[19ch] text-balance font-display text-[clamp(2.3rem,5.6vw,5.2rem)] font-medium leading-[1] tracking-[-0.042em]">
+            Energy is counted in every one of them.
+          </RevealHeading>
+          <p className="mt-7 max-w-[48ch] text-[1.08rem] leading-8 text-white/72">
+            A furnace holding heat for nothing, a scrapped lot, a restart: each is energy that made no good part. So every option comes back with its energy per good part beside it.
+          </p>
         </div>
       </section>
-
-      <BeforeYouBook />
       <V2ClosingBand />
     </>
   );

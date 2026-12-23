@@ -1,0 +1,43 @@
+/** /solutions copy, one row per agent. Examples are illustrative and carry no measured result. */
+export const agentRows = [
+  {
+    id: "process",
+    name: "Process",
+    promise: "Finds the setting each machine runs best at.",
+    how: "It learns how the machine behaves from your best runs, then tries the next setting on the model. What works there is trialled on matched batches before it stays.",
+    to: "process engineer",
+    example: "This batch is heating slower than your best runs of the same grade. Raising the setpoint within the agreed band brings it back.",
+    note: "",
+    drawing: "Temperature readings settling inside an approved band",
+  },
+  {
+    id: "quality",
+    name: "Quality",
+    promise: "Catches the batch while it can still be saved.",
+    how: "It joins process readings, material and lab results for every lot. When one starts to look like the lots that failed, it says so, with the likely causes ranked and the records beside them.",
+    to: "quality engineer",
+    example: "Lot 3307 is drifting towards the hardness limit. The likeliest cause is the press stop at 11:40. Hold it before quench.",
+    note: "",
+    drawing: "Five doubtful parts pulled aside from a lot of forty-eight",
+  },
+  {
+    id: "planning",
+    name: "Planning",
+    promise: "Rebuilds the plan when the shift changes.",
+    how: "A breakdown, a rush order or late material changes everything after it. It tries the workable sequences on the model and shows what each does to output, energy and dates.",
+    to: "production planner",
+    example: "Press 2 is down until 4 pm. Running the light parts first keeps Friday's order on time and the furnace full.",
+    note: "",
+    drawing: "Jobs on four machines sliding into a better sequence",
+  },
+  {
+    id: "maintenance",
+    name: "Maintenance",
+    promise: "Notices a machine wearing before it stops.",
+    how: "It will learn what healthy looks like for each machine from the signals it already gives. When one moves away from that, your team will get the likely part and the cheapest hour to fix it.",
+    to: "maintenance lead",
+    example: "Compressor 1 has loaded more often every day this week with no change in demand. Check for a leak on Line B at Sunday's stop.",
+    note: "We are building this one next.",
+    drawing: "A vibration trace with one band growing",
+  },
+] as const;

@@ -13,35 +13,29 @@ const FOOTER_COLUMNS: readonly {
   spanMobile?: boolean;
 }[] = [
   {
-    title: "Solutions",
+    title: "Product",
     links: [
-      { label: "Process", href: "/solutions/process" },
-      { label: "Quality", href: "/solutions/quality" },
-      { label: "Planning", href: "/solutions/planning" },
-      { label: "Maintenance", href: "/solutions/maintenance" },
-      { label: "All solutions", href: "/solutions" },
+      { label: "Platform", href: "/platform" },
+      { label: "Agents", href: "/solutions" },
+      { label: "Industries", href: "/industries" },
     ],
   },
   {
-    title: "Industries",
+    title: "Agents",
     links: [
-      { label: "Auto components", href: "/industries/automotive" },
-      { label: "Steel", href: "/industries/steel" },
-      { label: "Cement", href: "/industries/cement" },
-      { label: "Pharma", href: "/industries/pharma" },
-      { label: "Chemicals", href: "/industries/chemical" },
-      { label: "All industries", href: "/industries" },
+      { label: "Process", href: "/solutions#process" },
+      { label: "Quality", href: "/solutions#quality" },
+      { label: "Planning", href: "/solutions#planning" },
+      { label: "Maintenance", href: "/solutions#maintenance" },
     ],
   },
   {
     title: "Company",
     spanMobile: true,
     links: [
-      { label: "Platform", href: "/platform" },
-      { label: "Field Notes", href: "/case-studies" },
       { label: "About", href: "/about" },
-      { label: "Contact", href: "/contact" },
-      { label: "Book a site survey", href: "/contact#survey" },
+      { label: "Field Notes", href: "/case-studies" },
+      { label: "Book a site survey", href: "/contact" },
     ],
   },
 ];
@@ -57,7 +51,7 @@ function FooterColumn({
 }) {
   return (
     <div className={spanMobile ? "relative z-10 col-span-2 sm:col-span-1" : "relative z-10"}>
-      <p className="font-mono text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-primary">
+      <p className="font-display text-[0.88rem] font-medium text-on-surface-variant">
         {title}
       </p>
       <ul
@@ -102,12 +96,9 @@ export function EditorialFooter() {
               </span>
             </Link>
 
-            <p className="mt-5 font-mono text-[0.64rem] font-semibold uppercase tracking-[0.2em] text-on-surface-variant">
-              AI for plant operations
-            </p>
 
-            <p className="mt-3 max-w-[26ch] font-display text-[1.12rem] font-normal leading-snug tracking-[-0.015em] text-balance text-on-surface">
-              Find and test better ways to run your plant.
+            <p className="mt-5 max-w-[26ch] font-display text-[1.12rem] font-normal leading-snug tracking-[-0.015em] text-balance text-on-surface">
+              AI for plant operations.
             </p>
 
             <div className="mt-7 space-y-1 text-[0.82rem] leading-6 text-on-surface-variant">

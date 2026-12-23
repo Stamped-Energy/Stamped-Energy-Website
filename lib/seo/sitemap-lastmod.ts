@@ -3,21 +3,12 @@ import { execSync } from "node:child_process";
 /** ISO date fallback when git file history is unavailable at build (e.g. shallow Vercel clone). */
 export const STATIC_PAGE_LAST_MODIFIED_FALLBACK: Record<string, string> = {
   "/": "2026-12-23",
-  "/platform": "2026-11-04",
-  "/solutions": "2026-11-04",
-  "/solutions/process": "2026-12-21",
-  "/solutions/quality": "2026-12-14",
-  "/solutions/planning": "2026-11-02",
-  "/solutions/maintenance": "2026-10-21",
-  "/about": "2026-12-22",
-  "/case-studies": "2026-12-14",
-  "/contact": "2026-12-14",
-  "/industries": "2026-12-14",
-  "/industries/automotive": "2026-11-04",
-  "/industries/steel": "2026-10-03",
-  "/industries/cement": "2026-10-03",
-  "/industries/pharma": "2026-12-14",
-  "/industries/chemical": "2026-10-03",
+  "/platform": "2026-12-23",
+  "/solutions": "2026-12-23",
+  "/about": "2026-12-23",
+  "/case-studies": "2026-12-23",
+  "/contact": "2026-12-23",
+  "/industries": "2026-12-23",
 };
 
 const PAGE_SEO_SOURCE = "lib/seo/pages.ts";
@@ -27,39 +18,10 @@ const STATIC_PAGE_SOURCES: Record<string, string[]> = {
   "/": ["app/(home)/page.tsx", "lib/content/landing.ts", "lib/content/v2-home.ts", PAGE_SEO_SOURCE],
   "/platform": ["app/platform/page.tsx", "lib/content/platform.ts", PAGE_SEO_SOURCE],
   "/solutions": ["app/solutions/page.tsx", "lib/content/solutions.ts", PAGE_SEO_SOURCE],
-  "/solutions/process": ["app/solutions/[slug]/page.tsx", "lib/content/solutions.ts", PAGE_SEO_SOURCE],
-  "/solutions/quality": ["app/solutions/[slug]/page.tsx", "lib/content/solutions.ts", PAGE_SEO_SOURCE],
-  "/solutions/planning": ["app/solutions/[slug]/page.tsx", "lib/content/solutions.ts", PAGE_SEO_SOURCE],
-  "/solutions/maintenance": ["app/solutions/[slug]/page.tsx", "lib/content/solutions.ts", PAGE_SEO_SOURCE],
   "/about": ["app/about/page.tsx", "lib/content/about.ts", PAGE_SEO_SOURCE],
   "/case-studies": ["app/case-studies/page.tsx", "lib/content/caseStudies.ts", PAGE_SEO_SOURCE],
   "/contact": ["app/contact/page.tsx", PAGE_SEO_SOURCE],
   "/industries": ["app/industries/page.tsx", "lib/content/industries.ts", PAGE_SEO_SOURCE],
-  "/industries/automotive": [
-    "app/industries/automotive/page.tsx",
-    "lib/content/vertical-pages/automotive.ts",
-    PAGE_SEO_SOURCE,
-  ],
-  "/industries/steel": [
-    "app/industries/[slug]/page.tsx",
-    "lib/content/vertical-pages/steel.ts",
-    PAGE_SEO_SOURCE,
-  ],
-  "/industries/cement": [
-    "app/industries/[slug]/page.tsx",
-    "lib/content/vertical-pages/cement.ts",
-    PAGE_SEO_SOURCE,
-  ],
-  "/industries/pharma": [
-    "app/industries/[slug]/page.tsx",
-    "lib/content/vertical-pages/pharma.ts",
-    PAGE_SEO_SOURCE,
-  ],
-  "/industries/chemical": [
-    "app/industries/[slug]/page.tsx",
-    "lib/content/vertical-pages/chemical.ts",
-    PAGE_SEO_SOURCE,
-  ],
 };
 
 function gitLastModifiedForPath(filePath: string): Date | null {

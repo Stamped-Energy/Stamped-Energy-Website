@@ -5,7 +5,9 @@ import { useRef } from "react";
 import { useMotion } from "@/components/motion/MotionProvider";
 import { gsap, useGSAP } from "@/lib/motion/gsap";
 
-const ENGRAVING_SRC = "/brand/v2/footer-engraving-plant.webp";
+/** Cut by scripts/engrave-footer.cjs. */
+const ENGRAVING_SRC = "/brand/v2/footer-plant-lines-3200.webp";
+const ENGRAVING_SET = `/brand/v2/footer-plant-lines-1600.webp 1600w, ${ENGRAVING_SRC} 3200w`;
 
 export function FooterSkyline() {
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -44,18 +46,19 @@ export function FooterSkyline() {
     >
       <div
         ref={imgRef}
-        className="relative mx-auto w-full max-w-[1920px] will-change-transform"
+        className="relative mx-auto w-full max-w-[2400px] will-change-transform"
       >
         <img
           src={ENGRAVING_SRC}
+          srcSet={ENGRAVING_SET}
+          sizes="(max-width: 640px) 160vw, 100vw"
           alt=""
-          width={2400}
-          height={720}
+          width={3200}
+          height={960}
           loading="lazy"
           decoding="async"
-          className="block h-auto w-full select-none object-cover object-bottom"
+          className="block h-[48vw] w-full select-none object-cover object-[52%_100%] sm:h-auto"
         />
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-white to-transparent" />
       </div>
     </div>
   );
