@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 
+import { StampedMarkSvg } from "@/components/v2/layout/EditorialNavbar";
 import { FooterSkyline } from "@/components/v2/layout/FooterSkyline";
 import { siteConfig } from "@/lib/content";
 import { COMPANY_LINKEDIN_URL } from "@/lib/seo/constants";
@@ -94,16 +94,10 @@ export function EditorialFooter() {
             <Link
               href="/"
               aria-label="Stamped home"
-              className="inline-flex items-center gap-3"
+              className="inline-flex items-center gap-[10px]"
             >
-              <Image
-                src="/LogoOrange.png"
-                alt=""
-                width={34}
-                height={34}
-                className="h-[34px] w-[34px] shrink-0"
-              />
-              <span className="font-display text-[1.6rem] font-semibold leading-none tracking-[-0.03em] text-on-surface">
+              <StampedMarkSvg size={32} />
+              <span className="font-display text-[1.6rem] font-semibold leading-none tracking-[-0.035em] text-on-surface">
                 {siteConfig.name}
               </span>
             </Link>

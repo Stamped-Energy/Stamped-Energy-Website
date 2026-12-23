@@ -1,6 +1,6 @@
 import { landingContent } from "./landing";
 
-/** V2 editorial homepage copy (22 Dec 2026 design system). */
+/** V2 editorial homepage copy (23 Dec 2026 scroll-driven rebuild). */
 export const v2HomeContent = {
   hero: {
     headline: "Find and test better ways to run your plant.",
@@ -8,18 +8,19 @@ export const v2HomeContent = {
       "AI for plant operations. Stamped builds one world model from your plant's own records, recommends improvements and tests them before the line changes.",
     primaryCta: { label: "Book a site survey", href: "/contact" },
     secondaryCta: { label: "See how it works", href: "/platform" },
-    poster: "/brand/v2/hero-reheat-billet.jpg",
+    poster: "/brand/v2/hero-plant-night-poster.jpg",
+    video: "/brand/v2/hero-plant-night.webm",
   },
   thesis: {
-    index: "02 / THE GAP",
-    title: "Optimising one department in isolation still costs the rest of the plant.",
+    index: "THE GAP",
+    title: "Your plant already keeps the records. Turn them into a working model.",
     body:
-      "Process, quality, planning and maintenance each keep their own reports. Energy shows up in every one. When one area chases a local win without the full picture, scrap, downtime and power loss land somewhere else.",
+      "Process, quality, planning and maintenance each keep their own logs. Energy shows up in every one. When one area chases a local win without the full picture, scrap, downtime and power loss land somewhere else.",
     link: { label: "Our plant-floor story", href: "/about" },
   },
   worldModel: {
-    index: "03 / WORLD MODEL",
-    title: "One world model of the whole plant. Four specialised agents on every shift.",
+    index: "WORLD MODEL",
+    title: "One world model of your plant.",
     intro:
       "Stamped reads the records your plant already keeps, builds a physics-grounded model of how it runs, and tests every recommendation inside limits your team sets beforehand.",
     steps: [
@@ -28,14 +29,14 @@ export const v2HomeContent = {
         num: "01",
         label: "Sense",
         title: "Read what you already log.",
-        body: "SCADA exports, load cards, lab sheets and energy meters feed one timeline. No new hardware to get started.",
+        body: "SCADA exports, load cards, lab sheets and energy meters feed one timeline.",
       },
       {
         id: "model",
         num: "02",
         label: "Model",
         title: "Calibrate the whole plant.",
-        body: "A live world model ties machines, recipes and shifts together so cross-department tradeoffs stay visible.",
+        body: "A world model ties machines, recipes and shifts together so cross-department tradeoffs stay visible.",
       },
       {
         id: "simulate",
@@ -49,7 +50,7 @@ export const v2HomeContent = {
         num: "04",
         label: "Verify",
         title: "Your team approves inside limits.",
-        body: "Constraint, modelled, verified and fault states stay human-readable. Nothing runs without a named owner.",
+        body: "Constraint, modelled, verified and fault states stay human-readable. Every decision carries the plant records behind it.",
       },
     ],
     signalSvg: "/brand/v2/v2-04-signal-path-world-model.svg",
@@ -86,7 +87,7 @@ export const v2HomeContent = {
     },
   ],
   anatomy: {
-    index: "05 / ANATOMY",
+    index: "ANATOMY",
     title: "Built for the machines your plant already runs",
     body:
       "Equipment models tune to your lines. Sensor callouts highlight where Stamped watches thermal drift, signal continuity and energy per tonne.",
@@ -148,28 +149,8 @@ export const v2HomeContent = {
     sampleCheck:
       "Furnace 2 heat-up may start 45 minutes later on the next charge. Modelled load stays inside the temperature envelope your team approved last month.",
   },
-  industries: {
-    index: "07 / SECTORS",
-    title: "Built for continuous and discrete manufacturing plants.",
-    framing:
-      "Works across forging, heat treatment, metals, automotive components, chemicals and other process-heavy plants where small shifts in settings drive scrap, downtime and energy use.",
-    rows: [
-      {
-        id: "automotive",
-        label: "Auto components & forging",
-        href: "/industries/automotive",
-        image: "/industries/forging.jpg",
-        focus: "PRIMARY FOCUS",
-      },
-      { id: "steel", label: "Steel", href: "/industries/steel", image: "/industries/steel.png" },
-      { id: "cement", label: "Cement", href: "/industries/cement", image: "/industries/cement.png" },
-      { id: "pharma", label: "Pharma", href: "/industries/pharma", image: "/industries/pharma.png" },
-      { id: "chemical", label: "Chemicals", href: "/industries/chemical", image: "/industries/chemical.png" },
-    ],
-    hub: { label: "All industries", href: "/industries" },
-  },
   fieldNotes: {
-    index: "08 / FIELD NOTES",
+    index: "FIELD NOTES",
     title: "Notes from the plant floor",
     press: {
       date: "02 DEC 2026",
@@ -184,4 +165,3 @@ export const v2HomeContent = {
   },
   faq: landingContent.faq,
 } as const;
-

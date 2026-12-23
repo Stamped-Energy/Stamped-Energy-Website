@@ -335,12 +335,12 @@ export const solutionsContent = {
     eyebrow: "Energy and load",
     heading: "Energy follows every operating decision.",
     intro:
-      "A reheat or an hour of a furnace sitting hot and empty uses energy that never ends up in a good part. Because most of the saving comes from running the plant better, Stamped counts energy inside every action described above and measures it against your own baseline, with tariff windows and demand peaks treated as one input among many. On the utilities side it looks at compressors, air, steam and cooling, and moves load away from demand peaks where the plan allows. Less energy in every good part is also the most practical step toward decarbonisation, and for plants electrifying process heat, Stamped counts electricity per good part the same way.",
+      "Every hour a furnace sits hot and empty burns energy that never reaches a good part. Stamped tracks energy inside process, quality and planning decisions against your own baseline, shifting utility loads away from demand peaks when the schedule allows.",
     examples: [
       {
         id: "idle-furnace",
         role: "For the shift lead",
-        copy: "Furnace 2 has been idle and hot for [N] hours with no load due before the shift change, so it can be set back now.",
+        copy: "Furnace 2 has been sitting idle and hot with no load due before the shift change, so it can be set back now.",
       },
       {
         id: "stagger",

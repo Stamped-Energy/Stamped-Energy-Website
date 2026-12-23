@@ -21,7 +21,6 @@ type EditorialPageHeroProps = {
 };
 
 export function EditorialPageHero({
-  index,
   title,
   description,
   navTheme = "dark",
@@ -34,45 +33,26 @@ export function EditorialPageHero({
   const isLight = navTheme === "light" && !imageSrc;
   const headerRef = useRef<HTMLElement>(null);
   const bgRef = useRef<HTMLDivElement>(null);
-  const copyRef = useRef<HTMLDivElement>(null);
   const { isReady, prefersReducedMotion } = useMotion();
 
   useGSAP(
     () => {
-      if (!isReady || prefersReducedMotion || !headerRef.current) return;
-      if (bgRef.current) {
-        gsap.fromTo(
-          bgRef.current,
-          { yPercent: 0, scale: 1.0 },
-          {
-            yPercent: 14,
-            scale: 1.08,
-            ease: "none",
-            scrollTrigger: {
-              trigger: headerRef.current,
-              start: "top top",
-              end: "bottom top",
-              scrub: 0.45,
-            },
+      if (!isReady || prefersReducedMotion || !headerRef.current || !bgRef.current) return;
+      gsap.fromTo(
+        bgRef.current,
+        { yPercent: 0, scale: 1.0 },
+        {
+          yPercent: 12,
+          scale: 1.08,
+          ease: "none",
+          scrollTrigger: {
+            trigger: headerRef.current,
+            start: "top top",
+            end: "bottom top",
+            scrub: 0.45,
           },
-        );
-      }
-      if (copyRef.current) {
-        gsap.fromTo(
-          copyRef.current,
-          { y: 0 },
-          {
-            y: -36,
-            ease: "none",
-            scrollTrigger: {
-              trigger: headerRef.current,
-              start: "top top",
-              end: "bottom top",
-              scrub: 0.5,
-            },
-          },
-        );
-      }
+        },
+      );
     },
     { scope: headerRef, dependencies: [isReady, prefersReducedMotion] },
   );
@@ -82,7 +62,7 @@ export function EditorialPageHero({
       ref={headerRef}
       data-nav-theme={isLight ? "light" : "dark"}
       className={cn(
-        "relative overflow-hidden",
+        "relative scroll-mt-28 overflow-hidden",
         isLight
           ? "border-b border-outline-variant bg-white text-on-surface"
           : "rounded-b-[28px] bg-secondary text-white md:rounded-b-[36px]",
@@ -103,10 +83,7 @@ export function EditorialPageHero({
         </div>
       ) : null}
 
-      <div
-        ref={copyRef}
-        className="relative mx-auto max-w-[1400px] px-5 pb-20 pt-36 will-change-transform sm:px-6 md:pb-24 md:pt-44 lg:px-10 lg:pb-28 lg:pt-48"
-      >
+      <div className="relative mx-auto max-w-[1400px] px-5 pb-20 pt-36 sm:px-6 md:pb-24 md:pt-44 lg:px-10 lg:pb-28 lg:pt-48">
         <h1
           className={cn(
             "max-w-4xl font-display text-[clamp(2.35rem,4.9vw,4.35rem)] font-medium leading-[1.03] tracking-[-0.034em] text-balance",

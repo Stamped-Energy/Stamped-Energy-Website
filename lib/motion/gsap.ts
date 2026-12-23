@@ -13,4 +13,9 @@ export function registerGsap(): void {
   isRegistered = true;
 }
 
+// Register immediately on the client so child useGSAP hooks never run before MotionProvider's layout effect.
+if (typeof window !== "undefined") {
+  registerGsap();
+}
+
 export { gsap, ScrollTrigger, useGSAP };
