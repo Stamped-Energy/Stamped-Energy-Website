@@ -19,7 +19,7 @@ export const LOCAL_POSTS: readonly BlogPostDTO[] = [
     content: richDocToPlainText(faridabad as JSONContent),
     contentFormat: "RICH",
     bodyJson: JSON.stringify(faridabad),
-    coverImage: "/blog/floor-note/cover.webp",
+    coverImage: "/blog/floor-note/machine-hall.webp",
     category: "plant-intelligence",
     categoryLabel: getCategoryLabel("plant-intelligence"),
     tags: ["heat treatment", "plant intelligence", "precision manufacturing", "faridabad", "energy efficiency"],

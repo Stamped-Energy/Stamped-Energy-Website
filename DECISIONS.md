@@ -926,3 +926,15 @@ Architecture and workflow decisions for this project.
 - **Decisions:** one example each of an order, a process setting, a material and an investment, each with its own picture in `components/v2/home/decisions/`.
 - **Results:** one pinned scene. The same hundred marks rearrange for each approved figure, and all four figures stay readable below.
 - **Article:** the bundled copy is a shorter edit with pictures drawn by `scripts/article-figures.mjs`. The database copy and its pictures in `public/blog/` are unchanged.
+
+## ADR-056: Real documents as pictures, a plant built from parts, and a written quality bar (24 Dec 2026)
+
+**Context:** The owner asked for more refined animation across the site, more detailed machines at a larger size in the opening, a less crowded decisions section, a better quality graphic, a plant photograph on the Faridabad note, and a planning figure. They like the overall look and want future work held to it.
+
+**Decision:**
+- **Opening:** the records clear as they become the floor. The forge line is then put together from its real parts (`lib/plant/assembly.ts`) with a camera that follows the work. The next scene uses the same plant, so the model just built is the one being used. The miniature plant and its portal are removed.
+- **Decisions:** one question at a time over a full-width picture: a string-line schedule, a contour map, a steel sample and a plant layout. The cases sit in one row below.
+- **Agents:** quality parts are flanges measured by a passing gauge, with faulty bores off centre.
+- **Platform:** drift is shown by a bundle of billet traces leaving the agreed limits.
+- **Figures:** "Up to 20% more orders on time" is added for planning. It has not been measured, so it carries `target: true` and is labelled as our target.
+- **Documents:** `docs/design/QUALITY_BAR.md` and `docs/design/SCENE_GUIDE.md` are the reference for new work, linked from `DESIGN.md`, `AGENTS.md`, `CLAUDE.md` and an always-on Cursor rule.

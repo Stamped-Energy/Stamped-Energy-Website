@@ -1,18 +1,16 @@
 // Draws the pictures of the Faridabad note in the site's own type and colours.
-//   node scripts/article-figures.mjs <folder with bogie-furnace-dark.webp and bogie-furnace-hot.webp at 2.6x> [site address]
-// The machine pictures come from: SCALE=2.6 node design-library/machines/anatomy/web-sprites/render.mjs <folder> dark,hot bogie-furnace
+//   node scripts/article-figures.mjs [site address]
 // The site must be running, because the pictures use its fonts.
 import { spawn } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const sharp = createRequire(import.meta.url)("sharp");
-const [, , machines, site = "http://localhost:3001"] = process.argv;
+const [, , site = "http://localhost:3001"] = process.argv;
 const OUT = "public/blog/floor-note";
 mkdirSync(OUT, { recursive: true });
-const data = (f) => `data:image/webp;base64,${readFileSync(join(machines, f)).toString("base64")}`;
 
 const INK = "#0B0E11", HOT = "#F75440", SOFT = "#475569", PLATE = "#F6F6F7", LINE = "#D5D9DE";
 const text = (x, y, s, { size = 38, fill = INK, anchor = "start", weight = 500 } = {}) => `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" text-anchor="${anchor}" font-weight="${weight}" letter-spacing="${-size * 0.02}">${s}</text>`;
@@ -86,16 +84,7 @@ function trail() {
     ${text(70, 822, "Example trail. Each step points to a record.", { size: 32, fill: SOFT, weight: 400 })}`);
 }
 
-function cover() {
-  const [W, H] = [2100, 1180];
-  const [dark, hot] = [data("bogie-furnace-dark.webp"), data("bogie-furnace-hot.webp")];
-  // Furnaces in a row on the floor, one of them hot.
-  const spots = [[-0.62, -0.62], [0.02, -0.26], [0.66, 0.1], [1.3, 0.46]];
-  const grid = Array.from({ length: 34 }, (_, i) => line(-900 + i * 150, -40, -900 + i * 150 + 2400, -40 + 1386, "#1D242C", 2) + line(3200 - i * 150, -40, 3200 - i * 150 - 2400, -40 + 1386, "#1D242C", 2)).join("");
-  return { w: W, h: H, svg: `${rect(0, 0, W, H, INK)}${grid}${spots.map(([x, y], i) => `<image href="${i === 1 ? hot : dark}" x="${x * 1100 + 250}" y="${y * 1100 + 300}" width="1130"/>`).join("")}` };
-}
-
-const FIGURES = { cover: cover(), "hot-with-nothing-inside": hotIdle(), "long-stops": longStops(), "what-can-wait": whatCanWait(), "back-to-the-cause": trail() };
+const FIGURES = { "hot-with-nothing-inside": hotIdle(), "long-stops": longStops(), "what-can-wait": whatCanWait(), "back-to-the-cause": trail() };
 
 const port = 20000 + (process.pid % 20000);
 const profile = mkdtempSync(join(tmpdir(), "cdp-"));
@@ -117,7 +106,7 @@ const font = await run(`getComputedStyle(document.querySelector('.font-display')
 for (const [name, f] of Object.entries(FIGURES)) {
   const svg = `<svg id="figure" xmlns="http://www.w3.org/2000/svg" width="${f.w}" height="${f.h}" viewBox="0 0 ${f.w} ${f.h}" style="position:fixed;inset:0;z-index:2147483647;font-family:${font.replace(/"/g, "'")}">${f.svg}</svg>`;
   await run(`(async()=>{document.getElementById('figure')?.remove();document.documentElement.insertAdjacentHTML('beforeend',${JSON.stringify(svg)});await document.fonts.ready;await Promise.all([...document.querySelectorAll('#figure image')].map(i=>i.decode?.()));await new Promise(r=>setTimeout(r,300));return 1})()`);
-  const shot = await send("Page.captureScreenshot", { format: "png", clip: { x: 0, y: 0, width: f.w, height: f.h, scale: name === "cover" ? 1 : 1.5 } });
+  const shot = await send("Page.captureScreenshot", { format: "png", clip: { x: 0, y: 0, width: f.w, height: f.h, scale: 1.5 } });
   await sharp(Buffer.from(shot.data, "base64")).webp({ quality: 88 }).toFile(join(OUT, `${name}.webp`));
 }
 await send("Browser.close");

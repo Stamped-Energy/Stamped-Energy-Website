@@ -162,7 +162,7 @@ export function sprite(folder: Plant["folder"], id: MachineId, finish: Finish): 
 }
 /** The machine's outline filled with the floor colour. Laid over a machine it quietens it without letting the ones behind show through. */
 const washes = new Map<string, HTMLCanvasElement>();
-function wash(img: HTMLImageElement, colour: string): HTMLCanvasElement {
+export function wash(img: HTMLImageElement, colour: string): HTMLCanvasElement {
   const key = `${img.src}|${colour}`;
   let c = washes.get(key);
   if (!c) {
@@ -219,6 +219,8 @@ export function drawMachine(
   ctx.restore();
   return { x: left + (s.ox + s.sx) * o.scale, y: top + (s.oy + s.sy) * o.scale };
 }
+/** Size and origin of a finished sprite. */
+export const spriteBox = (id: MachineId) => SPRITES[id];
 export const sizeOf = (id: MachineId) => ({ w: SPRITES[id].w, h: SPRITES[id].h });
 
 export type PlantDraw = {

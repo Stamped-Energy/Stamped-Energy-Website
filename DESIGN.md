@@ -2,6 +2,9 @@
 name: Stamped Editorial v2
 description: Swiss editorial industrial marketing — verified with evidence.
 locked: 2026-12-22
+updated: 2026-12-24
+quality-bar: docs/design/QUALITY_BAR.md
+scene-guide: docs/design/SCENE_GUIDE.md
 handoff: docs/design/v2-handoff/STAMPED_WEBSITE_DESIGN_SYSTEM.md
 colors:
   primary: "#F75440"
@@ -59,7 +62,9 @@ spacing:
 
 # Design System: Stamped Energy (Editorial v2)
 
-**Locked:** 22 Dec 2026 (Vinayak Raizada)  
+**Start here:** [`docs/design/QUALITY_BAR.md`](docs/design/QUALITY_BAR.md) for the look and the tests, [`docs/design/SCENE_GUIDE.md`](docs/design/SCENE_GUIDE.md) for building scenes. Where an older document disagrees with this file or those two, these win.
+
+**Tokens locked:** 22 Dec 2026 (Vinayak Raizada). **Look approved:** 24 Dec 2026  
 **Handoff:** [`docs/design/v2-handoff/`](docs/design/v2-handoff/) — spec, Forgis motion study, SVG motifs, motion prototype, preview boards  
 **Inspiration & reference ledger:** [`docs/design/INSPIRATION.md`](docs/design/INSPIRATION.md)  
 **Figma:** [01 Stamped Brand — Foundations](https://www.figma.com/design/aJM33Oss85AWqtaUQ27hvB/01-Stamped-Brand---Foundations?node-id=12-3) (Page 2, v2 section Y=14200)
@@ -84,20 +89,22 @@ spacing:
 
 **Locked workflow:** Finalize the full new `stamped.work` in this repo first; back-port docs to `Stamped-Energy/stamped-external` only after sign-off.
 
-**Visual vocabulary (one job each):**
+**Visual vocabulary:** each section draws a real plant object or document. The full table is in the quality bar.
 
-1. Full-bleed dark ambient plant **video hero** (directional scrim, retracting frosted capsule nav, Hanken Grotesk Medium 500 headline). **No circular arcs** in hero.
-2. **Vernier** datum rulers and calibration grids on white chapters (`v2-03-vernier-datum-ruler.svg`).
-3. **Signal-path** orthogonal routing with square orange nodes (`v2-04-signal-path-world-model.svg`) — stroke-dashoffset draws.
-4. **30° isometric anatomy** pure-vector plates (`stamped-external` `design/machine-anatomy/`); web highlight stroke ~1.4px on `#F75440`.
-5. **16-band Beethoven** harmonic motif — **max one per page**, never in hero or closing orange CTA (`v2-01` / `v2-02` SVGs).
+1. A full-screen plant film in the hero, with a navigation bar that shrinks to the mark.
+2. Paper records, schedules, contour maps, steel samples and layout drawings in ink on white, with orange for the point being made.
+3. Detailed isometric machines for scenes about a whole plant. At most two such scenes on a page.
+4. Real plant photographs, wide and sharp.
+5. One or two obsidian chapters on a page for contrast.
 
-**Rejects:** beige/cream marketing grounds, purple SaaS gradients, glassmorphism defaults, bounce/elastic motion, amber/yellow UI, black text on orange fills, literal hex in public copy, Forgis glow gradients / fake live tickers.
+Vernier rulers, the Beethoven motif and signal-path routing from the first handoff are retired from page design. Their files remain for reference.
+
+**Rejects:** beige/cream marketing grounds, purple SaaS gradients, glassmorphism defaults, bounce/elastic motion, amber/yellow UI, black text on orange fills, literal hex in public copy, glow gradients, fake live tickers, uppercase mono labels above headings, equal card grids, moving dots, and any picture used twice.
 
 **Key characteristics:**
 
 - Pure `#FFFFFF` light canvas; obsidian `#0B0E11` for deliberate dark bands
-- Hanken Grotesk (≥28px) + DM Sans (≤20px) + Azeret Mono (tabular data)
+- Hanken Grotesk 500 for headlines, short labels and names; DM Sans for reading text
 - Signal orange `#F75440` with **white-only** on-orange text
 - Hairline `#E5E7EB` borders; brushed steel ink `#334155` / `#475569`
 - Forgis easing: `--ease-expo-out`, `--ease-quart-inout`; respect reduced motion
@@ -147,7 +154,7 @@ Loaded in `app/layout.tsx`; wired in `app/globals.css`.
 | Body / UI | **DM Sans** | `--font-dm-sans` → `--font-sans` | 400, 500 | Body, buttons, forms, UI ≤20px |
 | Plate / telemetry | **Azeret Mono** | `--font-azeret-mono` → `--font-mono` | 400, 500, 600 | Badges, LIVE chips, instrument data; `tabular-nums` |
 
-**Scale boundary:** Hanken Grotesk at 28px and above; DM Sans at 20px and below.
+**Scale:** Hanken Grotesk for headlines and for short names and labels at any size; DM Sans for sentences.
 
 **Banned:** Space Grotesk, Inter, IBM Plex Mono, Spline Sans Mono, Instrument Serif, Geist, Plus Jakarta Sans on marketing chrome.
 
@@ -158,7 +165,7 @@ Loaded in `app/layout.tsx`; wired in `app/globals.css`.
 - **Monumental display:** Hanken 500 (Light 300 retired per Brand Book v1.1), 40–80px responsive hero scale, tracking ~-0.038em, leading ~1.01.
 - **Section display:** Hanken 400–500, tracking ~-0.03em, leading ~1.06.
 - **Body:** DM Sans 400, 1rem, max ~65–75ch.
-- **Plate labels:** Azeret Mono uppercase, ~0.68–0.75rem, tracking ~0.12em.
+- **Labels on drawings:** Hanken 500 in sentence case, 14 to 15px on desktop and 11px or more on phones. Uppercase mono labels are retired.
 
 **Legacy note:** Shipped v1 MotionSlot SVGs may still embed older family names in `fontFamily` attributes until those compositions are rebuilt; new work must use the stack above.
 
@@ -173,11 +180,11 @@ Spec: [`docs/design/v2-handoff/FORGIS_MOTION_STUDY.md`](v2-handoff/FORGIS_MOTION
 
 | Pattern | Guidance |
 |---------|----------|
-| Hero video parallax | `translate3d(0, scrollY * 0.35, 0)` in clipped hero |
-| Masked headline reveal | Line `translateY(108%) → 0`, ~0.95s, 0.09s stagger, expo-out |
-| Signal-path / callout draw | `stroke-dashoffset`, 1.1s / 0.55s |
-| Beethoven settle (rare) | 18° → 0°, ~1.4s, expo-out, once per page max |
-| Reduced motion | Static stills; `data-motion-pending` cleared per ADR-049 |
+| Scroll scene | Tall section, sticky stage, one draw function driven by `useTrack` |
+| Movement | Marks and parts keep their identity and travel; `smootherstep`, small staggers |
+| Headline reveal | `RevealHeading`, once per heading |
+| Idle | Slow drift of a few pixels, or heat passing down a line |
+| Reduced motion | Finished stills through `restSteps` or `restAt` |
 
 No bounce, elastic, or layout-thrash animations on chrome.
 
@@ -186,18 +193,16 @@ No bounce, elastic, or layout-thrash animations on chrome.
 Flat / tonal. Depth from white vs `#F6F6F7` plates and 1px `#E5E7EB` borders — not stacked shadows.
 
 - **Buttons:** Primary coral + white text; secondary obsidian + white; outline transparent + 2px primary border. Focus: `ring-primary`.
-- **Section badge:** Mono uppercase label, thin bordered pill, primary ticks.
 - **Navbar:** Fixed frosted bar at top; retracts on scroll down past `96px` to a centered `48px×48px` frosted capsule showing only the rotating vector mark; expands on scroll up, hover, focus, or tap (`EditorialNavbar.tsx`).
 - **Rhythm:** `.section-y` and `.container-page` in `globals.css`.
 
-Component behaviour for the **current** v1 homepage/nav is unchanged until editorial layouts land; tokens above apply immediately to chrome colours and type.
 
 ## 6. Do's and don'ts
 
 ### Do
 
 - Change chrome colours only in `styles/theme.css`.
-- Use handoff SVGs and anatomy vectors per restraint rules.
+- Pass the seven tests in the quality bar before calling work done.
 - Keep `--brand-*` / Tailwind `--color-*` aliases working for `/admin` and shipped routes.
 - Preserve `data-motion-pending` SSR guard (ADR-049).
 
@@ -205,7 +210,7 @@ Component behaviour for the **current** v1 homepage/nav is unchanged until edito
 
 - Don't use beige/cream grounds (`#f7faf5`, `#FAFAF9`, `#F3F2EE`, …).
 - Don't put dark text on orange fills.
-- Don't repeat Beethoven arcs or Vernier grids on every section.
+- Don't use the isometric machines as wallpaper, or the same picture on two pages.
 - Don't add amber/yellow semantic colours.
 - Don't change `lib/content/` public copy in design-system-only PRs.
 
@@ -226,3 +231,5 @@ For the full hex slot map (A00–A12, solution HIW chromes), see git history of 
 ## 9. ADR
 
 Editorial v2 lock recorded as **ADR-050** in `DECISIONS.md` (supersedes warm beige + Space Grotesk / Inter / IBM Plex Mono for site chrome).
+
+The scenes and the quality bar are recorded in **ADR-051 to ADR-056**.

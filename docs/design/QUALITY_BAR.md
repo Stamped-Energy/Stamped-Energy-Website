@@ -1,0 +1,76 @@
+# Stamped quality bar
+
+Read this before you design, write or build anything for Stamped. It describes the look the owner approved on 24 December 2026 and how to reach it again. `DESIGN.md` holds the tokens. This file holds the judgement.
+
+## The feeling
+
+A plant head should feel that people who know factories made this. The page is calm and white, the type is large, and there is one orange. Each screen carries one idea, drawn with the detail of a real engineering document. It should look like the work of a good studio, and never like a template.
+
+## Seven tests
+
+Work is ready when every answer is yes.
+
+1. **One idea.** Can you say what this screen shows in one short sentence?
+2. **Specific to a plant.** Would the picture be wrong on another company's site? If it would fit a bank or a chat app, redraw it.
+3. **Made of something real.** Does it start from an object or document that plant people use: a chart recorder, a string-line schedule, a layout drawing, a steel sample, a turned flange?
+4. **Detail that rewards a second look.** Are there ticks, bolt holes, tray counts and grain boundaries, all of them believable?
+5. **Motion that explains.** If you froze the animation, would the reader lose part of the meaning? If they would not, remove the motion.
+6. **Large enough.** Does the picture own its screen? Small drawings in the middle of white space look unfinished.
+7. **Few words.** Can any sentence go?
+
+## Choosing the picture
+
+Start with the document or object people already argue over, then draw that.
+
+| To show | Draw | Where it lives |
+|---|---|---|
+| Scattered plant data | Six loose paper records on one shift clock | `components/v2/home/record-sheets.ts` |
+| A world model | A forge line put together part by part | `lib/plant/assembly.ts` |
+| A scheduling choice | A string-line chart, one line per order | `components/v2/home/decisions/order.ts` |
+| A setting inside limits | A contour map with a path to the summit | `components/v2/home/decisions/settings.ts` |
+| A change of material | Steel grains under a microscope and a hardness gauge | `components/v2/home/decisions/material.ts` |
+| An investment | The plant layout from above, with trays queueing | `components/v2/home/decisions/equipment.ts` |
+| A lot under inspection | Flanges with a bore and bolt holes, passed by a gauge | `components/v2/agents/agent-marks.ts` |
+| Drift through a line | A bundle of traces, one per billet, leaving its limits | `components/v2/platform/DriftScene.tsx` |
+| Proposals against limits | Thirty lines meeting four gates, one signed off | `components/v2/home/V2VerificationBand.tsx` |
+| A result | The same hundred marks, rearranged for each figure | `components/v2/home/FloorFigures.tsx` |
+
+Use a different kind of picture for each section. The isometric machines are one tool among many: at most two scenes on a page, and never as wallpaper. Do not reuse a picture on another page.
+
+## Motion
+
+- Scroll drives the story. The section is tall and the stage inside it is sticky. Readers can stop or go back at any point.
+- Things keep their identity. A mark on a paper record travels to its own time on the clock. A tray leaves one queue and joins the next. Avoid cutting from one picture to another when the parts can move there.
+- Stagger by a small amount so the eye can follow one item. Ease with `smootherstep`.
+- Give the camera a reason to move: follow the work, then draw back to show the whole.
+- When a surface changes role, clear it. Records fade as they become the floor.
+- Let parts arrive warm and cool to ink. Orange always means "look here".
+- Idle movement is slow and small. No bouncing, no particles, no dots running along lines.
+- With reduced motion, show finished still pictures through `restSteps` or `restAt`.
+
+## Layout and type
+
+- White ground, `#F6F6F7` plates, obsidian for one or two dark chapters. Orange fills carry white text only.
+- Headlines in Hanken Grotesk 500, tight, broken by hand into good lines. Body in DM Sans, about 45 characters wide.
+- One headline, one picture, one line of supporting text. If a side column fills up with options, show one option at a time and give the picture the full width.
+- Photographs are real plants, sharp and wide, with one light source. Never use generated people.
+
+## Words
+
+- Plain British English as spoken on a shop floor. Short sentences that say what happens.
+- No em dashes, no "not X, it's Y", no slogans that could belong to anyone.
+- Say "scrap", "good parts", "shift", "lot", "changeover".
+- Example content is labelled as an example.
+- **Figures:** the approved list is in `lib/content/v2-home.ts`. A figure that has not been measured carries `target: true` and is shown as our target, never under "Seen across plants using Stamped."
+
+## What gets rejected
+
+Uppercase mono labels above headings, numbered sections used as decoration, grids of equal cards, fade-up on everything, fake live data, glows and gradients, thin childish line drawings, rounded boxes standing in for machines, bar pairs beside every option, tabs and timers that drive the story, and any picture that appears twice.
+
+## Before you say it is done
+
+1. Look at each scene at five or more scroll positions, at 1440 and 390 pixels wide. Most faults are in the middle of a movement.
+2. Check with reduced motion on.
+3. Check that no label touches a line, leaves the drawing or falls below 11 pixels.
+4. Run the build, the type check and `node design-library/scripts/check-bundle-isolation.mjs`.
+5. Record new decisions in `DECISIONS.md` and new sources in `docs/media-licenses.md`.

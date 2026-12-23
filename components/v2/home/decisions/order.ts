@@ -1,77 +1,125 @@
 import { clamp, lerp } from "@/lib/motion/scroll-curve";
 
-import { brush, step, type Draw } from "./brush";
+import { brush, chance, HOT, INK, ink, MUTED, step, type Draw } from "./brush";
 
-const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-const LANES = ["Heat", "Press", "Treat", "Check"];
-const ORDERS: Record<string, string> = { A: "3304", B: "3305", C: "3306", N: "3307" };
+/**
+ * An order: the week as a string-line chart. Every line is one order. It runs level while a stage works on it
+ * and slopes down while it waits or moves, so a crowded week and a clear path are both visible at a glance.
+ */
+const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Mon", "Tue"] as const;
+const STAGES = ["Heat", "Press", "Furnace", "Quench", "Check", "Dispatch"] as const;
+const WORK = [0.16, 0.2, 0.36, 0.1, 0.16, 0.08] as const;
+const MOVE = [0.07, 0.12, 0.09, 0.14, 0.12] as const;
+const COUNT = 30;
+const PROMISE = 5;
 
-type Slot = readonly [lane: number, start: number, days: number];
-type Job = { id: string; hot?: boolean; before: readonly Slot[]; after: readonly Slot[] };
+type Path = { t: number; s: number }[];
+const pathFor = (start: number, i: number, slack = 1): Path => {
+  const out: Path = [];
+  let t = start;
+  STAGES.forEach((_, s) => {
+    out.push({ t, s });
+    t += WORK[s] * (0.86 + chance(i, s) * 0.3);
+    out.push({ t, s });
+    t += (MOVE[s] ?? 0) * slack * (0.6 + chance(i, s + 9) * 0.9);
+  });
+  return out;
+};
+const ORDERS = Array.from({ length: COUNT }, (_, i) => ({ start: -1.05 + i * 0.262 + (chance(i, 3) - 0.5) * 0.07, i }));
+/** The new order in each case: after everything else, at night, and slipped between two die changes. */
+const TRIES = [pathFor(5.55, 90, 1.2), pathFor(3.5, 91, 0.8), pathFor(3.06, 92, 0.9)] as const;
+/** Orders that make way in the last case, and by how much. */
+const GIVE: Record<number, number> = { 15: -0.1, 16: 0.17, 17: 0.12 };
 
-/** Each order is four bars, one for each stage. `before` is the week as it stands, `after` the better sequence. */
-const JOBS: readonly Job[] = [
-  { id: "A", before: [[0, 0, 0.95], [1, 1, 0.8], [2, 1.85, 0.95], [3, 2.85, 0.5]], after: [[0, 0, 0.95], [1, 1, 0.8], [2, 1.85, 0.95], [3, 2.85, 0.5]] },
-  { id: "B", before: [[0, 1, 1.15], [1, 2.2, 0.95], [2, 3.2, 0.95], [3, 4.2, 0.5]], after: [[0, 1, 1.15], [1, 2.2, 0.95], [2, 3.2, 0.95], [3, 4.2, 0.4]] },
-  { id: "C", before: [[0, 2.2, 0.75], [1, 3.2, 0.75], [2, 4.2, 0.75], [3, 5, 0.4]], after: [[0, 2.8, 0.75], [1, 3.8, 0.75], [2, 4.65, 0.75], [3, 5.45, 0.4]] },
-  { id: "N", hot: true, before: [[0, 3, 0.55], [1, 4, 0.55], [2, 5, 0.5], [3, 5.55, 0.4]], after: [[0, 2.2, 0.55], [1, 3.2, 0.55], [2, 4.2, 0.4], [3, 4.65, 0.34]] },
-];
-const ENDS = [5.98, 5.02] as const;
-
-/** An order: a week across, one lane for each stage, and the bars of four orders finding a better place. */
 export const drawOrder: Draw = (ctx, w, h, f, font) => {
-  const wide = w >= 560;
-  const { type, rule } = brush(ctx, font);
-  const left = wide ? 74 : 46;
-  const head = wide ? 34 : 26;
-  const day = (w - left - 1) / DAYS.length;
-  const lane = (h - head - 6) / 4;
-  const laneY = (i: number) => head + i * lane;
+  const wide = w >= 720;
+  const { type, rule, chip } = brush(ctx, font);
+  const left = wide ? 96 : 0;
+  const top = wide ? 40 : 34;
+  const foot = wide ? 14 : 8;
+  const days = wide ? 8 : 5.6;
+  const from = wide ? 0 : 2.2;
+  const X = (t: number) => left + ((t - from) / days) * (w - left);
+  const Y = (s: number) => top + (s / (STAGES.length - 1)) * (h - top - foot);
+  const size = wide ? 15 : 11.5;
+  const night = step(f, 0.33, 0.42) * (1 - step(f, 0.54, 0.6));
+  const shown = step(f, -0.06, 0.12);
+  const make = step(f, 0.55, 0.66);
 
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(left, 0, w - left, h);
+  ctx.clip();
   DAYS.forEach((d, i) => {
-    const x = left + i * day;
-    rule(x, head - 8, x, h - 6, "rgba(11,14,17,0.12)");
-    type(wide ? 14 : 12);
-    ctx.fillStyle = "#475569";
-    ctx.fillText(d, x + 6, head / 2 - 3);
+    // The night shift is the last part of each day.
+    ctx.fillStyle = i >= 3 && i <= 4 && night > 0 ? `rgba(247,84,64,${(0.045 + 0.1 * night).toFixed(3)})` : ink(0.028);
+    ctx.fillRect(X(i + 0.7), top - 10, X(i + 1) - X(i + 0.7), h - top - foot + 20);
+    rule(X(i), top - 10, X(i), h - foot + 10, ink(0.14));
+    type(size);
+    ctx.fillStyle = MUTED;
+    ctx.fillText(d, X(i) + 8, top - (wide ? 28 : 24));
   });
-  LANES.forEach((name, i) => {
-    rule(0, laneY(i), w, laneY(i), "rgba(11,14,17,0.12)");
-    type(wide ? 15 : 12);
-    ctx.fillStyle = "#0B0E11";
-    ctx.fillText(name, 0, laneY(i) + lane / 2);
-  });
-  rule(0, laneY(4), w, laneY(4), "rgba(11,14,17,0.12)");
+  ctx.restore();
+  STAGES.forEach((_, s) => rule(left, Y(s), w, Y(s), ink(0.1)));
 
-  // Where the order everyone is waiting for would finish.
-  const end = left + lerp(ENDS[0], ENDS[1], step(f, 0.4, 0.74)) * day;
-  rule(end, head - 8, end, h - 6, "#F75440", 2);
-
-  const bars = JOBS.flatMap((job, j) =>
-    job.before.map((from, k) => {
-      const to = job.after[k];
-      const go = step(f, 0.24 + k * 0.07 + j * 0.02, 0.5 + k * 0.07 + j * 0.02);
-      const moves = Math.abs(from[1] - to[1]) > 0.05;
-      return { id: job.id, hot: Boolean(job.hot), x: left + lerp(from[1], to[1], go) * day, y: laneY(from[0]), w: lerp(from[2], to[2], go) * day - 3, up: moves ? Math.sin(clamp(go) * Math.PI) : 0 };
-    }),
-  ).sort((a, b) => a.up - b.up || Number(a.hot) - Number(b.hot));
-  for (const b of bars) {
-    const pad = lerp(lane * 0.17, lane * 0.13, b.up);
-    const tall = lane - pad * 2;
-    ctx.save();
-    // A bar on the move lifts off the board.
-    ctx.shadowColor = `rgba(11,14,17,${0.3 * b.up})`;
-    ctx.shadowBlur = 26 * b.up;
-    ctx.shadowOffsetY = 12 * b.up;
-    ctx.fillStyle = b.hot ? "#F75440" : { A: "#334155", B: "#64748B", C: "#94A3B8" }[b.id] ?? "#64748B";
+  const trace = (path: Path, until = 1, shift = 0) => {
+    const last = clamp(until) * (path.length - 1);
     ctx.beginPath();
-    ctx.roundRect(b.x + 1.5, b.y + pad - b.up * 5, b.w, tall, Math.min(7, tall / 4));
-    ctx.fill();
-    ctx.restore();
-    type(wide ? 14 : 10);
-    if (ctx.measureText(ORDERS[b.id]).width + 14 < b.w && tall > 16) {
-      ctx.fillStyle = b.id === "C" ? "#0B0E11" : "#FFFFFF";
-      ctx.fillText(ORDERS[b.id], b.x + 10, b.y + lane / 2 - b.up * 5 + 1);
-    }
+    path.forEach((q, n) => {
+      if (n > Math.ceil(last)) return;
+      const back = n > last ? path[n - 1] : q;
+      const k = n > last ? last - (n - 1) : 1;
+      const [x, y] = [X(lerp(back.t, q.t, k) + shift), Y(lerp(back.s, q.s, k))];
+      if (n) ctx.lineTo(x, y);
+      else ctx.moveTo(x, y);
+    });
+  };
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(left, 0, w - left, h);
+  ctx.clip();
+  ctx.lineJoin = "round";
+  ctx.lineCap = "round";
+  for (const { start, i } of ORDERS) {
+    const gives = GIVE[i] ?? 0;
+    const late = step(shown, (i / COUNT) * 0.6, (i / COUNT) * 0.6 + 0.4);
+    trace(pathFor(start, i), late, gives * make);
+    ctx.strokeStyle = ink(gives ? lerp(0.5, 0.95, make) : 0.5);
+    ctx.lineWidth = gives ? lerp(1.3, 2, make) : 1.3;
+    ctx.stroke();
   }
+  // The day it is promised for.
+  ctx.setLineDash([5, 6]);
+  rule(X(PROMISE), top - 10, X(PROMISE), h - foot + 10, INK, 1.6);
+  ctx.setLineDash([]);
+
+  const windows = [[0.12, 0.27, 0.33, 0.37], [0.36, 0.5, 0.55, 0.59], [0.6, 0.78, 2, 3]] as const;
+  TRIES.forEach((path, n) => {
+    const [a, b, c, d] = windows[n];
+    const grow = step(f, a, b);
+    if (grow <= 0) return;
+    const best = n === 2;
+    const show = 1 - step(f, c, d);
+    // An earlier attempt stays as a faint trace.
+    trace(path, grow);
+    ctx.strokeStyle = best ? HOT : `rgba(247,84,64,${lerp(0.22, 1, show).toFixed(3)})`;
+    ctx.lineWidth = (wide ? 4 : 3) * (best ? 1.25 : lerp(0.5, 1, show));
+    ctx.stroke();
+  });
+  ctx.restore();
+
+  if (wide)
+    STAGES.forEach((name, s) => {
+      type(size);
+      ctx.fillStyle = INK;
+      ctx.fillText(name, 0, Y(s));
+    });
+  chip("Promised", X(PROMISE), top - (wide ? 28 : 24), wide ? 13 : 10.5, INK);
+  const ends = ["Ready on Monday", "Friday, on a night shift", "Friday, in normal shifts"];
+  TRIES.forEach((path, n) => {
+    const [, b, c, d] = windows[n];
+    const end = path[path.length - 1];
+    chip(ends[n], X(end.t) + (n ? (wide ? 110 : 50) : -10), Y(5) - (wide ? 30 : 22), wide ? 14 : 11, HOT, "#FFFFFF", step(f, b - 0.04, b) * (1 - step(f, c, d)));
+  });
 };

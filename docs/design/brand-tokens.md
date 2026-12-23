@@ -64,6 +64,8 @@ spacing:
   container-inline-lg: 2.5rem
 ---
 
+> How these tokens are used on a page is set by [`QUALITY_BAR.md`](QUALITY_BAR.md). Uppercase mono labels are retired from page design.
+
 # Brand tokens — Editorial v2 (22 Dec 2026)
 
 **Locked spec:** [`v2-handoff/STAMPED_WEBSITE_DESIGN_SYSTEM.md`](v2-handoff/STAMPED_WEBSITE_DESIGN_SYSTEM.md)  

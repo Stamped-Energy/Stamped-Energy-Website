@@ -4,6 +4,8 @@ One self-contained library for agents and designers working on `Stamped-Energy/S
 
 > **Public-site boundary:** Nothing inside `design-library/` may reach the live `stamped.work` site. It sits outside `public/`, `app/`, and the Next.js bundle, and is excluded from `tsconfig.json` and ESLint. Items flagged `"publicSafe": false` in `index.json` carry internal or client names and must never be copied to public pages.
 
+> **Quality bar:** the approved look and its tests are in [`docs/design/QUALITY_BAR.md`](../docs/design/QUALITY_BAR.md).
+
 ## Quick start
 
 - **Search assets programmatically:** read `design-library/index.json`

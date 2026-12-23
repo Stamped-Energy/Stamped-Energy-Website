@@ -22,6 +22,10 @@ const POINTS = [
 const AT = [0.08, 0.29, 0.5, 0.71, 0.92] as const;
 /** Reduced motion: the uncaught stop, then the caught one. */
 const STILLS = [0.46, 1] as const;
+/** The agreed limits, as a share of the drawing's half height. */
+const LIMIT = 0.46;
+/** Forty-six billets from one lot. Each keeps its own place in the bundle. */
+const STRANDS = Array.from({ length: 46 }, (_, i) => ({ lane: ((i + 0.5) / 46) * 2 - 1, pace: 7 + ((i * 7) % 11) * 0.9, phase: (i * 2.399) % (Math.PI * 2) }));
 const step = (p: number, from: number, to: number) => smootherstep((p - from) / (to - from));
 
 export function DriftScene() {
@@ -52,72 +56,94 @@ export function DriftScene() {
     const wide = w >= 700;
     const L = wide ? w : h;
     const S = wide ? h : w * 0.34;
-    const mid = wide ? h / 2 : w * 0.17;
     const second = p >= 0.56;
-    const head = second ? step(p, 0.6, 0.94) * 1.05 : step(p, 0, 0.46) * 1.05;
-    const fade = p > 0.46 && p < 0.6 ? Math.abs(p - 0.56) / 0.08 : 1;
+    const head = Math.min(1, second ? step(p, 0.6, 0.94) * 1.05 : step(p, 0, 0.46) * 1.05);
+    const fade = p > 0.46 && p < 0.6 ? clamp(Math.abs(p - 0.56) / 0.08) : 1;
+    // `x` runs along the line, `y` across it from -1 to 1. On a phone the line runs downwards.
+    const at = (x: number, y: number): [number, number] => (wide ? [x * L, S * (0.5 + y * 0.48)] : [S * (0.5 + y * 0.48), x * L]);
+    const area = (x0: number, y0: number, x1: number, y1: number) => {
+      const [ax, ay] = at(x0, y0);
+      const [bx, by] = at(x1, y1);
+      return [Math.min(ax, bx), Math.min(ay, by), Math.abs(bx - ax), Math.abs(by - ay)] as const;
+    };
+    /** How far the lot has spread by this point. Caught at the heater, it closes up again. */
+    const spread = (x: number) =>
+      second ? 0.1 + 0.3 * Math.exp(-(((x - 0.17) / 0.085) ** 2)) : 0.1 + 0.95 * smootherstep((x - 0.06) / 0.94) ** 0.9;
 
-    const swing = (x: number) => {
-      if (x > head) return 0;
-      const front = clamp((head - x) / 0.05);
-      const grown = second
-        ? 0.17 * Math.exp(-(((x - 0.12) / 0.09) ** 2))
-        : lerp(0.07, 1, clamp((x - 0.04) / 0.86) ** 1.6);
-      return Math.sin(x * 78 - seconds * 2.2) * grown * front;
-    };
-    ctx.lineCap = "round";
-    ctx.lineJoin = "round";
-    const trace = (from: number, to: number) => {
+    ctx.fillStyle = "#F6F6F7";
+    ctx.fillRect(...area(0, -LIMIT, 1, LIMIT));
+    ctx.strokeStyle = "rgba(11,14,17,0.5)";
+    ctx.lineWidth = 1.25;
+    ctx.setLineDash([5, 6]);
+    for (const y of [-LIMIT, LIMIT]) {
       ctx.beginPath();
-      const n = Math.max(2, Math.round((to - from) * 420));
-      for (let i = 0; i <= n; i += 1) {
-        const x = lerp(from, to, i / n);
-        const y = mid + swing(x) * S * 0.44;
-        if (i === 0) ctx.moveTo(wide ? x * L : y, wide ? y : x * L);
-        else ctx.lineTo(wide ? x * L : y, wide ? y : x * L);
-      }
+      ctx.moveTo(...at(0, y));
+      ctx.lineTo(...at(1, y));
       ctx.stroke();
-    };
-    ctx.lineWidth = 2;
-    ctx.strokeStyle = "rgba(11,14,17,0.16)";
-    trace(Math.min(head, 1), 1);
-    if (head > 0.002) {
-      const grad = wide ? ctx.createLinearGradient(0, 0, L, 0) : ctx.createLinearGradient(0, 0, 0, L);
-      if (second) {
-        grad.addColorStop(0, "#F75440");
-        grad.addColorStop(0.24, "#F75440");
-        grad.addColorStop(0.32, "#0B0E11");
-        grad.addColorStop(1, "#0B0E11");
-      } else {
-        grad.addColorStop(0, "#0B0E11");
-        grad.addColorStop(0.35, "#0B0E11");
-        grad.addColorStop(0.75, "#F75440");
-        grad.addColorStop(1, "#F75440");
-      }
-      ctx.globalAlpha = clamp(fade);
-      ctx.strokeStyle = grad;
-      ctx.lineWidth = 2.5;
-      trace(0, Math.min(head, 1));
-      ctx.globalAlpha = 1;
     }
-    AT.forEach((x, i) => {
-      const y = mid + swing(x) * S * 0.44;
-      const lit = clamp((head - x + 0.02) / 0.05) * clamp(fade);
-      const bad = second ? i <= 1 : i >= 2;
+    ctx.setLineDash([]);
+
+    // One strand for each billet in the lot.
+    const strands = (from: number, to: number) => {
+      const steps = Math.max(2, Math.round((to - from) * 90));
+      STRANDS.forEach((q) => {
+        ctx.beginPath();
+        for (let i = 0; i <= steps; i += 1) {
+          const x = lerp(from, to, i / steps);
+          const own = q.lane * 0.68 + 0.32 * Math.sin(x * q.pace + q.phase + seconds * 0.35);
+          const [px, py] = at(x, own * spread(x));
+          if (i) ctx.lineTo(px, py);
+          else ctx.moveTo(px, py);
+        }
+        ctx.stroke();
+      });
+    };
+    if (head > 0.004) {
+      ctx.save();
       ctx.beginPath();
-      ctx.arc(wide ? x * L : y, wide ? y : x * L, lerp(6, 9, lit), 0, Math.PI * 2);
-      ctx.fillStyle = "#FFFFFF";
-      ctx.fill();
-      ctx.lineWidth = 2;
-      ctx.strokeStyle = "rgba(11,14,17,0.3)";
-      ctx.stroke();
-      if (lit > 0) {
-        ctx.globalAlpha = lit;
-        ctx.fillStyle = bad ? "#F75440" : "#0B0E11";
+      ctx.rect(...area(0, -1.05, head, 1.05));
+      ctx.clip();
+      ctx.globalAlpha = fade;
+      ctx.lineJoin = "round";
+      ctx.lineWidth = wide ? 1.3 : 1;
+      ctx.strokeStyle = "rgba(11,14,17,0.72)";
+      strands(0, head);
+      // Whatever leaves the limits turns orange.
+      for (const side of [-1, 1]) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(...area(0, side * LIMIT, 1, side * 1.1));
+        ctx.fillStyle = "#FFFFFF";
         ctx.fill();
-        ctx.globalAlpha = 1;
+        ctx.clip();
+        ctx.strokeStyle = "#F75440";
+        ctx.lineWidth = wide ? 1.7 : 1.3;
+        strands(0, head);
+        ctx.restore();
       }
+      ctx.restore();
+      if (head < 0.995) {
+        ctx.strokeStyle = "#F75440";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(...at(head, -0.98));
+        ctx.lineTo(...at(head, 0.98));
+        ctx.stroke();
+      }
+    }
+    // The five stations.
+    AT.forEach((x) => {
+      const lit = clamp((head - x + 0.02) / 0.05) * fade;
+      ctx.strokeStyle = `rgba(11,14,17,${lerp(0.16, 0.7, lit).toFixed(3)})`;
+      ctx.lineWidth = 1.25;
+      ctx.beginPath();
+      ctx.moveTo(...at(x, -1));
+      ctx.lineTo(...at(x, 1));
+      ctx.stroke();
     });
+    ctx.font = `500 ${wide ? 14 : 11}px ${getComputedStyle(ctx.canvas).fontFamily}`;
+    ctx.fillStyle = "#475569";
+    if (wide) ctx.fillText("Inside the limits", 0, at(0, -LIMIT)[1] - 10);
   });
 
   return (
@@ -140,7 +166,7 @@ export function DriftScene() {
           </div>
 
           <div className="relative mt-8 min-h-0 flex-1">
-            <canvas ref={canvasRef} className="absolute inset-0 h-full w-full md:bottom-auto md:h-[calc(100%-6.5rem)]" aria-hidden />
+            <canvas ref={canvasRef} className="font-display absolute inset-0 h-full w-full md:bottom-auto md:h-[calc(100%-6.5rem)]" aria-hidden />
             <ul className="absolute inset-0 md:bottom-0 md:top-auto md:h-[6rem]">
               {POINTS.map((pt, i) => (
                 <li

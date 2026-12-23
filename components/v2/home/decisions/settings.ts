@@ -1,90 +1,156 @@
 import { clamp, lerp } from "@/lib/motion/scroll-curve";
 
-import { brush, step, type Draw } from "./brush";
+import { brush, HOT, INK, ink, MUTED, step, type Draw } from "./brush";
 
+/** A process setting: a contour map of good parts over furnace heat and pace. Closer to the summit is better. */
 type Spot = readonly [heat: number, pace: number];
-/** Below the first line parts come out soft, beyond the second they overheat. */
-const soft = (pace: number) => 0.17 + pace * 0.44;
-const burnt = (pace: number) => 0.92 - pace * 0.12;
-const LIMITS = { x0: 0.34, x1: 0.75, y0: 0.16, y1: 0.8 } as const;
-const TODAY: Spot = [0.42, 0.34];
-const FASTER: Spot = [0.42, 0.68];
-const BEST: Spot = [0.61, 0.68];
+const TODAY: Spot = [0.33, 0.3];
+const FASTER: Spot = [0.33, 0.68];
+const BEST: Spot = [0.603, 0.682];
+const LIMITS = { x0: 0.24, x1: 0.72, y0: 0.16, y1: 0.86 } as const;
 
-/** A process setting: every dot is one run on the model, dark when the parts are sound. Three settings are tried in turn. */
+const hill = (x: number, y: number, cx: number, cy: number, sx: number, sy: number, turn: number) => {
+  const [dx, dy] = [x - cx, y - cy];
+  const [u, v] = [dx * Math.cos(turn) + dy * Math.sin(turn), dy * Math.cos(turn) - dx * Math.sin(turn)];
+  return Math.exp(-((u / sx) ** 2 + (v / sy) ** 2));
+};
+const land = (x: number, y: number) =>
+  hill(x, y, 0.6, 0.68, 0.34, 0.2, 0.62) + 0.52 * hill(x, y, 0.34, 0.24, 0.24, 0.2, 0.3) - 0.3 * hill(x, y, 0.12, 0.84, 0.3, 0.26, 0) + 0.2 * hill(x, y, 0.95, 0.2, 0.22, 0.26, 0) + 0.018 * Math.sin(x * 19 + y * 7) * Math.sin(y * 17 - x * 5);
+
+const LEVELS = 26;
+type Line = { level: number; pts: number[] };
+let map: Line[] | null = null;
+/** Marching squares, once, in unit space. Each entry holds loose segments of one level. */
+function contours() {
+  if (map) return map;
+  const [nx, ny] = [150, 64];
+  const g = Array.from({ length: ny + 1 }, (_, j) => Array.from({ length: nx + 1 }, (_, i) => land(i / nx, j / ny)));
+  map = Array.from({ length: LEVELS }, (_, n) => {
+    const v = -0.22 + (n / (LEVELS - 1)) * 1.24;
+    const pts: number[] = [];
+    for (let j = 0; j < ny; j += 1)
+      for (let i = 0; i < nx; i += 1) {
+        const c = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]] as const;
+        const z = c.map(([a, b]) => g[b][a]);
+        const cut: number[][] = [];
+        for (let e = 0; e < 4; e += 1) {
+          const [p, q] = [z[e], z[(e + 1) % 4]];
+          if (p > v === q > v) continue;
+          const t = (v - p) / (q - p);
+          cut.push([lerp(c[e][0], c[(e + 1) % 4][0], t) / nx, lerp(c[e][1], c[(e + 1) % 4][1], t) / ny]);
+        }
+        for (let e = 0; e + 1 < cut.length; e += 2) pts.push(...cut[e], ...cut[e + 1]);
+      }
+    return { level: n / (LEVELS - 1), pts };
+  });
+  return map;
+}
+
 export const drawSettings: Draw = (ctx, w, h, f, font) => {
-  const wide = w >= 560;
-  const { type, rule } = brush(ctx, font);
-  const foot = wide ? 34 : 26;
-  const top = wide ? 30 : 24;
-  const at = ([u, v]: Spot) => ({ x: u * w, y: top + (1 - v) * (h - top - foot) });
+  const wide = w >= 720;
+  const { type, rule, chip } = brush(ctx, font);
+  const foot = wide ? 38 : 28;
+  const H = h - foot;
+  const at = ([x, y]: Spot) => ({ x: x * w, y: (1 - y) * H });
+  const from = at(TODAY);
 
-  const cols = wide ? 44 : 24;
-  const rows = Math.max(7, Math.round((cols * (h - top - foot)) / w));
-  for (let r = 0; r < rows; r += 1) {
-    for (let c = 0; c < cols; c += 1) {
-      const spot: Spot = [(c + 0.5) / cols, (r + 0.5) / rows];
-      const away = Math.hypot(spot[0] - TODAY[0], (spot[1] - TODAY[1]) * 0.6);
-      const show = clamp((f * 7 + 0.35 - away) * 5);
-      if (show <= 0) continue;
-      const sound = spot[0] > soft(spot[1]) && spot[0] < burnt(spot[1]);
-      const q = at(spot);
-      ctx.fillStyle = sound ? `rgba(11,14,17,${lerp(0.22, 0.62, spot[1])})` : "rgba(11,14,17,0.15)";
-      ctx.beginPath();
-      ctx.arc(q.x, q.y, (sound ? lerp(1.6, wide ? 5.6 : 3.8, spot[1]) : 1.3) * show, 0, Math.PI * 2);
-      ctx.fill();
-    }
-  }
-
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(0, 0, w, H);
+  ctx.clip();
+  // The map is surveyed outwards from today's setting.
+  ctx.beginPath();
+  ctx.arc(from.x, from.y, Math.max(1, step(f, -0.08, 0.2) * w * 0.86), 0, Math.PI * 2);
+  ctx.clip();
   const [a, b] = [at([LIMITS.x0, LIMITS.y1]), at([LIMITS.x1, LIMITS.y0])];
-  ctx.strokeStyle = "#0B0E11";
-  ctx.lineWidth = 1.5;
-  ctx.strokeRect(a.x, a.y, b.x - a.x, b.y - a.y);
-  const chip = (text: string, x: number, y: number, colour: string, ink = "#FFFFFF") => {
-    type(wide ? 14 : 11);
-    const tw = ctx.measureText(text).width;
-    ctx.fillStyle = colour;
-    ctx.beginPath();
-    ctx.roundRect(x, y - (wide ? 13 : 10), tw + (wide ? 20 : 14), wide ? 26 : 20, wide ? 13 : 10);
-    ctx.fill();
-    ctx.fillStyle = ink;
-    ctx.fillText(text, x + (wide ? 10 : 7), y + 1);
-    return tw + 20;
+  const paint = (strong: boolean) => {
+    for (const { level, pts } of contours()) {
+      ctx.beginPath();
+      for (let i = 0; i < pts.length; i += 4) {
+        ctx.moveTo(pts[i] * w, (1 - pts[i + 1]) * H);
+        ctx.lineTo(pts[i + 2] * w, (1 - pts[i + 3]) * H);
+      }
+      const main = Math.round(level * (LEVELS - 1)) % 5 === 0;
+      ctx.strokeStyle = strong ? ink(lerp(0.3, 0.95, level)) : ink(0.16);
+      ctx.lineWidth = main ? 1.7 : 0.9;
+      ctx.stroke();
+    }
   };
-  chip("Limits your team set", a.x + 8, a.y, "#0B0E11");
-  chip("Too soft", 0, at([0, 0.82]).y, "#FFFFFF", "#475569");
-  type(wide ? 14 : 11);
-  chip("Overheated", w - ctx.measureText("Overheated").width - 20, at([0, 0.4]).y, "#FFFFFF", "#475569");
+  paint(false);
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(a.x, a.y, b.x - a.x, b.y - a.y);
+  ctx.fillStyle = "#F6F6F7";
+  ctx.fill();
+  ctx.clip();
+  paint(true);
+  ctx.restore();
+  ctx.restore();
 
-  type(wide ? 14 : 11.5);
-  ctx.fillStyle = "#475569";
-  ctx.fillText("Faster", 0, 8);
-  ctx.textAlign = "right";
-  ctx.fillText("Hotter", w, h - 8);
-  ctx.textAlign = "left";
-  rule(0, h - foot + 6, w, h - foot + 6, "rgba(11,14,17,0.16)");
-
-  // Today, then the two trials.
-  const [t, up, over] = [at(TODAY), at(FASTER), at(BEST)];
-  const [go, on] = [step(f, 0.3, 0.42), step(f, 0.48, 0.62)];
-  if (go > 0) rule(t.x, t.y, t.x, lerp(t.y, up.y, go), "#0B0E11", 2);
-  if (on > 0) rule(up.x, up.y, lerp(up.x, over.x, on), up.y, "#F75440", 2.5);
-  const size = wide ? 11 : 8;
-  const spot = (x: number, y: number, r: number, fill: string, edge: string) => {
+  const seen = step(f, 0.06, 0.16);
+  ctx.save();
+  ctx.globalAlpha = seen;
+  // Corner marks hold the limits, so the frame never boxes in the map.
+  const arm = wide ? 26 : 14;
+  ctx.strokeStyle = INK;
+  ctx.lineWidth = 2;
+  for (const [x, y, sx, sy] of [[a.x, a.y, 1, 1], [b.x, a.y, -1, 1], [b.x, b.y, -1, -1], [a.x, b.y, 1, -1]] as const) {
     ctx.beginPath();
-    ctx.arc(x, y, r, 0, Math.PI * 2);
-    ctx.fillStyle = fill;
-    ctx.fill();
-    ctx.strokeStyle = edge;
-    ctx.lineWidth = 2.5;
+    ctx.moveTo(x + arm * sx, y);
+    ctx.lineTo(x, y);
+    ctx.lineTo(x, y + arm * sy);
     ctx.stroke();
-  };
-  spot(t.x, t.y, size, "#0B0E11", "#FFFFFF");
-  if (go > 0.6) {
-    const r = size * step(go, 0.6, 1);
-    spot(up.x, up.y, r, "#FFFFFF", "#0B0E11");
-    rule(up.x - r * 0.4, up.y - r * 0.4, up.x + r * 0.4, up.y + r * 0.4, "#0B0E11", 2);
-    rule(up.x + r * 0.4, up.y - r * 0.4, up.x - r * 0.4, up.y + r * 0.4, "#0B0E11", 2);
   }
-  if (on > 0.6) spot(over.x, over.y, size * step(on, 0.6, 1) * lerp(1, 1.35, step(f, 0.7, 0.8)), "#F75440", "#FFFFFF");
+  ctx.restore();
+  chip("Limits your team set", (a.x + b.x) / 2, a.y, wide ? 14 : 11, INK, "#FFFFFF", seen);
+
+  rule(0, H, w, H, ink(0.5));
+  for (let i = 0; i <= 40; i += 1) rule((i / 40) * (w - 1) + 0.5, H, (i / 40) * (w - 1) + 0.5, H + (i % 5 ? 5 : 10), ink(0.5));
+  type(wide ? 15 : 11.5);
+  ctx.fillStyle = MUTED;
+  ctx.fillText("Cooler furnace", 0, h - 8);
+  ctx.textAlign = "right";
+  ctx.fillText("Hotter furnace", w, h - 8);
+  ctx.textAlign = "left";
+
+  const [t, up, over] = [at(TODAY), at(FASTER), at(BEST)];
+  const go = step(f, 0.32, 0.46);
+  const on = step(f, 0.56, 0.74);
+  const bend = (k: number) => ({ x: lerp(up.x, over.x, k), y: lerp(up.y, over.y, k) - Math.sin(k * Math.PI) * H * 0.07 });
+  ctx.lineCap = "round";
+  if (go > 0) {
+    ctx.setLineDash([2, 7]);
+    rule(t.x, t.y, t.x, lerp(t.y, up.y, go), INK, 3);
+    ctx.setLineDash([]);
+  }
+  if (on > 0) {
+    ctx.beginPath();
+    for (let i = 0; i <= 40; i += 1) {
+      const q = bend((i / 40) * on);
+      if (i) ctx.lineTo(q.x, q.y);
+      else ctx.moveTo(q.x, q.y);
+    }
+    ctx.strokeStyle = HOT;
+    ctx.lineWidth = wide ? 4 : 3;
+    ctx.stroke();
+  }
+  ctx.lineCap = "butt";
+  const pin = (q: { x: number; y: number }, colour: string, r: number) => {
+    ctx.beginPath();
+    ctx.arc(q.x, q.y, r + 4, 0, Math.PI * 2);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(q.x, q.y, r, 0, Math.PI * 2);
+    ctx.fillStyle = colour;
+    ctx.fill();
+  };
+  const r = wide ? 8 : 6;
+  const size = wide ? 14 : 11;
+  pin(t, INK, r);
+  chip("Today", t.x, t.y + size * 2.4, size, "#FFFFFF", INK, seen);
+  if (go > 0.9) pin(up, INK, r * clamp((go - 0.9) * 10));
+  chip("Faster: parts too soft", up.x, up.y - size * 2.4, size, INK, "#FFFFFF", step(f, 0.44, 0.48) * (1 - step(f, 0.57, 0.62)));
+  if (on > 0) pin(bend(on), HOT, r * 1.25);
+  chip("Faster and sound", over.x, over.y - size * 2.7, size, HOT, "#FFFFFF", step(f, 0.72, 0.78));
 };

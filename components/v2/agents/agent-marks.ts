@@ -17,6 +17,9 @@ const noise = (i: number) => {
   return (v - Math.floor(v)) * 2 - 1;
 };
 
+/** Parts whose bore is off centre, in the order they are set aside. */
+const HELD = [10, 19, 28, 29, 38];
+
 /** `t` is how far the agent's own story has played, 0 to 1. */
 const SHAPES: readonly ((i: number, t: number, s: number) => Mark)[] = [
   // Process: readings wander, then settle inside the band.
@@ -25,21 +28,23 @@ const SHAPES: readonly ((i: number, t: number, s: number) => Mark)[] = [
     const calm = ease(t * 1.5 - i / COUNT, 0, 0.5);
     const wild = Math.sin(i * 0.42) * 92 + noise(i) * 46;
     const y = 220 + lerp(wild, Math.sin(i * 0.42) * 12 + noise(i) * 9, calm);
-    return { x: x - 5, y: y - 5, w: 10, h: 10, r: 5, hot: Math.abs(y - 220) > 46 ? 1 : 0 };
+    return { x: x - 5, y: y - 5, w: 9, h: 9, r: 4.5, hot: Math.abs(y - 220) > 46 ? 1 : 0 };
   },
   // Quality: every part in the lot, with the doubtful ones pulled aside.
   (i, t) => {
     const col = i % 8;
     const row = Math.floor(i / 8);
-    const held = [19, 20, 27, 28, 29].indexOf(i);
-    const found = held >= 0 ? ease(t, 0.12 + held * 0.05, 0.32 + held * 0.05) : 0;
-    const aside = held >= 0 ? ease(t, 0.5, 0.82) : 0;
+    const held = HELD.indexOf(i);
+    // A part is marked as the gauge passes it.
+    const found = held >= 0 ? ease(t, 0.05 + col * 0.055, 0.1 + col * 0.055) : 0;
+    const aside = held >= 0 ? ease(t, 0.54 + held * 0.03, 0.78 + held * 0.03) : 0;
+    const lift = Math.sin(aside * Math.PI) * 14;
     return {
-      x: lerp(40 + col * 50, 492, aside),
-      y: lerp(66 + row * 54, 92 + held * 54, aside),
-      w: 38,
-      h: 42,
-      r: 7,
+      x: lerp(18 + col * 54, 512, aside),
+      y: lerp(64 + row * 55, 78 + held * 66, aside) - lift,
+      w: 46,
+      h: 46,
+      r: 23,
       hot: found,
     };
   },
@@ -140,12 +145,24 @@ export function drawAgentMarks(
     ctx.setLineDash([]);
   }
   if (guide(1) > 0) {
-    text("Good to go", 40, 44, guide(1));
-    text("Held", 492, 44, guide(1));
+    text("Good to go", 18, 40, guide(1));
+    text("Held", 512, 40, guide(1));
+    // The gauge: one line that measures every part it crosses.
+    const pass = clamp((local - 0.02) / 0.46);
+    const seen = guide(1) * Math.min(1, pass * 12, (1 - pass) * 12);
+    if (seen > 0) {
+      ctx.strokeStyle = `rgba(247,84,64,${seen})`;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(lerp(8, 462, pass), 56);
+      ctx.lineTo(lerp(8, 462, pass), 392);
+      ctx.stroke();
+      ctx.lineWidth = 1;
+    }
     ctx.strokeStyle = `rgba(11,14,17,${0.22 * guide(1)})`;
     ctx.beginPath();
-    ctx.moveTo(462, 30);
-    ctx.lineTo(462, 392);
+    ctx.moveTo(480, 30);
+    ctx.lineTo(480, 392);
     ctx.stroke();
   }
   if (guide(2) > 0) {
@@ -180,13 +197,27 @@ export function drawAgentMarks(
     ctx.beginPath();
     ctx.roundRect(lerp(a.x, b.x, k), lerp(a.y, b.y, k), mw, mh, Math.min(lerp(a.r, b.r, k), mw / 2, mh / 2));
     ctx.fill();
-    // A part has a bore through it, so the lot reads as parts.
-    const bore = lerp(from === 1 ? 1 : 0, to === 1 ? 1 : 0, k);
-    if (bore > 0.02) {
-      ctx.fillStyle = `rgba(255,255,255,${bore})`;
+    // A turned flange: raised face, bore and six bolt holes. On a doubtful part the bore sits off centre.
+    const part = lerp(from === 1 ? 1 : 0, to === 1 ? 1 : 0, k);
+    if (part > 0.02) {
+      const [cx, cy] = [lerp(a.x, b.x, k) + mw / 2, lerp(a.y, b.y, k) + mh / 2];
+      const size = (mw / 46) * smootherstep((part - 0.3) / 0.7);
+      const off = HELD.includes(i) ? 3.2 : 0;
+      ctx.strokeStyle = `rgba(255,255,255,${0.55 * part})`;
+      ctx.lineWidth = 1.2;
       ctx.beginPath();
-      ctx.arc(lerp(a.x, b.x, k) + mw / 2, lerp(a.y, b.y, k) + mh / 2, 7.5 * bore, 0, Math.PI * 2);
+      ctx.arc(cx, cy, 11.5 * size, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = `rgba(255,255,255,${part})`;
+      ctx.beginPath();
+      ctx.arc(cx + off, cy - off * 0.6, 6.6 * size, 0, Math.PI * 2);
       ctx.fill();
+      for (let n = 0; n < 6; n += 1) {
+        const turn = (n / 6) * Math.PI * 2 + 0.5;
+        ctx.beginPath();
+        ctx.arc(cx + Math.cos(turn) * 17 * size, cy + Math.sin(turn) * 17 * size, 2 * size, 0, Math.PI * 2);
+        ctx.fill();
+      }
     }
   }
   ctx.restore();

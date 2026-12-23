@@ -27,7 +27,7 @@ export const agentRows = [
     how: "A breakdown, a rush order or late material changes everything after it. It tries the workable sequences on the model and shows what each does to output, energy and dates.",
     to: "production planner",
     example: "Press 2 is down until 4 pm. Running the light parts first keeps Friday's order on time and the furnace full.",
-    figure: null,
+    figure: { value: "Up to 20%", label: "more orders on time", target: true },
     drawing: "A conveyor of parts with its jobs moving into a better order",
   },
   {

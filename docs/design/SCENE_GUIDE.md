@@ -1,0 +1,41 @@
+# How to build a scene
+
+The technical half of [`QUALITY_BAR.md`](QUALITY_BAR.md).
+
+## Pieces
+
+| Piece | Use |
+|---|---|
+| `useTrack(ref, apply, options)` in `lib/motion/useTrack.ts` | Scroll progress, 0 to 1, through a tall section. `restSteps` gives the stills for reduced motion. |
+| `usePlantCanvas(canvasRef, draw)` | Runs a canvas only while it is on screen, at the screen's own density. |
+| `clamp`, `lerp`, `smootherstep`, `sampleWindow` in `lib/motion/scroll-curve.ts` | All timing. |
+| `RevealHeading` | Headline entrance. |
+| `lib/plant/anatomy.ts` | Plants made of detailed machines: `FORGE` (Home), `PROCESS` (Platform), `WORKSHOP` (Agents). |
+| `lib/plant/assembly.ts` | Puts the forge line together from three groups of parts. |
+| `lib/plant/scene.ts` | Layered pictures and solid blocks in the same camera. |
+
+## Pattern
+
+1. A section of 280 to 580 `svh` with a sticky stage of `100svh` inside it. No `overflow-hidden` on anything above the sticky element.
+2. One function per picture that takes progress and draws everything. Keep state out of it, so scrolling back works.
+3. Name the moments as windows, for example `step(p, 0.38, 0.53)`. Let neighbouring windows overlap a little so the screen is never empty.
+4. Text sits in HTML above the canvas. Only labels attached to a mark are drawn on the canvas.
+5. Set `data-nav-theme` to `light` or `dark` on the section so the navigation bar follows.
+6. Phones get their own composition: fewer columns, a closer camera, or the drawing turned on its side.
+
+## Machine pictures
+
+Machines are drawn in code in `design-library/machines/anatomy/`. To render them for the website:
+
+```
+node design-library/machines/anatomy/web-sprites/render.mjs <outdir> ink,dark,hot forging-press cmm
+STAGES=1 SCALE=1.1 node design-library/machines/anatomy/web-sprites/render.mjs <outdir> ink forging-press
+```
+
+The second form writes the bed, body and fittings separately, with `stages.json` for `lib/plant/stages.json`. Each machine takes up to a minute, so render two or three groups side by side. Pictures go in `public/brand/v2/plant/`. The words "design-library/" must not appear in anything that ships.
+
+## Speed
+
+- Work out heavy shapes once and keep them (see `contours()` and `structure()` in the decisions folder).
+- Fetch pictures one to two screens ahead with an `IntersectionObserver`.
+- Keep a scene under about 1.5 MB of pictures.

@@ -20,7 +20,7 @@ export const resourcesContent = {
         "Load timing, furnace use, handoffs and machine states, seen on one precision plant in Faridabad.",
       href: "/blog/faridabad-precision-plant-floor-lessons",
       tag: "Blog",
-      imageSrc: "/blog/floor-note/cover.webp",
+      imageSrc: "/blog/floor-note/machine-hall.webp",
       imageAlt: "A row of furnaces drawn in the dark, one of them hot",
       readMoreLabel: "Read the note →",
     },

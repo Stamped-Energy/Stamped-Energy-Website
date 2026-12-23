@@ -1,3 +1,5 @@
+> **First handoff, 22 Dec 2026.** Colours and typefaces still hold. The look has moved on: follow [`../QUALITY_BAR.md`](../QUALITY_BAR.md) where the two differ.
+
 # Stamped Website Editorial Design System (Handoff — 22 Dec 2026)
 
 **Status:** Locked by Vinayak Raizada (22 Dec 2026) for the new `Stamped-Energy/Stamped-Energy-Website` (`stamped.work`) redesign.

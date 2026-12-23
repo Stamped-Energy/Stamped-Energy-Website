@@ -124,6 +124,28 @@ export function V2VerificationBand() {
         ctx.lineTo(x1, y1);
         ctx.stroke();
       }
+      // A rule beside each limit, and a clear mark where it opens.
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = `rgba(255,255,255,${lerp(0.12, 0.34, reached)})`;
+      ctx.beginPath();
+      for (let i = 0; i <= 50; i += 1) {
+        const y = i / 50;
+        if (Math.abs(y - g.at) < g.gap / 2) continue;
+        const [tx, ty] = at(g.x, y);
+        const long = i % 5 ? 5 : 10;
+        ctx.moveTo(tx, ty);
+        ctx.lineTo(tx - (wide ? long : 0), ty - (wide ? 0 : long));
+      }
+      ctx.stroke();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = `rgba(247,84,64,${reached.toFixed(3)})`;
+      for (const y of [g.at - g.gap / 2, g.at + g.gap / 2]) {
+        const [tx, ty] = at(g.x, y);
+        ctx.beginPath();
+        ctx.moveTo(tx - (wide ? 9 : 0), ty - (wide ? 0 : 9));
+        ctx.lineTo(tx + (wide ? 9 : 0), ty + (wide ? 0 : 9));
+        ctx.stroke();
+      }
       ctx.fillStyle = `rgba(255,255,255,${lerp(0.45, 0.95, reached)})`;
       ctx.textAlign = wide ? "center" : "left";
       const count = LEFT[n] === 1 ? "1 passes" : `${LEFT[n]} pass`;

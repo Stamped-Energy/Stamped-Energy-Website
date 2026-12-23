@@ -7,7 +7,7 @@ import { v2HomeContent } from "@/lib/content";
 import { clamp, lerp, sampleWindow, smootherstep } from "@/lib/motion/scroll-curve";
 import { useTrack } from "@/lib/motion/useTrack";
 
-const { items, source } = v2HomeContent.figures;
+const { items, source, targetSource } = v2HomeContent.figures;
 
 /** A hundred marks, plus the fifteen that a better process adds. */
 const MARKS = 115;
@@ -60,19 +60,34 @@ const energy: Layout = (i, done, w, h) => {
   return mark({ x: c * cw + cw * 0.08, y: h - (r + 1) * ch + ch * 0.1 - gone * ch * 0.45, w: cw * 0.84, h: ch * 0.8, r: Math.min(5, cw * 0.1), hot: gone, hollow: gone, show: i < BLOCKS.length ? 1 : 0 });
 };
 
-const LAYOUTS: readonly Layout[] = [scrap, downtime, output, energy];
+/** Orders on time: a week of a hundred orders. The twenty that would slip below the line climb back above it. */
+const orders: Layout = (i, done, w, h) => {
+  const late = i >= 80 && i < 100;
+  const day = late ? (i - 80) % 5 : i % 5;
+  const n = late ? 16 + Math.floor((i - 80) / 5) : Math.floor(i / 5);
+  const cols = 4;
+  const [cw, ch] = [w / 5, h / 7.2];
+  const bw = (cw * 0.86) / cols;
+  const [c, r] = [n % cols, Math.floor(n / cols)];
+  const lift = late ? done : 1;
+  const y = lerp(h - ch * 0.92, h - (r + 2.1) * ch, lift);
+  return mark({ x: day * cw + c * bw, y: late ? y : h - (r + 2.1) * ch, w: bw * 0.86, h: ch * 0.78, r: Math.min(5, bw * 0.08), hot: late ? 1 : 0, hollow: late ? 1 - clamp(done * 5) : 0, show: i < 100 ? 1 : 0 });
+};
+
+const LAYOUTS: readonly Layout[] = [scrap, downtime, output, energy, orders];
 const UNITS = [
   "Each mark is one per cent of today's scrap.",
   "Each mark is one per cent of today's downtime.",
   "Each mark is one per cent of what the process gives today.",
   "Each mark is one per cent of today's energy cost.",
+  "Each mark is one order in a hundred. The lowest row would be late.",
 ] as const;
 /** Reduced motion: one finished picture per figure. */
-const STILLS = [0.17, 0.42, 0.67, 1] as const;
+const STILLS = [0.135, 0.335, 0.535, 0.735, 1] as const;
 
 const tint = (t: number) => `rgb(${[11, 14, 17].map((v, k) => Math.round(lerp(v, [247, 84, 64][k], clamp(t)))).join(",")})`;
 
-/** The approved figures. The same hundred marks rearrange into what each figure is about, and its share changes. */
+/** The approved figures and one target. The same hundred marks rearrange into what each figure is about, and its share changes. */
 export function FloorFigures() {
   const trackRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -112,15 +127,33 @@ export function FloorFigures() {
       if (m.show < 0.01) continue;
       const colour = tint(m.hot);
       ctx.globalAlpha = m.show;
-      ctx.beginPath();
-      ctx.roundRect(m.x, m.y, Math.max(1, m.w), Math.max(1, m.h), Math.max(0, m.r));
+      const outline = () => {
+        ctx.beginPath();
+        ctx.roundRect(m.x, m.y, Math.max(1, m.w), Math.max(1, m.h), Math.max(0, m.r));
+      };
+      outline();
       if (m.hollow < 0.99) {
         ctx.globalAlpha = m.show * (1 - m.hollow);
         ctx.fillStyle = colour;
         ctx.fill();
+        // Round marks are parts, so they have a bore.
+        const round = clamp((m.r / Math.max(1, m.w) - 0.36) / 0.12);
+        if (round > 0.02 && m.w > 12) {
+          ctx.fillStyle = "#FFFFFF";
+          ctx.globalAlpha *= round;
+          ctx.beginPath();
+          ctx.arc(m.x + m.w / 2, m.y + m.h / 2, m.w * 0.17, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = "rgba(255,255,255,0.4)";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.arc(m.x + m.w / 2, m.y + m.h / 2, m.w * 0.33, 0, Math.PI * 2);
+          ctx.stroke();
+        }
       }
       if (m.hollow > 0.01) {
         ctx.globalAlpha = m.show * m.hollow;
+        outline();
         ctx.strokeStyle = colour;
         ctx.lineWidth = 1.75;
         ctx.stroke();
@@ -130,7 +163,7 @@ export function FloorFigures() {
   });
 
   return (
-    <section ref={trackRef} id="results" data-nav-theme="light" className="relative min-h-[380svh] scroll-mt-20 bg-white md:min-h-[440svh]">
+    <section ref={trackRef} id="results" data-nav-theme="light" className="relative min-h-[440svh] scroll-mt-20 bg-white md:min-h-[520svh]">
       <div className="sticky top-0 h-[100svh] min-h-[640px] overflow-hidden pb-7 pt-24 md:pb-10 md:pt-28">
         <div className="mx-auto flex h-full max-w-[1400px] flex-col px-5 sm:px-6 lg:px-10">
           <div className="relative h-[12.6rem] shrink-0 md:h-[13.5rem]" aria-hidden>
@@ -158,7 +191,7 @@ export function FloorFigures() {
           <div className="relative my-8 min-h-0 flex-1 md:my-10">
             <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" role="img" aria-label="A hundred marks rearrange for each figure, and the share that a plant saves or gains turns orange." />
           </div>
-          <ul className="key-numbers grid shrink-0 grid-cols-2 gap-x-5 gap-y-3 md:grid-cols-4 md:gap-x-8">
+          <ul className="key-numbers grid shrink-0 grid-cols-2 gap-x-5 gap-y-3 md:grid-cols-5 md:gap-x-6">
             {items.map((item, i) => (
               <li
                 key={item.label}
@@ -166,12 +199,13 @@ export function FloorFigures() {
                   listRefs.current[i] = el;
                 }}
                 style={{ ["--on" as string]: i ? 0 : 1, ["--fill" as string]: 0 }}
-                className="relative border-t border-outline-variant pt-3 font-display font-medium tracking-[-0.018em]"
+                className="relative border-t border-outline-variant pt-3 last:col-span-2 md:last:col-span-1 font-display font-medium tracking-[-0.018em]"
               >
                 <span className="absolute -top-px left-0 h-0.5 w-full origin-left bg-primary" style={{ transform: "scaleX(var(--fill))" }} aria-hidden />
-                <p className="text-[0.95rem] leading-snug text-on-surface opacity-[calc(0.62+var(--on)*0.38)] md:text-[1.1rem]">
+                <p className="text-[0.95rem] leading-snug text-on-surface opacity-[calc(0.62+var(--on)*0.38)] md:text-[1.05rem]">
                   Up to {item.value} {item.label}
                 </p>
+                {"target" in item ? <p className="mt-0.5 text-[0.86rem] font-normal text-on-surface-variant">{targetSource}</p> : null}
               </li>
             ))}
           </ul>

@@ -12,73 +12,68 @@ import { usePlantCanvas } from "@/components/v2/plant/usePlantCanvas";
 import { clamp, sampleWindow } from "@/lib/motion/scroll-curve";
 import { useTrack } from "@/lib/motion/useTrack";
 
-/**
- * Four plant-wide decisions, each a different kind and each with its own picture.
- * Bars compare the cases with each other. They are examples and carry no measured result.
- */
+/** Four kinds of plant-wide decision, each drawn as the document it is usually argued over. All of them are examples. */
 const DECISIONS = [
   {
     id: "order",
     kind: "Orders",
     question: "Can we take this order for Friday?",
-    check: "Ready",
     cases: [
-      { name: "Run it after current orders", good: 0.92, energy: 0.6, says: "Mon" },
-      { name: "Add a night shift", good: 0.78, energy: 0.86, says: "Fri" },
-      { name: "Re-sequence two die changes", good: 0.94, energy: 0.52, says: "Fri" },
+      { name: "After current orders", says: "Ready on Monday" },
+      { name: "Add a night shift", says: "Friday, with more energy" },
+      { name: "Between die changes", says: "Friday, in normal shifts" },
     ],
     draw: drawOrder,
-    label: "A week with a lane for each stage. The orange order moves forward and finishes on Friday.",
+    label: "A week of orders drawn as lines through six stages. The new order first ends on Monday, then finds a gap and ends on Friday.",
   },
   {
     id: "settings",
     kind: "Process settings",
     question: "Can the furnace run faster without more scrap?",
-    check: "Parts come out",
     cases: [
-      { name: "Today's setting", good: 0.76, energy: 0.68, says: "Sound" },
-      { name: "Faster, same heat", good: 0.44, energy: 0.6, says: "Too soft" },
-      { name: "Faster, slightly hotter", good: 0.93, energy: 0.54, says: "Sound" },
+      { name: "Today's setting", says: "Sound, but slow" },
+      { name: "Faster, same heat", says: "Parts come out soft" },
+      { name: "Faster, slightly hotter", says: "Sound, and quicker" },
     ],
     draw: drawSettings,
-    label: "A map of furnace heat against pace. Three settings are tried, and the last is faster and still inside the agreed limits.",
+    label: "A contour map of good parts over furnace heat and pace. The setting moves to the summit, inside the limits the team set.",
   },
   {
     id: "material",
     kind: "Material",
     question: "What if we switch to another steel supplier?",
-    check: "Hardness",
     cases: [
-      { name: "New steel, same recipe", good: 0.5, energy: 0.58, says: "Too high" },
-      { name: "Temper much hotter", good: 0.58, energy: 0.74, says: "Too low" },
-      { name: "Temper slightly hotter", good: 0.94, energy: 0.62, says: "In band" },
+      { name: "New steel, same recipe", says: "Too hard" },
+      { name: "Temper much hotter", says: "Too soft" },
+      { name: "Temper slightly hotter", says: "Inside the drawing" },
     ],
     draw: drawMaterial,
-    label: "Sixty lots piled by hardness. The pile moves out of the allowed band, then back inside it.",
+    label: "Steel grains under a microscope. Their bands tighten and open as each recipe is tried, until hardness is back in the allowed range.",
   },
   {
     id: "equipment",
     kind: "Investment",
     question: "Where should the next investment go?",
-    check: "Work waits at",
     cases: [
-      { name: "The line as it is", good: 0.48, energy: 0.72, says: "Press" },
-      { name: "Add a second press", good: 0.64, energy: 0.7, says: "Furnace" },
-      { name: "Second press, larger furnace", good: 0.95, energy: 0.55, says: "Nowhere" },
+      { name: "The line as it is", says: "Work waits at the press" },
+      { name: "Add a second press", says: "Work waits at the furnace" },
+      { name: "And a longer furnace", says: "Nothing waits long" },
     ],
     draw: drawEquipment,
-    label: "Work flowing through four stages. A second press moves the queue to the furnace, and a larger furnace clears it.",
+    label: "A plant layout from above. A second press moves the queue to the furnace, and a longer furnace clears it.",
   },
 ] as const;
 
 const COUNT = DECISIONS.length;
+/** When each case plays within its question. */
+const CASES = [[0.1, 0.3], [0.34, 0.51], [0.57, 0.77]] as const;
 /** Reduced motion: one finished picture per question. */
 const STILLS = [0.215, 0.465, 0.715, 1] as const;
 
 export function V2PlanScene() {
   const trackRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const questionRefs = useRef<(HTMLLIElement | null)[]>([]);
+  const questionRefs = useRef<(HTMLDivElement | null)[]>([]);
   const tableRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   const progress = useTrack(trackRef, (p) => {
@@ -86,13 +81,13 @@ export function V2PlanScene() {
       const local = clamp(p * COUNT - i);
       const on = sampleWindow(p * COUNT - i, [i === 0 ? -1 : 0, i === 0 ? -0.5 : 0.07, i === COUNT - 1 ? 2 : 0.91, i === COUNT - 1 ? 3 : 0.98]);
       const q = questionRefs.current[i];
-      if (q) q.style.setProperty("--on", on.toFixed(3));
+      if (q) q.style.opacity = on.toFixed(3);
       const table = tableRefs.current[i];
       if (!table) return;
       table.style.opacity = on.toFixed(3);
       table.style.visibility = on < 0.01 ? "hidden" : "visible";
-      for (let c = 0; c < 3; c += 1) table.style.setProperty(`--c${c}`, step(local, 0.14 + c * 0.17, 0.32 + c * 0.17).toFixed(3));
-      table.style.setProperty("--pick", step(local, 0.7, 0.8).toFixed(3));
+      CASES.forEach(([from, to], c) => table.style.setProperty(`--c${c}`, step(local, from, to).toFixed(3)));
+      table.style.setProperty("--pick", step(local, 0.74, 0.8).toFixed(3));
     });
   }, { restSteps: STILLS });
 
@@ -113,86 +108,59 @@ export function V2PlanScene() {
       data-nav-theme="light"
       className="relative min-h-[440svh] scroll-mt-20 bg-white md:min-h-[520svh]"
     >
-      <div className="sticky top-0 h-[100svh] min-h-[660px] overflow-hidden pb-6 pt-20 md:pb-10 md:pt-28">
-        <div className="mx-auto grid h-full max-w-[1400px] grid-rows-[auto_minmax(0,1fr)] gap-4 px-5 sm:px-6 lg:grid-cols-[minmax(0,0.62fr)_minmax(0,1fr)] lg:grid-rows-1 lg:gap-12 lg:px-10">
-          <div className="flex flex-col lg:justify-between">
-            <div>
-              <RevealHeading className="max-w-[15ch] text-balance font-display text-[clamp(1.9rem,3.9vw,3.6rem)] font-medium leading-[1.01] tracking-[-0.038em] text-on-surface">
-                Make the big calls with the whole plant in view.
-              </RevealHeading>
-              <p className="mt-4 hidden max-w-[36ch] text-[1.02rem] leading-7 text-on-surface-variant md:block">
-                Orders, settings, materials or new machines: run the decision on the model first. See what each option does to good parts and energy before you commit.
-              </p>
-            </div>
-            <ul className="relative mt-3 h-[4.6rem] lg:mt-0 lg:h-auto lg:border-t lg:border-outline-variant">
-              {DECISIONS.map((d, i) => (
-                <li
-                  key={d.id}
-                  ref={(el) => {
-                    questionRefs.current[i] = el;
-                  }}
-                  style={{ ["--on" as string]: i === 0 ? 1 : 0 }}
-                  className="absolute inset-x-0 top-0 opacity-[var(--on)] lg:relative lg:border-b lg:border-outline-variant lg:py-4 lg:opacity-100"
-                >
-                  <span
-                    className="absolute -top-px left-0 hidden h-px w-full origin-left bg-primary lg:block"
-                    style={{ transform: "scaleX(var(--on))" }}
-                    aria-hidden
-                  />
-                  <div className="lg:opacity-[calc(0.45+var(--on)*0.55)]">
-                    <p className="text-[0.92rem] text-on-surface-variant">{d.kind}</p>
-                    <p className="mt-0.5 max-w-[26ch] text-balance font-display text-[1.2rem] font-medium leading-[1.2] tracking-[-0.022em] text-on-surface lg:text-[1.35rem]">{d.question}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="flex min-h-0 flex-col">
-            <div className="relative mb-6 min-h-0 flex-1 md:mb-8">
-              <canvas ref={canvasRef} className="absolute inset-0 h-full w-full font-display" role="img" aria-label={DECISIONS.map((d) => `${d.question} ${d.label}`).join(" ")} />
-            </div>
-            <div className="relative h-[13.6rem] shrink-0 md:h-[13rem]">
+      <div className="sticky top-0 h-[100svh] min-h-[640px] overflow-hidden pb-6 pt-24 md:pb-10 md:pt-28">
+        <div className="mx-auto flex h-full max-w-[1400px] flex-col px-5 sm:px-6 lg:px-10">
+          <div className="flex shrink-0 flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+            <RevealHeading className="max-w-[19ch] text-balance font-display text-[clamp(1.75rem,4vw,3.6rem)] font-medium leading-[1.01] tracking-[-0.038em] text-on-surface">
+              Make the big calls with the whole plant in view.
+            </RevealHeading>
+            <div className="relative h-[4.3rem] lg:h-[5.6rem] lg:w-[25rem] lg:shrink-0">
               {DECISIONS.map((d, i) => (
                 <div
                   key={d.id}
                   ref={(el) => {
-                    tableRefs.current[i] = el;
+                    questionRefs.current[i] = el;
                   }}
                   style={{ opacity: i === 0 ? 1 : 0 }}
-                  className="absolute inset-0"
+                  className="absolute inset-x-0 bottom-0"
                 >
-                  <div className="grid grid-cols-[minmax(0,2.1fr)_1fr_1fr_auto] md:grid-cols-[minmax(0,1.5fr)_1fr_1fr_auto] gap-x-4 border-b border-on-surface pb-2 text-[0.78rem] text-on-surface-variant md:gap-x-8 md:text-[0.84rem]">
-                    <span>Example cases</span>
-                    <span>Good parts</span>
-                    <span><span className="hidden md:inline">Energy per part</span><span className="md:hidden">Energy each</span></span>
-                    <span className="w-[4.6rem] text-right md:w-[6.6rem]">{d.check}</span>
-                  </div>
-                  {d.cases.map((c, n) => {
-                    const best = n === d.cases.length - 1;
-                    return (
-                      <div
-                        key={c.name}
-                        style={{ opacity: `calc(0.25 + var(--c${n}, 0) * 0.75${best ? "" : " - var(--pick, 0) * 0.45"})` }}
-                        className="relative grid grid-cols-[minmax(0,2.1fr)_1fr_1fr_auto] md:grid-cols-[minmax(0,1.5fr)_1fr_1fr_auto] items-center gap-x-4 border-b border-outline-variant py-2.5 font-display text-[0.86rem] font-medium leading-tight text-on-surface md:gap-x-8 md:py-3 md:text-[1rem]"
-                      >
-                        <span>{c.name}</span>
-                        {[c.good, c.energy].map((v, k) => (
-                          <span key={k} className="h-1.5 overflow-hidden rounded-full bg-black/[0.07]" aria-hidden>
-                            <span
-                              className={`block h-full origin-left rounded-full ${best ? "bg-primary" : "bg-on-surface/70"}`}
-                              style={{ width: `${v * 100}%`, transform: `scaleX(var(--c${n}, 0))` }}
-                            />
-                          </span>
-                        ))}
-                        <span className="w-[4.6rem] text-right md:w-[6.6rem]">{c.says}</span>
-                      </div>
-                    );
-                  })}
+                  <p className="text-[0.95rem] text-on-surface-variant">{d.kind}</p>
+                  <h3 className="mt-1 text-balance font-display text-[1.2rem] font-medium leading-[1.18] tracking-[-0.022em] text-on-surface lg:text-[1.6rem]">{d.question}</h3>
                 </div>
               ))}
             </div>
           </div>
+
+          <div className="relative my-6 min-h-0 flex-1 md:my-9">
+            <canvas ref={canvasRef} className="absolute inset-0 h-full w-full font-display" role="img" aria-label={DECISIONS.map((d) => `${d.question} ${d.label}`).join(" ")} />
+          </div>
+
+          <div className="relative h-[9.6rem] shrink-0 md:h-[5.4rem]">
+            {DECISIONS.map((d, i) => (
+              <div
+                key={d.id}
+                ref={(el) => {
+                  tableRefs.current[i] = el;
+                }}
+                style={{ opacity: i === 0 ? 1 : 0 }}
+                className="absolute inset-0 grid grid-rows-3 md:grid-cols-3 md:grid-rows-1 md:gap-x-8"
+              >
+                {d.cases.map((c, n) => {
+                  const best = n === d.cases.length - 1;
+                  return (
+                    <div key={c.name} className="relative border-t border-outline-variant pt-2.5 md:pt-4">
+                      <span className={`absolute -top-px left-0 h-0.5 w-full origin-left ${best ? "bg-primary" : "bg-on-surface"}`} style={{ transform: `scaleX(var(--c${n}, 0))` }} aria-hidden />
+                      <div className="flex items-baseline justify-between gap-4 md:block" style={{ opacity: `calc(0.4 + var(--c${n}, 0) * 0.6${best ? "" : " - var(--pick, 0) * 0.35"})` }}>
+                        <p className="font-display text-[0.98rem] font-medium leading-tight tracking-[-0.018em] text-on-surface md:text-[1.2rem]">{c.name}</p>
+                        <p className="shrink-0 text-right text-[0.9rem] leading-tight text-on-surface-variant md:mt-1.5 md:text-left md:text-[1rem]">{c.says}</p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            ))}
+          </div>
+          <p className="shrink-0 text-[0.86rem] text-on-surface-variant">Example cases</p>
         </div>
       </div>
     </section>

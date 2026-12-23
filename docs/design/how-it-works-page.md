@@ -1,3 +1,5 @@
+> **Retired.** This describes a page from the first version of the site. Use [`QUALITY_BAR.md`](QUALITY_BAR.md) and [`SCENE_GUIDE.md`](SCENE_GUIDE.md) for new work.
+
 # How It Works - Page Design Dock
 
 **Route:** `/how-it-works`  

@@ -150,7 +150,7 @@ export function drawSheet(
 
   // Name of the record: heading on the paper, label on the row.
   ctx.save();
-  ctx.globalAlpha = k > 0.5 ? o.labels : 1;
+  ctx.globalAlpha *= k > 0.5 ? o.labels : 1;
   ctx.fillStyle = INK;
   type(lerp(wide ? 18 : 12, wide ? 16 : 11.5, k));
   const [lx, ly] = at(pad, wide ? 25 : 15, 0, wide ? row.h * 0.5 : row.h * 0.16);
@@ -274,7 +274,8 @@ export function drawClock(ctx: CanvasRenderingContext2D, box: Rect, rows: number
   const x0 = box.x + (o.wide ? 190 : 0);
   const w = box.x + box.w - x0;
   ctx.save();
-  ctx.globalAlpha = o.show;
+  const base = ctx.globalAlpha;
+  ctx.globalAlpha = base * o.show;
   ctx.fillStyle = `rgba(247,84,64,${(0.1 * o.lit).toFixed(3)})`;
   ctx.fillRect(x0 + MARK[0] * w, box.y, (MARK[1] - MARK[0]) * w * o.lit, box.h);
   ctx.strokeStyle = "rgba(11,14,17,0.13)";
@@ -289,7 +290,7 @@ export function drawClock(ctx: CanvasRenderingContext2D, box: Rect, rows: number
     ctx.lineTo(x0 + (i / HOURS) * w, box.y + box.h);
   }
   ctx.stroke();
-  ctx.globalAlpha = o.show * o.labels;
+  ctx.globalAlpha = base * o.show * o.labels;
   ctx.font = `500 ${o.wide ? 14 : 11}px ${o.font}`;
   ctx.fillStyle = MUTED;
   ctx.textBaseline = "alphabetic";

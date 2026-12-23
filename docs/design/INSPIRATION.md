@@ -282,3 +282,11 @@ Generated from `Stamped-Energy/stamped-external` `design/brand-moodboard/REFEREN
 - **Used:** one graphic idea per section, chosen for the idea: a plan, a scale, a signed slip, a strip chart, a photograph. Isometric drawing only where the plant itself is the subject.
 - **Made our own:** the model printer and pipe rack are built with the anatomy kit (MIT) in `design-library/machines/anatomy/web-scenes/`. The flat graphics are drawn in code.
 - **Left out:** PLC and cable pictures, moving dots, machines beside figures.
+
+## 24 Dec 2026: Refinement pass (ADR-056)
+
+- **String-line train charts** (E. J. Marey's Paris to Lyon timetable): the order picture. One line per order, level while it is worked on and sloping while it moves.
+- **Topographic maps:** the process setting picture. Good parts are the height, the team's limits are the survey marks.
+- **Steel micrographs:** the material picture. Closer bands mean harder steel.
+- **Factory layout drawings:** the investment picture, seen from above with column grids and rails.
+- **Owner's notes:** four options listed down one side crowded the section, simple blocks and dots looked generic, and the plant needed more machine detail and more of the screen.

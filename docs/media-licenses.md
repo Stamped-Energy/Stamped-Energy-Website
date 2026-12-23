@@ -16,7 +16,7 @@
 - **Usage note:** Atmosphere only. Never presented as a Stamped customer's plant.
 
 ## Faridabad note pictures
-- **Files:** `public/blog/floor-note/*.webp`, drawn by `scripts/article-figures.mjs` from our own machine figures and example data.
+- **Files:** `public/blog/floor-note/*.webp`, drawn by `scripts/article-figures.mjs` from example data. `machine-hall.webp`, the cover, is a copy of `public/images/stock/factory-floor-crates.jpg` with slightly less colour. That photo came with the royalty-free set (Unsplash and Pexels) added in commit 9daf2e2.
 
 ## Footer drawing
 - **Files:** `public/brand/v2/footer-works-{1200,2400}.webp`, cropped from `public/brand/v2/footer-engraving-plant.png`.

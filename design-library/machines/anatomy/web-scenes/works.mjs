@@ -1,4 +1,4 @@
-// Small works buildings, used by the model printer and the footer. Each takes a floor position.
+// Small works buildings, used by the footer. Each takes a floor position.
 import { k, G } from "./scene.mjs";
 
 /** Hall with a saw-tooth roof: glazing on the steep side. */

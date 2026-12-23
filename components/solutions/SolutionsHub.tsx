@@ -27,14 +27,12 @@ export function SolutionsHub() {
                   {agent.promise}
                 </p>
                 <p className="mt-5 max-w-[46ch] text-[1.02rem] leading-7 text-on-surface-variant">{agent.how}</p>
-                {agent.figure ? (
-                  <div className="key-numbers mt-8">
+                <div className="key-numbers mt-8">
                     <p className="font-display text-[clamp(2.4rem,4.6vw,4rem)] font-medium leading-none tracking-[-0.045em] text-primary">
                       {agent.figure.value} <span className="text-on-surface">{agent.figure.label}</span>
                     </p>
-                    <p className="mt-3 text-[0.92rem] text-on-surface-variant">Seen across plants using Stamped.</p>
-                  </div>
-                ) : null}
+                    <p className="mt-3 text-[0.92rem] text-on-surface-variant">{"target" in agent.figure ? "Our target for the planning agent." : "Seen across plants using Stamped."}</p>
+                </div>
                 <figure className="mt-9 max-w-[30rem] border-l-2 border-primary pl-5">
                   <figcaption className="text-[0.9rem] text-on-surface-variant">Example, sent to the {agent.to}</figcaption>
                   <blockquote className="mt-2 font-display text-[1.08rem] font-medium leading-[1.45] tracking-[-0.012em] text-on-surface">
