@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { Fragment, type FormEvent, useState } from "react";
 
 import { Button } from "@/components/ui/Button";
 import { contactContent } from "@/lib/content/contact";
@@ -109,11 +109,13 @@ export function ContactForm() {
 
   return (
     <form onSubmit={onSubmit} suppressHydrationWarning>
-      <div className="space-y-7">
+      <div className="grid gap-x-8 gap-y-7 sm:grid-cols-2">
         {FIELDS.map((field) => {
           const error = fieldErrors[field.id];
           return (
-            <div key={field.id}>
+            <Fragment key={field.id}>
+            {field.id === "whatsapp" ? <p className="-mb-3 text-[0.95rem] text-on-surface sm:col-span-2">{contactForm.fields.reach}</p> : null}
+            <div className={field.id === "whatsapp" || field.id === "email" ? undefined : "sm:col-span-2"}>
               <label htmlFor={field.id} className="block text-[0.95rem] text-on-surface-variant">
                 {contactForm.fields[field.id]}
               </label>
@@ -135,6 +137,7 @@ export function ContactForm() {
                 </p>
               ) : null}
             </div>
+            </Fragment>
           );
         })}
       </div>

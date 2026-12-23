@@ -5,7 +5,7 @@ import { useRef, useState } from "react";
 import { RevealHeading } from "@/components/v2/shared/RevealHeading";
 import { useMotion } from "@/components/motion/MotionProvider";
 import { StampedMascot, type MascotMode } from "@/components/v2/mascot/StampedMascot";
-import { gsap, ScrollTrigger, useGSAP } from "@/lib/motion/gsap";
+import { ScrollTrigger, useGSAP } from "@/lib/motion/gsap";
 import { clamp } from "@/lib/motion/scroll-curve";
 import { cn } from "@/lib/utils";
 
@@ -56,8 +56,8 @@ const SCENARIOS: AskScenario[] = [
     id: "lots",
     tag: "Quality",
     question: "Which lots are at risk today?",
-    lead: "Four lots are at risk across two lines. Lot 3307 on Forge line needs attention first.",
-    subline: "Modelled decarb band 0.76 to 0.82 mm against a 0.80 mm upper limit.",
+    lead: "Four lots are at risk on two lines. Look at lot 3307 first.",
+    subline: "Its decarb is modelled at 0.76 to 0.82 mm. The limit is 0.80 mm.",
     kind: "lots",
     rows: [
       { lot: "3307", line: "Forge line", predicted: "0.76 to 0.82 mm", limit: "0.80 mm", note: "Billets waited hot in coil", hot: true },
@@ -69,28 +69,28 @@ const SCENARIOS: AskScenario[] = [
       caption: "Lot 3307 decarb depth, mm (example data)",
       min: 0.68,
       max: 0.86,
-      specFrom: 0.7,
+      specFrom: 0.68,
       specTo: 0.8,
-      specLabel: "0.70 to 0.80",
+      specLabel: "Up to 0.80",
       predFrom: 0.76,
       predTo: 0.82,
       predLabel: "0.76 to 0.82",
       limitAt: 0.8,
       limitLabel: "Limit 0.80",
     },
-    citations: ["Modelled: Decarb band, lot 3307", "Measured: Handover log, heater H1"],
+    citations: ["Decarb model, lot 3307", "Handover log, heater H1"],
   },
   {
     id: "drift",
     tag: "Process",
-    question: "Why did Tuesday's batch drift on Forge line?",
-    lead: "Billet heater H1 sat above its matched good-run band across four consecutive press stops.",
-    subline: "Proposed check routed to the shift lead before the next billet enters.",
+    question: "Why did Tuesday's batch drift on the forge line?",
+    lead: "Heater H1 ran hotter than your good runs through four press stops.",
+    subline: "The shift lead has a check to make before the next billet goes in.",
     kind: "drift",
     timeline: [
-      { label: "08:14", record: "Heater H1 log", detail: "Hold temperature drifted above the prior good run after first pause", hot: true },
-      { label: "08:42", record: "Press stop sheet", detail: "Four stops held heated billets inside the coil longer than plan" },
-      { label: "10:05", record: "Lab sheet 3307", detail: "Sampled decarb depth edged closest to the upper limit" },
+      { label: "11:12", record: "Heater H1 log", detail: "Holding temperature rose after the first stop", hot: true },
+      { label: "11:40", record: "Press stop sheet", detail: "Four stops kept hot billets waiting in the coil" },
+      { label: "14:05", record: "Lab sheet 3307", detail: "Decarb came closest to the limit" },
     ],
     band: {
       caption: "Heater H1 hold temperature vs last good run (example data)",
@@ -105,7 +105,7 @@ const SCENARIOS: AskScenario[] = [
       limitAt: 62,
       limitLabel: "Upper band",
     },
-    citations: ["Measured: Heater H1 log", "Measured: Press stop register", "Lab sheet 3307"],
+    citations: ["Heater H1 log", "Press stop register", "Lab sheet 3307"],
   },
   {
     id: "queue",
@@ -115,11 +115,11 @@ const SCENARIOS: AskScenario[] = [
     subline: "Each item carries the plant records behind it and stays inside your limits.",
     kind: "queue",
     queue: [
-      { area: "Process", title: "Restore last good run settings before the next changeover", source: "SCADA + batch history", status: "Awaiting approval" },
-      { area: "Quality", title: "Sample lot 3307 at end of hold before downstream transfer", source: "Handover log + heater H1", status: "Ready for QA" },
-      { area: "Planning", title: "Hold tool changeover until press cycle catches up with dispatch", source: "Line schedule + queue sheet", status: "Awaiting approval" },
+      { area: "Process", title: "Go back to the last good settings before the changeover", source: "SCADA + batch history", status: "Awaiting approval" },
+      { area: "Quality", title: "Check lot 3307 for decarb before hardening", source: "Handover log + heater H1", status: "Ready for QA" },
+      { area: "Planning", title: "Delay the die change until Friday's order is pressed", source: "Line schedule + queue sheet", status: "Awaiting approval" },
     ],
-    citations: ["Human approval: Read-only until signed off", "Audit trail: Every record cited"],
+    citations: ["SCADA and batch history", "Handover log, heater H1", "Line schedule"],
   },
 ];
 
@@ -130,7 +130,7 @@ function pct(value: number, min: number, max: number): number {
 export function AskAiShowcase({
   id = "ask-ai",
   heading = "Ask your plant. Every figure cited.",
-  body = "Reads SCADA, PLC, handover and lab records so shift leads get grounded answers with source links attached.",
+  body = "Reads SCADA, PLC, handover and lab records so shift leads get answers with the records attached.",
   surface = "muted",
 }: {
   id?: string;
@@ -174,13 +174,13 @@ export function AskAiShowcase({
   const scenario = SCENARIOS[activeIdx];
 
   // Under reduced motion, show full question & answer immediately per scroll step.
-  const isTyping = !prefersReducedMotion && localP < 0.28;
-  const isThinking = !prefersReducedMotion && localP >= 0.28 && localP < 0.44;
-  const revealFactor = prefersReducedMotion ? 1 : clamp((localP - 0.42) / 0.3);
+  const isTyping = !prefersReducedMotion && localP < 0.13;
+  const isThinking = !prefersReducedMotion && localP >= 0.13 && localP < 0.22;
+  const shown = prefersReducedMotion ? 1 : clamp((localP - 0.13) / 0.24);
 
   const typedLen = prefersReducedMotion
     ? scenario.question.length
-    : Math.max(1, Math.round(clamp(localP / 0.26) * scenario.question.length));
+    : Math.max(1, Math.round(clamp(localP / 0.12) * scenario.question.length));
   const displayedQuestion = scenario.question.slice(0, typedLen);
 
   const mascotMode: MascotMode = prefersReducedMotion
@@ -207,15 +207,15 @@ export function AskAiShowcase({
             {/* Left column: headline + pure scroll-driven question index (zero buttons) */}
             <div className="flex min-w-0 flex-col">
               <div className="flex items-center gap-3">
-                <span className="font-display text-[0.78rem] font-medium text-on-surface-variant">
+                <span className="font-display text-[0.88rem] font-medium text-on-surface-variant">
                   Example data
                 </span>
               </div>
 
-              <RevealHeading bySentence className="mt-4 text-balance font-display text-[clamp(2rem,3.6vw,3.15rem)] font-medium leading-[1.05] tracking-[-0.032em] text-on-surface">
+              <RevealHeading bySentence className="mt-4 text-balance font-display text-[clamp(2.1rem,4.3vw,3.9rem)] font-medium leading-[1.02] tracking-[-0.038em] text-on-surface">
                 {heading}
               </RevealHeading>
-              <p className="mt-4 max-w-md text-[0.95rem] leading-7 text-on-surface-variant">
+              <p className="mt-4 max-w-md text-[1rem] leading-7 md:text-[1.08rem] text-on-surface-variant">
                 {body}
               </p>
 
@@ -235,7 +235,7 @@ export function AskAiShowcase({
                       key={sc.id}
                       className={cn(
                         "flex items-center justify-between gap-4 py-3.5 transition-opacity duration-300",
-                        isActive ? "opacity-100" : "opacity-40",
+                        isActive ? "opacity-100" : "opacity-70",
                       )}
                     >
                       <span
@@ -248,7 +248,7 @@ export function AskAiShowcase({
                       </span>
                       <span
                         className={cn(
-                          "shrink-0 rounded-full px-2.5 py-1 font-display text-[0.75rem] font-medium",
+                          "shrink-0 rounded-full px-2.5 py-1 font-display text-[0.86rem] font-medium",
                           isActive ? "bg-primary text-white" : "bg-black/[0.05] text-on-surface-variant",
                         )}
                       >
@@ -266,8 +266,8 @@ export function AskAiShowcase({
               <div className="flex items-center gap-3.5 rounded-2xl border border-black/[0.08] bg-[#F6F6F8] px-4 py-3.5">
                 <StampedMascot mode={mascotMode} size={42} className="shrink-0" label="Stamped assistant" />
                 <div className="min-w-0 flex-1">
-                  <p className="font-display text-[0.76rem] font-medium text-on-surface-variant">
-                    {isTyping ? "Reading question" : isThinking ? "Checking plant logs" : "Answer ready"}
+                  <p className="font-display text-[0.88rem] font-medium text-on-surface-variant">
+                    {isTyping || isThinking ? "Reading your records" : "From your records"}
                   </p>
                   <p className="mt-0.5 font-display text-[0.95rem] font-medium leading-snug text-on-surface sm:truncate sm:text-[1.1rem]">
                     {displayedQuestion}
@@ -279,28 +279,16 @@ export function AskAiShowcase({
               </div>
 
               {/* Answer canvas */}
-              <div className="mt-6 min-h-[290px] sm:min-h-[310px]">
-                {isThinking ? (
-                  <div className="flex h-[240px] flex-col items-center justify-center gap-3 text-center">
-                    <div className="flex items-center gap-1.5" aria-hidden>
-                      <span className="h-2 w-2 animate-pulse rounded-full bg-primary" />
-                      <span className="h-2 w-2 animate-pulse rounded-full bg-primary [animation-delay:150ms]" />
-                      <span className="h-2 w-2 animate-pulse rounded-full bg-primary [animation-delay:300ms]" />
-                    </div>
-                    <p className="font-sans text-[0.8rem] text-on-surface-variant">
-                      Matching SCADA, lab and handover records
-                    </p>
-                  </div>
-                ) : isTyping ? (
-                  <div className="space-y-4 pt-2" aria-hidden>
-                    <div className="h-5 w-4/5 rounded-full bg-black/[0.05]" />
-                    <div className="h-3.5 w-3/5 rounded-full bg-black/[0.04]" />
-                    <div className="h-28 rounded-2xl bg-black/[0.03]" />
-                  </div>
-                ) : (
+              <div className="mt-6 grid">
+                {SCENARIOS.map((scenario, idx) => {
+                  const revealFactor = idx === activeIdx ? shown : 0;
+                  return (
                   <div
                     key={scenario.id}
+                    className="col-start-1 row-start-1"
+                    aria-hidden={idx !== activeIdx}
                     style={{
+                      visibility: idx === activeIdx ? "visible" : "hidden",
                       opacity: revealFactor,
                       transform: prefersReducedMotion ? undefined : `translate3d(0, ${((1 - revealFactor) * 10).toFixed(1)}px, 0)`,
                     }}
@@ -324,19 +312,19 @@ export function AskAiShowcase({
                             )}
                           >
                             <div className="min-w-0">
-                              <p className="font-mono text-[0.76rem] font-semibold text-on-surface">
+                              <p className="font-display text-[0.88rem] font-semibold text-on-surface">
                                 Lot {r.lot} · {r.line}
                               </p>
-                              <p className="truncate text-[0.72rem] text-on-surface-variant">{r.note}</p>
+                              <p className="truncate text-[0.86rem] text-on-surface-variant">{r.note}</p>
                             </div>
-                            <span className="shrink-0 font-mono text-[0.7rem] text-on-surface">{r.predicted}</span>
+                            <span className="shrink-0 font-display text-[0.86rem] text-on-surface">{r.predicted}</span>
                           </div>
                         ))}
                       </div>
                       <div className="mt-5 hidden overflow-x-auto sm:block">
-                        <table className="w-full min-w-[440px] border-collapse text-left text-[0.82rem]">
+                        <table className="w-full min-w-[440px] border-collapse text-left text-[0.92rem]">
                           <thead>
-                            <tr className="border-b border-outline-variant font-display text-[0.76rem] font-medium text-on-surface-variant">
+                            <tr className="border-b border-outline-variant font-display text-[0.88rem] font-medium text-on-surface-variant">
                               <th className="py-2 pr-3 font-medium">Lot</th>
                               <th className="py-2 pr-3 font-medium">Line</th>
                               <th className="py-2 pr-3 font-medium">Modelled</th>
@@ -351,10 +339,10 @@ export function AskAiShowcase({
                                 style={{ opacity: revealFactor > i * 0.2 ? 1 : 0.25 }}
                                 className={cn("transition-opacity duration-300", r.hot && "bg-primary/[0.06]")}
                               >
-                                <td className="py-2.5 pr-3 font-mono text-[0.78rem] font-semibold text-on-surface">{r.lot}</td>
+                                <td className="py-2.5 pr-3 font-display text-[0.88rem] font-semibold text-on-surface">{r.lot}</td>
                                 <td className="py-2.5 pr-3 text-on-surface-variant">{r.line}</td>
-                                <td className="py-2.5 pr-3 font-mono text-[0.76rem] text-on-surface">{r.predicted}</td>
-                                <td className="py-2.5 pr-3 font-mono text-[0.76rem] text-on-surface-variant">{r.limit}</td>
+                                <td className="py-2.5 pr-3 font-display text-[0.88rem] text-on-surface">{r.predicted}</td>
+                                <td className="py-2.5 pr-3 font-display text-[0.88rem] text-on-surface-variant">{r.limit}</td>
                                 <td className="py-2.5 text-on-surface-variant">{r.note}</td>
                               </tr>
                             ))}
@@ -372,13 +360,13 @@ export function AskAiShowcase({
                             style={{ opacity: revealFactor > i * 0.25 ? 1 : 0.25 }}
                             className="grid gap-1.5 py-3 transition-opacity duration-300 sm:grid-cols-[4rem_9rem_1fr] sm:items-baseline sm:gap-4"
                           >
-                            <span className={cn("font-mono text-[0.74rem] font-semibold", ev.hot ? "text-primary" : "text-on-surface")}>
+                            <span className={cn("font-display text-[0.88rem] font-semibold", ev.hot ? "text-primary" : "text-on-surface")}>
                               {ev.label}
                             </span>
-                            <span className="font-sans text-[0.78rem] text-on-surface-variant">
+                            <span className="text-[0.88rem] text-on-surface-variant">
                               {ev.record}
                             </span>
-                            <span className="text-[0.84rem] leading-6 text-on-surface-variant">{ev.detail}</span>
+                            <span className="text-[0.94rem] leading-6 text-on-surface-variant">{ev.detail}</span>
                           </li>
                         ))}
                       </ul>
@@ -393,13 +381,13 @@ export function AskAiShowcase({
                             className="flex flex-col justify-between gap-2 py-3.5 transition-opacity duration-300 sm:flex-row sm:items-center sm:gap-4"
                           >
                             <div>
-                              <span className="font-display text-[0.76rem] font-medium text-primary">
+                              <span className="font-display text-[0.88rem] font-medium text-primary">
                                 {q.area}
                               </span>
-                              <p className="mt-0.5 text-[0.88rem] font-medium text-on-surface">{q.title}</p>
-                              <p className="text-[0.76rem] text-on-surface-variant">{q.source}</p>
+                              <p className="mt-0.5 text-[1rem] font-medium text-on-surface">{q.title}</p>
+                              <p className="text-[0.88rem] text-on-surface-variant">{q.source}</p>
                             </div>
-                            <span className="w-fit shrink-0 rounded-full bg-black/[0.05] px-3 py-1 font-display text-[0.75rem] font-medium text-on-surface-variant">
+                            <span className="w-fit shrink-0 rounded-full bg-black/[0.05] px-3 py-1 font-display text-[0.86rem] font-medium text-on-surface-variant">
                               {q.status}
                             </span>
                           </li>
@@ -409,7 +397,7 @@ export function AskAiShowcase({
 
                     {scenario.band ? (
                       <div className="mt-5 rounded-2xl bg-[#F6F6F8] p-4">
-                        <div className="flex items-center justify-between font-sans text-[0.76rem] text-on-surface-variant">
+                        <div className="flex items-center justify-between text-[0.88rem] text-on-surface-variant">
                           <span>{scenario.band.caption}</span>
                           <span className="text-primary">{scenario.band.limitLabel}</span>
                         </div>
@@ -441,14 +429,15 @@ export function AskAiShowcase({
                       {scenario.citations.map((c) => (
                         <span
                           key={c}
-                          className="rounded-full border border-outline-variant bg-white px-3 py-1 font-mono text-[0.75rem] text-on-surface-variant"
+                          className="rounded-full border border-outline-variant bg-white px-3 py-1 font-display text-[0.86rem] text-on-surface-variant"
                         >
                           {c}
                         </span>
                       ))}
                     </div>
                   </div>
-                )}
+                  );
+                })}
               </div>
             </div>
           </div>

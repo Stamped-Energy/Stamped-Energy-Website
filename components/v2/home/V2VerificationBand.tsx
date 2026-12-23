@@ -45,16 +45,31 @@ const PROPOSALS = Array.from({ length: TOTAL }, (_, i) => {
 /** How many proposals are still alive after each limit. */
 const LEFT = GATES.map((_, n) => PROPOSALS.filter((q) => q.stop > n).length);
 
+function Signature({ className = "-mt-14 h-12 w-[13.5rem]" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 220 48" className={className} fill="none" aria-hidden>
+      <path
+        d="M6 34C16 10 24 6 24 18S12 44 20 40 38 14 44 16s-8 22 0 20 12-16 18-16-6 16 0 16 12-22 20-28 6 10-2 22 6 10 14 0 10-12 14-8-8 14 0 14 14-14 20-14-4 14 4 13 20-18 60-17"
+        pathLength={1}
+        stroke="#F75440"
+        strokeWidth={2.6}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        style={{ strokeDasharray: 1, strokeDashoffset: "calc(1 - var(--sign, 1))" }}
+      />
+    </svg>
+  );
+}
+
 export function V2VerificationBand() {
   const trackRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
-  const slipRef = useRef<HTMLDivElement>(null);
 
   const progress = useTrack(trackRef, (p) => {
-    if (slipRef.current) {
-      slipRef.current.style.setProperty("--in", smootherstep((p - 0.78) / 0.08).toFixed(3));
-      slipRef.current.style.setProperty("--sign", smootherstep((p - 0.87) / 0.1).toFixed(3));
+    if (trackRef.current) {
+      trackRef.current.style.setProperty("--in", smootherstep((p - 0.78) / 0.08).toFixed(3));
+      trackRef.current.style.setProperty("--sign", smootherstep((p - 0.87) / 0.1).toFixed(3));
     }
     if (!endRef.current) return;
     const v = smootherstep((p - 0.82) / 0.12);
@@ -70,7 +85,8 @@ export function V2VerificationBand() {
     const L = wide ? w - SLIP : h;
     const endY = 0.5;
     const at = (x: number, y: number): [number, number] => (wide ? [x * L, y * S] : [y * S, x * L]);
-    const head = smootherstep(progress.current / 0.84) * 1.02;
+    // The proposals are already on their way when the scene arrives.
+    const head = lerp(0.17, 1.02, smootherstep(progress.current / 0.82));
 
     PROPOSALS.forEach((q) => {
       const xs = [0, ...GATES.slice(0, q.cross.length).map((g) => g.x)];
@@ -148,16 +164,16 @@ export function V2VerificationBand() {
       }
       ctx.fillStyle = `rgba(255,255,255,${lerp(0.45, 0.95, reached)})`;
       ctx.textAlign = wide ? "center" : "left";
-      const count = LEFT[n] === 1 ? "1 passes" : `${LEFT[n]} pass`;
+      const count = `${LEFT[n]} left`;
       if (wide) {
         ctx.fillText(g.label, g.x * L, h - 28);
         ctx.fillStyle = `rgba(255,255,255,${(0.68 * smootherstep((head - g.x) / 0.05)).toFixed(3)})`;
         ctx.fillText(count, g.x * L, h - 6);
       } else {
-        ctx.fillText(g.label, 0, g.x * L - 9);
+        ctx.fillText(g.label, 0, g.x * L - 19);
         ctx.textAlign = "right";
         ctx.fillStyle = `rgba(255,255,255,${(0.68 * smootherstep((head - g.x) / 0.05)).toFixed(3)})`;
-        ctx.fillText(count, w, g.x * L - 9);
+        ctx.fillText(count, w, g.x * L - 19);
       }
     });
 
@@ -174,7 +190,7 @@ export function V2VerificationBand() {
     <div ref={trackRef} id="verification" data-nav-theme="dark" className="relative min-h-[250svh] scroll-mt-20 motion-reduce:min-h-0 bg-secondary text-white md:min-h-[280svh]">
       <div className="sticky top-0 flex h-[100svh] min-h-[640px] flex-col overflow-hidden pb-8 pt-24 md:pb-12 md:pt-28">
         <div className="mx-auto flex min-h-0 w-full max-w-[1400px] flex-1 flex-col px-5 sm:px-6 lg:px-10">
-          <RevealHeading bySentence className="max-w-[24ch] text-balance font-display text-[clamp(2.1rem,4.6vw,4.1rem)] font-medium leading-[1.02] tracking-[-0.038em]">
+          <RevealHeading bySentence className="max-w-[19ch] text-balance font-display text-[clamp(2.1rem,4.6vw,4.1rem)] font-medium leading-[1.02] tracking-[-0.038em]">
             {verification.title}
           </RevealHeading>
           <div className="relative mt-10 min-h-0 flex-1">
@@ -182,31 +198,28 @@ export function V2VerificationBand() {
               ref={canvasRef}
               className="absolute inset-0 h-full w-full font-display"
               role="img"
-              aria-label="Example. Thirty proposed changes meet four plant limits, and the one that passes them all is signed off by the shift lead."
+              aria-label="Example. Thirty proposed changes meet four plant limits, and the one that passes them all is signed off by the process engineer."
             />
             <div
-              ref={slipRef}
-              className="absolute right-0 top-[calc(50%-29px)] hidden w-[316px] -translate-y-1/2 rounded-[14px] bg-white p-6 text-on-surface opacity-[calc(0.16+var(--in,1)*0.84)] sm:block"
+              className="absolute right-0 top-[calc(50%-29px)] hidden w-[316px] -translate-y-1/2 rounded-[14px] bg-white p-6 text-on-surface opacity-[var(--in,1)] sm:block"
             >
               <p className="text-[0.95rem] text-on-surface-variant">Furnace 2, next batch</p>
-              <p className="mt-2 font-display text-[1.45rem] font-medium leading-[1.16] tracking-[-0.025em]">Shorten the soak by six minutes.</p>
+              <p className="mt-2 font-display text-[1.45rem] font-medium leading-[1.16] tracking-[-0.025em]">Load six minutes earlier.</p>
               <div className="mt-20 border-t border-on-surface/25 pt-3">
-                <svg viewBox="0 0 220 48" className="-mt-14 h-12 w-[13.5rem]" fill="none" aria-hidden>
-                  <path
-                    d="M6 34C16 10 24 6 24 18S12 44 20 40 38 14 44 16s-8 22 0 20 12-16 18-16-6 16 0 16 12-22 20-28 6 10-2 22 6 10 14 0 10-12 14-8-8 14 0 14 14-14 20-14-4 14 4 13 20-18 60-17"
-                    pathLength={1}
-                    stroke="#F75440"
-                    strokeWidth={2.6}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    style={{ strokeDasharray: 1, strokeDashoffset: "calc(1 - var(--sign, 1))" }}
-                  />
-                </svg>
-                <p className="mt-2 text-[0.95rem] text-on-surface-variant">Approved by the shift lead</p>
+                <Signature />
+                <p className="mt-2 text-[0.95rem] text-on-surface-variant">Approved by the process engineer</p>
               </div>
             </div>
           </div>
-          <div ref={endRef} style={{ opacity: 0 }} className="key-numbers mt-7 flex flex-col gap-1 md:flex-row md:items-baseline md:justify-between md:gap-10">
+          {/* On a phone the line runs down into the slip. */}
+          <div className="flex shrink-0 items-end justify-between gap-4 rounded-[12px] bg-white px-4 py-3.5 text-on-surface opacity-[var(--in,1)] sm:hidden">
+            <div>
+              <p className="font-display text-[1.08rem] font-medium leading-tight tracking-[-0.02em]">Load six minutes earlier.</p>
+              <p className="mt-1 text-[0.86rem] text-on-surface-variant">Approved by the process engineer</p>
+            </div>
+            <Signature className="h-8 w-28 shrink-0" />
+          </div>
+          <div ref={endRef} style={{ opacity: 0 }} className="key-numbers mt-5 flex flex-col gap-1 md:mt-7 md:flex-row md:items-baseline md:justify-between md:gap-10">
             <p className="font-display text-[1.35rem] font-medium tracking-[-0.022em] md:text-[1.8rem]">Your team approves what is left.</p>
             <p className="max-w-[46ch] text-[0.98rem] leading-7 text-white/72">{verification.body} <span className="text-white/60">Example drawing.</span></p>
           </div>

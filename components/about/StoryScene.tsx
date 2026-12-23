@@ -31,7 +31,7 @@ export function StoryScene({ title, chapters }: { title: string; chapters: reado
         }
         const copy = copyRefs.current[i];
         if (copy) {
-          const on = sampleWindow(x - i, [i ? -0.02 : -2, i ? 0.16 : -1, i === n - 1 ? 9 : 0.78, i === n - 1 ? 10 : 0.94]);
+          const on = sampleWindow(x - i, [i ? -0.06 : -2, i ? 0.08 : -1, i === n - 1 ? 9 : 0.64, i === n - 1 ? 10 : 0.77]);
           copy.style.opacity = on.toFixed(3);
           copy.style.transform = `translate3d(0, ${((1 - on) * 18).toFixed(1)}px, 0)`;
           copy.style.visibility = on < 0.01 ? "hidden" : "visible";

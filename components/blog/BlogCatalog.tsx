@@ -108,6 +108,9 @@ export function BlogCatalog({
     await fetchPosts({ page: 1, category: activeCategory, search, append: false });
   };
 
+  // With only a few notes there is nothing to search, so each is shown large.
+  const few = !initialHasMore && initialPosts.length > 0 && initialPosts.length < 4 && !urlSearch;
+
   const filterButtonClass = (isActive: boolean) =>
     cn(
       "shrink-0 whitespace-nowrap rounded-full border px-4 py-2 font-display text-[0.8rem] font-medium transition-colors",
@@ -120,9 +123,11 @@ export function BlogCatalog({
     <section
       id="blog-catalog"
       data-nav-theme="light"
-      className="scroll-mt-20 bg-[#F6F6F7] py-20 md:py-28"
+      className="scroll-mt-20 bg-[#F6F6F7] py-14 md:py-20"
     >
       <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
+        {few ? null : (
+          <>
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
             <RevealHeading className="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-medium tracking-[-0.028em] text-on-surface">
@@ -179,11 +184,13 @@ export function BlogCatalog({
             ))}
           </div>
         </div>
+          </>
+        )}
 
         {posts.length > 0 ? (
-          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className={few ? "grid gap-6" : "mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3"}>
             {posts.map((post) => (
-              <BlogPostCard key={post.id} post={post} />
+              <BlogPostCard key={post.id} post={post} large={few} />
             ))}
           </div>
         ) : null}

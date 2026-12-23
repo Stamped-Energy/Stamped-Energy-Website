@@ -5,7 +5,7 @@ import { siteConfig } from "@/lib/content/site";
 const STEPS = [
   { name: "Survey", detail: "A few days on your floor" },
   { name: "Pilot", detail: "One line, 8 to 12 weeks, paid" },
-  { name: "Rollout", detail: "Priced on the results" },
+  { name: "Rollout", detail: "Priced after the results" },
 ] as const;
 
 export function ContactPageView() {
@@ -21,8 +21,8 @@ export function ContactPageView() {
             >
               Show us one line.
             </RevealHeading>
-            <p style={{ ["--enter-delay" as string]: "0.4s" }} className="v2-enter mt-6 max-w-[32ch] text-[1.12rem] leading-8 text-on-surface-variant">
-              One of our founders replies within 24 hours.
+            <p style={{ ["--enter-delay" as string]: "0.4s" }} className="v2-enter mt-6 max-w-[32ch] text-balance text-[1.12rem] leading-8 text-on-surface-variant">
+              One of our founders replies within 24 hours.
             </p>
           </div>
           <ol className="hidden border-t border-on-surface md:grid md:grid-cols-3">

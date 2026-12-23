@@ -42,7 +42,7 @@ function structure() {
   return grains;
 }
 
-/** Hardness of today's steel, the new steel as it comes, over-tempered, and tempered right. The drawing allows 0.38 to 0.62. */
+/** Hardness of today's steel, the new steel as it comes, cooled too slowly, and cooled right. The drawing allows 0.38 to 0.62. */
 const HARD = [0.5, 0.9, 0.12, 0.5] as const;
 const SWEEPS = [[0.12, 0.3], [0.35, 0.51], [0.57, 0.76]] as const;
 
@@ -112,7 +112,7 @@ export const drawMaterial: Draw = (ctx, w, h, f, font) => {
   ctx.restore();
 
   const size = wide ? 14 : 11;
-  const labels = ["Steel you use today", "New steel, same recipe", "Tempered much hotter", "Tempered slightly hotter"];
+  const labels = ["Steel you use today", "New steel, same recipe", "Cooled much slower", "Cooled slightly slower"];
   const n = SWEEPS.filter(([a]) => f > a + 0.02).length;
   type(size);
   const lw = ctx.measureText(labels[n]).width / 2 + size * 0.75;

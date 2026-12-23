@@ -7,8 +7,8 @@ import { brush, chance, HOT, INK, ink, MUTED, step, type Draw } from "./brush";
  * and slopes down while it waits or moves, so a crowded week and a clear path are both visible at a glance.
  */
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Mon", "Tue"] as const;
-const STAGES = ["Heat", "Press", "Furnace", "Quench", "Check", "Dispatch"] as const;
-const WORK = [0.16, 0.2, 0.36, 0.1, 0.16, 0.08] as const;
+const STAGES = ["Heat", "Press", "Harden", "Temper", "Check", "Dispatch"] as const;
+const WORK = [0.16, 0.2, 0.26, 0.2, 0.16, 0.08] as const;
 const MOVE = [0.07, 0.12, 0.09, 0.14, 0.12] as const;
 const COUNT = 30;
 const PROMISE = 5;
@@ -26,7 +26,7 @@ const pathFor = (start: number, i: number, slack = 1): Path => {
   return out;
 };
 const ORDERS = Array.from({ length: COUNT }, (_, i) => ({ start: -1.05 + i * 0.262 + (chance(i, 3) - 0.5) * 0.07, i }));
-/** The new order in each case: after everything else, at night, and slipped between two die changes. */
+/** The new order in each case: after everything else, on overtime, and slipped between two die changes. */
 const TRIES = [pathFor(5.2, 90, 1.05), pathFor(3.5, 91, 0.8), pathFor(3.06, 92, 0.9)] as const;
 /** Orders that make way in the last case, and by how much. */
 const GIVE: Record<number, number> = { 15: -0.1, 16: 0.17, 17: 0.12 };
@@ -51,7 +51,7 @@ export const drawOrder: Draw = (ctx, w, h, f, font) => {
   ctx.rect(left, 0, w - left, h);
   ctx.clip();
   DAYS.forEach((d, i) => {
-    // The night shift is the last part of each day.
+    // The last part of each day, where overtime would run.
     ctx.fillStyle = i >= 3 && i <= 4 && night > 0 ? `rgba(247,84,64,${(0.045 + 0.1 * night).toFixed(3)})` : ink(0.028);
     ctx.fillRect(X(i + 0.7), top - 10, X(i + 1) - X(i + 0.7), h - top - foot + 20);
     rule(X(i), top - 10, X(i), h - foot + 10, ink(0.14));
@@ -159,7 +159,7 @@ export const drawOrder: Draw = (ctx, w, h, f, font) => {
       ctx.fillText(name, 0, Y(s));
     });
   chip("Promised", X(PROMISE), top - (wide ? 28 : 24), wide ? 13 : 10.5, INK);
-  const ends = ["Ready on Monday", "Friday, on a night shift", "Friday, in normal shifts"];
+  const ends = ["Ready on Monday", "Friday, on overtime", "Friday, no overtime"];
   TRIES.forEach((path, n) => {
     const [, b, c, d] = windows[n];
     const end = path[path.length - 1];

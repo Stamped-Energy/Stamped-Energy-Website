@@ -11,11 +11,11 @@ import { centreOf, drawAnatomyPlant, fitScale, sensorOf, WORKSHOP, type AnatomyV
 const FINISHES: readonly Finish[] = ["dark", "hot"];
 
 /** The machine each agent is shown with further down the page. */
-const LABELS: readonly { id: string; name: string; at: MachineId; lift: number }[] = [
-  { id: "planning", name: "Planning", at: "conveyor", lift: 0.3 },
+const LABELS: readonly { id: string; name: string; at: MachineId; lift: number; end?: boolean }[] = [
+  { id: "planning", name: "Planning", at: "conveyor", lift: 0.06 },
   { id: "process", name: "Process", at: "injection-moulding", lift: 0.15 },
   { id: "quality", name: "Quality", at: "cnc-lathe", lift: 0.1 },
-  { id: "maintenance", name: "Maintenance", at: "air-compressor", lift: 0.24 },
+  { id: "maintenance", name: "Maintenance", at: "air-compressor", lift: 0.05, end: true },
 ];
 
 /** One plant, four agents. Pointing at a name lights the machines it watches. */
@@ -58,7 +58,7 @@ export function AgentsHeroScene() {
       const show = smootherstep((drawn - 1.2 - i * 0.14) / 0.6);
       const y = Math.max(h * 0.09, end.y - (wide ? h * (0.1 + label.lift * 0.3) : 34 + i * 16));
       const width = link?.offsetWidth ?? 0;
-      const x = clamp(end.x, 14, w - width - 14);
+      const x = clamp(label.end ? end.x - width : end.x, 14, w - width - 14);
       if (link) {
         link.style.transform = `translate3d(${x.toFixed(1)}px, ${(y - link.offsetHeight).toFixed(1)}px, 0)`;
         link.style.opacity = show.toFixed(3);
@@ -101,7 +101,7 @@ export function AgentsHeroScene() {
                 active.current = -1;
               }}
               style={{ opacity: 0 }}
-              className="absolute left-0 top-0 font-display text-[1.15rem] font-medium tracking-[-0.024em] text-white transition-colors hover:text-primary md:text-[1.7rem]"
+              className="absolute left-0 top-0 rounded-md bg-secondary/85 px-2 font-display text-[1.15rem] font-medium tracking-[-0.024em] text-white transition-colors hover:text-primary md:text-[1.7rem]"
             >
               {label.name}
             </a>

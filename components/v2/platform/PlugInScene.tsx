@@ -143,7 +143,9 @@ export function PlugInScene() {
     const p = progress.current;
     const wide = w >= 900;
     const font = getComputedStyle(canvasRef.current!).fontFamily;
-    const joined = step(p, 0.62, 0.74);
+    // The marks leave first, then the words arrive.
+    const cleared = step(p, 0.6, 0.68);
+    const joined = step(p, 0.69, 0.77);
     ctx.textBaseline = "middle";
     const moment = wide ? MOMENT : MOMENT_SMALL;
     const cells: [number, number][] = [];
@@ -174,7 +176,7 @@ export function PlugInScene() {
       const hot = fit > 0.92 ? "#F75440" : INK;
       ctx.save();
       // Once the moment is found, what came after it steps back so the finding can be read.
-      if (joined > 0) {
+      if (cleared > 0) {
         ctx.beginPath();
         ctx.rect(cx, cy, cw * moment - 1, ch);
         ctx.clip();
@@ -183,12 +185,12 @@ export function PlugInScene() {
       ctx.textAlign = "left";
       FACES[i](ctx, x, cy, ch * 0.84, hot);
       ctx.restore();
-      if (joined > 0) {
+      if (cleared > 0) {
         ctx.save();
         ctx.beginPath();
         ctx.rect(line - 1, cy, cw, ch);
         ctx.clip();
-        ctx.globalAlpha = 1 - joined;
+        ctx.globalAlpha = 1 - cleared;
         FACES[i](ctx, x, cy, ch * 0.84, hot);
         ctx.globalAlpha = joined;
         ctx.fillStyle = INK;
@@ -203,7 +205,7 @@ export function PlugInScene() {
       const gap = 0.031 + i * 0.0045;
       for (let n = -40; n <= 40; n += 1) {
         const tx = x(n * gap);
-        if (joined > 0.5 && tx > line) continue;
+        if (cleared > 0.5 && tx > line) continue;
         ctx.moveTo(tx, cy + ch);
         ctx.lineTo(tx, cy + ch - (n % 4 ? 3 : 7));
       }
@@ -292,7 +294,7 @@ export function PlugInScene() {
             />
           </div>
           <p ref={endRef} style={{ opacity: 0 }} className="mt-4 max-w-[70ch] text-[1rem] leading-6 text-on-surface-variant md:mt-6 md:text-[1.1rem] md:leading-7">
-            Stamped lines up their clocks, units and names, and flags the gaps. There is nothing new to install. <span className="text-on-surface-variant/80">Example morning.</span>
+            Stamped lines up their clocks, units and names, and flags the gaps. No new hardware to begin. <span className="text-on-surface-variant/80">Example morning.</span>
           </p>
         </div>
       </div>

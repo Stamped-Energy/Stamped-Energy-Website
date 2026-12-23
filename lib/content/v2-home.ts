@@ -135,12 +135,12 @@ export const v2HomeContent = {
     index: "VERIFICATION & LIMITS",
     title: "The AI proposes. Your plant's own physics decides.",
     body:
-      "Changes that prove themselves keep running inside your limits. Safety and quality holds stay with your team.",
+      "Nothing changes on the line until your team signs. Safety and quality holds stay with them.",
     beethovenSvg: "/brand/v2/v2-01-beethoven-16band-dark.svg",
     lines: [
       {
         id: "approval",
-        text: "Your team approves each change, and the ones that prove themselves keep running inside your limits.",
+        text: "Your team approves each change before it reaches the line.",
       },
       {
         id: "records",
@@ -169,7 +169,7 @@ export const v2HomeContent = {
       { value: "30%", label: "less downtime", note: "Wear is seen early and fixed at a planned stop.", machine: "forging-press" },
       { value: "15%", label: "better process efficiency", note: "Each machine runs nearer its own best setting.", machine: "induction-heater" },
       { value: "10%", label: "lower energy costs", note: "Less heat is held for parts that are still waiting.", machine: "bogie-furnace" },
-      { value: "20%", label: "more orders on time", note: "Our target. The plan is rebuilt the moment the shift changes.", machine: "dispatch", target: true },
+      { value: "20%", label: "more orders on time", note: "The plan is rebuilt the moment the shift changes.", machine: "dispatch", target: true },
     ],
   },
   closing: {

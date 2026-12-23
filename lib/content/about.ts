@@ -13,7 +13,7 @@ export const plantDecisionMoves = [
 export const aboutContent = {
   hero: {
     eyebrow: "About Stamped",
-    title: "Making industrial plants smarter.",
+    title: "Helping plants run better.",
     description:
       "Stamped is a small team from IIT Roorkee building AI for plant operations.",
     heroImageSrc: "/industries/plant/steel/welding.jpg",
@@ -33,8 +33,8 @@ export const aboutContent = {
       {
         line: "The answer was one step back.",
         body: "A furnace holds heat because the press has stopped. The press has stopped because the plan has changed. Most of that is already written down in the plant, and nobody has the time to join it up.",
-        imageSrc: "/brand/v2/story-hot-bar.jpg",
-        imageAlt: "A glowing steel bar on a roller table, with an operator watching from the side",
+        imageSrc: "/images/stock/factory-hall.jpg",
+        imageAlt: "A quiet machine hall with its overhead crane parked",
       },
       {
         line: "So we build what joins it up.",

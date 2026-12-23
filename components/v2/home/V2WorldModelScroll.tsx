@@ -64,7 +64,7 @@ const C = centreOf(FORGE);
 const CAMS: readonly Cam[] = [
   { focus: [1080, 210, 120], zoom: 1.4 },
   { focus: [C[0], C[1], LIFT / 2], zoom: 0.8 },
-  { focus: [1060, 260, LIFT + 60], zoom: 1.1 },
+  { focus: [985, 260, LIFT + 60], zoom: 1.1 },
   { focus: [900, 200, LIFT / 2 + 20], zoom: 0.84 },
 ];
 const CAMS_SMALL: readonly Cam[] = [
@@ -130,7 +130,11 @@ export function V2WorldModelScroll() {
 
     // Sense: every machine hands over the record it already keeps.
     RECORDS.forEach((r, n) => {
-      const show = step(p, -0.02 + n * 0.025, 0.05 + n * 0.025) * (1 - step(p, 0.2, 0.26));
+      // A phone has room for one record at a time.
+      const from = -0.03 + n * 0.066;
+      const show = wide
+        ? step(p, -0.02 + n * 0.025, 0.05 + n * 0.025) * (1 - step(p, 0.2, 0.26))
+        : step(p, from, from + 0.014) * (1 - step(p, from + 0.052, from + 0.066));
       drawTag(ctx, sensorOf(FORGE, r.id, view), r.name, { font, size, stem: wide ? 44 : 22, show, tone: "white", trace: { seed: r.seed, t: seconds } });
     });
 
@@ -215,7 +219,7 @@ export function V2WorldModelScroll() {
       ref={trackRef}
       id="world-model"
       data-nav-theme="dark"
-      className="relative min-h-[420svh] scroll-mt-20 bg-secondary text-white md:min-h-[520svh]"
+      className="relative min-h-[420svh] scroll-mt-20 bg-secondary text-white md:min-h-[440svh]"
     >
       <div className="sticky top-0 h-[100svh] min-h-[640px] overflow-hidden">
         <canvas
@@ -226,7 +230,7 @@ export function V2WorldModelScroll() {
         />
         <div className="relative mx-auto flex h-full max-w-[1400px] flex-col justify-between px-5 pb-8 pt-24 sm:px-6 md:pb-12 md:pt-28 lg:px-10">
           <RevealHeading className="max-w-[12ch] text-balance font-display text-[clamp(2.1rem,4.3vw,3.9rem)] font-medium leading-[1.01] tracking-[-0.038em]">
-            One world model of your plant.
+            Try a change there first.
           </RevealHeading>
 
           <div className="lg:max-w-[23rem]">

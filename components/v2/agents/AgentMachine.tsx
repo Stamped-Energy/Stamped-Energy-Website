@@ -43,7 +43,7 @@ const AGENTS: Record<AgentId, { machine: MachineId; title: string; done: string;
   quality: {
     machine: "cnc-lathe",
     title: "Lots this shift",
-    done: "Lot 3307 held before quench",
+    done: "Lot 3307 held before hardening",
     card: (ctx, w, h, p) => {
       const found = step(p, 0.35, 0.55);
       const aside = step(p, 0.6, 0.8);

@@ -51,7 +51,7 @@ const output: Layout = (i, done, w, h) => {
 };
 
 /** Energy: a load curve through the day, one block for each per cent. The peaks come off. */
-const LOAD = [3, 3, 4, 4, 6, 8, 8, 6, 5, 4, 4, 5, 7, 8, 7, 5, 4, 3, 3, 3] as const;
+const LOAD = [3, 3, 4, 4, 6, 8, 8, 7, 5, 4, 4, 5, 7, 8, 8, 5, 3, 3, 3, 2] as const;
 const BLOCKS = LOAD.flatMap((tall, c) => Array.from({ length: tall }, (_, r) => ({ c, r, off: r >= 6 }))).sort((a, b) => Number(a.off) - Number(b.off));
 const energy: Layout = (i, done, w, h) => {
   const { c, r, off } = BLOCKS[Math.min(i, BLOCKS.length - 1)];
@@ -60,18 +60,19 @@ const energy: Layout = (i, done, w, h) => {
   return mark({ x: c * cw + cw * 0.08, y: h - (r + 1) * ch + ch * 0.1 - gone * ch * 0.45, w: cw * 0.84, h: ch * 0.8, r: Math.min(5, cw * 0.1), hot: gone, hollow: gone, show: i < BLOCKS.length ? 1 : 0 });
 };
 
-/** Orders on time: a week of a hundred orders. The twenty that would slip below the line climb back above it. */
+/** Orders on time: a week of a hundred orders. Seventy-five are on time, fifteen more climb out of the late row, and ten stay late. */
 const orders: Layout = (i, done, w, h) => {
-  const late = i >= 80 && i < 100;
-  const day = late ? (i - 80) % 5 : i % 5;
-  const n = late ? 16 + Math.floor((i - 80) / 5) : Math.floor(i / 5);
-  const cols = 4;
-  const [cw, ch] = [w / 5, h / 7.2];
-  const bw = (cw * 0.86) / cols;
-  const [c, r] = [n % cols, Math.floor(n / cols)];
-  const lift = late ? done : 1;
-  const y = lerp(h - ch * 0.92, h - (r + 2.1) * ch, lift);
-  return mark({ x: day * cw + c * bw, y: late ? y : h - (r + 2.1) * ch, w: bw * 0.86, h: ch * 0.78, r: Math.min(5, bw * 0.08), hot: late ? 1 : 0, hollow: late ? 1 - clamp(done * 5) : 0, show: i < 100 ? 1 : 0 });
+  const saved = i >= 75 && i < 90;
+  const late = i >= 90 && i < 100;
+  const n = saved ? i - 75 : late ? i - 90 : i;
+  const cols = 5;
+  const slot = Math.floor(n / 5);
+  const [cw, ch] = [w / 5, h / 5.4];
+  const bw = (cw * 0.88) / cols;
+  const c = saved ? slot : late ? 3 + slot : slot % cols;
+  const kept = h - ((saved ? 3 : Math.floor(slot / cols)) + 2.1) * ch;
+  const y = saved ? lerp(h - ch * 0.86, kept, done) : late ? h - ch * 0.86 : kept;
+  return mark({ x: (n % 5) * cw + c * bw, y, w: bw * 0.86, h: ch * 0.78, r: Math.min(5, bw * 0.08), hot: saved ? 1 : 0, hollow: late ? 1 : saved ? 1 - clamp(done * 5) : 0, show: i < 100 ? 1 : 0 });
 };
 
 const LAYOUTS: readonly Layout[] = [scrap, downtime, output, energy, orders];
@@ -80,7 +81,7 @@ const UNITS = [
   "Each mark is one per cent of today's downtime.",
   "Each mark is one per cent of what the process gives today.",
   "Each mark is one per cent of today's energy cost.",
-  "Each mark is one order in a hundred. The lowest row would be late.",
+  "Each mark is one order in a hundred. The orange ones would have been late.",
 ] as const;
 /** Reduced motion: one finished picture per figure. */
 const STILLS = [0.135, 0.335, 0.535, 0.735, 1] as const;
@@ -93,12 +94,13 @@ export function FloorFigures() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const bigRefs = useRef<(HTMLDivElement | null)[]>([]);
   const listRefs = useRef<(HTMLLIElement | null)[]>([]);
+  const sourceRef = useRef<HTMLDivElement>(null);
 
   const progress = useTrack(
     trackRef,
     (p) => {
       const x = clamp(p, 0, 0.9999) * items.length;
-      items.forEach((_, i) => {
+      items.forEach((item, i) => {
         const on = sampleWindow(x - i, [i ? -0.1 : -2, i ? 0.06 : -1, i === items.length - 1 ? 8 : 0.82, i === items.length - 1 ? 9 : 0.94]);
         const big = bigRefs.current[i];
         if (big) {
@@ -107,6 +109,8 @@ export function FloorFigures() {
         }
         listRefs.current[i]?.style.setProperty("--fill", clamp(x - i).toFixed(3));
         listRefs.current[i]?.style.setProperty("--on", on.toFixed(3));
+        // A target never shares the screen with the line about measured plants.
+        if ("target" in item) sourceRef.current?.style.setProperty("--aim", on.toFixed(3));
       });
     },
     { restSteps: STILLS },
@@ -178,7 +182,7 @@ export function FloorFigures() {
               >
                 <p className="font-display font-medium leading-[0.86] tracking-[-0.03em] text-on-surface">
                   <span className="block text-[1.3rem] leading-none tracking-[-0.02em] md:text-[1.8rem]">Up to</span>
-                  <span className="mt-2 inline-block text-[clamp(5.6rem,14vw,12rem)] leading-[0.82] tracking-[-0.065em] text-primary md:mt-3">{item.value}</span>
+                  <span className={`mt-2 inline-block text-[clamp(5.6rem,14vw,12rem)] leading-[0.82] tracking-[-0.065em] text-primary md:mt-3 ${item.value.startsWith("1") ? "-ml-[0.07em]" : ""}`}>{item.value}</span>
                   <span className="mt-3 block text-[clamp(1.45rem,3.2vw,3rem)] leading-none tracking-[-0.035em] md:ml-6 md:mt-0 md:inline">{item.label}</span>
                 </p>
                 <div className="text-[1rem] leading-6 md:max-w-[19rem] md:text-[1.08rem] md:leading-7">
@@ -209,7 +213,10 @@ export function FloorFigures() {
               </li>
             ))}
           </ul>
-          <p className="mt-4 shrink-0 text-[0.95rem] text-on-surface-variant">{source}</p>
+          <div ref={sourceRef} className="relative mt-4 shrink-0 text-[0.95rem] text-on-surface-variant">
+            <p style={{ opacity: "calc(1 - var(--aim, 0))" }}>{source}</p>
+            <p className="absolute inset-x-0 top-0 text-on-surface" style={{ opacity: "var(--aim, 0)" }} aria-hidden>{targetSource}</p>
+          </div>
         </div>
       </div>
     </section>

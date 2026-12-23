@@ -36,6 +36,8 @@ const MIDDLE = centreOf(PROCESS);
 /** The pipe rack in the aisle between the two rows, in floor units. */
 const RACK = { y: 215, z: 36, from: -120, to: 1010 } as const;
 
+const EXCHANGER = PROCESS.machines.find((m) => m.id === "heat-exchanger")!;
+
 /** The camera walks a heat and utilities plant, one agent at a time. */
 const STOPS: readonly Stop[] = [
   {
@@ -45,7 +47,7 @@ const STOPS: readonly Stop[] = [
     how: "It learns from your best runs how each machine behaves, then tries the next setting on the model. Only a setting that stays inside your limits is put forward.",
     from: "Temperatures, pressures, speeds, cycle times",
     to: "Process engineer",
-    example: "The boiler holds full fire while the kiln waits. Ease it back until the next batch is ready.",
+    example: "The boiler holds full fire while steam demand is low. Ease it back until demand returns.",
     hot: ["steam-boiler"],
     reads: "Flue gas oxygen",
     focus: [-40, -20, 60],
@@ -71,7 +73,7 @@ const STOPS: readonly Stop[] = [
     how: "It joins process readings, material and lab results for every lot. A lot that starts to look like past scrap is flagged, with the likely causes ranked and the records beside them.",
     from: "Process readings, material heats, lab results",
     to: "Quality engineer",
-    example: "The kiln shell is running cooler than your best runs. Correct it before this batch comes out soft.",
+    example: "The kiln is running cooler than your best runs. Correct it before free lime goes high.",
     hot: ["rotary-kiln"],
     reads: "Shell temperature",
     focus: [610, 0, 90],
@@ -86,9 +88,9 @@ const STOPS: readonly Stop[] = [
     to: "Production planner",
     example: "Clean the heat exchanger between two grades, and Friday's order still ships.",
     hot: ["heat-exchanger"],
-    reads: "Outlet temperature",
-    focus: [MIDDLE[0], MIDDLE[1], 40],
-    zoom: 0.98,
+    reads: "Free on Thursday night",
+    focus: [(MIDDLE[0] + EXCHANGER.x) / 2, (MIDDLE[1] + EXCHANGER.y) / 2, 40],
+    zoom: 1.3,
   },
 ];
 
@@ -153,11 +155,13 @@ export function PlatformPlantStage() {
     const drawn = still ? 9 : seconds;
     const away = clamp(walk);
     const base = wide ? fitScale(PROCESS, w * 0.66, h * 0.86) : fitScale(PROCESS, w * 1.25, h * 0.6);
+    // On a short laptop screen the plant opens lower and smaller, clear of the headline.
+    const low = wide ? clamp((840 - h) / 90) * (1 - away) : 0;
     const reach = (z: number) => (wide ? z : Math.max(0.86, z * 0.72));
     const view: AnatomyView = {
-      scale: base * mix(reach(from.zoom), reach(to.zoom)) * (1 - lift),
-      cx: wide ? lerp(w * 0.6, w * 0.68, away) : w * 0.5,
-      cy: wide ? lerp(h * 0.7, h * 0.55, away) : lerp(h * 0.62, h * 0.33, away),
+      scale: base * mix(reach(from.zoom), reach(to.zoom)) * (1 - lift) * (1 - low * 0.18),
+      cx: wide ? lerp(w * (0.6 + low * 0.07), w * 0.68, away) : w * 0.5,
+      cy: wide ? lerp(h * (0.7 + low * 0.09), h * 0.55, away) : lerp(h * 0.62, h * 0.33, away),
       focus: [mix(from.focus[0], to.focus[0]) + Math.sin(seconds * 0.22) * 6, mix(from.focus[1], to.focus[1]), mix(from.focus[2], to.focus[2])],
     };
     const lit = (id: MachineId) => (from.hot.includes(id) ? 1 - k : 0) + (to.hot.includes(id) ? k : 0);
@@ -199,7 +203,7 @@ export function PlatformPlantStage() {
         stem: wide ? 52 : 28,
         show,
         tone: "white",
-        trace: { seed: i + 5, t: seconds },
+        trace: stop.id === "planning" ? undefined : { seed: i + 5, t: seconds },
       });
     });
   });
@@ -237,7 +241,7 @@ export function PlatformPlantStage() {
               style={{ opacity: 0 }}
               className="absolute inset-x-5 bottom-8 sm:inset-x-6 lg:inset-x-auto lg:bottom-auto lg:left-10 lg:top-1/2 lg:w-[29rem] lg:-translate-y-1/2"
             >
-              <div className="bg-white/88 lg:bg-transparent">
+              <div className="-mx-5 -mb-8 bg-[linear-gradient(to_bottom,transparent,#fff_3.5rem)] px-5 pb-8 pt-14 sm:-mx-6 sm:px-6 lg:m-0 lg:bg-none lg:p-0">
                 <h2 className="font-display text-[clamp(2.3rem,5.4vw,5rem)] font-medium leading-none tracking-[-0.045em] text-on-surface">{stop.name}</h2>
                 <p className="mt-3 max-w-[24ch] font-display text-[1.2rem] font-medium leading-snug tracking-[-0.02em] text-on-surface md:mt-5 md:text-[1.45rem]">
                   {stop.line}

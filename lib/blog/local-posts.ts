@@ -12,7 +12,7 @@ const author = getAuthorProfile("vinayak");
 export const LOCAL_POSTS: readonly BlogPostDTO[] = [
   {
     id: "local-faridabad-precision-plant-floor-lessons",
-    title: "Where Energy Efficiency Breaks Down on a Precision Manufacturing Floor",
+    title: "Where energy efficiency breaks down on a precision manufacturing floor",
     slug: "faridabad-precision-plant-floor-lessons",
     excerpt:
       "Expensive energy decisions on a plant floor look like a normal shift. Here is where to look, and what to check this week.",

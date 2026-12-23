@@ -75,6 +75,8 @@ function NavTextLink({
 // Measured from Forgis (125px) and stamped.ai.studio (140px)
 const RETRACT_AFTER_PX = 120;
 const RETRACTED_SIZE_PX = 64;
+/** A smaller disc covers less of the text on a phone. */
+const RETRACTED_SIZE_NARROW_PX = 48;
 const OPEN_HEIGHT_PX = 62;
 const OPEN_HEIGHT_NARROW_PX = 56;
 // Exact rate measured from stamped.ai.studio: 0.18 deg per px scrolled
@@ -246,17 +248,19 @@ export function EditorialNavbar() {
 
     const openW = getOpenWidth();
     const openH = isDesktop ? OPEN_HEIGHT_PX : OPEN_HEIGHT_NARROW_PX;
+    const retractedPx = isDesktop ? RETRACTED_SIZE_PX : RETRACTED_SIZE_NARROW_PX;
+    const markScale = isDesktop ? MARK_SCALE_RETRACTED : MARK_SCALE_OPEN;
     const fadeEls = [leftNav, rightNav, wordmark, menuButtonRef.current].filter(Boolean);
 
     // On first mount, snap immediately to correct geometry
     if (prevRetractedRef.current === retracted && !morphTlRef.current) {
       gsap.set(capsule, {
-        width: retracted ? RETRACTED_SIZE_PX : openW,
-        height: retracted ? RETRACTED_SIZE_PX : openH,
+        width: retracted ? retractedPx : openW,
+        height: retracted ? retractedPx : openH,
       });
       gsap.set(fadeEls, { opacity: retracted ? 0 : 1 });
       gsap.set(brandCenter, { x: retracted ? 34 : 0 });
-      gsap.set(markEl, { scale: retracted ? MARK_SCALE_RETRACTED : MARK_SCALE_OPEN });
+      gsap.set(markEl, { scale: retracted ? markScale : MARK_SCALE_OPEN });
       return;
     }
 
@@ -265,12 +269,12 @@ export function EditorialNavbar() {
 
     if (prefersReducedMotion) {
       gsap.set(capsule, {
-        width: retracted ? RETRACTED_SIZE_PX : openW,
-        height: retracted ? RETRACTED_SIZE_PX : openH,
+        width: retracted ? retractedPx : openW,
+        height: retracted ? retractedPx : openH,
       });
       gsap.set(fadeEls, { opacity: retracted ? 0 : 1, x: 0 });
       gsap.set(brandCenter, { x: retracted ? 34 : 0 });
-      gsap.set(markEl, { scale: retracted ? MARK_SCALE_RETRACTED : MARK_SCALE_OPEN });
+      gsap.set(markEl, { scale: retracted ? markScale : MARK_SCALE_OPEN });
       return;
     }
 
@@ -294,13 +298,13 @@ export function EditorialNavbar() {
           ease: FORGIS_EASE,
         }, 0.06)
         .to(capsule, {
-          width: RETRACTED_SIZE_PX,
-          height: RETRACTED_SIZE_PX,
+          width: retractedPx,
+          height: retractedPx,
           duration: 0.56,
           ease: FORGIS_EASE,
         }, 0.08)
         .to(markEl, {
-          scale: MARK_SCALE_RETRACTED,
+          scale: markScale,
           duration: 0.54,
           ease: FORGIS_EASE,
         }, 0.08);
@@ -363,7 +367,11 @@ export function EditorialNavbar() {
   return (
     <header
       ref={headerRef}
-      className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 md:pt-4"
+      className={cn(
+        "pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 transition-transform duration-500 sm:px-5 md:pt-4",
+        // An article is for reading, so the mark leaves the column until the reader scrolls back up.
+        retracted && pathname.startsWith("/blog/") && "-translate-y-full",
+      )}
       onMouseEnter={() => {
         if (retracted && isDesktop) setHovered(true);
       }}

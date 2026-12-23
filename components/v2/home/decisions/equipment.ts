@@ -47,8 +47,8 @@ const travel = (path: readonly Place[], k: number): Place => {
 export const drawEquipment: Draw = (ctx, w, h, f, font) => {
   const wide = w >= 720;
   const { type, chip } = brush(ctx, font);
-  // A phone looks at the press and the furnace only.
-  const view = wide ? { x: 0, w: PLAN.w } : { x: 352, w: 790 };
+  // A phone follows the work: first the press, then the furnace.
+  const view = wide ? { x: 0, w: PLAN.w } : { x: lerp(346, 596, step(f, 0.47, 0.58)), w: 566 };
   const s = Math.min(w / view.w, h / PLAN.h);
   const [ox, oy] = [(w - view.w * s) / 2 - view.x * s, (h - PLAN.h * s) / 2];
   const hair = Math.max(1, 0.9 / s);
@@ -223,7 +223,7 @@ export const drawEquipment: Draw = (ctx, w, h, f, font) => {
   const size = wide ? 15 : 11.5;
   type(size);
   ctx.textAlign = "center";
-  const names: readonly (readonly [string, number, number])[] = [["Heater", 190, 66], ["Press", 574, 60], ["Furnace", 925, 92], ["Checks", 1189, 66], ["Dispatch", 1190, 316]];
+  const names: readonly (readonly [string, number, number])[] = [["Heater", 190, 66], ["Press", 574, wide ? 60 : 194], ["Furnace", 925, 92], ["Checks", 1189, 66], ["Dispatch", 1190, 316]];
   for (const [name, x, y] of names) {
     const q = at(x, y);
     if (q.x < 30 || q.x > w - 24) continue;
@@ -235,9 +235,9 @@ export const drawEquipment: Draw = (ctx, w, h, f, font) => {
   }
   ctx.textAlign = "left";
   const chipSize = wide ? 14 : 11;
-  const waits = wide ? at(430, 92) : at(440, 312);
+  const waits = wide ? at(430, 92) : at(456, 326);
   chip("Work waits here", waits.x, waits.y, chipSize, INK, "#FFFFFF", step(f, 0.1, 0.16) * (1 - step(f, 0.32, 0.37)));
-  const moved = at(757, 92);
+  const moved = wide ? at(757, 92) : at(757, 326);
   chip("Now it waits here", moved.x, moved.y, chipSize, INK, "#FFFFFF", step(f, 0.48, 0.53) * (1 - step(f, 0.56, 0.61)));
   const added = at(712, 318);
   chip("Second press", added.x, added.y, chipSize, HOT, "#FFFFFF", step(f, 0.38, 0.44));

@@ -1,7 +1,7 @@
 import type { ResourceCard } from "./types";
 
 const RESOURCE_IMAGES = {
-  dieCasting: "/industries/die-casting.jpeg",
+  dieCasting: "/images/stock/kw-volt-amp-meters.jpg",
   heatTreatment: "/industries/heat-treatment.webp",
 } as const;
 
@@ -15,13 +15,13 @@ export const resourcesContent = {
     {
       id: "precision-floor-blog",
       type: "blog",
-      title: "Where Energy Efficiency Breaks Down on a Precision Manufacturing Floor",
+      title: "Where energy efficiency breaks down on a precision manufacturing floor",
       description:
         "Load timing, furnace use, handoffs and machine states, seen on one precision plant in Faridabad.",
       href: "/blog/faridabad-precision-plant-floor-lessons",
       tag: "Blog",
       imageSrc: "/blog/floor-note/machine-hall.webp",
-      imageAlt: "A row of furnaces drawn in the dark, one of them hot",
+      imageAlt: "A machining hall with parts waiting in crates",
       readMoreLabel: "Read the note →",
     },
     {
@@ -33,7 +33,7 @@ export const resourcesContent = {
       href: "/blog/shift-start-die-casting-margins",
       tag: "Blog",
       imageSrc: RESOURCE_IMAGES.dieCasting,
-      imageAlt: "Die casting cell at shift start",
+      imageAlt: "Power and current meters on a plant's incoming supply",
       readMoreLabel: "Read the note →",
     },
     {

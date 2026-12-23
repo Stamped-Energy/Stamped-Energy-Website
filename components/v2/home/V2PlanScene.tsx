@@ -20,8 +20,8 @@ const DECISIONS = [
     question: "Can we take this order for Friday?",
     cases: [
       { name: "After current orders", says: "Ready on Monday" },
-      { name: "Add a night shift", says: "Friday, with more energy" },
-      { name: "Between die changes", says: "Friday, in normal shifts" },
+      { name: "Run it on overtime", says: "Friday, at extra cost" },
+      { name: "Between die changes", says: "Friday, no overtime" },
     ],
     draw: drawOrder,
     label: "A week of orders drawn as lines through six stages. The new order first ends on Monday, then finds a gap and ends on Friday.",
@@ -44,8 +44,8 @@ const DECISIONS = [
     question: "What if we switch to another steel supplier?",
     cases: [
       { name: "New steel, same recipe", says: "Too hard" },
-      { name: "Temper much hotter", says: "Too soft" },
-      { name: "Temper slightly hotter", says: "Inside the drawing" },
+      { name: "Cool much slower", says: "Too soft" },
+      { name: "Cool slightly slower", says: "Within the drawing" },
     ],
     draw: drawMaterial,
     label: "Steel grains under a microscope. Their bands tighten and open as each recipe is tried, until hardness is back in the allowed range.",
@@ -150,7 +150,7 @@ export function V2PlanScene() {
                   return (
                     <div key={c.name} className="relative border-t border-outline-variant pt-2.5 md:pt-4">
                       <span className={`absolute -top-px left-0 h-0.5 w-full origin-left ${best ? "bg-primary" : "bg-on-surface"}`} style={{ transform: `scaleX(var(--c${n}, 0))` }} aria-hidden />
-                      <div className="flex items-baseline justify-between gap-4 md:block" style={{ opacity: `calc(0.4 + var(--c${n}, 0) * 0.6${best ? "" : " - var(--pick, 0) * 0.35"})` }}>
+                      <div className="flex items-baseline justify-between gap-4 md:block" style={{ opacity: `calc(0.62 + var(--c${n}, 0) * 0.38${best ? "" : " - var(--pick, 0) * 0.14"})` }}>
                         <p className="font-display text-[0.98rem] font-medium leading-tight tracking-[-0.018em] text-on-surface md:text-[1.2rem]">{c.name}</p>
                         <p className="shrink-0 text-right text-[0.9rem] leading-tight text-on-surface-variant md:mt-1.5 md:text-left md:text-[1rem]">{c.says}</p>
                       </div>

@@ -15,7 +15,7 @@ const AREAS = v2HomeContent.improvementAreas;
 /** What the marks stand for, and what the agent says once it has read them. */
 const READS = [
   { title: "Heater readings, one shift", says: "Back inside the agreed band" },
-  { title: "Forty-eight parts from lot 3307", says: "Five held back before quench" },
+  { title: "Forty-eight parts from lot 3307", says: "Five held back before hardening" },
   { title: "Four machines, one night of work", says: "Shafts moved to Press 1" },
   { title: "Press bearing, vibration", says: "One band is growing. Fix it on Sunday" },
 ] as const;

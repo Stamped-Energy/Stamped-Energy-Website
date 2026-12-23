@@ -28,12 +28,12 @@ const STOPS = [
   [0.09, 0.07, "06:43", "Die change"],
   [0.29, 0.03, "08:19", "Scale cleaning"],
   [0.44, 0.025, "09:31", "Gauge check"],
-  [0.67, 0.1, "11:22", "Waiting for billets"],
+  [0.67, 0.1, "11:22", "Press fault"],
   [0.86, 0.045, "12:53", "Die change"],
 ] as const;
 const LAB = [58.4, 58.9, 58.1, 58.6, 58.8, 58.3, 58.7, 58.5, 55.2, 54.6, 57.9, 58.4];
 const labTime = (i: number) => [0.05, 0.13, 0.21, 0.3, 0.38, 0.46, 0.54, 0.61, 0.69, 0.745, 0.85, 0.94][i];
-const NOTES = [[0.04, 1.1], [0.15, 0.7], [0.25, 0.9], [0.4, 0.6], [0.5, 0.8], [0.67, 1.2], [0.72, 0.5], [0.83, 0.8]] as const;
+const NOTES = [[0.04, 1.1], [0.15, 0.7], [0.25, 0.9], [0.4, 0.6], [0.5, 0.8], [0.66, 0.8], [0.74, 0.5], [0.83, 0.8]] as const;
 const CARDS = [0.07, 0.24, 0.41, 0.56, 0.71, 0.88];
 const heat = (t: number) => 0.52 + Math.sin(t * 58) * 0.05 + Math.sin(t * 23) * 0.045 - Math.exp(-(((t - 0.715) / 0.034) ** 2)) * 0.42;
 const load = (i: number, n: number) => (inMark((i + 0.5) / n) ? 0.24 : 0.68 + Math.sin(i * 2.3) * 0.1 + Math.sin(i * 0.9) * 0.14);
@@ -239,7 +239,7 @@ export function drawSheet(
   if (sheet.kind === "cards") {
     CARDS.forEach((t, i) => {
       const [cw, ch] = [lerp(n.w * 0.3, wide ? 54 : 24, k), lerp(n.h * 0.8, a.h * 0.96, k)];
-      const [x, y] = at(n.x + i * n.w * 0.14, n.y + n.h * 0.06 + (i % 2) * n.h * 0.1, a.x + t * a.w - 27, a.y);
+      const [x, y] = at(n.x + i * n.w * 0.14, n.y + n.h * 0.06 + (i % 2) * n.h * 0.1, a.x + t * a.w - (wide ? 27 : 12), a.y);
       ctx.save();
       ctx.translate(x + cw / 2, y + ch / 2);
       ctx.rotate((1 - k) * (i - 2.5) * 0.045);

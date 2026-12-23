@@ -35,10 +35,11 @@ export const contactContent = {
     title: "Book a site survey",
     description: "Tell us about your plant and we will follow up to plan the survey.",
     fields: {
+      reach: "WhatsApp or email, whichever you prefer",
       name: "Your name",
       company: "Company",
       whatsapp: "WhatsApp number",
-      email: "Or email",
+      email: "Email",
       /** Stored in the existing `billSize` column (no schema change); see DECISIONS ADR-033. */
       note: "What would you fix first? (optional)",
     },

@@ -46,20 +46,20 @@ export function SolutionsHub() {
         ))}
       </div>
 
-      <section data-nav-theme="dark" className="bg-secondary py-28 text-white md:py-40">
-        <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
-          <RevealHeading className="max-w-[19ch] text-balance font-display text-[clamp(2.3rem,5.6vw,5.2rem)] font-medium leading-[1] tracking-[-0.042em]">
+      <section data-nav-theme="dark" className="bg-secondary py-24 text-white md:py-32">
+        <div className="mx-auto grid max-w-[1400px] items-end gap-12 px-5 sm:px-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-24 lg:px-10">
+          <RevealHeading className="max-w-[13ch] text-balance font-display text-[clamp(2.3rem,5.6vw,5.2rem)] font-medium leading-[1] tracking-[-0.042em]">
             Energy is counted in every one of them.
           </RevealHeading>
-          <div className="key-numbers mt-10 md:mt-14">
+          <div className="key-numbers">
             <p className="font-display text-[clamp(2.4rem,4.6vw,4rem)] font-medium leading-none tracking-[-0.045em] text-primary">
               Up to 10% <span className="text-white">lower energy costs</span>
             </p>
             <p className="mt-3 text-[0.92rem] text-white/72">Seen across plants using Stamped.</p>
+            <p className="mt-8 max-w-[44ch] border-t border-white/20 pt-6 text-[1.08rem] leading-8 text-white/80">
+              A furnace holding heat for nothing, a scrapped lot, a restart: each is energy that made no good part. So every option comes back with its energy per good part beside it.
+            </p>
           </div>
-          <p className="mt-10 max-w-[48ch] text-[1.08rem] leading-8 text-white/72">
-            A furnace holding heat for nothing, a scrapped lot, a restart: each is energy that made no good part. So every option comes back with its energy per good part beside it.
-          </p>
         </div>
       </section>
       <V2ClosingBand />

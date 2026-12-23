@@ -16,7 +16,7 @@ export function IndustriesHubPage() {
       <section data-nav-theme="light" className="bg-white pb-28 pt-8 md:pb-40">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
           <RevealHeading className="max-w-[22ch] text-balance font-display text-[clamp(2.1rem,5vw,4.6rem)] font-medium leading-[1.01] tracking-[-0.04em] text-on-surface">
-            Not on the list? If you log it, we can model it.
+            Not on the list? Show us what you record.
           </RevealHeading>
         </div>
       </section>

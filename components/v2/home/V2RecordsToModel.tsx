@@ -126,7 +126,7 @@ export function V2RecordsToModel() {
         />
         <div className="relative mx-auto flex h-full max-w-[1400px] flex-col justify-between px-5 pb-8 pt-24 sm:px-6 md:pb-12 md:pt-28 lg:px-10">
           <div ref={part(0)}>
-            <RevealHeading className={`value-proposition max-w-[22ch] ${big}`}>Your plant already keeps the records.</RevealHeading>
+            <RevealHeading className={`value-proposition max-w-[18ch] ${big}`}>Your plant already keeps the records.</RevealHeading>
           </div>
           <div className="relative">
             <div ref={part(1)} className={small}>
@@ -137,7 +137,7 @@ export function V2RecordsToModel() {
             </div>
             <div ref={part(3)} style={{ opacity: 0 }}>
               <h2 className={`max-w-[13ch] text-balance ${big}`}>Stamped turns them into a world model.</h2>
-              <p className="mt-3 max-w-[34ch] text-[1.02rem] leading-7 text-on-surface-variant md:mt-5 md:text-[1.12rem]">It runs the way your plant does, machine by machine.</p>
+              <p className="mt-3 max-w-[42ch] text-[1.02rem] leading-7 text-on-surface-variant md:mt-5 md:text-[1.12rem]">It runs the way your plant does, machine by machine.</p>
             </div>
           </div>
         </div>

@@ -18,8 +18,8 @@ export const industryRows = [
     id: "cement",
     name: "Cement",
     line: "Kiln stability, free lime and mill power. A steadier kiln shows up in every tonne.",
-    imageSrc: "/industries/plant/cement/plant-exterior.jpg",
-    imageAlt: "Cement plant exterior",
+    imageSrc: "/industries/plant/chemical/pipes.jpg",
+    imageAlt: "A cement works with its preheater tower and stacks below green hills",
   },
   {
     id: "pharma",
@@ -32,7 +32,7 @@ export const industryRows = [
     id: "chemical",
     name: "Chemicals",
     line: "Reactor yield, cycle time, steam and cooling. Each batch run closer to the best one.",
-    imageSrc: "/industries/plant/chemical/pipes.jpg",
-    imageAlt: "Pipework in a chemical plant",
+    imageSrc: "/industries/plant/chemical/refinery.jpg",
+    imageAlt: "Distillation columns and pipework at a chemical works",
   },
 ] as const;
