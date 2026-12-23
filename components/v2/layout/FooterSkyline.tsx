@@ -5,9 +5,9 @@ import { useRef } from "react";
 import { useMotion } from "@/components/motion/MotionProvider";
 import { gsap, useGSAP } from "@/lib/motion/gsap";
 
-/** Cut by scripts/engrave-footer.cjs. */
-const ENGRAVING_SRC = "/brand/v2/footer-plant-lines-3200.webp";
-const ENGRAVING_SET = `/brand/v2/footer-plant-lines-1600.webp 1600w, ${ENGRAVING_SRC} 3200w`;
+/** The plant engraving, cropped to the buildings. */
+const ENGRAVING_SRC = "/brand/v2/footer-works-2400.webp";
+const ENGRAVING_SET = `/brand/v2/footer-works-1200.webp 1200w, ${ENGRAVING_SRC} 2400w`;
 
 export function FooterSkyline() {
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -53,11 +53,11 @@ export function FooterSkyline() {
           srcSet={ENGRAVING_SET}
           sizes="(max-width: 640px) 160vw, 100vw"
           alt=""
-          width={3200}
-          height={960}
+          width={2400}
+          height={545}
           loading="lazy"
           decoding="async"
-          className="block h-[48vw] w-full select-none object-cover object-[52%_100%] sm:h-auto"
+          className="block h-[42vw] w-full select-none object-cover object-[58%_100%] sm:h-auto"
         />
       </div>
     </div>

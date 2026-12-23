@@ -130,21 +130,3 @@ export function drawSolid(
   line([A, B, b1, c1, d1, D], true);
   ctx.restore();
 }
-
-/** Outline of a level rectangle, used for bands and limits. */
-export function drawLevel(ctx: CanvasRenderingContext2D, v: AnatomyView, s: Omit<Solid, "h">, { alpha = 1, fill = 0.08 }: { alpha?: number; fill?: number } = {}) {
-  if (alpha <= 0.004) return;
-  const z = s.z ?? 0;
-  const pts = [[s.x, s.y], [s.x + s.w, s.y], [s.x + s.w, s.y + s.d], [s.x, s.y + s.d]].map(([x, y]) => project([x, y, z], v));
-  ctx.save();
-  ctx.globalAlpha *= alpha;
-  ctx.beginPath();
-  pts.forEach((q, i) => (i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y)));
-  ctx.closePath();
-  ctx.fillStyle = `rgba(247,84,64,${fill})`;
-  ctx.fill();
-  ctx.strokeStyle = "#F75440";
-  ctx.lineWidth = 1.25;
-  ctx.stroke();
-  ctx.restore();
-}

@@ -3,70 +3,59 @@
 import { useRef } from "react";
 
 import { usePlantCanvas } from "@/components/v2/plant/usePlantCanvas";
-import { useScenePictures } from "@/components/v2/plant/useScenePictures";
 import { RevealHeading } from "@/components/v2/shared/RevealHeading";
 import { v2HomeContent } from "@/lib/content";
 import { clamp, lerp, smootherstep } from "@/lib/motion/scroll-curve";
 import { useTrack } from "@/lib/motion/useTrack";
-import { project } from "@/lib/plant/anatomy";
-import { drawLayer, drawLevel, drawSolid, fitView } from "@/lib/plant/scene";
-import { drawTag } from "@/lib/plant/tag";
 
 const { verification } = v2HomeContent;
 
-/** Four limits the plant sets, as walls across a bench. `open` is the gap in each wall. */
+/** Four limits the plant sets. Each opening sits at `at` across the flow and is `gap` wide. */
 const GATES = [
-  { label: "Temperature", x: -330, open: [-66, 52] },
-  { label: "Cycle time", x: -170, open: [-34, 70] },
-  { label: "Part spec", x: -10, open: [-62, 10] },
-  { label: "Equipment load", x: 150, open: [-20, 16] },
+  { label: "Temperature", x: 0.22, at: 0.46, gap: 0.5 },
+  { label: "Cycle time", x: 0.42, at: 0.6, gap: 0.32 },
+  { label: "Part spec", x: 0.62, at: 0.42, gap: 0.19 },
+  { label: "Equipment load", x: 0.82, at: 0.54, gap: 0.09 },
 ] as const;
-const HALF = 118;
-const COLUMNS = 6;
-/** How many of each column's five changes get through each limit. */
-const THROUGH = [[3, 3, 3, 3, 3, 3], [2, 1, 2, 1, 2, 1], [1, 1, 0, 1, 0, 1], [0, 0, 0, 1, 0, 0]] as const;
-const LEFT = THROUGH.map((row) => row.reduce<number>((a, b) => a + b, 0));
-const FINAL = { x: 304, y: 0 };
-const PEG = 10;
 
-/** Thirty proposed changes: where each starts, where it crosses each wall, and the wall that stops it. */
-type Peg = { x: number; ys: number[]; stop: number };
-const PEGS: Peg[] = (() => {
-  const pegs = Array.from({ length: 30 }, (_, i) => {
-    const column = Math.floor(i / 5);
-    const order = [2, 1, 3, 0, 4].indexOf(i % 5);
-    const stop = THROUGH.findIndex((row) => order >= row[column]);
-    return { x: -520 + column * 22, ys: [(i % 5) * 44 - 88], stop: stop < 0 ? GATES.length : stop, column };
-  });
+/** Width kept clear on the right for the signed slip. */
+const SLIP = 340;
+const TOTAL = 30;
+const CHOSEN = 14;
+
+/** Proposal i: where it crosses each gate, and the gate that stops it (4 = passes them all). */
+const PROPOSALS = Array.from({ length: TOTAL }, (_, i) => {
+  const lane = (i / (TOTAL - 1)) * 2 - 1;
+  const chosen = i === CHOSEN;
+  const cross: number[] = [];
+  let stop: number = GATES.length;
   GATES.forEach((g, n) => {
-    const [a, b] = g.open;
-    // Those that pass share the gap within their column.
-    for (let c = 0; c < COLUMNS; c += 1) {
-      const pass = pegs.filter((q) => q.column === c && q.stop > n).sort((p, q) => p.ys[n] - q.ys[n]);
-      pass.forEach((q, i) => q.ys.push(lerp(a + 11, b - 11, pass.length === 1 ? 0.5 : i / (pass.length - 1))));
-    }
-    // Those that do not are spread along the wall on either side of it.
-    const held = pegs.filter((q) => q.stop === n).sort((p, q) => p.ys[n] - q.ys[n]);
-    const [left, right] = [a + HALF - 22, HALF - b - 22];
-    held.forEach((q, i) => {
-      const along = ((i + 0.5) / held.length) * (left + right);
-      q.ys.push(along < left ? -HALF + 11 + along : b + 11 + (along - left));
-    });
+    if (stop < n) return;
+    const spread = chosen ? 0 : lane * [0.44, 0.34, 0.26, 0.2][n];
+    const wobble = chosen ? 0 : Math.sin(i * 2.7 + n * 1.9) * 0.05;
+    const y = clamp(g.at + spread + wobble, 0.03, 0.97);
+    cross.push(y);
+    if (!chosen && Math.abs(y - g.at) > g.gap / 2 - 0.012) stop = n;
   });
-  return pegs;
-})();
+  // Nothing but the chosen change makes it through the last limit.
+  if (!chosen && stop === GATES.length) stop = GATES.length - 1;
+  return { start: 0.5 + lane * 0.46, cross, stop, chosen };
+});
 
-const FRAME = [[-545, -140, 40], [-545, 140, -48], [474, 140, -48], [474, -140, 10], [374, 0, 190]] as const;
-const FINISH_FOR = { stamp: "ink" } as const;
+/** How many proposals are still alive after each limit. */
+const LEFT = GATES.map((_, n) => PROPOSALS.filter((q) => q.stop > n).length);
 
 export function V2VerificationBand() {
   const trackRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
-
-  useScenePictures(trackRef, "gates", "dark", FINISH_FOR);
+  const slipRef = useRef<HTMLDivElement>(null);
 
   const progress = useTrack(trackRef, (p) => {
+    if (slipRef.current) {
+      slipRef.current.style.setProperty("--in", smootherstep((p - 0.78) / 0.08).toFixed(3));
+      slipRef.current.style.setProperty("--sign", smootherstep((p - 0.87) / 0.1).toFixed(3));
+    }
     if (!endRef.current) return;
     const v = smootherstep((p - 0.82) / 0.12);
     endRef.current.style.opacity = v.toFixed(3);
@@ -74,58 +63,89 @@ export function V2VerificationBand() {
   });
 
   usePlantCanvas(canvasRef, (ctx, w, h) => {
-    const p = progress.current;
     const wide = w >= 640;
-    const gone = smootherstep(p / 0.8) * 760;
-    let v = fitView(FRAME, w * (wide ? 1 : 2.1), h * (wide ? 1 : 0.92), w / 2, h / 2);
-    if (!wide) {
-      // On phones the camera walks along the bench with the changes that are left.
-      const here = project([clamp(gone - 420, -400, 340), 0, 20], v);
-      v = { ...v, cx: v.cx + w * 0.5 - here.x, cy: v.cy + h * 0.52 - here.y };
-    }
-    drawLayer(ctx, "gates", "bench", v, { finish: "dark" });
+    // On phones the proposals fall from top to bottom instead of running across.
+    const S = wide ? h - 58 : w;
+    // The change that passes runs on to the slip your team signs.
+    const L = wide ? w - SLIP : h;
+    const endY = 0.5;
+    const at = (x: number, y: number): [number, number] => (wide ? [x * L, y * S] : [y * S, x * L]);
+    const head = smootherstep(progress.current / 0.84) * 1.02;
 
-    // The stamp comes down on the change that is left, then lifts to show the mark.
-    const press = smootherstep((p - 0.8) / 0.08);
-    const lift = smootherstep((p - 0.9) / 0.08);
-    drawLevel(ctx, v, { x: 352, y: -14, w: 60, d: 60, z: 6 }, { alpha: lift, fill: 0.9 });
-
-    const pegs = PEGS.map((q) => {
-      const to = q.stop === GATES.length ? FINAL.x : GATES[q.stop].x - 9 - PEG - 2;
-      const x = Math.min(to, q.x + gone);
-      const xs = [q.x, ...q.ys.slice(1).map((_, n) => (n === q.stop ? to : GATES[n].x))];
-      const ys = [...q.ys];
-      if (q.stop === GATES.length) {
-        xs.push(FINAL.x);
-        ys.push(FINAL.y);
+    PROPOSALS.forEach((q) => {
+      const xs = [0, ...GATES.slice(0, q.cross.length).map((g) => g.x)];
+      const ys = [q.start, ...q.cross];
+      if (q.chosen) {
+        xs.push(1);
+        ys.push(endY);
       }
-      let n = 0;
-      while (n < xs.length - 2 && x > xs[n + 1]) n += 1;
-      const y = lerp(ys[n], ys[n + 1], smootherstep((x - xs[n]) / (xs[n + 1] - xs[n])));
-      return { x, y, held: q.stop < GATES.length && x >= to - 0.01, chosen: q.stop === GATES.length };
-    }).sort((a, b) => a.x + a.y - b.x - b.y);
-    const last = smootherstep((gone - 590) / 60);
-    const peg = (q: (typeof pegs)[number]) =>
-      drawSolid(ctx, v, { x: q.x, y: q.y - PEG / 2, w: PEG, d: PEG, h: 30 }, { tone: q.held ? "steel" : "ink", heat: q.chosen ? last : 0 });
-
-    let from = -Infinity;
-    GATES.forEach((g, n) => {
-      const [near, past] = [g.x - 9 - PEG, g.x + 9];
-      pegs.filter((q) => q.x >= from && q.x < near).forEach(peg);
-      drawLayer(ctx, "gates", `back-${n}`, v, { at: [g.x, 0, 0], finish: "dark" });
-      pegs.filter((q) => q.x >= near && q.x < past).forEach(peg);
-      drawLayer(ctx, "gates", `front-${n}`, v, { at: [g.x, 0, 0], finish: "dark" });
-      from = past;
+      const last = q.chosen ? 1 : GATES[q.stop].x;
+      const to = Math.min(head, last);
+      if (to <= 0) return;
+      ctx.beginPath();
+      for (let n = 0; n <= 90; n += 1) {
+        const x = (n / 90) * to;
+        let k = 0;
+        while (k < xs.length - 2 && x > xs[k + 1]) k += 1;
+        const y = lerp(ys[k], ys[k + 1], smootherstep((x - xs[k]) / (xs[k + 1] - xs[k])));
+        const [px, py] = at(x, y);
+        if (n) ctx.lineTo(px, py);
+        else ctx.moveTo(px, py);
+      }
+      const stopped = !q.chosen && head >= last;
+      const lead = q.chosen ? smootherstep((head - 0.8) / 0.12) : 0;
+      ctx.strokeStyle = q.chosen && lead > 0 ? `rgba(247,84,64,${lerp(0.7, 1, lead)})` : `rgba(255,255,255,${stopped ? 0.2 : 0.62})`;
+      ctx.lineWidth = lerp(1.1, 2.6, lead);
+      ctx.stroke();
+      if (stopped) {
+        const [px, py] = at(last, q.cross[q.stop]);
+        ctx.strokeStyle = "rgba(255,255,255,0.62)";
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(px - 4, py - 4);
+        ctx.lineTo(px + 4, py + 4);
+        ctx.moveTo(px + 4, py - 4);
+        ctx.lineTo(px - 4, py + 4);
+        ctx.stroke();
+      }
     });
-    pegs.filter((q) => q.x >= from).forEach(peg);
-    drawLayer(ctx, "gates", "stamp", v, { at: [382, 16, 6 + (1 - press) * 74 + lift * 58] });
 
-    const font = getComputedStyle(canvasRef.current!).fontFamily;
+    const arrived = smootherstep((head - 0.97) / 0.05);
+    ctx.font = `500 ${wide ? 15 : 13}px ${getComputedStyle(canvasRef.current!).fontFamily}`;
     GATES.forEach((g, n) => {
-      const crossed = smootherstep((gone - (g.x + 470)) / 90);
+      const reached = smootherstep((head - g.x + 0.16) / 0.16);
+      ctx.strokeStyle = `rgba(255,255,255,${lerp(0.25, 0.9, reached)})`;
+      ctx.lineWidth = 2;
+      for (const [a, b] of [[0, g.at - g.gap / 2], [g.at + g.gap / 2, 1]] as const) {
+        const [x0, y0] = at(g.x, a);
+        const [x1, y1] = at(g.x, b);
+        ctx.beginPath();
+        ctx.moveTo(x0, y0);
+        ctx.lineTo(x1, y1);
+        ctx.stroke();
+      }
+      ctx.fillStyle = `rgba(255,255,255,${lerp(0.45, 0.95, reached)})`;
+      ctx.textAlign = wide ? "center" : "left";
       const count = LEFT[n] === 1 ? "1 passes" : `${LEFT[n]} pass`;
-      drawTag(ctx, project([g.x, -HALF + 8, 27], v), crossed > 0.5 ? `${g.label}: ${count}` : g.label, { font, size: wide ? 15 : 12, stem: wide ? 34 : 22, show: 1, tone: "white" });
+      if (wide) {
+        ctx.fillText(g.label, g.x * L, h - 28);
+        ctx.fillStyle = `rgba(255,255,255,${(0.68 * smootherstep((head - g.x) / 0.05)).toFixed(3)})`;
+        ctx.fillText(count, g.x * L, h - 6);
+      } else {
+        ctx.fillText(g.label, 0, g.x * L - 9);
+        ctx.textAlign = "right";
+        ctx.fillStyle = `rgba(255,255,255,${(0.68 * smootherstep((head - g.x) / 0.05)).toFixed(3)})`;
+        ctx.fillText(count, w, g.x * L - 9);
+      }
     });
+
+    if (arrived > 0) {
+      const [px, py] = at(1, endY);
+      ctx.fillStyle = "#F75440";
+      ctx.beginPath();
+      ctx.arc(px, py - (wide ? 0 : 9), (wide ? 6 : 9) * arrived, 0, Math.PI * 2);
+      ctx.fill();
+    }
   });
 
   return (
@@ -140,8 +160,29 @@ export function V2VerificationBand() {
               ref={canvasRef}
               className="absolute inset-0 h-full w-full font-display"
               role="img"
-              aria-label="Example. Thirty proposed changes meet four plant limits. One gets through them all, and your team stamps it approved."
+              aria-label="Example. Thirty proposed changes meet four plant limits, and the one that passes them all is signed off by the shift lead."
             />
+            <div
+              ref={slipRef}
+              className="absolute right-0 top-[calc(50%-29px)] hidden w-[316px] -translate-y-1/2 rounded-[14px] bg-white p-6 text-on-surface opacity-[calc(0.16+var(--in,1)*0.84)] sm:block"
+            >
+              <p className="text-[0.95rem] text-on-surface-variant">Furnace 2, next batch</p>
+              <p className="mt-2 font-display text-[1.45rem] font-medium leading-[1.16] tracking-[-0.025em]">Shorten the soak by six minutes.</p>
+              <div className="mt-20 border-t border-on-surface/25 pt-3">
+                <svg viewBox="0 0 220 48" className="-mt-14 h-12 w-[13.5rem]" fill="none" aria-hidden>
+                  <path
+                    d="M6 34C16 10 24 6 24 18S12 44 20 40 38 14 44 16s-8 22 0 20 12-16 18-16-6 16 0 16 12-22 20-28 6 10-2 22 6 10 14 0 10-12 14-8-8 14 0 14 14-14 20-14-4 14 4 13 20-18 60-17"
+                    pathLength={1}
+                    stroke="#F75440"
+                    strokeWidth={2.6}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    style={{ strokeDasharray: 1, strokeDashoffset: "calc(1 - var(--sign, 1))" }}
+                  />
+                </svg>
+                <p className="mt-2 text-[0.95rem] text-on-surface-variant">Approved by the shift lead</p>
+              </div>
+            </div>
           </div>
           <div ref={endRef} style={{ opacity: 0 }} className="key-numbers mt-7 flex flex-col gap-1 md:flex-row md:items-baseline md:justify-between md:gap-10">
             <p className="font-display text-[1.35rem] font-medium tracking-[-0.022em] md:text-[1.8rem]">Your team approves what is left.</p>

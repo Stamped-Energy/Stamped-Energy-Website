@@ -4,10 +4,8 @@ import { useRef } from "react";
 
 import { RevealHeading } from "@/components/v2/shared/RevealHeading";
 import { usePlantCanvas } from "@/components/v2/plant/usePlantCanvas";
-import { useScenePictures } from "@/components/v2/plant/useScenePictures";
 import { clamp, lerp, sampleWindow, smootherstep } from "@/lib/motion/scroll-curve";
 import { useTrack } from "@/lib/motion/useTrack";
-import { drawLayer, drawSolid, fitView } from "@/lib/plant/scene";
 
 /**
  * Three plant-wide decisions played out on a planning board: a week across, one lane for each stage.
@@ -46,18 +44,15 @@ const DECISIONS = [
   },
 ] as const;
 
-/** The board's own measures, in floor units. Lanes run Heat, Press, Treat, Check; the second line has four more behind. */
-const DAY = 96;
-const MONDAY = -300;
-const LANE = 52;
-const TOP = -112;
-const laneY = (lane: number) => (lane >= 0 ? TOP + lane * LANE : TOP - 26 + lane * LANE);
+const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const LANES = ["Heat", "Press", "Treat", "Check"];
+const ORDERS: Record<string, string> = { A: "3304", B: "3305", C: "3306", N: "3307" };
 
 type Slot = readonly [lane: number, start: number, days: number];
 type Job = { id: string; hot?: boolean; before: readonly Slot[]; after: readonly Slot[] };
 type Play = { jobs: readonly Job[]; ends: readonly [number, number]; stop?: readonly [lane: number, start: number, days: number] };
 
-/** Each job is four blocks, one for each stage. `before` is the plan as it stands, `after` the better one. */
+/** Each order is four bars, one for each stage. Lanes below 0 are the second line. `before` is the plan as it stands, `after` the better one. */
 const PLAYS: readonly Play[] = [
   {
     ends: [5.98, 5.02],
@@ -87,8 +82,6 @@ const PLAYS: readonly Play[] = [
     ],
   },
 ];
-const BOARD = [[-384, -120, 20], [-384, 130, -34], [318, 130, -34], [318, -120, 0], [180, -130, 70]] as const;
-const BOTH = [[-384, -354, 20], [-384, 130, -34], [318, 130, -34], [318, -354, 0]] as const;
 /** Reduced motion: one finished picture per question. */
 const STILLS = [0.28, 0.61, 1] as const;
 const step = (p: number, from: number, to: number) => smootherstep((p - from) / (to - from));
@@ -98,8 +91,6 @@ export function V2PlanScene() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const questionRefs = useRef<(HTMLLIElement | null)[]>([]);
   const tableRefs = useRef<(HTMLDivElement | null)[]>([]);
-
-  useScenePictures(trackRef, "board");
 
   const progress = useTrack(trackRef, (p) => {
     DECISIONS.forEach((_, i) => {
@@ -120,47 +111,115 @@ export function V2PlanScene() {
     const p = clamp(progress.current, 0, 0.9999) * 3;
     const n = Math.floor(p);
     const f = p - n;
-    const second = step(p, 0.98, 1.24) * (1 - step(p, 1.94, 2.06));
-    const one = fitView(BOARD, w * 0.98, h * 0.94, w * 0.5, h * 0.5);
-    const two = fitView(BOTH, w * 0.98, h * 0.96, w * 0.5, h * 0.5);
-    const v = { scale: lerp(one.scale, two.scale, second), cx: lerp(one.cx, two.cx, second), cy: lerp(one.cy, two.cy, second), focus: [0, 0, 0] as const };
+    const wide = w >= 560;
+    const font = getComputedStyle(canvasRef.current!).fontFamily;
     const play = PLAYS[n];
+    const seen = (n === 0 ? 1 : step(f, 0.01, 0.09)) * (n < 2 ? 1 - step(f, 0.94, 1) : 1);
 
-    // The new line slides in from behind and docks with the first.
-    if (second > 0) drawLayer(ctx, "board", "second", v, { at: [0, -(1 - second) * 120, 0], alpha: second });
-    drawLayer(ctx, "board", "base", v);
+    // The second line opens up above the first and takes half the height.
+    const second = step(p, 1.06, 1.3) * (1 - step(p, 1.92, 2.03));
+    const left = wide ? 74 : 46;
+    const head = wide ? 34 : 26;
+    const day = (w - left - 1) / DAYS.length;
+    const body = h - head - 6;
+    const gap = 26 * second;
+    const lane = lerp(body / 4, (body - gap) / 8, second);
+    const laneY = (i: number) => head + (i >= 0 ? (lane * 4 + gap) * second + i * lane : (i + 4) * lane);
 
-    const change = n < 2 ? 1 - step(f, 0.93, 1) : 1;
-    const arrive = n === 0 ? 1 : step(f, 0.02, 0.12);
-    const seen = arrive * change;
-    const blocks = play.jobs.flatMap((job, j) =>
-      job.before.map((from, k) => {
-        const to = job.after[k];
-        const go = step(f, 0.24 + k * 0.07 + j * 0.02, 0.5 + k * 0.07 + j * 0.02);
-        const lifts = from[0] !== to[0] || Math.abs(from[1] - to[1]) > 0.05;
-        const hop = lifts ? Math.sin(go * Math.PI) * 46 : 0;
-        return {
-          x: MONDAY + lerp(from[1], to[1], go) * DAY,
-          y: lerp(laneY(from[0]), laneY(to[0]), go) + 12,
-          z: 1.2 + hop + (1 - seen) * 26,
-          w: lerp(from[2], to[2], go) * DAY - 3,
-          d: LANE - 25,
-          h: 17,
-          hot: job.hot ? 1 : 0,
-        };
-      }),
-    );
-    const end = MONDAY + lerp(play.ends[0], play.ends[1], step(f, 0.4, 0.74)) * DAY;
-    const sorted = blocks.sort((a, b) => a.z - b.z || a.y - b.y || a.x - b.x).sort((a, b) => (Math.abs(a.y - b.y) > 20 ? a.y - b.y : a.x - b.x));
-    if (play.stop) {
-      const [lane, start, days] = play.stop;
-      drawSolid(ctx, v, { x: MONDAY + start * DAY, y: laneY(lane) + 10, z: 1.2, w: days * DAY - 4, d: LANE - 21, h: 30 * step(f, 0.04, 0.16) + 0.5 }, { tone: "black", alpha: step(f, 0.04, 0.1) });
+    ctx.textBaseline = "middle";
+    const type = (size: number, weight = 500) => {
+      ctx.font = `${weight} ${size}px ${font}`;
+    };
+    const rule = (x0: number, y0: number, x1: number, y1: number, colour: string, width = 1) => {
+      ctx.strokeStyle = colour;
+      ctx.lineWidth = width;
+      ctx.beginPath();
+      ctx.moveTo(x0, y0);
+      ctx.lineTo(x1, y1);
+      ctx.stroke();
+    };
+
+    // The week, and a lane for each stage.
+    DAYS.forEach((d, i) => {
+      const x = left + i * day;
+      rule(x, head - 8, x, h - 6, "rgba(11,14,17,0.12)");
+      type(wide ? 14 : 12);
+      ctx.fillStyle = "#475569";
+      ctx.textAlign = "left";
+      ctx.fillText(d, x + 6, head / 2 - 3);
+    });
+    for (let i = second > 0.02 ? -4 : 0; i < 4; i += 1) {
+      const y = laneY(i);
+      ctx.globalAlpha = i < 0 ? second : 1;
+      rule(0, y, w, y, "rgba(11,14,17,0.12)");
+      if (i === 3 || i === -1) rule(0, y + lane, w, y + lane, "rgba(11,14,17,0.12)");
+      type(wide ? 15 : 12);
+      ctx.fillStyle = "#0B0E11";
+      ctx.fillText(`${LANES[(i + 4) % 4]}${i < 0 ? " 2" : ""}`, 0, y + lane / 2);
     }
-    const paint = (front: boolean) =>
-      sorted.filter((b) => b.x + b.w / 2 > end === front).forEach((b) => drawSolid(ctx, v, b, { tone: "steel", heat: b.hot, alpha: seen }));
-    paint(false);
-    drawLayer(ctx, "board", "marker", v, { at: [end, 0, 0], alpha: seen });
-    paint(true);
+    ctx.globalAlpha = 1;
+
+    if (play.stop) {
+      // The furnace is down: a hatched stretch nothing can be placed in.
+      const [row, start, days] = play.stop;
+      const [x, y, bw] = [left + start * day, laneY(row) + 1, days * day * step(f, 0.05, 0.2)];
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(x, y, bw, lane - 2);
+      ctx.clip();
+      ctx.fillStyle = "#0B0E11";
+      ctx.fillRect(x, y, bw, lane);
+      for (let q = -lane; q < days * day + lane; q += 9) rule(x + q, y + lane, x + q + lane, y, "rgba(255,255,255,0.17)", 1.5);
+      type(wide ? 15 : 11);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillText(wide ? "Furnace down" : "Down", x + 10, y + lane / 2);
+      ctx.restore();
+    }
+
+    // Where the order everyone is waiting for would finish.
+    const end = left + lerp(play.ends[0], play.ends[1], step(f, 0.4, 0.74)) * day;
+    ctx.globalAlpha = seen;
+    rule(end, head - 8, end, h - 6, "#F75440", 2);
+
+    const bars = play.jobs
+      .flatMap((job, j) =>
+        job.before.map((from, k) => {
+          const to = job.after[k];
+          const go = step(f, 0.24 + k * 0.07 + j * 0.02, 0.5 + k * 0.07 + j * 0.02);
+          const moves = from[0] !== to[0] || Math.abs(from[1] - to[1]) > 0.05;
+          return {
+            id: job.id,
+            hot: Boolean(job.hot),
+            x: left + lerp(from[1], to[1], go) * day,
+            y: lerp(laneY(from[0]), laneY(to[0]), go),
+            w: lerp(from[2], to[2], go) * day - 3,
+            up: moves ? Math.sin(go * Math.PI) : 0,
+          };
+        }),
+      )
+      .sort((a, b) => a.up - b.up || Number(a.hot) - Number(b.hot));
+    for (const b of bars) {
+      const pad = lerp(lane * 0.17, lane * 0.13, b.up);
+      const tall = lane - pad * 2;
+      ctx.save();
+      ctx.globalAlpha = seen;
+      // A bar on the move lifts off the board.
+      ctx.shadowColor = `rgba(11,14,17,${0.3 * b.up})`;
+      ctx.shadowBlur = 26 * b.up;
+      ctx.shadowOffsetY = 12 * b.up;
+      ctx.fillStyle = b.hot ? "#F75440" : { A: "#334155", B: "#64748B", C: "#94A3B8" }[b.id] ?? "#64748B";
+      ctx.beginPath();
+      ctx.roundRect(b.x + 1.5, b.y + pad - b.up * 5, b.w, tall, Math.min(7, tall / 4));
+      ctx.fill();
+      ctx.restore();
+      type(wide ? 14 : 10);
+      if (ctx.measureText(ORDERS[b.id]).width + 14 < b.w && tall > 16) {
+        ctx.globalAlpha = seen;
+        ctx.fillStyle = b.id === "C" ? "#0B0E11" : "#FFFFFF";
+        ctx.fillText(ORDERS[b.id], b.x + 10, b.y + lane / 2 - b.up * 5 + 1);
+      }
+    }
+    ctx.globalAlpha = 1;
   });
 
   return (
@@ -205,8 +264,8 @@ export function V2PlanScene() {
           </div>
 
           <div className="flex min-h-0 flex-col">
-            <div className="relative min-h-0 flex-1">
-              <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" role="img" aria-label="A planning board for one week, with a lane for heating, pressing, treating and checking. Orange blocks move to a better place in the plan and finish earlier." />
+            <div className="relative mb-6 min-h-0 flex-1 md:mb-8">
+              <canvas ref={canvasRef} className="absolute inset-0 h-full w-full font-display" role="img" aria-label="A planning board for one week, with a lane for heating, pressing, treating and checking. Orange bars move to a better place in the plan and finish earlier." />
             </div>
             <div className="relative h-[13.6rem] shrink-0 md:h-[13rem]">
               {DECISIONS.map((d, i) => (
