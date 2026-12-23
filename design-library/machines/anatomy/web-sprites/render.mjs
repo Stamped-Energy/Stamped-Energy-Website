@@ -1,0 +1,43 @@
+// Renders machine figures as website sprites: one camera, one scale, three finishes.
+//   node design-library/machines/anatomy/web-sprites/render.mjs <outdir> <finishes> <names...>
+//   node design-library/machines/anatomy/web-sprites/render.mjs out ink,dark,hot forging-press cmm
+// Writes <name>-<finish>.webp and meta.json (size, origin and sensor offset, as used in lib/plant/anatomy.ts).
+// The figures' own files are never changed: everything is built from a copy in a temporary folder.
+import {execFileSync} from 'node:child_process';import {cpSync} from 'node:fs';import {dirname} from 'node:path';import {fileURLToPath} from 'node:url';
+import {spawn} from 'node:child_process';import {mkdtempSync,rmSync,writeFileSync,readFileSync,mkdirSync,existsSync} from 'node:fs';import {tmpdir} from 'node:os';import {join} from 'node:path';import {createRequire} from 'node:module';
+const sharp=createRequire(import.meta.url)('sharp');
+const [,,out,vars,...names]=process.argv;const sc=1.3; // sprites are drawn at 1.3x for sharp screens; meta.json is in 1x units
+if(!names.length){console.error('usage: render.mjs <outdir> <ink,dark,hot> <names...>');process.exit(1)}
+const HERE=join(dirname(fileURLToPath(import.meta.url)),'..'),work=mkdtempSync(join(tmpdir(),'sprites-'));
+cpSync(join(HERE,'kit'),join(work,'kit'),{recursive:true});cpSync(join(HERE,'scripts'),join(work,'scripts'),{recursive:true});cpSync(join(HERE,'stamped.mjs'),join(work,'stamped.mjs'));
+for(const n of new Set([...names,'billet-in'])){mkdirSync(join(work,'figures',n),{recursive:true});for(const f of ['build.mjs','shared.mjs'])if(existsSync(join(HERE,n,f)))cpSync(join(HERE,n,f),join(work,'figures',n,f))}
+{const f=join(work,'kit','iso-kit.mjs'),k=readFileSync(f,'utf8'),a=k.indexOf('export function fitProjection'),b=k.indexOf('const escape =',a);
+if(a<0||b<0)throw new Error('kit changed: fitProjection not found');
+writeFileSync(f,k.slice(0,a)+'export function fitProjection() { return { origin: [900, 900], scale: 1.6, azimuth: 45, elevation: 30 }; }\n'+k.slice(b))}
+for(const n of names)execFileSync(process.execPath,[join('figures',n,'build.mjs')],{cwd:work,stdio:'ignore'});
+mkdirSync(out,{recursive:true});
+const port=20000+process.pid%20000,dir=mkdtempSync(join(tmpdir(),'cdp-')),sleep=ms=>new Promise(r=>setTimeout(r,ms));
+spawn(process.env.CHROME??'C:/Program Files/Google/Chrome/Application/chrome.exe',['--headless=new','--remote-debugging-port='+port,'--user-data-dir='+dir,'--no-first-run','about:blank'],{stdio:'ignore'});
+let t;for(let i=0;i<80&&!t;i++){try{t=(await(await fetch(`http://127.0.0.1:${port}/json`)).json()).find(x=>x.type==='page')}catch{}await sleep(250)}
+const ws=new WebSocket(t.webSocketDebuggerUrl);await new Promise(r=>ws.onopen=r);let id=0;const p=new Map();ws.onmessage=m=>{const d=JSON.parse(m.data);if(d.id){p.get(d.id)?.(d.result??d);p.delete(d.id)}};
+const S=(method,params={})=>new Promise(r=>{p.set(++id,r);ws.send(JSON.stringify({id,method,params}))});
+const ev=async e=>{const r=await S('Runtime.evaluate',{expression:e,awaitPromise:true,returnByValue:true});if(r.exceptionDetails)console.log(r.exceptionDetails.exception?.description);return r.result?.value};
+await S('Page.enable');await S('Emulation.setDeviceMetricsOverride',{width:2400,height:1800,deviceScaleFactor:1,mobile:false});await S('Emulation.setDefaultBackgroundColorOverride',{color:{r:0,g:0,b:0,a:0}});
+// cool greys, deeper shading than the documentation figures
+const COOL=`--anatomy-weight:.95px;--anatomy-paper:#fff;--anatomy-face:#FCFCFD;--anatomy-top:#fff;--anatomy-shade-0:#B9C0C8;--anatomy-shade-1:#D0D5DB;--anatomy-shade-2:#E2E6EA;--anatomy-shade-3:#F1F3F5;--anatomy-hi:#14181D;--anatomy-mid:#626B76;--anatomy-lo:#98A1AB;--anatomy-faint:#CBD0D6;--anatomy-dot:#14181D;--anatomy-lit-top:#fff;--anatomy-lit-shade:#FFE3DE;--anatomy-lit:#F75440;--anatomy-halo-opacity:0;`;
+const HOT=`--anatomy-weight:.9px;--anatomy-paper:#fff;--anatomy-face:#FFF6F4;--anatomy-top:#FFFAF9;--anatomy-lit-top:#FFFAF9;--anatomy-lit-shade:#FFD0C8;--anatomy-shade-0:#F9A396;--anatomy-shade-1:#FCBFB5;--anatomy-shade-2:#FDD6CF;--anatomy-shade-3:#FFEAE6;--anatomy-hi:#B9301E;--anatomy-mid:#E2452F;--anatomy-lo:#F47D6D;--anatomy-faint:#FAC0B7;--anatomy-dot:#B9301E;--anatomy-lit:#F75440;--anatomy-halo-opacity:0;`;
+const DARK=`--anatomy-weight:.9px;--anatomy-paper:#1A2129;--anatomy-face:#2A343F;--anatomy-top:#35414E;--anatomy-shade-0:#12181E;--anatomy-shade-1:#19212A;--anatomy-shade-2:#202A34;--anatomy-shade-3:#27323D;--anatomy-hi:#F4F6F8;--anatomy-mid:#A9B4BF;--anatomy-lo:#6C7987;--anatomy-faint:#43505D;--anatomy-dot:#F4F6F8;--anatomy-lit-top:#7A2F24;--anatomy-lit-shade:#4E211A;--anatomy-lit:#F75440;--anatomy-halo-opacity:0;`;
+const V={ink:COOL,hot:HOT,dark:DARK};const meta=existsSync(join(out,'meta.json'))?JSON.parse(readFileSync(join(out,'meta.json'))):{};
+for(const n of names)for(const v of vars.split(',')){
+ let svg=readFileSync(join(work,'figures',n,`${n}-light.svg`),'utf8').replace(/viewBox="[^"]*"/,'viewBox="0 0 2400 1800" width="2400" height="1800"').replace('class="iso-svg iso stamped','style="'+V[v]+'max-width:none;overflow:visible;animation:none" class="iso-svg iso stamped');
+ await ev(`document.documentElement.innerHTML='<body style="margin:0;background:transparent"></body>';document.body.innerHTML=${JSON.stringify(svg)};document.querySelectorAll('.iso-halo,[class*=halo]').forEach(e=>e.remove());1`);
+ const b=await ev(`(()=>{const s=document.querySelector('svg');s.setAttribute('data-theme','light');let a=[1e9,1e9,-1e9,-1e9];for(const e of s.querySelectorAll('path,circle,ellipse,line,rect')){const r=e.getBoundingClientRect();if(!r.width&&!r.height)continue;a=[Math.min(a[0],r.left),Math.min(a[1],r.top),Math.max(a[2],r.right),Math.max(a[3],r.bottom)]}return a})()`);
+ const x=Math.floor(b[0])-3,y=Math.floor(b[1])-3,w=Math.ceil(b[2]-x)+4,h=Math.ceil(b[3]-y)+4;
+ const sensorBox=await ev(`(()=>{let a=[1e9,1e9,-1e9,-1e9];for(const e of document.querySelectorAll('[data-section="sensor"] path,[data-section="sensor"] circle')){const r=e.getBoundingClientRect();if(!r.width)continue;a=[Math.min(a[0],r.left),Math.min(a[1],r.top),Math.max(a[2],r.right),Math.max(a[3],r.bottom)]}return [Math.round((a[0]+a[2])/2),Math.round(a[1]+6)]})()`);
+ const r=await S('Page.captureScreenshot',{format:'png',clip:{x,y,width:w,height:h,scale:+sc},captureBeyondViewport:true,optimizeForSpeed:true});
+ const f=join(out,`${n}-${v}.webp`);await sharp(Buffer.from(r.data,'base64')).webp({quality:84,alphaQuality:90,effort:4}).toFile(f);
+ meta[n]={ox:900-x,oy:900-y,w,h,sx:sensorBox[0]-900,sy:sensorBox[1]-900};
+ console.log(n,v,w,h,JSON.stringify(b.map(Math.round)));
+}
+writeFileSync(join(out,'meta.json'),JSON.stringify(meta,null,1));await S('Browser.close');await sleep(200);for(const d of [dir,work])try{rmSync(d,{recursive:true,force:true})}catch{}
+process.exit(0)
