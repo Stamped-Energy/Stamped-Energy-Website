@@ -199,12 +199,12 @@ export function V2RecordsScatter() {
     if (p < 0.5) return;
     const wide = window.innerWidth >= 768;
     const grown = step(p, 0.6, 1);
-    const boxW = wide ? w * 0.7 : w * 1.12;
+    const boxW = wide ? w * 0.67 : w * 1.12;
     const boxH = wide ? h * 1.04 : h * 0.6;
     const view: AnatomyView = {
       scale: fitScale(FORGE, boxW, boxH) * lerp(1.16, 1, grown),
       cx: wide ? w * 0.66 : w * 0.5,
-      cy: wide ? h * 0.6 : h * 0.76,
+      cy: wide ? h * 0.55 : h * 0.76,
       focus: centreOf(FORGE),
     };
     drawAnatomyPlant(ctx, FORGE, view, {

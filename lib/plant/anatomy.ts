@@ -1,5 +1,5 @@
 /**
- * Draws a plant from the anatomy machine figures in `design-library/machines/anatomy`.
+ * Draws a plant from the anatomy machine figures in `design library, machines/anatomy`.
  * Every sprite was rendered from its build script with one camera (45 degrees, 30 degrees up) and one
  * scale, so machines can stand on the same floor. Sizes below are in sprite pixels at that scale.
  */

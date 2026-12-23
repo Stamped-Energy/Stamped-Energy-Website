@@ -175,7 +175,7 @@ export function V2TwinScene() {
 
           <div className="flex min-h-0 flex-col">
             <div className="relative min-h-0 flex-1">
-              <canvas ref={canvasRef} className="absolute -left-6 -top-6 h-[calc(100%+1.5rem)] w-[calc(100%+3rem)] [mask-composite:intersect] [mask-image:linear-gradient(to_right,transparent,#000_9%,#000_94%,transparent),linear-gradient(to_top,transparent,#000_9%)] lg:-top-16 lg:h-[calc(100%+4rem)]" role="img" aria-label="A detailed model of a forge line, used to try decisions" />
+              <canvas ref={canvasRef} className="absolute -left-6 -top-6 h-[calc(100%+1.5rem)] w-[calc(100%+3rem)] [mask-composite:intersect] [mask-image:linear-gradient(to_right,transparent,#000_9%,#000_94%,transparent),linear-gradient(to_top,transparent,#000_9%,#000_84%,transparent)] lg:-top-16 lg:h-[calc(100%+4rem)]" role="img" aria-label="A detailed model of a forge line, used to try decisions" />
             </div>
             <div className="relative h-[13.6rem] shrink-0 md:h-[13rem]">
               {DECISIONS.map((d, i) => (

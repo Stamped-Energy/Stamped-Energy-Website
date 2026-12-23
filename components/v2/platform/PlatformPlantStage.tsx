@@ -133,7 +133,7 @@ export function PlatformPlantStage() {
     const view: AnatomyView = {
       scale: base * mix(reach(from.zoom), reach(to.zoom)) * (1 - lift),
       cx: wide ? lerp(w * 0.6, w * 0.68, away) : w * 0.5,
-      cy: wide ? lerp(h * 0.75, h * 0.55, away) : lerp(h * 0.72, h * 0.4, away),
+      cy: wide ? lerp(h * 0.75, h * 0.55, away) : lerp(h * 0.62, h * 0.4, away),
       focus: [mix(from.focus[0], to.focus[0]) + Math.sin(seconds * 0.22) * 6, mix(from.focus[1], to.focus[1]), mix(from.focus[2], to.focus[2])],
     };
     const lit = (id: MachineId) => (from.hot.includes(id) ? 1 - k : 0) + (to.hot.includes(id) ? k : 0);

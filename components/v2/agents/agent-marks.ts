@@ -133,7 +133,8 @@ export function drawAgentMarks(
     const k = smootherstep(clamp(mix * 1.6 - (i / COUNT) * 0.6));
     const a = SHAPES[from](i, mix > 0 && from !== Math.round(stage) ? 1 : local, seconds);
     const b = k > 0 ? SHAPES[to](i, Math.round(stage) === to ? local : 0, seconds) : a;
-    const hot = lerp(a.hot, b.hot, k);
+    // A mark is ink or orange. It passes the muddy middle quickly.
+    const hot = smootherstep((lerp(a.hot, b.hot, k) - 0.4) / 0.2);
     const mw = lerp(a.w, b.w, k);
     const mh = lerp(a.h, b.h, k);
     ctx.fillStyle = `rgb(${Math.round(lerp(11, 247, hot))},${Math.round(lerp(14, 84, hot))},${Math.round(lerp(17, 64, hot))})`;

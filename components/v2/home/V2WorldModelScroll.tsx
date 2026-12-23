@@ -37,6 +37,8 @@ const STAGES = [
 
 /** Height of the model above the plant, in floor units. */
 const LIFT = 980;
+/** On a phone the copy rises less, so both layers fit between the heading and the text. */
+const LIFT_SMALL = 640;
 const FINISHES: readonly Finish[] = ["dark", "ink", "hot"];
 /** Reduced motion: one finished picture per stage. */
 const STILLS = [0.16, 0.42, 0.7, 0.97] as const;
@@ -64,6 +66,12 @@ const CAMS: readonly Cam[] = [
   { focus: [C[0], C[1], LIFT / 2], zoom: 0.8 },
   { focus: [1060, 260, LIFT + 60], zoom: 1.1 },
   { focus: [900, 200, LIFT / 2 + 20], zoom: 0.84 },
+];
+const CAMS_SMALL: readonly Cam[] = [
+  { focus: [1000, 210, 60], zoom: 1.15 },
+  { focus: [C[0], C[1], LIFT_SMALL / 2], zoom: 0.8 },
+  { focus: [1000, 240, LIFT_SMALL - 60], zoom: 0.95 },
+  { focus: [900, 200, LIFT_SMALL / 2], zoom: 0.8 },
 ];
 
 export function V2WorldModelScroll() {
@@ -93,19 +101,21 @@ export function V2WorldModelScroll() {
     const x = clamp(p, 0, 0.9999) * CAMS.length;
     const i = Math.floor(x);
     const move = i < CAMS.length - 1 ? smootherstep((x - i - 0.7) / 0.3) : 0;
-    const a = CAMS[i];
-    const b = CAMS[Math.min(i + 1, CAMS.length - 1)];
+    const cams = wide ? CAMS : CAMS_SMALL;
+    const a = cams[i];
+    const b = cams[Math.min(i + 1, CAMS.length - 1)];
     const drift = Math.sin(seconds * 0.25) * 14;
     const fit = wide ? fitScale(FORGE, w * 0.72, h * 0.92) : fitScale(FORGE, w * 1.2, h * 0.62);
     const view: AnatomyView = {
       scale: fit * lerp(a.zoom, b.zoom, move) * (wide ? 1 : 1.12),
       cx: wide ? w * 0.66 : w * 0.5,
-      cy: wide ? h * 0.53 : h * 0.36,
+      cy: wide ? h * 0.53 : h * 0.5,
       focus: [lerp(a.focus[0], b.focus[0], move) + drift, lerp(a.focus[1], b.focus[1], move) - drift, lerp(a.focus[2], b.focus[2], move)],
     };
 
     const risen = step(p, 0.23, 0.4);
-    const lift = LIFT * risen;
+    const high = wide ? LIFT : LIFT_SMALL;
+    const lift = high * risen;
     const testing = sampleWindow(p, [0.43, 0.5, 0.715, 0.765]);
     const landed = step(p, 0.84, 0.92);
 

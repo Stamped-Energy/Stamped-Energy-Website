@@ -14,7 +14,8 @@ export function drawTag(
   const w = Math.max(ctx.measureText(text).width + pad * 2 + markW, o.trace ? o.size * 9 : 0);
   const h = o.size * (o.trace ? 4.1 : 2.3);
   const rise = o.stem * o.show;
-  const x = at.x - w * 0.5;
+  // Stay on the drawing, however close the point is to its edge.
+  const x = Math.max(8, Math.min(ctx.canvas.clientWidth - w - 8, at.x - w * 0.5));
   const y = at.y - rise - h;
   const paper = o.tone === "orange" ? "#F75440" : o.tone === "dark" ? "#0B0E11" : "#FFFFFF";
   const ink = o.tone === "white" ? "#0B0E11" : "#FFFFFF";
