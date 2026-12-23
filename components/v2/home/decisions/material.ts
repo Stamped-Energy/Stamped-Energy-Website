@@ -59,7 +59,7 @@ export const drawMaterial: Draw = (ctx, w, h, f, font) => {
 
   ctx.save();
   ctx.beginPath();
-  ctx.roundRect(0, 0, W, h, wide ? 16 : 10);
+  ctx.rect(0, 0, W, h);
   ctx.clip();
   ctx.translate(ox, oy);
   ctx.scale(scale, scale);
@@ -85,7 +85,7 @@ export const drawMaterial: Draw = (ctx, w, h, f, font) => {
       const mid = (lo + hi) / 2;
       ctx.beginPath();
       for (let k = Math.ceil((lo - mid) / gap); k * gap + mid < hi; k += 1) {
-        const at = k * gap + mid;
+        const at = (k + (chance(k + 60, Math.round(g.turn * 90)) - 0.5) * 0.7) * gap + mid;
         const ends: Point[] = [];
         g.poly.forEach((p, i) => {
           const j = (i + 1) % g.poly.length;

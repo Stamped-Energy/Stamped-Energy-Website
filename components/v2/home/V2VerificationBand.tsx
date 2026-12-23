@@ -2,226 +2,186 @@
 
 import { useRef } from "react";
 
-import { usePlantCanvas } from "@/components/v2/plant/usePlantCanvas";
 import { RevealHeading } from "@/components/v2/shared/RevealHeading";
 import { v2HomeContent } from "@/lib/content";
 import { clamp, lerp, smootherstep } from "@/lib/motion/scroll-curve";
 import { useTrack } from "@/lib/motion/useTrack";
+import { cn } from "@/lib/utils";
 
 const { verification } = v2HomeContent;
 
-/** Four limits the plant sets. Each opening sits at `at` across the flow and is `gap` wide. */
-const GATES = [
-  { label: "Temperature", x: 0.22, at: 0.46, gap: 0.5 },
-  { label: "Cycle time", x: 0.42, at: 0.6, gap: 0.32 },
-  { label: "Part spec", x: 0.62, at: 0.42, gap: 0.19 },
-  { label: "Equipment load", x: 0.82, at: 0.54, gap: 0.09 },
+const LIMITS = [
+  { name: "Temperature", limit: "840 to 860 °C" },
+  { name: "Cycle time", limit: "up to 96 min" },
+  { name: "Core hardness", limit: "56 to 60 HRC" },
+  { name: "Fan load", limit: "up to 85%" },
 ] as const;
 
-/** Width kept clear on the right for the signed slip. */
-const SLIP = 340;
-const TOTAL = 30;
-const CHOSEN = 14;
+/** Four proposed changes for one furnace. Values stop at the first limit that is broken; the last slip clears them all. */
+const SLIPS = [
+  { no: 11, change: "Run the furnace 15 degrees hotter.", values: ["868 °C"], why: "too hot" },
+  { no: 12, change: "Cut the soak by twenty minutes.", values: ["851 °C", "76 min", "53 HRC"], why: "too soft" },
+  { no: 13, change: "Load two more trays.", values: ["849 °C", "95 min", "57 HRC", "93%"], why: "overloaded" },
+  { no: 14, change: "Load six minutes earlier.", values: ["850 °C", "90 min", "58 HRC", "78%"], why: "" },
+] as const;
 
-/** Proposal i: where it crosses each gate, and the gate that stops it (4 = passes them all). */
-const PROPOSALS = Array.from({ length: TOTAL }, (_, i) => {
-  const lane = (i / (TOTAL - 1)) * 2 - 1;
-  const chosen = i === CHOSEN;
-  const cross: number[] = [];
-  let stop: number = GATES.length;
-  GATES.forEach((g, n) => {
-    if (stop < n) return;
-    const spread = chosen ? 0 : lane * [0.44, 0.34, 0.26, 0.2][n];
-    const wobble = chosen ? 0 : Math.sin(i * 2.7 + n * 1.9) * 0.05;
-    const y = clamp(g.at + spread + wobble, 0.03, 0.97);
-    cross.push(y);
-    if (!chosen && Math.abs(y - g.at) > g.gap / 2 - 0.012) stop = n;
-  });
-  // Nothing but the chosen change makes it through the last limit.
-  if (!chosen && stop === GATES.length) stop = GATES.length - 1;
-  return { start: 0.5 + lane * 0.46, cross, stop, chosen };
-});
+/** Where each refused slip comes to rest, as it would on a desk. */
+const PILE = [
+  { x: -0.045, y: 0.03, turn: -7 },
+  { x: 0.035, y: -0.02, turn: 4 },
+  { x: -0.005, y: 0.015, turn: -2 },
+] as const;
 
-/** How many proposals are still alive after each limit. */
-const LEFT = GATES.map((_, n) => PROPOSALS.filter((q) => q.stop > n).length);
+const step = (p: number, from: number, to: number) => smootherstep((p - from) / (to - from));
+/** One pen stroke. `on` is the name of the variable that draws it, 0 to 1. */
+const pen = (on: string) => ({ strokeDasharray: 1, strokeDashoffset: `calc(1 - var(${on}, 1))`, opacity: `min(1, calc(var(${on}, 1) * 20))` });
 
-function Signature({ className = "-mt-14 h-12 w-[13.5rem]" }: { className?: string }) {
+function Slip({ slip }: { slip: (typeof SLIPS)[number] }) {
+  const held = slip.why !== "";
   return (
-    <svg viewBox="0 0 220 48" className={className} fill="none" aria-hidden>
-      <path
-        d="M6 34C16 10 24 6 24 18S12 44 20 40 38 14 44 16s-8 22 0 20 12-16 18-16-6 16 0 16 12-22 20-28 6 10-2 22 6 10 14 0 10-12 14-8-8 14 0 14 14-14 20-14-4 14 4 13 20-18 60-17"
-        pathLength={1}
-        stroke="#F75440"
-        strokeWidth={2.6}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        style={{ strokeDasharray: 1, strokeDashoffset: "calc(1 - var(--sign, 1))" }}
-      />
-    </svg>
+    <>
+      <p className="flex items-baseline justify-between text-[0.88rem] text-on-surface-variant sm:text-[0.95rem]">
+        <span>Process change, furnace 2</span>
+        <span>No. {slip.no}</span>
+      </p>
+      <p className="mt-2 text-balance font-display text-[1.35rem] font-medium leading-[1.12] tracking-[-0.028em] sm:mt-3 sm:text-[1.8rem]">{slip.change}</p>
+      <ul className="mt-4 border-t border-on-surface sm:mt-6">
+        {LIMITS.map((l, n) => {
+          const value = slip.values[n];
+          const broken = held && n === slip.values.length - 1;
+          return (
+            <li key={l.name} className="relative grid h-[2.9rem] grid-cols-[1fr_auto_1.6rem] items-center gap-3 border-b border-on-surface/20 sm:h-[3.3rem]">
+              <span className="leading-tight">
+                <span className="block font-display text-[0.98rem] font-medium tracking-[-0.01em] sm:text-[1.05rem]">{l.name}</span>
+                <span className="block text-[0.82rem] text-on-surface-variant sm:text-[0.88rem]">{l.limit}</span>
+              </span>
+              {value ? (
+                <span className="relative font-hand text-[1.3rem] leading-none text-[#1E2F55] sm:text-[1.5rem]" style={{ opacity: `var(--v${n}, 1)` }}>
+                  {value}
+                  {broken ? (
+                    <svg viewBox="0 0 100 44" preserveAspectRatio="none" className="absolute -inset-x-4 -inset-y-2.5 h-[calc(100%+1.25rem)] w-[calc(100%+2rem)] overflow-visible" fill="none" aria-hidden>
+                      <path d="M70 4C42 -1 6 5 4 22s36 21 58 18 36-13 33-24S66 1 44 6" pathLength={1} stroke="#F75440" strokeWidth={2.4} vectorEffect="non-scaling-stroke" strokeLinecap="round" style={pen("--ring")} />
+                    </svg>
+                  ) : null}
+                </span>
+              ) : (
+                <span />
+              )}
+              {value && !broken ? (
+                <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" aria-hidden>
+                  <path d={n % 2 ? "M4 13.5C6 15 7.5 17 9 20 11.500 13 15 7 21 3.500" : "M3 12.500C5.500 14.500 7 17 8 19.500 11 12 15.500 6.500 22 4"} pathLength={1} stroke="#1E2F55" strokeWidth={2.2} strokeLinecap="round" style={pen(`--t${n}`)} />
+                </svg>
+              ) : (
+                <span />
+              )}
+            </li>
+          );
+        })}
+      </ul>
+      <div className="relative mt-3 h-[3.6rem] sm:mt-5 sm:h-[4.6rem]">
+        {held ? (
+          <p className="absolute right-6 top-0 -rotate-3 font-hand text-[1.7rem] text-primary sm:text-[2.1rem]" style={{ opacity: "var(--why, 1)" }}>
+            {slip.why}
+          </p>
+        ) : (
+          <svg viewBox="0 0 220 48" className="absolute -top-2 left-0 h-12 w-[13.5rem] sm:h-14 sm:w-[15.5rem]" fill="none" aria-hidden>
+            <path
+              d="M8 36C14 14 22 3 25 12S11 45 19 39 34 17 39 19s-6 19 1 17 9-14 14-13-3 13 2 12 16-31 24-32 1 9-5 21 3 12 11 2 8-10 12-7-6 12 0 12 11-12 17-12-3 12 3 11 15-10 22-13 30-9 49-10M52 44c30-5 78-9 118-8"
+              pathLength={1}
+              stroke="#1E2F55"
+              strokeWidth={2.2}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              style={pen("--sign")}
+            />
+          </svg>
+        )}
+        <p className="absolute inset-x-0 bottom-0 flex justify-between border-t border-on-surface/40 pt-1.5 text-[0.82rem] text-on-surface-variant sm:text-[0.88rem]">
+          <span>Process engineer</span>
+          <span>{held ? "Not approved" : "Approved"}</span>
+        </p>
+      </div>
+    </>
   );
 }
 
+/** Proposed changes checked against the plant's limits, one slip at a time. Three are refused with the reason. The last is signed. */
 export function V2VerificationBand() {
   const trackRef = useRef<HTMLDivElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const slipRefs = useRef<(HTMLLIElement | null)[]>([]);
   const endRef = useRef<HTMLDivElement>(null);
 
-  const progress = useTrack(trackRef, (p) => {
-    if (trackRef.current) {
-      trackRef.current.style.setProperty("--in", smootherstep((p - 0.78) / 0.08).toFixed(3));
-      trackRef.current.style.setProperty("--sign", smootherstep((p - 0.87) / 0.1).toFixed(3));
-    }
-    if (!endRef.current) return;
-    const v = smootherstep((p - 0.82) / 0.12);
-    endRef.current.style.opacity = v.toFixed(3);
-    endRef.current.style.transform = `translate3d(0, ${((1 - v) * 16).toFixed(1)}px, 0)`;
-  });
+  useTrack(trackRef, (p) => {
+    const stage = stageRef.current;
+    if (!stage) return;
+    const [w, h] = [stage.clientWidth, stage.clientHeight];
+    const wide = w >= 900;
+    const last = SLIPS.length - 1;
+    // The first slip is on the desk, half checked, when the scene arrives.
+    const x = clamp(p / 0.94) * SLIPS.length;
+    SLIPS.forEach((slip, i) => {
+      const el = slipRefs.current[i];
+      if (!el) return;
+      const f = x - i;
+      const count = slip.values.length;
+      const pace = 0.5 / count;
+      slip.values.forEach((_, n) => {
+        const at = (i ? 0.16 : -0.2) + n * pace;
+        el.style.setProperty(`--v${n}`, step(f, at, at + 0.05).toFixed(3));
+        el.style.setProperty(`--t${n}`, clamp((f - at - 0.05) / 0.06).toFixed(3));
+      });
+      const judged = (i ? 0.16 : -0.2) + count * pace;
+      el.style.setProperty("--ring", clamp((f - judged + 0.04) / 0.12).toFixed(3));
+      el.style.setProperty("--why", step(f, judged + 0.08, judged + 0.13).toFixed(3));
+      el.style.setProperty("--sign", clamp((f - judged) / 0.24).toFixed(3));
 
-  usePlantCanvas(canvasRef, (ctx, w, h) => {
-    const wide = w >= 640;
-    // On phones the proposals fall from top to bottom instead of running across.
-    const S = wide ? h - 58 : w;
-    // The change that passes runs on to the slip your team signs.
-    const L = wide ? w - SLIP : h;
-    const endY = 0.5;
-    const at = (x: number, y: number): [number, number] => (wide ? [x * L, y * S] : [y * S, x * L]);
-    // The proposals are already on their way when the scene arrives.
-    const head = lerp(0.17, 1.02, smootherstep(progress.current / 0.82));
-
-    PROPOSALS.forEach((q) => {
-      const xs = [0, ...GATES.slice(0, q.cross.length).map((g) => g.x)];
-      const ys = [q.start, ...q.cross];
-      if (q.chosen) {
-        xs.push(1);
-        ys.push(endY);
-      }
-      const last = q.chosen ? 1 : GATES[q.stop].x;
-      const to = Math.min(head, last);
-      if (to <= 0) return;
-      ctx.beginPath();
-      for (let n = 0; n <= 90; n += 1) {
-        const x = (n / 90) * to;
-        let k = 0;
-        while (k < xs.length - 2 && x > xs[k + 1]) k += 1;
-        const y = lerp(ys[k], ys[k + 1], smootherstep((x - xs[k]) / (xs[k + 1] - xs[k])));
-        const [px, py] = at(x, y);
-        if (n) ctx.lineTo(px, py);
-        else ctx.moveTo(px, py);
-      }
-      const stopped = !q.chosen && head >= last;
-      const lead = q.chosen ? smootherstep((head - 0.8) / 0.12) : 0;
-      ctx.strokeStyle = q.chosen && lead > 0 ? `rgba(247,84,64,${lerp(0.7, 1, lead)})` : `rgba(255,255,255,${stopped ? 0.2 : 0.62})`;
-      ctx.lineWidth = lerp(1.1, 2.6, lead);
-      ctx.stroke();
-      if (stopped) {
-        const [px, py] = at(last, q.cross[q.stop]);
-        ctx.strokeStyle = "rgba(255,255,255,0.62)";
-        ctx.lineWidth = 1.2;
-        ctx.beginPath();
-        ctx.moveTo(px - 4, py - 4);
-        ctx.lineTo(px + 4, py + 4);
-        ctx.moveTo(px + 4, py - 4);
-        ctx.lineTo(px - 4, py + 4);
-        ctx.stroke();
-      }
+      const away = i < last ? step(f, 0.82, 1.08) : 0;
+      // Slips still to come wait underneath, slightly out of line.
+      const depth = clamp(i - x + 0.1, 0, 3);
+      const rest = PILE[Math.min(i, PILE.length - 1)];
+      const [sx, sy] = wide ? [w * 0.73 - el.offsetWidth / 2, h * 0.52 - el.offsetHeight / 2] : [(w - el.offsetWidth) / 2, h - el.offsetHeight - 12];
+      const to = wide ? { x: w * (0.2 + rest.x) - el.offsetWidth / 2, y: h * (0.62 + rest.y) - el.offsetHeight / 2, s: 0.46 } : { x: sx + rest.x * w, y: sy - 34 + i * 9, s: 0.93 };
+      const lift = Math.sin(away * Math.PI) * -26;
+      el.style.zIndex = String(wide && away > 0 ? 20 + i : away > 0.5 ? i : 10 - i);
+      el.style.transform = `translate3d(${lerp(sx + depth * 7, to.x, away).toFixed(1)}px, ${(lerp(sy + depth * 6, to.y, away) + lift).toFixed(1)}px, 0) rotate(${lerp(depth * [0.9, -0.8, 1.2, 0.7][i], rest.turn * (wide ? 1 : 0.4), away).toFixed(2)}deg) scale(${lerp(1, to.s, away).toFixed(3)})`;
+      el.style.setProperty("--shade", (away * (wide ? 0.12 : 0.3) + Math.min(0.16, depth * 0.08)).toFixed(3));
     });
-
-    const arrived = smootherstep((head - 0.97) / 0.05);
-    ctx.font = `500 ${wide ? 15 : 13}px ${getComputedStyle(canvasRef.current!).fontFamily}`;
-    GATES.forEach((g, n) => {
-      const reached = smootherstep((head - g.x + 0.16) / 0.16);
-      ctx.strokeStyle = `rgba(255,255,255,${lerp(0.25, 0.9, reached)})`;
-      ctx.lineWidth = 2;
-      for (const [a, b] of [[0, g.at - g.gap / 2], [g.at + g.gap / 2, 1]] as const) {
-        const [x0, y0] = at(g.x, a);
-        const [x1, y1] = at(g.x, b);
-        ctx.beginPath();
-        ctx.moveTo(x0, y0);
-        ctx.lineTo(x1, y1);
-        ctx.stroke();
-      }
-      // A rule beside each limit, and a clear mark where it opens.
-      ctx.lineWidth = 1;
-      ctx.strokeStyle = `rgba(255,255,255,${lerp(0.12, 0.34, reached)})`;
-      ctx.beginPath();
-      for (let i = 0; i <= 50; i += 1) {
-        const y = i / 50;
-        if (Math.abs(y - g.at) < g.gap / 2) continue;
-        const [tx, ty] = at(g.x, y);
-        const long = i % 5 ? 5 : 10;
-        ctx.moveTo(tx, ty);
-        ctx.lineTo(tx - (wide ? long : 0), ty - (wide ? 0 : long));
-      }
-      ctx.stroke();
-      ctx.lineWidth = 2;
-      ctx.strokeStyle = `rgba(247,84,64,${reached.toFixed(3)})`;
-      for (const y of [g.at - g.gap / 2, g.at + g.gap / 2]) {
-        const [tx, ty] = at(g.x, y);
-        ctx.beginPath();
-        ctx.moveTo(tx - (wide ? 9 : 0), ty - (wide ? 0 : 9));
-        ctx.lineTo(tx + (wide ? 9 : 0), ty + (wide ? 0 : 9));
-        ctx.stroke();
-      }
-      ctx.fillStyle = `rgba(255,255,255,${lerp(0.45, 0.95, reached)})`;
-      ctx.textAlign = wide ? "center" : "left";
-      const count = `${LEFT[n]} left`;
-      if (wide) {
-        ctx.fillText(g.label, g.x * L, h - 28);
-        ctx.fillStyle = `rgba(255,255,255,${(0.68 * smootherstep((head - g.x) / 0.05)).toFixed(3)})`;
-        ctx.fillText(count, g.x * L, h - 6);
-      } else {
-        ctx.fillText(g.label, 0, g.x * L - 19);
-        ctx.textAlign = "right";
-        ctx.fillStyle = `rgba(255,255,255,${(0.68 * smootherstep((head - g.x) / 0.05)).toFixed(3)})`;
-        ctx.fillText(count, w, g.x * L - 19);
-      }
-    });
-
-    if (arrived > 0) {
-      const [px, py] = at(1, endY);
-      ctx.fillStyle = "#F75440";
-      ctx.beginPath();
-      ctx.arc(px, py - (wide ? 0 : 9), (wide ? 6 : 9) * arrived, 0, Math.PI * 2);
-      ctx.fill();
-    }
+    if (endRef.current) endRef.current.style.opacity = step(p, 0.86, 0.95).toFixed(3);
   });
 
   return (
-    <div ref={trackRef} id="verification" data-nav-theme="dark" className="relative min-h-[250svh] scroll-mt-20 motion-reduce:min-h-0 bg-secondary text-white md:min-h-[280svh]">
-      <div className="sticky top-0 flex h-[100svh] min-h-[640px] flex-col overflow-hidden pb-8 pt-24 md:pb-12 md:pt-28">
-        <div className="mx-auto flex min-h-0 w-full max-w-[1400px] flex-1 flex-col px-5 sm:px-6 lg:px-10">
-          <RevealHeading bySentence className="max-w-[19ch] text-balance font-display text-[clamp(2.1rem,4.6vw,4.1rem)] font-medium leading-[1.02] tracking-[-0.038em]">
+    <div ref={trackRef} id="verification" data-nav-theme="dark" className="relative min-h-[340svh] scroll-mt-20 bg-secondary text-white md:min-h-[400svh]">
+      <div className="sticky top-0 h-[100svh] min-h-[640px] overflow-hidden pb-6 pt-24 md:pb-12 md:pt-28">
+        <div className="relative mx-auto flex h-full max-w-[1400px] flex-col justify-between px-5 sm:px-6 lg:px-10">
+          <RevealHeading bySentence className="max-w-[12ch] font-display text-[clamp(2.1rem,4.6vw,4.1rem)] font-medium leading-[1.02] tracking-[-0.038em] max-lg:max-w-[19ch]">
             {verification.title}
           </RevealHeading>
-          <div className="relative mt-10 min-h-0 flex-1">
-            <canvas
-              ref={canvasRef}
-              className="absolute inset-0 h-full w-full font-display"
-              role="img"
-              aria-label="Example. Thirty proposed changes meet four plant limits, and the one that passes them all is signed off by the process engineer."
-            />
-            <div
-              className="absolute right-0 top-[calc(50%-29px)] hidden w-[316px] -translate-y-1/2 rounded-[14px] bg-white p-6 text-on-surface opacity-[var(--in,1)] sm:block"
-            >
-              <p className="text-[0.95rem] text-on-surface-variant">Furnace 2, next batch</p>
-              <p className="mt-2 font-display text-[1.45rem] font-medium leading-[1.16] tracking-[-0.025em]">Load six minutes earlier.</p>
-              <div className="mt-20 border-t border-on-surface/25 pt-3">
-                <Signature />
-                <p className="mt-2 text-[0.95rem] text-on-surface-variant">Approved by the process engineer</p>
-              </div>
-            </div>
+          <div ref={endRef} style={{ opacity: 0 }} className="max-lg:hidden">
+            <p className="font-display text-[1.6rem] font-medium tracking-[-0.022em]">Your team approves what is left.</p>
+            <p className="mt-2 max-w-[42ch] text-[1rem] leading-7 text-white/78">{verification.body} Example slips.</p>
           </div>
-          {/* On a phone the line runs down into the slip. */}
-          <div className="flex shrink-0 items-end justify-between gap-4 rounded-[12px] bg-white px-4 py-3.5 text-on-surface opacity-[var(--in,1)] sm:hidden">
-            <div>
-              <p className="font-display text-[1.08rem] font-medium leading-tight tracking-[-0.02em]">Load six minutes earlier.</p>
-              <p className="mt-1 text-[0.86rem] text-on-surface-variant">Approved by the process engineer</p>
-            </div>
-            <Signature className="h-8 w-28 shrink-0" />
-          </div>
-          <div ref={endRef} style={{ opacity: 0 }} className="key-numbers mt-5 flex flex-col gap-1 md:mt-7 md:flex-row md:items-baseline md:justify-between md:gap-10">
-            <p className="font-display text-[1.35rem] font-medium tracking-[-0.022em] md:text-[1.8rem]">Your team approves what is left.</p>
-            <p className="max-w-[46ch] text-[0.98rem] leading-7 text-white/72">{verification.body} <span className="text-white/60">Example drawing.</span></p>
+          <p className="sr-only">
+            Example. Four changes to one furnace are checked against temperature, cycle time, core hardness and fan load. Three break a limit and are refused. The
+            fourth, loading six minutes earlier, passes and is signed by the process engineer.
+          </p>
+          <div ref={stageRef} className="pointer-events-none absolute inset-x-5 inset-y-0 sm:inset-x-6 lg:inset-x-10" aria-hidden>
+            <ul>
+              {SLIPS.map((slip, i) => (
+                <li
+                  key={slip.no}
+                  ref={(el) => {
+                    slipRefs.current[i] = el;
+                  }}
+                  className={cn(
+                    "absolute left-0 top-0 w-full max-w-[27rem] rounded-[3px] bg-white px-5 pb-4 pt-4 text-on-surface sm:px-8 sm:pb-6 sm:pt-6",
+                    "after:pointer-events-none after:absolute after:inset-0 after:rounded-[3px] after:bg-secondary after:opacity-[var(--shade,0)]",
+                  )}
+                >
+                  <Slip slip={slip} />
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>

@@ -52,6 +52,7 @@ export function V2RecordsToModel() {
     const p = progress.current;
     const wide = w >= 900;
     const font = getComputedStyle(canvasRef.current!).fontFamily;
+    const hand = getComputedStyle(document.documentElement).getPropertyValue("--font-kalam") || "cursive";
     const gutter = wide ? Math.max(40, (w - 1400) / 2 + 40) : 20;
     const box: Rect = { x: gutter, y: h * (wide ? 0.36 : 0.31), w: w - gutter * 2, h: h * (wide ? 0.49 : 0.53) };
 
@@ -95,7 +96,7 @@ export function V2RecordsToModel() {
         const arrive = 1 - smootherstep(enter.current * 1.5 - i * 0.1);
         const sway = Math.sin(seconds * 0.55 + i * 1.7) * (1 - k);
         const loose: Rect = { x: s.x * w, y: s.y * h + arrive * h * (0.25 + i * 0.05) + sway * 4, w: s.w * w, h: s.h * h, r: (s.r ?? 0) * (1 + arrive * 1.4) + sway * 0.4 };
-        drawSheet(ctx, sheet, loose, { x: box.x, y: box.y + i * row, w: box.w, h: row }, { k, font, wide, labels, lit, seed: i });
+        drawSheet(ctx, sheet, loose, { x: box.x, y: box.y + i * row, w: box.w, h: row }, { k, font, wide, labels, lit, hand });
       });
       ctx.restore();
     }

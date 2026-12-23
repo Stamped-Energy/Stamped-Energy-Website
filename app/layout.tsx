@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
-import { Azeret_Mono, DM_Sans, Hanken_Grotesk } from "next/font/google";
+import { Azeret_Mono, DM_Sans, Hanken_Grotesk, Kalam } from "next/font/google";
 
 import { SiteChrome } from "@/components/layout/SiteChrome";
 import { MotionProvider } from "@/components/motion/MotionProvider";
@@ -35,6 +35,15 @@ const azeretMono = Azeret_Mono({
   display: "swap",
 });
 
+/** Handwriting on plant records and slips. Never for headings or body copy. */
+const kalam = Kalam({
+  subsets: ["latin"],
+  variable: "--font-kalam",
+  weight: "400",
+  display: "swap",
+  preload: false,
+});
+
 export const metadata: Metadata = {
   ...siteMetadataBase,
   title: {
@@ -57,7 +66,7 @@ export default function RootLayout({
     <html
       lang="en-IN"
       data-motion-pending=""
-      className={cn(hankenGrotesk.variable, dmSans.variable, azeretMono.variable)}
+      className={cn(hankenGrotesk.variable, dmSans.variable, azeretMono.variable, kalam.variable)}
       suppressHydrationWarning
     >
       <body

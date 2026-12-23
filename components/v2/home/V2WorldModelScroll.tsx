@@ -135,7 +135,7 @@ export function V2WorldModelScroll() {
       const show = wide
         ? step(p, -0.02 + n * 0.025, 0.05 + n * 0.025) * (1 - step(p, 0.2, 0.26))
         : step(p, from, from + 0.014) * (1 - step(p, from + 0.052, from + 0.066));
-      drawTag(ctx, sensorOf(FORGE, r.id, view), r.name, { font, size, stem: wide ? 44 : 22, show, tone: "white", trace: { seed: r.seed, t: seconds } });
+      drawTag(ctx, sensorOf(FORGE, r.id, view), r.name, { font, size, stem: wide ? 44 : 22, show, tone: "white", trace: { seed: r.seed } });
     });
 
     if (risen > 0) {

@@ -1,9 +1,11 @@
+import { wander } from "@/components/v2/home/decisions/brush";
+
 /** A white or orange tag with a stem down to the point it describes. */
 export function drawTag(
   ctx: CanvasRenderingContext2D,
   at: { x: number; y: number },
   text: string,
-  o: { font: string; size: number; stem: number; show: number; tone: "white" | "orange" | "dark"; mark?: "cross" | "tick"; trace?: { seed: number; t: number } },
+  o: { font: string; size: number; stem: number; show: number; tone: "white" | "orange" | "dark"; mark?: "cross" | "tick"; trace?: { seed: number } },
 ) {
   if (o.show <= 0.01) return;
   ctx.save();
@@ -19,7 +21,7 @@ export function drawTag(
   const y = at.y - rise - h;
   const paper = o.tone === "orange" ? "#F75440" : o.tone === "dark" ? "#0B0E11" : "#FFFFFF";
   const ink = o.tone === "white" ? "#0B0E11" : "#FFFFFF";
-  ctx.strokeStyle = o.tone === "orange" || o.trace ? "#F75440" : "rgba(255,255,255,0.7)";
+  ctx.strokeStyle = o.tone === "orange" || o.trace ? "#F75440" : o.tone === "white" ? "#94A3B8" : "rgba(255,255,255,0.7)";
   ctx.lineWidth = 1.25;
   ctx.beginPath();
   ctx.moveTo(at.x, at.y);
@@ -31,10 +33,10 @@ export function drawTag(
   ctx.fill();
   ctx.fillStyle = paper;
   ctx.beginPath();
-  ctx.roundRect(x, y, w, h, o.trace ? 10 : h / 2);
+  ctx.roundRect(x, y, w, h, 2);
   ctx.fill();
-  if (o.trace) {
-    ctx.strokeStyle = "rgba(11,14,17,0.16)";
+  if (o.tone === "white") {
+    ctx.strokeStyle = "rgba(11,14,17,0.22)";
     ctx.lineWidth = 1;
     ctx.stroke();
   }
@@ -66,14 +68,13 @@ export function drawTag(
     ctx.stroke();
   }
   if (o.trace) {
-    const { seed, t } = o.trace;
+    const { seed } = o.trace;
     const x0 = x + pad;
     const span = w - pad * 2;
     const y0 = y + h - o.size * 1.15;
     ctx.beginPath();
     for (let n = 0; n <= 46; n += 1) {
-      const u = n / 46 + t * 0.16;
-      const v = Math.sin(u * 17 + seed) * 0.4 + Math.sin(u * 41 + seed * 3) * 0.25 + (Math.sin(u * 7 + seed * 2) > 0.86 ? 1 : 0);
+      const v = wander((n / 46) * 9, seed * 7) * 1.5;
       const py = y0 - v * o.size * 0.5;
       if (n) ctx.lineTo(x0 + (n / 46) * span, py);
       else ctx.moveTo(x0, py);

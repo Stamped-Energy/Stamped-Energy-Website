@@ -17,6 +17,16 @@ export const chance = (i: number, salt = 0) => {
   return v - Math.floor(v);
 };
 
+/** A wandering line with no visible repeat, -1 to 1: what a pen recorder leaves, where a sine wave looks drawn by a machine. */
+export const wander = (x: number, salt = 0) => {
+  const at = (v: number, s: number) => {
+    const i = Math.floor(v);
+    const t = v - i;
+    return (chance(i, s) + (chance(i + 1, s) - chance(i, s)) * t * t * (3 - 2 * t)) * 2 - 1;
+  };
+  return at(x, salt) * 0.55 + at(x * 2.7, salt + 1) * 0.3 + at(x * 7.3, salt + 2) * 0.15;
+};
+
 export const brush = (ctx: CanvasRenderingContext2D, font: string) => ({
   type: (size: number, weight = 500) => {
     ctx.font = `${weight} ${size}px ${font}`;
@@ -39,7 +49,7 @@ export const brush = (ctx: CanvasRenderingContext2D, font: string) => ({
     const left = Math.max(0, Math.min(ctx.canvas.clientWidth - w, x - w / 2));
     ctx.fillStyle = fill;
     ctx.beginPath();
-    ctx.roundRect(left, y - size, w, size * 2, size);
+    ctx.roundRect(left, y - size, w, size * 2, 2);
     ctx.fill();
     ctx.fillStyle = colour;
     ctx.textAlign = "left";

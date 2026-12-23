@@ -248,8 +248,8 @@ export function AskAiShowcase({
                       </span>
                       <span
                         className={cn(
-                          "shrink-0 rounded-full px-2.5 py-1 font-display text-[0.86rem] font-medium",
-                          isActive ? "bg-primary text-white" : "bg-black/[0.05] text-on-surface-variant",
+                          "shrink-0 font-display text-[0.92rem]",
+                          isActive ? "text-primary" : "text-on-surface-variant",
                         )}
                       >
                         {sc.tag}
@@ -261,9 +261,9 @@ export function AskAiShowcase({
             </div>
 
             {/* Right column: live scroll-typed question + mascot reaction + assembled cited answer */}
-            <div className="min-w-0 w-full overflow-hidden rounded-[24px] border border-black/[0.08] bg-white p-4 shadow-[0_22px_60px_rgba(11,14,17,0.08)] sm:rounded-[28px] sm:p-7 md:rounded-[32px] md:p-9">
+            <div className="min-w-0 w-full border border-on-surface/15 bg-white p-4 sm:p-7 md:p-9">
               {/* Typed prompt bar */}
-              <div className="flex items-center gap-3.5 rounded-2xl border border-black/[0.08] bg-[#F6F6F8] px-4 py-3.5">
+              <div className="flex items-center gap-3.5 border-b border-on-surface pb-4">
                 <StampedMascot mode={mascotMode} size={42} className="shrink-0" label="Stamped assistant" />
                 <div className="min-w-0 flex-1">
                   <p className="font-display text-[0.88rem] font-medium text-on-surface-variant">
@@ -307,7 +307,7 @@ export function AskAiShowcase({
                           <div
                             key={r.lot}
                             className={cn(
-                              "flex items-center justify-between gap-3 rounded-xl border px-3 py-2.5",
+                              "flex items-center justify-between gap-3 border px-3 py-2.5",
                               r.hot ? "border-primary/35 bg-primary/[0.06]" : "border-outline-variant bg-[#F6F6F8]",
                             )}
                           >
@@ -387,7 +387,7 @@ export function AskAiShowcase({
                               <p className="mt-0.5 text-[1rem] font-medium text-on-surface">{q.title}</p>
                               <p className="text-[0.88rem] text-on-surface-variant">{q.source}</p>
                             </div>
-                            <span className="w-fit shrink-0 rounded-full bg-black/[0.05] px-3 py-1 font-display text-[0.86rem] font-medium text-on-surface-variant">
+                            <span className="w-fit shrink-0 font-display text-[0.92rem] text-on-surface-variant">
                               {q.status}
                             </span>
                           </li>
@@ -396,28 +396,28 @@ export function AskAiShowcase({
                     ) : null}
 
                     {scenario.band ? (
-                      <div className="mt-5 rounded-2xl bg-[#F6F6F8] p-4">
+                      <div className="mt-5">
                         <div className="flex items-center justify-between text-[0.88rem] text-on-surface-variant">
                           <span>{scenario.band.caption}</span>
                           <span className="text-primary">{scenario.band.limitLabel}</span>
                         </div>
-                        <div className="relative mt-3 h-7 w-full rounded-full bg-white">
+                        <div className="relative mt-3 h-7 w-full bg-[#F6F6F8]">
                           <div
-                            className="absolute inset-y-1 rounded-full bg-black/[0.09]"
+                            className="absolute inset-y-0 bg-black/[0.09]"
                             style={{
                               left: `${pct(scenario.band.specFrom, scenario.band.min, scenario.band.max)}%`,
                               width: `${pct(scenario.band.specTo, scenario.band.min, scenario.band.max) - pct(scenario.band.specFrom, scenario.band.min, scenario.band.max)}%`,
                             }}
                           />
                           <div
-                            className="absolute inset-y-1.5 rounded-full bg-primary/85"
+                            className="absolute inset-y-1.5 bg-primary"
                             style={{
                               left: `${pct(scenario.band.predFrom, scenario.band.min, scenario.band.max)}%`,
                               width: `${pct(scenario.band.predTo, scenario.band.min, scenario.band.max) - pct(scenario.band.predFrom, scenario.band.min, scenario.band.max)}%`,
                             }}
                           />
                           <div
-                            className="absolute inset-y-0 w-[2px] bg-on-surface"
+                            className="absolute -inset-y-1.5 w-[2px] bg-on-surface"
                             style={{ left: `${pct(scenario.band.limitAt, scenario.band.min, scenario.band.max)}%` }}
                           />
                         </div>
@@ -425,11 +425,12 @@ export function AskAiShowcase({
                     ) : null}
 
                     {/* Citation pills */}
-                    <div className="mt-5 flex flex-wrap gap-2">
+                    <div className="mt-5 flex flex-wrap gap-x-5 gap-y-1 border-t border-outline-variant pt-4 text-[0.92rem] text-on-surface-variant">
+                      <span className="text-on-surface">From</span>
                       {scenario.citations.map((c) => (
                         <span
                           key={c}
-                          className="rounded-full border border-outline-variant bg-white px-3 py-1 font-display text-[0.86rem] text-on-surface-variant"
+                          className="underline decoration-on-surface/25 underline-offset-4"
                         >
                           {c}
                         </span>

@@ -54,6 +54,10 @@ const jobAt = (job: number, t: number) => {
   return { x, y: lerp(rowY(1), rowY(0), k) - up * 9, up };
 };
 
+/** Peaks by position: the shaft and its multiples, and the bearing tone with the small peaks a worn race puts either side of it. */
+const SPEED: Record<number, number> = { 4: 118, 8: 52, 12: 26 };
+const FAULT: Record<number, number> = { 17: 46, 18: 24, 20: 92, 21: 248, 22: 104, 24: 28, 25: 58, 38: 38, 41: 30, 42: 122, 43: 44, 46: 32 };
+
 /** `t` is how far the agent's own story has played, 0 to 1. */
 const SHAPES: readonly ((i: number, t: number, s: number) => Mark)[] = [
   // Process: readings wander, then settle inside the band.
@@ -88,14 +92,13 @@ const SHAPES: readonly ((i: number, t: number, s: number) => Mark)[] = [
     const { x, y } = jobAt(job, t);
     return { x: x + n * SLOT, y, w: SLOT + (n < JOBS[job].long - 1 ? 3 : 0), h: 36, r: 0, hot: job === MOVED ? ease(t, 0.12, 0.2) : 0 };
   },
-  // Maintenance: a healthy hum, then one band that grows.
-  (i, t, s) => {
+  // Maintenance: the vibration spectrum of a press bearing. Running speed and its multiples were always there; the bearing tone and its multiple are new.
+  (i, t) => {
     const x = 30 + (i / (COUNT - 1)) * 540;
-    const centre = Math.exp(-(((i - 33) / 4.2) ** 2));
-    const base = 30 + Math.abs(Math.sin(i * 0.9)) * 26 + noise(i) * 8;
-    const wear = centre * ease(t, 0.1, 0.7) * 220;
-    const h = base + wear * (0.9 + Math.sin(s * 5 + i) * 0.1);
-    return { x: x - 3, y: 220 - h / 2, w: 6, h, r: 3, hot: centre > 0.3 ? ease(t, 0.3, 0.6) : 0 };
+    const floor = 9 + (noise(i) + 1) * 8 + 26 * Math.exp(-i / 9);
+    const grown = FAULT[i] ? FAULT[i] * ease(t, 0.12 + (i > 30 ? 0.14 : 0), 0.62 + (i > 30 ? 0.14 : 0)) : 0;
+    const h = floor + (SPEED[i] ?? 0) + grown;
+    return { x: x - 2.5, y: 380 - h, w: 5, h, r: 0, hot: grown > 14 ? 1 : 0 };
   },
 ];
 
@@ -244,11 +247,14 @@ export function drawAgentMarks(
     }
   }
   if (guide(3) > 0) {
-    ruler(guide(3), 396, 30, 570, ["Low", "Pitch", "High"], 16);
+    ruler(guide(3), 396, 30, 570, ["0", "100", "200", "300 Hz"], 5);
+    text("Shaft", 88, 236, guide(3));
+    const named = guide(3) * ease(local, 0.5, 0.66);
+    text("Outer race of the bearing", 288, 120, named);
     ctx.strokeStyle = `rgba(11,14,17,${0.22 * guide(3)})`;
     ctx.beginPath();
-    ctx.moveTo(10, 220);
-    ctx.lineTo(590, 220);
+    ctx.moveTo(10, 380);
+    ctx.lineTo(590, 380);
     ctx.stroke();
   }
 

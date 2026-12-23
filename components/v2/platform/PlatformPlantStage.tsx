@@ -203,7 +203,7 @@ export function PlatformPlantStage() {
         stem: wide ? 52 : 28,
         show,
         tone: "white",
-        trace: stop.id === "planning" ? undefined : { seed: i + 5, t: seconds },
+        trace: stop.id === "planning" ? undefined : { seed: i + 5 },
       });
     });
   });

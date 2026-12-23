@@ -125,10 +125,14 @@ export function FloorFigures() {
       const late = ((i * 37) % 100) / 100;
       const done = smootherstep((f - 0.16 - late * 0.16) / 0.26);
       const a = LAYOUTS[n](i, done, w, h);
-      const go = last ? 0 : smootherstep((f - 0.74 - late * 0.08) / 0.18);
-      const b = go > 0 ? LAYOUTS[n + 1](i, 0, w, h) : a;
-      const m = go > 0 ? (Object.fromEntries((Object.keys(a) as (keyof Mark)[]).map((k) => [k, lerp(a[k], b[k], go)])) as Mark) : a;
-      if (m.show < 0.01) continue;
+      // Like a flip board, left to right: a mark folds shut in its place, and the next figure opens in its own.
+      const m = { ...a };
+      const shut = last ? 0 : clamp((f - 0.78 - (a.x / w) * 0.1) / 0.045);
+      const open = n || f > 0.2 ? clamp((f + 0.06 - (a.x / w) * 0.1) / 0.05) : 1;
+      const fold = Math.min(1 - shut, open);
+      m.y += (m.h * (1 - fold)) / 2;
+      m.h *= fold;
+      if (m.show < 0.01 || fold < 0.02) continue;
       const colour = tint(m.hot);
       ctx.globalAlpha = m.show;
       const outline = () => {
@@ -140,6 +144,23 @@ export function FloorFigures() {
         ctx.globalAlpha = m.show * (1 - m.hollow);
         ctx.fillStyle = colour;
         ctx.fill();
+        if (n >= 2 && fold > 0.9 && m.h > 16) {
+          // Trays carry a lip, energy blocks a seam, and job cards two written lines.
+          ctx.strokeStyle = "rgba(255,255,255,0.42)";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          if (n === 2) ctx.rect(m.x + m.w * 0.14, m.y + m.h * 0.14, m.w * 0.72, m.h * 0.72);
+          if (n === 3) {
+            ctx.moveTo(m.x, m.y + m.h * 0.28);
+            ctx.lineTo(m.x + m.w, m.y + m.h * 0.28);
+          }
+          if (n === 4)
+            for (const [y, long] of [[0.24, 0.62], [0.42, 0.36 + ((i * 7) % 5) * 0.07]] as const) {
+              ctx.moveTo(m.x + m.w * 0.18, m.y + m.h * y);
+              ctx.lineTo(m.x + m.w * (0.18 + long), m.y + m.h * y);
+            }
+          ctx.stroke();
+        }
         // Round marks are parts, so they have a bore.
         const round = clamp((m.r / Math.max(1, m.w) - 0.36) / 0.12);
         if (round > 0.02 && m.w > 12) {

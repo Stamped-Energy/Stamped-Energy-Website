@@ -17,7 +17,7 @@ const READS = [
   { title: "Heater readings, one shift", says: "Back inside the agreed band" },
   { title: "Forty-eight parts from lot 3307", says: "Five held back before hardening" },
   { title: "Four machines, one night of work", says: "Shafts moved to Press 1" },
-  { title: "Press bearing, vibration", says: "One band is growing. Fix it on Sunday" },
+  { title: "Press bearing, vibration", says: "Outer race is wearing. Change it on Sunday" },
 ] as const;
 
 /** Reduced motion: one finished picture per agent. */
@@ -111,7 +111,7 @@ export function V2AgentsScene() {
               </div>
             </div>
           </div>
-          <div className="relative flex min-h-0 flex-col rounded-[24px] border border-black/[0.08] bg-white p-5 shadow-[0_30px_70px_-34px_rgba(11,14,17,0.28)] md:p-8 lg:my-auto lg:h-[min(100%,40rem)]">
+          <div className="relative flex min-h-0 flex-col rounded-[4px] border border-on-surface/15 bg-white p-5 md:p-8 lg:my-auto lg:h-[min(100%,40rem)]">
             <div className="relative min-h-0 flex-1">
               <canvas ref={canvasRef} className="font-display absolute inset-x-0 bottom-9 top-9 h-[calc(100%-4.5rem)] w-full md:bottom-14 md:top-12 md:h-[calc(100%-6.5rem)]" role="img" aria-label="Forty-eight marks that rearrange into what each agent watches" />
               {READS.map((r, i) => (

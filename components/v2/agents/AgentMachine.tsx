@@ -7,6 +7,7 @@ import { usePlantSprites } from "@/components/v2/plant/usePlantSprites";
 import type { agentRows } from "@/lib/content/agent-rows";
 import { clamp, lerp, smootherstep } from "@/lib/motion/scroll-curve";
 import { useTrack } from "@/lib/motion/useTrack";
+import { wander } from "@/components/v2/home/decisions/brush";
 import { drawMachine, sizeOf, WORKSHOP, type Finish, type MachineId } from "@/lib/plant/anatomy";
 
 type AgentId = (typeof agentRows)[number]["id"];
@@ -28,10 +29,11 @@ const AGENTS: Record<AgentId, { machine: MachineId; title: string; done: string;
       ctx.fillRect(0, h * 0.36, w, h * 0.28);
       ctx.beginPath();
       const to = step(p, 0.1, 0.8);
-      for (let i = 0; i <= 80 * to; i += 1) {
-        const t = i / 80;
-        const wild = Math.exp(-((t / 0.42) ** 2)) * (Math.sin(t * 34) * 0.42 + 0.18);
-        const y = h * (0.5 - wild + Math.sin(t * 30) * 0.05);
+      for (let i = 0; i <= 160 * to; i += 1) {
+        const t = i / 160;
+        // It hunts until the new setting goes in, then holds.
+        const calm = smootherstep((t - 0.38) / 0.16);
+        const y = h * (0.5 + wander(t * 13, 21) * lerp(0.62, 0.1, calm) - 0.12 * (1 - calm));
         if (i) ctx.lineTo(t * w, y);
         else ctx.moveTo(0, y);
       }
@@ -59,7 +61,7 @@ const AGENTS: Record<AgentId, { machine: MachineId; title: string; done: string;
         ctx.globalAlpha = step(p, i * 0.04, 0.12 + i * 0.04);
         ctx.fillStyle = bad && found > 0.5 ? HOT : "#E9ECEF";
         ctx.beginPath();
-        ctx.roundRect(x, y, bw, h * 0.36, 6);
+        ctx.rect(x, y, bw, h * 0.36);
         ctx.fill();
         ctx.fillStyle = bad && found > 0.5 ? "#FFFFFF" : INK;
         ctx.fillText(String(3304 + i), x + bw / 2, y + h * 0.18);
@@ -85,7 +87,7 @@ const AGENTS: Record<AgentId, { machine: MachineId; title: string; done: string;
         const y = h * 0.32 + Math.sin(k * Math.PI) * h * (j.hot ? -0.26 : 0.26);
         ctx.fillStyle = j.hot ? HOT : i === 0 ? INK : "#D5DAE0";
         ctx.beginPath();
-        ctx.roundRect(x, y, j.w * w, h * 0.4, 6);
+        ctx.rect(x, y, j.w * w, h * 0.4);
         ctx.fill();
         ctx.fillStyle = i === 2 ? INK : "#FFFFFF";
         ctx.fillText(j.name, x + (j.w * w) / 2, y + h * 0.2);
@@ -106,7 +108,7 @@ const AGENTS: Record<AgentId, { machine: MachineId; title: string; done: string;
         const tall = (0.26 + (i / 5) ** 1.5 * 0.5) * h * up;
         ctx.fillStyle = i >= 3 ? HOT : INK;
         ctx.beginPath();
-        ctx.roundRect(i * bw + bw * 0.22, h * 0.8 - tall, bw * 0.56, tall, 3);
+        ctx.rect(i * bw + bw * 0.22, h * 0.8 - tall, bw * 0.56, tall);
         ctx.fill();
         ctx.fillStyle = "#475569";
         ctx.fillText(d, i * bw + bw / 2, h);

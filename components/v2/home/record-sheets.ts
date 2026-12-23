@@ -5,6 +5,8 @@
  */
 import { clamp, lerp, smootherstep } from "@/lib/motion/scroll-curve";
 
+import { chance, wander } from "./decisions/brush";
+
 export type Rect = { x: number; y: number; w: number; h: number; r?: number };
 type Kind = "chart" | "register" | "meter" | "book" | "lab" | "cards";
 export type RecordSheet = { kind: Kind; name: string; source: string; wide: Rect; small: Rect };
@@ -33,22 +35,39 @@ const STOPS = [
 ] as const;
 const LAB = [58.4, 58.9, 58.1, 58.6, 58.8, 58.3, 58.7, 58.5, 55.2, 54.6, 57.9, 58.4];
 const labTime = (i: number) => [0.05, 0.13, 0.21, 0.3, 0.38, 0.46, 0.54, 0.61, 0.69, 0.745, 0.85, 0.94][i];
-const NOTES = [[0.04, 1.1], [0.15, 0.7], [0.25, 0.9], [0.4, 0.6], [0.5, 0.8], [0.66, 0.8], [0.74, 0.5], [0.83, 0.8]] as const;
+/** What the shift in charge wrote, and when. A narrow row keeps only the ones marked true. */
+const NOTES = [
+  [0.02, "Took over, all ok", true],
+  [0.135, "Die 4 fitted", false],
+  [0.245, "Scale on billets", false],
+  [0.385, "Gauge ok", true],
+  [0.5, "Tray 4 short by 2", false],
+  [0.655, "Press tripped", true],
+  [0.735, "Heater left on", false],
+  [0.85, "Restarted 12:10", true],
+] as const;
 const CARDS = [0.07, 0.24, 0.41, 0.56, 0.71, 0.88];
-const heat = (t: number) => 0.52 + Math.sin(t * 58) * 0.05 + Math.sin(t * 23) * 0.045 - Math.exp(-(((t - 0.715) / 0.034) ** 2)) * 0.42;
-const load = (i: number, n: number) => (inMark((i + 0.5) / n) ? 0.24 : 0.68 + Math.sin(i * 2.3) * 0.1 + Math.sin(i * 0.9) * 0.14);
+/** A controlled heater hunts around its setting. When the press stops, heat climbs fast and drains away slowly. */
+const heat = (t: number) => {
+  const since = t - 0.672;
+  const climb = since < 0 ? 0 : (1 - Math.exp(-since / 0.018)) * Math.exp(-Math.max(0, since - 0.05) / 0.03);
+  return 0.54 + wander(t * 26, 4) * 0.13 - climb * 0.42;
+};
+const load = (i: number, n: number) => (inMark((i + 0.5) / n) ? 0.2 + chance(i, 3) * 0.07 : 0.6 + chance(i, 3) * 0.24 + (i % 7 < 2 ? 0.12 : 0));
 
 const INK = "#0B0E11";
 const MUTED = "#475569";
+/** Ball-point ink. */
+const PEN = "#1E2F55";
 
 export function drawSheet(
   ctx: CanvasRenderingContext2D,
   sheet: RecordSheet,
   loose: Rect,
   row: Rect,
-  o: { k: number; font: string; wide: boolean; labels: number; lit: number; seed: number },
+  o: { k: number; font: string; wide: boolean; labels: number; lit: number; hand: string },
 ) {
-  const { k, font, wide, seed } = o;
+  const { k, font, wide, hand } = o;
   const [w, h] = [lerp(loose.w, row.w, k), lerp(loose.h, row.h, k)];
   const paper = 1 - smootherstep((k - 0.35) / 0.5);
   const print = 1 - smootherstep(k / 0.55);
@@ -61,6 +80,16 @@ export function drawSheet(
   const at = (nx: number, ny: number, ax: number, ay: number) => [lerp(nx, ax, k), lerp(ny, ay, k)] as const;
   const type = (size: number, weight = 500) => {
     ctx.font = `${weight} ${size}px ${font}`;
+  };
+  const write = (text: string, x: number, y: number, size: number, colour = PEN, turn = 0) => {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(turn);
+    ctx.font = `400 ${size}px ${hand}`;
+    ctx.fillStyle = colour;
+    ctx.textAlign = "left";
+    ctx.fillText(text, 0, 0);
+    ctx.restore();
   };
   const rule = (x0: number, y0: number, x1: number, y1: number, colour: string, width = 1) => {
     ctx.strokeStyle = colour;
@@ -118,12 +147,12 @@ export function drawSheet(
       rule(n.x, n.y, n.x + n.w, n.y, INK, 1.4);
       for (let i = 1; i <= 8; i += 1) rule(n.x, n.y + (i / 8) * n.h, n.x + n.w, n.y + (i / 8) * n.h, faint);
       rule(n.x + n.w * 0.25, n.y, n.x + n.w * 0.25, n.y + n.h, faint);
-      type(wide ? 14 : 9.5, 400);
-      ctx.fillStyle = MUTED;
-      STOPS.forEach(([, , time, why], i) => {
-        const y = n.y + ((i + 0.5) / 8) * n.h;
-        ctx.fillText(time, n.x, y);
-        ctx.fillText(why, n.x + n.w * 0.25 + 10, y);
+      const size = wide ? 17 : 11;
+      STOPS.forEach(([, dur, time, why], i) => {
+        const y = n.y + ((i + 0.56) / 8) * n.h + (chance(i, 8) - 0.5) * 4;
+        write(time, n.x + 1, y, size, PEN, (chance(i, 9) - 0.5) * 0.05);
+        write(why, n.x + n.w * 0.25 + 9 + chance(i, 7) * 5, y, size, PEN, (chance(i, 6) - 0.6) * 0.05);
+        if (wide) write(`${Math.round(dur * 480)} min`, n.x + n.w - 52, y, size, PEN, (chance(i, 5) - 0.5) * 0.06);
       });
     }
     if (sheet.kind === "book") {
@@ -138,10 +167,24 @@ export function drawSheet(
     if (sheet.kind === "lab") {
       for (let i = 0; i <= 4; i += 1) rule(n.x, n.y + (i / 4) * n.h, n.x + n.w, n.y + (i / 4) * n.h, i ? faint : INK, i ? 1 : 1.4);
       for (let i = 1; i < 3; i += 1) rule(n.x + (i / 3) * n.w, n.y, n.x + (i / 3) * n.w, n.y + n.h, faint);
-      type(wide ? 15 : 10);
       LAB.forEach((v, i) => {
-        ctx.fillStyle = MUTED;
-        ctx.fillText(v.toFixed(1), n.x + ((i % 3) / 3) * n.w + (wide ? 26 : 16), n.y + ((Math.floor(i / 3) + 0.5) / 4) * n.h);
+        const x = n.x + ((i % 3) / 3) * n.w + (wide ? 18 : 11) + chance(i, 2) * 6;
+        const y = n.y + ((Math.floor(i / 3) + 0.56) / 4) * n.h + (chance(i, 4) - 0.5) * 5;
+        write(v.toFixed(1), x, y, wide ? 20 : 12.5, PEN, (chance(i, 3) - 0.5) * 0.09);
+        if (v > 56) return;
+        // The lab rings what it does not like.
+        ctx.strokeStyle = "#F75440";
+        ctx.lineWidth = wide ? 1.8 : 1.3;
+        ctx.beginPath();
+        const [rx, ry] = wide ? [28, 15] : [17, 9.5];
+        for (let q = 0; q <= 40; q += 1) {
+          const a0 = -0.9 + (q / 40) * 6.9;
+          const out = 1 + (q / 40 - 0.5) * 0.14;
+          const [ex, ey] = [x + rx * 0.68 + Math.cos(a0) * rx * out, y - 1 + Math.sin(a0) * ry * out];
+          if (q) ctx.lineTo(ex, ey);
+          else ctx.moveTo(ex, ey);
+        }
+        ctx.stroke();
       });
     }
     if (sheet.kind === "meter") rule(n.x, n.y + n.h, n.x + n.w, n.y + n.h, INK, 1.4);
@@ -168,8 +211,8 @@ export function drawSheet(
   if (sheet.kind === "chart") {
     const trace = (from: number, to: number, colour: string, width: number) => {
       ctx.beginPath();
-      for (let i = 0; i <= 150; i += 1) {
-        const t = lerp(from, to, i / 150);
+      for (let i = 0; i <= 420; i += 1) {
+        const t = lerp(from, to, i / 420);
         const [x, y] = at(n.x + t * n.w, n.y + heat(t) * n.h, a.x + t * a.w, a.y + heat(t) * a.h);
         if (i) ctx.lineTo(x, y);
         else ctx.moveTo(x, y);
@@ -188,8 +231,12 @@ export function drawSheet(
       const [x, y] = at(n.x + n.w - (wide ? 34 : 20), n.y + (i + 0.5) * cell, a.x + t * a.w, a.y + a.h / 2);
       const bw = lerp(wide ? 34 : 20, dur * a.w, k);
       const bh = lerp(Math.min(cell * 0.4, 9), a.h * 0.86, k);
+      // On paper the length is written in minutes. On the clock it is drawn.
+      ctx.save();
+      ctx.globalAlpha *= smootherstep((k - 0.2) / 0.4);
       ctx.fillStyle = colourAt(t + dur / 2);
       ctx.fillRect(x, y - bh / 2, bw, bh);
+      ctx.restore();
     });
   }
   if (sheet.kind === "meter") {
@@ -204,36 +251,26 @@ export function drawSheet(
     }
   }
   if (sheet.kind === "book") {
-    NOTES.forEach(([t, long], i) => {
-      const page = i % 2;
+    NOTES.forEach(([t, words, short], i) => {
       const half = loose.w / 2;
-      const [x, y] = at(page * half + pad, n.y + (Math.floor(i / 2) * 2 + 0.72) * (n.h / 8), a.x + t * a.w, a.y + a.h * 0.55);
-      const span = lerp(Math.min(1, long * 0.78) * (half - pad * 2), long * a.w * 0.06, k);
-      const tall = lerp(n.h / 26, a.h * 0.26, k);
-      ctx.beginPath();
-      for (let q = 0; q <= 60; q += 1) {
-        const u = q / 60;
-        // Joined-up handwriting: loops of uneven height with a gap between words.
-        const word = Math.sin(u * 9 + i * 2.1 + seed) > -0.72;
-        const px = x + u * span + Math.sin(u * 74 + i) * span * 0.012;
-        const py = y - Math.sin(u * 62 + i * 1.7) * tall * (0.55 + 0.45 * Math.sin(u * 23 + i * 3));
-        if (q && word) ctx.lineTo(px, py);
-        else ctx.moveTo(px, py);
-      }
-      ctx.strokeStyle = colourAt(t + long * 0.02);
-      ctx.lineWidth = wide ? 1.6 : 1.1;
-      ctx.lineJoin = "round";
-      ctx.stroke();
+      const [x, y] = at((i % 2) * half + pad + chance(i, 11) * 8, n.y + (Math.floor(i / 2) * 2 + 0.66) * (n.h / 8), a.x + t * a.w, a.y + a.h * (wide && i % 2 ? 0.74 : 0.36));
+      ctx.save();
+      if (!wide && !short) ctx.globalAlpha *= 1 - smootherstep(k / 0.6);
+      write(words, x, y, wide ? lerp(20, 16, k) : lerp(12, 10.5, k), colourAt(t + 0.01) === INK ? PEN : "#F75440", (chance(i, 12) - 0.6) * 0.07 * (1 - k));
+      ctx.restore();
     });
   }
   if (sheet.kind === "lab") {
     LAB.forEach((v, i) => {
       const t = labTime(i);
       const [x, y] = at(n.x + ((i % 3) / 3) * n.w + (wide ? 12 : 7), n.y + ((Math.floor(i / 3) + 0.5) / 4) * n.h, a.x + t * a.w, a.y + a.h * clamp(0.3 + (58.6 - v) * 0.16, 0.05, 0.95));
+      ctx.save();
+      ctx.globalAlpha *= smootherstep((k - 0.2) / 0.4);
       ctx.fillStyle = colourAt(t);
       ctx.beginPath();
       ctx.arc(x, y, lerp(wide ? 4 : 2.6, wide ? 6 : 3.6, k), 0, Math.PI * 2);
       ctx.fill();
+      ctx.restore();
     });
   }
   if (sheet.kind === "cards") {
@@ -245,22 +282,31 @@ export function drawSheet(
       ctx.rotate((1 - k) * (i - 2.5) * 0.045);
       ctx.translate(-cw / 2, -ch / 2);
       const hot = colourAt(t);
+      // A tie-on tag: clipped corners, an eyelet, and the tray number by hand.
+      const c = lerp(cw * 0.16, wide ? 9 : 5, k);
       ctx.fillStyle = "#FFFFFF";
-      ctx.strokeStyle = hot === INK ? "rgba(11,14,17,0.5)" : hot;
+      ctx.strokeStyle = hot === INK ? "rgba(11,14,17,0.55)" : hot;
       ctx.lineWidth = 1.2;
       ctx.beginPath();
-      ctx.roundRect(0, 0, cw, ch, 4);
+      ctx.moveTo(c, 0);
+      ctx.lineTo(cw - c, 0);
+      ctx.lineTo(cw, c);
+      ctx.lineTo(cw, ch);
+      ctx.lineTo(0, ch);
+      ctx.lineTo(0, c);
+      ctx.closePath();
       ctx.fill();
       ctx.stroke();
-      ctx.fillStyle = hot;
-      for (let b = 0; b < 9; b += 1) {
-        const bx = cw * (0.16 + b * 0.078);
-        ctx.fillRect(bx, ch * 0.24, cw * (((b * 7 + i) % 3) + 1) * 0.016, ch * lerp(0.34, 0.52, k));
-      }
+      const eye = lerp(wide ? 5 : 3, wide ? 2.6 : 1.6, k);
+      ctx.beginPath();
+      ctx.arc(cw / 2, lerp(wide ? 15 : 9, wide ? 7 : 5, k), eye, 0, Math.PI * 2);
+      ctx.stroke();
+      const colour = hot === INK ? PEN : hot;
+      write(String(i + 1), cw * lerp(0.2, wide ? 0.4 : 0.36, k), ch * lerp(0.42, 0.64, k), lerp(wide ? 27 : 15, wide ? 19 : 11, k), colour);
       if (print > 0.01) {
-        ctx.globalAlpha = print;
-        type(wide ? 12 : 7.5);
-        ctx.fillText(`Tray ${i + 1}`, cw * 0.16, ch * 0.78);
+        ctx.globalAlpha *= print;
+        write(`${[48, 48, 46, 48, 48, 44][i]} pcs`, cw * 0.18, ch * 0.62, wide ? 15 : 9, colour, -0.03);
+        write("3307", cw * 0.18, ch * 0.79, wide ? 15 : 9, colour, 0.02);
       }
       ctx.restore();
     });
