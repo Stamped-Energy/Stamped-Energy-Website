@@ -12,10 +12,10 @@ import { cn } from "@/lib/utils";
 const { verification } = v2HomeContent;
 
 const CHECK_GATES = [
-  { id: "thermal", label: "Temperature limit", detail: "Modelled peak inside approved thermal ceiling", at: 0.16 },
-  { id: "cycle", label: "Cycle window", detail: "Charge lands on schedule without holding downstream", at: 0.38 },
-  { id: "hardness", label: "Spec window", detail: "Part quality stays within target hardness band", at: 0.58 },
-  { id: "load", label: "Equipment load", detail: "Demand stays below feeder operating limit", at: 0.78 },
+  { id: "thermal", label: "Temperature limit", detail: "Modelled peak inside approved thermal ceiling", at: 0.25 },
+  { id: "cycle", label: "Cycle window", detail: "Charge lands on schedule without holding downstream", at: 0.46 },
+  { id: "hardness", label: "Spec window", detail: "Part quality stays within target hardness band", at: 0.67 },
+  { id: "load", label: "Equipment load", detail: "Demand stays below feeder operating limit", at: 0.86 },
 ] as const;
 
 export function V2VerificationBand() {
@@ -54,18 +54,17 @@ export function V2VerificationBand() {
     { scope: trackRef, dependencies: [isReady, prefersReducedMotion] },
   );
 
-  // Smooth full-range progression across the entire pinned scroll
-  const sweep = prefersReducedMotion ? (checkP > 0.45 ? 1 : 0) : smootherstep(clamp((checkP - 0.04) / 0.84));
+  const sweep = prefersReducedMotion ? (checkP > 0.45 ? 1 : 0) : smootherstep(clamp((checkP - 0.04) / 0.86));
   const passedCount = CHECK_GATES.filter((g) => (prefersReducedMotion ? checkP >= g.at : sweep >= g.at)).length;
   const allPassed = passedCount >= CHECK_GATES.length;
 
-  // Candidate marker travels noticeably from 90% (outside upper limit) to 48% (centered inside approved window)
-  const dotX = 90 - sweep * 42;
-  const trailLeft = Math.min(dotX, 90);
-  const trailWidth = Math.max(0, 90 - dotX);
-  const insideWindow = dotX <= 72 && dotX >= 22;
+  // Curve ensures marker is visibly INSIDE the [22%..72%] approved envelope (<= 68.8%) by the moment the first gate clears (sweep >= 0.25).
+  const travel = 1 - Math.pow(1 - sweep, 2.2);
+  const dotX = 88 - travel * 41;
+  const trailLeft = Math.min(dotX, 88);
+  const trailWidth = Math.max(0, 88 - dotX);
+  const insideWindow = dotX <= 70 && dotX >= 24;
   const progressPct = Math.round(sweep * 100);
-  const exampleMargin = (-(1 - sweep) * 4.2 + sweep * 1.6).toFixed(1);
 
   return (
     <section
@@ -144,8 +143,12 @@ export function V2VerificationBand() {
             <div className="rounded-3xl border border-white/[0.14] bg-white/[0.045] p-5 sm:p-7">
               <div className="flex items-center justify-between text-[0.8rem] text-white/68">
                 <span>Example check</span>
-                <span className="font-mono text-[0.75rem] tabular-nums text-white/78">
-                  Headroom {Number(exampleMargin) >= 0 ? `+${exampleMargin}` : exampleMargin} units
+                <span className="font-display text-[0.78rem] text-white/78">
+                  {allPassed
+                    ? "All limits cleared"
+                    : insideWindow
+                      ? "Checking remaining limits"
+                      : "Outside approved envelope"}
                 </span>
               </div>
 
@@ -168,7 +171,7 @@ export function V2VerificationBand() {
                       style={{ left: `${trailLeft.toFixed(1)}%`, width: `${trailWidth.toFixed(1)}%` }}
                       className={cn(
                         "absolute top-1/2 h-2 -translate-y-1/2 rounded-full transition-colors duration-200",
-                        insideWindow ? "bg-emerald-400/55" : "bg-primary/55",
+                        insideWindow ? "bg-emerald-400/55" : "bg-white/35",
                       )}
                       aria-hidden
                     />
@@ -192,12 +195,13 @@ export function V2VerificationBand() {
                 </div>
               </div>
 
-              {/* Sequential constraint gates with live progress fill */}
+              {/* Sequential constraint gates with neutral white/grey in-progress state */}
               <ul className="mt-5 divide-y divide-white/[0.08] border-t border-white/[0.08]">
                 {CHECK_GATES.map((gate, i) => {
                   const prevAt = i === 0 ? 0 : CHECK_GATES[i - 1].at;
                   const rowFill = clamp((sweep - prevAt) / (gate.at - prevAt));
                   const passed = prefersReducedMotion ? checkP >= gate.at : sweep >= gate.at;
+                  const inProgress = !passed && rowFill > 0.04;
                   return (
                     <li key={gate.id} className="relative flex items-center justify-between gap-4 py-3">
                       <div className="min-w-0 flex-1">
@@ -209,7 +213,7 @@ export function V2VerificationBand() {
                           <div
                             className={cn(
                               "h-full w-full origin-left",
-                              passed ? "bg-emerald-400" : "bg-primary",
+                              passed ? "bg-emerald-400" : inProgress ? "bg-white/75" : "bg-white/20",
                             )}
                             style={{ transform: `scaleX(${rowFill.toFixed(3)})` }}
                           />
@@ -220,12 +224,12 @@ export function V2VerificationBand() {
                           "shrink-0 rounded-full px-3 py-1 font-display text-[0.76rem] font-medium transition-colors duration-200",
                           passed
                             ? "bg-emerald-500/20 text-emerald-300"
-                            : rowFill > 0.05
-                              ? "bg-primary/20 text-white"
+                            : inProgress
+                              ? "bg-white/[0.14] text-white/92"
                               : "bg-white/[0.07] text-white/54",
                         )}
                       >
-                        {passed ? "Pass" : rowFill > 0.05 ? "Checking" : "Queued"}
+                        {passed ? "Pass" : inProgress ? "Checking" : "Queued"}
                       </span>
                     </li>
                   );
