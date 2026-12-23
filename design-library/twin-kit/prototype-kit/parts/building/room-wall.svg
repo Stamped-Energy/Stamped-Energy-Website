@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-part="building/room-wall" data-kind="template" data-params="top left right sw">
+<!-- Partition wall for an enclosed room (zone with room: true). -->
+<polygon points="{{left}}" fill="#fafafa" stroke="#c8c9c8" stroke-width="{{sw}}" stroke-linejoin="round" />
+<polygon points="{{right}}" fill="#f5f5f5" stroke="#c8c9c8" stroke-width="{{sw}}" stroke-linejoin="round" />
+<polygon points="{{top}}" fill="#FFFFFF" stroke="#c8c9c8" stroke-width="{{sw}}" stroke-linejoin="round" />
+</svg>

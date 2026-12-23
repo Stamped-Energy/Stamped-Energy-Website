@@ -1,0 +1,213 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "view.schema.json",
+ "title": "View",
+ "description": "How to draw a scene: size, framing, state per machine and flow, markers, labels. Global ids are <plant id>.<machine or flow id>; transfers use their own id.",
+ "type": "object",
+ "properties": {
+  "w": {
+   "type": "number",
+   "default": 1400
+  },
+  "h": {
+   "type": "number",
+   "default": 900
+  },
+  "pad": {
+   "type": "number"
+  },
+  "padTop": {
+   "type": "number"
+  },
+  "zoom": {
+   "type": "number"
+  },
+  "shift": {
+   "type": "array",
+   "items": {
+    "type": "number"
+   },
+   "minItems": 2,
+   "maxItems": 2,
+   "description": "Pixel offset after fitting"
+  },
+  "fit": {
+   "type": "object",
+   "properties": {
+    "x": {
+     "type": "array"
+    },
+    "y": {
+     "type": "array"
+    }
+   },
+   "description": "Grid window to fit instead of the whole scene"
+  },
+  "state": {
+   "type": "object",
+   "additionalProperties": {
+    "enum": [
+     "normal",
+     "selected",
+     "bottleneck",
+     "constraint",
+     "dimmed"
+    ]
+   },
+   "description": "Machine state by global id. Colour follows state only: coral bottleneck, amber stale or constrained, ink selected."
+  },
+  "selected": {
+   "type": "string"
+  },
+  "dimAllBut": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "dimPlants": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "dimDepts": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "flowState": {
+   "type": "object",
+   "additionalProperties": {
+    "enum": [
+     "normal",
+     "route",
+     "bottleneck",
+     "constraint",
+     "dim",
+     "ghost"
+    ]
+   }
+  },
+  "markers": {
+   "type": "array",
+   "description": "Floor rings around machines, drawn under the machines.",
+   "items": {
+    "type": "object",
+    "required": [
+     "gid",
+     "kind"
+    ],
+    "properties": {
+     "gid": {
+      "type": "string"
+     },
+     "kind": {
+      "enum": [
+       "question-bottleneck",
+       "most-often",
+       "both",
+       "selection",
+       "constraint"
+      ]
+     },
+     "pad": {
+      "type": "number"
+     },
+     "gap": {
+      "type": "number"
+     }
+    }
+   }
+  },
+  "showCoverage": {
+   "type": "boolean",
+   "default": true
+  },
+  "deptCoverage": {
+   "type": "boolean"
+  },
+  "deptOutline": {
+   "type": "object",
+   "additionalProperties": {
+    "enum": [
+     "ink",
+     "coral"
+    ]
+   }
+  },
+  "deptLabels": {
+   "type": "boolean"
+  },
+  "hideDeptLabels": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "minDeptFont": {
+   "type": "number"
+  },
+  "maxDeptFont": {
+   "type": "number"
+  },
+  "fitDeptLabels": {
+   "type": "boolean"
+  },
+  "minFitFont": {
+   "type": "number"
+  },
+  "letterOffset": {
+   "type": "number",
+   "description": "Move department lettering toward the front edge, grid units"
+  },
+  "reserveLettering": {
+   "type": "boolean",
+   "default": true,
+   "description": "Keep machine labels off department lettering"
+  },
+  "labels": {
+   "oneOf": [
+    {
+     "const": "all"
+    },
+    {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   ]
+  },
+  "labelNames": {
+   "type": "boolean"
+  },
+  "labelSize": {
+   "type": "number"
+  },
+  "labelTag": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "string"
+   },
+   "description": "Small mono tag after a label, e.g. stale"
+  },
+  "gridRefs": {
+   "type": "boolean"
+  },
+  "columns": {
+   "type": "boolean"
+  },
+  "walls": {
+   "type": "boolean"
+  },
+  "grid": {
+   "type": "boolean"
+  },
+  "deptCounts": {
+   "type": "boolean",
+   "description": "Coverage counts after department lettering"
+  }
+ }
+}

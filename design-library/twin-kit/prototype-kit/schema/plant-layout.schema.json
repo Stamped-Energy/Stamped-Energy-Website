@@ -1,0 +1,76 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "plant-layout.schema.json",
+ "title": "Plant layout",
+ "description": "One plant floor in grid units (1 unit = about 1 m). x runs along the long wall, y across it. Every position is a footprint centre or a rectangle [from, to]. Draw it with composer/compose.mjs.",
+ "type": "object",
+ "required": ["id", "name", "building", "depts", "machines"],
+ "additionalProperties": false,
+ "$defs": {
+  "range": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2, "description": "[from, to] in grid units, from < to" },
+  "point": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2, "description": "[x, y] in grid units" },
+  "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" }
+ },
+ "properties": {
+  "$schema": { "type": "string" },
+  "id": { "$ref": "#/$defs/id", "description": "Short plant id, e.g. p4. Global ids become <id>.<machine id>." },
+  "name": { "type": "string" },
+  "role": { "type": "string", "description": "What the plant does, one phrase" },
+  "note": { "type": "string" },
+  "building": {
+   "type": "object", "required": ["x", "y"], "additionalProperties": false,
+   "properties": { "x": { "$ref": "#/$defs/range" }, "y": { "$ref": "#/$defs/range" }, "wallH": { "type": "number", "default": 0.9 } }
+  },
+  "columns": {
+   "type": "object", "description": "Structural column grid. Also sets the grid references A, B, C and 1, 2, 3.",
+   "properties": { "x": { "type": "array", "items": { "type": "number" } }, "y": { "type": "array", "items": { "type": "number" } } }
+  },
+  "depts": {
+   "type": "array", "description": "Departments, bays and zones. Rectangles inside the building. Lettering is drawn along the front edge.",
+   "items": {
+    "type": "object", "required": ["id", "label", "x", "y"], "additionalProperties": false,
+    "properties": {
+     "id": { "$ref": "#/$defs/id" }, "label": { "type": "string" },
+     "x": { "$ref": "#/$defs/range" }, "y": { "$ref": "#/$defs/range" },
+     "kind": { "enum": ["buffer", "support"], "description": "Omit for a process department. buffer = WIP or stores; support = utilities, tool room, labs off the route." }
+    }
+   }
+  },
+  "aisles": { "type": "array", "items": { "type": "object", "required": ["x", "y"], "properties": { "x": { "$ref": "#/$defs/range" }, "y": { "$ref": "#/$defs/range" } } } },
+  "docks": {
+   "type": "array", "description": "Loading doors in the outer wall.",
+   "items": { "type": "object", "required": ["side", "at"], "properties": { "side": { "enum": ["left", "right"] }, "at": { "$ref": "#/$defs/range" }, "label": { "type": "string" } } }
+  },
+  "machines": {
+   "type": "array",
+   "items": {
+    "type": "object", "required": ["id", "code", "type", "at"], "additionalProperties": false,
+    "properties": {
+     "id": { "$ref": "#/$defs/id" },
+     "code": { "type": "string", "description": "Label on the map, e.g. AN-1" },
+     "name": { "type": "string" },
+     "type": { "type": "string", "description": "A machine archetype. index.json lists every part as machines/<type> (pallets with cargo billets or plates, injection-moulder with variant diecast, have their own sprites)." },
+     "dept": { "type": "string", "description": "Department id this machine sits in" },
+     "at": { "$ref": "#/$defs/point", "description": "Footprint centre" },
+     "params": { "type": "object", "description": "Archetype parameters, e.g. {\"count\": 2} or {\"cargo\": \"billets\"}" },
+     "buffer": { "type": "boolean", "description": "WIP or stock, not a process step" },
+     "support": { "type": "boolean", "description": "Utility, not a process step" },
+     "cell": { "type": "string" }
+    }
+   }
+  },
+  "flows": {
+   "type": "array", "description": "Material flow lines. Orthogonal polylines on the floor; the last segment gets the arrow head.",
+   "items": {
+    "type": "object", "required": ["id", "path"], "additionalProperties": false,
+    "properties": { "id": { "$ref": "#/$defs/id" }, "path": { "type": "array", "items": { "$ref": "#/$defs/point" }, "minItems": 2 }, "kind": { "enum": ["transfer", "sample"] }, "cell": { "type": "boolean" } }
+   }
+  },
+  "coverage": {
+   "type": "object", "description": "Machine id to coverage. Omitted machines are modelled.",
+   "additionalProperties": { "enum": ["modelled", "stale", "history", "missing"] }
+  },
+  "assumed": { "type": "array", "items": { "type": "string" }, "description": "Machine ids not yet confirmed on site (drawn with a dashed outline)" },
+  "view": { "$ref": "view.schema.json", "description": "Default view for the composer CLI" }
+ }
+}

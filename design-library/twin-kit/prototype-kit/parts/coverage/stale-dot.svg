@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-part="coverage/stale-dot" data-kind="template" data-params="cx cy r fill">
+<!-- Dot screen for stale calibration. -->
+<circle cx="{{cx}}" cy="{{cy}}" r="{{r}}" fill="{{fill}}"/>
+</svg>

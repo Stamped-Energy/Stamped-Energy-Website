@@ -1,0 +1,1860 @@
+{
+  "figure": "forging-press",
+  "viewBox": "0 0 760 620",
+  "ariaLabel": "A four-column hydraulic forging press on a pit foundation: a bed with a T-slotted bolster and lower die, a moving crosshead with the upper die running on four columns with guide bushings, and a crown carrying the main cylinder and two return cylinders. A hydraulic power unit with tank, motor, manifold, gauges and filters feeds the cylinders through pipes. The pressure transducer on the main cylinder head is the part a digital twin reads.",
+  "sourceRepo": "Stamped-Energy/stamped-external",
+  "sourceCommit": "eafa12fd438481b01cb7466b58fa36fcee7a7011",
+  "assembledLight": "assembled-light.svg",
+  "assembledDark": "assembled-dark.svg",
+  "buildScript": "build.mjs",
+  "sectionsFile": "sections.json",
+  "partCount": 9,
+  "totalTopLevelElements": 218,
+  "unassignedCount": 0,
+  "reassemblyExactMatch": true,
+  "reassemblyNote": "Top-level groups interleave across sections for painter's order. Reassemble by sorting each section's <g> nodes by zOrder index.",
+  "sections": [
+    {
+      "name": "base",
+      "file": "parts/base.svg",
+      "groupCount": 17,
+      "groupIds": [
+        "base",
+        "base-2",
+        "base-3",
+        "base-4",
+        "base-5",
+        "base-6",
+        "base-7",
+        "base-8",
+        "base-9",
+        "base-10",
+        "base-11",
+        "base-12",
+        "base-13",
+        "base-14",
+        "base-15",
+        "base-16",
+        "base-17"
+      ],
+      "zOrderIndices": [
+        1,
+        3,
+        5,
+        15,
+        17,
+        42,
+        45,
+        58,
+        63,
+        73,
+        77,
+        86,
+        90,
+        92,
+        95,
+        97,
+        99
+      ],
+      "bytes": 45658
+    },
+    {
+      "name": "structure",
+      "file": "parts/structure.svg",
+      "groupCount": 37,
+      "groupIds": [
+        "structure",
+        "structure-2",
+        "structure-3",
+        "structure-4",
+        "structure-5",
+        "structure-6",
+        "structure-7",
+        "structure-8",
+        "structure-9",
+        "structure-10",
+        "structure-11",
+        "structure-12",
+        "structure-13",
+        "structure-14",
+        "structure-15",
+        "structure-16",
+        "structure-17",
+        "structure-18",
+        "structure-19",
+        "structure-20",
+        "structure-21",
+        "structure-22",
+        "structure-23",
+        "structure-24",
+        "structure-25",
+        "structure-26",
+        "structure-27",
+        "structure-28",
+        "structure-29",
+        "structure-30",
+        "structure-31",
+        "structure-32",
+        "structure-33",
+        "structure-34",
+        "structure-35",
+        "structure-36",
+        "structure-37"
+      ],
+      "zOrderIndices": [
+        2,
+        4,
+        7,
+        9,
+        12,
+        23,
+        51,
+        54,
+        61,
+        67,
+        80,
+        91,
+        101,
+        115,
+        123,
+        126,
+        132,
+        134,
+        145,
+        147,
+        149,
+        151,
+        154,
+        156,
+        158,
+        168,
+        170,
+        172,
+        174,
+        176,
+        179,
+        194,
+        197,
+        207,
+        209,
+        216,
+        218
+      ],
+      "bytes": 132891
+    },
+    {
+      "name": "utilities",
+      "file": "parts/utilities.svg",
+      "groupCount": 68,
+      "groupIds": [
+        "utilities",
+        "utilities-2",
+        "utilities-3",
+        "utilities-4",
+        "utilities-5",
+        "utilities-6",
+        "utilities-7",
+        "utilities-8",
+        "utilities-9",
+        "utilities-10",
+        "utilities-11",
+        "utilities-12",
+        "utilities-13",
+        "utilities-14",
+        "utilities-15",
+        "utilities-16",
+        "utilities-17",
+        "utilities-18",
+        "utilities-19",
+        "utilities-20",
+        "utilities-21",
+        "utilities-22",
+        "utilities-23",
+        "utilities-24",
+        "utilities-25",
+        "utilities-26",
+        "utilities-27",
+        "utilities-28",
+        "utilities-29",
+        "utilities-30",
+        "utilities-31",
+        "utilities-32",
+        "utilities-33",
+        "utilities-34",
+        "utilities-35",
+        "utilities-36",
+        "utilities-37",
+        "utilities-38",
+        "utilities-39",
+        "utilities-40",
+        "utilities-41",
+        "utilities-42",
+        "utilities-43",
+        "utilities-44",
+        "utilities-45",
+        "utilities-46",
+        "utilities-47",
+        "utilities-48",
+        "utilities-49",
+        "utilities-50",
+        "utilities-51",
+        "utilities-52",
+        "utilities-53",
+        "utilities-54",
+        "utilities-55",
+        "utilities-56",
+        "utilities-57",
+        "utilities-58",
+        "utilities-59",
+        "utilities-60",
+        "utilities-61",
+        "utilities-62",
+        "utilities-63",
+        "utilities-64",
+        "utilities-65",
+        "utilities-66",
+        "utilities-67",
+        "utilities-68"
+      ],
+      "zOrderIndices": [
+        6,
+        11,
+        13,
+        18,
+        20,
+        22,
+        26,
+        30,
+        34,
+        37,
+        39,
+        44,
+        47,
+        49,
+        55,
+        59,
+        66,
+        69,
+        76,
+        78,
+        82,
+        85,
+        94,
+        102,
+        106,
+        110,
+        112,
+        114,
+        116,
+        118,
+        120,
+        122,
+        124,
+        130,
+        133,
+        135,
+        137,
+        139,
+        141,
+        144,
+        146,
+        148,
+        153,
+        155,
+        157,
+        159,
+        161,
+        163,
+        165,
+        167,
+        169,
+        173,
+        177,
+        182,
+        184,
+        186,
+        189,
+        191,
+        193,
+        195,
+        198,
+        200,
+        205,
+        208,
+        211,
+        213,
+        215,
+        217
+      ],
+      "bytes": 291052
+    },
+    {
+      "name": "process",
+      "file": "parts/process.svg",
+      "groupCount": 26,
+      "groupIds": [
+        "process",
+        "process-2",
+        "process-3",
+        "process-4",
+        "process-5",
+        "process-6",
+        "process-7",
+        "process-8",
+        "process-9",
+        "process-10",
+        "process-11",
+        "process-12",
+        "process-13",
+        "process-14",
+        "process-15",
+        "process-16",
+        "process-17",
+        "process-18",
+        "process-19",
+        "process-20",
+        "process-21",
+        "process-22",
+        "process-23",
+        "process-24",
+        "process-25",
+        "process-26"
+      ],
+      "zOrderIndices": [
+        8,
+        14,
+        16,
+        25,
+        29,
+        32,
+        35,
+        38,
+        40,
+        48,
+        50,
+        53,
+        56,
+        60,
+        62,
+        64,
+        70,
+        74,
+        84,
+        87,
+        89,
+        93,
+        100,
+        109,
+        111,
+        113
+      ],
+      "bytes": 80490
+    },
+    {
+      "name": "crosshead",
+      "file": "parts/crosshead.svg",
+      "groupCount": 12,
+      "groupIds": [
+        "crosshead",
+        "crosshead-2",
+        "crosshead-3",
+        "crosshead-4",
+        "crosshead-5",
+        "crosshead-6",
+        "crosshead-7",
+        "crosshead-8",
+        "crosshead-9",
+        "crosshead-10",
+        "crosshead-11",
+        "crosshead-12"
+      ],
+      "zOrderIndices": [
+        10,
+        96,
+        103,
+        125,
+        127,
+        129,
+        131,
+        136,
+        140,
+        142,
+        150,
+        152
+      ],
+      "bytes": 59152
+    },
+    {
+      "name": "drive",
+      "file": "parts/drive.svg",
+      "groupCount": 37,
+      "groupIds": [
+        "drive",
+        "drive-2",
+        "drive-3",
+        "drive-4",
+        "drive-5",
+        "drive-6",
+        "drive-7",
+        "drive-8",
+        "drive-9",
+        "drive-10",
+        "drive-11",
+        "drive-12",
+        "drive-13",
+        "drive-14",
+        "drive-15",
+        "drive-16",
+        "drive-17",
+        "drive-18",
+        "drive-19",
+        "drive-20",
+        "drive-21",
+        "drive-22",
+        "drive-23",
+        "drive-24",
+        "drive-25",
+        "drive-26",
+        "drive-27",
+        "drive-28",
+        "drive-29",
+        "drive-30",
+        "drive-31",
+        "drive-32",
+        "drive-33",
+        "drive-34",
+        "drive-35",
+        "drive-36",
+        "drive-37"
+      ],
+      "zOrderIndices": [
+        19,
+        21,
+        24,
+        28,
+        31,
+        33,
+        36,
+        41,
+        43,
+        46,
+        52,
+        57,
+        65,
+        68,
+        72,
+        75,
+        79,
+        81,
+        83,
+        88,
+        105,
+        108,
+        128,
+        138,
+        143,
+        160,
+        162,
+        164,
+        166,
+        171,
+        180,
+        183,
+        188,
+        196,
+        199,
+        201,
+        203
+      ],
+      "bytes": 118024
+    },
+    {
+      "name": "load",
+      "file": "parts/load.svg",
+      "groupCount": 1,
+      "groupIds": [
+        "load"
+      ],
+      "zOrderIndices": [
+        27
+      ],
+      "bytes": 5609
+    },
+    {
+      "name": "controls",
+      "file": "parts/controls.svg",
+      "groupCount": 9,
+      "groupIds": [
+        "controls",
+        "controls-2",
+        "controls-3",
+        "controls-4",
+        "controls-5",
+        "controls-6",
+        "controls-7",
+        "controls-8",
+        "controls-9"
+      ],
+      "zOrderIndices": [
+        71,
+        98,
+        104,
+        107,
+        117,
+        119,
+        121,
+        175,
+        178
+      ],
+      "bytes": 25886
+    },
+    {
+      "name": "sensor",
+      "file": "parts/sensor.svg",
+      "groupCount": 11,
+      "groupIds": [
+        "sensor",
+        "sensor-2",
+        "sensor-3",
+        "sensor-4",
+        "sensor-5",
+        "sensor-6",
+        "sensor-7",
+        "sensor-8",
+        "sensor-9",
+        "sensor-10",
+        "sensor-11"
+      ],
+      "zOrderIndices": [
+        181,
+        185,
+        187,
+        190,
+        192,
+        202,
+        204,
+        206,
+        210,
+        212,
+        214
+      ],
+      "bytes": 24488
+    }
+  ],
+  "zOrder": [
+    {
+      "index": 0,
+      "tag": "defs",
+      "id": null,
+      "section": "_defs"
+    },
+    {
+      "index": 1,
+      "tag": "g",
+      "id": "base",
+      "section": "base"
+    },
+    {
+      "index": 2,
+      "tag": "g",
+      "id": "structure",
+      "section": "structure"
+    },
+    {
+      "index": 3,
+      "tag": "g",
+      "id": "base-2",
+      "section": "base"
+    },
+    {
+      "index": 4,
+      "tag": "g",
+      "id": "structure-2",
+      "section": "structure"
+    },
+    {
+      "index": 5,
+      "tag": "g",
+      "id": "base-3",
+      "section": "base"
+    },
+    {
+      "index": 6,
+      "tag": "g",
+      "id": "utilities",
+      "section": "utilities"
+    },
+    {
+      "index": 7,
+      "tag": "g",
+      "id": "structure-3",
+      "section": "structure"
+    },
+    {
+      "index": 8,
+      "tag": "g",
+      "id": "process",
+      "section": "process"
+    },
+    {
+      "index": 9,
+      "tag": "g",
+      "id": "structure-4",
+      "section": "structure"
+    },
+    {
+      "index": 10,
+      "tag": "g",
+      "id": "crosshead",
+      "section": "crosshead"
+    },
+    {
+      "index": 11,
+      "tag": "g",
+      "id": "utilities-2",
+      "section": "utilities"
+    },
+    {
+      "index": 12,
+      "tag": "g",
+      "id": "structure-5",
+      "section": "structure"
+    },
+    {
+      "index": 13,
+      "tag": "g",
+      "id": "utilities-3",
+      "section": "utilities"
+    },
+    {
+      "index": 14,
+      "tag": "g",
+      "id": "process-2",
+      "section": "process"
+    },
+    {
+      "index": 15,
+      "tag": "g",
+      "id": "base-4",
+      "section": "base"
+    },
+    {
+      "index": 16,
+      "tag": "g",
+      "id": "process-3",
+      "section": "process"
+    },
+    {
+      "index": 17,
+      "tag": "g",
+      "id": "base-5",
+      "section": "base"
+    },
+    {
+      "index": 18,
+      "tag": "g",
+      "id": "utilities-4",
+      "section": "utilities"
+    },
+    {
+      "index": 19,
+      "tag": "g",
+      "id": "drive",
+      "section": "drive"
+    },
+    {
+      "index": 20,
+      "tag": "g",
+      "id": "utilities-5",
+      "section": "utilities"
+    },
+    {
+      "index": 21,
+      "tag": "g",
+      "id": "drive-2",
+      "section": "drive"
+    },
+    {
+      "index": 22,
+      "tag": "g",
+      "id": "utilities-6",
+      "section": "utilities"
+    },
+    {
+      "index": 23,
+      "tag": "g",
+      "id": "structure-6",
+      "section": "structure"
+    },
+    {
+      "index": 24,
+      "tag": "g",
+      "id": "drive-3",
+      "section": "drive"
+    },
+    {
+      "index": 25,
+      "tag": "g",
+      "id": "process-4",
+      "section": "process"
+    },
+    {
+      "index": 26,
+      "tag": "g",
+      "id": "utilities-7",
+      "section": "utilities"
+    },
+    {
+      "index": 27,
+      "tag": "g",
+      "id": "load",
+      "section": "load"
+    },
+    {
+      "index": 28,
+      "tag": "g",
+      "id": "drive-4",
+      "section": "drive"
+    },
+    {
+      "index": 29,
+      "tag": "g",
+      "id": "process-5",
+      "section": "process"
+    },
+    {
+      "index": 30,
+      "tag": "g",
+      "id": "utilities-8",
+      "section": "utilities"
+    },
+    {
+      "index": 31,
+      "tag": "g",
+      "id": "drive-5",
+      "section": "drive"
+    },
+    {
+      "index": 32,
+      "tag": "g",
+      "id": "process-6",
+      "section": "process"
+    },
+    {
+      "index": 33,
+      "tag": "g",
+      "id": "drive-6",
+      "section": "drive"
+    },
+    {
+      "index": 34,
+      "tag": "g",
+      "id": "utilities-9",
+      "section": "utilities"
+    },
+    {
+      "index": 35,
+      "tag": "g",
+      "id": "process-7",
+      "section": "process"
+    },
+    {
+      "index": 36,
+      "tag": "g",
+      "id": "drive-7",
+      "section": "drive"
+    },
+    {
+      "index": 37,
+      "tag": "g",
+      "id": "utilities-10",
+      "section": "utilities"
+    },
+    {
+      "index": 38,
+      "tag": "g",
+      "id": "process-8",
+      "section": "process"
+    },
+    {
+      "index": 39,
+      "tag": "g",
+      "id": "utilities-11",
+      "section": "utilities"
+    },
+    {
+      "index": 40,
+      "tag": "g",
+      "id": "process-9",
+      "section": "process"
+    },
+    {
+      "index": 41,
+      "tag": "g",
+      "id": "drive-8",
+      "section": "drive"
+    },
+    {
+      "index": 42,
+      "tag": "g",
+      "id": "base-6",
+      "section": "base"
+    },
+    {
+      "index": 43,
+      "tag": "g",
+      "id": "drive-9",
+      "section": "drive"
+    },
+    {
+      "index": 44,
+      "tag": "g",
+      "id": "utilities-12",
+      "section": "utilities"
+    },
+    {
+      "index": 45,
+      "tag": "g",
+      "id": "base-7",
+      "section": "base"
+    },
+    {
+      "index": 46,
+      "tag": "g",
+      "id": "drive-10",
+      "section": "drive"
+    },
+    {
+      "index": 47,
+      "tag": "g",
+      "id": "utilities-13",
+      "section": "utilities"
+    },
+    {
+      "index": 48,
+      "tag": "g",
+      "id": "process-10",
+      "section": "process"
+    },
+    {
+      "index": 49,
+      "tag": "g",
+      "id": "utilities-14",
+      "section": "utilities"
+    },
+    {
+      "index": 50,
+      "tag": "g",
+      "id": "process-11",
+      "section": "process"
+    },
+    {
+      "index": 51,
+      "tag": "g",
+      "id": "structure-7",
+      "section": "structure"
+    },
+    {
+      "index": 52,
+      "tag": "g",
+      "id": "drive-11",
+      "section": "drive"
+    },
+    {
+      "index": 53,
+      "tag": "g",
+      "id": "process-12",
+      "section": "process"
+    },
+    {
+      "index": 54,
+      "tag": "g",
+      "id": "structure-8",
+      "section": "structure"
+    },
+    {
+      "index": 55,
+      "tag": "g",
+      "id": "utilities-15",
+      "section": "utilities"
+    },
+    {
+      "index": 56,
+      "tag": "g",
+      "id": "process-13",
+      "section": "process"
+    },
+    {
+      "index": 57,
+      "tag": "g",
+      "id": "drive-12",
+      "section": "drive"
+    },
+    {
+      "index": 58,
+      "tag": "g",
+      "id": "base-8",
+      "section": "base"
+    },
+    {
+      "index": 59,
+      "tag": "g",
+      "id": "utilities-16",
+      "section": "utilities"
+    },
+    {
+      "index": 60,
+      "tag": "g",
+      "id": "process-14",
+      "section": "process"
+    },
+    {
+      "index": 61,
+      "tag": "g",
+      "id": "structure-9",
+      "section": "structure"
+    },
+    {
+      "index": 62,
+      "tag": "g",
+      "id": "process-15",
+      "section": "process"
+    },
+    {
+      "index": 63,
+      "tag": "g",
+      "id": "base-9",
+      "section": "base"
+    },
+    {
+      "index": 64,
+      "tag": "g",
+      "id": "process-16",
+      "section": "process"
+    },
+    {
+      "index": 65,
+      "tag": "g",
+      "id": "drive-13",
+      "section": "drive"
+    },
+    {
+      "index": 66,
+      "tag": "g",
+      "id": "utilities-17",
+      "section": "utilities"
+    },
+    {
+      "index": 67,
+      "tag": "g",
+      "id": "structure-10",
+      "section": "structure"
+    },
+    {
+      "index": 68,
+      "tag": "g",
+      "id": "drive-14",
+      "section": "drive"
+    },
+    {
+      "index": 69,
+      "tag": "g",
+      "id": "utilities-18",
+      "section": "utilities"
+    },
+    {
+      "index": 70,
+      "tag": "g",
+      "id": "process-17",
+      "section": "process"
+    },
+    {
+      "index": 71,
+      "tag": "g",
+      "id": "controls",
+      "section": "controls"
+    },
+    {
+      "index": 72,
+      "tag": "g",
+      "id": "drive-15",
+      "section": "drive"
+    },
+    {
+      "index": 73,
+      "tag": "g",
+      "id": "base-10",
+      "section": "base"
+    },
+    {
+      "index": 74,
+      "tag": "g",
+      "id": "process-18",
+      "section": "process"
+    },
+    {
+      "index": 75,
+      "tag": "g",
+      "id": "drive-16",
+      "section": "drive"
+    },
+    {
+      "index": 76,
+      "tag": "g",
+      "id": "utilities-19",
+      "section": "utilities"
+    },
+    {
+      "index": 77,
+      "tag": "g",
+      "id": "base-11",
+      "section": "base"
+    },
+    {
+      "index": 78,
+      "tag": "g",
+      "id": "utilities-20",
+      "section": "utilities"
+    },
+    {
+      "index": 79,
+      "tag": "g",
+      "id": "drive-17",
+      "section": "drive"
+    },
+    {
+      "index": 80,
+      "tag": "g",
+      "id": "structure-11",
+      "section": "structure"
+    },
+    {
+      "index": 81,
+      "tag": "g",
+      "id": "drive-18",
+      "section": "drive"
+    },
+    {
+      "index": 82,
+      "tag": "g",
+      "id": "utilities-21",
+      "section": "utilities"
+    },
+    {
+      "index": 83,
+      "tag": "g",
+      "id": "drive-19",
+      "section": "drive"
+    },
+    {
+      "index": 84,
+      "tag": "g",
+      "id": "process-19",
+      "section": "process"
+    },
+    {
+      "index": 85,
+      "tag": "g",
+      "id": "utilities-22",
+      "section": "utilities"
+    },
+    {
+      "index": 86,
+      "tag": "g",
+      "id": "base-12",
+      "section": "base"
+    },
+    {
+      "index": 87,
+      "tag": "g",
+      "id": "process-20",
+      "section": "process"
+    },
+    {
+      "index": 88,
+      "tag": "g",
+      "id": "drive-20",
+      "section": "drive"
+    },
+    {
+      "index": 89,
+      "tag": "g",
+      "id": "process-21",
+      "section": "process"
+    },
+    {
+      "index": 90,
+      "tag": "g",
+      "id": "base-13",
+      "section": "base"
+    },
+    {
+      "index": 91,
+      "tag": "g",
+      "id": "structure-12",
+      "section": "structure"
+    },
+    {
+      "index": 92,
+      "tag": "g",
+      "id": "base-14",
+      "section": "base"
+    },
+    {
+      "index": 93,
+      "tag": "g",
+      "id": "process-22",
+      "section": "process"
+    },
+    {
+      "index": 94,
+      "tag": "g",
+      "id": "utilities-23",
+      "section": "utilities"
+    },
+    {
+      "index": 95,
+      "tag": "g",
+      "id": "base-15",
+      "section": "base"
+    },
+    {
+      "index": 96,
+      "tag": "g",
+      "id": "crosshead-2",
+      "section": "crosshead"
+    },
+    {
+      "index": 97,
+      "tag": "g",
+      "id": "base-16",
+      "section": "base"
+    },
+    {
+      "index": 98,
+      "tag": "g",
+      "id": "controls-2",
+      "section": "controls"
+    },
+    {
+      "index": 99,
+      "tag": "g",
+      "id": "base-17",
+      "section": "base"
+    },
+    {
+      "index": 100,
+      "tag": "g",
+      "id": "process-23",
+      "section": "process"
+    },
+    {
+      "index": 101,
+      "tag": "g",
+      "id": "structure-13",
+      "section": "structure"
+    },
+    {
+      "index": 102,
+      "tag": "g",
+      "id": "utilities-24",
+      "section": "utilities"
+    },
+    {
+      "index": 103,
+      "tag": "g",
+      "id": "crosshead-3",
+      "section": "crosshead"
+    },
+    {
+      "index": 104,
+      "tag": "g",
+      "id": "controls-3",
+      "section": "controls"
+    },
+    {
+      "index": 105,
+      "tag": "g",
+      "id": "drive-21",
+      "section": "drive"
+    },
+    {
+      "index": 106,
+      "tag": "g",
+      "id": "utilities-25",
+      "section": "utilities"
+    },
+    {
+      "index": 107,
+      "tag": "g",
+      "id": "controls-4",
+      "section": "controls"
+    },
+    {
+      "index": 108,
+      "tag": "g",
+      "id": "drive-22",
+      "section": "drive"
+    },
+    {
+      "index": 109,
+      "tag": "g",
+      "id": "process-24",
+      "section": "process"
+    },
+    {
+      "index": 110,
+      "tag": "g",
+      "id": "utilities-26",
+      "section": "utilities"
+    },
+    {
+      "index": 111,
+      "tag": "g",
+      "id": "process-25",
+      "section": "process"
+    },
+    {
+      "index": 112,
+      "tag": "g",
+      "id": "utilities-27",
+      "section": "utilities"
+    },
+    {
+      "index": 113,
+      "tag": "g",
+      "id": "process-26",
+      "section": "process"
+    },
+    {
+      "index": 114,
+      "tag": "g",
+      "id": "utilities-28",
+      "section": "utilities"
+    },
+    {
+      "index": 115,
+      "tag": "g",
+      "id": "structure-14",
+      "section": "structure"
+    },
+    {
+      "index": 116,
+      "tag": "g",
+      "id": "utilities-29",
+      "section": "utilities"
+    },
+    {
+      "index": 117,
+      "tag": "g",
+      "id": "controls-5",
+      "section": "controls"
+    },
+    {
+      "index": 118,
+      "tag": "g",
+      "id": "utilities-30",
+      "section": "utilities"
+    },
+    {
+      "index": 119,
+      "tag": "g",
+      "id": "controls-6",
+      "section": "controls"
+    },
+    {
+      "index": 120,
+      "tag": "g",
+      "id": "utilities-31",
+      "section": "utilities"
+    },
+    {
+      "index": 121,
+      "tag": "g",
+      "id": "controls-7",
+      "section": "controls"
+    },
+    {
+      "index": 122,
+      "tag": "g",
+      "id": "utilities-32",
+      "section": "utilities"
+    },
+    {
+      "index": 123,
+      "tag": "g",
+      "id": "structure-15",
+      "section": "structure"
+    },
+    {
+      "index": 124,
+      "tag": "g",
+      "id": "utilities-33",
+      "section": "utilities"
+    },
+    {
+      "index": 125,
+      "tag": "g",
+      "id": "crosshead-4",
+      "section": "crosshead"
+    },
+    {
+      "index": 126,
+      "tag": "g",
+      "id": "structure-16",
+      "section": "structure"
+    },
+    {
+      "index": 127,
+      "tag": "g",
+      "id": "crosshead-5",
+      "section": "crosshead"
+    },
+    {
+      "index": 128,
+      "tag": "g",
+      "id": "drive-23",
+      "section": "drive"
+    },
+    {
+      "index": 129,
+      "tag": "g",
+      "id": "crosshead-6",
+      "section": "crosshead"
+    },
+    {
+      "index": 130,
+      "tag": "g",
+      "id": "utilities-34",
+      "section": "utilities"
+    },
+    {
+      "index": 131,
+      "tag": "g",
+      "id": "crosshead-7",
+      "section": "crosshead"
+    },
+    {
+      "index": 132,
+      "tag": "g",
+      "id": "structure-17",
+      "section": "structure"
+    },
+    {
+      "index": 133,
+      "tag": "g",
+      "id": "utilities-35",
+      "section": "utilities"
+    },
+    {
+      "index": 134,
+      "tag": "g",
+      "id": "structure-18",
+      "section": "structure"
+    },
+    {
+      "index": 135,
+      "tag": "g",
+      "id": "utilities-36",
+      "section": "utilities"
+    },
+    {
+      "index": 136,
+      "tag": "g",
+      "id": "crosshead-8",
+      "section": "crosshead"
+    },
+    {
+      "index": 137,
+      "tag": "g",
+      "id": "utilities-37",
+      "section": "utilities"
+    },
+    {
+      "index": 138,
+      "tag": "g",
+      "id": "drive-24",
+      "section": "drive"
+    },
+    {
+      "index": 139,
+      "tag": "g",
+      "id": "utilities-38",
+      "section": "utilities"
+    },
+    {
+      "index": 140,
+      "tag": "g",
+      "id": "crosshead-9",
+      "section": "crosshead"
+    },
+    {
+      "index": 141,
+      "tag": "g",
+      "id": "utilities-39",
+      "section": "utilities"
+    },
+    {
+      "index": 142,
+      "tag": "g",
+      "id": "crosshead-10",
+      "section": "crosshead"
+    },
+    {
+      "index": 143,
+      "tag": "g",
+      "id": "drive-25",
+      "section": "drive"
+    },
+    {
+      "index": 144,
+      "tag": "g",
+      "id": "utilities-40",
+      "section": "utilities"
+    },
+    {
+      "index": 145,
+      "tag": "g",
+      "id": "structure-19",
+      "section": "structure"
+    },
+    {
+      "index": 146,
+      "tag": "g",
+      "id": "utilities-41",
+      "section": "utilities"
+    },
+    {
+      "index": 147,
+      "tag": "g",
+      "id": "structure-20",
+      "section": "structure"
+    },
+    {
+      "index": 148,
+      "tag": "g",
+      "id": "utilities-42",
+      "section": "utilities"
+    },
+    {
+      "index": 149,
+      "tag": "g",
+      "id": "structure-21",
+      "section": "structure"
+    },
+    {
+      "index": 150,
+      "tag": "g",
+      "id": "crosshead-11",
+      "section": "crosshead"
+    },
+    {
+      "index": 151,
+      "tag": "g",
+      "id": "structure-22",
+      "section": "structure"
+    },
+    {
+      "index": 152,
+      "tag": "g",
+      "id": "crosshead-12",
+      "section": "crosshead"
+    },
+    {
+      "index": 153,
+      "tag": "g",
+      "id": "utilities-43",
+      "section": "utilities"
+    },
+    {
+      "index": 154,
+      "tag": "g",
+      "id": "structure-23",
+      "section": "structure"
+    },
+    {
+      "index": 155,
+      "tag": "g",
+      "id": "utilities-44",
+      "section": "utilities"
+    },
+    {
+      "index": 156,
+      "tag": "g",
+      "id": "structure-24",
+      "section": "structure"
+    },
+    {
+      "index": 157,
+      "tag": "g",
+      "id": "utilities-45",
+      "section": "utilities"
+    },
+    {
+      "index": 158,
+      "tag": "g",
+      "id": "structure-25",
+      "section": "structure"
+    },
+    {
+      "index": 159,
+      "tag": "g",
+      "id": "utilities-46",
+      "section": "utilities"
+    },
+    {
+      "index": 160,
+      "tag": "g",
+      "id": "drive-26",
+      "section": "drive"
+    },
+    {
+      "index": 161,
+      "tag": "g",
+      "id": "utilities-47",
+      "section": "utilities"
+    },
+    {
+      "index": 162,
+      "tag": "g",
+      "id": "drive-27",
+      "section": "drive"
+    },
+    {
+      "index": 163,
+      "tag": "g",
+      "id": "utilities-48",
+      "section": "utilities"
+    },
+    {
+      "index": 164,
+      "tag": "g",
+      "id": "drive-28",
+      "section": "drive"
+    },
+    {
+      "index": 165,
+      "tag": "g",
+      "id": "utilities-49",
+      "section": "utilities"
+    },
+    {
+      "index": 166,
+      "tag": "g",
+      "id": "drive-29",
+      "section": "drive"
+    },
+    {
+      "index": 167,
+      "tag": "g",
+      "id": "utilities-50",
+      "section": "utilities"
+    },
+    {
+      "index": 168,
+      "tag": "g",
+      "id": "structure-26",
+      "section": "structure"
+    },
+    {
+      "index": 169,
+      "tag": "g",
+      "id": "utilities-51",
+      "section": "utilities"
+    },
+    {
+      "index": 170,
+      "tag": "g",
+      "id": "structure-27",
+      "section": "structure"
+    },
+    {
+      "index": 171,
+      "tag": "g",
+      "id": "drive-30",
+      "section": "drive"
+    },
+    {
+      "index": 172,
+      "tag": "g",
+      "id": "structure-28",
+      "section": "structure"
+    },
+    {
+      "index": 173,
+      "tag": "g",
+      "id": "utilities-52",
+      "section": "utilities"
+    },
+    {
+      "index": 174,
+      "tag": "g",
+      "id": "structure-29",
+      "section": "structure"
+    },
+    {
+      "index": 175,
+      "tag": "g",
+      "id": "controls-8",
+      "section": "controls"
+    },
+    {
+      "index": 176,
+      "tag": "g",
+      "id": "structure-30",
+      "section": "structure"
+    },
+    {
+      "index": 177,
+      "tag": "g",
+      "id": "utilities-53",
+      "section": "utilities"
+    },
+    {
+      "index": 178,
+      "tag": "g",
+      "id": "controls-9",
+      "section": "controls"
+    },
+    {
+      "index": 179,
+      "tag": "g",
+      "id": "structure-31",
+      "section": "structure"
+    },
+    {
+      "index": 180,
+      "tag": "g",
+      "id": "drive-31",
+      "section": "drive"
+    },
+    {
+      "index": 181,
+      "tag": "g",
+      "id": "sensor",
+      "section": "sensor"
+    },
+    {
+      "index": 182,
+      "tag": "g",
+      "id": "utilities-54",
+      "section": "utilities"
+    },
+    {
+      "index": 183,
+      "tag": "g",
+      "id": "drive-32",
+      "section": "drive"
+    },
+    {
+      "index": 184,
+      "tag": "g",
+      "id": "utilities-55",
+      "section": "utilities"
+    },
+    {
+      "index": 185,
+      "tag": "g",
+      "id": "sensor-2",
+      "section": "sensor"
+    },
+    {
+      "index": 186,
+      "tag": "g",
+      "id": "utilities-56",
+      "section": "utilities"
+    },
+    {
+      "index": 187,
+      "tag": "g",
+      "id": "sensor-3",
+      "section": "sensor"
+    },
+    {
+      "index": 188,
+      "tag": "g",
+      "id": "drive-33",
+      "section": "drive"
+    },
+    {
+      "index": 189,
+      "tag": "g",
+      "id": "utilities-57",
+      "section": "utilities"
+    },
+    {
+      "index": 190,
+      "tag": "g",
+      "id": "sensor-4",
+      "section": "sensor"
+    },
+    {
+      "index": 191,
+      "tag": "g",
+      "id": "utilities-58",
+      "section": "utilities"
+    },
+    {
+      "index": 192,
+      "tag": "g",
+      "id": "sensor-5",
+      "section": "sensor"
+    },
+    {
+      "index": 193,
+      "tag": "g",
+      "id": "utilities-59",
+      "section": "utilities"
+    },
+    {
+      "index": 194,
+      "tag": "g",
+      "id": "structure-32",
+      "section": "structure"
+    },
+    {
+      "index": 195,
+      "tag": "g",
+      "id": "utilities-60",
+      "section": "utilities"
+    },
+    {
+      "index": 196,
+      "tag": "g",
+      "id": "drive-34",
+      "section": "drive"
+    },
+    {
+      "index": 197,
+      "tag": "g",
+      "id": "structure-33",
+      "section": "structure"
+    },
+    {
+      "index": 198,
+      "tag": "g",
+      "id": "utilities-61",
+      "section": "utilities"
+    },
+    {
+      "index": 199,
+      "tag": "g",
+      "id": "drive-35",
+      "section": "drive"
+    },
+    {
+      "index": 200,
+      "tag": "g",
+      "id": "utilities-62",
+      "section": "utilities"
+    },
+    {
+      "index": 201,
+      "tag": "g",
+      "id": "drive-36",
+      "section": "drive"
+    },
+    {
+      "index": 202,
+      "tag": "g",
+      "id": "sensor-6",
+      "section": "sensor"
+    },
+    {
+      "index": 203,
+      "tag": "g",
+      "id": "drive-37",
+      "section": "drive"
+    },
+    {
+      "index": 204,
+      "tag": "g",
+      "id": "sensor-7",
+      "section": "sensor"
+    },
+    {
+      "index": 205,
+      "tag": "g",
+      "id": "utilities-63",
+      "section": "utilities"
+    },
+    {
+      "index": 206,
+      "tag": "g",
+      "id": "sensor-8",
+      "section": "sensor"
+    },
+    {
+      "index": 207,
+      "tag": "g",
+      "id": "structure-34",
+      "section": "structure"
+    },
+    {
+      "index": 208,
+      "tag": "g",
+      "id": "utilities-64",
+      "section": "utilities"
+    },
+    {
+      "index": 209,
+      "tag": "g",
+      "id": "structure-35",
+      "section": "structure"
+    },
+    {
+      "index": 210,
+      "tag": "g",
+      "id": "sensor-9",
+      "section": "sensor"
+    },
+    {
+      "index": 211,
+      "tag": "g",
+      "id": "utilities-65",
+      "section": "utilities"
+    },
+    {
+      "index": 212,
+      "tag": "g",
+      "id": "sensor-10",
+      "section": "sensor"
+    },
+    {
+      "index": 213,
+      "tag": "g",
+      "id": "utilities-66",
+      "section": "utilities"
+    },
+    {
+      "index": 214,
+      "tag": "g",
+      "id": "sensor-11",
+      "section": "sensor"
+    },
+    {
+      "index": 215,
+      "tag": "g",
+      "id": "utilities-67",
+      "section": "utilities"
+    },
+    {
+      "index": 216,
+      "tag": "g",
+      "id": "structure-36",
+      "section": "structure"
+    },
+    {
+      "index": 217,
+      "tag": "g",
+      "id": "utilities-68",
+      "section": "utilities"
+    },
+    {
+      "index": 218,
+      "tag": "g",
+      "id": "structure-37",
+      "section": "structure"
+    }
+  ]
+}

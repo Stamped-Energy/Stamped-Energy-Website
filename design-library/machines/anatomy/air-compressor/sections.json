@@ -1,0 +1,151 @@
+{
+  "figure": "air-compressor",
+  "sections": [
+    {
+      "name": "base",
+      "ids": [
+        "base",
+        "base-2",
+        "base-3",
+        "base-4",
+        "base-5",
+        "base-6",
+        "base-7",
+        "base-8",
+        "base-9",
+        "base-10",
+        "base-11"
+      ]
+    },
+    {
+      "name": "structure",
+      "ids": [
+        "structure",
+        "structure-2",
+        "structure-3",
+        "structure-4",
+        "structure-5"
+      ]
+    },
+    {
+      "name": "controls",
+      "ids": [
+        "controls",
+        "controls-2",
+        "controls-3",
+        "controls-4",
+        "controls-5",
+        "controls-6"
+      ]
+    },
+    {
+      "name": "process",
+      "ids": [
+        "process",
+        "process-2",
+        "process-3",
+        "process-4",
+        "process-5",
+        "process-6",
+        "process-7",
+        "process-8",
+        "process-9",
+        "process-10",
+        "process-11",
+        "process-12",
+        "process-13",
+        "process-14",
+        "process-15",
+        "process-16"
+      ]
+    },
+    {
+      "name": "drive",
+      "ids": [
+        "drive",
+        "drive-2",
+        "drive-3",
+        "drive-4",
+        "drive-5",
+        "drive-6",
+        "drive-7",
+        "drive-8",
+        "drive-9",
+        "drive-10"
+      ]
+    },
+    {
+      "name": "utilities",
+      "ids": [
+        "utilities",
+        "utilities-2",
+        "utilities-3",
+        "utilities-4",
+        "utilities-5",
+        "utilities-6",
+        "utilities-7",
+        "utilities-8",
+        "utilities-9",
+        "utilities-10",
+        "utilities-11",
+        "utilities-12",
+        "utilities-13",
+        "utilities-14",
+        "utilities-15",
+        "utilities-16",
+        "utilities-17",
+        "utilities-18",
+        "utilities-19",
+        "utilities-20",
+        "utilities-21",
+        "utilities-22",
+        "utilities-23",
+        "utilities-24",
+        "utilities-25",
+        "utilities-26",
+        "utilities-27"
+      ]
+    },
+    {
+      "name": "receiver",
+      "ids": [
+        "receiver",
+        "receiver-2",
+        "receiver-3",
+        "receiver-4",
+        "receiver-5",
+        "receiver-6",
+        "receiver-7",
+        "receiver-8",
+        "receiver-9",
+        "receiver-10",
+        "receiver-11",
+        "receiver-12",
+        "receiver-13",
+        "receiver-14",
+        "receiver-15",
+        "receiver-16"
+      ]
+    },
+    {
+      "name": "dryer",
+      "ids": [
+        "dryer",
+        "dryer-2",
+        "dryer-3"
+      ]
+    },
+    {
+      "name": "sensor",
+      "ids": [
+        "sensor",
+        "sensor-2",
+        "sensor-3",
+        "sensor-4",
+        "sensor-5",
+        "sensor-6",
+        "sensor-7"
+      ]
+    }
+  ]
+}

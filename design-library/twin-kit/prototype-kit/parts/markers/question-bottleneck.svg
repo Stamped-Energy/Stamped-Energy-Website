@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-part="markers/question-bottleneck" data-kind="template" data-params="ring outer">
+<!-- Bottleneck for the current question: solid coral ring. Pair with a coral chip naming the question. -->
+<polygon points="{{ring}}" fill="rgba(247,84,64,0.07)" stroke="#F75440" stroke-width="1.6" stroke-linejoin="round" />
+</svg>

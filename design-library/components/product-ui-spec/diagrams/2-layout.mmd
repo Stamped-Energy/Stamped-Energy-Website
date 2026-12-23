@@ -1,0 +1,14 @@
+flowchart LR
+  subgraph Window[Canvas]
+    Rail[Icon rail 56px: Home, Inbox, Process, Quality, Plant, Ask, Planning soon, Settings, Activity]
+    subgraph Workspace[Workspace panel]
+      Crumb[Breadcrumb bar 44px: Plant / Area / Line / Asset, search, role switcher, connection and lease tag]
+      Content[Content column: eyebrow, title, sections]
+      Context[Context column 4 of 12 at 1440px and up]
+    end
+    AskPanel[Ask side panel, opens from any screen]
+  end
+  Rail --> Crumb
+  Crumb --> Content
+  Content --> Context
+  Content -. opens .-> AskPanel

@@ -1,0 +1,5252 @@
+{
+ "version": 1,
+ "description": "Stamped Living Digital Twin machine components. One SVG per archetype variant and state, transparent background, no text.",
+ "unit": 32,
+ "stroke": 1,
+ "projection": {
+  "type": "isometric-30",
+  "note": "Grid point (x, y, z) maps to screen (origin.x + (x - y) * cos30 * unit, origin.y + (x + y) * 0.5 * unit - z * unit). x runs along the line (down right), y across it (down left), z up.",
+  "cos30": 0.866025,
+  "sin30": 0.5
+ },
+ "placement": "To place a component with its footprint origin at grid (gx, gy): compute the screen point P of (gx, gy, 0) with the same unit, then draw the SVG at (P.x - anchor.x, P.y - anchor.y). Scale unit and anchor together if you use another unit. Draw back to front by increasing gx + w/2 + gy + d/2.",
+ "states": [
+  "normal",
+  "selected",
+  "bottleneck",
+  "constraint",
+  "dimmed"
+ ],
+ "components": [
+  {
+   "id": "pallets--normal",
+   "archetype": "pallets",
+   "variant": "pallets",
+   "params": {
+    "count": 1,
+    "cargo": "boxes"
+   },
+   "state": "normal",
+   "file": "svg/pallets--normal.svg",
+   "size": {
+    "width": 104,
+    "height": 104
+   },
+   "anchor": {
+    "x": 52,
+    "y": 41
+   },
+   "footprint": {
+    "w": 2,
+    "d": 2
+   },
+   "height": 1.4
+  },
+  {
+   "id": "pallets--selected",
+   "archetype": "pallets",
+   "variant": "pallets",
+   "params": {
+    "count": 1,
+    "cargo": "boxes"
+   },
+   "state": "selected",
+   "file": "svg/pallets--selected.svg",
+   "size": {
+    "width": 176,
+    "height": 125
+   },
+   "anchor": {
+    "x": 88,
+    "y": 41
+   },
+   "footprint": {
+    "w": 2,
+    "d": 2
+   },
+   "height": 1.4
+  },
+  {
+   "id": "pallets--bottleneck",
+   "archetype": "pallets",
+   "variant": "pallets",
+   "params": {
+    "count": 1,
+    "cargo": "boxes"
+   },
+   "state": "bottleneck",
+   "file": "svg/pallets--bottleneck.svg",
+   "size": {
+    "width": 104,
+    "height": 104
+   },
+   "anchor": {
+    "x": 52,
+    "y": 41
+   },
+   "footprint": {
+    "w": 2,
+    "d": 2
+   },
+   "height": 1.4
+  },
+  {
+   "id": "pallets--constraint",
+   "archetype": "pallets",
+   "variant": "pallets",
+   "params": {
+    "count": 1,
+    "cargo": "boxes"
+   },
+   "state": "constraint",
+   "file": "svg/pallets--constraint.svg",
+   "size": {
+    "width": 104,
+    "height": 104
+   },
+   "anchor": {
+    "x": 52,
+    "y": 41
+   },
+   "footprint": {
+    "w": 2,
+    "d": 2
+   },
+   "height": 1.4
+  },
+  {
+   "id": "pallets--dimmed",
+   "archetype": "pallets",
+   "variant": "pallets",
+   "params": {
+    "count": 1,
+    "cargo": "boxes"
+   },
+   "state": "dimmed",
+   "file": "svg/pallets--dimmed.svg",
+   "size": {
+    "width": 104,
+    "height": 104
+   },
+   "anchor": {
+    "x": 52,
+    "y": 41
+   },
+   "footprint": {
+    "w": 2,
+    "d": 2
+   },
+   "height": 1.4
+  },
+  {
+   "id": "pallets-billets--normal",
+   "archetype": "pallets",
+   "variant": "pallets-billets",
+   "params": {
+    "count": 1,
+    "cargo": "billets"
+   },
+   "state": "normal",
+   "file": "svg/pallets-billets--normal.svg",
+   "size": {
+    "width": 104,
+    "height": 88
+   },
+   "anchor": {
+    "x": 52,
+    "y": 25
+   },
+   "footprint": {
+    "w": 2,
+    "d": 2
+   },
+   "height": 1
+  },
+  {
+   "id": "pallets-billets--selected",
+   "archetype": "pallets",
+   "variant": "pallets-billets",
+   "params": {
+    "count": 1,
+    "cargo": "billets"
+   },
+   "state": "selected",
+   "file": "svg/pallets-billets--selected.svg",
+   "size": {
+    "width": 176,
+    "height": 109
+   },
+   "anchor": {
+    "x": 88,
+    "y": 25
+   },
+   "footprint": {
+    "w": 2,
+    "d": 2
+   },
+   "height": 1
+  },
+  {
+   "id": "pallets-billets--bottleneck",
+   "archetype": "pallets",
+   "variant": "pallets-billets",
+   "params": {
+    "count": 1,
+    "cargo": "billets"
+   },
+   "state": "bottleneck",
+   "file": "svg/pallets-billets--bottleneck.svg",
+   "size": {
+    "width": 104,
+    "height": 88
+   },
+   "anchor": {
+    "x": 52,
+    "y": 25
+   },
+   "footprint": {
+    "w": 2,
+    "d": 2
+   },
+   "height": 1
+  },
+  {
+   "id": "pallets-billets--constraint",
+   "archetype": "pallets",
+   "variant": "pallets-billets",
+   "params": {
+    "count": 1,
+    "cargo": "billets"
+   },
+   "state": "constraint",
+   "file": "svg/pallets-billets--constraint.svg",
+   "size": {
+    "width": 104,
+    "height": 88
+   },
+   "anchor": {
+    "x": 52,
+    "y": 25
+   },
+   "footprint": {
+    "w": 2,
+    "d": 2
+   },
+   "height": 1
+  },
+  {
+   "id": "pallets-billets--dimmed",
+   "archetype": "pallets",
+   "variant": "pallets-billets",
+   "params": {
+    "count": 1,
+    "cargo": "billets"
+   },
+   "state": "dimmed",
+   "file": "svg/pallets-billets--dimmed.svg",
+   "size": {
+    "width": 104,
+    "height": 88
+   },
+   "anchor": {
+    "x": 52,
+    "y": 25
+   },
+   "footprint": {
+    "w": 2,
+    "d": 2
+   },
+   "height": 1
+  },
+  {
+   "id": "pallets-plates--normal",
+   "archetype": "pallets",
+   "variant": "pallets-plates",
+   "params": {
+    "count": 1,
+    "cargo": "plates"
+   },
+   "state": "normal",
+   "file": "svg/pallets-plates--normal.svg",
+   "size": {
+    "width": 104,
+    "height": 88
+   },
+   "anchor": {
+    "x": 52,
+    "y": 25
+   },
+   "footprint": {
+    "w": 2,
+    "d": 2
+   },
+   "height": 0.9
+  },
+  {
+   "id": "pallets-plates--selected",
+   "archetype": "pallets",
+   "variant": "pallets-plates",
+   "params": {
+    "count": 1,
+    "cargo": "plates"
+   },
+   "state": "selected",
+   "file": "svg/pallets-plates--selected.svg",
+   "size": {
+    "width": 176,
+    "height": 109
+   },
+   "anchor": {
+    "x": 88,
+    "y": 25
+   },
+   "footprint": {
+    "w": 2,
+    "d": 2
+   },
+   "height": 0.9
+  },
+  {
+   "id": "pallets-plates--bottleneck",
+   "archetype": "pallets",
+   "variant": "pallets-plates",
+   "params": {
+    "count": 1,
+    "cargo": "plates"
+   },
+   "state": "bottleneck",
+   "file": "svg/pallets-plates--bottleneck.svg",
+   "size": {
+    "width": 104,
+    "height": 88
+   },
+   "anchor": {
+    "x": 52,
+    "y": 25
+   },
+   "footprint": {
+    "w": 2,
+    "d": 2
+   },
+   "height": 0.9
+  },
+  {
+   "id": "pallets-plates--constraint",
+   "archetype": "pallets",
+   "variant": "pallets-plates",
+   "params": {
+    "count": 1,
+    "cargo": "plates"
+   },
+   "state": "constraint",
+   "file": "svg/pallets-plates--constraint.svg",
+   "size": {
+    "width": 104,
+    "height": 88
+   },
+   "anchor": {
+    "x": 52,
+    "y": 25
+   },
+   "footprint": {
+    "w": 2,
+    "d": 2
+   },
+   "height": 0.9
+  },
+  {
+   "id": "pallets-plates--dimmed",
+   "archetype": "pallets",
+   "variant": "pallets-plates",
+   "params": {
+    "count": 1,
+    "cargo": "plates"
+   },
+   "state": "dimmed",
+   "file": "svg/pallets-plates--dimmed.svg",
+   "size": {
+    "width": 104,
+    "height": 88
+   },
+   "anchor": {
+    "x": 52,
+    "y": 25
+   },
+   "footprint": {
+    "w": 2,
+    "d": 2
+   },
+   "height": 0.9
+  },
+  {
+   "id": "heater--normal",
+   "archetype": "heater",
+   "variant": "heater",
+   "params": {},
+   "state": "normal",
+   "file": "svg/heater--normal.svg",
+   "size": {
+    "width": 143,
+    "height": 152
+   },
+   "anchor": {
+    "x": 63,
+    "y": 70
+   },
+   "footprint": {
+    "w": 3.4,
+    "d": 2.2
+   },
+   "height": 2.1
+  },
+  {
+   "id": "heater--selected",
+   "archetype": "heater",
+   "variant": "heater",
+   "params": {},
+   "state": "selected",
+   "file": "svg/heater--selected.svg",
+   "size": {
+    "width": 221,
+    "height": 180
+   },
+   "anchor": {
+    "x": 94,
+    "y": 70
+   },
+   "footprint": {
+    "w": 3.4,
+    "d": 2.2
+   },
+   "height": 2.1
+  },
+  {
+   "id": "heater--bottleneck",
+   "archetype": "heater",
+   "variant": "heater",
+   "params": {},
+   "state": "bottleneck",
+   "file": "svg/heater--bottleneck.svg",
+   "size": {
+    "width": 143,
+    "height": 152
+   },
+   "anchor": {
+    "x": 63,
+    "y": 70
+   },
+   "footprint": {
+    "w": 3.4,
+    "d": 2.2
+   },
+   "height": 2.1
+  },
+  {
+   "id": "heater--constraint",
+   "archetype": "heater",
+   "variant": "heater",
+   "params": {},
+   "state": "constraint",
+   "file": "svg/heater--constraint.svg",
+   "size": {
+    "width": 143,
+    "height": 152
+   },
+   "anchor": {
+    "x": 63,
+    "y": 70
+   },
+   "footprint": {
+    "w": 3.4,
+    "d": 2.2
+   },
+   "height": 2.1
+  },
+  {
+   "id": "heater--dimmed",
+   "archetype": "heater",
+   "variant": "heater",
+   "params": {},
+   "state": "dimmed",
+   "file": "svg/heater--dimmed.svg",
+   "size": {
+    "width": 143,
+    "height": 152
+   },
+   "anchor": {
+    "x": 63,
+    "y": 70
+   },
+   "footprint": {
+    "w": 3.4,
+    "d": 2.2
+   },
+   "height": 2.1
+  },
+  {
+   "id": "press--normal",
+   "archetype": "press",
+   "variant": "press",
+   "params": {},
+   "state": "normal",
+   "file": "svg/press--normal.svg",
+   "size": {
+    "width": 177,
+    "height": 270
+   },
+   "anchor": {
+    "x": 86,
+    "y": 168
+   },
+   "footprint": {
+    "w": 3.2,
+    "d": 3
+   },
+   "height": 5.6
+  },
+  {
+   "id": "press--selected",
+   "archetype": "press",
+   "variant": "press",
+   "params": {},
+   "state": "selected",
+   "file": "svg/press--selected.svg",
+   "size": {
+    "width": 238,
+    "height": 287
+   },
+   "anchor": {
+    "x": 116,
+    "y": 168
+   },
+   "footprint": {
+    "w": 3.2,
+    "d": 3
+   },
+   "height": 5.6
+  },
+  {
+   "id": "press--bottleneck",
+   "archetype": "press",
+   "variant": "press",
+   "params": {},
+   "state": "bottleneck",
+   "file": "svg/press--bottleneck.svg",
+   "size": {
+    "width": 177,
+    "height": 270
+   },
+   "anchor": {
+    "x": 86,
+    "y": 168
+   },
+   "footprint": {
+    "w": 3.2,
+    "d": 3
+   },
+   "height": 5.6
+  },
+  {
+   "id": "press--constraint",
+   "archetype": "press",
+   "variant": "press",
+   "params": {},
+   "state": "constraint",
+   "file": "svg/press--constraint.svg",
+   "size": {
+    "width": 177,
+    "height": 270
+   },
+   "anchor": {
+    "x": 86,
+    "y": 168
+   },
+   "footprint": {
+    "w": 3.2,
+    "d": 3
+   },
+   "height": 5.6
+  },
+  {
+   "id": "press--dimmed",
+   "archetype": "press",
+   "variant": "press",
+   "params": {},
+   "state": "dimmed",
+   "file": "svg/press--dimmed.svg",
+   "size": {
+    "width": 177,
+    "height": 270
+   },
+   "anchor": {
+    "x": 86,
+    "y": 168
+   },
+   "footprint": {
+    "w": 3.2,
+    "d": 3
+   },
+   "height": 5.6
+  },
+  {
+   "id": "furnace--normal",
+   "archetype": "furnace",
+   "variant": "furnace",
+   "params": {},
+   "state": "normal",
+   "file": "svg/furnace--normal.svg",
+   "size": {
+    "width": 205,
+    "height": 206
+   },
+   "anchor": {
+    "x": 75,
+    "y": 88
+   },
+   "footprint": {
+    "w": 4.6,
+    "d": 2.6
+   },
+   "height": 3.4
+  },
+  {
+   "id": "furnace--selected",
+   "archetype": "furnace",
+   "variant": "furnace",
+   "params": {},
+   "state": "selected",
+   "file": "svg/furnace--selected.svg",
+   "size": {
+    "width": 265,
+    "height": 223
+   },
+   "anchor": {
+    "x": 105,
+    "y": 88
+   },
+   "footprint": {
+    "w": 4.6,
+    "d": 2.6
+   },
+   "height": 3.4
+  },
+  {
+   "id": "furnace--bottleneck",
+   "archetype": "furnace",
+   "variant": "furnace",
+   "params": {},
+   "state": "bottleneck",
+   "file": "svg/furnace--bottleneck.svg",
+   "size": {
+    "width": 205,
+    "height": 206
+   },
+   "anchor": {
+    "x": 75,
+    "y": 88
+   },
+   "footprint": {
+    "w": 4.6,
+    "d": 2.6
+   },
+   "height": 3.4
+  },
+  {
+   "id": "furnace--constraint",
+   "archetype": "furnace",
+   "variant": "furnace",
+   "params": {},
+   "state": "constraint",
+   "file": "svg/furnace--constraint.svg",
+   "size": {
+    "width": 205,
+    "height": 206
+   },
+   "anchor": {
+    "x": 75,
+    "y": 88
+   },
+   "footprint": {
+    "w": 4.6,
+    "d": 2.6
+   },
+   "height": 3.4
+  },
+  {
+   "id": "furnace--dimmed",
+   "archetype": "furnace",
+   "variant": "furnace",
+   "params": {},
+   "state": "dimmed",
+   "file": "svg/furnace--dimmed.svg",
+   "size": {
+    "width": 205,
+    "height": 206
+   },
+   "anchor": {
+    "x": 75,
+    "y": 88
+   },
+   "footprint": {
+    "w": 4.6,
+    "d": 2.6
+   },
+   "height": 3.4
+  },
+  {
+   "id": "quench--normal",
+   "archetype": "quench",
+   "variant": "quench",
+   "params": {},
+   "state": "normal",
+   "file": "svg/quench--normal.svg",
+   "size": {
+    "width": 138,
+    "height": 174
+   },
+   "anchor": {
+    "x": 69,
+    "y": 88
+   },
+   "footprint": {
+    "w": 2.8,
+    "d": 2.8
+   },
+   "height": 3.3
+  },
+  {
+   "id": "quench--selected",
+   "archetype": "quench",
+   "variant": "quench",
+   "params": {},
+   "state": "selected",
+   "file": "svg/quench--selected.svg",
+   "size": {
+    "width": 222,
+    "height": 198
+   },
+   "anchor": {
+    "x": 111,
+    "y": 88
+   },
+   "footprint": {
+    "w": 2.8,
+    "d": 2.8
+   },
+   "height": 3.3
+  },
+  {
+   "id": "quench--bottleneck",
+   "archetype": "quench",
+   "variant": "quench",
+   "params": {},
+   "state": "bottleneck",
+   "file": "svg/quench--bottleneck.svg",
+   "size": {
+    "width": 138,
+    "height": 174
+   },
+   "anchor": {
+    "x": 69,
+    "y": 88
+   },
+   "footprint": {
+    "w": 2.8,
+    "d": 2.8
+   },
+   "height": 3.3
+  },
+  {
+   "id": "quench--constraint",
+   "archetype": "quench",
+   "variant": "quench",
+   "params": {},
+   "state": "constraint",
+   "file": "svg/quench--constraint.svg",
+   "size": {
+    "width": 138,
+    "height": 174
+   },
+   "anchor": {
+    "x": 69,
+    "y": 88
+   },
+   "footprint": {
+    "w": 2.8,
+    "d": 2.8
+   },
+   "height": 3.3
+  },
+  {
+   "id": "quench--dimmed",
+   "archetype": "quench",
+   "variant": "quench",
+   "params": {},
+   "state": "dimmed",
+   "file": "svg/quench--dimmed.svg",
+   "size": {
+    "width": 138,
+    "height": 174
+   },
+   "anchor": {
+    "x": 69,
+    "y": 88
+   },
+   "footprint": {
+    "w": 2.8,
+    "d": 2.8
+   },
+   "height": 3.3
+  },
+  {
+   "id": "cnc--normal",
+   "archetype": "cnc",
+   "variant": "cnc",
+   "params": {},
+   "state": "normal",
+   "file": "svg/cnc--normal.svg",
+   "size": {
+    "width": 160,
+    "height": 160
+   },
+   "anchor": {
+    "x": 69,
+    "y": 76
+   },
+   "footprint": {
+    "w": 3.4,
+    "d": 2.4
+   },
+   "height": 2.9
+  },
+  {
+   "id": "cnc--selected",
+   "archetype": "cnc",
+   "variant": "cnc",
+   "params": {},
+   "state": "selected",
+   "file": "svg/cnc--selected.svg",
+   "size": {
+    "width": 226,
+    "height": 189
+   },
+   "anchor": {
+    "x": 99,
+    "y": 76
+   },
+   "footprint": {
+    "w": 3.4,
+    "d": 2.4
+   },
+   "height": 2.9
+  },
+  {
+   "id": "cnc--bottleneck",
+   "archetype": "cnc",
+   "variant": "cnc",
+   "params": {},
+   "state": "bottleneck",
+   "file": "svg/cnc--bottleneck.svg",
+   "size": {
+    "width": 160,
+    "height": 160
+   },
+   "anchor": {
+    "x": 69,
+    "y": 76
+   },
+   "footprint": {
+    "w": 3.4,
+    "d": 2.4
+   },
+   "height": 2.9
+  },
+  {
+   "id": "cnc--constraint",
+   "archetype": "cnc",
+   "variant": "cnc",
+   "params": {},
+   "state": "constraint",
+   "file": "svg/cnc--constraint.svg",
+   "size": {
+    "width": 160,
+    "height": 160
+   },
+   "anchor": {
+    "x": 69,
+    "y": 76
+   },
+   "footprint": {
+    "w": 3.4,
+    "d": 2.4
+   },
+   "height": 2.9
+  },
+  {
+   "id": "cnc--dimmed",
+   "archetype": "cnc",
+   "variant": "cnc",
+   "params": {},
+   "state": "dimmed",
+   "file": "svg/cnc--dimmed.svg",
+   "size": {
+    "width": 160,
+    "height": 160
+   },
+   "anchor": {
+    "x": 69,
+    "y": 76
+   },
+   "footprint": {
+    "w": 3.4,
+    "d": 2.4
+   },
+   "height": 2.9
+  },
+  {
+   "id": "inspection--normal",
+   "archetype": "inspection",
+   "variant": "inspection",
+   "params": {},
+   "state": "normal",
+   "file": "svg/inspection--normal.svg",
+   "size": {
+    "width": 138,
+    "height": 165
+   },
+   "anchor": {
+    "x": 63,
+    "y": 79
+   },
+   "footprint": {
+    "w": 3,
+    "d": 2.6
+   },
+   "height": 2.9
+  },
+  {
+   "id": "inspection--selected",
+   "archetype": "inspection",
+   "variant": "inspection",
+   "params": {},
+   "state": "selected",
+   "file": "svg/inspection--selected.svg",
+   "size": {
+    "width": 221,
+    "height": 189
+   },
+   "anchor": {
+    "x": 105,
+    "y": 79
+   },
+   "footprint": {
+    "w": 3,
+    "d": 2.6
+   },
+   "height": 2.9
+  },
+  {
+   "id": "inspection--bottleneck",
+   "archetype": "inspection",
+   "variant": "inspection",
+   "params": {},
+   "state": "bottleneck",
+   "file": "svg/inspection--bottleneck.svg",
+   "size": {
+    "width": 138,
+    "height": 165
+   },
+   "anchor": {
+    "x": 63,
+    "y": 79
+   },
+   "footprint": {
+    "w": 3,
+    "d": 2.6
+   },
+   "height": 2.9
+  },
+  {
+   "id": "inspection--constraint",
+   "archetype": "inspection",
+   "variant": "inspection",
+   "params": {},
+   "state": "constraint",
+   "file": "svg/inspection--constraint.svg",
+   "size": {
+    "width": 138,
+    "height": 165
+   },
+   "anchor": {
+    "x": 63,
+    "y": 79
+   },
+   "footprint": {
+    "w": 3,
+    "d": 2.6
+   },
+   "height": 2.9
+  },
+  {
+   "id": "inspection--dimmed",
+   "archetype": "inspection",
+   "variant": "inspection",
+   "params": {},
+   "state": "dimmed",
+   "file": "svg/inspection--dimmed.svg",
+   "size": {
+    "width": 138,
+    "height": 165
+   },
+   "anchor": {
+    "x": 63,
+    "y": 79
+   },
+   "footprint": {
+    "w": 3,
+    "d": 2.6
+   },
+   "height": 2.9
+  },
+  {
+   "id": "conveyor--normal",
+   "archetype": "conveyor",
+   "variant": "conveyor",
+   "params": {
+    "length": 4
+   },
+   "state": "normal",
+   "file": "svg/conveyor--normal.svg",
+   "size": {
+    "width": 138,
+    "height": 93
+   },
+   "anchor": {
+    "x": 27,
+    "y": 25
+   },
+   "footprint": {
+    "w": 4,
+    "d": 1
+   },
+   "height": 0.75
+  },
+  {
+   "id": "conveyor--selected",
+   "archetype": "conveyor",
+   "variant": "conveyor",
+   "params": {
+    "length": 4
+   },
+   "state": "selected",
+   "file": "svg/conveyor--selected.svg",
+   "size": {
+    "width": 205,
+    "height": 125
+   },
+   "anchor": {
+    "x": 61,
+    "y": 25
+   },
+   "footprint": {
+    "w": 4,
+    "d": 1
+   },
+   "height": 0.75
+  },
+  {
+   "id": "conveyor--bottleneck",
+   "archetype": "conveyor",
+   "variant": "conveyor",
+   "params": {
+    "length": 4
+   },
+   "state": "bottleneck",
+   "file": "svg/conveyor--bottleneck.svg",
+   "size": {
+    "width": 138,
+    "height": 93
+   },
+   "anchor": {
+    "x": 27,
+    "y": 25
+   },
+   "footprint": {
+    "w": 4,
+    "d": 1
+   },
+   "height": 0.75
+  },
+  {
+   "id": "conveyor--constraint",
+   "archetype": "conveyor",
+   "variant": "conveyor",
+   "params": {
+    "length": 4
+   },
+   "state": "constraint",
+   "file": "svg/conveyor--constraint.svg",
+   "size": {
+    "width": 138,
+    "height": 93
+   },
+   "anchor": {
+    "x": 27,
+    "y": 25
+   },
+   "footprint": {
+    "w": 4,
+    "d": 1
+   },
+   "height": 0.75
+  },
+  {
+   "id": "conveyor--dimmed",
+   "archetype": "conveyor",
+   "variant": "conveyor",
+   "params": {
+    "length": 4
+   },
+   "state": "dimmed",
+   "file": "svg/conveyor--dimmed.svg",
+   "size": {
+    "width": 138,
+    "height": 93
+   },
+   "anchor": {
+    "x": 27,
+    "y": 25
+   },
+   "footprint": {
+    "w": 4,
+    "d": 1
+   },
+   "height": 0.75
+  },
+  {
+   "id": "screw-press--normal",
+   "archetype": "screw-press",
+   "variant": "screw-press",
+   "params": {},
+   "state": "normal",
+   "file": "svg/screw-press--normal.svg",
+   "size": {
+    "width": 161,
+    "height": 242
+   },
+   "anchor": {
+    "x": 75,
+    "y": 150
+   },
+   "footprint": {
+    "w": 3,
+    "d": 2.6
+   },
+   "height": 5.4
+  },
+  {
+   "id": "screw-press--selected",
+   "archetype": "screw-press",
+   "variant": "screw-press",
+   "params": {},
+   "state": "selected",
+   "file": "svg/screw-press--selected.svg",
+   "size": {
+    "width": 221,
+    "height": 260
+   },
+   "anchor": {
+    "x": 105,
+    "y": 150
+   },
+   "footprint": {
+    "w": 3,
+    "d": 2.6
+   },
+   "height": 5.4
+  },
+  {
+   "id": "screw-press--bottleneck",
+   "archetype": "screw-press",
+   "variant": "screw-press",
+   "params": {},
+   "state": "bottleneck",
+   "file": "svg/screw-press--bottleneck.svg",
+   "size": {
+    "width": 161,
+    "height": 242
+   },
+   "anchor": {
+    "x": 75,
+    "y": 150
+   },
+   "footprint": {
+    "w": 3,
+    "d": 2.6
+   },
+   "height": 5.4
+  },
+  {
+   "id": "screw-press--constraint",
+   "archetype": "screw-press",
+   "variant": "screw-press",
+   "params": {},
+   "state": "constraint",
+   "file": "svg/screw-press--constraint.svg",
+   "size": {
+    "width": 161,
+    "height": 242
+   },
+   "anchor": {
+    "x": 75,
+    "y": 150
+   },
+   "footprint": {
+    "w": 3,
+    "d": 2.6
+   },
+   "height": 5.4
+  },
+  {
+   "id": "screw-press--dimmed",
+   "archetype": "screw-press",
+   "variant": "screw-press",
+   "params": {},
+   "state": "dimmed",
+   "file": "svg/screw-press--dimmed.svg",
+   "size": {
+    "width": 161,
+    "height": 242
+   },
+   "anchor": {
+    "x": 75,
+    "y": 150
+   },
+   "footprint": {
+    "w": 3,
+    "d": 2.6
+   },
+   "height": 5.4
+  },
+  {
+   "id": "hammer--normal",
+   "archetype": "hammer",
+   "variant": "hammer",
+   "params": {},
+   "state": "normal",
+   "file": "svg/hammer--normal.svg",
+   "size": {
+    "width": 144,
+    "height": 224
+   },
+   "anchor": {
+    "x": 69,
+    "y": 141
+   },
+   "footprint": {
+    "w": 2.6,
+    "d": 2.4
+   },
+   "height": 5.2
+  },
+  {
+   "id": "hammer--selected",
+   "archetype": "hammer",
+   "variant": "hammer",
+   "params": {},
+   "state": "selected",
+   "file": "svg/hammer--selected.svg",
+   "size": {
+    "width": 204,
+    "height": 241
+   },
+   "anchor": {
+    "x": 99,
+    "y": 141
+   },
+   "footprint": {
+    "w": 2.6,
+    "d": 2.4
+   },
+   "height": 5.2
+  },
+  {
+   "id": "hammer--bottleneck",
+   "archetype": "hammer",
+   "variant": "hammer",
+   "params": {},
+   "state": "bottleneck",
+   "file": "svg/hammer--bottleneck.svg",
+   "size": {
+    "width": 144,
+    "height": 224
+   },
+   "anchor": {
+    "x": 69,
+    "y": 141
+   },
+   "footprint": {
+    "w": 2.6,
+    "d": 2.4
+   },
+   "height": 5.2
+  },
+  {
+   "id": "hammer--constraint",
+   "archetype": "hammer",
+   "variant": "hammer",
+   "params": {},
+   "state": "constraint",
+   "file": "svg/hammer--constraint.svg",
+   "size": {
+    "width": 144,
+    "height": 224
+   },
+   "anchor": {
+    "x": 69,
+    "y": 141
+   },
+   "footprint": {
+    "w": 2.6,
+    "d": 2.4
+   },
+   "height": 5.2
+  },
+  {
+   "id": "hammer--dimmed",
+   "archetype": "hammer",
+   "variant": "hammer",
+   "params": {},
+   "state": "dimmed",
+   "file": "svg/hammer--dimmed.svg",
+   "size": {
+    "width": 144,
+    "height": 224
+   },
+   "anchor": {
+    "x": 69,
+    "y": 141
+   },
+   "footprint": {
+    "w": 2.6,
+    "d": 2.4
+   },
+   "height": 5.2
+  },
+  {
+   "id": "tank-line--normal",
+   "archetype": "tank-line",
+   "variant": "tank-line",
+   "params": {
+    "count": 4
+   },
+   "state": "normal",
+   "file": "svg/tank-line--normal.svg",
+   "size": {
+    "width": 235,
+    "height": 220
+   },
+   "anchor": {
+    "x": 63,
+    "y": 83
+   },
+   "footprint": {
+    "w": 6.2,
+    "d": 2.2
+   },
+   "height": 2.6
+  },
+  {
+   "id": "tank-line--selected",
+   "archetype": "tank-line",
+   "variant": "tank-line",
+   "params": {
+    "count": 4
+   },
+   "state": "selected",
+   "file": "svg/tank-line--selected.svg",
+   "size": {
+    "width": 299,
+    "height": 238
+   },
+   "anchor": {
+    "x": 94,
+    "y": 83
+   },
+   "footprint": {
+    "w": 6.2,
+    "d": 2.2
+   },
+   "height": 2.6
+  },
+  {
+   "id": "tank-line--bottleneck",
+   "archetype": "tank-line",
+   "variant": "tank-line",
+   "params": {
+    "count": 4
+   },
+   "state": "bottleneck",
+   "file": "svg/tank-line--bottleneck.svg",
+   "size": {
+    "width": 235,
+    "height": 220
+   },
+   "anchor": {
+    "x": 63,
+    "y": 83
+   },
+   "footprint": {
+    "w": 6.2,
+    "d": 2.2
+   },
+   "height": 2.6
+  },
+  {
+   "id": "tank-line--constraint",
+   "archetype": "tank-line",
+   "variant": "tank-line",
+   "params": {
+    "count": 4
+   },
+   "state": "constraint",
+   "file": "svg/tank-line--constraint.svg",
+   "size": {
+    "width": 235,
+    "height": 220
+   },
+   "anchor": {
+    "x": 63,
+    "y": 83
+   },
+   "footprint": {
+    "w": 6.2,
+    "d": 2.2
+   },
+   "height": 2.6
+  },
+  {
+   "id": "tank-line--dimmed",
+   "archetype": "tank-line",
+   "variant": "tank-line",
+   "params": {
+    "count": 4
+   },
+   "state": "dimmed",
+   "file": "svg/tank-line--dimmed.svg",
+   "size": {
+    "width": 235,
+    "height": 220
+   },
+   "anchor": {
+    "x": 63,
+    "y": 83
+   },
+   "footprint": {
+    "w": 6.2,
+    "d": 2.2
+   },
+   "height": 2.6
+  },
+  {
+   "id": "batch-furnace--normal",
+   "archetype": "batch-furnace",
+   "variant": "batch-furnace",
+   "params": {},
+   "state": "normal",
+   "file": "svg/batch-furnace--normal.svg",
+   "size": {
+    "width": 169,
+    "height": 202
+   },
+   "anchor": {
+    "x": 75,
+    "y": 102
+   },
+   "footprint": {
+    "w": 3.6,
+    "d": 2.8
+   },
+   "height": 3.6
+  },
+  {
+   "id": "batch-furnace--selected",
+   "archetype": "batch-furnace",
+   "variant": "batch-furnace",
+   "params": {},
+   "state": "selected",
+   "file": "svg/batch-furnace--selected.svg",
+   "size": {
+    "width": 244,
+    "height": 225
+   },
+   "anchor": {
+    "x": 111,
+    "y": 102
+   },
+   "footprint": {
+    "w": 3.6,
+    "d": 2.8
+   },
+   "height": 3.6
+  },
+  {
+   "id": "batch-furnace--bottleneck",
+   "archetype": "batch-furnace",
+   "variant": "batch-furnace",
+   "params": {},
+   "state": "bottleneck",
+   "file": "svg/batch-furnace--bottleneck.svg",
+   "size": {
+    "width": 169,
+    "height": 202
+   },
+   "anchor": {
+    "x": 75,
+    "y": 102
+   },
+   "footprint": {
+    "w": 3.6,
+    "d": 2.8
+   },
+   "height": 3.6
+  },
+  {
+   "id": "batch-furnace--constraint",
+   "archetype": "batch-furnace",
+   "variant": "batch-furnace",
+   "params": {},
+   "state": "constraint",
+   "file": "svg/batch-furnace--constraint.svg",
+   "size": {
+    "width": 169,
+    "height": 202
+   },
+   "anchor": {
+    "x": 75,
+    "y": 102
+   },
+   "footprint": {
+    "w": 3.6,
+    "d": 2.8
+   },
+   "height": 3.6
+  },
+  {
+   "id": "batch-furnace--dimmed",
+   "archetype": "batch-furnace",
+   "variant": "batch-furnace",
+   "params": {},
+   "state": "dimmed",
+   "file": "svg/batch-furnace--dimmed.svg",
+   "size": {
+    "width": 169,
+    "height": 202
+   },
+   "anchor": {
+    "x": 75,
+    "y": 102
+   },
+   "footprint": {
+    "w": 3.6,
+    "d": 2.8
+   },
+   "height": 3.6
+  },
+  {
+   "id": "continuous-furnace--normal",
+   "archetype": "continuous-furnace",
+   "variant": "continuous-furnace",
+   "params": {},
+   "state": "normal",
+   "file": "svg/continuous-furnace--normal.svg",
+   "size": {
+    "width": 240,
+    "height": 208
+   },
+   "anchor": {
+    "x": 52,
+    "y": 60
+   },
+   "footprint": {
+    "w": 7,
+    "d": 2.4
+   },
+   "height": 3.1
+  },
+  {
+   "id": "continuous-furnace--selected",
+   "archetype": "continuous-furnace",
+   "variant": "continuous-furnace",
+   "params": {},
+   "state": "selected",
+   "file": "svg/continuous-furnace--selected.svg",
+   "size": {
+    "width": 326,
+    "height": 230
+   },
+   "anchor": {
+    "x": 99,
+    "y": 60
+   },
+   "footprint": {
+    "w": 7,
+    "d": 2.4
+   },
+   "height": 3.1
+  },
+  {
+   "id": "continuous-furnace--bottleneck",
+   "archetype": "continuous-furnace",
+   "variant": "continuous-furnace",
+   "params": {},
+   "state": "bottleneck",
+   "file": "svg/continuous-furnace--bottleneck.svg",
+   "size": {
+    "width": 240,
+    "height": 208
+   },
+   "anchor": {
+    "x": 52,
+    "y": 60
+   },
+   "footprint": {
+    "w": 7,
+    "d": 2.4
+   },
+   "height": 3.1
+  },
+  {
+   "id": "continuous-furnace--constraint",
+   "archetype": "continuous-furnace",
+   "variant": "continuous-furnace",
+   "params": {},
+   "state": "constraint",
+   "file": "svg/continuous-furnace--constraint.svg",
+   "size": {
+    "width": 240,
+    "height": 208
+   },
+   "anchor": {
+    "x": 52,
+    "y": 60
+   },
+   "footprint": {
+    "w": 7,
+    "d": 2.4
+   },
+   "height": 3.1
+  },
+  {
+   "id": "continuous-furnace--dimmed",
+   "archetype": "continuous-furnace",
+   "variant": "continuous-furnace",
+   "params": {},
+   "state": "dimmed",
+   "file": "svg/continuous-furnace--dimmed.svg",
+   "size": {
+    "width": 240,
+    "height": 208
+   },
+   "anchor": {
+    "x": 52,
+    "y": 60
+   },
+   "footprint": {
+    "w": 7,
+    "d": 2.4
+   },
+   "height": 3.1
+  },
+  {
+   "id": "induction-hardener--normal",
+   "archetype": "induction-hardener",
+   "variant": "induction-hardener",
+   "params": {},
+   "state": "normal",
+   "file": "svg/induction-hardener--normal.svg",
+   "size": {
+    "width": 116,
+    "height": 147
+   },
+   "anchor": {
+    "x": 58,
+    "y": 77
+   },
+   "footprint": {
+    "w": 2.4,
+    "d": 2
+   },
+   "height": 3.2
+  },
+  {
+   "id": "induction-hardener--selected",
+   "archetype": "induction-hardener",
+   "variant": "induction-hardener",
+   "params": {},
+   "state": "selected",
+   "file": "svg/induction-hardener--selected.svg",
+   "size": {
+    "width": 187,
+    "height": 168
+   },
+   "anchor": {
+    "x": 88,
+    "y": 77
+   },
+   "footprint": {
+    "w": 2.4,
+    "d": 2
+   },
+   "height": 3.2
+  },
+  {
+   "id": "induction-hardener--bottleneck",
+   "archetype": "induction-hardener",
+   "variant": "induction-hardener",
+   "params": {},
+   "state": "bottleneck",
+   "file": "svg/induction-hardener--bottleneck.svg",
+   "size": {
+    "width": 116,
+    "height": 147
+   },
+   "anchor": {
+    "x": 58,
+    "y": 77
+   },
+   "footprint": {
+    "w": 2.4,
+    "d": 2
+   },
+   "height": 3.2
+  },
+  {
+   "id": "induction-hardener--constraint",
+   "archetype": "induction-hardener",
+   "variant": "induction-hardener",
+   "params": {},
+   "state": "constraint",
+   "file": "svg/induction-hardener--constraint.svg",
+   "size": {
+    "width": 116,
+    "height": 147
+   },
+   "anchor": {
+    "x": 58,
+    "y": 77
+   },
+   "footprint": {
+    "w": 2.4,
+    "d": 2
+   },
+   "height": 3.2
+  },
+  {
+   "id": "induction-hardener--dimmed",
+   "archetype": "induction-hardener",
+   "variant": "induction-hardener",
+   "params": {},
+   "state": "dimmed",
+   "file": "svg/induction-hardener--dimmed.svg",
+   "size": {
+    "width": 116,
+    "height": 147
+   },
+   "anchor": {
+    "x": 58,
+    "y": 77
+   },
+   "footprint": {
+    "w": 2.4,
+    "d": 2
+   },
+   "height": 3.2
+  },
+  {
+   "id": "grinder--normal",
+   "archetype": "grinder",
+   "variant": "grinder",
+   "params": {},
+   "state": "normal",
+   "file": "svg/grinder--normal.svg",
+   "size": {
+    "width": 138,
+    "height": 149
+   },
+   "anchor": {
+    "x": 63,
+    "y": 57
+   },
+   "footprint": {
+    "w": 3.4,
+    "d": 2.2
+   },
+   "height": 2.2
+  },
+  {
+   "id": "grinder--selected",
+   "archetype": "grinder",
+   "variant": "grinder",
+   "params": {},
+   "state": "selected",
+   "file": "svg/grinder--selected.svg",
+   "size": {
+    "width": 221,
+    "height": 167
+   },
+   "anchor": {
+    "x": 94,
+    "y": 57
+   },
+   "footprint": {
+    "w": 3.4,
+    "d": 2.2
+   },
+   "height": 2.2
+  },
+  {
+   "id": "grinder--bottleneck",
+   "archetype": "grinder",
+   "variant": "grinder",
+   "params": {},
+   "state": "bottleneck",
+   "file": "svg/grinder--bottleneck.svg",
+   "size": {
+    "width": 138,
+    "height": 149
+   },
+   "anchor": {
+    "x": 63,
+    "y": 57
+   },
+   "footprint": {
+    "w": 3.4,
+    "d": 2.2
+   },
+   "height": 2.2
+  },
+  {
+   "id": "grinder--constraint",
+   "archetype": "grinder",
+   "variant": "grinder",
+   "params": {},
+   "state": "constraint",
+   "file": "svg/grinder--constraint.svg",
+   "size": {
+    "width": 138,
+    "height": 149
+   },
+   "anchor": {
+    "x": 63,
+    "y": 57
+   },
+   "footprint": {
+    "w": 3.4,
+    "d": 2.2
+   },
+   "height": 2.2
+  },
+  {
+   "id": "grinder--dimmed",
+   "archetype": "grinder",
+   "variant": "grinder",
+   "params": {},
+   "state": "dimmed",
+   "file": "svg/grinder--dimmed.svg",
+   "size": {
+    "width": 138,
+    "height": 149
+   },
+   "anchor": {
+    "x": 63,
+    "y": 57
+   },
+   "footprint": {
+    "w": 3.4,
+    "d": 2.2
+   },
+   "height": 2.2
+  },
+  {
+   "id": "broach--normal",
+   "archetype": "broach",
+   "variant": "broach",
+   "params": {},
+   "state": "normal",
+   "file": "svg/broach--normal.svg",
+   "size": {
+    "width": 116,
+    "height": 214
+   },
+   "anchor": {
+    "x": 58,
+    "y": 148
+   },
+   "footprint": {
+    "w": 2,
+    "d": 2
+   },
+   "height": 4.8
+  },
+  {
+   "id": "broach--selected",
+   "archetype": "broach",
+   "variant": "broach",
+   "params": {},
+   "state": "selected",
+   "file": "svg/broach--selected.svg",
+   "size": {
+    "width": 176,
+    "height": 232
+   },
+   "anchor": {
+    "x": 88,
+    "y": 148
+   },
+   "footprint": {
+    "w": 2,
+    "d": 2
+   },
+   "height": 4.8
+  },
+  {
+   "id": "broach--bottleneck",
+   "archetype": "broach",
+   "variant": "broach",
+   "params": {},
+   "state": "bottleneck",
+   "file": "svg/broach--bottleneck.svg",
+   "size": {
+    "width": 116,
+    "height": 214
+   },
+   "anchor": {
+    "x": 58,
+    "y": 148
+   },
+   "footprint": {
+    "w": 2,
+    "d": 2
+   },
+   "height": 4.8
+  },
+  {
+   "id": "broach--constraint",
+   "archetype": "broach",
+   "variant": "broach",
+   "params": {},
+   "state": "constraint",
+   "file": "svg/broach--constraint.svg",
+   "size": {
+    "width": 116,
+    "height": 214
+   },
+   "anchor": {
+    "x": 58,
+    "y": 148
+   },
+   "footprint": {
+    "w": 2,
+    "d": 2
+   },
+   "height": 4.8
+  },
+  {
+   "id": "broach--dimmed",
+   "archetype": "broach",
+   "variant": "broach",
+   "params": {},
+   "state": "dimmed",
+   "file": "svg/broach--dimmed.svg",
+   "size": {
+    "width": 116,
+    "height": 214
+   },
+   "anchor": {
+    "x": 58,
+    "y": 148
+   },
+   "footprint": {
+    "w": 2,
+    "d": 2
+   },
+   "height": 4.8
+  },
+  {
+   "id": "hobber--normal",
+   "archetype": "hobber",
+   "variant": "hobber",
+   "params": {},
+   "state": "normal",
+   "file": "svg/hobber--normal.svg",
+   "size": {
+    "width": 138,
+    "height": 163
+   },
+   "anchor": {
+    "x": 58,
+    "y": 84
+   },
+   "footprint": {
+    "w": 2.8,
+    "d": 2
+   },
+   "height": 2.7
+  },
+  {
+   "id": "hobber--selected",
+   "archetype": "hobber",
+   "variant": "hobber",
+   "params": {},
+   "state": "selected",
+   "file": "svg/hobber--selected.svg",
+   "size": {
+    "width": 199,
+    "height": 181
+   },
+   "anchor": {
+    "x": 88,
+    "y": 84
+   },
+   "footprint": {
+    "w": 2.8,
+    "d": 2
+   },
+   "height": 2.7
+  },
+  {
+   "id": "hobber--bottleneck",
+   "archetype": "hobber",
+   "variant": "hobber",
+   "params": {},
+   "state": "bottleneck",
+   "file": "svg/hobber--bottleneck.svg",
+   "size": {
+    "width": 138,
+    "height": 163
+   },
+   "anchor": {
+    "x": 58,
+    "y": 84
+   },
+   "footprint": {
+    "w": 2.8,
+    "d": 2
+   },
+   "height": 2.7
+  },
+  {
+   "id": "hobber--constraint",
+   "archetype": "hobber",
+   "variant": "hobber",
+   "params": {},
+   "state": "constraint",
+   "file": "svg/hobber--constraint.svg",
+   "size": {
+    "width": 138,
+    "height": 163
+   },
+   "anchor": {
+    "x": 58,
+    "y": 84
+   },
+   "footprint": {
+    "w": 2.8,
+    "d": 2
+   },
+   "height": 2.7
+  },
+  {
+   "id": "hobber--dimmed",
+   "archetype": "hobber",
+   "variant": "hobber",
+   "params": {},
+   "state": "dimmed",
+   "file": "svg/hobber--dimmed.svg",
+   "size": {
+    "width": 138,
+    "height": 163
+   },
+   "anchor": {
+    "x": 58,
+    "y": 84
+   },
+   "footprint": {
+    "w": 2.8,
+    "d": 2
+   },
+   "height": 2.7
+  },
+  {
+   "id": "weld-cell--normal",
+   "archetype": "weld-cell",
+   "variant": "weld-cell",
+   "params": {},
+   "state": "normal",
+   "file": "svg/weld-cell--normal.svg",
+   "size": {
+    "width": 183,
+    "height": 157
+   },
+   "anchor": {
+    "x": 86,
+    "y": 57
+   },
+   "footprint": {
+    "w": 3.4,
+    "d": 3
+   },
+   "height": 2.6
+  },
+  {
+   "id": "weld-cell--selected",
+   "archetype": "weld-cell",
+   "variant": "weld-cell",
+   "params": {},
+   "state": "selected",
+   "file": "svg/weld-cell--selected.svg",
+   "size": {
+    "width": 243,
+    "height": 180
+   },
+   "anchor": {
+    "x": 116,
+    "y": 57
+   },
+   "footprint": {
+    "w": 3.4,
+    "d": 3
+   },
+   "height": 2.6
+  },
+  {
+   "id": "weld-cell--bottleneck",
+   "archetype": "weld-cell",
+   "variant": "weld-cell",
+   "params": {},
+   "state": "bottleneck",
+   "file": "svg/weld-cell--bottleneck.svg",
+   "size": {
+    "width": 183,
+    "height": 157
+   },
+   "anchor": {
+    "x": 86,
+    "y": 57
+   },
+   "footprint": {
+    "w": 3.4,
+    "d": 3
+   },
+   "height": 2.6
+  },
+  {
+   "id": "weld-cell--constraint",
+   "archetype": "weld-cell",
+   "variant": "weld-cell",
+   "params": {},
+   "state": "constraint",
+   "file": "svg/weld-cell--constraint.svg",
+   "size": {
+    "width": 183,
+    "height": 157
+   },
+   "anchor": {
+    "x": 86,
+    "y": 57
+   },
+   "footprint": {
+    "w": 3.4,
+    "d": 3
+   },
+   "height": 2.6
+  },
+  {
+   "id": "weld-cell--dimmed",
+   "archetype": "weld-cell",
+   "variant": "weld-cell",
+   "params": {},
+   "state": "dimmed",
+   "file": "svg/weld-cell--dimmed.svg",
+   "size": {
+    "width": 183,
+    "height": 157
+   },
+   "anchor": {
+    "x": 86,
+    "y": 57
+   },
+   "footprint": {
+    "w": 3.4,
+    "d": 3
+   },
+   "height": 2.6
+  },
+  {
+   "id": "compressor--normal",
+   "archetype": "compressor",
+   "variant": "compressor",
+   "params": {},
+   "state": "normal",
+   "file": "svg/compressor--normal.svg",
+   "size": {
+    "width": 104,
+    "height": 139
+   },
+   "anchor": {
+    "x": 27,
+    "y": 68
+   },
+   "footprint": {
+    "w": 2.8,
+    "d": 1.6
+   },
+   "height": 2.4
+  },
+  {
+   "id": "compressor--selected",
+   "archetype": "compressor",
+   "variant": "compressor",
+   "params": {},
+   "state": "selected",
+   "file": "svg/compressor--selected.svg",
+   "size": {
+    "width": 188,
+    "height": 158
+   },
+   "anchor": {
+    "x": 77,
+    "y": 68
+   },
+   "footprint": {
+    "w": 2.8,
+    "d": 1.6
+   },
+   "height": 2.4
+  },
+  {
+   "id": "compressor--bottleneck",
+   "archetype": "compressor",
+   "variant": "compressor",
+   "params": {},
+   "state": "bottleneck",
+   "file": "svg/compressor--bottleneck.svg",
+   "size": {
+    "width": 104,
+    "height": 139
+   },
+   "anchor": {
+    "x": 27,
+    "y": 68
+   },
+   "footprint": {
+    "w": 2.8,
+    "d": 1.6
+   },
+   "height": 2.4
+  },
+  {
+   "id": "compressor--constraint",
+   "archetype": "compressor",
+   "variant": "compressor",
+   "params": {},
+   "state": "constraint",
+   "file": "svg/compressor--constraint.svg",
+   "size": {
+    "width": 104,
+    "height": 139
+   },
+   "anchor": {
+    "x": 27,
+    "y": 68
+   },
+   "footprint": {
+    "w": 2.8,
+    "d": 1.6
+   },
+   "height": 2.4
+  },
+  {
+   "id": "compressor--dimmed",
+   "archetype": "compressor",
+   "variant": "compressor",
+   "params": {},
+   "state": "dimmed",
+   "file": "svg/compressor--dimmed.svg",
+   "size": {
+    "width": 104,
+    "height": 139
+   },
+   "anchor": {
+    "x": 27,
+    "y": 68
+   },
+   "footprint": {
+    "w": 2.8,
+    "d": 1.6
+   },
+   "height": 2.4
+  },
+  {
+   "id": "pump--normal",
+   "archetype": "pump",
+   "variant": "pump",
+   "params": {},
+   "state": "normal",
+   "file": "svg/pump--normal.svg",
+   "size": {
+    "width": 94,
+    "height": 71
+   },
+   "anchor": {
+    "x": 36,
+    "y": 17
+   },
+   "footprint": {
+    "w": 2,
+    "d": 1.2
+   },
+   "height": 0.95
+  },
+  {
+   "id": "pump--selected",
+   "archetype": "pump",
+   "variant": "pump",
+   "params": {},
+   "state": "selected",
+   "file": "svg/pump--selected.svg",
+   "size": {
+    "width": 154,
+    "height": 91
+   },
+   "anchor": {
+    "x": 66,
+    "y": 20
+   },
+   "footprint": {
+    "w": 2,
+    "d": 1.2
+   },
+   "height": 0.95
+  },
+  {
+   "id": "pump--bottleneck",
+   "archetype": "pump",
+   "variant": "pump",
+   "params": {},
+   "state": "bottleneck",
+   "file": "svg/pump--bottleneck.svg",
+   "size": {
+    "width": 94,
+    "height": 71
+   },
+   "anchor": {
+    "x": 36,
+    "y": 17
+   },
+   "footprint": {
+    "w": 2,
+    "d": 1.2
+   },
+   "height": 0.95
+  },
+  {
+   "id": "pump--constraint",
+   "archetype": "pump",
+   "variant": "pump",
+   "params": {},
+   "state": "constraint",
+   "file": "svg/pump--constraint.svg",
+   "size": {
+    "width": 94,
+    "height": 71
+   },
+   "anchor": {
+    "x": 36,
+    "y": 17
+   },
+   "footprint": {
+    "w": 2,
+    "d": 1.2
+   },
+   "height": 0.95
+  },
+  {
+   "id": "pump--dimmed",
+   "archetype": "pump",
+   "variant": "pump",
+   "params": {},
+   "state": "dimmed",
+   "file": "svg/pump--dimmed.svg",
+   "size": {
+    "width": 94,
+    "height": 71
+   },
+   "anchor": {
+    "x": 36,
+    "y": 17
+   },
+   "footprint": {
+    "w": 2,
+    "d": 1.2
+   },
+   "height": 0.95
+  },
+  {
+   "id": "melt-furnace--normal",
+   "archetype": "melt-furnace",
+   "variant": "melt-furnace",
+   "params": {
+    "count": 2
+   },
+   "state": "normal",
+   "file": "svg/melt-furnace--normal.svg",
+   "size": {
+    "width": 196,
+    "height": 189
+   },
+   "anchor": {
+    "x": 69,
+    "y": 76
+   },
+   "footprint": {
+    "w": 4.6,
+    "d": 2.4
+   },
+   "height": 2.3
+  },
+  {
+   "id": "melt-furnace--selected",
+   "archetype": "melt-furnace",
+   "variant": "melt-furnace",
+   "params": {
+    "count": 2
+   },
+   "state": "selected",
+   "file": "svg/melt-furnace--selected.svg",
+   "size": {
+    "width": 259,
+    "height": 208
+   },
+   "anchor": {
+    "x": 99,
+    "y": 76
+   },
+   "footprint": {
+    "w": 4.6,
+    "d": 2.4
+   },
+   "height": 2.3
+  },
+  {
+   "id": "melt-furnace--bottleneck",
+   "archetype": "melt-furnace",
+   "variant": "melt-furnace",
+   "params": {
+    "count": 2
+   },
+   "state": "bottleneck",
+   "file": "svg/melt-furnace--bottleneck.svg",
+   "size": {
+    "width": 196,
+    "height": 189
+   },
+   "anchor": {
+    "x": 69,
+    "y": 76
+   },
+   "footprint": {
+    "w": 4.6,
+    "d": 2.4
+   },
+   "height": 2.3
+  },
+  {
+   "id": "melt-furnace--constraint",
+   "archetype": "melt-furnace",
+   "variant": "melt-furnace",
+   "params": {
+    "count": 2
+   },
+   "state": "constraint",
+   "file": "svg/melt-furnace--constraint.svg",
+   "size": {
+    "width": 196,
+    "height": 189
+   },
+   "anchor": {
+    "x": 69,
+    "y": 76
+   },
+   "footprint": {
+    "w": 4.6,
+    "d": 2.4
+   },
+   "height": 2.3
+  },
+  {
+   "id": "melt-furnace--dimmed",
+   "archetype": "melt-furnace",
+   "variant": "melt-furnace",
+   "params": {
+    "count": 2
+   },
+   "state": "dimmed",
+   "file": "svg/melt-furnace--dimmed.svg",
+   "size": {
+    "width": 196,
+    "height": 189
+   },
+   "anchor": {
+    "x": 69,
+    "y": 76
+   },
+   "footprint": {
+    "w": 4.6,
+    "d": 2.4
+   },
+   "height": 2.3
+  },
+  {
+   "id": "moulding-line--normal",
+   "archetype": "moulding-line",
+   "variant": "moulding-line",
+   "params": {},
+   "state": "normal",
+   "file": "svg/moulding-line--normal.svg",
+   "size": {
+    "width": 260,
+    "height": 235
+   },
+   "anchor": {
+    "x": 69,
+    "y": 82
+   },
+   "footprint": {
+    "w": 7,
+    "d": 2.6
+   },
+   "height": 2.6
+  },
+  {
+   "id": "moulding-line--selected",
+   "archetype": "moulding-line",
+   "variant": "moulding-line",
+   "params": {},
+   "state": "selected",
+   "file": "svg/moulding-line--selected.svg",
+   "size": {
+    "width": 332,
+    "height": 256
+   },
+   "anchor": {
+    "x": 105,
+    "y": 82
+   },
+   "footprint": {
+    "w": 7,
+    "d": 2.6
+   },
+   "height": 2.6
+  },
+  {
+   "id": "moulding-line--bottleneck",
+   "archetype": "moulding-line",
+   "variant": "moulding-line",
+   "params": {},
+   "state": "bottleneck",
+   "file": "svg/moulding-line--bottleneck.svg",
+   "size": {
+    "width": 260,
+    "height": 235
+   },
+   "anchor": {
+    "x": 69,
+    "y": 82
+   },
+   "footprint": {
+    "w": 7,
+    "d": 2.6
+   },
+   "height": 2.6
+  },
+  {
+   "id": "moulding-line--constraint",
+   "archetype": "moulding-line",
+   "variant": "moulding-line",
+   "params": {},
+   "state": "constraint",
+   "file": "svg/moulding-line--constraint.svg",
+   "size": {
+    "width": 260,
+    "height": 235
+   },
+   "anchor": {
+    "x": 69,
+    "y": 82
+   },
+   "footprint": {
+    "w": 7,
+    "d": 2.6
+   },
+   "height": 2.6
+  },
+  {
+   "id": "moulding-line--dimmed",
+   "archetype": "moulding-line",
+   "variant": "moulding-line",
+   "params": {},
+   "state": "dimmed",
+   "file": "svg/moulding-line--dimmed.svg",
+   "size": {
+    "width": 260,
+    "height": 235
+   },
+   "anchor": {
+    "x": 69,
+    "y": 82
+   },
+   "footprint": {
+    "w": 7,
+    "d": 2.6
+   },
+   "height": 2.6
+  },
+  {
+   "id": "lab--normal",
+   "archetype": "lab",
+   "variant": "lab",
+   "params": {},
+   "state": "normal",
+   "file": "svg/lab--normal.svg",
+   "size": {
+    "width": 105,
+    "height": 146
+   },
+   "anchor": {
+    "x": 30,
+    "y": 73
+   },
+   "footprint": {
+    "w": 2.6,
+    "d": 1.8
+   },
+   "height": 2.2
+  },
+  {
+   "id": "lab--selected",
+   "archetype": "lab",
+   "variant": "lab",
+   "params": {},
+   "state": "selected",
+   "file": "svg/lab--selected.svg",
+   "size": {
+    "width": 188,
+    "height": 164
+   },
+   "anchor": {
+    "x": 83,
+    "y": 73
+   },
+   "footprint": {
+    "w": 2.6,
+    "d": 1.8
+   },
+   "height": 2.2
+  },
+  {
+   "id": "lab--bottleneck",
+   "archetype": "lab",
+   "variant": "lab",
+   "params": {},
+   "state": "bottleneck",
+   "file": "svg/lab--bottleneck.svg",
+   "size": {
+    "width": 105,
+    "height": 146
+   },
+   "anchor": {
+    "x": 30,
+    "y": 73
+   },
+   "footprint": {
+    "w": 2.6,
+    "d": 1.8
+   },
+   "height": 2.2
+  },
+  {
+   "id": "lab--constraint",
+   "archetype": "lab",
+   "variant": "lab",
+   "params": {},
+   "state": "constraint",
+   "file": "svg/lab--constraint.svg",
+   "size": {
+    "width": 105,
+    "height": 146
+   },
+   "anchor": {
+    "x": 30,
+    "y": 73
+   },
+   "footprint": {
+    "w": 2.6,
+    "d": 1.8
+   },
+   "height": 2.2
+  },
+  {
+   "id": "lab--dimmed",
+   "archetype": "lab",
+   "variant": "lab",
+   "params": {},
+   "state": "dimmed",
+   "file": "svg/lab--dimmed.svg",
+   "size": {
+    "width": 105,
+    "height": 146
+   },
+   "anchor": {
+    "x": 30,
+    "y": 73
+   },
+   "footprint": {
+    "w": 2.6,
+    "d": 1.8
+   },
+   "height": 2.2
+  },
+  {
+   "id": "shot-peen--normal",
+   "archetype": "shot-peen",
+   "variant": "shot-peen",
+   "params": {},
+   "state": "normal",
+   "file": "svg/shot-peen--normal.svg",
+   "size": {
+    "width": 124,
+    "height": 160
+   },
+   "anchor": {
+    "x": 61,
+    "y": 87
+   },
+   "footprint": {
+    "w": 3.2,
+    "d": 2.2
+   },
+   "height": 3.4
+  },
+  {
+   "id": "shot-peen--selected",
+   "archetype": "shot-peen",
+   "variant": "shot-peen",
+   "params": {},
+   "state": "selected",
+   "file": "svg/shot-peen--selected.svg",
+   "size": {
+    "width": 216,
+    "height": 193
+   },
+   "anchor": {
+    "x": 94,
+    "y": 87
+   },
+   "footprint": {
+    "w": 3.2,
+    "d": 2.2
+   },
+   "height": 3.4
+  },
+  {
+   "id": "shot-peen--bottleneck",
+   "archetype": "shot-peen",
+   "variant": "shot-peen",
+   "params": {},
+   "state": "bottleneck",
+   "file": "svg/shot-peen--bottleneck.svg",
+   "size": {
+    "width": 124,
+    "height": 160
+   },
+   "anchor": {
+    "x": 61,
+    "y": 87
+   },
+   "footprint": {
+    "w": 3.2,
+    "d": 2.2
+   },
+   "height": 3.4
+  },
+  {
+   "id": "shot-peen--constraint",
+   "archetype": "shot-peen",
+   "variant": "shot-peen",
+   "params": {},
+   "state": "constraint",
+   "file": "svg/shot-peen--constraint.svg",
+   "size": {
+    "width": 124,
+    "height": 160
+   },
+   "anchor": {
+    "x": 61,
+    "y": 87
+   },
+   "footprint": {
+    "w": 3.2,
+    "d": 2.2
+   },
+   "height": 3.4
+  },
+  {
+   "id": "shot-peen--dimmed",
+   "archetype": "shot-peen",
+   "variant": "shot-peen",
+   "params": {},
+   "state": "dimmed",
+   "file": "svg/shot-peen--dimmed.svg",
+   "size": {
+    "width": 124,
+    "height": 160
+   },
+   "anchor": {
+    "x": 61,
+    "y": 87
+   },
+   "footprint": {
+    "w": 3.2,
+    "d": 2.2
+   },
+   "height": 3.4
+  },
+  {
+   "id": "saw-gantry--normal",
+   "archetype": "saw-gantry",
+   "variant": "saw-gantry",
+   "params": {},
+   "state": "normal",
+   "file": "svg/saw-gantry--normal.svg",
+   "size": {
+    "width": 154,
+    "height": 228
+   },
+   "anchor": {
+    "x": 45,
+    "y": 113
+   },
+   "footprint": {
+    "w": 5,
+    "d": 2.8
+   },
+   "height": 3.9
+  },
+  {
+   "id": "saw-gantry--selected",
+   "archetype": "saw-gantry",
+   "variant": "saw-gantry",
+   "params": {},
+   "state": "selected",
+   "file": "svg/saw-gantry--selected.svg",
+   "size": {
+    "width": 283,
+    "height": 258
+   },
+   "anchor": {
+    "x": 111,
+    "y": 113
+   },
+   "footprint": {
+    "w": 5,
+    "d": 2.8
+   },
+   "height": 3.9
+  },
+  {
+   "id": "saw-gantry--bottleneck",
+   "archetype": "saw-gantry",
+   "variant": "saw-gantry",
+   "params": {},
+   "state": "bottleneck",
+   "file": "svg/saw-gantry--bottleneck.svg",
+   "size": {
+    "width": 154,
+    "height": 228
+   },
+   "anchor": {
+    "x": 45,
+    "y": 113
+   },
+   "footprint": {
+    "w": 5,
+    "d": 2.8
+   },
+   "height": 3.9
+  },
+  {
+   "id": "saw-gantry--constraint",
+   "archetype": "saw-gantry",
+   "variant": "saw-gantry",
+   "params": {},
+   "state": "constraint",
+   "file": "svg/saw-gantry--constraint.svg",
+   "size": {
+    "width": 154,
+    "height": 228
+   },
+   "anchor": {
+    "x": 45,
+    "y": 113
+   },
+   "footprint": {
+    "w": 5,
+    "d": 2.8
+   },
+   "height": 3.9
+  },
+  {
+   "id": "saw-gantry--dimmed",
+   "archetype": "saw-gantry",
+   "variant": "saw-gantry",
+   "params": {},
+   "state": "dimmed",
+   "file": "svg/saw-gantry--dimmed.svg",
+   "size": {
+    "width": 154,
+    "height": 228
+   },
+   "anchor": {
+    "x": 45,
+    "y": 113
+   },
+   "footprint": {
+    "w": 5,
+    "d": 2.8
+   },
+   "height": 3.9
+  },
+  {
+   "id": "booth--normal",
+   "archetype": "booth",
+   "variant": "booth",
+   "params": {},
+   "state": "normal",
+   "file": "svg/booth--normal.svg",
+   "size": {
+    "width": 166,
+    "height": 174
+   },
+   "anchor": {
+    "x": 80,
+    "y": 79
+   },
+   "footprint": {
+    "w": 3.4,
+    "d": 2.8
+   },
+   "height": 2.6
+  },
+  {
+   "id": "booth--selected",
+   "archetype": "booth",
+   "variant": "booth",
+   "params": {},
+   "state": "selected",
+   "file": "svg/booth--selected.svg",
+   "size": {
+    "width": 238,
+    "height": 198
+   },
+   "anchor": {
+    "x": 111,
+    "y": 79
+   },
+   "footprint": {
+    "w": 3.4,
+    "d": 2.8
+   },
+   "height": 2.6
+  },
+  {
+   "id": "booth--bottleneck",
+   "archetype": "booth",
+   "variant": "booth",
+   "params": {},
+   "state": "bottleneck",
+   "file": "svg/booth--bottleneck.svg",
+   "size": {
+    "width": 166,
+    "height": 174
+   },
+   "anchor": {
+    "x": 80,
+    "y": 79
+   },
+   "footprint": {
+    "w": 3.4,
+    "d": 2.8
+   },
+   "height": 2.6
+  },
+  {
+   "id": "booth--constraint",
+   "archetype": "booth",
+   "variant": "booth",
+   "params": {},
+   "state": "constraint",
+   "file": "svg/booth--constraint.svg",
+   "size": {
+    "width": 166,
+    "height": 174
+   },
+   "anchor": {
+    "x": 80,
+    "y": 79
+   },
+   "footprint": {
+    "w": 3.4,
+    "d": 2.8
+   },
+   "height": 2.6
+  },
+  {
+   "id": "booth--dimmed",
+   "archetype": "booth",
+   "variant": "booth",
+   "params": {},
+   "state": "dimmed",
+   "file": "svg/booth--dimmed.svg",
+   "size": {
+    "width": 166,
+    "height": 174
+   },
+   "anchor": {
+    "x": 80,
+    "y": 79
+   },
+   "footprint": {
+    "w": 3.4,
+    "d": 2.8
+   },
+   "height": 2.6
+  },
+  {
+   "id": "bogie-furnace--normal",
+   "archetype": "bogie-furnace",
+   "variant": "bogie-furnace",
+   "params": {},
+   "state": "normal",
+   "file": "svg/bogie-furnace--normal.svg",
+   "size": {
+    "width": 218,
+    "height": 231
+   },
+   "anchor": {
+    "x": 91,
+    "y": 105
+   },
+   "footprint": {
+    "w": 5.4,
+    "d": 3.2
+   },
+   "height": 4
+  },
+  {
+   "id": "bogie-furnace--selected",
+   "archetype": "bogie-furnace",
+   "variant": "bogie-furnace",
+   "params": {},
+   "state": "selected",
+   "file": "svg/bogie-furnace--selected.svg",
+   "size": {
+    "width": 305,
+    "height": 263
+   },
+   "anchor": {
+    "x": 122,
+    "y": 105
+   },
+   "footprint": {
+    "w": 5.4,
+    "d": 3.2
+   },
+   "height": 4
+  },
+  {
+   "id": "bogie-furnace--bottleneck",
+   "archetype": "bogie-furnace",
+   "variant": "bogie-furnace",
+   "params": {},
+   "state": "bottleneck",
+   "file": "svg/bogie-furnace--bottleneck.svg",
+   "size": {
+    "width": 218,
+    "height": 231
+   },
+   "anchor": {
+    "x": 91,
+    "y": 105
+   },
+   "footprint": {
+    "w": 5.4,
+    "d": 3.2
+   },
+   "height": 4
+  },
+  {
+   "id": "bogie-furnace--constraint",
+   "archetype": "bogie-furnace",
+   "variant": "bogie-furnace",
+   "params": {},
+   "state": "constraint",
+   "file": "svg/bogie-furnace--constraint.svg",
+   "size": {
+    "width": 218,
+    "height": 231
+   },
+   "anchor": {
+    "x": 91,
+    "y": 105
+   },
+   "footprint": {
+    "w": 5.4,
+    "d": 3.2
+   },
+   "height": 4
+  },
+  {
+   "id": "bogie-furnace--dimmed",
+   "archetype": "bogie-furnace",
+   "variant": "bogie-furnace",
+   "params": {},
+   "state": "dimmed",
+   "file": "svg/bogie-furnace--dimmed.svg",
+   "size": {
+    "width": 218,
+    "height": 231
+   },
+   "anchor": {
+    "x": 91,
+    "y": 105
+   },
+   "footprint": {
+    "w": 5.4,
+    "d": 3.2
+   },
+   "height": 4
+  },
+  {
+   "id": "vessel--normal",
+   "archetype": "vessel",
+   "variant": "vessel",
+   "params": {},
+   "state": "normal",
+   "file": "svg/vessel--normal.svg",
+   "size": {
+    "width": 169,
+    "height": 140
+   },
+   "anchor": {
+    "x": 51,
+    "y": 57
+   },
+   "footprint": {
+    "w": 4.2,
+    "d": 1.8
+   },
+   "height": 2.1
+  },
+  {
+   "id": "vessel--selected",
+   "archetype": "vessel",
+   "variant": "vessel",
+   "params": {},
+   "state": "selected",
+   "file": "svg/vessel--selected.svg",
+   "size": {
+    "width": 232,
+    "height": 173
+   },
+   "anchor": {
+    "x": 83,
+    "y": 57
+   },
+   "footprint": {
+    "w": 4.2,
+    "d": 1.8
+   },
+   "height": 2.1
+  },
+  {
+   "id": "vessel--bottleneck",
+   "archetype": "vessel",
+   "variant": "vessel",
+   "params": {},
+   "state": "bottleneck",
+   "file": "svg/vessel--bottleneck.svg",
+   "size": {
+    "width": 169,
+    "height": 140
+   },
+   "anchor": {
+    "x": 51,
+    "y": 57
+   },
+   "footprint": {
+    "w": 4.2,
+    "d": 1.8
+   },
+   "height": 2.1
+  },
+  {
+   "id": "vessel--constraint",
+   "archetype": "vessel",
+   "variant": "vessel",
+   "params": {},
+   "state": "constraint",
+   "file": "svg/vessel--constraint.svg",
+   "size": {
+    "width": 169,
+    "height": 140
+   },
+   "anchor": {
+    "x": 51,
+    "y": 57
+   },
+   "footprint": {
+    "w": 4.2,
+    "d": 1.8
+   },
+   "height": 2.1
+  },
+  {
+   "id": "vessel--dimmed",
+   "archetype": "vessel",
+   "variant": "vessel",
+   "params": {},
+   "state": "dimmed",
+   "file": "svg/vessel--dimmed.svg",
+   "size": {
+    "width": 169,
+    "height": 140
+   },
+   "anchor": {
+    "x": 51,
+    "y": 57
+   },
+   "footprint": {
+    "w": 4.2,
+    "d": 1.8
+   },
+   "height": 2.1
+  },
+  {
+   "id": "strander--normal",
+   "archetype": "strander",
+   "variant": "strander",
+   "params": {},
+   "state": "normal",
+   "file": "svg/strander--normal.svg",
+   "size": {
+    "width": 166,
+    "height": 137
+   },
+   "anchor": {
+    "x": 47,
+    "y": 38
+   },
+   "footprint": {
+    "w": 4.4,
+    "d": 1.8
+   },
+   "height": 2
+  },
+  {
+   "id": "strander--selected",
+   "archetype": "strander",
+   "variant": "strander",
+   "params": {},
+   "state": "selected",
+   "file": "svg/strander--selected.svg",
+   "size": {
+    "width": 238,
+    "height": 157
+   },
+   "anchor": {
+    "x": 83,
+    "y": 38
+   },
+   "footprint": {
+    "w": 4.4,
+    "d": 1.8
+   },
+   "height": 2
+  },
+  {
+   "id": "strander--bottleneck",
+   "archetype": "strander",
+   "variant": "strander",
+   "params": {},
+   "state": "bottleneck",
+   "file": "svg/strander--bottleneck.svg",
+   "size": {
+    "width": 166,
+    "height": 137
+   },
+   "anchor": {
+    "x": 47,
+    "y": 38
+   },
+   "footprint": {
+    "w": 4.4,
+    "d": 1.8
+   },
+   "height": 2
+  },
+  {
+   "id": "strander--constraint",
+   "archetype": "strander",
+   "variant": "strander",
+   "params": {},
+   "state": "constraint",
+   "file": "svg/strander--constraint.svg",
+   "size": {
+    "width": 166,
+    "height": 137
+   },
+   "anchor": {
+    "x": 47,
+    "y": 38
+   },
+   "footprint": {
+    "w": 4.4,
+    "d": 1.8
+   },
+   "height": 2
+  },
+  {
+   "id": "strander--dimmed",
+   "archetype": "strander",
+   "variant": "strander",
+   "params": {},
+   "state": "dimmed",
+   "file": "svg/strander--dimmed.svg",
+   "size": {
+    "width": 166,
+    "height": 137
+   },
+   "anchor": {
+    "x": 47,
+    "y": 38
+   },
+   "footprint": {
+    "w": 4.4,
+    "d": 1.8
+   },
+   "height": 2
+  },
+  {
+   "id": "extruder--normal",
+   "archetype": "extruder",
+   "variant": "extruder",
+   "params": {},
+   "state": "normal",
+   "file": "svg/extruder--normal.svg",
+   "size": {
+    "width": 170,
+    "height": 141
+   },
+   "anchor": {
+    "x": 39,
+    "y": 42
+   },
+   "footprint": {
+    "w": 5,
+    "d": 1.4
+   },
+   "height": 2.2
+  },
+  {
+   "id": "extruder--selected",
+   "archetype": "extruder",
+   "variant": "extruder",
+   "params": {},
+   "state": "selected",
+   "file": "svg/extruder--selected.svg",
+   "size": {
+    "width": 244,
+    "height": 165
+   },
+   "anchor": {
+    "x": 72,
+    "y": 42
+   },
+   "footprint": {
+    "w": 5,
+    "d": 1.4
+   },
+   "height": 2.2
+  },
+  {
+   "id": "extruder--bottleneck",
+   "archetype": "extruder",
+   "variant": "extruder",
+   "params": {},
+   "state": "bottleneck",
+   "file": "svg/extruder--bottleneck.svg",
+   "size": {
+    "width": 170,
+    "height": 141
+   },
+   "anchor": {
+    "x": 39,
+    "y": 42
+   },
+   "footprint": {
+    "w": 5,
+    "d": 1.4
+   },
+   "height": 2.2
+  },
+  {
+   "id": "extruder--constraint",
+   "archetype": "extruder",
+   "variant": "extruder",
+   "params": {},
+   "state": "constraint",
+   "file": "svg/extruder--constraint.svg",
+   "size": {
+    "width": 170,
+    "height": 141
+   },
+   "anchor": {
+    "x": 39,
+    "y": 42
+   },
+   "footprint": {
+    "w": 5,
+    "d": 1.4
+   },
+   "height": 2.2
+  },
+  {
+   "id": "extruder--dimmed",
+   "archetype": "extruder",
+   "variant": "extruder",
+   "params": {},
+   "state": "dimmed",
+   "file": "svg/extruder--dimmed.svg",
+   "size": {
+    "width": 170,
+    "height": 141
+   },
+   "anchor": {
+    "x": 39,
+    "y": 42
+   },
+   "footprint": {
+    "w": 5,
+    "d": 1.4
+   },
+   "height": 2.2
+  },
+  {
+   "id": "injection-moulder--normal",
+   "archetype": "injection-moulder",
+   "variant": "injection-moulder",
+   "params": {},
+   "state": "normal",
+   "file": "svg/injection-moulder--normal.svg",
+   "size": {
+    "width": 149,
+    "height": 144
+   },
+   "anchor": {
+    "x": 44,
+    "y": 57
+   },
+   "footprint": {
+    "w": 3.8,
+    "d": 1.6
+   },
+   "height": 2.1
+  },
+  {
+   "id": "injection-moulder--selected",
+   "archetype": "injection-moulder",
+   "variant": "injection-moulder",
+   "params": {},
+   "state": "selected",
+   "file": "svg/injection-moulder--selected.svg",
+   "size": {
+    "width": 215,
+    "height": 164
+   },
+   "anchor": {
+    "x": 77,
+    "y": 57
+   },
+   "footprint": {
+    "w": 3.8,
+    "d": 1.6
+   },
+   "height": 2.1
+  },
+  {
+   "id": "injection-moulder--bottleneck",
+   "archetype": "injection-moulder",
+   "variant": "injection-moulder",
+   "params": {},
+   "state": "bottleneck",
+   "file": "svg/injection-moulder--bottleneck.svg",
+   "size": {
+    "width": 149,
+    "height": 144
+   },
+   "anchor": {
+    "x": 44,
+    "y": 57
+   },
+   "footprint": {
+    "w": 3.8,
+    "d": 1.6
+   },
+   "height": 2.1
+  },
+  {
+   "id": "injection-moulder--constraint",
+   "archetype": "injection-moulder",
+   "variant": "injection-moulder",
+   "params": {},
+   "state": "constraint",
+   "file": "svg/injection-moulder--constraint.svg",
+   "size": {
+    "width": 149,
+    "height": 144
+   },
+   "anchor": {
+    "x": 44,
+    "y": 57
+   },
+   "footprint": {
+    "w": 3.8,
+    "d": 1.6
+   },
+   "height": 2.1
+  },
+  {
+   "id": "injection-moulder--dimmed",
+   "archetype": "injection-moulder",
+   "variant": "injection-moulder",
+   "params": {},
+   "state": "dimmed",
+   "file": "svg/injection-moulder--dimmed.svg",
+   "size": {
+    "width": 149,
+    "height": 144
+   },
+   "anchor": {
+    "x": 44,
+    "y": 57
+   },
+   "footprint": {
+    "w": 3.8,
+    "d": 1.6
+   },
+   "height": 2.1
+  },
+  {
+   "id": "injection-moulder-diecast--normal",
+   "archetype": "injection-moulder",
+   "variant": "injection-moulder-diecast",
+   "params": {
+    "variant": "diecast"
+   },
+   "state": "normal",
+   "file": "svg/injection-moulder-diecast--normal.svg",
+   "size": {
+    "width": 149,
+    "height": 144
+   },
+   "anchor": {
+    "x": 44,
+    "y": 57
+   },
+   "footprint": {
+    "w": 3.8,
+    "d": 1.6
+   },
+   "height": 2.1
+  },
+  {
+   "id": "injection-moulder-diecast--selected",
+   "archetype": "injection-moulder",
+   "variant": "injection-moulder-diecast",
+   "params": {
+    "variant": "diecast"
+   },
+   "state": "selected",
+   "file": "svg/injection-moulder-diecast--selected.svg",
+   "size": {
+    "width": 215,
+    "height": 164
+   },
+   "anchor": {
+    "x": 77,
+    "y": 57
+   },
+   "footprint": {
+    "w": 3.8,
+    "d": 1.6
+   },
+   "height": 2.1
+  },
+  {
+   "id": "injection-moulder-diecast--bottleneck",
+   "archetype": "injection-moulder",
+   "variant": "injection-moulder-diecast",
+   "params": {
+    "variant": "diecast"
+   },
+   "state": "bottleneck",
+   "file": "svg/injection-moulder-diecast--bottleneck.svg",
+   "size": {
+    "width": 149,
+    "height": 144
+   },
+   "anchor": {
+    "x": 44,
+    "y": 57
+   },
+   "footprint": {
+    "w": 3.8,
+    "d": 1.6
+   },
+   "height": 2.1
+  },
+  {
+   "id": "injection-moulder-diecast--constraint",
+   "archetype": "injection-moulder",
+   "variant": "injection-moulder-diecast",
+   "params": {
+    "variant": "diecast"
+   },
+   "state": "constraint",
+   "file": "svg/injection-moulder-diecast--constraint.svg",
+   "size": {
+    "width": 149,
+    "height": 144
+   },
+   "anchor": {
+    "x": 44,
+    "y": 57
+   },
+   "footprint": {
+    "w": 3.8,
+    "d": 1.6
+   },
+   "height": 2.1
+  },
+  {
+   "id": "injection-moulder-diecast--dimmed",
+   "archetype": "injection-moulder",
+   "variant": "injection-moulder-diecast",
+   "params": {
+    "variant": "diecast"
+   },
+   "state": "dimmed",
+   "file": "svg/injection-moulder-diecast--dimmed.svg",
+   "size": {
+    "width": 149,
+    "height": 144
+   },
+   "anchor": {
+    "x": 44,
+    "y": 57
+   },
+   "footprint": {
+    "w": 3.8,
+    "d": 1.6
+   },
+   "height": 2.1
+  },
+  {
+   "id": "bench-station--normal",
+   "archetype": "bench-station",
+   "variant": "bench-station",
+   "params": {},
+   "state": "normal",
+   "file": "svg/bench-station--normal.svg",
+   "size": {
+    "width": 88,
+    "height": 107
+   },
+   "anchor": {
+    "x": 36,
+    "y": 56
+   },
+   "footprint": {
+    "w": 1.8,
+    "d": 1.2
+   },
+   "height": 1.9
+  },
+  {
+   "id": "bench-station--selected",
+   "archetype": "bench-station",
+   "variant": "bench-station",
+   "params": {},
+   "state": "selected",
+   "file": "svg/bench-station--selected.svg",
+   "size": {
+    "width": 149,
+    "height": 124
+   },
+   "anchor": {
+    "x": 66,
+    "y": 56
+   },
+   "footprint": {
+    "w": 1.8,
+    "d": 1.2
+   },
+   "height": 1.9
+  },
+  {
+   "id": "bench-station--bottleneck",
+   "archetype": "bench-station",
+   "variant": "bench-station",
+   "params": {},
+   "state": "bottleneck",
+   "file": "svg/bench-station--bottleneck.svg",
+   "size": {
+    "width": 88,
+    "height": 107
+   },
+   "anchor": {
+    "x": 36,
+    "y": 56
+   },
+   "footprint": {
+    "w": 1.8,
+    "d": 1.2
+   },
+   "height": 1.9
+  },
+  {
+   "id": "bench-station--constraint",
+   "archetype": "bench-station",
+   "variant": "bench-station",
+   "params": {},
+   "state": "constraint",
+   "file": "svg/bench-station--constraint.svg",
+   "size": {
+    "width": 88,
+    "height": 107
+   },
+   "anchor": {
+    "x": 36,
+    "y": 56
+   },
+   "footprint": {
+    "w": 1.8,
+    "d": 1.2
+   },
+   "height": 1.9
+  },
+  {
+   "id": "bench-station--dimmed",
+   "archetype": "bench-station",
+   "variant": "bench-station",
+   "params": {},
+   "state": "dimmed",
+   "file": "svg/bench-station--dimmed.svg",
+   "size": {
+    "width": 88,
+    "height": 107
+   },
+   "anchor": {
+    "x": 36,
+    "y": 56
+   },
+   "footprint": {
+    "w": 1.8,
+    "d": 1.2
+   },
+   "height": 1.9
+  },
+  {
+   "id": "test-rig--normal",
+   "archetype": "test-rig",
+   "variant": "test-rig",
+   "params": {},
+   "state": "normal",
+   "file": "svg/test-rig--normal.svg",
+   "size": {
+    "width": 105,
+    "height": 132
+   },
+   "anchor": {
+    "x": 39,
+    "y": 70
+   },
+   "footprint": {
+    "w": 2.6,
+    "d": 1.4
+   },
+   "height": 2.6
+  },
+  {
+   "id": "test-rig--selected",
+   "archetype": "test-rig",
+   "variant": "test-rig",
+   "params": {},
+   "state": "selected",
+   "file": "svg/test-rig--selected.svg",
+   "size": {
+    "width": 177,
+    "height": 154
+   },
+   "anchor": {
+    "x": 72,
+    "y": 70
+   },
+   "footprint": {
+    "w": 2.6,
+    "d": 1.4
+   },
+   "height": 2.6
+  },
+  {
+   "id": "test-rig--bottleneck",
+   "archetype": "test-rig",
+   "variant": "test-rig",
+   "params": {},
+   "state": "bottleneck",
+   "file": "svg/test-rig--bottleneck.svg",
+   "size": {
+    "width": 105,
+    "height": 132
+   },
+   "anchor": {
+    "x": 39,
+    "y": 70
+   },
+   "footprint": {
+    "w": 2.6,
+    "d": 1.4
+   },
+   "height": 2.6
+  },
+  {
+   "id": "test-rig--constraint",
+   "archetype": "test-rig",
+   "variant": "test-rig",
+   "params": {},
+   "state": "constraint",
+   "file": "svg/test-rig--constraint.svg",
+   "size": {
+    "width": 105,
+    "height": 132
+   },
+   "anchor": {
+    "x": 39,
+    "y": 70
+   },
+   "footprint": {
+    "w": 2.6,
+    "d": 1.4
+   },
+   "height": 2.6
+  },
+  {
+   "id": "test-rig--dimmed",
+   "archetype": "test-rig",
+   "variant": "test-rig",
+   "params": {},
+   "state": "dimmed",
+   "file": "svg/test-rig--dimmed.svg",
+   "size": {
+    "width": 105,
+    "height": 132
+   },
+   "anchor": {
+    "x": 39,
+    "y": 70
+   },
+   "footprint": {
+    "w": 2.6,
+    "d": 1.4
+   },
+   "height": 2.6
+  },
+  {
+   "id": "reactor--normal",
+   "archetype": "reactor",
+   "variant": "reactor",
+   "params": {},
+   "state": "normal",
+   "file": "svg/reactor--normal.svg",
+   "size": {
+    "width": 78,
+    "height": 149
+   },
+   "anchor": {
+    "x": 39,
+    "y": 94
+   },
+   "footprint": {
+    "w": 2,
+    "d": 2
+   },
+   "height": 3.7
+  },
+  {
+   "id": "reactor--selected",
+   "archetype": "reactor",
+   "variant": "reactor",
+   "params": {},
+   "state": "selected",
+   "file": "svg/reactor--selected.svg",
+   "size": {
+    "width": 176,
+    "height": 178
+   },
+   "anchor": {
+    "x": 88,
+    "y": 94
+   },
+   "footprint": {
+    "w": 2,
+    "d": 2
+   },
+   "height": 3.7
+  },
+  {
+   "id": "reactor--bottleneck",
+   "archetype": "reactor",
+   "variant": "reactor",
+   "params": {},
+   "state": "bottleneck",
+   "file": "svg/reactor--bottleneck.svg",
+   "size": {
+    "width": 78,
+    "height": 149
+   },
+   "anchor": {
+    "x": 39,
+    "y": 94
+   },
+   "footprint": {
+    "w": 2,
+    "d": 2
+   },
+   "height": 3.7
+  },
+  {
+   "id": "reactor--constraint",
+   "archetype": "reactor",
+   "variant": "reactor",
+   "params": {},
+   "state": "constraint",
+   "file": "svg/reactor--constraint.svg",
+   "size": {
+    "width": 78,
+    "height": 149
+   },
+   "anchor": {
+    "x": 39,
+    "y": 94
+   },
+   "footprint": {
+    "w": 2,
+    "d": 2
+   },
+   "height": 3.7
+  },
+  {
+   "id": "reactor--dimmed",
+   "archetype": "reactor",
+   "variant": "reactor",
+   "params": {},
+   "state": "dimmed",
+   "file": "svg/reactor--dimmed.svg",
+   "size": {
+    "width": 78,
+    "height": 149
+   },
+   "anchor": {
+    "x": 39,
+    "y": 94
+   },
+   "footprint": {
+    "w": 2,
+    "d": 2
+   },
+   "height": 3.7
+  },
+  {
+   "id": "column--normal",
+   "archetype": "column",
+   "variant": "column",
+   "params": {},
+   "state": "normal",
+   "file": "svg/column--normal.svg",
+   "size": {
+    "width": 54,
+    "height": 191
+   },
+   "anchor": {
+    "x": 27,
+    "y": 152
+   },
+   "footprint": {
+    "w": 1.6,
+    "d": 1.6
+   },
+   "height": 5.4
+  },
+  {
+   "id": "column--selected",
+   "archetype": "column",
+   "variant": "column",
+   "params": {},
+   "state": "selected",
+   "file": "svg/column--selected.svg",
+   "size": {
+    "width": 154,
+    "height": 223
+   },
+   "anchor": {
+    "x": 77,
+    "y": 152
+   },
+   "footprint": {
+    "w": 1.6,
+    "d": 1.6
+   },
+   "height": 5.4
+  },
+  {
+   "id": "column--bottleneck",
+   "archetype": "column",
+   "variant": "column",
+   "params": {},
+   "state": "bottleneck",
+   "file": "svg/column--bottleneck.svg",
+   "size": {
+    "width": 54,
+    "height": 191
+   },
+   "anchor": {
+    "x": 27,
+    "y": 152
+   },
+   "footprint": {
+    "w": 1.6,
+    "d": 1.6
+   },
+   "height": 5.4
+  },
+  {
+   "id": "column--constraint",
+   "archetype": "column",
+   "variant": "column",
+   "params": {},
+   "state": "constraint",
+   "file": "svg/column--constraint.svg",
+   "size": {
+    "width": 54,
+    "height": 191
+   },
+   "anchor": {
+    "x": 27,
+    "y": 152
+   },
+   "footprint": {
+    "w": 1.6,
+    "d": 1.6
+   },
+   "height": 5.4
+  },
+  {
+   "id": "column--dimmed",
+   "archetype": "column",
+   "variant": "column",
+   "params": {},
+   "state": "dimmed",
+   "file": "svg/column--dimmed.svg",
+   "size": {
+    "width": 54,
+    "height": 191
+   },
+   "anchor": {
+    "x": 27,
+    "y": 152
+   },
+   "footprint": {
+    "w": 1.6,
+    "d": 1.6
+   },
+   "height": 5.4
+  },
+  {
+   "id": "dryer--normal",
+   "archetype": "dryer",
+   "variant": "dryer",
+   "params": {},
+   "state": "normal",
+   "file": "svg/dryer--normal.svg",
+   "size": {
+    "width": 175,
+    "height": 142
+   },
+   "anchor": {
+    "x": 44,
+    "y": 49
+   },
+   "footprint": {
+    "w": 5.2,
+    "d": 1.8
+   },
+   "height": 2.1
+  },
+  {
+   "id": "dryer--selected",
+   "archetype": "dryer",
+   "variant": "dryer",
+   "params": {},
+   "state": "selected",
+   "file": "svg/dryer--selected.svg",
+   "size": {
+    "width": 260,
+    "height": 181
+   },
+   "anchor": {
+    "x": 83,
+    "y": 49
+   },
+   "footprint": {
+    "w": 5.2,
+    "d": 1.8
+   },
+   "height": 2.1
+  },
+  {
+   "id": "dryer--bottleneck",
+   "archetype": "dryer",
+   "variant": "dryer",
+   "params": {},
+   "state": "bottleneck",
+   "file": "svg/dryer--bottleneck.svg",
+   "size": {
+    "width": 175,
+    "height": 142
+   },
+   "anchor": {
+    "x": 44,
+    "y": 49
+   },
+   "footprint": {
+    "w": 5.2,
+    "d": 1.8
+   },
+   "height": 2.1
+  },
+  {
+   "id": "dryer--constraint",
+   "archetype": "dryer",
+   "variant": "dryer",
+   "params": {},
+   "state": "constraint",
+   "file": "svg/dryer--constraint.svg",
+   "size": {
+    "width": 175,
+    "height": 142
+   },
+   "anchor": {
+    "x": 44,
+    "y": 49
+   },
+   "footprint": {
+    "w": 5.2,
+    "d": 1.8
+   },
+   "height": 2.1
+  },
+  {
+   "id": "dryer--dimmed",
+   "archetype": "dryer",
+   "variant": "dryer",
+   "params": {},
+   "state": "dimmed",
+   "file": "svg/dryer--dimmed.svg",
+   "size": {
+    "width": 175,
+    "height": 142
+   },
+   "anchor": {
+    "x": 44,
+    "y": 49
+   },
+   "footprint": {
+    "w": 5.2,
+    "d": 1.8
+   },
+   "height": 2.1
+  },
+  {
+   "id": "boiler--normal",
+   "archetype": "boiler",
+   "variant": "boiler",
+   "params": {},
+   "state": "normal",
+   "file": "svg/boiler--normal.svg",
+   "size": {
+    "width": 153,
+    "height": 199
+   },
+   "anchor": {
+    "x": 44,
+    "y": 105
+   },
+   "footprint": {
+    "w": 4.4,
+    "d": 2
+   },
+   "height": 3.8
+  },
+  {
+   "id": "boiler--selected",
+   "archetype": "boiler",
+   "variant": "boiler",
+   "params": {},
+   "state": "selected",
+   "file": "svg/boiler--selected.svg",
+   "size": {
+    "width": 243,
+    "height": 228
+   },
+   "anchor": {
+    "x": 88,
+    "y": 105
+   },
+   "footprint": {
+    "w": 4.4,
+    "d": 2
+   },
+   "height": 3.8
+  },
+  {
+   "id": "boiler--bottleneck",
+   "archetype": "boiler",
+   "variant": "boiler",
+   "params": {},
+   "state": "bottleneck",
+   "file": "svg/boiler--bottleneck.svg",
+   "size": {
+    "width": 153,
+    "height": 199
+   },
+   "anchor": {
+    "x": 44,
+    "y": 105
+   },
+   "footprint": {
+    "w": 4.4,
+    "d": 2
+   },
+   "height": 3.8
+  },
+  {
+   "id": "boiler--constraint",
+   "archetype": "boiler",
+   "variant": "boiler",
+   "params": {},
+   "state": "constraint",
+   "file": "svg/boiler--constraint.svg",
+   "size": {
+    "width": 153,
+    "height": 199
+   },
+   "anchor": {
+    "x": 44,
+    "y": 105
+   },
+   "footprint": {
+    "w": 4.4,
+    "d": 2
+   },
+   "height": 3.8
+  },
+  {
+   "id": "boiler--dimmed",
+   "archetype": "boiler",
+   "variant": "boiler",
+   "params": {},
+   "state": "dimmed",
+   "file": "svg/boiler--dimmed.svg",
+   "size": {
+    "width": 153,
+    "height": 199
+   },
+   "anchor": {
+    "x": 44,
+    "y": 105
+   },
+   "footprint": {
+    "w": 4.4,
+    "d": 2
+   },
+   "height": 3.8
+  },
+  {
+   "id": "cooling-tower--normal",
+   "archetype": "cooling-tower",
+   "variant": "cooling-tower",
+   "params": {},
+   "state": "normal",
+   "file": "svg/cooling-tower--normal.svg",
+   "size": {
+    "width": 160,
+    "height": 166
+   },
+   "anchor": {
+    "x": 80,
+    "y": 74
+   },
+   "footprint": {
+    "w": 2.8,
+    "d": 2.8
+   },
+   "height": 3
+  },
+  {
+   "id": "cooling-tower--selected",
+   "archetype": "cooling-tower",
+   "variant": "cooling-tower",
+   "params": {},
+   "state": "selected",
+   "file": "svg/cooling-tower--selected.svg",
+   "size": {
+    "width": 222,
+    "height": 184
+   },
+   "anchor": {
+    "x": 111,
+    "y": 74
+   },
+   "footprint": {
+    "w": 2.8,
+    "d": 2.8
+   },
+   "height": 3
+  },
+  {
+   "id": "cooling-tower--bottleneck",
+   "archetype": "cooling-tower",
+   "variant": "cooling-tower",
+   "params": {},
+   "state": "bottleneck",
+   "file": "svg/cooling-tower--bottleneck.svg",
+   "size": {
+    "width": 160,
+    "height": 166
+   },
+   "anchor": {
+    "x": 80,
+    "y": 74
+   },
+   "footprint": {
+    "w": 2.8,
+    "d": 2.8
+   },
+   "height": 3
+  },
+  {
+   "id": "cooling-tower--constraint",
+   "archetype": "cooling-tower",
+   "variant": "cooling-tower",
+   "params": {},
+   "state": "constraint",
+   "file": "svg/cooling-tower--constraint.svg",
+   "size": {
+    "width": 160,
+    "height": 166
+   },
+   "anchor": {
+    "x": 80,
+    "y": 74
+   },
+   "footprint": {
+    "w": 2.8,
+    "d": 2.8
+   },
+   "height": 3
+  },
+  {
+   "id": "cooling-tower--dimmed",
+   "archetype": "cooling-tower",
+   "variant": "cooling-tower",
+   "params": {},
+   "state": "dimmed",
+   "file": "svg/cooling-tower--dimmed.svg",
+   "size": {
+    "width": 160,
+    "height": 166
+   },
+   "anchor": {
+    "x": 80,
+    "y": 74
+   },
+   "footprint": {
+    "w": 2.8,
+    "d": 2.8
+   },
+   "height": 3
+  },
+  {
+   "id": "records--normal",
+   "archetype": "records",
+   "variant": "records",
+   "params": {},
+   "state": "normal",
+   "file": "svg/records--normal.svg",
+   "size": {
+    "width": 56,
+    "height": 49
+   },
+   "anchor": {
+    "x": 25,
+    "y": 17
+   },
+   "footprint": {
+    "w": 1.1,
+    "d": 0.9
+   },
+   "height": 0.55
+  },
+  {
+   "id": "records--selected",
+   "archetype": "records",
+   "variant": "records",
+   "params": {},
+   "state": "selected",
+   "file": "svg/records--selected.svg",
+   "size": {
+    "width": 121,
+    "height": 72
+   },
+   "anchor": {
+    "x": 58,
+    "y": 20
+   },
+   "footprint": {
+    "w": 1.1,
+    "d": 0.9
+   },
+   "height": 0.55
+  },
+  {
+   "id": "records--bottleneck",
+   "archetype": "records",
+   "variant": "records",
+   "params": {},
+   "state": "bottleneck",
+   "file": "svg/records--bottleneck.svg",
+   "size": {
+    "width": 56,
+    "height": 49
+   },
+   "anchor": {
+    "x": 25,
+    "y": 17
+   },
+   "footprint": {
+    "w": 1.1,
+    "d": 0.9
+   },
+   "height": 0.55
+  },
+  {
+   "id": "records--constraint",
+   "archetype": "records",
+   "variant": "records",
+   "params": {},
+   "state": "constraint",
+   "file": "svg/records--constraint.svg",
+   "size": {
+    "width": 56,
+    "height": 49
+   },
+   "anchor": {
+    "x": 25,
+    "y": 17
+   },
+   "footprint": {
+    "w": 1.1,
+    "d": 0.9
+   },
+   "height": 0.55
+  },
+  {
+   "id": "records--dimmed",
+   "archetype": "records",
+   "variant": "records",
+   "params": {},
+   "state": "dimmed",
+   "file": "svg/records--dimmed.svg",
+   "size": {
+    "width": 56,
+    "height": 49
+   },
+   "anchor": {
+    "x": 25,
+    "y": 17
+   },
+   "footprint": {
+    "w": 1.1,
+    "d": 0.9
+   },
+   "height": 0.55
+  },
+  {
+   "id": "dcs--normal",
+   "archetype": "dcs",
+   "variant": "dcs",
+   "params": {},
+   "state": "normal",
+   "file": "svg/dcs--normal.svg",
+   "size": {
+    "width": 61,
+    "height": 95
+   },
+   "anchor": {
+    "x": 25,
+    "y": 60
+   },
+   "footprint": {
+    "w": 1.2,
+    "d": 0.8
+   },
+   "height": 1.8
+  },
+  {
+   "id": "dcs--selected",
+   "archetype": "dcs",
+   "variant": "dcs",
+   "params": {},
+   "state": "selected",
+   "file": "svg/dcs--selected.svg",
+   "size": {
+    "width": 121,
+    "height": 112
+   },
+   "anchor": {
+    "x": 55,
+    "y": 60
+   },
+   "footprint": {
+    "w": 1.2,
+    "d": 0.8
+   },
+   "height": 1.8
+  },
+  {
+   "id": "dcs--bottleneck",
+   "archetype": "dcs",
+   "variant": "dcs",
+   "params": {},
+   "state": "bottleneck",
+   "file": "svg/dcs--bottleneck.svg",
+   "size": {
+    "width": 61,
+    "height": 95
+   },
+   "anchor": {
+    "x": 25,
+    "y": 60
+   },
+   "footprint": {
+    "w": 1.2,
+    "d": 0.8
+   },
+   "height": 1.8
+  },
+  {
+   "id": "dcs--constraint",
+   "archetype": "dcs",
+   "variant": "dcs",
+   "params": {},
+   "state": "constraint",
+   "file": "svg/dcs--constraint.svg",
+   "size": {
+    "width": 61,
+    "height": 95
+   },
+   "anchor": {
+    "x": 25,
+    "y": 60
+   },
+   "footprint": {
+    "w": 1.2,
+    "d": 0.8
+   },
+   "height": 1.8
+  },
+  {
+   "id": "dcs--dimmed",
+   "archetype": "dcs",
+   "variant": "dcs",
+   "params": {},
+   "state": "dimmed",
+   "file": "svg/dcs--dimmed.svg",
+   "size": {
+    "width": 61,
+    "height": 95
+   },
+   "anchor": {
+    "x": 25,
+    "y": 60
+   },
+   "footprint": {
+    "w": 1.2,
+    "d": 0.8
+   },
+   "height": 1.8
+  },
+  {
+   "id": "trim-press--normal",
+   "archetype": "trim-press",
+   "variant": "trim-press",
+   "params": {},
+   "state": "normal",
+   "file": "svg/trim-press--normal.svg",
+   "size": {
+    "width": 121,
+    "height": 178
+   },
+   "anchor": {
+    "x": 58,
+    "y": 108
+   },
+   "footprint": {
+    "w": 2.2,
+    "d": 2
+   },
+   "height": 3.4
+  },
+  {
+   "id": "trim-press--selected",
+   "archetype": "trim-press",
+   "variant": "trim-press",
+   "params": {},
+   "state": "selected",
+   "file": "svg/trim-press--selected.svg",
+   "size": {
+    "width": 182,
+    "height": 195
+   },
+   "anchor": {
+    "x": 88,
+    "y": 108
+   },
+   "footprint": {
+    "w": 2.2,
+    "d": 2
+   },
+   "height": 3.4
+  },
+  {
+   "id": "trim-press--bottleneck",
+   "archetype": "trim-press",
+   "variant": "trim-press",
+   "params": {},
+   "state": "bottleneck",
+   "file": "svg/trim-press--bottleneck.svg",
+   "size": {
+    "width": 121,
+    "height": 178
+   },
+   "anchor": {
+    "x": 58,
+    "y": 108
+   },
+   "footprint": {
+    "w": 2.2,
+    "d": 2
+   },
+   "height": 3.4
+  },
+  {
+   "id": "trim-press--constraint",
+   "archetype": "trim-press",
+   "variant": "trim-press",
+   "params": {},
+   "state": "constraint",
+   "file": "svg/trim-press--constraint.svg",
+   "size": {
+    "width": 121,
+    "height": 178
+   },
+   "anchor": {
+    "x": 58,
+    "y": 108
+   },
+   "footprint": {
+    "w": 2.2,
+    "d": 2
+   },
+   "height": 3.4
+  },
+  {
+   "id": "trim-press--dimmed",
+   "archetype": "trim-press",
+   "variant": "trim-press",
+   "params": {},
+   "state": "dimmed",
+   "file": "svg/trim-press--dimmed.svg",
+   "size": {
+    "width": 121,
+    "height": 178
+   },
+   "anchor": {
+    "x": 58,
+    "y": 108
+   },
+   "footprint": {
+    "w": 2.2,
+    "d": 2
+   },
+   "height": 3.4
+  },
+  {
+   "id": "pusher-furnace--normal",
+   "archetype": "pusher-furnace",
+   "variant": "pusher-furnace",
+   "params": {},
+   "state": "normal",
+   "file": "svg/pusher-furnace--normal.svg",
+   "size": {
+    "width": 208,
+    "height": 188
+   },
+   "anchor": {
+    "x": 52,
+    "y": 58
+   },
+   "footprint": {
+    "w": 6,
+    "d": 2.4
+   },
+   "height": 3.1
+  },
+  {
+   "id": "pusher-furnace--selected",
+   "archetype": "pusher-furnace",
+   "variant": "pusher-furnace",
+   "params": {},
+   "state": "selected",
+   "file": "svg/pusher-furnace--selected.svg",
+   "size": {
+    "width": 298,
+    "height": 212
+   },
+   "anchor": {
+    "x": 99,
+    "y": 58
+   },
+   "footprint": {
+    "w": 6,
+    "d": 2.4
+   },
+   "height": 3.1
+  },
+  {
+   "id": "pusher-furnace--bottleneck",
+   "archetype": "pusher-furnace",
+   "variant": "pusher-furnace",
+   "params": {},
+   "state": "bottleneck",
+   "file": "svg/pusher-furnace--bottleneck.svg",
+   "size": {
+    "width": 208,
+    "height": 188
+   },
+   "anchor": {
+    "x": 52,
+    "y": 58
+   },
+   "footprint": {
+    "w": 6,
+    "d": 2.4
+   },
+   "height": 3.1
+  },
+  {
+   "id": "pusher-furnace--constraint",
+   "archetype": "pusher-furnace",
+   "variant": "pusher-furnace",
+   "params": {},
+   "state": "constraint",
+   "file": "svg/pusher-furnace--constraint.svg",
+   "size": {
+    "width": 208,
+    "height": 188
+   },
+   "anchor": {
+    "x": 52,
+    "y": 58
+   },
+   "footprint": {
+    "w": 6,
+    "d": 2.4
+   },
+   "height": 3.1
+  },
+  {
+   "id": "pusher-furnace--dimmed",
+   "archetype": "pusher-furnace",
+   "variant": "pusher-furnace",
+   "params": {},
+   "state": "dimmed",
+   "file": "svg/pusher-furnace--dimmed.svg",
+   "size": {
+    "width": 208,
+    "height": 188
+   },
+   "anchor": {
+    "x": 52,
+    "y": 58
+   },
+   "footprint": {
+    "w": 6,
+    "d": 2.4
+   },
+   "height": 3.1
+  },
+  {
+   "id": "washer--normal",
+   "archetype": "washer",
+   "variant": "washer",
+   "params": {},
+   "state": "normal",
+   "file": "svg/washer--normal.svg",
+   "size": {
+    "width": 127,
+    "height": 135
+   },
+   "anchor": {
+    "x": 39,
+    "y": 54
+   },
+   "footprint": {
+    "w": 3.6,
+    "d": 1.8
+   },
+   "height": 2.6
+  },
+  {
+   "id": "washer--selected",
+   "archetype": "washer",
+   "variant": "washer",
+   "params": {},
+   "state": "selected",
+   "file": "svg/washer--selected.svg",
+   "size": {
+    "width": 216,
+    "height": 161
+   },
+   "anchor": {
+    "x": 83,
+    "y": 54
+   },
+   "footprint": {
+    "w": 3.6,
+    "d": 1.8
+   },
+   "height": 2.6
+  },
+  {
+   "id": "washer--bottleneck",
+   "archetype": "washer",
+   "variant": "washer",
+   "params": {},
+   "state": "bottleneck",
+   "file": "svg/washer--bottleneck.svg",
+   "size": {
+    "width": 127,
+    "height": 135
+   },
+   "anchor": {
+    "x": 39,
+    "y": 54
+   },
+   "footprint": {
+    "w": 3.6,
+    "d": 1.8
+   },
+   "height": 2.6
+  },
+  {
+   "id": "washer--constraint",
+   "archetype": "washer",
+   "variant": "washer",
+   "params": {},
+   "state": "constraint",
+   "file": "svg/washer--constraint.svg",
+   "size": {
+    "width": 127,
+    "height": 135
+   },
+   "anchor": {
+    "x": 39,
+    "y": 54
+   },
+   "footprint": {
+    "w": 3.6,
+    "d": 1.8
+   },
+   "height": 2.6
+  },
+  {
+   "id": "washer--dimmed",
+   "archetype": "washer",
+   "variant": "washer",
+   "params": {},
+   "state": "dimmed",
+   "file": "svg/washer--dimmed.svg",
+   "size": {
+    "width": 127,
+    "height": 135
+   },
+   "anchor": {
+    "x": 39,
+    "y": 54
+   },
+   "footprint": {
+    "w": 3.6,
+    "d": 1.8
+   },
+   "height": 2.6
+  },
+  {
+   "id": "core-shooter--normal",
+   "archetype": "core-shooter",
+   "variant": "core-shooter",
+   "params": {},
+   "state": "normal",
+   "file": "svg/core-shooter--normal.svg",
+   "size": {
+    "width": 138,
+    "height": 192
+   },
+   "anchor": {
+    "x": 63,
+    "y": 113
+   },
+   "footprint": {
+    "w": 2.6,
+    "d": 2.2
+   },
+   "height": 3.6
+  },
+  {
+   "id": "core-shooter--selected",
+   "archetype": "core-shooter",
+   "variant": "core-shooter",
+   "params": {},
+   "state": "selected",
+   "file": "svg/core-shooter--selected.svg",
+   "size": {
+    "width": 199,
+    "height": 210
+   },
+   "anchor": {
+    "x": 94,
+    "y": 113
+   },
+   "footprint": {
+    "w": 2.6,
+    "d": 2.2
+   },
+   "height": 3.6
+  },
+  {
+   "id": "core-shooter--bottleneck",
+   "archetype": "core-shooter",
+   "variant": "core-shooter",
+   "params": {},
+   "state": "bottleneck",
+   "file": "svg/core-shooter--bottleneck.svg",
+   "size": {
+    "width": 138,
+    "height": 192
+   },
+   "anchor": {
+    "x": 63,
+    "y": 113
+   },
+   "footprint": {
+    "w": 2.6,
+    "d": 2.2
+   },
+   "height": 3.6
+  },
+  {
+   "id": "core-shooter--constraint",
+   "archetype": "core-shooter",
+   "variant": "core-shooter",
+   "params": {},
+   "state": "constraint",
+   "file": "svg/core-shooter--constraint.svg",
+   "size": {
+    "width": 138,
+    "height": 192
+   },
+   "anchor": {
+    "x": 63,
+    "y": 113
+   },
+   "footprint": {
+    "w": 2.6,
+    "d": 2.2
+   },
+   "height": 3.6
+  },
+  {
+   "id": "core-shooter--dimmed",
+   "archetype": "core-shooter",
+   "variant": "core-shooter",
+   "params": {},
+   "state": "dimmed",
+   "file": "svg/core-shooter--dimmed.svg",
+   "size": {
+    "width": 138,
+    "height": 192
+   },
+   "anchor": {
+    "x": 63,
+    "y": 113
+   },
+   "footprint": {
+    "w": 2.6,
+    "d": 2.2
+   },
+   "height": 3.6
+  },
+  {
+   "id": "vmc--normal",
+   "archetype": "vmc",
+   "variant": "vmc",
+   "params": {},
+   "state": "normal",
+   "file": "svg/vmc--normal.svg",
+   "size": {
+    "width": 132,
+    "height": 166
+   },
+   "anchor": {
+    "x": 63,
+    "y": 90
+   },
+   "footprint": {
+    "w": 2.4,
+    "d": 2.2
+   },
+   "height": 3.1
+  },
+  {
+   "id": "vmc--selected",
+   "archetype": "vmc",
+   "variant": "vmc",
+   "params": {},
+   "state": "selected",
+   "file": "svg/vmc--selected.svg",
+   "size": {
+    "width": 193,
+    "height": 184
+   },
+   "anchor": {
+    "x": 94,
+    "y": 90
+   },
+   "footprint": {
+    "w": 2.4,
+    "d": 2.2
+   },
+   "height": 3.1
+  },
+  {
+   "id": "vmc--bottleneck",
+   "archetype": "vmc",
+   "variant": "vmc",
+   "params": {},
+   "state": "bottleneck",
+   "file": "svg/vmc--bottleneck.svg",
+   "size": {
+    "width": 132,
+    "height": 166
+   },
+   "anchor": {
+    "x": 63,
+    "y": 90
+   },
+   "footprint": {
+    "w": 2.4,
+    "d": 2.2
+   },
+   "height": 3.1
+  },
+  {
+   "id": "vmc--constraint",
+   "archetype": "vmc",
+   "variant": "vmc",
+   "params": {},
+   "state": "constraint",
+   "file": "svg/vmc--constraint.svg",
+   "size": {
+    "width": 132,
+    "height": 166
+   },
+   "anchor": {
+    "x": 63,
+    "y": 90
+   },
+   "footprint": {
+    "w": 2.4,
+    "d": 2.2
+   },
+   "height": 3.1
+  },
+  {
+   "id": "vmc--dimmed",
+   "archetype": "vmc",
+   "variant": "vmc",
+   "params": {},
+   "state": "dimmed",
+   "file": "svg/vmc--dimmed.svg",
+   "size": {
+    "width": 132,
+    "height": 166
+   },
+   "anchor": {
+    "x": 63,
+    "y": 90
+   },
+   "footprint": {
+    "w": 2.4,
+    "d": 2.2
+   },
+   "height": 3.1
+  },
+  {
+   "id": "centreless-grinder--normal",
+   "archetype": "centreless-grinder",
+   "variant": "centreless-grinder",
+   "params": {},
+   "state": "normal",
+   "file": "svg/centreless-grinder--normal.svg",
+   "size": {
+    "width": 138,
+    "height": 133
+   },
+   "anchor": {
+    "x": 58,
+    "y": 54
+   },
+   "footprint": {
+    "w": 2.8,
+    "d": 2
+   },
+   "height": 2
+  },
+  {
+   "id": "centreless-grinder--selected",
+   "archetype": "centreless-grinder",
+   "variant": "centreless-grinder",
+   "params": {},
+   "state": "selected",
+   "file": "svg/centreless-grinder--selected.svg",
+   "size": {
+    "width": 199,
+    "height": 151
+   },
+   "anchor": {
+    "x": 88,
+    "y": 54
+   },
+   "footprint": {
+    "w": 2.8,
+    "d": 2
+   },
+   "height": 2
+  },
+  {
+   "id": "centreless-grinder--bottleneck",
+   "archetype": "centreless-grinder",
+   "variant": "centreless-grinder",
+   "params": {},
+   "state": "bottleneck",
+   "file": "svg/centreless-grinder--bottleneck.svg",
+   "size": {
+    "width": 138,
+    "height": 133
+   },
+   "anchor": {
+    "x": 58,
+    "y": 54
+   },
+   "footprint": {
+    "w": 2.8,
+    "d": 2
+   },
+   "height": 2
+  },
+  {
+   "id": "centreless-grinder--constraint",
+   "archetype": "centreless-grinder",
+   "variant": "centreless-grinder",
+   "params": {},
+   "state": "constraint",
+   "file": "svg/centreless-grinder--constraint.svg",
+   "size": {
+    "width": 138,
+    "height": 133
+   },
+   "anchor": {
+    "x": 58,
+    "y": 54
+   },
+   "footprint": {
+    "w": 2.8,
+    "d": 2
+   },
+   "height": 2
+  },
+  {
+   "id": "centreless-grinder--dimmed",
+   "archetype": "centreless-grinder",
+   "variant": "centreless-grinder",
+   "params": {},
+   "state": "dimmed",
+   "file": "svg/centreless-grinder--dimmed.svg",
+   "size": {
+    "width": 138,
+    "height": 133
+   },
+   "anchor": {
+    "x": 58,
+    "y": 54
+   },
+   "footprint": {
+    "w": 2.8,
+    "d": 2
+   },
+   "height": 2
+  }
+ ]
+}

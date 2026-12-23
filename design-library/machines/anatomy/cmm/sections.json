@@ -1,0 +1,140 @@
+{
+  "figure": "cmm",
+  "sections": [
+    {
+      "name": "base",
+      "ids": [
+        "base",
+        "base-2",
+        "base-3",
+        "base-4",
+        "base-5",
+        "base-6",
+        "base-7",
+        "base-8",
+        "base-9",
+        "base-10",
+        "base-11",
+        "base-12",
+        "base-13",
+        "base-14"
+      ]
+    },
+    {
+      "name": "controls",
+      "ids": [
+        "controls",
+        "controls-2",
+        "controls-3",
+        "controls-4",
+        "controls-5",
+        "controls-6",
+        "controls-7",
+        "controls-8",
+        "controls-9",
+        "controls-10",
+        "controls-11",
+        "controls-12",
+        "controls-13",
+        "controls-14",
+        "controls-15",
+        "controls-16",
+        "controls-17",
+        "controls-18",
+        "controls-19",
+        "controls-20",
+        "controls-21",
+        "controls-22",
+        "controls-23",
+        "controls-24"
+      ]
+    },
+    {
+      "name": "utilities",
+      "ids": [
+        "utilities",
+        "utilities-2",
+        "utilities-3",
+        "utilities-4",
+        "utilities-5",
+        "utilities-6",
+        "utilities-7",
+        "utilities-8",
+        "utilities-9",
+        "utilities-10",
+        "utilities-11",
+        "utilities-12",
+        "utilities-13",
+        "utilities-14",
+        "utilities-15",
+        "utilities-16",
+        "utilities-17"
+      ]
+    },
+    {
+      "name": "bridge",
+      "ids": [
+        "bridge",
+        "bridge-2",
+        "bridge-3",
+        "bridge-4",
+        "bridge-5",
+        "bridge-6",
+        "bridge-7",
+        "bridge-8",
+        "bridge-9",
+        "bridge-10",
+        "bridge-11",
+        "bridge-12",
+        "bridge-13",
+        "bridge-14",
+        "bridge-15",
+        "bridge-16"
+      ]
+    },
+    {
+      "name": "table",
+      "ids": [
+        "table",
+        "table-2",
+        "table-3",
+        "table-4",
+        "table-5",
+        "table-6",
+        "table-7",
+        "table-8"
+      ]
+    },
+    {
+      "name": "load",
+      "ids": [
+        "load",
+        "load-2",
+        "load-3",
+        "load-4",
+        "load-5",
+        "load-6",
+        "load-7",
+        "load-8",
+        "load-9"
+      ]
+    },
+    {
+      "name": "sensor",
+      "ids": [
+        "sensor",
+        "sensor-2",
+        "sensor-3",
+        "sensor-4",
+        "sensor-5",
+        "sensor-6",
+        "sensor-7",
+        "sensor-8",
+        "sensor-9",
+        "sensor-10",
+        "sensor-11",
+        "sensor-12"
+      ]
+    }
+  ]
+}

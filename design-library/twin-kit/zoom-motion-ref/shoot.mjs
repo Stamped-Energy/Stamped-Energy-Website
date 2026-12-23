@@ -1,0 +1,13 @@
+import { createRequire } from 'node:module';
+const require = createRequire('/tmp/pw/');
+const { chromium } = require('playwright');
+const base = process.argv[2] ?? 'http://localhost:4177';
+const out = '/workspace/design/stamped/twin-zoom-motion/shots';
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome' });
+const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
+const p = await ctx.newPage();
+const errs = []; p.on('pageerror', (e) => errs.push(String(e))); p.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
+await p.goto(base + '/twin/co?t=s0'); await p.waitForFunction(() => window.__init); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(500);
+await p.screenshot({ path: out + '/a-01-company.png' });
+console.log('errors', errs);
+await b.close();

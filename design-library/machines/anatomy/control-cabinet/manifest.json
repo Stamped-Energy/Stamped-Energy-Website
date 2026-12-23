@@ -1,0 +1,716 @@
+{
+  "figure": "control-cabinet",
+  "viewBox": "0 0 760 520",
+  "ariaLabel": "A floor-standing PLC control cabinet on a plinth with its door swung open on three hinges. The inside of the door carries the rear of a touch panel, pilot lights, a main isolator and a schematic pocket. Inside, DIN rails carry a main breaker, miniature breakers, a power supply, a PLC CPU with I/O cards, relays, terminal blocks and an Ethernet switch, between slotted wiring ducts, with cable glands on the floor plate and a filter fan and louvre on the side wall. One highlighted DIN-rail edge gateway sits next to the PLC with two patch cables to the CPU and the switch.",
+  "sourceRepo": "Stamped-Energy/stamped-external",
+  "sourceCommit": "eafa12fd438481b01cb7466b58fa36fcee7a7011",
+  "assembledLight": "assembled-light.svg",
+  "assembledDark": "assembled-dark.svg",
+  "buildScript": "build.mjs",
+  "sectionsFile": "sections.json",
+  "partCount": 9,
+  "totalTopLevelElements": 75,
+  "unassignedCount": 0,
+  "reassemblyExactMatch": true,
+  "reassemblyNote": "Top-level groups interleave across sections for painter's order. Reassemble by sorting each section's <g> nodes by zOrder index.",
+  "sections": [
+    {
+      "name": "base",
+      "file": "parts/base.svg",
+      "groupCount": 1,
+      "groupIds": [
+        "base"
+      ],
+      "zOrderIndices": [
+        1
+      ],
+      "bytes": 3906
+    },
+    {
+      "name": "structure",
+      "file": "parts/structure.svg",
+      "groupCount": 15,
+      "groupIds": [
+        "structure",
+        "structure-2",
+        "structure-3",
+        "structure-4",
+        "structure-5",
+        "structure-6",
+        "structure-7",
+        "structure-8",
+        "structure-9",
+        "structure-10",
+        "structure-11",
+        "structure-12",
+        "structure-13",
+        "structure-14",
+        "structure-15"
+      ],
+      "zOrderIndices": [
+        2,
+        4,
+        6,
+        12,
+        14,
+        16,
+        24,
+        40,
+        47,
+        51,
+        57,
+        67,
+        70,
+        73,
+        75
+      ],
+      "bytes": 66992
+    },
+    {
+      "name": "wiring",
+      "file": "parts/wiring.svg",
+      "groupCount": 12,
+      "groupIds": [
+        "wiring",
+        "wiring-2",
+        "wiring-3",
+        "wiring-4",
+        "wiring-5",
+        "wiring-6",
+        "wiring-7",
+        "wiring-8",
+        "wiring-9",
+        "wiring-10",
+        "wiring-11",
+        "wiring-12"
+      ],
+      "zOrderIndices": [
+        3,
+        5,
+        7,
+        13,
+        18,
+        20,
+        22,
+        27,
+        36,
+        41,
+        66,
+        69
+      ],
+      "bytes": 47231
+    },
+    {
+      "name": "network",
+      "file": "parts/network.svg",
+      "groupCount": 1,
+      "groupIds": [
+        "network"
+      ],
+      "zOrderIndices": [
+        8
+      ],
+      "bytes": 8016
+    },
+    {
+      "name": "terminals",
+      "file": "parts/terminals.svg",
+      "groupCount": 9,
+      "groupIds": [
+        "terminals",
+        "terminals-2",
+        "terminals-3",
+        "terminals-4",
+        "terminals-5",
+        "terminals-6",
+        "terminals-7",
+        "terminals-8",
+        "terminals-9"
+      ],
+      "zOrderIndices": [
+        9,
+        11,
+        15,
+        17,
+        19,
+        21,
+        23,
+        26,
+        35
+      ],
+      "bytes": 35032
+    },
+    {
+      "name": "sensor",
+      "file": "parts/sensor.svg",
+      "groupCount": 6,
+      "groupIds": [
+        "sensor",
+        "sensor-2",
+        "sensor-3",
+        "sensor-4",
+        "sensor-5",
+        "sensor-6"
+      ],
+      "zOrderIndices": [
+        10,
+        28,
+        30,
+        32,
+        34,
+        43
+      ],
+      "bytes": 17477
+    },
+    {
+      "name": "door-devices",
+      "file": "parts/door-devices.svg",
+      "groupCount": 10,
+      "groupIds": [
+        "door-devices",
+        "door-devices-2",
+        "door-devices-3",
+        "door-devices-4",
+        "door-devices-5",
+        "door-devices-6",
+        "door-devices-7",
+        "door-devices-8",
+        "door-devices-9",
+        "door-devices-10"
+      ],
+      "zOrderIndices": [
+        25,
+        38,
+        49,
+        54,
+        60,
+        62,
+        64,
+        68,
+        71,
+        74
+      ],
+      "bytes": 47180
+    },
+    {
+      "name": "plc",
+      "file": "parts/plc.svg",
+      "groupCount": 9,
+      "groupIds": [
+        "plc",
+        "plc-2",
+        "plc-3",
+        "plc-4",
+        "plc-5",
+        "plc-6",
+        "plc-7",
+        "plc-8",
+        "plc-9"
+      ],
+      "zOrderIndices": [
+        29,
+        31,
+        33,
+        37,
+        39,
+        45,
+        53,
+        55,
+        59
+      ],
+      "bytes": 28943
+    },
+    {
+      "name": "power",
+      "file": "parts/power.svg",
+      "groupCount": 12,
+      "groupIds": [
+        "power",
+        "power-2",
+        "power-3",
+        "power-4",
+        "power-5",
+        "power-6",
+        "power-7",
+        "power-8",
+        "power-9",
+        "power-10",
+        "power-11",
+        "power-12"
+      ],
+      "zOrderIndices": [
+        42,
+        44,
+        46,
+        48,
+        50,
+        52,
+        56,
+        58,
+        61,
+        63,
+        65,
+        72
+      ],
+      "bytes": 31839
+    }
+  ],
+  "zOrder": [
+    {
+      "index": 0,
+      "tag": "defs",
+      "id": null,
+      "section": "_defs"
+    },
+    {
+      "index": 1,
+      "tag": "g",
+      "id": "base",
+      "section": "base"
+    },
+    {
+      "index": 2,
+      "tag": "g",
+      "id": "structure",
+      "section": "structure"
+    },
+    {
+      "index": 3,
+      "tag": "g",
+      "id": "wiring",
+      "section": "wiring"
+    },
+    {
+      "index": 4,
+      "tag": "g",
+      "id": "structure-2",
+      "section": "structure"
+    },
+    {
+      "index": 5,
+      "tag": "g",
+      "id": "wiring-2",
+      "section": "wiring"
+    },
+    {
+      "index": 6,
+      "tag": "g",
+      "id": "structure-3",
+      "section": "structure"
+    },
+    {
+      "index": 7,
+      "tag": "g",
+      "id": "wiring-3",
+      "section": "wiring"
+    },
+    {
+      "index": 8,
+      "tag": "g",
+      "id": "network",
+      "section": "network"
+    },
+    {
+      "index": 9,
+      "tag": "g",
+      "id": "terminals",
+      "section": "terminals"
+    },
+    {
+      "index": 10,
+      "tag": "g",
+      "id": "sensor",
+      "section": "sensor"
+    },
+    {
+      "index": 11,
+      "tag": "g",
+      "id": "terminals-2",
+      "section": "terminals"
+    },
+    {
+      "index": 12,
+      "tag": "g",
+      "id": "structure-4",
+      "section": "structure"
+    },
+    {
+      "index": 13,
+      "tag": "g",
+      "id": "wiring-4",
+      "section": "wiring"
+    },
+    {
+      "index": 14,
+      "tag": "g",
+      "id": "structure-5",
+      "section": "structure"
+    },
+    {
+      "index": 15,
+      "tag": "g",
+      "id": "terminals-3",
+      "section": "terminals"
+    },
+    {
+      "index": 16,
+      "tag": "g",
+      "id": "structure-6",
+      "section": "structure"
+    },
+    {
+      "index": 17,
+      "tag": "g",
+      "id": "terminals-4",
+      "section": "terminals"
+    },
+    {
+      "index": 18,
+      "tag": "g",
+      "id": "wiring-5",
+      "section": "wiring"
+    },
+    {
+      "index": 19,
+      "tag": "g",
+      "id": "terminals-5",
+      "section": "terminals"
+    },
+    {
+      "index": 20,
+      "tag": "g",
+      "id": "wiring-6",
+      "section": "wiring"
+    },
+    {
+      "index": 21,
+      "tag": "g",
+      "id": "terminals-6",
+      "section": "terminals"
+    },
+    {
+      "index": 22,
+      "tag": "g",
+      "id": "wiring-7",
+      "section": "wiring"
+    },
+    {
+      "index": 23,
+      "tag": "g",
+      "id": "terminals-7",
+      "section": "terminals"
+    },
+    {
+      "index": 24,
+      "tag": "g",
+      "id": "structure-7",
+      "section": "structure"
+    },
+    {
+      "index": 25,
+      "tag": "g",
+      "id": "door-devices",
+      "section": "door-devices"
+    },
+    {
+      "index": 26,
+      "tag": "g",
+      "id": "terminals-8",
+      "section": "terminals"
+    },
+    {
+      "index": 27,
+      "tag": "g",
+      "id": "wiring-8",
+      "section": "wiring"
+    },
+    {
+      "index": 28,
+      "tag": "g",
+      "id": "sensor-2",
+      "section": "sensor"
+    },
+    {
+      "index": 29,
+      "tag": "g",
+      "id": "plc",
+      "section": "plc"
+    },
+    {
+      "index": 30,
+      "tag": "g",
+      "id": "sensor-3",
+      "section": "sensor"
+    },
+    {
+      "index": 31,
+      "tag": "g",
+      "id": "plc-2",
+      "section": "plc"
+    },
+    {
+      "index": 32,
+      "tag": "g",
+      "id": "sensor-4",
+      "section": "sensor"
+    },
+    {
+      "index": 33,
+      "tag": "g",
+      "id": "plc-3",
+      "section": "plc"
+    },
+    {
+      "index": 34,
+      "tag": "g",
+      "id": "sensor-5",
+      "section": "sensor"
+    },
+    {
+      "index": 35,
+      "tag": "g",
+      "id": "terminals-9",
+      "section": "terminals"
+    },
+    {
+      "index": 36,
+      "tag": "g",
+      "id": "wiring-9",
+      "section": "wiring"
+    },
+    {
+      "index": 37,
+      "tag": "g",
+      "id": "plc-4",
+      "section": "plc"
+    },
+    {
+      "index": 38,
+      "tag": "g",
+      "id": "door-devices-2",
+      "section": "door-devices"
+    },
+    {
+      "index": 39,
+      "tag": "g",
+      "id": "plc-5",
+      "section": "plc"
+    },
+    {
+      "index": 40,
+      "tag": "g",
+      "id": "structure-8",
+      "section": "structure"
+    },
+    {
+      "index": 41,
+      "tag": "g",
+      "id": "wiring-10",
+      "section": "wiring"
+    },
+    {
+      "index": 42,
+      "tag": "g",
+      "id": "power",
+      "section": "power"
+    },
+    {
+      "index": 43,
+      "tag": "g",
+      "id": "sensor-6",
+      "section": "sensor"
+    },
+    {
+      "index": 44,
+      "tag": "g",
+      "id": "power-2",
+      "section": "power"
+    },
+    {
+      "index": 45,
+      "tag": "g",
+      "id": "plc-6",
+      "section": "plc"
+    },
+    {
+      "index": 46,
+      "tag": "g",
+      "id": "power-3",
+      "section": "power"
+    },
+    {
+      "index": 47,
+      "tag": "g",
+      "id": "structure-9",
+      "section": "structure"
+    },
+    {
+      "index": 48,
+      "tag": "g",
+      "id": "power-4",
+      "section": "power"
+    },
+    {
+      "index": 49,
+      "tag": "g",
+      "id": "door-devices-3",
+      "section": "door-devices"
+    },
+    {
+      "index": 50,
+      "tag": "g",
+      "id": "power-5",
+      "section": "power"
+    },
+    {
+      "index": 51,
+      "tag": "g",
+      "id": "structure-10",
+      "section": "structure"
+    },
+    {
+      "index": 52,
+      "tag": "g",
+      "id": "power-6",
+      "section": "power"
+    },
+    {
+      "index": 53,
+      "tag": "g",
+      "id": "plc-7",
+      "section": "plc"
+    },
+    {
+      "index": 54,
+      "tag": "g",
+      "id": "door-devices-4",
+      "section": "door-devices"
+    },
+    {
+      "index": 55,
+      "tag": "g",
+      "id": "plc-8",
+      "section": "plc"
+    },
+    {
+      "index": 56,
+      "tag": "g",
+      "id": "power-7",
+      "section": "power"
+    },
+    {
+      "index": 57,
+      "tag": "g",
+      "id": "structure-11",
+      "section": "structure"
+    },
+    {
+      "index": 58,
+      "tag": "g",
+      "id": "power-8",
+      "section": "power"
+    },
+    {
+      "index": 59,
+      "tag": "g",
+      "id": "plc-9",
+      "section": "plc"
+    },
+    {
+      "index": 60,
+      "tag": "g",
+      "id": "door-devices-5",
+      "section": "door-devices"
+    },
+    {
+      "index": 61,
+      "tag": "g",
+      "id": "power-9",
+      "section": "power"
+    },
+    {
+      "index": 62,
+      "tag": "g",
+      "id": "door-devices-6",
+      "section": "door-devices"
+    },
+    {
+      "index": 63,
+      "tag": "g",
+      "id": "power-10",
+      "section": "power"
+    },
+    {
+      "index": 64,
+      "tag": "g",
+      "id": "door-devices-7",
+      "section": "door-devices"
+    },
+    {
+      "index": 65,
+      "tag": "g",
+      "id": "power-11",
+      "section": "power"
+    },
+    {
+      "index": 66,
+      "tag": "g",
+      "id": "wiring-11",
+      "section": "wiring"
+    },
+    {
+      "index": 67,
+      "tag": "g",
+      "id": "structure-12",
+      "section": "structure"
+    },
+    {
+      "index": 68,
+      "tag": "g",
+      "id": "door-devices-8",
+      "section": "door-devices"
+    },
+    {
+      "index": 69,
+      "tag": "g",
+      "id": "wiring-12",
+      "section": "wiring"
+    },
+    {
+      "index": 70,
+      "tag": "g",
+      "id": "structure-13",
+      "section": "structure"
+    },
+    {
+      "index": 71,
+      "tag": "g",
+      "id": "door-devices-9",
+      "section": "door-devices"
+    },
+    {
+      "index": 72,
+      "tag": "g",
+      "id": "power-12",
+      "section": "power"
+    },
+    {
+      "index": 73,
+      "tag": "g",
+      "id": "structure-14",
+      "section": "structure"
+    },
+    {
+      "index": 74,
+      "tag": "g",
+      "id": "door-devices-10",
+      "section": "door-devices"
+    },
+    {
+      "index": 75,
+      "tag": "g",
+      "id": "structure-15",
+      "section": "structure"
+    }
+  ]
+}

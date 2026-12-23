@@ -1,0 +1,209 @@
+{
+ "version": 1,
+ "note": "Notional forging plant for the plant twin UX drafts. Generic labels, sample data only. Built in the kit's spec format.",
+ "line": {
+  "id": "notional",
+  "name": "Line A",
+  "product": "Forged flanges"
+ },
+ "layout": {
+  "gap": 1.1,
+  "zoneGap": 0.8,
+  "zonePad": 0.6,
+  "depth": [
+   -2.3,
+   3.0
+  ],
+  "rows": [
+   {
+    "dir": 1,
+    "y": 0
+   }
+  ]
+ },
+ "floor": {
+  "walls": {
+   "height": 0.9
+  }
+ },
+ "flowLane": {
+  "y": 2.45
+ },
+ "zones": [
+  {
+   "id": "forging",
+   "label": "Forging",
+   "row": 0
+  },
+  {
+   "id": "heat",
+   "label": "Heat treatment",
+   "row": 0
+  },
+  {
+   "id": "machining",
+   "label": "Machining",
+   "row": 0
+  },
+  {
+   "id": "inspection",
+   "label": "Inspection and wash",
+   "row": 0
+  },
+  {
+   "id": "dispatch",
+   "label": "Dispatch",
+   "row": 0
+  }
+ ],
+ "machines": [
+  {
+   "id": "in",
+   "code": "IN",
+   "type": "pallets",
+   "name": "Billet store",
+   "zone": "forging",
+   "params": {
+    "cargo": "billets"
+   }
+  },
+  {
+   "id": "ih1",
+   "code": "IH-1",
+   "type": "heater",
+   "name": "Induction heater",
+   "zone": "forging"
+  },
+  {
+   "id": "fp1",
+   "code": "FP-1",
+   "type": "press",
+   "name": "Forge press",
+   "zone": "forging"
+  },
+  {
+   "id": "tp1",
+   "code": "TP-1",
+   "type": "trim-press",
+   "name": "Trim press",
+   "zone": "forging"
+  },
+  {
+   "id": "ht2",
+   "code": "HT-2",
+   "type": "batch-furnace",
+   "name": "Batch furnace",
+   "zone": "heat"
+  },
+  {
+   "id": "qt1",
+   "code": "QT-1",
+   "type": "quench",
+   "name": "Quench tank",
+   "zone": "heat"
+  },
+  {
+   "id": "sp1",
+   "code": "SP-1",
+   "type": "shot-peen",
+   "name": "Shot blast",
+   "zone": "heat",
+   "assumed": true
+  },
+  {
+   "id": "cnc1",
+   "code": "CNC-1",
+   "type": "cnc",
+   "name": "CNC turning",
+   "zone": "machining"
+  },
+  {
+   "id": "cnc2",
+   "code": "CNC-2",
+   "type": "cnc",
+   "name": "CNC turning",
+   "zone": "machining"
+  },
+  {
+   "id": "vmc1",
+   "code": "VMC-1",
+   "type": "vmc",
+   "name": "Drilling",
+   "zone": "machining"
+  },
+  {
+   "id": "cmm1",
+   "code": "CMM-1",
+   "type": "inspection",
+   "name": "Inspection",
+   "zone": "inspection"
+  },
+  {
+   "id": "ws1",
+   "code": "WS-1",
+   "type": "washer",
+   "name": "Washer",
+   "zone": "inspection"
+  },
+  {
+   "id": "out",
+   "code": "OUT",
+   "type": "pallets",
+   "name": "Dispatch",
+   "zone": "dispatch",
+   "params": {
+    "cargo": "boxes"
+   }
+  }
+ ],
+ "connections": [
+  {
+   "from": "in",
+   "to": "ih1"
+  },
+  {
+   "from": "ih1",
+   "to": "fp1"
+  },
+  {
+   "from": "fp1",
+   "to": "tp1"
+  },
+  {
+   "from": "tp1",
+   "to": "ht2"
+  },
+  {
+   "from": "ht2",
+   "to": "qt1"
+  },
+  {
+   "from": "qt1",
+   "to": "sp1"
+  },
+  {
+   "from": "sp1",
+   "to": "cnc1"
+  },
+  {
+   "from": "cnc1",
+   "to": "cnc2"
+  },
+  {
+   "from": "cnc2",
+   "to": "vmc1"
+  },
+  {
+   "from": "vmc1",
+   "to": "cmm1"
+  },
+  {
+   "from": "cmm1",
+   "to": "ws1"
+  },
+  {
+   "from": "ws1",
+   "to": "out"
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-part="building/dock-out" data-kind="template" data-params="quad">
+<!-- Dock leveller on the right (dispatch) side, one per 2.4 grid units. -->
+<polygon points="{{quad}}" fill="#dfdfdf" stroke="#989998" stroke-width="0.6" stroke-linejoin="round" />
+</svg>

@@ -1,0 +1,333 @@
+[
+ {
+  "id": "floor/slab",
+  "category": "floor",
+  "params": [
+   "top",
+   "left",
+   "right",
+   "sw"
+  ],
+  "desc": "Building floor slab: top face and the two visible edges. Geometry from building.x and building.y."
+ },
+ {
+  "id": "floor/grid-line",
+  "category": "floor",
+  "params": [
+   "a",
+   "b"
+  ],
+  "desc": "One metre grid line on the floor (drawn when the scale allows)."
+ },
+ {
+  "id": "floor/aisle-fill",
+  "category": "floor",
+  "params": [
+   "ring"
+  ],
+  "desc": "Aisle surface."
+ },
+ {
+  "id": "floor/aisle-edge",
+  "category": "floor",
+  "params": [
+   "a",
+   "b"
+  ],
+  "desc": "Painted aisle edge line."
+ },
+ {
+  "id": "floor/grid-ref",
+  "category": "labels",
+  "params": [
+   "x",
+   "y",
+   "text"
+  ],
+  "desc": "Column grid reference (1, 2, 3 along x; A, B, C along y)."
+ },
+ {
+  "id": "building/wall",
+  "category": "building",
+  "params": [
+   "top",
+   "left",
+   "right",
+   "sw"
+  ],
+  "desc": "Low back wall segment (box). Two per building: along the back x edge and the back y edge."
+ },
+ {
+  "id": "building/column",
+  "category": "building",
+  "params": [
+   "top",
+   "left",
+   "right",
+   "sw"
+  ],
+  "desc": "Structural column on the bay grid. Skipped where a machine stands."
+ },
+ {
+  "id": "building/room-wall",
+  "category": "building",
+  "params": [
+   "top",
+   "left",
+   "right",
+   "sw"
+  ],
+  "desc": "Partition wall for an enclosed room (zone with room: true)."
+ },
+ {
+  "id": "building/dock-in",
+  "category": "building",
+  "params": [
+   "quad"
+  ],
+  "desc": "Dock door on the left (receiving) wall, one per 2.4 grid units."
+ },
+ {
+  "id": "building/dock-out",
+  "category": "building",
+  "params": [
+   "quad"
+  ],
+  "desc": "Dock leveller on the right (dispatch) side, one per 2.4 grid units."
+ },
+ {
+  "id": "zones/department",
+  "category": "zones",
+  "params": [
+   "ring"
+  ],
+  "desc": "Process department outline."
+ },
+ {
+  "id": "zones/buffer",
+  "category": "zones",
+  "params": [
+   "ring"
+  ],
+  "desc": "Buffer or store zone outline (WIP, raw stores, dispatch lanes)."
+ },
+ {
+  "id": "zones/support",
+  "category": "zones",
+  "params": [
+   "ring"
+  ],
+  "desc": "Support zone outline (maintenance, tool room, utilities). Not on any route."
+ },
+ {
+  "id": "zones/highlight",
+  "category": "zones",
+  "params": [
+   "ring"
+  ],
+  "desc": "Selected department (ink)."
+ },
+ {
+  "id": "zones/lettering",
+  "category": "labels",
+  "params": [
+   "matrix",
+   "size",
+   "fill",
+   "opacity",
+   "text"
+  ],
+  "desc": "Department name painted on the floor along the near edge. Fill is ink-680 for process zones, ink-500 for buffers and support."
+ },
+ {
+  "id": "coverage/history-fill",
+  "category": "coverage",
+  "params": [
+   "ring"
+  ],
+  "desc": "Backing for a recorded-history-only area."
+ },
+ {
+  "id": "coverage/missing-fill",
+  "category": "coverage",
+  "params": [
+   "ring"
+  ],
+  "desc": "Backing for a not-modelled area."
+ },
+ {
+  "id": "coverage/hatch-line",
+  "category": "coverage",
+  "params": [
+   "a",
+   "b",
+   "stroke"
+  ],
+  "desc": "Hatch stroke. One direction = recorded history only; both directions = not modelled."
+ },
+ {
+  "id": "coverage/stale-dot",
+  "category": "coverage",
+  "params": [
+   "cx",
+   "cy",
+   "r",
+   "fill"
+  ],
+  "desc": "Dot screen for stale calibration."
+ },
+ {
+  "id": "coverage/machine-outline",
+  "category": "coverage",
+  "params": [
+   "ring",
+   "fill",
+   "stroke",
+   "dash"
+  ],
+  "desc": "Outline around one machine whose coverage is not modelled (dashed for stale or history, solid for missing)."
+ },
+ {
+  "id": "coverage/assumed-outline",
+  "category": "coverage",
+  "params": [
+   "ring"
+  ],
+  "desc": "Machine whose values are assumed, not fitted."
+ },
+ {
+  "id": "flows/flow",
+  "category": "flows",
+  "params": [
+   "points",
+   "color",
+   "width",
+   "dash",
+   "sx",
+   "sy",
+   "r",
+   "arrow"
+  ],
+  "desc": "Material flow: polyline from a start dot to an arrowhead. Colour from tokens.flow by state (normal green, bottleneck coral, route ink, dim, ghost dashed).",
+  "states": [
+   "normal",
+   "bottleneck",
+   "constraint",
+   "route",
+   "dim",
+   "ghost"
+  ]
+ },
+ {
+  "id": "roads/surface",
+  "category": "roads",
+  "params": [
+   "ring"
+  ],
+  "desc": "Road surface between plants, one rectangle per segment."
+ },
+ {
+  "id": "roads/centre-line",
+  "category": "roads",
+  "params": [
+   "a",
+   "b"
+  ],
+  "desc": "Dashed road centre line."
+ },
+ {
+  "id": "vehicles/truck-body",
+  "category": "vehicles",
+  "params": [
+   "top",
+   "left",
+   "right",
+   "sw"
+  ],
+  "desc": "Truck load box (5.2 x 1.9 x 1.8). Paired with truck-cab.",
+  "footprint": {
+   "w": 6.8,
+   "d": 1.9
+  }
+ },
+ {
+  "id": "vehicles/truck-cab",
+  "category": "vehicles",
+  "params": [
+   "top",
+   "left",
+   "right",
+   "sw"
+  ],
+  "desc": "Truck cab (1.4 x 1.7 x 1.45)."
+ },
+ {
+  "id": "markers/question-bottleneck",
+  "category": "markers",
+  "params": [
+   "ring",
+   "outer"
+  ],
+  "desc": "Bottleneck for the current question: solid coral ring. Pair with a coral chip naming the question."
+ },
+ {
+  "id": "markers/most-often",
+  "category": "markers",
+  "params": [
+   "ring",
+   "outer"
+  ],
+  "desc": "Limits output most often across past runs and studies: dashed ink ring, set wider than the question ring so both can show."
+ },
+ {
+  "id": "markers/both",
+  "category": "markers",
+  "params": [
+   "ring",
+   "outer"
+  ],
+  "desc": "The same step limits this question and most often: both rings, concentric."
+ },
+ {
+  "id": "markers/selection",
+  "category": "markers",
+  "params": [
+   "ring",
+   "outer"
+  ],
+  "desc": "Selected machine: thin solid ink ring."
+ },
+ {
+  "id": "markers/constraint",
+  "category": "markers",
+  "params": [
+   "ring",
+   "outer"
+  ],
+  "desc": "Stale or constraint step: amber ring."
+ },
+ {
+  "id": "labels/machine",
+  "category": "labels",
+  "params": [
+   "x",
+   "y",
+   "size",
+   "opacity",
+   "code",
+   "codeSize",
+   "rest"
+  ],
+  "desc": "Machine code (mono) with optional name and tag, placed above the back-top corner; the composer avoids collisions with other labels and with floor lettering."
+ },
+ {
+  "id": "labels/leader",
+  "category": "labels",
+  "params": [
+   "a",
+   "b",
+   "opacity"
+  ],
+  "desc": "Short leader from a machine to a raised label."
+ }
+]

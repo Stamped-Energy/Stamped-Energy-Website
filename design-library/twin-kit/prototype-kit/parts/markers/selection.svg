@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-part="markers/selection" data-kind="template" data-params="ring outer">
+<!-- Selected machine: thin solid ink ring. -->
+<polygon points="{{ring}}" fill="none" stroke="#191C1A" stroke-width="1.2" stroke-linejoin="round" />
+</svg>

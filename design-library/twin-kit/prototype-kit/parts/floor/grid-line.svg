@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-part="floor/grid-line" data-kind="template" data-params="a b">
+<!-- One metre grid line on the floor (drawn when the scale allows). -->
+<line {{a}} {{b}} stroke="#f6f6f6" stroke-width="0.5" stroke-linecap="round"/>
+</svg>

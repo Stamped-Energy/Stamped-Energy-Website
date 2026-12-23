@@ -1,0 +1,924 @@
+{
+  "figure": "air-compressor",
+  "viewBox": "0 0 760 520",
+  "ariaLabel": "A packaged rotary-screw air compressor on a forklift skid with its front panel removed: motor, twin-rotor airend, inlet valve and filter, oil separator vessel and finned cooler under the cooling fans. The discharge line leaves through the end wall, passes an isolation ball valve and a braided hose into a vertical air receiver with manway, safety valve, gauge and auto drain. The receiver outlet runs through an outlet valve and a pressure transmitter to a refrigerated dryer and the plant header.",
+  "sourceRepo": "Stamped-Energy/stamped-external",
+  "sourceCommit": "eafa12fd438481b01cb7466b58fa36fcee7a7011",
+  "assembledLight": "assembled-light.svg",
+  "assembledDark": "assembled-dark.svg",
+  "buildScript": "build.mjs",
+  "sectionsFile": "sections.json",
+  "partCount": 9,
+  "totalTopLevelElements": 101,
+  "unassignedCount": 0,
+  "reassemblyExactMatch": true,
+  "reassemblyNote": "Top-level groups interleave across sections for painter's order. Reassemble by sorting each section's <g> nodes by zOrder index.",
+  "sections": [
+    {
+      "name": "base",
+      "file": "parts/base.svg",
+      "groupCount": 11,
+      "groupIds": [
+        "base",
+        "base-2",
+        "base-3",
+        "base-4",
+        "base-5",
+        "base-6",
+        "base-7",
+        "base-8",
+        "base-9",
+        "base-10",
+        "base-11"
+      ],
+      "zOrderIndices": [
+        1,
+        4,
+        9,
+        38,
+        40,
+        42,
+        57,
+        61,
+        67,
+        69,
+        76
+      ],
+      "bytes": 41740
+    },
+    {
+      "name": "structure",
+      "file": "parts/structure.svg",
+      "groupCount": 5,
+      "groupIds": [
+        "structure",
+        "structure-2",
+        "structure-3",
+        "structure-4",
+        "structure-5"
+      ],
+      "zOrderIndices": [
+        2,
+        6,
+        36,
+        45,
+        63
+      ],
+      "bytes": 39058
+    },
+    {
+      "name": "controls",
+      "file": "parts/controls.svg",
+      "groupCount": 6,
+      "groupIds": [
+        "controls",
+        "controls-2",
+        "controls-3",
+        "controls-4",
+        "controls-5",
+        "controls-6"
+      ],
+      "zOrderIndices": [
+        3,
+        7,
+        10,
+        12,
+        14,
+        89
+      ],
+      "bytes": 21315
+    },
+    {
+      "name": "process",
+      "file": "parts/process.svg",
+      "groupCount": 16,
+      "groupIds": [
+        "process",
+        "process-2",
+        "process-3",
+        "process-4",
+        "process-5",
+        "process-6",
+        "process-7",
+        "process-8",
+        "process-9",
+        "process-10",
+        "process-11",
+        "process-12",
+        "process-13",
+        "process-14",
+        "process-15",
+        "process-16"
+      ],
+      "zOrderIndices": [
+        5,
+        16,
+        20,
+        23,
+        26,
+        29,
+        31,
+        33,
+        35,
+        37,
+        39,
+        41,
+        43,
+        47,
+        49,
+        51
+      ],
+      "bytes": 197616
+    },
+    {
+      "name": "drive",
+      "file": "parts/drive.svg",
+      "groupCount": 10,
+      "groupIds": [
+        "drive",
+        "drive-2",
+        "drive-3",
+        "drive-4",
+        "drive-5",
+        "drive-6",
+        "drive-7",
+        "drive-8",
+        "drive-9",
+        "drive-10"
+      ],
+      "zOrderIndices": [
+        8,
+        11,
+        17,
+        19,
+        21,
+        24,
+        27,
+        30,
+        32,
+        34
+      ],
+      "bytes": 75968
+    },
+    {
+      "name": "utilities",
+      "file": "parts/utilities.svg",
+      "groupCount": 27,
+      "groupIds": [
+        "utilities",
+        "utilities-2",
+        "utilities-3",
+        "utilities-4",
+        "utilities-5",
+        "utilities-6",
+        "utilities-7",
+        "utilities-8",
+        "utilities-9",
+        "utilities-10",
+        "utilities-11",
+        "utilities-12",
+        "utilities-13",
+        "utilities-14",
+        "utilities-15",
+        "utilities-16",
+        "utilities-17",
+        "utilities-18",
+        "utilities-19",
+        "utilities-20",
+        "utilities-21",
+        "utilities-22",
+        "utilities-23",
+        "utilities-24",
+        "utilities-25",
+        "utilities-26",
+        "utilities-27"
+      ],
+      "zOrderIndices": [
+        13,
+        15,
+        18,
+        22,
+        25,
+        28,
+        46,
+        48,
+        50,
+        52,
+        54,
+        56,
+        58,
+        60,
+        65,
+        71,
+        73,
+        75,
+        78,
+        80,
+        82,
+        84,
+        87,
+        95,
+        97,
+        99,
+        101
+      ],
+      "bytes": 158921
+    },
+    {
+      "name": "receiver",
+      "file": "parts/receiver.svg",
+      "groupCount": 16,
+      "groupIds": [
+        "receiver",
+        "receiver-2",
+        "receiver-3",
+        "receiver-4",
+        "receiver-5",
+        "receiver-6",
+        "receiver-7",
+        "receiver-8",
+        "receiver-9",
+        "receiver-10",
+        "receiver-11",
+        "receiver-12",
+        "receiver-13",
+        "receiver-14",
+        "receiver-15",
+        "receiver-16"
+      ],
+      "zOrderIndices": [
+        44,
+        53,
+        55,
+        59,
+        62,
+        64,
+        66,
+        68,
+        70,
+        72,
+        74,
+        79,
+        86,
+        88,
+        91,
+        94
+      ],
+      "bytes": 89177
+    },
+    {
+      "name": "dryer",
+      "file": "parts/dryer.svg",
+      "groupCount": 3,
+      "groupIds": [
+        "dryer",
+        "dryer-2",
+        "dryer-3"
+      ],
+      "zOrderIndices": [
+        77,
+        81,
+        93
+      ],
+      "bytes": 10779
+    },
+    {
+      "name": "sensor",
+      "file": "parts/sensor.svg",
+      "groupCount": 7,
+      "groupIds": [
+        "sensor",
+        "sensor-2",
+        "sensor-3",
+        "sensor-4",
+        "sensor-5",
+        "sensor-6",
+        "sensor-7"
+      ],
+      "zOrderIndices": [
+        83,
+        85,
+        90,
+        92,
+        96,
+        98,
+        100
+      ],
+      "bytes": 24550
+    }
+  ],
+  "zOrder": [
+    {
+      "index": 0,
+      "tag": "defs",
+      "id": null,
+      "section": "_defs"
+    },
+    {
+      "index": 1,
+      "tag": "g",
+      "id": "base",
+      "section": "base"
+    },
+    {
+      "index": 2,
+      "tag": "g",
+      "id": "structure",
+      "section": "structure"
+    },
+    {
+      "index": 3,
+      "tag": "g",
+      "id": "controls",
+      "section": "controls"
+    },
+    {
+      "index": 4,
+      "tag": "g",
+      "id": "base-2",
+      "section": "base"
+    },
+    {
+      "index": 5,
+      "tag": "g",
+      "id": "process",
+      "section": "process"
+    },
+    {
+      "index": 6,
+      "tag": "g",
+      "id": "structure-2",
+      "section": "structure"
+    },
+    {
+      "index": 7,
+      "tag": "g",
+      "id": "controls-2",
+      "section": "controls"
+    },
+    {
+      "index": 8,
+      "tag": "g",
+      "id": "drive",
+      "section": "drive"
+    },
+    {
+      "index": 9,
+      "tag": "g",
+      "id": "base-3",
+      "section": "base"
+    },
+    {
+      "index": 10,
+      "tag": "g",
+      "id": "controls-3",
+      "section": "controls"
+    },
+    {
+      "index": 11,
+      "tag": "g",
+      "id": "drive-2",
+      "section": "drive"
+    },
+    {
+      "index": 12,
+      "tag": "g",
+      "id": "controls-4",
+      "section": "controls"
+    },
+    {
+      "index": 13,
+      "tag": "g",
+      "id": "utilities",
+      "section": "utilities"
+    },
+    {
+      "index": 14,
+      "tag": "g",
+      "id": "controls-5",
+      "section": "controls"
+    },
+    {
+      "index": 15,
+      "tag": "g",
+      "id": "utilities-2",
+      "section": "utilities"
+    },
+    {
+      "index": 16,
+      "tag": "g",
+      "id": "process-2",
+      "section": "process"
+    },
+    {
+      "index": 17,
+      "tag": "g",
+      "id": "drive-3",
+      "section": "drive"
+    },
+    {
+      "index": 18,
+      "tag": "g",
+      "id": "utilities-3",
+      "section": "utilities"
+    },
+    {
+      "index": 19,
+      "tag": "g",
+      "id": "drive-4",
+      "section": "drive"
+    },
+    {
+      "index": 20,
+      "tag": "g",
+      "id": "process-3",
+      "section": "process"
+    },
+    {
+      "index": 21,
+      "tag": "g",
+      "id": "drive-5",
+      "section": "drive"
+    },
+    {
+      "index": 22,
+      "tag": "g",
+      "id": "utilities-4",
+      "section": "utilities"
+    },
+    {
+      "index": 23,
+      "tag": "g",
+      "id": "process-4",
+      "section": "process"
+    },
+    {
+      "index": 24,
+      "tag": "g",
+      "id": "drive-6",
+      "section": "drive"
+    },
+    {
+      "index": 25,
+      "tag": "g",
+      "id": "utilities-5",
+      "section": "utilities"
+    },
+    {
+      "index": 26,
+      "tag": "g",
+      "id": "process-5",
+      "section": "process"
+    },
+    {
+      "index": 27,
+      "tag": "g",
+      "id": "drive-7",
+      "section": "drive"
+    },
+    {
+      "index": 28,
+      "tag": "g",
+      "id": "utilities-6",
+      "section": "utilities"
+    },
+    {
+      "index": 29,
+      "tag": "g",
+      "id": "process-6",
+      "section": "process"
+    },
+    {
+      "index": 30,
+      "tag": "g",
+      "id": "drive-8",
+      "section": "drive"
+    },
+    {
+      "index": 31,
+      "tag": "g",
+      "id": "process-7",
+      "section": "process"
+    },
+    {
+      "index": 32,
+      "tag": "g",
+      "id": "drive-9",
+      "section": "drive"
+    },
+    {
+      "index": 33,
+      "tag": "g",
+      "id": "process-8",
+      "section": "process"
+    },
+    {
+      "index": 34,
+      "tag": "g",
+      "id": "drive-10",
+      "section": "drive"
+    },
+    {
+      "index": 35,
+      "tag": "g",
+      "id": "process-9",
+      "section": "process"
+    },
+    {
+      "index": 36,
+      "tag": "g",
+      "id": "structure-3",
+      "section": "structure"
+    },
+    {
+      "index": 37,
+      "tag": "g",
+      "id": "process-10",
+      "section": "process"
+    },
+    {
+      "index": 38,
+      "tag": "g",
+      "id": "base-4",
+      "section": "base"
+    },
+    {
+      "index": 39,
+      "tag": "g",
+      "id": "process-11",
+      "section": "process"
+    },
+    {
+      "index": 40,
+      "tag": "g",
+      "id": "base-5",
+      "section": "base"
+    },
+    {
+      "index": 41,
+      "tag": "g",
+      "id": "process-12",
+      "section": "process"
+    },
+    {
+      "index": 42,
+      "tag": "g",
+      "id": "base-6",
+      "section": "base"
+    },
+    {
+      "index": 43,
+      "tag": "g",
+      "id": "process-13",
+      "section": "process"
+    },
+    {
+      "index": 44,
+      "tag": "g",
+      "id": "receiver",
+      "section": "receiver"
+    },
+    {
+      "index": 45,
+      "tag": "g",
+      "id": "structure-4",
+      "section": "structure"
+    },
+    {
+      "index": 46,
+      "tag": "g",
+      "id": "utilities-7",
+      "section": "utilities"
+    },
+    {
+      "index": 47,
+      "tag": "g",
+      "id": "process-14",
+      "section": "process"
+    },
+    {
+      "index": 48,
+      "tag": "g",
+      "id": "utilities-8",
+      "section": "utilities"
+    },
+    {
+      "index": 49,
+      "tag": "g",
+      "id": "process-15",
+      "section": "process"
+    },
+    {
+      "index": 50,
+      "tag": "g",
+      "id": "utilities-9",
+      "section": "utilities"
+    },
+    {
+      "index": 51,
+      "tag": "g",
+      "id": "process-16",
+      "section": "process"
+    },
+    {
+      "index": 52,
+      "tag": "g",
+      "id": "utilities-10",
+      "section": "utilities"
+    },
+    {
+      "index": 53,
+      "tag": "g",
+      "id": "receiver-2",
+      "section": "receiver"
+    },
+    {
+      "index": 54,
+      "tag": "g",
+      "id": "utilities-11",
+      "section": "utilities"
+    },
+    {
+      "index": 55,
+      "tag": "g",
+      "id": "receiver-3",
+      "section": "receiver"
+    },
+    {
+      "index": 56,
+      "tag": "g",
+      "id": "utilities-12",
+      "section": "utilities"
+    },
+    {
+      "index": 57,
+      "tag": "g",
+      "id": "base-7",
+      "section": "base"
+    },
+    {
+      "index": 58,
+      "tag": "g",
+      "id": "utilities-13",
+      "section": "utilities"
+    },
+    {
+      "index": 59,
+      "tag": "g",
+      "id": "receiver-4",
+      "section": "receiver"
+    },
+    {
+      "index": 60,
+      "tag": "g",
+      "id": "utilities-14",
+      "section": "utilities"
+    },
+    {
+      "index": 61,
+      "tag": "g",
+      "id": "base-8",
+      "section": "base"
+    },
+    {
+      "index": 62,
+      "tag": "g",
+      "id": "receiver-5",
+      "section": "receiver"
+    },
+    {
+      "index": 63,
+      "tag": "g",
+      "id": "structure-5",
+      "section": "structure"
+    },
+    {
+      "index": 64,
+      "tag": "g",
+      "id": "receiver-6",
+      "section": "receiver"
+    },
+    {
+      "index": 65,
+      "tag": "g",
+      "id": "utilities-15",
+      "section": "utilities"
+    },
+    {
+      "index": 66,
+      "tag": "g",
+      "id": "receiver-7",
+      "section": "receiver"
+    },
+    {
+      "index": 67,
+      "tag": "g",
+      "id": "base-9",
+      "section": "base"
+    },
+    {
+      "index": 68,
+      "tag": "g",
+      "id": "receiver-8",
+      "section": "receiver"
+    },
+    {
+      "index": 69,
+      "tag": "g",
+      "id": "base-10",
+      "section": "base"
+    },
+    {
+      "index": 70,
+      "tag": "g",
+      "id": "receiver-9",
+      "section": "receiver"
+    },
+    {
+      "index": 71,
+      "tag": "g",
+      "id": "utilities-16",
+      "section": "utilities"
+    },
+    {
+      "index": 72,
+      "tag": "g",
+      "id": "receiver-10",
+      "section": "receiver"
+    },
+    {
+      "index": 73,
+      "tag": "g",
+      "id": "utilities-17",
+      "section": "utilities"
+    },
+    {
+      "index": 74,
+      "tag": "g",
+      "id": "receiver-11",
+      "section": "receiver"
+    },
+    {
+      "index": 75,
+      "tag": "g",
+      "id": "utilities-18",
+      "section": "utilities"
+    },
+    {
+      "index": 76,
+      "tag": "g",
+      "id": "base-11",
+      "section": "base"
+    },
+    {
+      "index": 77,
+      "tag": "g",
+      "id": "dryer",
+      "section": "dryer"
+    },
+    {
+      "index": 78,
+      "tag": "g",
+      "id": "utilities-19",
+      "section": "utilities"
+    },
+    {
+      "index": 79,
+      "tag": "g",
+      "id": "receiver-12",
+      "section": "receiver"
+    },
+    {
+      "index": 80,
+      "tag": "g",
+      "id": "utilities-20",
+      "section": "utilities"
+    },
+    {
+      "index": 81,
+      "tag": "g",
+      "id": "dryer-2",
+      "section": "dryer"
+    },
+    {
+      "index": 82,
+      "tag": "g",
+      "id": "utilities-21",
+      "section": "utilities"
+    },
+    {
+      "index": 83,
+      "tag": "g",
+      "id": "sensor",
+      "section": "sensor"
+    },
+    {
+      "index": 84,
+      "tag": "g",
+      "id": "utilities-22",
+      "section": "utilities"
+    },
+    {
+      "index": 85,
+      "tag": "g",
+      "id": "sensor-2",
+      "section": "sensor"
+    },
+    {
+      "index": 86,
+      "tag": "g",
+      "id": "receiver-13",
+      "section": "receiver"
+    },
+    {
+      "index": 87,
+      "tag": "g",
+      "id": "utilities-23",
+      "section": "utilities"
+    },
+    {
+      "index": 88,
+      "tag": "g",
+      "id": "receiver-14",
+      "section": "receiver"
+    },
+    {
+      "index": 89,
+      "tag": "g",
+      "id": "controls-6",
+      "section": "controls"
+    },
+    {
+      "index": 90,
+      "tag": "g",
+      "id": "sensor-3",
+      "section": "sensor"
+    },
+    {
+      "index": 91,
+      "tag": "g",
+      "id": "receiver-15",
+      "section": "receiver"
+    },
+    {
+      "index": 92,
+      "tag": "g",
+      "id": "sensor-4",
+      "section": "sensor"
+    },
+    {
+      "index": 93,
+      "tag": "g",
+      "id": "dryer-3",
+      "section": "dryer"
+    },
+    {
+      "index": 94,
+      "tag": "g",
+      "id": "receiver-16",
+      "section": "receiver"
+    },
+    {
+      "index": 95,
+      "tag": "g",
+      "id": "utilities-24",
+      "section": "utilities"
+    },
+    {
+      "index": 96,
+      "tag": "g",
+      "id": "sensor-5",
+      "section": "sensor"
+    },
+    {
+      "index": 97,
+      "tag": "g",
+      "id": "utilities-25",
+      "section": "utilities"
+    },
+    {
+      "index": 98,
+      "tag": "g",
+      "id": "sensor-6",
+      "section": "sensor"
+    },
+    {
+      "index": 99,
+      "tag": "g",
+      "id": "utilities-26",
+      "section": "utilities"
+    },
+    {
+      "index": 100,
+      "tag": "g",
+      "id": "sensor-7",
+      "section": "sensor"
+    },
+    {
+      "index": 101,
+      "tag": "g",
+      "id": "utilities-27",
+      "section": "utilities"
+    }
+  ]
+}

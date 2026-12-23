@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-part="building/dock-in" data-kind="template" data-params="quad">
+<!-- Dock door on the left (receiving) wall, one per 2.4 grid units. -->
+<polygon points="{{quad}}" fill="#9ea09f" stroke="#8c8e8d" stroke-width="0.6" stroke-linejoin="round" />
+</svg>

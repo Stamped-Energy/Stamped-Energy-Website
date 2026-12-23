@@ -1,0 +1,99 @@
+{
+  "figure": "billet-in",
+  "sections": [
+    {
+      "name": "base",
+      "ids": [
+        "base",
+        "base-2"
+      ]
+    },
+    {
+      "name": "load",
+      "ids": [
+        "load",
+        "load-2",
+        "load-3",
+        "load-4",
+        "load-5",
+        "load-6",
+        "load-7",
+        "load-8",
+        "load-9",
+        "load-10",
+        "load-11",
+        "load-12",
+        "load-13"
+      ]
+    },
+    {
+      "name": "scale",
+      "ids": [
+        "scale",
+        "scale-2",
+        "scale-3",
+        "scale-4",
+        "scale-5",
+        "scale-6",
+        "scale-7"
+      ]
+    },
+    {
+      "name": "structure",
+      "ids": [
+        "structure",
+        "structure-2",
+        "structure-3",
+        "structure-4",
+        "structure-5",
+        "structure-6"
+      ]
+    },
+    {
+      "name": "controls",
+      "ids": [
+        "controls",
+        "controls-2",
+        "controls-3",
+        "controls-4",
+        "controls-5",
+        "controls-6",
+        "controls-7",
+        "controls-8",
+        "controls-9",
+        "controls-10"
+      ]
+    },
+    {
+      "name": "utilities",
+      "ids": [
+        "utilities",
+        "utilities-2",
+        "utilities-3",
+        "utilities-4",
+        "utilities-5",
+        "utilities-6",
+        "utilities-7",
+        "utilities-8",
+        "utilities-9",
+        "utilities-10",
+        "utilities-11",
+        "utilities-12",
+        "utilities-13"
+      ]
+    },
+    {
+      "name": "sensor",
+      "ids": [
+        "sensor",
+        "sensor-2",
+        "sensor-3",
+        "sensor-4",
+        "sensor-5",
+        "sensor-6",
+        "sensor-7",
+        "sensor-8"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1122 @@
+{
+  "figure": "dispatch",
+  "viewBox": "0 0 760 520",
+  "ariaLabel": "A dispatch bay: two pallets of corrugated cartons with edge protectors, top caps, strapping, stretch wrap and shipping labels. One pallet stands on a floor scale with a weighing indicator, the other is lifted on a hand pallet truck. Beside them a packing table carries a label printer, tape dispenser, a parts tote and a fixed barcode scanner on its stand. A roller-shutter dock door stands at the back. The scanner head is the only highlighted part.",
+  "sourceRepo": "Stamped-Energy/stamped-external",
+  "sourceCommit": "eafa12fd438481b01cb7466b58fa36fcee7a7011",
+  "assembledLight": "assembled-light.svg",
+  "assembledDark": "assembled-dark.svg",
+  "buildScript": "build.mjs",
+  "sectionsFile": "sections.json",
+  "partCount": 8,
+  "totalTopLevelElements": 127,
+  "unassignedCount": 0,
+  "reassemblyExactMatch": true,
+  "reassemblyNote": "Top-level groups interleave across sections for painter's order. Reassemble by sorting each section's <g> nodes by zOrder index.",
+  "sections": [
+    {
+      "name": "base",
+      "file": "parts/base.svg",
+      "groupCount": 2,
+      "groupIds": [
+        "base",
+        "base-2"
+      ],
+      "zOrderIndices": [
+        1,
+        3
+      ],
+      "bytes": 4748
+    },
+    {
+      "name": "sensor",
+      "file": "parts/sensor.svg",
+      "groupCount": 16,
+      "groupIds": [
+        "sensor",
+        "sensor-2",
+        "sensor-3",
+        "sensor-4",
+        "sensor-5",
+        "sensor-6",
+        "sensor-7",
+        "sensor-8",
+        "sensor-9",
+        "sensor-10",
+        "sensor-11",
+        "sensor-12",
+        "sensor-13",
+        "sensor-14",
+        "sensor-15",
+        "sensor-16"
+      ],
+      "zOrderIndices": [
+        2,
+        18,
+        24,
+        29,
+        33,
+        36,
+        39,
+        41,
+        45,
+        47,
+        49,
+        51,
+        53,
+        57,
+        60,
+        62
+      ],
+      "bytes": 37568
+    },
+    {
+      "name": "structure",
+      "file": "parts/structure.svg",
+      "groupCount": 14,
+      "groupIds": [
+        "structure",
+        "structure-2",
+        "structure-3",
+        "structure-4",
+        "structure-5",
+        "structure-6",
+        "structure-7",
+        "structure-8",
+        "structure-9",
+        "structure-10",
+        "structure-11",
+        "structure-12",
+        "structure-13",
+        "structure-14"
+      ],
+      "zOrderIndices": [
+        4,
+        7,
+        10,
+        13,
+        16,
+        21,
+        26,
+        31,
+        43,
+        55,
+        58,
+        83,
+        89,
+        95
+      ],
+      "bytes": 56496
+    },
+    {
+      "name": "scale",
+      "file": "parts/scale.svg",
+      "groupCount": 15,
+      "groupIds": [
+        "scale",
+        "scale-2",
+        "scale-3",
+        "scale-4",
+        "scale-5",
+        "scale-6",
+        "scale-7",
+        "scale-8",
+        "scale-9",
+        "scale-10",
+        "scale-11",
+        "scale-12",
+        "scale-13",
+        "scale-14",
+        "scale-15"
+      ],
+      "zOrderIndices": [
+        5,
+        8,
+        11,
+        14,
+        19,
+        25,
+        30,
+        34,
+        37,
+        64,
+        66,
+        68,
+        70,
+        72,
+        74
+      ],
+      "bytes": 47334
+    },
+    {
+      "name": "load",
+      "file": "parts/load.svg",
+      "groupCount": 51,
+      "groupIds": [
+        "load",
+        "load-2",
+        "load-3",
+        "load-4",
+        "load-5",
+        "load-6",
+        "load-7",
+        "load-8",
+        "load-9",
+        "load-10",
+        "load-11",
+        "load-12",
+        "load-13",
+        "load-14",
+        "load-15",
+        "load-16",
+        "load-17",
+        "load-18",
+        "load-19",
+        "load-20",
+        "load-21",
+        "load-22",
+        "load-23",
+        "load-24",
+        "load-25",
+        "load-26",
+        "load-27",
+        "load-28",
+        "load-29",
+        "load-30",
+        "load-31",
+        "load-32",
+        "load-33",
+        "load-34",
+        "load-35",
+        "load-36",
+        "load-37",
+        "load-38",
+        "load-39",
+        "load-40",
+        "load-41",
+        "load-42",
+        "load-43",
+        "load-44",
+        "load-45",
+        "load-46",
+        "load-47",
+        "load-48",
+        "load-49",
+        "load-50",
+        "load-51"
+      ],
+      "zOrderIndices": [
+        6,
+        9,
+        12,
+        15,
+        17,
+        20,
+        22,
+        27,
+        32,
+        35,
+        38,
+        40,
+        42,
+        44,
+        46,
+        48,
+        50,
+        52,
+        54,
+        56,
+        59,
+        61,
+        63,
+        65,
+        67,
+        69,
+        71,
+        73,
+        75,
+        78,
+        82,
+        85,
+        87,
+        91,
+        93,
+        96,
+        98,
+        100,
+        102,
+        104,
+        106,
+        108,
+        110,
+        112,
+        114,
+        116,
+        118,
+        120,
+        122,
+        124,
+        126
+      ],
+      "bytes": 149663
+    },
+    {
+      "name": "controls",
+      "file": "parts/controls.svg",
+      "groupCount": 10,
+      "groupIds": [
+        "controls",
+        "controls-2",
+        "controls-3",
+        "controls-4",
+        "controls-5",
+        "controls-6",
+        "controls-7",
+        "controls-8",
+        "controls-9",
+        "controls-10"
+      ],
+      "zOrderIndices": [
+        23,
+        28,
+        77,
+        80,
+        86,
+        99,
+        101,
+        103,
+        105,
+        107
+      ],
+      "bytes": 26504
+    },
+    {
+      "name": "utilities",
+      "file": "parts/utilities.svg",
+      "groupCount": 3,
+      "groupIds": [
+        "utilities",
+        "utilities-2",
+        "utilities-3"
+      ],
+      "zOrderIndices": [
+        76,
+        79,
+        81
+      ],
+      "bytes": 3800
+    },
+    {
+      "name": "handling",
+      "file": "parts/handling.svg",
+      "groupCount": 16,
+      "groupIds": [
+        "handling",
+        "handling-2",
+        "handling-3",
+        "handling-4",
+        "handling-5",
+        "handling-6",
+        "handling-7",
+        "handling-8",
+        "handling-9",
+        "handling-10",
+        "handling-11",
+        "handling-12",
+        "handling-13",
+        "handling-14",
+        "handling-15",
+        "handling-16"
+      ],
+      "zOrderIndices": [
+        84,
+        88,
+        90,
+        92,
+        94,
+        97,
+        109,
+        111,
+        113,
+        115,
+        117,
+        119,
+        121,
+        123,
+        125,
+        127
+      ],
+      "bytes": 73885
+    }
+  ],
+  "zOrder": [
+    {
+      "index": 0,
+      "tag": "defs",
+      "id": null,
+      "section": "_defs"
+    },
+    {
+      "index": 1,
+      "tag": "g",
+      "id": "base",
+      "section": "base"
+    },
+    {
+      "index": 2,
+      "tag": "g",
+      "id": "sensor",
+      "section": "sensor"
+    },
+    {
+      "index": 3,
+      "tag": "g",
+      "id": "base-2",
+      "section": "base"
+    },
+    {
+      "index": 4,
+      "tag": "g",
+      "id": "structure",
+      "section": "structure"
+    },
+    {
+      "index": 5,
+      "tag": "g",
+      "id": "scale",
+      "section": "scale"
+    },
+    {
+      "index": 6,
+      "tag": "g",
+      "id": "load",
+      "section": "load"
+    },
+    {
+      "index": 7,
+      "tag": "g",
+      "id": "structure-2",
+      "section": "structure"
+    },
+    {
+      "index": 8,
+      "tag": "g",
+      "id": "scale-2",
+      "section": "scale"
+    },
+    {
+      "index": 9,
+      "tag": "g",
+      "id": "load-2",
+      "section": "load"
+    },
+    {
+      "index": 10,
+      "tag": "g",
+      "id": "structure-3",
+      "section": "structure"
+    },
+    {
+      "index": 11,
+      "tag": "g",
+      "id": "scale-3",
+      "section": "scale"
+    },
+    {
+      "index": 12,
+      "tag": "g",
+      "id": "load-3",
+      "section": "load"
+    },
+    {
+      "index": 13,
+      "tag": "g",
+      "id": "structure-4",
+      "section": "structure"
+    },
+    {
+      "index": 14,
+      "tag": "g",
+      "id": "scale-4",
+      "section": "scale"
+    },
+    {
+      "index": 15,
+      "tag": "g",
+      "id": "load-4",
+      "section": "load"
+    },
+    {
+      "index": 16,
+      "tag": "g",
+      "id": "structure-5",
+      "section": "structure"
+    },
+    {
+      "index": 17,
+      "tag": "g",
+      "id": "load-5",
+      "section": "load"
+    },
+    {
+      "index": 18,
+      "tag": "g",
+      "id": "sensor-2",
+      "section": "sensor"
+    },
+    {
+      "index": 19,
+      "tag": "g",
+      "id": "scale-5",
+      "section": "scale"
+    },
+    {
+      "index": 20,
+      "tag": "g",
+      "id": "load-6",
+      "section": "load"
+    },
+    {
+      "index": 21,
+      "tag": "g",
+      "id": "structure-6",
+      "section": "structure"
+    },
+    {
+      "index": 22,
+      "tag": "g",
+      "id": "load-7",
+      "section": "load"
+    },
+    {
+      "index": 23,
+      "tag": "g",
+      "id": "controls",
+      "section": "controls"
+    },
+    {
+      "index": 24,
+      "tag": "g",
+      "id": "sensor-3",
+      "section": "sensor"
+    },
+    {
+      "index": 25,
+      "tag": "g",
+      "id": "scale-6",
+      "section": "scale"
+    },
+    {
+      "index": 26,
+      "tag": "g",
+      "id": "structure-7",
+      "section": "structure"
+    },
+    {
+      "index": 27,
+      "tag": "g",
+      "id": "load-8",
+      "section": "load"
+    },
+    {
+      "index": 28,
+      "tag": "g",
+      "id": "controls-2",
+      "section": "controls"
+    },
+    {
+      "index": 29,
+      "tag": "g",
+      "id": "sensor-4",
+      "section": "sensor"
+    },
+    {
+      "index": 30,
+      "tag": "g",
+      "id": "scale-7",
+      "section": "scale"
+    },
+    {
+      "index": 31,
+      "tag": "g",
+      "id": "structure-8",
+      "section": "structure"
+    },
+    {
+      "index": 32,
+      "tag": "g",
+      "id": "load-9",
+      "section": "load"
+    },
+    {
+      "index": 33,
+      "tag": "g",
+      "id": "sensor-5",
+      "section": "sensor"
+    },
+    {
+      "index": 34,
+      "tag": "g",
+      "id": "scale-8",
+      "section": "scale"
+    },
+    {
+      "index": 35,
+      "tag": "g",
+      "id": "load-10",
+      "section": "load"
+    },
+    {
+      "index": 36,
+      "tag": "g",
+      "id": "sensor-6",
+      "section": "sensor"
+    },
+    {
+      "index": 37,
+      "tag": "g",
+      "id": "scale-9",
+      "section": "scale"
+    },
+    {
+      "index": 38,
+      "tag": "g",
+      "id": "load-11",
+      "section": "load"
+    },
+    {
+      "index": 39,
+      "tag": "g",
+      "id": "sensor-7",
+      "section": "sensor"
+    },
+    {
+      "index": 40,
+      "tag": "g",
+      "id": "load-12",
+      "section": "load"
+    },
+    {
+      "index": 41,
+      "tag": "g",
+      "id": "sensor-8",
+      "section": "sensor"
+    },
+    {
+      "index": 42,
+      "tag": "g",
+      "id": "load-13",
+      "section": "load"
+    },
+    {
+      "index": 43,
+      "tag": "g",
+      "id": "structure-9",
+      "section": "structure"
+    },
+    {
+      "index": 44,
+      "tag": "g",
+      "id": "load-14",
+      "section": "load"
+    },
+    {
+      "index": 45,
+      "tag": "g",
+      "id": "sensor-9",
+      "section": "sensor"
+    },
+    {
+      "index": 46,
+      "tag": "g",
+      "id": "load-15",
+      "section": "load"
+    },
+    {
+      "index": 47,
+      "tag": "g",
+      "id": "sensor-10",
+      "section": "sensor"
+    },
+    {
+      "index": 48,
+      "tag": "g",
+      "id": "load-16",
+      "section": "load"
+    },
+    {
+      "index": 49,
+      "tag": "g",
+      "id": "sensor-11",
+      "section": "sensor"
+    },
+    {
+      "index": 50,
+      "tag": "g",
+      "id": "load-17",
+      "section": "load"
+    },
+    {
+      "index": 51,
+      "tag": "g",
+      "id": "sensor-12",
+      "section": "sensor"
+    },
+    {
+      "index": 52,
+      "tag": "g",
+      "id": "load-18",
+      "section": "load"
+    },
+    {
+      "index": 53,
+      "tag": "g",
+      "id": "sensor-13",
+      "section": "sensor"
+    },
+    {
+      "index": 54,
+      "tag": "g",
+      "id": "load-19",
+      "section": "load"
+    },
+    {
+      "index": 55,
+      "tag": "g",
+      "id": "structure-10",
+      "section": "structure"
+    },
+    {
+      "index": 56,
+      "tag": "g",
+      "id": "load-20",
+      "section": "load"
+    },
+    {
+      "index": 57,
+      "tag": "g",
+      "id": "sensor-14",
+      "section": "sensor"
+    },
+    {
+      "index": 58,
+      "tag": "g",
+      "id": "structure-11",
+      "section": "structure"
+    },
+    {
+      "index": 59,
+      "tag": "g",
+      "id": "load-21",
+      "section": "load"
+    },
+    {
+      "index": 60,
+      "tag": "g",
+      "id": "sensor-15",
+      "section": "sensor"
+    },
+    {
+      "index": 61,
+      "tag": "g",
+      "id": "load-22",
+      "section": "load"
+    },
+    {
+      "index": 62,
+      "tag": "g",
+      "id": "sensor-16",
+      "section": "sensor"
+    },
+    {
+      "index": 63,
+      "tag": "g",
+      "id": "load-23",
+      "section": "load"
+    },
+    {
+      "index": 64,
+      "tag": "g",
+      "id": "scale-10",
+      "section": "scale"
+    },
+    {
+      "index": 65,
+      "tag": "g",
+      "id": "load-24",
+      "section": "load"
+    },
+    {
+      "index": 66,
+      "tag": "g",
+      "id": "scale-11",
+      "section": "scale"
+    },
+    {
+      "index": 67,
+      "tag": "g",
+      "id": "load-25",
+      "section": "load"
+    },
+    {
+      "index": 68,
+      "tag": "g",
+      "id": "scale-12",
+      "section": "scale"
+    },
+    {
+      "index": 69,
+      "tag": "g",
+      "id": "load-26",
+      "section": "load"
+    },
+    {
+      "index": 70,
+      "tag": "g",
+      "id": "scale-13",
+      "section": "scale"
+    },
+    {
+      "index": 71,
+      "tag": "g",
+      "id": "load-27",
+      "section": "load"
+    },
+    {
+      "index": 72,
+      "tag": "g",
+      "id": "scale-14",
+      "section": "scale"
+    },
+    {
+      "index": 73,
+      "tag": "g",
+      "id": "load-28",
+      "section": "load"
+    },
+    {
+      "index": 74,
+      "tag": "g",
+      "id": "scale-15",
+      "section": "scale"
+    },
+    {
+      "index": 75,
+      "tag": "g",
+      "id": "load-29",
+      "section": "load"
+    },
+    {
+      "index": 76,
+      "tag": "g",
+      "id": "utilities",
+      "section": "utilities"
+    },
+    {
+      "index": 77,
+      "tag": "g",
+      "id": "controls-3",
+      "section": "controls"
+    },
+    {
+      "index": 78,
+      "tag": "g",
+      "id": "load-30",
+      "section": "load"
+    },
+    {
+      "index": 79,
+      "tag": "g",
+      "id": "utilities-2",
+      "section": "utilities"
+    },
+    {
+      "index": 80,
+      "tag": "g",
+      "id": "controls-4",
+      "section": "controls"
+    },
+    {
+      "index": 81,
+      "tag": "g",
+      "id": "utilities-3",
+      "section": "utilities"
+    },
+    {
+      "index": 82,
+      "tag": "g",
+      "id": "load-31",
+      "section": "load"
+    },
+    {
+      "index": 83,
+      "tag": "g",
+      "id": "structure-12",
+      "section": "structure"
+    },
+    {
+      "index": 84,
+      "tag": "g",
+      "id": "handling",
+      "section": "handling"
+    },
+    {
+      "index": 85,
+      "tag": "g",
+      "id": "load-32",
+      "section": "load"
+    },
+    {
+      "index": 86,
+      "tag": "g",
+      "id": "controls-5",
+      "section": "controls"
+    },
+    {
+      "index": 87,
+      "tag": "g",
+      "id": "load-33",
+      "section": "load"
+    },
+    {
+      "index": 88,
+      "tag": "g",
+      "id": "handling-2",
+      "section": "handling"
+    },
+    {
+      "index": 89,
+      "tag": "g",
+      "id": "structure-13",
+      "section": "structure"
+    },
+    {
+      "index": 90,
+      "tag": "g",
+      "id": "handling-3",
+      "section": "handling"
+    },
+    {
+      "index": 91,
+      "tag": "g",
+      "id": "load-34",
+      "section": "load"
+    },
+    {
+      "index": 92,
+      "tag": "g",
+      "id": "handling-4",
+      "section": "handling"
+    },
+    {
+      "index": 93,
+      "tag": "g",
+      "id": "load-35",
+      "section": "load"
+    },
+    {
+      "index": 94,
+      "tag": "g",
+      "id": "handling-5",
+      "section": "handling"
+    },
+    {
+      "index": 95,
+      "tag": "g",
+      "id": "structure-14",
+      "section": "structure"
+    },
+    {
+      "index": 96,
+      "tag": "g",
+      "id": "load-36",
+      "section": "load"
+    },
+    {
+      "index": 97,
+      "tag": "g",
+      "id": "handling-6",
+      "section": "handling"
+    },
+    {
+      "index": 98,
+      "tag": "g",
+      "id": "load-37",
+      "section": "load"
+    },
+    {
+      "index": 99,
+      "tag": "g",
+      "id": "controls-6",
+      "section": "controls"
+    },
+    {
+      "index": 100,
+      "tag": "g",
+      "id": "load-38",
+      "section": "load"
+    },
+    {
+      "index": 101,
+      "tag": "g",
+      "id": "controls-7",
+      "section": "controls"
+    },
+    {
+      "index": 102,
+      "tag": "g",
+      "id": "load-39",
+      "section": "load"
+    },
+    {
+      "index": 103,
+      "tag": "g",
+      "id": "controls-8",
+      "section": "controls"
+    },
+    {
+      "index": 104,
+      "tag": "g",
+      "id": "load-40",
+      "section": "load"
+    },
+    {
+      "index": 105,
+      "tag": "g",
+      "id": "controls-9",
+      "section": "controls"
+    },
+    {
+      "index": 106,
+      "tag": "g",
+      "id": "load-41",
+      "section": "load"
+    },
+    {
+      "index": 107,
+      "tag": "g",
+      "id": "controls-10",
+      "section": "controls"
+    },
+    {
+      "index": 108,
+      "tag": "g",
+      "id": "load-42",
+      "section": "load"
+    },
+    {
+      "index": 109,
+      "tag": "g",
+      "id": "handling-7",
+      "section": "handling"
+    },
+    {
+      "index": 110,
+      "tag": "g",
+      "id": "load-43",
+      "section": "load"
+    },
+    {
+      "index": 111,
+      "tag": "g",
+      "id": "handling-8",
+      "section": "handling"
+    },
+    {
+      "index": 112,
+      "tag": "g",
+      "id": "load-44",
+      "section": "load"
+    },
+    {
+      "index": 113,
+      "tag": "g",
+      "id": "handling-9",
+      "section": "handling"
+    },
+    {
+      "index": 114,
+      "tag": "g",
+      "id": "load-45",
+      "section": "load"
+    },
+    {
+      "index": 115,
+      "tag": "g",
+      "id": "handling-10",
+      "section": "handling"
+    },
+    {
+      "index": 116,
+      "tag": "g",
+      "id": "load-46",
+      "section": "load"
+    },
+    {
+      "index": 117,
+      "tag": "g",
+      "id": "handling-11",
+      "section": "handling"
+    },
+    {
+      "index": 118,
+      "tag": "g",
+      "id": "load-47",
+      "section": "load"
+    },
+    {
+      "index": 119,
+      "tag": "g",
+      "id": "handling-12",
+      "section": "handling"
+    },
+    {
+      "index": 120,
+      "tag": "g",
+      "id": "load-48",
+      "section": "load"
+    },
+    {
+      "index": 121,
+      "tag": "g",
+      "id": "handling-13",
+      "section": "handling"
+    },
+    {
+      "index": 122,
+      "tag": "g",
+      "id": "load-49",
+      "section": "load"
+    },
+    {
+      "index": 123,
+      "tag": "g",
+      "id": "handling-14",
+      "section": "handling"
+    },
+    {
+      "index": 124,
+      "tag": "g",
+      "id": "load-50",
+      "section": "load"
+    },
+    {
+      "index": 125,
+      "tag": "g",
+      "id": "handling-15",
+      "section": "handling"
+    },
+    {
+      "index": 126,
+      "tag": "g",
+      "id": "load-51",
+      "section": "load"
+    },
+    {
+      "index": 127,
+      "tag": "g",
+      "id": "handling-16",
+      "section": "handling"
+    }
+  ]
+}

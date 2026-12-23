@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-part="coverage/machine-outline" data-kind="template" data-params="ring fill stroke dash">
+<!-- Outline around one machine whose coverage is not modelled (dashed for stale or history, solid for missing). -->
+<polygon points="{{ring}}" fill="{{fill}}" stroke="{{stroke}}" stroke-width="0.8" stroke-linejoin="round" {{dash}}/>
+</svg>

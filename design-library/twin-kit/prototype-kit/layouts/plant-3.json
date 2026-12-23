@@ -1,0 +1,1314 @@
+{
+ "id": "p3",
+ "name": "Plant 3",
+ "role": "Machining",
+ "building": {
+  "x": [
+   0,
+   74
+  ],
+  "y": [
+   0,
+   48
+  ],
+  "wallH": 0.9
+ },
+ "columns": {
+  "x": [
+   0,
+   9.25,
+   18.5,
+   27.75,
+   37,
+   46.25,
+   55.5,
+   64.75,
+   74
+  ],
+  "y": [
+   0,
+   12,
+   24,
+   36,
+   48
+  ]
+ },
+ "depts": [
+  {
+   "id": "recv",
+   "label": "Receiving and raw stores",
+   "x": [
+    1,
+    12
+   ],
+   "y": [
+    1,
+    20
+   ],
+   "kind": "buffer"
+  },
+  {
+   "id": "turn",
+   "label": "CNC turning cells",
+   "x": [
+    15,
+    35.5
+   ],
+   "y": [
+    1,
+    20
+   ]
+  },
+  {
+   "id": "vmc",
+   "label": "VMC section",
+   "x": [
+    37,
+    50
+   ],
+   "y": [
+    1,
+    20
+   ]
+  },
+  {
+   "id": "broach",
+   "label": "Broaching and hobbing",
+   "x": [
+    51.5,
+    62
+   ],
+   "y": [
+    1,
+    10
+   ]
+  },
+  {
+   "id": "grind",
+   "label": "Grinding",
+   "x": [
+    51.5,
+    62
+   ],
+   "y": [
+    11,
+    20
+   ]
+  },
+  {
+   "id": "ihard",
+   "label": "Induction hardening",
+   "x": [
+    63.5,
+    73
+   ],
+   "y": [
+    1,
+    20
+   ]
+  },
+  {
+   "id": "wip",
+   "label": "Machined WIP",
+   "x": [
+    1,
+    12
+   ],
+   "y": [
+    25,
+    47
+   ],
+   "kind": "buffer"
+  },
+  {
+   "id": "wash",
+   "label": "Washing",
+   "x": [
+    15,
+    26
+   ],
+   "y": [
+    25,
+    34
+   ]
+  },
+  {
+   "id": "cmm",
+   "label": "Metrology room",
+   "x": [
+    28,
+    39
+   ],
+   "y": [
+    25,
+    35
+   ],
+   "room": true
+  },
+  {
+   "id": "final",
+   "label": "Final inspection",
+   "x": [
+    41,
+    53
+   ],
+   "y": [
+    25,
+    35
+   ]
+  },
+  {
+   "id": "hold",
+   "label": "Quarantine",
+   "x": [
+    15,
+    26
+   ],
+   "y": [
+    37,
+    47
+   ],
+   "kind": "buffer"
+  },
+  {
+   "id": "tool",
+   "label": "Tool room",
+   "x": [
+    28,
+    53
+   ],
+   "y": [
+    38,
+    47
+   ],
+   "kind": "support"
+  },
+  {
+   "id": "pack",
+   "label": "Packing and dispatch",
+   "x": [
+    55,
+    73
+   ],
+   "y": [
+    25,
+    47
+   ],
+   "kind": "buffer"
+  }
+ ],
+ "aisles": [
+  {
+   "x": [
+    1,
+    73
+   ],
+   "y": [
+    21,
+    24
+   ]
+  },
+  {
+   "x": [
+    12.5,
+    14.5
+   ],
+   "y": [
+    1,
+    47
+   ]
+  },
+  {
+   "x": [
+    53.5,
+    54.5
+   ],
+   "y": [
+    24,
+    47
+   ]
+  }
+ ],
+ "docks": [
+  {
+   "side": "left",
+   "at": [
+    3,
+    9
+   ],
+   "label": "From Plant 1"
+  },
+  {
+   "side": "left",
+   "at": [
+    11,
+    17
+   ],
+   "label": "From Plant 2"
+  },
+  {
+   "side": "right",
+   "at": [
+    30,
+    44
+   ],
+   "label": "To customers"
+  }
+ ],
+ "machines": [
+  {
+   "id": "rv1",
+   "code": "RV1",
+   "name": "Forgings in",
+   "type": "pallets",
+   "dept": "recv",
+   "at": [
+    3.6,
+    3
+   ],
+   "params": {},
+   "buffer": true
+  },
+  {
+   "id": "rv2",
+   "code": "RV2",
+   "name": "Forgings in",
+   "type": "pallets",
+   "dept": "recv",
+   "at": [
+    8.2,
+    3
+   ],
+   "params": {},
+   "buffer": true
+  },
+  {
+   "id": "rv3",
+   "code": "RV3",
+   "name": "Forgings in",
+   "type": "pallets",
+   "dept": "recv",
+   "at": [
+    3.6,
+    7
+   ],
+   "params": {},
+   "buffer": true
+  },
+  {
+   "id": "rv4",
+   "code": "RV4",
+   "name": "Forgings in",
+   "type": "pallets",
+   "dept": "recv",
+   "at": [
+    8.2,
+    7
+   ],
+   "params": {},
+   "buffer": true
+  },
+  {
+   "id": "rv5",
+   "code": "RV5",
+   "name": "Forgings in",
+   "type": "pallets",
+   "dept": "recv",
+   "at": [
+    3.6,
+    11
+   ],
+   "params": {},
+   "buffer": true
+  },
+  {
+   "id": "rv6",
+   "code": "RV6",
+   "name": "Forgings in",
+   "type": "pallets",
+   "dept": "recv",
+   "at": [
+    8.2,
+    11
+   ],
+   "params": {},
+   "buffer": true
+  },
+  {
+   "id": "rv7",
+   "code": "RV7",
+   "name": "Forgings in",
+   "type": "pallets",
+   "dept": "recv",
+   "at": [
+    3.6,
+    15
+   ],
+   "params": {},
+   "buffer": true
+  },
+  {
+   "id": "rv8",
+   "code": "RV8",
+   "name": "Forgings in",
+   "type": "pallets",
+   "dept": "recv",
+   "at": [
+    8.2,
+    15
+   ],
+   "params": {},
+   "buffer": true
+  },
+  {
+   "id": "t1a",
+   "code": "T1-A",
+   "name": "CNC lathe",
+   "type": "cnc",
+   "dept": "turn",
+   "at": [
+    17.2,
+    3.5
+   ],
+   "cell": "T1"
+  },
+  {
+   "id": "t1b",
+   "code": "T1-B",
+   "name": "CNC lathe",
+   "type": "cnc",
+   "dept": "turn",
+   "at": [
+    21.2,
+    3.5
+   ],
+   "cell": "T1"
+  },
+  {
+   "id": "tb1",
+   "code": "TB1",
+   "name": "WIP",
+   "type": "pallets",
+   "dept": "turn",
+   "at": [
+    24.6,
+    3.5
+   ],
+   "params": {},
+   "buffer": true
+  },
+  {
+   "id": "t2a",
+   "code": "T2-A",
+   "name": "CNC lathe",
+   "type": "cnc",
+   "dept": "turn",
+   "at": [
+    28,
+    3.5
+   ],
+   "cell": "T2"
+  },
+  {
+   "id": "t2b",
+   "code": "T2-B",
+   "name": "CNC lathe",
+   "type": "cnc",
+   "dept": "turn",
+   "at": [
+    32,
+    3.5
+   ],
+   "cell": "T2"
+  },
+  {
+   "id": "t3a",
+   "code": "T3-A",
+   "name": "CNC lathe",
+   "type": "cnc",
+   "dept": "turn",
+   "at": [
+    17.2,
+    10
+   ],
+   "cell": "T3"
+  },
+  {
+   "id": "t3b",
+   "code": "T3-B",
+   "name": "CNC lathe",
+   "type": "cnc",
+   "dept": "turn",
+   "at": [
+    21.2,
+    10
+   ],
+   "cell": "T3"
+  },
+  {
+   "id": "tb2",
+   "code": "TB2",
+   "name": "WIP",
+   "type": "pallets",
+   "dept": "turn",
+   "at": [
+    24.6,
+    10
+   ],
+   "params": {},
+   "buffer": true
+  },
+  {
+   "id": "t4a",
+   "code": "T4-A",
+   "name": "CNC lathe",
+   "type": "cnc",
+   "dept": "turn",
+   "at": [
+    28,
+    10
+   ],
+   "cell": "T4"
+  },
+  {
+   "id": "t4b",
+   "code": "T4-B",
+   "name": "CNC lathe",
+   "type": "cnc",
+   "dept": "turn",
+   "at": [
+    32,
+    10
+   ],
+   "cell": "T4"
+  },
+  {
+   "id": "tw1",
+   "code": "TW1",
+   "name": "Turned WIP",
+   "type": "pallets",
+   "dept": "turn",
+   "at": [
+    18,
+    16.5
+   ],
+   "params": {},
+   "buffer": true
+  },
+  {
+   "id": "tw2",
+   "code": "TW2",
+   "name": "Turned WIP",
+   "type": "pallets",
+   "dept": "turn",
+   "at": [
+    21.4,
+    16.5
+   ],
+   "params": {},
+   "buffer": true
+  },
+  {
+   "id": "tw3",
+   "code": "TW3",
+   "name": "Turned WIP",
+   "type": "pallets",
+   "dept": "turn",
+   "at": [
+    24.8,
+    16.5
+   ],
+   "params": {},
+   "buffer": true
+  },
+  {
+   "id": "tw4",
+   "code": "TW4",
+   "name": "Turned WIP",
+   "type": "pallets",
+   "dept": "turn",
+   "at": [
+    28.2,
+    16.5
+   ],
+   "params": {},
+   "buffer": true
+  },
+  {
+   "id": "v1",
+   "code": "V-1",
+   "name": "VMC",
+   "type": "vmc",
+   "dept": "vmc",
+   "at": [
+    39.6,
+    3.5
+   ]
+  },
+  {
+   "id": "v2",
+   "code": "V-2",
+   "name": "VMC",
+   "type": "vmc",
+   "dept": "vmc",
+   "at": [
+    43.4,
+    3.5
+   ]
+  },
+  {
+   "id": "v3",
+   "code": "V-3",
+   "name": "VMC",
+   "type": "vmc",
+   "dept": "vmc",
+   "at": [
+    47.2,
+    3.5
+   ]
+  },
+  {
+   "id": "v4",
+   "code": "V-4",
+   "name": "VMC",
+   "type": "vmc",
+   "dept": "vmc",
+   "at": [
+    39.6,
+    9.6
+   ]
+  },
+  {
+   "id": "v5",
+   "code": "V-5",
+   "name": "VMC",
+   "type": "vmc",
+   "dept": "vmc",
+   "at": [
+    43.4,
+    9.6
+   ]
+  },
+  {
+   "id": "v6",
+   "code": "V-6",
+   "name": "VMC",
+   "type": "vmc",
+   "dept": "vmc",
+   "at": [
+    47.2,
+    9.6
+   ]
+  },
+  {
+   "id": "vb1",
+   "code": "VB1",
+   "name": "WIP",
+   "type": "pallets",
+   "dept": "vmc",
+   "at": [
+    41.5,
+    15.6
+   ],
+   "params": {},
+   "buffer": true
+  },
+  {
+   "id": "vb2",
+   "code": "VB2",
+   "name": "WIP",
+   "type": "pallets",
+   "dept": "vmc",
+   "at": [
+    45.3,
+    15.6
+   ],
+   "params": {},
+   "buffer": true
+  },
+  {
+   "id": "br1",
+   "code": "BR-1",
+   "name": "Broach",
+   "type": "broach",
+   "dept": "broach",
+   "at": [
+    53.6,
+    3.6
+   ]
+  },
+  {
+   "id": "br2",
+   "code": "BR-2",
+   "name": "Broach",
+   "type": "broach",
+   "dept": "broach",
+   "at": [
+    56.6,
+    3.6
+   ]
+  },
+  {
+   "id": "hb1",
+   "code": "HB-1",
+   "name": "Hobber",
+   "type": "hobber",
+   "dept": "broach",
+   "at": [
+    60.2,
+    3.6
+   ]
+  },
+  {
+   "id": "gr1",
+   "code": "GR-1",
+   "name": "Cylindrical grinder",
+   "type": "grinder",
+   "dept": "grind",
+   "at": [
+    54.2,
+    13.6
+   ]
+  },
+  {
+   "id": "gr2",
+   "code": "GR-2",
+   "name": "Centreless grinder",
+   "type": "centreless-grinder",
+   "dept": "grind",
+   "at": [
+    59.4,
+    13.6
+   ]
+  },
+  {
+   "id": "ih1",
+   "code": "IH-1",
+   "name": "Induction hardener",
+   "type": "induction-hardener",
+   "dept": "ihard",
+   "at": [
+    66,
+    4
+   ]
+  },
+  {
+   "id": "ih2",
+   "code": "IH-2",
+   "name": "Induction hardener",
+   "type": "induction-hardener",
+   "dept": "ihard",
+   "at": [
+    70,
+    4
+   ]
+  },
+  {
+   "id": "hb",
+   "code": "HB",
+   "name": "WIP",
+   "type": "pallets",
+   "dept": "ihard",
+   "at": [
+    66,
+    10.5
+   ],
+   "params": {},
+   "buffer": true
+  },
+  {
+   "id": "hb2",
+   "code": "HB2",
+   "name": "WIP",
+   "type": "pallets",
+   "dept": "ihard",
+   "at": [
+    70,
+    10.5
+   ],
+   "params": {},
+   "buffer": true
+  },
+  {
+   "id": "mw1",
+   "code": "MW1",
+   "name": "Machined WIP",
+   "type": "pallets",
+   "dept": "wip",
+   "at": [
+    4,
+    28
+   ],
+   "params": {},
+   "buffer": true
+  },
+  {
+   "id": "mw2",
+   "code": "MW2",
+   "name": "Machined WIP",
+   "type": "pallets",
+   "dept": "wip",
+   "at": [
+    8.4,
+    28
+   ],
+   "params": {},
+   "buffer": true
+  },
+  {
+   "id": "mw3",
+   "code": "MW3",
+   "name": "Machined WIP",
+   "type": "pallets",
+   "dept": "wip",
+   "at": [
+    4,
+    33
+   ],
+   "params": {},
+   "buffer": true
+  },
+  {
+   "id": "mw4",
+   "code": "MW4",
+   "name": "Machined WIP",
+   "type": "pallets",
+   "dept": "wip",
+   "at": [
+    8.4,
+    33
+   ],
+   "params": {},
+   "buffer": true
+  },
+  {
+   "id": "mw5",
+   "code": "MW5",
+   "name": "Machined WIP",
+   "type": "pallets",
+   "dept": "wip",
+   "at": [
+    4,
+    38
+   ],
+   "params": {},
+   "buffer": true
+  },
+  {
+   "id": "mw6",
+   "code": "MW6",
+   "name": "Machined WIP",
+   "type": "pallets",
+   "dept": "wip",
+   "at": [
+    8.4,
+    38
+   ],
+   "params": {},
+   "buffer": true
+  },
+  {
+   "id": "ws1",
+   "code": "WS-1",
+   "name": "Washer",
+   "type": "washer",
+   "dept": "wash",
+   "at": [
+    18,
+    27.6
+   ]
+  },
+  {
+   "id": "ws2",
+   "code": "WS-2",
+   "name": "Washer",
+   "type": "washer",
+   "dept": "wash",
+   "at": [
+    23,
+    27.6
+   ]
+  },
+  {
+   "id": "cm1",
+   "code": "CMM-1",
+   "name": "CMM",
+   "type": "inspection",
+   "dept": "cmm",
+   "at": [
+    31,
+    28.2
+   ]
+  },
+  {
+   "id": "cm2",
+   "code": "CMM-2",
+   "name": "CMM",
+   "type": "inspection",
+   "dept": "cmm",
+   "at": [
+    36,
+    28.2
+   ]
+  },
+  {
+   "id": "fi1",
+   "code": "FI-1",
+   "name": "Final check",
+   "type": "bench-station",
+   "dept": "final",
+   "at": [
+    43.5,
+    27.4
+   ]
+  },
+  {
+   "id": "fi2",
+   "code": "FI-2",
+   "name": "Final check",
+   "type": "bench-station",
+   "dept": "final",
+   "at": [
+    46.5,
+    27.4
+   ]
+  },
+  {
+   "id": "fi3",
+   "code": "FI-3",
+   "name": "Final check",
+   "type": "bench-station",
+   "dept": "final",
+   "at": [
+    49.5,
+    27.4
+   ]
+  },
+  {
+   "id": "ut1",
+   "code": "UT-1",
+   "name": "Crack test",
+   "type": "test-rig",
+   "dept": "final",
+   "at": [
+    45,
+    31.6
+   ]
+  },
+  {
+   "id": "qh1",
+   "code": "QH1",
+   "name": "On hold",
+   "type": "pallets",
+   "dept": "hold",
+   "at": [
+    18,
+    40
+   ],
+   "params": {},
+   "buffer": true
+  },
+  {
+   "id": "qh2",
+   "code": "QH2",
+   "name": "On hold",
+   "type": "pallets",
+   "dept": "hold",
+   "at": [
+    22,
+    40
+   ],
+   "params": {},
+   "buffer": true
+  },
+  {
+   "id": "tr1",
+   "code": "TR-1",
+   "name": "Tool presetting",
+   "type": "bench-station",
+   "dept": "tool",
+   "at": [
+    31,
+    41
+   ]
+  },
+  {
+   "id": "tr2",
+   "code": "TR-2",
+   "name": "Tool store",
+   "type": "bench-station",
+   "dept": "tool",
+   "at": [
+    34.4,
+    41
+   ]
+  },
+  {
+   "id": "cp1",
+   "code": "UT-2",
+   "name": "Compressor",
+   "type": "compressor",
+   "dept": "tool",
+   "at": [
+    48,
+    41
+   ],
+   "support": true
+  },
+  {
+   "id": "pk1",
+   "code": "PK1",
+   "name": "Packed",
+   "type": "pallets",
+   "dept": "pack",
+   "at": [
+    58,
+    28
+   ],
+   "params": {},
+   "buffer": true
+  },
+  {
+   "id": "pk2",
+   "code": "PK2",
+   "name": "Packed",
+   "type": "pallets",
+   "dept": "pack",
+   "at": [
+    62,
+    28
+   ],
+   "params": {},
+   "buffer": true
+  },
+  {
+   "id": "pk3",
+   "code": "PK3",
+   "name": "Packed",
+   "type": "pallets",
+   "dept": "pack",
+   "at": [
+    66,
+    28
+   ],
+   "params": {},
+   "buffer": true
+  },
+  {
+   "id": "pk4",
+   "code": "PK4",
+   "name": "Packed",
+   "type": "pallets",
+   "dept": "pack",
+   "at": [
+    58,
+    33
+   ],
+   "params": {},
+   "buffer": true
+  },
+  {
+   "id": "pk5",
+   "code": "PK5",
+   "name": "Packed",
+   "type": "pallets",
+   "dept": "pack",
+   "at": [
+    62,
+    33
+   ],
+   "params": {},
+   "buffer": true
+  },
+  {
+   "id": "pk6",
+   "code": "PK6",
+   "name": "Packed",
+   "type": "pallets",
+   "dept": "pack",
+   "at": [
+    66,
+    33
+   ],
+   "params": {},
+   "buffer": true
+  },
+  {
+   "id": "pk7",
+   "code": "PK7",
+   "name": "Packed",
+   "type": "pallets",
+   "dept": "pack",
+   "at": [
+    58,
+    38
+   ],
+   "params": {},
+   "buffer": true
+  },
+  {
+   "id": "pk8",
+   "code": "PK8",
+   "name": "Packed",
+   "type": "pallets",
+   "dept": "pack",
+   "at": [
+    62,
+    38
+   ],
+   "params": {},
+   "buffer": true
+  },
+  {
+   "id": "pk9",
+   "code": "PK9",
+   "name": "Packed",
+   "type": "pallets",
+   "dept": "pack",
+   "at": [
+    66,
+    38
+   ],
+   "params": {},
+   "buffer": true
+  }
+ ],
+ "flows": [
+  {
+   "id": "p3-in1",
+   "path": [
+    [
+     -2.5,
+     6
+    ],
+    [
+     2.2,
+     6
+    ]
+   ],
+   "kind": "transfer"
+  },
+  {
+   "id": "p3-in2",
+   "path": [
+    [
+     -2.5,
+     14
+    ],
+    [
+     2.2,
+     14
+    ]
+   ],
+   "kind": "transfer"
+  },
+  {
+   "id": "p3-rv-turn",
+   "path": [
+    [
+     10,
+     9
+    ],
+    [
+     13.5,
+     9
+    ],
+    [
+     13.5,
+     6.2
+    ],
+    [
+     15.4,
+     6.2
+    ]
+   ]
+  },
+  {
+   "id": "p3-cell1",
+   "path": [
+    [
+     17.2,
+     4.7
+    ],
+    [
+     17.2,
+     6
+    ],
+    [
+     21.2,
+     6
+    ],
+    [
+     21.2,
+     4.7
+    ]
+   ],
+   "cell": true
+  },
+  {
+   "id": "p3-cell3",
+   "path": [
+    [
+     17.2,
+     11.2
+    ],
+    [
+     17.2,
+     12.5
+    ],
+    [
+     21.2,
+     12.5
+    ],
+    [
+     21.2,
+     11.2
+    ]
+   ],
+   "cell": true
+  },
+  {
+   "id": "p3-turn-vmc",
+   "path": [
+    [
+     34,
+     6.4
+    ],
+    [
+     37.4,
+     6.4
+    ]
+   ]
+  },
+  {
+   "id": "p3-vmc-br",
+   "path": [
+    [
+     48.8,
+     6.4
+    ],
+    [
+     51.9,
+     6.4
+    ]
+   ]
+  },
+  {
+   "id": "p3-br-ih",
+   "path": [
+    [
+     61.6,
+     5.6
+    ],
+    [
+     63.9,
+     5.6
+    ]
+   ]
+  },
+  {
+   "id": "p3-ih-gr",
+   "path": [
+    [
+     68,
+     12
+    ],
+    [
+     68,
+     16.8
+    ],
+    [
+     62.3,
+     16.8
+    ]
+   ]
+  },
+  {
+   "id": "p3-gr-wash",
+   "path": [
+    [
+     56.5,
+     15.6
+    ],
+    [
+     56.5,
+     22.5
+    ],
+    [
+     20.5,
+     22.5
+    ],
+    [
+     20.5,
+     25.4
+    ]
+   ]
+  },
+  {
+   "id": "p3-wash-cmm",
+   "path": [
+    [
+     25.2,
+     29.6
+    ],
+    [
+     28.4,
+     29.6
+    ]
+   ]
+  },
+  {
+   "id": "p3-cmm-final",
+   "path": [
+    [
+     38.4,
+     29.6
+    ],
+    [
+     41.4,
+     29.6
+    ]
+   ]
+  },
+  {
+   "id": "p3-final-pack",
+   "path": [
+    [
+     52.4,
+     29.6
+    ],
+    [
+     55.4,
+     29.6
+    ]
+   ]
+  },
+  {
+   "id": "p3-out",
+   "path": [
+    [
+     67.4,
+     36
+    ],
+    [
+     77,
+     36
+    ]
+   ],
+   "kind": "transfer"
+  }
+ ],
+ "coverage": {
+  "gr1": "stale",
+  "gr2": "stale",
+  "hb1": "history",
+  "fi1": "missing",
+  "fi2": "missing",
+  "fi3": "missing",
+  "ut1": "missing",
+  "ws2": "history"
+ },
+ "assumed": [
+  "hb1"
+ ]
+}

@@ -1,0 +1,289 @@
+{
+  "version": 1,
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fit": {
+      "x": 70,
+      "y": 118,
+      "w": 1780,
+      "h": 900
+    },
+    "stroke": 1
+  },
+  "line": {
+    "id": "line-a",
+    "name": "Line A",
+    "product": "Components",
+    "subtitle": "Forging to dispatch, 10 assets",
+    "kpis": [
+      {
+        "label": "Load",
+        "value": "76%"
+      },
+      {
+        "label": "Yield",
+        "value": "98.2%"
+      },
+      {
+        "label": "Parts per hour",
+        "value": "42"
+      }
+    ]
+  },
+  "layout": {
+    "gap": 1.1,
+    "zoneGap": 0.8,
+    "zonePad": 0.6,
+    "depth": [
+      -2.3,
+      3.0
+    ]
+  },
+  "floor": {
+    "walls": {
+      "height": 0.9
+    }
+  },
+  "zones": [
+    {
+      "id": "forging",
+      "label": "Forging"
+    },
+    {
+      "id": "heat-treatment",
+      "label": "Heat treatment"
+    },
+    {
+      "id": "machining",
+      "label": "Machining"
+    },
+    {
+      "id": "inspection",
+      "label": "Inspection"
+    },
+    {
+      "id": "dispatch",
+      "label": "Dispatch"
+    }
+  ],
+  "machines": [
+    {
+      "id": "billet-in",
+      "code": "IN",
+      "type": "pallets",
+      "name": "Billet in",
+      "zone": "forging",
+      "params": {
+        "cargo": "billets"
+      }
+    },
+    {
+      "id": "heater-1",
+      "code": "IH-1",
+      "type": "heater",
+      "name": "Induction heater",
+      "zone": "forging"
+    },
+    {
+      "id": "press-1",
+      "code": "FP-1",
+      "type": "press",
+      "name": "Forge press",
+      "zone": "forging"
+    },
+    {
+      "id": "furnace-2",
+      "code": "HT-2",
+      "type": "furnace",
+      "name": "Heat treatment furnace",
+      "zone": "heat-treatment"
+    },
+    {
+      "id": "quench-1",
+      "code": "QT-1",
+      "type": "quench",
+      "name": "Quench tank",
+      "zone": "heat-treatment"
+    },
+    {
+      "id": "cnc-1",
+      "code": "CNC-1",
+      "type": "cnc",
+      "name": "CNC turning",
+      "zone": "machining"
+    },
+    {
+      "id": "cnc-2",
+      "code": "CNC-2",
+      "type": "cnc",
+      "name": "CNC milling",
+      "zone": "machining"
+    },
+    {
+      "id": "cmm-1",
+      "code": "CMM-1",
+      "type": "inspection",
+      "name": "Inspection",
+      "zone": "inspection"
+    },
+    {
+      "id": "conv-1",
+      "code": "CV-1",
+      "type": "conveyor",
+      "name": "Conveyor",
+      "zone": "inspection",
+      "params": {
+        "length": 3.4
+      }
+    },
+    {
+      "id": "dispatch",
+      "code": "OUT",
+      "type": "pallets",
+      "name": "Dispatch",
+      "zone": "dispatch",
+      "params": {
+        "count": 2,
+        "cargo": "boxes"
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": "billet-in",
+      "to": "heater-1"
+    },
+    {
+      "from": "heater-1",
+      "to": "press-1"
+    },
+    {
+      "from": "press-1",
+      "to": "furnace-2"
+    },
+    {
+      "from": "furnace-2",
+      "to": "quench-1"
+    },
+    {
+      "from": "quench-1",
+      "to": "cnc-1"
+    },
+    {
+      "from": "cnc-1",
+      "to": "cnc-2"
+    },
+    {
+      "from": "cnc-2",
+      "to": "cmm-1"
+    },
+    {
+      "from": "cmm-1",
+      "to": "conv-1"
+    },
+    {
+      "from": "conv-1",
+      "to": "dispatch"
+    }
+  ],
+  "views": {
+    "normal": {
+      "caption": "Live view, all assets in normal flow"
+    },
+    "bottleneck": {
+      "scenario": "order volume up 15%",
+      "states": {
+        "furnace-2": "bottleneck",
+        "cmm-1": "constraint"
+      },
+      "connections": {
+        "press-1>furnace-2": "bottleneck"
+      },
+      "callouts": [
+        {
+          "machine": "furnace-2",
+          "offset": [
+            90,
+            -250
+          ],
+          "tag": "Bottleneck",
+          "title": "Heat treatment furnace",
+          "rows": [
+            [
+              "Utilisation",
+              "100%"
+            ],
+            [
+              "Queue ahead",
+              "14 parts"
+            ],
+            [
+              "Soak cycle",
+              "42 min"
+            ]
+          ],
+          "footnote": "Example data, this scenario"
+        },
+        {
+          "machine": "cmm-1",
+          "offset": [
+            60,
+            -200
+          ],
+          "tag": "Constraint",
+          "title": "Inspection station",
+          "rows": [
+            [
+              "Utilisation",
+              "91%"
+            ],
+            [
+              "Cycle",
+              "5.8 min"
+            ]
+          ]
+        }
+      ],
+      "queues": [
+        {
+          "machine": "furnace-2",
+          "count": 14
+        }
+      ]
+    },
+    "selected": {
+      "caption": "CNC-1 selected",
+      "selected": "cnc-1",
+      "dimOthers": true,
+      "callouts": [
+        {
+          "machine": "cnc-1",
+          "offset": [
+            70,
+            -230
+          ],
+          "title": "CNC turning centre",
+          "rows": [
+            [
+              "Spindle speed",
+              "8,000 rpm"
+            ],
+            [
+              "Cycle time",
+              "6.5 min"
+            ],
+            [
+              "OEE",
+              "82%"
+            ]
+          ],
+          "action": "Open process model"
+        }
+      ]
+    }
+  },
+  "flowLane": {
+    "y": 2.45
+  }
+}

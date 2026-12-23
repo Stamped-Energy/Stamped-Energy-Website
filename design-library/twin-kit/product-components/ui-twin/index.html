@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plant twin</title>
+  <link rel="stylesheet" href="/src/shell.css">
+</head>
+<body>
+  <a class="skip" href="#view-title">Skip to content</a>
+  <div class="app">
+    <header class="top">
+      <div class="brand">
+        <img id="mark" alt="" width="18" height="18">
+        <span>Stamped</span>
+        <span class="sl">/</span>
+        <span class="prod">Plant twin</span>
+      </div>
+      <label class="scope">
+        <span class="k">Scope</span>
+        <select id="scope" aria-label="Scope"></select>
+      </label>
+      <nav class="nav" id="nav" aria-label="Plant twin"></nav>
+      <div class="sp"></div>
+      <span class="notional">Sample values</span>
+      <a class="askpill" id="ask-jump" href="#/plant/company">Ask the twin <kbd>/</kbd></a>
+      <span class="runstamp">Last run <b id="run-stamp">30 Nov, 21:42 IST</b></span>
+      <button class="btn sm" id="rerun" type="button">Re-run on newer data</button>
+    </header>
+    <div class="body" id="body">
+      <main id="main"></main>
+      <aside class="panel" id="panel" aria-label="Detail"></aside>
+    </div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

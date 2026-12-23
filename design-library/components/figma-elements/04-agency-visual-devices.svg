@@ -1,0 +1,377 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1100" viewBox="0 0 1600 1100" id="Board-04-Agency-Visual-Devices">
+<rect id="Board-04-Agency-Visual-Devices-Background" x="0" y="0" width="1600" height="1100" fill="#FFFFFF"/>
+<g id="Board-Header-04  /  DEVICES">
+<text id="Board-Index" x="72" y="64" font-family="IBM Plex Mono" font-weight="400" font-size="12" fill="#F75440" letter-spacing="1.2" xml:space="preserve">04  /  DEVICES</text>
+<text id="Board-Title" x="222" y="65" font-family="Inter Tight" font-weight="600" font-size="22" fill="#0B0E11" letter-spacing="-0.4">Visual devices: a reusable kit, used one at a time and only where it earns its place</text>
+<text id="Board-Meta" x="1528" y="64" font-family="IBM Plex Mono" font-weight="400" font-size="11" fill="#64748B" letter-spacing="1.1" text-anchor="end">CHAPTER 04</text>
+<line id="Header-Rule" x1="72" y1="86" x2="1528" y2="86" stroke="#E5E7EB" stroke-width="1"/>
+</g>
+<g id="Device-01-Swiss-Cadence-Arcs">
+<rect id="Device-01-Frame" x="72" y="112" width="700" height="430" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+<text x="96" y="144" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#F75440" letter-spacing="1">DEVICE 01</text>
+<text x="96" y="174" font-family="Inter Tight" font-weight="600" font-size="22" fill="#0B0E11" letter-spacing="-0.4">Swiss Cadence Arcs</text>
+<text x="96" y="198" font-family="DM Sans" font-weight="400" font-size="13" fill="#64748B">Rare brand moments only: exhibition poster, keynote cover, film ident.</text>
+<g id="Arcs-On-White">
+<rect id="Arc-Tile-Surface" x="96" y="222" width="206.67" height="250" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+<g id="Arc-Clip-Area">
+<g id="Swiss-Cadence-Arcs">
+<g id="Arc-Ring-1">
+<path id="Segment-1" d="M 221.65 332 A 22.32 22.32 0 0 1 206.97 352.97" fill="none" stroke="#0B0E11" stroke-width="2.23"/>
+<path id="Segment-2" d="M 197.39 354.24 A 22.32 22.32 0 0 1 180 343.16" fill="none" stroke="#0B0E11" stroke-width="2.23"/>
+<path id="Segment-3" d="M 177.35 335.88 A 22.32 22.32 0 0 1 191.7 311.03" fill="none" stroke="#0B0E11" stroke-width="2.23"/>
+<path id="Segment-4" d="M 201.28 309.76 A 22.32 22.32 0 0 1 220.31 324.37" fill="none" stroke="#0B0E11" stroke-width="2.23"/>
+</g>
+<g id="Arc-Ring-2">
+<path id="Segment-1" d="M 230.11 337.43 A 31.25 31.25 0 0 1 183.71 359.06" fill="none" stroke="#0B0E11" stroke-width="4.09"/>
+<path id="Segment-2" d="M 172.27 347.62 A 31.25 31.25 0 0 1 172.27 316.38" fill="none" stroke="#0B0E11" stroke-width="4.09"/>
+<path id="Segment-3" d="M 183.71 304.94 A 31.25 31.25 0 0 1 226.39 316.38" fill="none" stroke="#0B0E11" stroke-width="4.09"/>
+</g>
+<g id="Arc-Ring-3">
+<path id="Segment-1" d="M 241 332 A 41.66 41.66 0 0 1 231.25 358.78" fill="none" stroke="#0B0E11" stroke-width="2.98"/>
+<path id="Segment-2" d="M 220.17 368.08 A 41.66 41.66 0 0 1 158.3 339.23" fill="none" stroke="#0B0E11" stroke-width="2.98"/>
+<path id="Segment-3" d="M 160.18 317.75 A 41.66 41.66 0 0 1 192.1 290.97" fill="none" stroke="#0B0E11" stroke-width="2.98"/>
+<path id="Segment-4" d="M 210.12 291.76 A 41.66 41.66 0 0 1 240.36 324.77" fill="none" stroke="#0B0E11" stroke-width="2.98"/>
+</g>
+<g id="Arc-Ring-4">
+<path id="Segment-1" d="M 248.27 349.81 A 52.08 52.08 0 0 1 154.23 358.04" fill="none" stroke="#0B0E11" stroke-width="5.95"/>
+<path id="Segment-2" d="M 147.45 336.54 A 52.08 52.08 0 0 1 173.29 286.9" fill="none" stroke="#0B0E11" stroke-width="5.95"/>
+<path id="Segment-3" d="M 194.79 280.12 A 52.08 52.08 0 0 1 251.22 327.46" fill="none" stroke="#0B0E11" stroke-width="5.95"/>
+</g>
+<g id="Arc-Ring-5">
+<path id="Segment-1" d="M 263.32 332 A 63.98 63.98 0 0 1 199.33 395.98" fill="none" stroke="#0B0E11" stroke-width="3.72"/>
+<path id="Segment-2" d="M 177.45 392.13 A 63.98 63.98 0 0 1 139.21 310.12" fill="none" stroke="#0B0E11" stroke-width="3.72"/>
+<path id="Segment-3" d="M 154.09 286.76 A 63.98 63.98 0 0 1 231.33 276.59" fill="none" stroke="#0B0E11" stroke-width="3.72"/>
+</g>
+<g id="Arc-Ring-6">
+<path id="Segment-1" d="M 271.2 351.26 A 74.4 74.4 0 0 1 151.51 388.99" fill="none" stroke="#0B0E11" stroke-width="7.07"/>
+<path id="Segment-2" d="M 129.42 357.45 A 74.4 74.4 0 0 1 173.89 262.09" fill="none" stroke="#0B0E11" stroke-width="7.07"/>
+<path id="Segment-3" d="M 205.82 257.88 A 74.4 74.4 0 0 1 271.2 312.74" fill="none" stroke="#0B0E11" stroke-width="7.07"/>
+</g>
+</g>
+</g>
+<text x="110" y="458" font-family="IBM Plex Mono" font-weight="400" font-size="9.5" fill="#64748B" letter-spacing="0.95">ON WHITE</text>
+</g>
+<g id="Arcs-On-Obsidian">
+<rect id="Arc-Tile-Surface" x="318.67" y="222" width="206.67" height="250" fill="#0B0E11"/>
+<g id="Arc-Clip-Area">
+<g id="Swiss-Cadence-Arcs">
+<g id="Arc-Ring-1">
+<path id="Segment-1" d="M 444.32 332 A 22.32 22.32 0 0 1 429.63 352.97" fill="none" stroke="#FFFFFF" stroke-width="2.23"/>
+<path id="Segment-2" d="M 420.05 354.24 A 22.32 22.32 0 0 1 402.67 343.16" fill="none" stroke="#FFFFFF" stroke-width="2.23"/>
+<path id="Segment-3" d="M 400.02 335.88 A 22.32 22.32 0 0 1 414.37 311.03" fill="none" stroke="#FFFFFF" stroke-width="2.23"/>
+<path id="Segment-4" d="M 423.95 309.76 A 22.32 22.32 0 0 1 442.97 324.37" fill="none" stroke="#FFFFFF" stroke-width="2.23"/>
+</g>
+<g id="Arc-Ring-2">
+<path id="Segment-1" d="M 452.77 337.43 A 31.25 31.25 0 0 1 406.38 359.06" fill="none" stroke="#FFFFFF" stroke-width="4.09"/>
+<path id="Segment-2" d="M 394.94 347.62 A 31.25 31.25 0 0 1 394.94 316.38" fill="none" stroke="#FFFFFF" stroke-width="4.09"/>
+<path id="Segment-3" d="M 406.38 304.94 A 31.25 31.25 0 0 1 449.06 316.38" fill="none" stroke="#FFFFFF" stroke-width="4.09"/>
+</g>
+<g id="Arc-Ring-3">
+<path id="Segment-1" d="M 463.66 332 A 41.66 41.66 0 0 1 453.92 358.78" fill="none" stroke="#FFFFFF" stroke-width="2.98"/>
+<path id="Segment-2" d="M 442.83 368.08 A 41.66 41.66 0 0 1 380.97 339.23" fill="none" stroke="#FFFFFF" stroke-width="2.98"/>
+<path id="Segment-3" d="M 382.85 317.75 A 41.66 41.66 0 0 1 414.77 290.97" fill="none" stroke="#FFFFFF" stroke-width="2.98"/>
+<path id="Segment-4" d="M 432.78 291.76 A 41.66 41.66 0 0 1 463.03 324.77" fill="none" stroke="#FFFFFF" stroke-width="2.98"/>
+</g>
+<g id="Arc-Ring-4">
+<path id="Segment-1" d="M 470.94 349.81 A 52.08 52.08 0 0 1 376.9 358.04" fill="none" stroke="#FFFFFF" stroke-width="5.95"/>
+<path id="Segment-2" d="M 370.12 336.54 A 52.08 52.08 0 0 1 395.96 286.9" fill="none" stroke="#FFFFFF" stroke-width="5.95"/>
+<path id="Segment-3" d="M 417.46 280.12 A 52.08 52.08 0 0 1 473.88 327.46" fill="none" stroke="#FFFFFF" stroke-width="5.95"/>
+</g>
+<g id="Arc-Ring-5">
+<path id="Segment-1" d="M 485.98 332 A 63.98 63.98 0 0 1 422 395.98" fill="none" stroke="#FFFFFF" stroke-width="3.72"/>
+<path id="Segment-2" d="M 400.12 392.13 A 63.98 63.98 0 0 1 361.87 310.12" fill="none" stroke="#FFFFFF" stroke-width="3.72"/>
+<path id="Segment-3" d="M 376.76 286.76 A 63.98 63.98 0 0 1 453.99 276.59" fill="none" stroke="#FFFFFF" stroke-width="3.72"/>
+</g>
+<g id="Arc-Ring-6">
+<path id="Segment-1" d="M 493.86 351.26 A 74.4 74.4 0 0 1 374.18 388.99" fill="none" stroke="#FFFFFF" stroke-width="7.07"/>
+<path id="Segment-2" d="M 352.09 357.45 A 74.4 74.4 0 0 1 396.55 262.09" fill="none" stroke="#FFFFFF" stroke-width="7.07"/>
+<path id="Segment-3" d="M 428.48 257.88 A 74.4 74.4 0 0 1 493.86 312.74" fill="none" stroke="#FFFFFF" stroke-width="7.07"/>
+</g>
+</g>
+</g>
+<text x="332.67" y="458" font-family="IBM Plex Mono" font-weight="400" font-size="9.5" fill="#FFFFFF" letter-spacing="0.95">ON OBSIDIAN</text>
+</g>
+<g id="Arcs-On-Orange">
+<rect id="Arc-Tile-Surface" x="541.33" y="222" width="206.67" height="250" fill="#F75440"/>
+<g id="Arc-Clip-Area">
+<g id="Swiss-Cadence-Arcs">
+<g id="Arc-Ring-1">
+<path id="Segment-1" d="M 666.99 332 A 22.32 22.32 0 0 1 652.3 352.97" fill="none" stroke="#FFFFFF" stroke-width="2.23"/>
+<path id="Segment-2" d="M 642.72 354.24 A 22.32 22.32 0 0 1 625.34 343.16" fill="none" stroke="#FFFFFF" stroke-width="2.23"/>
+<path id="Segment-3" d="M 622.69 335.88 A 22.32 22.32 0 0 1 637.03 311.03" fill="none" stroke="#FFFFFF" stroke-width="2.23"/>
+<path id="Segment-4" d="M 646.61 309.76 A 22.32 22.32 0 0 1 665.64 324.37" fill="none" stroke="#FFFFFF" stroke-width="2.23"/>
+</g>
+<g id="Arc-Ring-2">
+<path id="Segment-1" d="M 675.44 337.43 A 31.25 31.25 0 0 1 629.04 359.06" fill="none" stroke="#FFFFFF" stroke-width="4.09"/>
+<path id="Segment-2" d="M 617.61 347.62 A 31.25 31.25 0 0 1 617.61 316.38" fill="none" stroke="#FFFFFF" stroke-width="4.09"/>
+<path id="Segment-3" d="M 629.04 304.94 A 31.25 31.25 0 0 1 671.73 316.38" fill="none" stroke="#FFFFFF" stroke-width="4.09"/>
+</g>
+<g id="Arc-Ring-3">
+<path id="Segment-1" d="M 686.33 332 A 41.66 41.66 0 0 1 676.58 358.78" fill="none" stroke="#FFFFFF" stroke-width="2.98"/>
+<path id="Segment-2" d="M 665.5 368.08 A 41.66 41.66 0 0 1 603.64 339.23" fill="none" stroke="#FFFFFF" stroke-width="2.98"/>
+<path id="Segment-3" d="M 605.52 317.75 A 41.66 41.66 0 0 1 637.43 290.97" fill="none" stroke="#FFFFFF" stroke-width="2.98"/>
+<path id="Segment-4" d="M 655.45 291.76 A 41.66 41.66 0 0 1 685.7 324.77" fill="none" stroke="#FFFFFF" stroke-width="2.98"/>
+</g>
+<g id="Arc-Ring-4">
+<path id="Segment-1" d="M 693.61 349.81 A 52.08 52.08 0 0 1 599.56 358.04" fill="none" stroke="#FFFFFF" stroke-width="5.95"/>
+<path id="Segment-2" d="M 592.78 336.54 A 52.08 52.08 0 0 1 618.63 286.9" fill="none" stroke="#FFFFFF" stroke-width="5.95"/>
+<path id="Segment-3" d="M 640.13 280.12 A 52.08 52.08 0 0 1 696.55 327.46" fill="none" stroke="#FFFFFF" stroke-width="5.95"/>
+</g>
+<g id="Arc-Ring-5">
+<path id="Segment-1" d="M 708.65 332 A 63.98 63.98 0 0 1 644.67 395.98" fill="none" stroke="#FFFFFF" stroke-width="3.72"/>
+<path id="Segment-2" d="M 622.78 392.13 A 63.98 63.98 0 0 1 584.54 310.12" fill="none" stroke="#FFFFFF" stroke-width="3.72"/>
+<path id="Segment-3" d="M 599.42 286.76 A 63.98 63.98 0 0 1 676.66 276.59" fill="none" stroke="#FFFFFF" stroke-width="3.72"/>
+</g>
+<g id="Arc-Ring-6">
+<path id="Segment-1" d="M 716.53 351.26 A 74.4 74.4 0 0 1 596.84 388.99" fill="none" stroke="#FFFFFF" stroke-width="7.07"/>
+<path id="Segment-2" d="M 574.75 357.45 A 74.4 74.4 0 0 1 619.22 262.09" fill="none" stroke="#FFFFFF" stroke-width="7.07"/>
+<path id="Segment-3" d="M 651.15 257.88 A 74.4 74.4 0 0 1 716.53 312.74" fill="none" stroke="#FFFFFF" stroke-width="7.07"/>
+</g>
+</g>
+</g>
+<text x="555.33" y="458" font-family="IBM Plex Mono" font-weight="400" font-size="9.5" fill="#FFFFFF" letter-spacing="0.95">ON ORANGE</text>
+</g>
+<text x="96" y="510" font-family="DM Sans" font-weight="400" font-size="13" fill="#334155">White arcs on orange. Never behind text. Never repeated across a deck or site.</text>
+</g>
+<g id="Device-02-Calibrated-Grid-and-Crosshairs">
+<rect id="Device-02-Frame" x="796" y="112" width="732" height="430" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+<text x="820" y="144" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#F75440" letter-spacing="1">DEVICE 02</text>
+<text x="820" y="174" font-family="Inter Tight" font-weight="600" font-size="22" fill="#0B0E11" letter-spacing="-0.4">Calibrated grid, crosshairs, index stamps</text>
+<text x="820" y="198" font-family="DM Sans" font-weight="400" font-size="13" fill="#64748B">Precision-instrument structure for white and obsidian layouts.</text>
+<g id="Grid-On-White">
+<rect id="Grid-Surface" x="820" y="222" width="334" height="250" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+<g id="Grid-Vertical-Lines">
+<line x1="860" y1="222" x2="860" y2="472" stroke="#E5E7EB" stroke-width="1"/>
+<line x1="900" y1="222" x2="900" y2="472" stroke="#E5E7EB" stroke-width="1"/>
+<line x1="940" y1="222" x2="940" y2="472" stroke="#E5E7EB" stroke-width="1"/>
+<line x1="980" y1="222" x2="980" y2="472" stroke="#E5E7EB" stroke-width="1"/>
+<line x1="1020" y1="222" x2="1020" y2="472" stroke="#E5E7EB" stroke-width="1"/>
+<line x1="1060" y1="222" x2="1060" y2="472" stroke="#E5E7EB" stroke-width="1"/>
+<line x1="1100" y1="222" x2="1100" y2="472" stroke="#E5E7EB" stroke-width="1"/>
+<line x1="1140" y1="222" x2="1140" y2="472" stroke="#E5E7EB" stroke-width="1"/>
+</g>
+<g id="Grid-Horizontal-Lines">
+<line x1="820" y1="262" x2="1154" y2="262" stroke="#E5E7EB" stroke-width="1"/>
+<line x1="820" y1="302" x2="1154" y2="302" stroke="#E5E7EB" stroke-width="1"/>
+<line x1="820" y1="342" x2="1154" y2="342" stroke="#E5E7EB" stroke-width="1"/>
+<line x1="820" y1="382" x2="1154" y2="382" stroke="#E5E7EB" stroke-width="1"/>
+<line x1="820" y1="422" x2="1154" y2="422" stroke="#E5E7EB" stroke-width="1"/>
+<line x1="820" y1="462" x2="1154" y2="462" stroke="#E5E7EB" stroke-width="1"/>
+</g>
+<g id="Device-Registration-Crosshairs">
+<g id="Registration-Crosshair">
+<line x1="813" y1="222" x2="827" y2="222" stroke="#94A3B8" stroke-width="1"/>
+<line x1="820" y1="215" x2="820" y2="229" stroke="#94A3B8" stroke-width="1"/>
+</g>
+<g id="Registration-Crosshair">
+<line x1="1147" y1="222" x2="1161" y2="222" stroke="#94A3B8" stroke-width="1"/>
+<line x1="1154" y1="215" x2="1154" y2="229" stroke="#94A3B8" stroke-width="1"/>
+</g>
+<g id="Registration-Crosshair">
+<line x1="813" y1="472" x2="827" y2="472" stroke="#94A3B8" stroke-width="1"/>
+<line x1="820" y1="465" x2="820" y2="479" stroke="#94A3B8" stroke-width="1"/>
+</g>
+<g id="Registration-Crosshair">
+<line x1="1147" y1="472" x2="1161" y2="472" stroke="#94A3B8" stroke-width="1"/>
+<line x1="1154" y1="465" x2="1154" y2="479" stroke="#94A3B8" stroke-width="1"/>
+</g>
+<g id="Registration-Crosshair">
+<line x1="980" y1="347" x2="994" y2="347" stroke="#334155" stroke-width="1"/>
+<line x1="987" y1="340" x2="987" y2="354" stroke="#334155" stroke-width="1"/>
+</g>
+</g>
+<g id="Device-Index-Stamps">
+<text x="832" y="244" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#64748B" letter-spacing="1">01 / 04</text>
+<text x="1142" y="244" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#64748B" letter-spacing="1" text-anchor="end" xml:space="preserve">X 1600  Y 0900</text>
+<text x="832" y="460" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#64748B" letter-spacing="1">GRID 40 PX</text>
+<text x="1142" y="460" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#64748B" letter-spacing="1" text-anchor="end">04 / 04</text>
+</g>
+</g>
+<g id="Grid-On-Obsidian">
+<rect id="Grid-Surface" x="1170" y="222" width="334" height="250" fill="#0B0E11" stroke="#23282E" stroke-width="1"/>
+<g id="Grid-Vertical-Lines">
+<line x1="1210" y1="222" x2="1210" y2="472" stroke="#23282E" stroke-width="1"/>
+<line x1="1250" y1="222" x2="1250" y2="472" stroke="#23282E" stroke-width="1"/>
+<line x1="1290" y1="222" x2="1290" y2="472" stroke="#23282E" stroke-width="1"/>
+<line x1="1330" y1="222" x2="1330" y2="472" stroke="#23282E" stroke-width="1"/>
+<line x1="1370" y1="222" x2="1370" y2="472" stroke="#23282E" stroke-width="1"/>
+<line x1="1410" y1="222" x2="1410" y2="472" stroke="#23282E" stroke-width="1"/>
+<line x1="1450" y1="222" x2="1450" y2="472" stroke="#23282E" stroke-width="1"/>
+<line x1="1490" y1="222" x2="1490" y2="472" stroke="#23282E" stroke-width="1"/>
+</g>
+<g id="Grid-Horizontal-Lines">
+<line x1="1170" y1="262" x2="1504" y2="262" stroke="#23282E" stroke-width="1"/>
+<line x1="1170" y1="302" x2="1504" y2="302" stroke="#23282E" stroke-width="1"/>
+<line x1="1170" y1="342" x2="1504" y2="342" stroke="#23282E" stroke-width="1"/>
+<line x1="1170" y1="382" x2="1504" y2="382" stroke="#23282E" stroke-width="1"/>
+<line x1="1170" y1="422" x2="1504" y2="422" stroke="#23282E" stroke-width="1"/>
+<line x1="1170" y1="462" x2="1504" y2="462" stroke="#23282E" stroke-width="1"/>
+</g>
+<g id="Device-Registration-Crosshairs">
+<g id="Registration-Crosshair">
+<line x1="1163" y1="222" x2="1177" y2="222" stroke="#4B5563" stroke-width="1"/>
+<line x1="1170" y1="215" x2="1170" y2="229" stroke="#4B5563" stroke-width="1"/>
+</g>
+<g id="Registration-Crosshair">
+<line x1="1497" y1="222" x2="1511" y2="222" stroke="#4B5563" stroke-width="1"/>
+<line x1="1504" y1="215" x2="1504" y2="229" stroke="#4B5563" stroke-width="1"/>
+</g>
+<g id="Registration-Crosshair">
+<line x1="1163" y1="472" x2="1177" y2="472" stroke="#4B5563" stroke-width="1"/>
+<line x1="1170" y1="465" x2="1170" y2="479" stroke="#4B5563" stroke-width="1"/>
+</g>
+<g id="Registration-Crosshair">
+<line x1="1497" y1="472" x2="1511" y2="472" stroke="#4B5563" stroke-width="1"/>
+<line x1="1504" y1="465" x2="1504" y2="479" stroke="#4B5563" stroke-width="1"/>
+</g>
+<g id="Registration-Crosshair">
+<line x1="1330" y1="347" x2="1344" y2="347" stroke="#A7AFB9" stroke-width="1"/>
+<line x1="1337" y1="340" x2="1337" y2="354" stroke="#A7AFB9" stroke-width="1"/>
+</g>
+</g>
+<g id="Device-Index-Stamps">
+<text x="1182" y="244" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#A7AFB9" letter-spacing="1">01 / 04</text>
+<text x="1492" y="244" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#A7AFB9" letter-spacing="1" text-anchor="end" xml:space="preserve">X 1600  Y 0900</text>
+<text x="1182" y="460" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#A7AFB9" letter-spacing="1">GRID 40 PX</text>
+<text x="1492" y="460" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#A7AFB9" letter-spacing="1" text-anchor="end">04 / 04</text>
+</g>
+</g>
+<text x="820" y="510" font-family="DM Sans" font-weight="400" font-size="13" fill="#334155">1px rules, + registration marks at corners and centre, mono coordinates.</text>
+</g>
+<g id="Device-03-Split-Scale-Numerals">
+<rect id="Device-03-Frame" x="72" y="566" width="469.33" height="440" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+<text x="96" y="598" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#F75440" letter-spacing="1">DEVICE 03</text>
+<text x="96" y="628" font-family="Inter Tight" font-weight="600" font-size="22" fill="#0B0E11" letter-spacing="-0.4">Split-scale numerals</text>
+<text x="96" y="652" font-family="DM Sans" font-weight="400" font-size="13" fill="#64748B">One large index or reading, one compact spec strip.</text>
+<g id="Editorial-Numeral">
+<text id="Numeral-Large" x="92" y="824" font-family="Inter Tight" font-weight="600" font-size="140" fill="#0B0E11" letter-spacing="-7">08</text>
+<line x1="268" y1="690" x2="268" y2="824" stroke="#E5E7EB" stroke-width="1"/>
+<text x="288" y="716" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#64748B" letter-spacing="1">CHAPTER</text>
+<text x="288" y="746" font-family="Inter Tight" font-weight="500" font-size="22" fill="#0B0E11" letter-spacing="-0.4">Video and</text>
+<text x="288" y="772" font-family="Inter Tight" font-weight="500" font-size="22" fill="#0B0E11" letter-spacing="-0.4">motion</text>
+<text x="288" y="810" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#F75440" letter-spacing="1">1.3 S PHASE-LOCK</text>
+</g>
+<g id="Device-Spec-Strip">
+<line x1="96" y1="866" x2="517.33" y2="866" stroke="#0B0E11" stroke-width="1"/>
+<text x="96" y="890" font-family="IBM Plex Mono" font-weight="400" font-size="9.5" fill="#64748B" letter-spacing="0.95">ASSET</text>
+<text x="96" y="914" font-family="IBM Plex Mono" font-weight="500" font-size="15" fill="#0B0E11">QT-1</text>
+<text x="201.33" y="890" font-family="IBM Plex Mono" font-weight="400" font-size="9.5" fill="#64748B" letter-spacing="0.95">SIGNAL</text>
+<text x="201.33" y="914" font-family="IBM Plex Mono" font-weight="500" font-size="15" fill="#0B0E11">OIL TEMP</text>
+<text x="306.67" y="890" font-family="IBM Plex Mono" font-weight="400" font-size="9.5" fill="#64748B" letter-spacing="0.95">FROM</text>
+<text x="306.67" y="914" font-family="IBM Plex Mono" font-weight="500" font-size="15" fill="#0B0E11">70.0 C</text>
+<text x="412" y="890" font-family="IBM Plex Mono" font-weight="400" font-size="9.5" fill="#64748B" letter-spacing="0.95">TO</text>
+<text x="412" y="914" font-family="IBM Plex Mono" font-weight="500" font-size="15" fill="#0B0E11">67.0 C</text>
+<line x1="96" y1="932" x2="517.33" y2="932" stroke="#E5E7EB" stroke-width="1"/>
+</g>
+<text x="96" y="978" font-family="DM Sans" font-weight="400" font-size="13" fill="#334155">Numerals in Inter Tight 600. Spec strips in IBM Plex Mono.</text>
+</g>
+<g id="Device-04-Braun-Status-Indicators">
+<rect id="Device-04-Frame" x="565.33" y="566" width="469.33" height="440" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+<text x="589.33" y="598" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#F75440" letter-spacing="1">DEVICE 04</text>
+<text x="589.33" y="628" font-family="Inter Tight" font-weight="600" font-size="22" fill="#0B0E11" letter-spacing="-0.4">Recessed status indicators</text>
+<text x="589.33" y="652" font-family="DM Sans" font-weight="400" font-size="13" fill="#64748B">Machined 6px dots and 1px pills. Zero glow.</text>
+<g id="Status-Dot-Anatomy">
+<circle id="Anatomy-Recess" cx="635.33" cy="736" r="34" fill="#F6F6F7" stroke="#E5E7EB" stroke-width="1"/>
+<circle id="Anatomy-Dot" cx="635.33" cy="736" r="20" fill="#25774F"/>
+<line x1="669.33" y1="736" x2="715.33" y2="736" stroke="#94A3B8" stroke-width="1"/>
+<text x="721.33" y="730" font-family="IBM Plex Mono" font-weight="400" font-size="9.5" fill="#64748B" letter-spacing="0.95">RECESS 11 PX</text>
+<text x="721.33" y="746" font-family="IBM Plex Mono" font-weight="400" font-size="9.5" fill="#64748B" letter-spacing="0.95">DOT 6 PX</text>
+</g>
+<g id="Status-Dot-Row">
+<g id="Status-Dot-Constraint">
+<circle id="Recess" cx="607.33" cy="828" r="5.5" fill="#F6F6F7" stroke="#E5E7EB" stroke-width="1"/>
+<circle id="Dot" cx="607.33" cy="828" r="3" fill="#1D4ED8"/>
+</g>
+<text x="599.33" y="856" font-family="IBM Plex Mono" font-weight="400" font-size="8.5" fill="#64748B" letter-spacing="0.6">CONSTRAINT</text>
+<g id="Status-Dot-Verified">
+<circle id="Recess" cx="687.6" cy="828" r="5.5" fill="#F6F6F7" stroke="#E5E7EB" stroke-width="1"/>
+<circle id="Dot" cx="687.6" cy="828" r="3" fill="#25774F"/>
+</g>
+<text x="679.6" y="856" font-family="IBM Plex Mono" font-weight="400" font-size="8.5" fill="#64748B" letter-spacing="0.6">VERIFIED</text>
+<g id="Status-Dot-Fault">
+<circle id="Recess" cx="767.87" cy="828" r="5.5" fill="#F6F6F7" stroke="#E5E7EB" stroke-width="1"/>
+<circle id="Dot" cx="767.87" cy="828" r="3" fill="#D0312D"/>
+</g>
+<text x="759.87" y="856" font-family="IBM Plex Mono" font-weight="400" font-size="8.5" fill="#64748B" letter-spacing="0.6">FAULT</text>
+<g id="Status-Dot-Modelled">
+<circle id="Recess" cx="848.13" cy="828" r="5.5" fill="#F6F6F7" stroke="#E5E7EB" stroke-width="1"/>
+<circle id="Dot" cx="848.13" cy="828" r="3" fill="#334155"/>
+</g>
+<text x="840.13" y="856" font-family="IBM Plex Mono" font-weight="400" font-size="8.5" fill="#64748B" letter-spacing="0.6">MODELLED</text>
+<g id="Status-Dot-Proposed">
+<circle id="Recess" cx="928.4" cy="828" r="5.5" fill="#F6F6F7" stroke="#E5E7EB" stroke-width="1"/>
+<circle id="Dot" cx="928.4" cy="828" r="3" fill="#F75440"/>
+</g>
+<text x="920.4" y="856" font-family="IBM Plex Mono" font-weight="400" font-size="8.5" fill="#64748B" letter-spacing="0.6">PROPOSED</text>
+</g>
+<g id="Operational-Pills">
+<g id="Pill-Constraint">
+<rect id="Pill-Outline" x="589.33" y="884" width="113.2" height="24" rx="12" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1"/>
+<circle id="Pill-Dot" cx="602.33" cy="896" r="3" fill="#1D4ED8"/>
+<text id="Pill-Label" x="613.33" y="899.96" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#1D4ED8" letter-spacing="0.88">CONSTRAINT</text>
+</g>
+<g id="Pill-Verified">
+<rect id="Pill-Outline" x="712.53" y="884" width="97.36" height="24" rx="12" fill="#FFFFFF" stroke="#25774F" stroke-width="1"/>
+<circle id="Pill-Dot" cx="725.53" cy="896" r="3" fill="#25774F"/>
+<text id="Pill-Label" x="736.53" y="899.96" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#25774F" letter-spacing="0.88">VERIFIED</text>
+</g>
+<g id="Pill-Awaiting-approval">
+<rect id="Pill-Outline" x="819.89" y="884" width="168.64" height="24" rx="12" fill="#FFFFFF" stroke="#F75440" stroke-width="1"/>
+<circle id="Pill-Dot" cx="832.89" cy="896" r="3" fill="#F75440"/>
+<text id="Pill-Label" x="843.89" y="899.96" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#F75440" letter-spacing="0.88">AWAITING APPROVAL</text>
+</g>
+<g id="Pill-Fault">
+<rect id="Pill-Outline" x="589.33" y="918" width="73.6" height="24" rx="12" fill="#FFFFFF" stroke="#D0312D" stroke-width="1"/>
+<circle id="Pill-Dot" cx="602.33" cy="930" r="3" fill="#D0312D"/>
+<text id="Pill-Label" x="613.33" y="933.96" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#D0312D" letter-spacing="0.88">FAULT</text>
+</g>
+<g id="Pill-Modelled">
+<rect id="Pill-Outline" x="672.93" y="918" width="97.36" height="24" rx="12" fill="#FFFFFF" stroke="#334155" stroke-width="1"/>
+<circle id="Pill-Dot" cx="685.93" cy="930" r="3" fill="#334155"/>
+<text id="Pill-Label" x="696.93" y="933.96" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#334155" letter-spacing="0.88">MODELLED</text>
+</g>
+<g id="Pill-Running">
+<rect id="Pill-Outline" x="780.29" y="918" width="89.44" height="24" rx="12" fill="#FFFFFF" stroke="#334155" stroke-width="1"/>
+<circle id="Pill-Dot" cx="793.29" cy="930" r="3" fill="#334155"/>
+<text id="Pill-Label" x="804.29" y="933.96" font-family="IBM Plex Mono" font-weight="500" font-size="11" fill="#334155" letter-spacing="0.88">RUNNING</text>
+</g>
+</g>
+<text x="589.33" y="978" font-family="DM Sans" font-weight="400" font-size="13" fill="#334155">Same colours as the 7 Dec product semantics.</text>
+</g>
+<g id="Device-05-Wordmark-and-Stamp-Mark">
+<rect id="Device-05-Frame" x="1058.67" y="566" width="469.33" height="440" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+<text x="1082.67" y="598" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#F75440" letter-spacing="1">DEVICE 05</text>
+<text x="1082.67" y="628" font-family="Inter Tight" font-weight="600" font-size="22" fill="#0B0E11" letter-spacing="-0.4">Wordmark and stamp mark</text>
+<text x="1082.67" y="652" font-family="DM Sans" font-weight="400" font-size="13" fill="#64748B">Lockups for light, dark and orange surfaces.</text>
+<g id="Lockup-On-White">
+<rect id="Lockup-Surface" x="1082.67" y="674" width="421.33" height="88" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+<g id="Lockup">
+<path id="Stamp-Mark" d="M-45.33 -146.16 L-44.22 -128.04 L-18.12 -105.21 L-0.05 -48.90 L46.61 -129.29 L46.57 -145.02ZM71.30 -135.40 L59.27 -121.80 L61.58 -87.20 L34.54 -34.61 L124.37 -58.46 L135.47 -69.61ZM146.16 -45.33 L128.04 -44.22 L105.21 -18.12 L48.90 -0.05 L129.29 46.61 L145.02 46.57ZM135.40 71.30 L121.80 59.27 L87.20 61.58 L34.61 34.54 L58.46 124.37 L69.61 135.47ZM45.33 146.16 L44.22 128.04 L18.12 105.21 L0.05 48.90 L-46.61 129.29 L-46.57 145.02ZM-71.30 135.40 L-59.27 121.80 L-61.58 87.20 L-34.54 34.61 L-124.37 58.46 L-135.47 69.61ZM-146.16 45.33 L-128.04 44.22 L-105.21 18.12 L-48.90 0.05 L-129.29 -46.61 L-145.02 -46.57ZM-135.40 -71.30 L-121.80 -59.27 L-87.20 -61.58 L-34.61 -34.54 L-58.46 -124.37 L-69.61 -135.47Z" fill="#F75440" transform="translate(1124.67 718) scale(0.11250)"/>
+<text id="Wordmark" x="1157.79" y="727.36" font-family="Inter Tight" font-weight="600" font-size="30.96" fill="#0B0E11" letter-spacing="-0.72">Stamped</text>
+</g>
+<path id="Stamp-Mark-Only" d="M-45.33 -146.16 L-44.22 -128.04 L-18.12 -105.21 L-0.05 -48.90 L46.61 -129.29 L46.57 -145.02ZM71.30 -135.40 L59.27 -121.80 L61.58 -87.20 L34.54 -34.61 L124.37 -58.46 L135.47 -69.61ZM146.16 -45.33 L128.04 -44.22 L105.21 -18.12 L48.90 -0.05 L129.29 46.61 L145.02 46.57ZM135.40 71.30 L121.80 59.27 L87.20 61.58 L34.61 34.54 L58.46 124.37 L69.61 135.47ZM45.33 146.16 L44.22 128.04 L18.12 105.21 L0.05 48.90 L-46.61 129.29 L-46.57 145.02ZM-71.30 135.40 L-59.27 121.80 L-61.58 87.20 L-34.54 34.61 L-124.37 58.46 L-135.47 69.61ZM-146.16 45.33 L-128.04 44.22 L-105.21 18.12 L-48.90 0.05 L-129.29 -46.61 L-145.02 -46.57ZM-135.40 -71.30 L-121.80 -59.27 L-87.20 -61.58 L-34.61 -34.54 L-58.46 -124.37 L-69.61 -135.47Z" fill="#F75440" transform="translate(1458 718) scale(0.11250)"/>
+</g>
+<g id="Lockup-On-Obsidian">
+<rect id="Lockup-Surface" x="1082.67" y="774" width="421.33" height="88" fill="#0B0E11"/>
+<g id="Lockup">
+<path id="Stamp-Mark" d="M-45.33 -146.16 L-44.22 -128.04 L-18.12 -105.21 L-0.05 -48.90 L46.61 -129.29 L46.57 -145.02ZM71.30 -135.40 L59.27 -121.80 L61.58 -87.20 L34.54 -34.61 L124.37 -58.46 L135.47 -69.61ZM146.16 -45.33 L128.04 -44.22 L105.21 -18.12 L48.90 -0.05 L129.29 46.61 L145.02 46.57ZM135.40 71.30 L121.80 59.27 L87.20 61.58 L34.61 34.54 L58.46 124.37 L69.61 135.47ZM45.33 146.16 L44.22 128.04 L18.12 105.21 L0.05 48.90 L-46.61 129.29 L-46.57 145.02ZM-71.30 135.40 L-59.27 121.80 L-61.58 87.20 L-34.54 34.61 L-124.37 58.46 L-135.47 69.61ZM-146.16 45.33 L-128.04 44.22 L-105.21 18.12 L-48.90 0.05 L-129.29 -46.61 L-145.02 -46.57ZM-135.40 -71.30 L-121.80 -59.27 L-87.20 -61.58 L-34.61 -34.54 L-58.46 -124.37 L-69.61 -135.47Z" fill="#F75440" transform="translate(1124.67 818) scale(0.11250)"/>
+<text id="Wordmark" x="1157.79" y="827.36" font-family="Inter Tight" font-weight="600" font-size="30.96" fill="#FFFFFF" letter-spacing="-0.72">Stamped</text>
+</g>
+<path id="Stamp-Mark-Only" d="M-45.33 -146.16 L-44.22 -128.04 L-18.12 -105.21 L-0.05 -48.90 L46.61 -129.29 L46.57 -145.02ZM71.30 -135.40 L59.27 -121.80 L61.58 -87.20 L34.54 -34.61 L124.37 -58.46 L135.47 -69.61ZM146.16 -45.33 L128.04 -44.22 L105.21 -18.12 L48.90 -0.05 L129.29 46.61 L145.02 46.57ZM135.40 71.30 L121.80 59.27 L87.20 61.58 L34.61 34.54 L58.46 124.37 L69.61 135.47ZM45.33 146.16 L44.22 128.04 L18.12 105.21 L0.05 48.90 L-46.61 129.29 L-46.57 145.02ZM-71.30 135.40 L-59.27 121.80 L-61.58 87.20 L-34.54 34.61 L-124.37 58.46 L-135.47 69.61ZM-146.16 45.33 L-128.04 44.22 L-105.21 18.12 L-48.90 0.05 L-129.29 -46.61 L-145.02 -46.57ZM-135.40 -71.30 L-121.80 -59.27 L-87.20 -61.58 L-34.61 -34.54 L-58.46 -124.37 L-69.61 -135.47Z" fill="#F75440" transform="translate(1458 818) scale(0.11250)"/>
+</g>
+<g id="Lockup-On-Orange">
+<rect id="Lockup-Surface" x="1082.67" y="874" width="421.33" height="88" fill="#F75440"/>
+<g id="Lockup">
+<path id="Stamp-Mark" d="M-45.33 -146.16 L-44.22 -128.04 L-18.12 -105.21 L-0.05 -48.90 L46.61 -129.29 L46.57 -145.02ZM71.30 -135.40 L59.27 -121.80 L61.58 -87.20 L34.54 -34.61 L124.37 -58.46 L135.47 -69.61ZM146.16 -45.33 L128.04 -44.22 L105.21 -18.12 L48.90 -0.05 L129.29 46.61 L145.02 46.57ZM135.40 71.30 L121.80 59.27 L87.20 61.58 L34.61 34.54 L58.46 124.37 L69.61 135.47ZM45.33 146.16 L44.22 128.04 L18.12 105.21 L0.05 48.90 L-46.61 129.29 L-46.57 145.02ZM-71.30 135.40 L-59.27 121.80 L-61.58 87.20 L-34.54 34.61 L-124.37 58.46 L-135.47 69.61ZM-146.16 45.33 L-128.04 44.22 L-105.21 18.12 L-48.90 0.05 L-129.29 -46.61 L-145.02 -46.57ZM-135.40 -71.30 L-121.80 -59.27 L-87.20 -61.58 L-34.61 -34.54 L-58.46 -124.37 L-69.61 -135.47Z" fill="#FFFFFF" transform="translate(1124.67 918) scale(0.11250)"/>
+<text id="Wordmark" x="1157.79" y="927.36" font-family="Inter Tight" font-weight="600" font-size="30.96" fill="#FFFFFF" letter-spacing="-0.72">Stamped</text>
+</g>
+<path id="Stamp-Mark-Only" d="M-45.33 -146.16 L-44.22 -128.04 L-18.12 -105.21 L-0.05 -48.90 L46.61 -129.29 L46.57 -145.02ZM71.30 -135.40 L59.27 -121.80 L61.58 -87.20 L34.54 -34.61 L124.37 -58.46 L135.47 -69.61ZM146.16 -45.33 L128.04 -44.22 L105.21 -18.12 L48.90 -0.05 L129.29 46.61 L145.02 46.57ZM135.40 71.30 L121.80 59.27 L87.20 61.58 L34.61 34.54 L58.46 124.37 L69.61 135.47ZM45.33 146.16 L44.22 128.04 L18.12 105.21 L0.05 48.90 L-46.61 129.29 L-46.57 145.02ZM-71.30 135.40 L-59.27 121.80 L-61.58 87.20 L-34.54 34.61 L-124.37 58.46 L-135.47 69.61ZM-146.16 45.33 L-128.04 44.22 L-105.21 18.12 L-48.90 0.05 L-129.29 -46.61 L-145.02 -46.57ZM-135.40 -71.30 L-121.80 -59.27 L-87.20 -61.58 L-34.61 -34.54 L-58.46 -124.37 L-69.61 -135.47Z" fill="#FFFFFF" transform="translate(1458 918) scale(0.11250)"/>
+</g>
+<text x="1082.67" y="978" font-family="DM Sans" font-weight="400" font-size="13" fill="#334155">On orange, mark and wordmark are pure white.</text>
+</g>
+<g id="Board-Footer">
+<line x1="72" y1="1046" x2="1528" y2="1046" stroke="#E5E7EB" stroke-width="1"/>
+<text x="72" y="1066" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#64748B" letter-spacing="1" xml:space="preserve">STAMPED BRAND SYSTEM  /  EDITABLE FIGMA ELEMENT BOARD</text>
+<text x="1528" y="1066" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#64748B" letter-spacing="1" text-anchor="end" xml:space="preserve">BOARD 04 / 07   PAGE 02 STYLE TILES AND FOUNDATIONS</text>
+</g>
+</svg>

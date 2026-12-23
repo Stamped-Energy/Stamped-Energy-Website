@@ -1,0 +1,224 @@
+{
+  "version": 1,
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fit": {
+      "x": 70,
+      "y": 100,
+      "w": 1780,
+      "h": 930
+    },
+    "stroke": 1,
+    "fitMachines": true
+  },
+  "line": {
+    "id": "remsons",
+    "title": "Remsons Industries",
+    "subtitle": "Control cable assembly, strand to final test",
+    "note": [
+      "Illustrative twin from public sources, not a live deployment",
+      "All equipment assumed; plant not specified"
+    ],
+    "category": "Control cable assembly",
+    "sheetOrder": 7
+  },
+  "layout": {
+    "gap": 1.0,
+    "zoneGap": 0.8,
+    "zonePad": 0.5,
+    "depth": [
+      -2.2,
+      2.8
+    ]
+  },
+  "floor": {
+    "walls": {
+      "height": 0.9
+    }
+  },
+  "zones": [
+    {
+      "id": "cable",
+      "label": "Inner cable and conduit"
+    },
+    {
+      "id": "ends",
+      "label": "End fittings"
+    },
+    {
+      "id": "join",
+      "label": "Welding"
+    },
+    {
+      "id": "test",
+      "label": "Final test"
+    },
+    {
+      "id": "tool",
+      "label": "Tool room"
+    }
+  ],
+  "machines": [
+    {
+      "id": "strand",
+      "code": "ST",
+      "type": "strander",
+      "name": "Inner-cable stranding",
+      "zone": "cable"
+    },
+    {
+      "id": "conduit",
+      "code": "CD",
+      "type": "extruder",
+      "name": "Conduit",
+      "zone": "cable",
+      "params": {
+        "length": 4.6
+      }
+    },
+    {
+      "id": "liner",
+      "code": "LX",
+      "type": "extruder",
+      "name": "Liner extrusion",
+      "zone": "cable",
+      "params": {
+        "length": 4.6
+      }
+    },
+    {
+      "id": "mould",
+      "code": "IM",
+      "type": "injection-moulder",
+      "name": "Moulded ends",
+      "zone": "ends"
+    },
+    {
+      "id": "diecast",
+      "code": "DC",
+      "type": "injection-moulder",
+      "name": "Die-cast ends",
+      "zone": "ends",
+      "params": {
+        "variant": "diecast"
+      }
+    },
+    {
+      "id": "stamp",
+      "code": "PS",
+      "type": "trim-press",
+      "name": "Stampings",
+      "zone": "ends"
+    },
+    {
+      "id": "usw",
+      "code": "UW",
+      "type": "bench-station",
+      "name": "Ultrasonic welding",
+      "zone": "join"
+    },
+    {
+      "id": "sw",
+      "code": "SW",
+      "type": "weld-cell",
+      "name": "Steel welding",
+      "zone": "join"
+    },
+    {
+      "id": "rig",
+      "code": "TR",
+      "type": "test-rig",
+      "name": "Load and stroke test",
+      "zone": "test"
+    },
+    {
+      "id": "tool-cnc",
+      "code": "TM",
+      "type": "cnc",
+      "name": "Tool room machining",
+      "zone": "tool"
+    },
+    {
+      "id": "tool-bench",
+      "code": "TB",
+      "type": "bench-station",
+      "name": "Tool bench",
+      "zone": "tool",
+      "label": false
+    }
+  ],
+  "connections": [
+    {
+      "from": "strand",
+      "to": "conduit"
+    },
+    {
+      "from": "conduit",
+      "to": "liner"
+    },
+    {
+      "from": "liner",
+      "to": "mould"
+    },
+    {
+      "from": "mould",
+      "to": "diecast"
+    },
+    {
+      "from": "diecast",
+      "to": "stamp"
+    },
+    {
+      "from": "stamp",
+      "to": "usw"
+    },
+    {
+      "from": "usw",
+      "to": "sw"
+    },
+    {
+      "from": "sw",
+      "to": "rig"
+    }
+  ],
+  "views": {
+    "normal": {
+      "caption": "All assets in normal flow"
+    },
+    "test-hold": {
+      "scenario": "final test as the bottleneck (example)",
+      "states": {
+        "rig": "bottleneck",
+        "strand": "constraint"
+      },
+      "connections": {
+        "sw>rig": "bottleneck"
+      },
+      "callouts": [
+        {
+          "machine": "rig",
+          "offset": [
+            70,
+            -230
+          ],
+          "tag": "Bottleneck",
+          "title": "Load and stroke test",
+          "footnote": "Example scenario, not plant data"
+        },
+        {
+          "machine": "strand",
+          "offset": [
+            -300,
+            150
+          ],
+          "anchor": "front",
+          "tag": "Constraint",
+          "title": "Inner-cable stranding",
+          "footnote": "Example scenario, not plant data"
+        }
+      ]
+    }
+  },
+  "assumedAll": true
+}

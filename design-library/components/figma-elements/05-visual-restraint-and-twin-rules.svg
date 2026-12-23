@@ -1,0 +1,369 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" id="Board-05-Visual-Restraint-and-Twin-Rules">
+<rect id="Board-05-Visual-Restraint-and-Twin-Rules-Background" x="0" y="0" width="1600" height="1000" fill="#FFFFFF"/>
+<g id="Board-Header-05  /  RESTRAINT">
+<text id="Board-Index" x="72" y="64" font-family="IBM Plex Mono" font-weight="400" font-size="12" fill="#F75440" letter-spacing="1.2" xml:space="preserve">05  /  RESTRAINT</text>
+<text id="Board-Title" x="222" y="65" font-family="Inter Tight" font-weight="600" font-size="22" fill="#0B0E11" letter-spacing="-0.4">Visual restraint: choose the visual by what the page has to explain</text>
+<text id="Board-Meta" x="1528" y="64" font-family="IBM Plex Mono" font-weight="400" font-size="11" fill="#64748B" letter-spacing="1.1" text-anchor="end">CHAPTER 05</text>
+<line id="Header-Rule" x1="72" y1="86" x2="1528" y2="86" stroke="#E5E7EB" stroke-width="1"/>
+</g>
+<g id="Chapter-05-Intro">
+<text x="72" y="122" font-family="DM Sans" font-weight="400" font-size="15" fill="#334155">Restraint is what makes a motif iconic. Most layouts need only typography, space and, where it helps, one photograph.</text>
+</g>
+<g id="Visual-Decision-Matrix">
+<g id="Matrix-Column-01-Full-bleed-photography">
+<g id="Photo-Slot">
+<rect id="Slot-Surface" x="72" y="146" width="349" height="176" fill="#14181D" stroke="#2A3038" stroke-width="1"/>
+<g id="Slot-Corner-Marks">
+<line x1="78" y1="152" x2="88" y2="152" stroke="#7C8694" stroke-width="1"/>
+<line x1="78" y1="152" x2="78" y2="162" stroke="#7C8694" stroke-width="1"/>
+<line x1="415" y1="152" x2="405" y2="152" stroke="#7C8694" stroke-width="1"/>
+<line x1="415" y1="152" x2="415" y2="162" stroke="#7C8694" stroke-width="1"/>
+<line x1="78" y1="316" x2="88" y2="316" stroke="#7C8694" stroke-width="1"/>
+<line x1="78" y1="316" x2="78" y2="306" stroke="#7C8694" stroke-width="1"/>
+<line x1="415" y1="316" x2="405" y2="316" stroke="#7C8694" stroke-width="1"/>
+<line x1="415" y1="316" x2="415" y2="306" stroke="#7C8694" stroke-width="1"/>
+</g>
+<g id="Slot-Image-Glyph">
+<rect id="Glyph-Frame" x="232.5" y="200" width="28" height="22" rx="1" fill="none" stroke="#7C8694" stroke-width="1.2"/>
+<path id="Glyph-Ridge" d="M 236.5 218 L 243.5 209 L 248.5 214 L 252.5 210 L 256.5 218" fill="none" stroke="#7C8694" stroke-width="1.2"/>
+<circle id="Glyph-Sun" cx="252.5" cy="206" r="2" fill="#7C8694"/>
+</g>
+<text id="Slot-Label" x="246.5" y="242" font-family="DM Sans" font-weight="500" font-size="13" fill="#C3CAD3" text-anchor="middle">Place Plant Hall Photo</text>
+<text x="246.5" y="262" font-family="IBM Plex Mono" font-weight="400" font-size="9.5" fill="#7C8694" letter-spacing="0.6" text-anchor="middle">HERO-PLANT-HALL.PNG</text>
+</g>
+<text x="72" y="354" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#F75440" letter-spacing="1" xml:space="preserve">01  /  VISUAL</text>
+<text x="72" y="382" font-family="Inter Tight" font-weight="600" font-size="20" fill="#0B0E11" letter-spacing="-0.3">Full-bleed photography</text>
+<line x1="72" y1="398" x2="421" y2="398" stroke="#E5E7EB" stroke-width="1"/>
+<text x="72" y="422" font-family="IBM Plex Mono" font-weight="400" font-size="9.5" fill="#25774F" letter-spacing="0.95">USE WHEN</text>
+<text x="72" y="442" font-family="DM Sans" font-weight="400" font-size="13" fill="#334155">The page needs real place and scale:</text>
+<text x="72" y="460.85" font-family="DM Sans" font-weight="400" font-size="13" fill="#334155">website hero, film frame, poster.</text>
+<text x="72" y="494" font-family="IBM Plex Mono" font-weight="400" font-size="9.5" fill="#D0312D" letter-spacing="0.95">AVOID</text>
+<text x="72" y="514" font-family="DM Sans" font-weight="400" font-size="13" fill="#334155">Stock hard hats, staged actors, neon</text>
+<text x="72" y="532.85" font-family="DM Sans" font-weight="400" font-size="13" fill="#334155">overlays, heavy dark text boxes.</text>
+</g>
+<g id="Matrix-Column-02-Hardware-macro-crop">
+<g id="Photo-Slot">
+<rect id="Slot-Surface" x="441" y="146" width="349" height="176" fill="#14181D" stroke="#2A3038" stroke-width="1"/>
+<g id="Slot-Corner-Marks">
+<line x1="447" y1="152" x2="457" y2="152" stroke="#7C8694" stroke-width="1"/>
+<line x1="447" y1="152" x2="447" y2="162" stroke="#7C8694" stroke-width="1"/>
+<line x1="784" y1="152" x2="774" y2="152" stroke="#7C8694" stroke-width="1"/>
+<line x1="784" y1="152" x2="784" y2="162" stroke="#7C8694" stroke-width="1"/>
+<line x1="447" y1="316" x2="457" y2="316" stroke="#7C8694" stroke-width="1"/>
+<line x1="447" y1="316" x2="447" y2="306" stroke="#7C8694" stroke-width="1"/>
+<line x1="784" y1="316" x2="774" y2="316" stroke="#7C8694" stroke-width="1"/>
+<line x1="784" y1="316" x2="784" y2="306" stroke="#7C8694" stroke-width="1"/>
+</g>
+<g id="Slot-Image-Glyph">
+<rect id="Glyph-Frame" x="601.5" y="200" width="28" height="22" rx="1" fill="none" stroke="#7C8694" stroke-width="1.2"/>
+<path id="Glyph-Ridge" d="M 605.5 218 L 612.5 209 L 617.5 214 L 621.5 210 L 625.5 218" fill="none" stroke="#7C8694" stroke-width="1.2"/>
+<circle id="Glyph-Sun" cx="621.5" cy="206" r="2" fill="#7C8694"/>
+</g>
+<text id="Slot-Label" x="615.5" y="242" font-family="DM Sans" font-weight="500" font-size="13" fill="#C3CAD3" text-anchor="middle">Place Steel Macro</text>
+<text x="615.5" y="262" font-family="IBM Plex Mono" font-weight="400" font-size="9.5" fill="#7C8694" letter-spacing="0.6" text-anchor="middle">MACRO-MACHINED-STEEL.PNG</text>
+</g>
+<text x="441" y="354" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#F75440" letter-spacing="1" xml:space="preserve">02  /  VISUAL</text>
+<text x="441" y="382" font-family="Inter Tight" font-weight="600" font-size="20" fill="#0B0E11" letter-spacing="-0.3">Hardware macro crop</text>
+<line x1="441" y1="398" x2="790" y2="398" stroke="#E5E7EB" stroke-width="1"/>
+<text x="441" y="422" font-family="IBM Plex Mono" font-weight="400" font-size="9.5" fill="#25774F" letter-spacing="0.95">USE WHEN</text>
+<text x="441" y="442" font-family="DM Sans" font-weight="400" font-size="13" fill="#334155">One physical object carries the point:</text>
+<text x="441" y="460.85" font-family="DM Sans" font-weight="400" font-size="13" fill="#334155">monograph cover, detail spread, social</text>
+<text x="441" y="479.7" font-family="DM Sans" font-weight="400" font-size="13" fill="#334155">card.</text>
+<text x="441" y="494" font-family="IBM Plex Mono" font-weight="400" font-size="9.5" fill="#D0312D" letter-spacing="0.95">AVOID</text>
+<text x="441" y="514" font-family="DM Sans" font-weight="400" font-size="13" fill="#334155">Busy backgrounds. Keep the crop isolated</text>
+<text x="441" y="532.85" font-family="DM Sans" font-weight="400" font-size="13" fill="#334155">on white or obsidian.</text>
+</g>
+<g id="Matrix-Column-03-Isometric-digital-twin">
+<g id="Twin-Diagram-Tile">
+<rect id="Twin-Tile-Surface" x="810" y="146" width="349" height="176" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<g id="Isometric-Line-Diagram">
+<path id="Floor-Slab" d="M 921.63 196 L 1070.58 282 L 1035.94 302 L 886.99 216 Z" fill="#FBFBFB" stroke="#D1D5DB" stroke-width="1"/>
+<g id="Dashed-Process-Zones">
+<path id="Zone-1" d="M 920.94 200.4 L 965.97 226.4 L 939.64 241.6 L 894.61 215.6 Z" fill="none" stroke="#C4C8CC" stroke-width="1" stroke-dasharray="4 4"/>
+<path id="Zone-2" d="M 972.9 230.4 L 1017.93 256.4 L 991.6 271.6 L 946.57 245.6 Z" fill="none" stroke="#C4C8CC" stroke-width="1" stroke-dasharray="4 4"/>
+<path id="Zone-3" d="M 1024.86 260.4 L 1062.96 282.4 L 1036.64 297.6 L 998.53 275.6 Z" fill="none" stroke="#C4C8CC" stroke-width="1" stroke-dasharray="4 4"/>
+</g>
+<g id="Machine-1">
+<path id="Face-Front" d="M 905 188.8 L 920.24 197.6 L 920.24 221.6 L 905 212.8 Z" fill="#D5D7D8" stroke="#B9BCBE" stroke-width="0.8"/>
+<path id="Face-Side" d="M 932.71 190.4 L 920.24 197.6 L 920.24 221.6 L 932.71 214.4 Z" fill="#C3C5C6" stroke="#B9BCBE" stroke-width="0.8"/>
+<path id="Face-Top" d="M 917.47 181.6 L 932.71 190.4 L 920.24 197.6 L 905 188.8 Z" fill="#ECEDEE" stroke="#B9BCBE" stroke-width="0.8"/>
+</g>
+<g id="Machine-2">
+<path id="Face-Front" d="M 926.48 209.2 L 938.95 216.4 L 938.95 232.4 L 926.48 225.2 Z" fill="#D5D7D8" stroke="#B9BCBE" stroke-width="0.8"/>
+<path id="Face-Side" d="M 951.42 209.2 L 938.95 216.4 L 938.95 232.4 L 951.42 225.2 Z" fill="#C3C5C6" stroke="#B9BCBE" stroke-width="0.8"/>
+<path id="Face-Top" d="M 938.95 202 L 951.42 209.2 L 938.95 216.4 L 926.48 209.2 Z" fill="#ECEDEE" stroke="#B9BCBE" stroke-width="0.8"/>
+</g>
+<g id="Machine-3">
+<path id="Face-Front" d="M 945.18 205.6 L 959.04 213.6 L 959.04 244 L 945.18 236 Z" fill="#D5D7D8" stroke="#B9BCBE" stroke-width="0.8"/>
+<path id="Face-Side" d="M 971.51 206.4 L 959.04 213.6 L 959.04 244 L 971.51 236.8 Z" fill="#C3C5C6" stroke="#B9BCBE" stroke-width="0.8"/>
+<path id="Face-Top" d="M 957.65 198.4 L 971.51 206.4 L 959.04 213.6 L 945.18 205.6 Z" fill="#ECEDEE" stroke="#B9BCBE" stroke-width="0.8"/>
+</g>
+<g id="Machine-4">
+<path id="Face-Front" d="M 965.97 228 L 981.21 236.8 L 981.21 256.8 L 965.97 248 Z" fill="#D5D7D8" stroke="#B9BCBE" stroke-width="0.8"/>
+<path id="Face-Side" d="M 993.68 229.6 L 981.21 236.8 L 981.21 256.8 L 993.68 249.6 Z" fill="#C3C5C6" stroke="#B9BCBE" stroke-width="0.8"/>
+<path id="Face-Top" d="M 978.44 220.8 L 993.68 229.6 L 981.21 236.8 L 965.97 228 Z" fill="#ECEDEE" stroke="#B9BCBE" stroke-width="0.8"/>
+</g>
+<g id="Machine-5">
+<path id="Face-Front" d="M 987.45 234.8 L 999.92 242 L 999.92 267.6 L 987.45 260.4 Z" fill="#D5D7D8" stroke="#B9BCBE" stroke-width="0.8"/>
+<path id="Face-Side" d="M 1012.39 234.8 L 999.92 242 L 999.92 267.6 L 1012.39 260.4 Z" fill="#C3C5C6" stroke="#B9BCBE" stroke-width="0.8"/>
+<path id="Face-Top" d="M 999.92 227.6 L 1012.39 234.8 L 999.92 242 L 987.45 234.8 Z" fill="#ECEDEE" stroke="#B9BCBE" stroke-width="0.8"/>
+</g>
+<g id="Machine-6">
+<path id="Face-Front" d="M 1007.54 253.6 L 1022.09 262 L 1022.09 280.4 L 1007.54 272 Z" fill="#D5D7D8" stroke="#B9BCBE" stroke-width="0.8"/>
+<path id="Face-Side" d="M 1034.56 254.8 L 1022.09 262 L 1022.09 280.4 L 1034.56 273.2 Z" fill="#C3C5C6" stroke="#B9BCBE" stroke-width="0.8"/>
+<path id="Face-Top" d="M 1020.01 246.4 L 1034.56 254.8 L 1022.09 262 L 1007.54 253.6 Z" fill="#ECEDEE" stroke="#B9BCBE" stroke-width="0.8"/>
+</g>
+<g id="Machine-7">
+<path id="Face-Front" d="M 1027.63 261.2 L 1041.49 269.2 L 1041.49 291.6 L 1027.63 283.6 Z" fill="#D5D7D8" stroke="#B9BCBE" stroke-width="0.8"/>
+<path id="Face-Side" d="M 1053.96 262 L 1041.49 269.2 L 1041.49 291.6 L 1053.96 284.4 Z" fill="#C3C5C6" stroke="#B9BCBE" stroke-width="0.8"/>
+<path id="Face-Top" d="M 1040.1 254 L 1053.96 262 L 1041.49 269.2 L 1027.63 261.2 Z" fill="#ECEDEE" stroke="#B9BCBE" stroke-width="0.8"/>
+</g>
+<g id="Flow-Arrows">
+<line id="Flow-1" x1="916.09" y1="225.6" x2="919.55" y2="227.6" stroke="#25774F" stroke-width="1.4"/>
+<path id="Flow-Head-1" d="M 919.55 227.6 L 913.55 225.6 L 915.55 231.6 Z" fill="#25774F"/>
+<line id="Flow-2" x1="934.79" y1="236.4" x2="938.26" y2="238.4" stroke="#25774F" stroke-width="1.4"/>
+<path id="Flow-Head-2" d="M 938.26 238.4 L 932.26 236.4 L 934.26 242.4 Z" fill="#25774F"/>
+<line id="Flow-3" x1="954.88" y1="248" x2="959.04" y2="250.4" stroke="#25774F" stroke-width="1.4"/>
+<path id="Flow-Head-3" d="M 959.04 250.4 L 953.04 248.4 L 955.04 254.4 Z" fill="#25774F"/>
+<line id="Flow-4" x1="977.05" y1="260.8" x2="980.52" y2="262.8" stroke="#25774F" stroke-width="1.4"/>
+<path id="Flow-Head-4" d="M 980.52 262.8 L 974.52 260.8 L 976.52 266.8 Z" fill="#25774F"/>
+<line id="Flow-5" x1="995.76" y1="271.6" x2="1000.61" y2="274.4" stroke="#25774F" stroke-width="1.4"/>
+<path id="Flow-Head-5" d="M 1000.61 274.4 L 994.61 272.4 L 996.61 278.4 Z" fill="#25774F"/>
+<line id="Flow-6" x1="1017.93" y1="284.4" x2="1020.7" y2="286" stroke="#25774F" stroke-width="1.4"/>
+<path id="Flow-Head-6" d="M 1020.7 286 L 1014.7 284 L 1016.7 290 Z" fill="#25774F"/>
+</g>
+<g id="Constraint-Marker">
+<circle id="Constraint-Dot" cx="958.35" cy="184" r="5" fill="#1D4ED8"/>
+<line id="Constraint-Leader" x1="958.35" y1="189" x2="958.35" y2="204" stroke="#1D4ED8" stroke-width="1"/>
+</g>
+</g>
+</g>
+<text x="810" y="354" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#F75440" letter-spacing="1" xml:space="preserve">03  /  VISUAL</text>
+<text x="810" y="382" font-family="Inter Tight" font-weight="600" font-size="20" fill="#0B0E11" letter-spacing="-0.3">Isometric digital twin</text>
+<line x1="810" y1="398" x2="1159" y2="398" stroke="#E5E7EB" stroke-width="1"/>
+<text x="810" y="422" font-family="IBM Plex Mono" font-weight="400" font-size="9.5" fill="#25774F" letter-spacing="0.95">USE WHEN</text>
+<text x="810" y="442" font-family="DM Sans" font-weight="400" font-size="13" fill="#334155">The whole plant line is the point: Plant</text>
+<text x="810" y="460.85" font-family="DM Sans" font-weight="400" font-size="13" fill="#334155">Twin workspace, technical walkthroughs.</text>
+<text x="810" y="494" font-family="IBM Plex Mono" font-weight="400" font-size="9.5" fill="#D0312D" letter-spacing="0.95">AVOID</text>
+<text x="810" y="514" font-family="DM Sans" font-weight="400" font-size="13" fill="#334155">Hero wallpaper, posters, social filler,</text>
+<text x="810" y="532.85" font-family="DM Sans" font-weight="400" font-size="13" fill="#334155">decoration behind copy.</text>
+</g>
+<g id="Matrix-Column-04-Swiss-cadence-arcs">
+<g id="Arcs-Tile">
+<rect id="Arcs-Tile-Surface" x="1179" y="146" width="349" height="176" fill="#F75440"/>
+<g id="Swiss-Cadence-Arcs">
+<g id="Arc-Ring-1">
+<path id="Segment-1" d="M 1441.9 216.4 A 18.6 18.6 0 0 1 1429.66 233.88" fill="none" stroke="#FFFFFF" stroke-width="1.86"/>
+<path id="Segment-2" d="M 1421.68 234.93 A 18.6 18.6 0 0 1 1407.19 225.7" fill="none" stroke="#FFFFFF" stroke-width="1.86"/>
+<path id="Segment-3" d="M 1404.98 219.63 A 18.6 18.6 0 0 1 1416.94 198.92" fill="none" stroke="#FFFFFF" stroke-width="1.86"/>
+<path id="Segment-4" d="M 1424.92 197.87 A 18.6 18.6 0 0 1 1440.78 210.04" fill="none" stroke="#FFFFFF" stroke-width="1.86"/>
+</g>
+<g id="Arc-Ring-2">
+<path id="Segment-1" d="M 1448.94 220.92 A 26.04 26.04 0 0 1 1410.28 238.95" fill="none" stroke="#FFFFFF" stroke-width="3.41"/>
+<path id="Segment-2" d="M 1400.75 229.42 A 26.04 26.04 0 0 1 1400.75 203.38" fill="none" stroke="#FFFFFF" stroke-width="3.41"/>
+<path id="Segment-3" d="M 1410.28 193.85 A 26.04 26.04 0 0 1 1445.85 203.38" fill="none" stroke="#FFFFFF" stroke-width="3.41"/>
+</g>
+<g id="Arc-Ring-3">
+<path id="Segment-1" d="M 1458.02 216.4 A 34.72 34.72 0 0 1 1449.9 238.72" fill="none" stroke="#FFFFFF" stroke-width="2.48"/>
+<path id="Segment-2" d="M 1440.66 246.47 A 34.72 34.72 0 0 1 1389.11 222.43" fill="none" stroke="#FFFFFF" stroke-width="2.48"/>
+<path id="Segment-3" d="M 1390.67 204.53 A 34.72 34.72 0 0 1 1417.27 182.21" fill="none" stroke="#FFFFFF" stroke-width="2.48"/>
+<path id="Segment-4" d="M 1432.29 182.86 A 34.72 34.72 0 0 1 1457.49 210.37" fill="none" stroke="#FFFFFF" stroke-width="2.48"/>
+</g>
+<g id="Arc-Ring-4">
+<path id="Segment-1" d="M 1464.08 231.24 A 43.4 43.4 0 0 1 1385.71 238.1" fill="none" stroke="#FFFFFF" stroke-width="4.96"/>
+<path id="Segment-2" d="M 1380.07 220.18 A 43.4 43.4 0 0 1 1401.6 178.81" fill="none" stroke="#FFFFFF" stroke-width="4.96"/>
+<path id="Segment-3" d="M 1419.52 173.17 A 43.4 43.4 0 0 1 1466.53 212.62" fill="none" stroke="#FFFFFF" stroke-width="4.96"/>
+</g>
+<g id="Arc-Ring-5">
+<path id="Segment-1" d="M 1476.62 216.4 A 53.32 53.32 0 0 1 1423.3 269.72" fill="none" stroke="#FFFFFF" stroke-width="3.1"/>
+<path id="Segment-2" d="M 1405.06 266.5 A 53.32 53.32 0 0 1 1373.2 198.16" fill="none" stroke="#FFFFFF" stroke-width="3.1"/>
+<path id="Segment-3" d="M 1385.6 178.7 A 53.32 53.32 0 0 1 1449.96 170.22" fill="none" stroke="#FFFFFF" stroke-width="3.1"/>
+</g>
+<g id="Arc-Ring-6">
+<path id="Segment-1" d="M 1483.19 232.45 A 62 62 0 0 1 1383.45 263.89" fill="none" stroke="#FFFFFF" stroke-width="5.89"/>
+<path id="Segment-2" d="M 1365.04 237.61 A 62 62 0 0 1 1402.09 158.14" fill="none" stroke="#FFFFFF" stroke-width="5.89"/>
+<path id="Segment-3" d="M 1428.7 154.64 A 62 62 0 0 1 1483.19 200.35" fill="none" stroke="#FFFFFF" stroke-width="5.89"/>
+</g>
+</g>
+</g>
+<text x="1179" y="354" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#F75440" letter-spacing="1" xml:space="preserve">04  /  VISUAL</text>
+<text x="1179" y="382" font-family="Inter Tight" font-weight="600" font-size="20" fill="#0B0E11" letter-spacing="-0.3">Swiss cadence arcs</text>
+<line x1="1179" y1="398" x2="1528" y2="398" stroke="#E5E7EB" stroke-width="1"/>
+<text x="1179" y="422" font-family="IBM Plex Mono" font-weight="400" font-size="9.5" fill="#25774F" letter-spacing="0.95">USE WHEN</text>
+<text x="1179" y="442" font-family="DM Sans" font-weight="400" font-size="13" fill="#334155">A rare brand moment: one exhibition</text>
+<text x="1179" y="460.85" font-family="DM Sans" font-weight="400" font-size="13" fill="#334155">poster, keynote cover, film ident.</text>
+<text x="1179" y="494" font-family="IBM Plex Mono" font-weight="400" font-size="9.5" fill="#D0312D" letter-spacing="0.95">AVOID</text>
+<text x="1179" y="514" font-family="DM Sans" font-weight="400" font-size="13" fill="#334155">Website hero, product UI, proof cards,</text>
+<text x="1179" y="532.85" font-family="DM Sans" font-weight="400" font-size="13" fill="#334155">repeated deck slides.</text>
+</g>
+</g>
+<g id="Part-B-Isometric-Twin-Rules-Reworked">
+<line x1="72" y1="590" x2="1528" y2="590" stroke="#0B0E11" stroke-width="1"/>
+<g id="Part-B-Header">
+<text x="72" y="628" font-family="Inter Tight" font-weight="600" font-size="26" fill="#0B0E11" letter-spacing="-0.5">Part B. Where the isometric digital twin belongs</text>
+<text x="1528" y="626" font-family="IBM Plex Mono" font-weight="400" font-size="11" fill="#64748B" letter-spacing="1.1" text-anchor="end">ONLY WHEN WHOLE-LINE TOPOLOGY IS THE POINT</text>
+</g>
+<g id="Part-B-Use-Twin-In-Plant-Twin">
+<rect id="Panel-Frame" x="72" y="650" width="472" height="290" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+<rect id="Panel-Header-Bar" x="72" y="650" width="472" height="36" fill="#F6F6F7"/>
+<line x1="72" y1="686" x2="544" y2="686" stroke="#E5E7EB" stroke-width="1"/>
+<g id="Status-Dot">
+<circle id="Recess" cx="92" cy="668" r="5.5" fill="#F6F6F7" stroke="#E5E7EB" stroke-width="1"/>
+<circle id="Dot" cx="92" cy="668" r="3" fill="#25774F"/>
+</g>
+<text x="106" y="672" font-family="IBM Plex Mono" font-weight="400" font-size="10.5" fill="#25774F" letter-spacing="1.05" xml:space="preserve">USE  /  PLANT TWIN WORKSPACE</text>
+<text x="530" y="672" font-family="IBM Plex Mono" font-weight="400" font-size="9.5" fill="#64748B" letter-spacing="0.95" text-anchor="end">PRODUCT UI</text>
+<g id="Mini-Plant-Twin-Frame">
+<rect id="App-Frame" x="92" y="706" width="432" height="150" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+<rect id="App-Left-Nav" x="92" y="706" width="64" height="150" fill="#F6F6F7"/>
+<line x1="156" y1="706" x2="156" y2="856" stroke="#E5E7EB" stroke-width="1"/>
+<text x="100" y="728" font-family="DM Sans" font-weight="400" font-size="8.5" fill="#64748B">Overview</text>
+<text x="100" y="746" font-family="DM Sans" font-weight="400" font-size="8.5" fill="#64748B">Actions</text>
+<text x="100" y="764" font-family="DM Sans" font-weight="500" font-size="8.5" fill="#0B0E11">Plant Twin</text>
+<text x="100" y="782" font-family="DM Sans" font-weight="400" font-size="8.5" fill="#64748B">Changes</text>
+<line x1="156" y1="728" x2="524" y2="728" stroke="#E5E7EB" stroke-width="1"/>
+<text x="166" y="721" font-family="DM Sans" font-weight="500" font-size="9" fill="#0B0E11" xml:space="preserve">Plant Twin  /  Line A</text>
+<g id="Isometric-Line-Diagram">
+<path id="Floor-Slab" d="M 261.6 752.8 L 395.66 830.2 L 364.48 848.2 L 230.42 770.8 Z" fill="#FBFBFB" stroke="#D1D5DB" stroke-width="1"/>
+<g id="Dashed-Process-Zones">
+<path id="Zone-1" d="M 260.97 756.76 L 301.5 780.16 L 277.81 793.84 L 237.28 770.44 Z" fill="none" stroke="#C4C8CC" stroke-width="1" stroke-dasharray="4 4"/>
+<path id="Zone-2" d="M 307.74 783.76 L 348.27 807.16 L 324.57 820.84 L 284.04 797.44 Z" fill="none" stroke="#C4C8CC" stroke-width="1" stroke-dasharray="4 4"/>
+<path id="Zone-3" d="M 354.5 810.76 L 388.8 830.56 L 365.1 844.24 L 330.81 824.44 Z" fill="none" stroke="#C4C8CC" stroke-width="1" stroke-dasharray="4 4"/>
+</g>
+<g id="Machine-1">
+<path id="Face-Front" d="M 246.63 746.32 L 260.35 754.24 L 260.35 775.84 L 246.63 767.92 Z" fill="#D5D7D8" stroke="#B9BCBE" stroke-width="0.8"/>
+<path id="Face-Side" d="M 271.57 747.76 L 260.35 754.24 L 260.35 775.84 L 271.57 769.36 Z" fill="#C3C5C6" stroke="#B9BCBE" stroke-width="0.8"/>
+<path id="Face-Top" d="M 257.85 739.84 L 271.57 747.76 L 260.35 754.24 L 246.63 746.32 Z" fill="#ECEDEE" stroke="#B9BCBE" stroke-width="0.8"/>
+</g>
+<g id="Machine-2">
+<path id="Face-Front" d="M 265.96 764.68 L 277.18 771.16 L 277.18 785.56 L 265.96 779.08 Z" fill="#D5D7D8" stroke="#B9BCBE" stroke-width="0.8"/>
+<path id="Face-Side" d="M 288.41 764.68 L 277.18 771.16 L 277.18 785.56 L 288.41 779.08 Z" fill="#C3C5C6" stroke="#B9BCBE" stroke-width="0.8"/>
+<path id="Face-Top" d="M 277.18 758.2 L 288.41 764.68 L 277.18 771.16 L 265.96 764.68 Z" fill="#ECEDEE" stroke="#B9BCBE" stroke-width="0.8"/>
+</g>
+<g id="Machine-3">
+<path id="Face-Front" d="M 282.8 761.44 L 295.27 768.64 L 295.27 796 L 282.8 788.8 Z" fill="#D5D7D8" stroke="#B9BCBE" stroke-width="0.8"/>
+<path id="Face-Side" d="M 306.49 762.16 L 295.27 768.64 L 295.27 796 L 306.49 789.52 Z" fill="#C3C5C6" stroke="#B9BCBE" stroke-width="0.8"/>
+<path id="Face-Top" d="M 294.02 754.96 L 306.49 762.16 L 295.27 768.64 L 282.8 761.44 Z" fill="#ECEDEE" stroke="#B9BCBE" stroke-width="0.8"/>
+</g>
+<g id="Machine-4">
+<path id="Face-Front" d="M 301.5 781.6 L 315.22 789.52 L 315.22 807.52 L 301.5 799.6 Z" fill="#D5D7D8" stroke="#B9BCBE" stroke-width="0.8"/>
+<path id="Face-Side" d="M 326.44 783.04 L 315.22 789.52 L 315.22 807.52 L 326.44 801.04 Z" fill="#C3C5C6" stroke="#B9BCBE" stroke-width="0.8"/>
+<path id="Face-Top" d="M 312.73 775.12 L 326.44 783.04 L 315.22 789.52 L 301.5 781.6 Z" fill="#ECEDEE" stroke="#B9BCBE" stroke-width="0.8"/>
+</g>
+<g id="Machine-5">
+<path id="Face-Front" d="M 320.83 787.72 L 332.06 794.2 L 332.06 817.24 L 320.83 810.76 Z" fill="#D5D7D8" stroke="#B9BCBE" stroke-width="0.8"/>
+<path id="Face-Side" d="M 343.28 787.72 L 332.06 794.2 L 332.06 817.24 L 343.28 810.76 Z" fill="#C3C5C6" stroke="#B9BCBE" stroke-width="0.8"/>
+<path id="Face-Top" d="M 332.06 781.24 L 343.28 787.72 L 332.06 794.2 L 320.83 787.72 Z" fill="#ECEDEE" stroke="#B9BCBE" stroke-width="0.8"/>
+</g>
+<g id="Machine-6">
+<path id="Face-Front" d="M 338.91 804.64 L 352.01 812.2 L 352.01 828.76 L 338.91 821.2 Z" fill="#D5D7D8" stroke="#B9BCBE" stroke-width="0.8"/>
+<path id="Face-Side" d="M 363.23 805.72 L 352.01 812.2 L 352.01 828.76 L 363.23 822.28 Z" fill="#C3C5C6" stroke="#B9BCBE" stroke-width="0.8"/>
+<path id="Face-Top" d="M 350.14 798.16 L 363.23 805.72 L 352.01 812.2 L 338.91 804.64 Z" fill="#ECEDEE" stroke="#B9BCBE" stroke-width="0.8"/>
+</g>
+<g id="Machine-7">
+<path id="Face-Front" d="M 357 811.48 L 369.47 818.68 L 369.47 838.84 L 357 831.64 Z" fill="#D5D7D8" stroke="#B9BCBE" stroke-width="0.8"/>
+<path id="Face-Side" d="M 380.69 812.2 L 369.47 818.68 L 369.47 838.84 L 380.69 832.36 Z" fill="#C3C5C6" stroke="#B9BCBE" stroke-width="0.8"/>
+<path id="Face-Top" d="M 368.22 805 L 380.69 812.2 L 369.47 818.68 L 357 811.48 Z" fill="#ECEDEE" stroke="#B9BCBE" stroke-width="0.8"/>
+</g>
+<g id="Flow-Arrows">
+<line id="Flow-1" x1="256.61" y1="779.44" x2="259.72" y2="781.24" stroke="#25774F" stroke-width="1.4"/>
+<path id="Flow-Head-1" d="M 259.72 781.24 L 253.72 779.24 L 255.72 785.24 Z" fill="#25774F"/>
+<line id="Flow-2" x1="273.44" y1="789.16" x2="276.56" y2="790.96" stroke="#25774F" stroke-width="1.4"/>
+<path id="Flow-Head-2" d="M 276.56 790.96 L 270.56 788.96 L 272.56 794.96 Z" fill="#25774F"/>
+<line id="Flow-3" x1="291.53" y1="799.6" x2="295.27" y2="801.76" stroke="#25774F" stroke-width="1.4"/>
+<path id="Flow-Head-3" d="M 295.27 801.76 L 289.27 799.76 L 291.27 805.76 Z" fill="#25774F"/>
+<line id="Flow-4" x1="311.48" y1="811.12" x2="314.6" y2="812.92" stroke="#25774F" stroke-width="1.4"/>
+<path id="Flow-Head-4" d="M 314.6 812.92 L 308.6 810.92 L 310.6 816.92 Z" fill="#25774F"/>
+<line id="Flow-5" x1="328.31" y1="820.84" x2="332.68" y2="823.36" stroke="#25774F" stroke-width="1.4"/>
+<path id="Flow-Head-5" d="M 332.68 823.36 L 326.68 821.36 L 328.68 827.36 Z" fill="#25774F"/>
+<line id="Flow-6" x1="348.27" y1="832.36" x2="350.76" y2="833.8" stroke="#25774F" stroke-width="1.4"/>
+<path id="Flow-Head-6" d="M 350.76 833.8 L 344.76 831.8 L 346.76 837.8 Z" fill="#25774F"/>
+</g>
+<g id="Constraint-Marker">
+<circle id="Constraint-Dot" cx="294.64" cy="739.8" r="5" fill="#1D4ED8"/>
+<line id="Constraint-Leader" x1="294.64" y1="744.8" x2="294.64" y2="759.8" stroke="#1D4ED8" stroke-width="1"/>
+</g>
+</g>
+</g>
+<text x="92" y="884" font-family="DM Sans" font-weight="400" font-size="13" fill="#334155">Show the twin when a reader needs to see how one section</text>
+<text x="92" y="902.85" font-family="DM Sans" font-weight="400" font-size="13" fill="#334155">affects the next, such as a constraint on the forge press</text>
+<text x="92" y="921.7" font-family="DM Sans" font-weight="400" font-size="13" fill="#334155">slowing downstream stations.</text>
+</g>
+<g id="Part-B-Use-Photography-Instead">
+<rect id="Panel-Frame" x="564" y="650" width="472" height="290" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+<rect id="Panel-Header-Bar" x="564" y="650" width="472" height="36" fill="#F6F6F7"/>
+<line x1="564" y1="686" x2="1036" y2="686" stroke="#E5E7EB" stroke-width="1"/>
+<g id="Status-Dot">
+<circle id="Recess" cx="584" cy="668" r="5.5" fill="#F6F6F7" stroke="#E5E7EB" stroke-width="1"/>
+<circle id="Dot" cx="584" cy="668" r="3" fill="#334155"/>
+</g>
+<text x="598" y="672" font-family="IBM Plex Mono" font-weight="400" font-size="10.5" fill="#334155" letter-spacing="1.05" xml:space="preserve">INSTEAD  /  BRAND AND MARKETING PAGES</text>
+<text x="1022" y="672" font-family="IBM Plex Mono" font-weight="400" font-size="9.5" fill="#64748B" letter-spacing="0.95" text-anchor="end">WEBSITE, POSTERS</text>
+<g id="Mini-Photo-Hero">
+<g id="Photo-Slot">
+<rect id="Slot-Surface" x="584" y="706" width="432" height="150" fill="#14181D" stroke="#2A3038" stroke-width="1"/>
+<g id="Slot-Corner-Marks">
+<line x1="590" y1="712" x2="600" y2="712" stroke="#7C8694" stroke-width="1"/>
+<line x1="590" y1="712" x2="590" y2="722" stroke="#7C8694" stroke-width="1"/>
+<line x1="1010" y1="712" x2="1000" y2="712" stroke="#7C8694" stroke-width="1"/>
+<line x1="1010" y1="712" x2="1010" y2="722" stroke="#7C8694" stroke-width="1"/>
+<line x1="590" y1="850" x2="600" y2="850" stroke="#7C8694" stroke-width="1"/>
+<line x1="590" y1="850" x2="590" y2="840" stroke="#7C8694" stroke-width="1"/>
+<line x1="1010" y1="850" x2="1000" y2="850" stroke="#7C8694" stroke-width="1"/>
+<line x1="1010" y1="850" x2="1010" y2="840" stroke="#7C8694" stroke-width="1"/>
+</g>
+</g>
+<g id="Lockup">
+<path id="Stamp-Mark" d="M-45.33 -146.16 L-44.22 -128.04 L-18.12 -105.21 L-0.05 -48.90 L46.61 -129.29 L46.57 -145.02ZM71.30 -135.40 L59.27 -121.80 L61.58 -87.20 L34.54 -34.61 L124.37 -58.46 L135.47 -69.61ZM146.16 -45.33 L128.04 -44.22 L105.21 -18.12 L48.90 -0.05 L129.29 46.61 L145.02 46.57ZM135.40 71.30 L121.80 59.27 L87.20 61.58 L34.61 34.54 L58.46 124.37 L69.61 135.47ZM45.33 146.16 L44.22 128.04 L18.12 105.21 L0.05 48.90 L-46.61 129.29 L-46.57 145.02ZM-71.30 135.40 L-59.27 121.80 L-61.58 87.20 L-34.54 34.61 L-124.37 58.46 L-135.47 69.61ZM-146.16 45.33 L-128.04 44.22 L-105.21 18.12 L-48.90 0.05 L-129.29 -46.61 L-145.02 -46.57ZM-135.40 -71.30 L-121.80 -59.27 L-87.20 -61.58 L-34.61 -34.54 L-58.46 -124.37 L-69.61 -135.47Z" fill="#F75440" transform="translate(605 725) scale(0.04375)"/>
+<text id="Wordmark" x="617.88" y="728.64" font-family="Inter Tight" font-weight="600" font-size="12.04" fill="#FFFFFF" letter-spacing="-0.28">Stamped</text>
+</g>
+<text x="598" y="808" font-family="Inter Tight" font-weight="600" font-size="20" fill="#FFFFFF" letter-spacing="-0.6">Turn plant data</text>
+<text x="598" y="834" font-family="Inter Tight" font-weight="600" font-size="20" fill="#FFFFFF" letter-spacing="-0.6">into action.</text>
+<text x="1004" y="844" font-family="IBM Plex Mono" font-weight="400" font-size="8" fill="#94A3B8" letter-spacing="0.8" text-anchor="end" xml:space="preserve">PHOTO  /  HERO-PLANT-HALL.PNG</text>
+</g>
+<text x="584" y="884" font-family="DM Sans" font-weight="400" font-size="13" fill="#334155">On brand pages the story is place, material and one clear</text>
+<text x="584" y="902.85" font-family="DM Sans" font-weight="400" font-size="13" fill="#334155">line. Photography and typography carry it without a</text>
+<text x="584" y="921.7" font-family="DM Sans" font-weight="400" font-size="13" fill="#334155">diagram competing for attention.</text>
+</g>
+<g id="Part-B-Twin-Drawing-Rules">
+<rect id="Panel-Frame" x="1056" y="650" width="472" height="290" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+<rect id="Panel-Header-Bar" x="1056" y="650" width="472" height="36" fill="#F6F6F7"/>
+<line x1="1056" y1="686" x2="1528" y2="686" stroke="#E5E7EB" stroke-width="1"/>
+<text x="1076" y="672" font-family="IBM Plex Mono" font-weight="400" font-size="10.5" fill="#0B0E11" letter-spacing="1.05" xml:space="preserve">HOW  /  TWIN DRAWING RULES</text>
+<text x="1514" y="672" font-family="IBM Plex Mono" font-weight="400" font-size="9.5" fill="#64748B" letter-spacing="0.95" text-anchor="end">30 DEGREE ISO</text>
+<g id="Rule-01">
+<text x="1076" y="720" font-family="IBM Plex Mono" font-weight="400" font-size="10.5" fill="#F75440" letter-spacing="1.05">01</text>
+<text x="1108" y="720" font-family="DM Sans" font-weight="400" font-size="13.5" fill="#0B0E11">Clay-grey machines in true 30 degree</text>
+<text x="1108" y="738.9" font-family="DM Sans" font-weight="400" font-size="13.5" fill="#0B0E11">isometric.</text>
+<line x1="1076" y1="746" x2="1508" y2="746" stroke="#E5E7EB" stroke-width="1"/>
+</g>
+<g id="Rule-02">
+<text x="1076" y="762" font-family="IBM Plex Mono" font-weight="400" font-size="10.5" fill="#F75440" letter-spacing="1.05">02</text>
+<text x="1108" y="762" font-family="DM Sans" font-weight="400" font-size="13.5" fill="#0B0E11">Pure white floor. No tinted or beige ground.</text>
+<line x1="1076" y1="788" x2="1508" y2="788" stroke="#E5E7EB" stroke-width="1"/>
+</g>
+<g id="Rule-03">
+<text x="1076" y="804" font-family="IBM Plex Mono" font-weight="400" font-size="10.5" fill="#F75440" letter-spacing="1.05">03</text>
+<text x="1108" y="804" font-family="DM Sans" font-weight="400" font-size="13.5" fill="#0B0E11">Dashed process zones and thin flow arrows</text>
+<text x="1108" y="822.9" font-family="DM Sans" font-weight="400" font-size="13.5" fill="#0B0E11">only.</text>
+<line x1="1076" y1="830" x2="1508" y2="830" stroke="#E5E7EB" stroke-width="1"/>
+</g>
+<g id="Rule-04">
+<text x="1076" y="846" font-family="IBM Plex Mono" font-weight="400" font-size="10.5" fill="#F75440" letter-spacing="1.05">04</text>
+<text x="1108" y="846" font-family="DM Sans" font-weight="400" font-size="13.5" fill="#0B0E11">Colour only for state: cobalt marks the</text>
+<text x="1108" y="864.9" font-family="DM Sans" font-weight="400" font-size="13.5" fill="#0B0E11">constraint.</text>
+<line x1="1076" y1="872" x2="1508" y2="872" stroke="#E5E7EB" stroke-width="1"/>
+</g>
+<g id="Rule-05">
+<text x="1076" y="888" font-family="IBM Plex Mono" font-weight="400" font-size="10.5" fill="#F75440" letter-spacing="1.05">05</text>
+<text x="1108" y="888" font-family="DM Sans" font-weight="400" font-size="13.5" fill="#0B0E11">Label machines with IBM Plex Mono. No</text>
+<text x="1108" y="906.9" font-family="DM Sans" font-weight="400" font-size="13.5" fill="#0B0E11">decoration.</text>
+</g>
+</g>
+</g>
+<g id="Board-Footer">
+<line x1="72" y1="946" x2="1528" y2="946" stroke="#E5E7EB" stroke-width="1"/>
+<text x="72" y="966" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#64748B" letter-spacing="1" xml:space="preserve">STAMPED BRAND SYSTEM  /  EDITABLE FIGMA ELEMENT BOARD</text>
+<text x="1528" y="966" font-family="IBM Plex Mono" font-weight="400" font-size="10" fill="#64748B" letter-spacing="1" text-anchor="end" xml:space="preserve">BOARD 05 / 07   PAGE 02 STYLE TILES AND FOUNDATIONS</text>
+</g>
+</svg>

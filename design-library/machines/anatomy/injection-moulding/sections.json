@@ -1,0 +1,190 @@
+{
+  "figure": "injection-moulding",
+  "sections": [
+    {
+      "name": "base",
+      "ids": [
+        "base",
+        "base-2",
+        "base-3",
+        "base-4",
+        "base-5",
+        "base-6",
+        "base-7",
+        "base-8",
+        "base-9",
+        "base-10",
+        "base-11",
+        "base-12",
+        "base-13"
+      ]
+    },
+    {
+      "name": "clamp",
+      "ids": [
+        "clamp",
+        "clamp-2",
+        "clamp-3",
+        "clamp-4",
+        "clamp-5",
+        "clamp-6",
+        "clamp-7",
+        "clamp-8",
+        "clamp-9",
+        "clamp-10",
+        "clamp-11",
+        "clamp-12",
+        "clamp-13",
+        "clamp-14",
+        "clamp-15",
+        "clamp-16",
+        "clamp-17",
+        "clamp-18",
+        "clamp-19",
+        "clamp-20",
+        "clamp-21",
+        "clamp-22",
+        "clamp-23",
+        "clamp-24",
+        "clamp-25"
+      ]
+    },
+    {
+      "name": "controls",
+      "ids": [
+        "controls",
+        "controls-2",
+        "controls-3",
+        "controls-4",
+        "controls-5",
+        "controls-6",
+        "controls-7",
+        "controls-8",
+        "controls-9",
+        "controls-10",
+        "controls-11",
+        "controls-12",
+        "controls-13",
+        "controls-14",
+        "controls-15",
+        "controls-16",
+        "controls-17",
+        "controls-18",
+        "controls-19"
+      ]
+    },
+    {
+      "name": "injection",
+      "ids": [
+        "injection",
+        "injection-2",
+        "injection-3",
+        "injection-4",
+        "injection-5",
+        "injection-6",
+        "injection-7",
+        "injection-8",
+        "injection-9",
+        "injection-10",
+        "injection-11",
+        "injection-12",
+        "injection-13",
+        "injection-14",
+        "injection-15",
+        "injection-16",
+        "injection-17",
+        "injection-18",
+        "injection-19",
+        "injection-20",
+        "injection-21",
+        "injection-22",
+        "injection-23",
+        "injection-24",
+        "injection-25",
+        "injection-26",
+        "injection-27",
+        "injection-28",
+        "injection-29",
+        "injection-30"
+      ]
+    },
+    {
+      "name": "structure",
+      "ids": [
+        "structure",
+        "structure-2",
+        "structure-3",
+        "structure-4",
+        "structure-5",
+        "structure-6",
+        "structure-7",
+        "structure-8",
+        "structure-9",
+        "structure-10",
+        "structure-11",
+        "structure-12",
+        "structure-13",
+        "structure-14",
+        "structure-15",
+        "structure-16"
+      ]
+    },
+    {
+      "name": "mould",
+      "ids": [
+        "mould",
+        "mould-2",
+        "mould-3",
+        "mould-4",
+        "mould-5",
+        "mould-6",
+        "mould-7",
+        "mould-8"
+      ]
+    },
+    {
+      "name": "load",
+      "ids": [
+        "load"
+      ]
+    },
+    {
+      "name": "utilities",
+      "ids": [
+        "utilities",
+        "utilities-2",
+        "utilities-3",
+        "utilities-4",
+        "utilities-5",
+        "utilities-6",
+        "utilities-7",
+        "utilities-8"
+      ]
+    },
+    {
+      "name": "sensor",
+      "ids": [
+        "sensor",
+        "sensor-2",
+        "sensor-3",
+        "sensor-4",
+        "sensor-5",
+        "sensor-6",
+        "sensor-7",
+        "sensor-8"
+      ]
+    },
+    {
+      "name": "drive",
+      "ids": [
+        "drive",
+        "drive-2",
+        "drive-3",
+        "drive-4",
+        "drive-5",
+        "drive-6",
+        "drive-7"
+      ]
+    }
+  ]
+}

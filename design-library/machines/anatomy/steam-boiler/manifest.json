@@ -1,0 +1,1124 @@
+{
+  "figure": "steam-boiler",
+  "viewBox": "0 0 760 520",
+  "ariaLabel": "An industrial packaged fire-tube steam boiler on a steel skid. A horizontal insulated shell with banding straps sits on saddles; the front smoke box door carries a hinge, bolts and a sight port, and a gas burner with a combustion-air fan, silencer and motor is mounted on it, fed by a gas train of isolation valve, filter, regulator and two safety shut-off valves with gauges. On top are the main steam stop valve, two safety valves, a water-level column with gauge glass and a pressure gauge. A feedwater pump skid stands beside the boiler. At the rear a flue duct leads to a finned-tube economizer with its inspection door open, and a flue stack rises from it carrying one highlighted part: a flue-gas oxygen analyser probe with its electronics head and cable to a junction box.",
+  "sourceRepo": "Stamped-Energy/stamped-external",
+  "sourceCommit": "eafa12fd438481b01cb7466b58fa36fcee7a7011",
+  "assembledLight": "assembled-light.svg",
+  "assembledDark": "assembled-dark.svg",
+  "buildScript": "build.mjs",
+  "sectionsFile": "sections.json",
+  "partCount": 9,
+  "totalTopLevelElements": 126,
+  "unassignedCount": 0,
+  "reassemblyExactMatch": true,
+  "reassemblyNote": "Top-level groups interleave across sections for painter's order. Reassemble by sorting each section's <g> nodes by zOrder index.",
+  "sections": [
+    {
+      "name": "base",
+      "file": "parts/base.svg",
+      "groupCount": 14,
+      "groupIds": [
+        "base",
+        "base-2",
+        "base-3",
+        "base-4",
+        "base-5",
+        "base-6",
+        "base-7",
+        "base-8",
+        "base-9",
+        "base-10",
+        "base-11",
+        "base-12",
+        "base-13",
+        "base-14"
+      ],
+      "zOrderIndices": [
+        1,
+        3,
+        6,
+        9,
+        46,
+        52,
+        54,
+        80,
+        82,
+        109,
+        115,
+        118,
+        123,
+        125
+      ],
+      "bytes": 39631
+    },
+    {
+      "name": "utilities",
+      "file": "parts/utilities.svg",
+      "groupCount": 21,
+      "groupIds": [
+        "utilities",
+        "utilities-2",
+        "utilities-3",
+        "utilities-4",
+        "utilities-5",
+        "utilities-6",
+        "utilities-7",
+        "utilities-8",
+        "utilities-9",
+        "utilities-10",
+        "utilities-11",
+        "utilities-12",
+        "utilities-13",
+        "utilities-14",
+        "utilities-15",
+        "utilities-16",
+        "utilities-17",
+        "utilities-18",
+        "utilities-19",
+        "utilities-20",
+        "utilities-21"
+      ],
+      "zOrderIndices": [
+        2,
+        8,
+        11,
+        14,
+        17,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30,
+        34,
+        38,
+        84,
+        87,
+        101,
+        114,
+        119,
+        122,
+        124,
+        126
+      ],
+      "bytes": 186641
+    },
+    {
+      "name": "structure",
+      "file": "parts/structure.svg",
+      "groupCount": 20,
+      "groupIds": [
+        "structure",
+        "structure-2",
+        "structure-3",
+        "structure-4",
+        "structure-5",
+        "structure-6",
+        "structure-7",
+        "structure-8",
+        "structure-9",
+        "structure-10",
+        "structure-11",
+        "structure-12",
+        "structure-13",
+        "structure-14",
+        "structure-15",
+        "structure-16",
+        "structure-17",
+        "structure-18",
+        "structure-19",
+        "structure-20"
+      ],
+      "zOrderIndices": [
+        4,
+        7,
+        10,
+        13,
+        16,
+        19,
+        25,
+        27,
+        29,
+        33,
+        37,
+        42,
+        44,
+        48,
+        50,
+        56,
+        64,
+        66,
+        77,
+        95
+      ],
+      "bytes": 173962
+    },
+    {
+      "name": "economizer",
+      "file": "parts/economizer.svg",
+      "groupCount": 6,
+      "groupIds": [
+        "economizer",
+        "economizer-2",
+        "economizer-3",
+        "economizer-4",
+        "economizer-5",
+        "economizer-6"
+      ],
+      "zOrderIndices": [
+        5,
+        12,
+        15,
+        18,
+        21,
+        23
+      ],
+      "bytes": 196160
+    },
+    {
+      "name": "sensor",
+      "file": "parts/sensor.svg",
+      "groupCount": 5,
+      "groupIds": [
+        "sensor",
+        "sensor-2",
+        "sensor-3",
+        "sensor-4",
+        "sensor-5"
+      ],
+      "zOrderIndices": [
+        31,
+        35,
+        39,
+        41,
+        43
+      ],
+      "bytes": 25412
+    },
+    {
+      "name": "controls",
+      "file": "parts/controls.svg",
+      "groupCount": 6,
+      "groupIds": [
+        "controls",
+        "controls-2",
+        "controls-3",
+        "controls-4",
+        "controls-5",
+        "controls-6"
+      ],
+      "zOrderIndices": [
+        32,
+        36,
+        40,
+        107,
+        116,
+        121
+      ],
+      "bytes": 18890
+    },
+    {
+      "name": "fuel",
+      "file": "parts/fuel.svg",
+      "groupCount": 17,
+      "groupIds": [
+        "fuel",
+        "fuel-2",
+        "fuel-3",
+        "fuel-4",
+        "fuel-5",
+        "fuel-6",
+        "fuel-7",
+        "fuel-8",
+        "fuel-9",
+        "fuel-10",
+        "fuel-11",
+        "fuel-12",
+        "fuel-13",
+        "fuel-14",
+        "fuel-15",
+        "fuel-16",
+        "fuel-17"
+      ],
+      "zOrderIndices": [
+        45,
+        58,
+        60,
+        62,
+        74,
+        91,
+        93,
+        96,
+        98,
+        100,
+        102,
+        104,
+        106,
+        110,
+        112,
+        117,
+        120
+      ],
+      "bytes": 245493
+    },
+    {
+      "name": "process",
+      "file": "parts/process.svg",
+      "groupCount": 20,
+      "groupIds": [
+        "process",
+        "process-2",
+        "process-3",
+        "process-4",
+        "process-5",
+        "process-6",
+        "process-7",
+        "process-8",
+        "process-9",
+        "process-10",
+        "process-11",
+        "process-12",
+        "process-13",
+        "process-14",
+        "process-15",
+        "process-16",
+        "process-17",
+        "process-18",
+        "process-19",
+        "process-20"
+      ],
+      "zOrderIndices": [
+        47,
+        49,
+        51,
+        53,
+        55,
+        57,
+        59,
+        61,
+        63,
+        65,
+        67,
+        69,
+        71,
+        73,
+        76,
+        79,
+        81,
+        83,
+        85,
+        89
+      ],
+      "bytes": 144018
+    },
+    {
+      "name": "burner",
+      "file": "parts/burner.svg",
+      "groupCount": 17,
+      "groupIds": [
+        "burner",
+        "burner-2",
+        "burner-3",
+        "burner-4",
+        "burner-5",
+        "burner-6",
+        "burner-7",
+        "burner-8",
+        "burner-9",
+        "burner-10",
+        "burner-11",
+        "burner-12",
+        "burner-13",
+        "burner-14",
+        "burner-15",
+        "burner-16",
+        "burner-17"
+      ],
+      "zOrderIndices": [
+        68,
+        70,
+        72,
+        75,
+        78,
+        86,
+        88,
+        90,
+        92,
+        94,
+        97,
+        99,
+        103,
+        105,
+        108,
+        111,
+        113
+      ],
+      "bytes": 100970
+    }
+  ],
+  "zOrder": [
+    {
+      "index": 0,
+      "tag": "defs",
+      "id": null,
+      "section": "_defs"
+    },
+    {
+      "index": 1,
+      "tag": "g",
+      "id": "base",
+      "section": "base"
+    },
+    {
+      "index": 2,
+      "tag": "g",
+      "id": "utilities",
+      "section": "utilities"
+    },
+    {
+      "index": 3,
+      "tag": "g",
+      "id": "base-2",
+      "section": "base"
+    },
+    {
+      "index": 4,
+      "tag": "g",
+      "id": "structure",
+      "section": "structure"
+    },
+    {
+      "index": 5,
+      "tag": "g",
+      "id": "economizer",
+      "section": "economizer"
+    },
+    {
+      "index": 6,
+      "tag": "g",
+      "id": "base-3",
+      "section": "base"
+    },
+    {
+      "index": 7,
+      "tag": "g",
+      "id": "structure-2",
+      "section": "structure"
+    },
+    {
+      "index": 8,
+      "tag": "g",
+      "id": "utilities-2",
+      "section": "utilities"
+    },
+    {
+      "index": 9,
+      "tag": "g",
+      "id": "base-4",
+      "section": "base"
+    },
+    {
+      "index": 10,
+      "tag": "g",
+      "id": "structure-3",
+      "section": "structure"
+    },
+    {
+      "index": 11,
+      "tag": "g",
+      "id": "utilities-3",
+      "section": "utilities"
+    },
+    {
+      "index": 12,
+      "tag": "g",
+      "id": "economizer-2",
+      "section": "economizer"
+    },
+    {
+      "index": 13,
+      "tag": "g",
+      "id": "structure-4",
+      "section": "structure"
+    },
+    {
+      "index": 14,
+      "tag": "g",
+      "id": "utilities-4",
+      "section": "utilities"
+    },
+    {
+      "index": 15,
+      "tag": "g",
+      "id": "economizer-3",
+      "section": "economizer"
+    },
+    {
+      "index": 16,
+      "tag": "g",
+      "id": "structure-5",
+      "section": "structure"
+    },
+    {
+      "index": 17,
+      "tag": "g",
+      "id": "utilities-5",
+      "section": "utilities"
+    },
+    {
+      "index": 18,
+      "tag": "g",
+      "id": "economizer-4",
+      "section": "economizer"
+    },
+    {
+      "index": 19,
+      "tag": "g",
+      "id": "structure-6",
+      "section": "structure"
+    },
+    {
+      "index": 20,
+      "tag": "g",
+      "id": "utilities-6",
+      "section": "utilities"
+    },
+    {
+      "index": 21,
+      "tag": "g",
+      "id": "economizer-5",
+      "section": "economizer"
+    },
+    {
+      "index": 22,
+      "tag": "g",
+      "id": "utilities-7",
+      "section": "utilities"
+    },
+    {
+      "index": 23,
+      "tag": "g",
+      "id": "economizer-6",
+      "section": "economizer"
+    },
+    {
+      "index": 24,
+      "tag": "g",
+      "id": "utilities-8",
+      "section": "utilities"
+    },
+    {
+      "index": 25,
+      "tag": "g",
+      "id": "structure-7",
+      "section": "structure"
+    },
+    {
+      "index": 26,
+      "tag": "g",
+      "id": "utilities-9",
+      "section": "utilities"
+    },
+    {
+      "index": 27,
+      "tag": "g",
+      "id": "structure-8",
+      "section": "structure"
+    },
+    {
+      "index": 28,
+      "tag": "g",
+      "id": "utilities-10",
+      "section": "utilities"
+    },
+    {
+      "index": 29,
+      "tag": "g",
+      "id": "structure-9",
+      "section": "structure"
+    },
+    {
+      "index": 30,
+      "tag": "g",
+      "id": "utilities-11",
+      "section": "utilities"
+    },
+    {
+      "index": 31,
+      "tag": "g",
+      "id": "sensor",
+      "section": "sensor"
+    },
+    {
+      "index": 32,
+      "tag": "g",
+      "id": "controls",
+      "section": "controls"
+    },
+    {
+      "index": 33,
+      "tag": "g",
+      "id": "structure-10",
+      "section": "structure"
+    },
+    {
+      "index": 34,
+      "tag": "g",
+      "id": "utilities-12",
+      "section": "utilities"
+    },
+    {
+      "index": 35,
+      "tag": "g",
+      "id": "sensor-2",
+      "section": "sensor"
+    },
+    {
+      "index": 36,
+      "tag": "g",
+      "id": "controls-2",
+      "section": "controls"
+    },
+    {
+      "index": 37,
+      "tag": "g",
+      "id": "structure-11",
+      "section": "structure"
+    },
+    {
+      "index": 38,
+      "tag": "g",
+      "id": "utilities-13",
+      "section": "utilities"
+    },
+    {
+      "index": 39,
+      "tag": "g",
+      "id": "sensor-3",
+      "section": "sensor"
+    },
+    {
+      "index": 40,
+      "tag": "g",
+      "id": "controls-3",
+      "section": "controls"
+    },
+    {
+      "index": 41,
+      "tag": "g",
+      "id": "sensor-4",
+      "section": "sensor"
+    },
+    {
+      "index": 42,
+      "tag": "g",
+      "id": "structure-12",
+      "section": "structure"
+    },
+    {
+      "index": 43,
+      "tag": "g",
+      "id": "sensor-5",
+      "section": "sensor"
+    },
+    {
+      "index": 44,
+      "tag": "g",
+      "id": "structure-13",
+      "section": "structure"
+    },
+    {
+      "index": 45,
+      "tag": "g",
+      "id": "fuel",
+      "section": "fuel"
+    },
+    {
+      "index": 46,
+      "tag": "g",
+      "id": "base-5",
+      "section": "base"
+    },
+    {
+      "index": 47,
+      "tag": "g",
+      "id": "process",
+      "section": "process"
+    },
+    {
+      "index": 48,
+      "tag": "g",
+      "id": "structure-14",
+      "section": "structure"
+    },
+    {
+      "index": 49,
+      "tag": "g",
+      "id": "process-2",
+      "section": "process"
+    },
+    {
+      "index": 50,
+      "tag": "g",
+      "id": "structure-15",
+      "section": "structure"
+    },
+    {
+      "index": 51,
+      "tag": "g",
+      "id": "process-3",
+      "section": "process"
+    },
+    {
+      "index": 52,
+      "tag": "g",
+      "id": "base-6",
+      "section": "base"
+    },
+    {
+      "index": 53,
+      "tag": "g",
+      "id": "process-4",
+      "section": "process"
+    },
+    {
+      "index": 54,
+      "tag": "g",
+      "id": "base-7",
+      "section": "base"
+    },
+    {
+      "index": 55,
+      "tag": "g",
+      "id": "process-5",
+      "section": "process"
+    },
+    {
+      "index": 56,
+      "tag": "g",
+      "id": "structure-16",
+      "section": "structure"
+    },
+    {
+      "index": 57,
+      "tag": "g",
+      "id": "process-6",
+      "section": "process"
+    },
+    {
+      "index": 58,
+      "tag": "g",
+      "id": "fuel-2",
+      "section": "fuel"
+    },
+    {
+      "index": 59,
+      "tag": "g",
+      "id": "process-7",
+      "section": "process"
+    },
+    {
+      "index": 60,
+      "tag": "g",
+      "id": "fuel-3",
+      "section": "fuel"
+    },
+    {
+      "index": 61,
+      "tag": "g",
+      "id": "process-8",
+      "section": "process"
+    },
+    {
+      "index": 62,
+      "tag": "g",
+      "id": "fuel-4",
+      "section": "fuel"
+    },
+    {
+      "index": 63,
+      "tag": "g",
+      "id": "process-9",
+      "section": "process"
+    },
+    {
+      "index": 64,
+      "tag": "g",
+      "id": "structure-17",
+      "section": "structure"
+    },
+    {
+      "index": 65,
+      "tag": "g",
+      "id": "process-10",
+      "section": "process"
+    },
+    {
+      "index": 66,
+      "tag": "g",
+      "id": "structure-18",
+      "section": "structure"
+    },
+    {
+      "index": 67,
+      "tag": "g",
+      "id": "process-11",
+      "section": "process"
+    },
+    {
+      "index": 68,
+      "tag": "g",
+      "id": "burner",
+      "section": "burner"
+    },
+    {
+      "index": 69,
+      "tag": "g",
+      "id": "process-12",
+      "section": "process"
+    },
+    {
+      "index": 70,
+      "tag": "g",
+      "id": "burner-2",
+      "section": "burner"
+    },
+    {
+      "index": 71,
+      "tag": "g",
+      "id": "process-13",
+      "section": "process"
+    },
+    {
+      "index": 72,
+      "tag": "g",
+      "id": "burner-3",
+      "section": "burner"
+    },
+    {
+      "index": 73,
+      "tag": "g",
+      "id": "process-14",
+      "section": "process"
+    },
+    {
+      "index": 74,
+      "tag": "g",
+      "id": "fuel-5",
+      "section": "fuel"
+    },
+    {
+      "index": 75,
+      "tag": "g",
+      "id": "burner-4",
+      "section": "burner"
+    },
+    {
+      "index": 76,
+      "tag": "g",
+      "id": "process-15",
+      "section": "process"
+    },
+    {
+      "index": 77,
+      "tag": "g",
+      "id": "structure-19",
+      "section": "structure"
+    },
+    {
+      "index": 78,
+      "tag": "g",
+      "id": "burner-5",
+      "section": "burner"
+    },
+    {
+      "index": 79,
+      "tag": "g",
+      "id": "process-16",
+      "section": "process"
+    },
+    {
+      "index": 80,
+      "tag": "g",
+      "id": "base-8",
+      "section": "base"
+    },
+    {
+      "index": 81,
+      "tag": "g",
+      "id": "process-17",
+      "section": "process"
+    },
+    {
+      "index": 82,
+      "tag": "g",
+      "id": "base-9",
+      "section": "base"
+    },
+    {
+      "index": 83,
+      "tag": "g",
+      "id": "process-18",
+      "section": "process"
+    },
+    {
+      "index": 84,
+      "tag": "g",
+      "id": "utilities-14",
+      "section": "utilities"
+    },
+    {
+      "index": 85,
+      "tag": "g",
+      "id": "process-19",
+      "section": "process"
+    },
+    {
+      "index": 86,
+      "tag": "g",
+      "id": "burner-6",
+      "section": "burner"
+    },
+    {
+      "index": 87,
+      "tag": "g",
+      "id": "utilities-15",
+      "section": "utilities"
+    },
+    {
+      "index": 88,
+      "tag": "g",
+      "id": "burner-7",
+      "section": "burner"
+    },
+    {
+      "index": 89,
+      "tag": "g",
+      "id": "process-20",
+      "section": "process"
+    },
+    {
+      "index": 90,
+      "tag": "g",
+      "id": "burner-8",
+      "section": "burner"
+    },
+    {
+      "index": 91,
+      "tag": "g",
+      "id": "fuel-6",
+      "section": "fuel"
+    },
+    {
+      "index": 92,
+      "tag": "g",
+      "id": "burner-9",
+      "section": "burner"
+    },
+    {
+      "index": 93,
+      "tag": "g",
+      "id": "fuel-7",
+      "section": "fuel"
+    },
+    {
+      "index": 94,
+      "tag": "g",
+      "id": "burner-10",
+      "section": "burner"
+    },
+    {
+      "index": 95,
+      "tag": "g",
+      "id": "structure-20",
+      "section": "structure"
+    },
+    {
+      "index": 96,
+      "tag": "g",
+      "id": "fuel-8",
+      "section": "fuel"
+    },
+    {
+      "index": 97,
+      "tag": "g",
+      "id": "burner-11",
+      "section": "burner"
+    },
+    {
+      "index": 98,
+      "tag": "g",
+      "id": "fuel-9",
+      "section": "fuel"
+    },
+    {
+      "index": 99,
+      "tag": "g",
+      "id": "burner-12",
+      "section": "burner"
+    },
+    {
+      "index": 100,
+      "tag": "g",
+      "id": "fuel-10",
+      "section": "fuel"
+    },
+    {
+      "index": 101,
+      "tag": "g",
+      "id": "utilities-16",
+      "section": "utilities"
+    },
+    {
+      "index": 102,
+      "tag": "g",
+      "id": "fuel-11",
+      "section": "fuel"
+    },
+    {
+      "index": 103,
+      "tag": "g",
+      "id": "burner-13",
+      "section": "burner"
+    },
+    {
+      "index": 104,
+      "tag": "g",
+      "id": "fuel-12",
+      "section": "fuel"
+    },
+    {
+      "index": 105,
+      "tag": "g",
+      "id": "burner-14",
+      "section": "burner"
+    },
+    {
+      "index": 106,
+      "tag": "g",
+      "id": "fuel-13",
+      "section": "fuel"
+    },
+    {
+      "index": 107,
+      "tag": "g",
+      "id": "controls-4",
+      "section": "controls"
+    },
+    {
+      "index": 108,
+      "tag": "g",
+      "id": "burner-15",
+      "section": "burner"
+    },
+    {
+      "index": 109,
+      "tag": "g",
+      "id": "base-10",
+      "section": "base"
+    },
+    {
+      "index": 110,
+      "tag": "g",
+      "id": "fuel-14",
+      "section": "fuel"
+    },
+    {
+      "index": 111,
+      "tag": "g",
+      "id": "burner-16",
+      "section": "burner"
+    },
+    {
+      "index": 112,
+      "tag": "g",
+      "id": "fuel-15",
+      "section": "fuel"
+    },
+    {
+      "index": 113,
+      "tag": "g",
+      "id": "burner-17",
+      "section": "burner"
+    },
+    {
+      "index": 114,
+      "tag": "g",
+      "id": "utilities-17",
+      "section": "utilities"
+    },
+    {
+      "index": 115,
+      "tag": "g",
+      "id": "base-11",
+      "section": "base"
+    },
+    {
+      "index": 116,
+      "tag": "g",
+      "id": "controls-5",
+      "section": "controls"
+    },
+    {
+      "index": 117,
+      "tag": "g",
+      "id": "fuel-16",
+      "section": "fuel"
+    },
+    {
+      "index": 118,
+      "tag": "g",
+      "id": "base-12",
+      "section": "base"
+    },
+    {
+      "index": 119,
+      "tag": "g",
+      "id": "utilities-18",
+      "section": "utilities"
+    },
+    {
+      "index": 120,
+      "tag": "g",
+      "id": "fuel-17",
+      "section": "fuel"
+    },
+    {
+      "index": 121,
+      "tag": "g",
+      "id": "controls-6",
+      "section": "controls"
+    },
+    {
+      "index": 122,
+      "tag": "g",
+      "id": "utilities-19",
+      "section": "utilities"
+    },
+    {
+      "index": 123,
+      "tag": "g",
+      "id": "base-13",
+      "section": "base"
+    },
+    {
+      "index": 124,
+      "tag": "g",
+      "id": "utilities-20",
+      "section": "utilities"
+    },
+    {
+      "index": 125,
+      "tag": "g",
+      "id": "base-14",
+      "section": "base"
+    },
+    {
+      "index": 126,
+      "tag": "g",
+      "id": "utilities-21",
+      "section": "utilities"
+    }
+  ]
+}

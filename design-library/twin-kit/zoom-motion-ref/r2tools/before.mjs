@@ -1,0 +1,11 @@
+import { createRequire } from 'node:module'; const require = createRequire('/tmp/pw/'); const { chromium } = require('playwright');
+const base = process.argv[2]; const out = '/workspace/design/stamped/twin-zoom-motion/shots/r2';
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome' });
+const p = await (await b.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
+await p.goto(base + '/twin/co/p2/p2-anneal?t=s0'); await p.waitForFunction(() => window.__init); await p.waitForTimeout(1200);
+await p.screenshot({ path: out + '/before-01-dept-markers.png' });
+await p.evaluate(() => { const T = window.__twin; T.select(['p2.an1'], false); T.flyTo({ ...T.camNow(), x: T.M['p2.an1'].at[0], y: T.M['p2.an1'].at[1], k: T.camNow().k * 1.8 }); }); await p.waitForTimeout(1500);
+await p.screenshot({ path: out + '/before-02-machine-selected.png' });
+await p.goto(base + '/twin/co/p1?t=s0'); await p.waitForFunction(() => window.__init); await p.waitForTimeout(1200);
+await p.screenshot({ path: out + '/before-03-plant1.png' });
+await b.close();
