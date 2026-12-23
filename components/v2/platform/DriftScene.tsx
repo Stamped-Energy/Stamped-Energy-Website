@@ -1,0 +1,170 @@
+"use client";
+
+import { useRef } from "react";
+
+import { usePlantCanvas } from "@/components/v2/plant/usePlantCanvas";
+import { RevealHeading } from "@/components/v2/shared/RevealHeading";
+import { clamp, lerp, smootherstep } from "@/lib/motion/scroll-curve";
+import { useTrack } from "@/lib/motion/useTrack";
+
+/**
+ * One small stop travels down the line and grows into scrap. Then the same stop is caught at the
+ * heater and the rest of the line stays calm. The scroll moves the disturbance, nothing plays on a timer.
+ */
+const POINTS = [
+  { name: "Press", before: "Stops for six minutes", after: "Stops for six minutes" },
+  { name: "Heater", before: "Keeps heating the waiting billet", after: "Eased back while the press waits" },
+  { name: "Die", before: "Fills differently", after: "Fills as it should" },
+  { name: "Quench", before: "Hardness drifts", after: "Hardness holds" },
+  { name: "Inspection", before: "Lot is scrapped", after: "Lot ships" },
+] as const;
+
+const AT = [0.08, 0.29, 0.5, 0.71, 0.92] as const;
+/** Reduced motion: the uncaught stop, then the caught one. */
+const STILLS = [0.46, 1] as const;
+const step = (p: number, from: number, to: number) => smootherstep((p - from) / (to - from));
+
+export function DriftScene() {
+  const trackRef = useRef<HTMLElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const titleRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const pointRefs = useRef<(HTMLLIElement | null)[]>([]);
+
+  const progress = useTrack(trackRef, (p) => {
+    const swap = step(p, 0.52, 0.62);
+    titleRefs.current.forEach((el, i) => {
+      if (!el) return;
+      const on = i === 0 ? 1 - clamp(swap * 2) : clamp(swap * 2 - 1);
+      el.style.opacity = on.toFixed(3);
+      el.style.transform = `translate3d(0, ${((i === 0 ? -1 : 1) * (1 - on) * 22).toFixed(1)}px, 0)`;
+    });
+    const head = p < 0.56 ? step(p, 0, 0.46) * 1.05 : step(p, 0.6, 0.94) * 1.05;
+    pointRefs.current.forEach((el, i) => {
+      if (!el) return;
+      const lit = clamp((head - AT[i] + 0.06) / 0.08);
+      el.style.setProperty("--lit", lit.toFixed(3));
+      el.style.setProperty("--swap", (p < 0.56 ? 0 : 1).toString());
+    });
+  }, { restSteps: STILLS });
+
+  usePlantCanvas(canvasRef, (ctx, w, h, seconds) => {
+    const p = progress.current;
+    const wide = w >= 700;
+    const L = wide ? w : h;
+    const S = wide ? h : w * 0.34;
+    const mid = wide ? h / 2 : w * 0.17;
+    const second = p >= 0.56;
+    const head = second ? step(p, 0.6, 0.94) * 1.05 : step(p, 0, 0.46) * 1.05;
+    const fade = p > 0.46 && p < 0.6 ? Math.abs(p - 0.56) / 0.08 : 1;
+
+    const swing = (x: number) => {
+      if (x > head) return 0;
+      const front = clamp((head - x) / 0.05);
+      const grown = second
+        ? 0.17 * Math.exp(-(((x - 0.12) / 0.09) ** 2))
+        : lerp(0.07, 1, clamp((x - 0.04) / 0.86) ** 1.6);
+      return Math.sin(x * 78 - seconds * 2.2) * grown * front;
+    };
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    const trace = (from: number, to: number) => {
+      ctx.beginPath();
+      const n = Math.max(2, Math.round((to - from) * 420));
+      for (let i = 0; i <= n; i += 1) {
+        const x = lerp(from, to, i / n);
+        const y = mid + swing(x) * S * 0.44;
+        if (i === 0) ctx.moveTo(wide ? x * L : y, wide ? y : x * L);
+        else ctx.lineTo(wide ? x * L : y, wide ? y : x * L);
+      }
+      ctx.stroke();
+    };
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = "rgba(11,14,17,0.16)";
+    trace(Math.min(head, 1), 1);
+    if (head > 0.002) {
+      const grad = wide ? ctx.createLinearGradient(0, 0, L, 0) : ctx.createLinearGradient(0, 0, 0, L);
+      if (second) {
+        grad.addColorStop(0, "#F75440");
+        grad.addColorStop(0.24, "#F75440");
+        grad.addColorStop(0.32, "#0B0E11");
+        grad.addColorStop(1, "#0B0E11");
+      } else {
+        grad.addColorStop(0, "#0B0E11");
+        grad.addColorStop(0.35, "#0B0E11");
+        grad.addColorStop(0.75, "#F75440");
+        grad.addColorStop(1, "#F75440");
+      }
+      ctx.globalAlpha = clamp(fade);
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 2.5;
+      trace(0, Math.min(head, 1));
+      ctx.globalAlpha = 1;
+    }
+    AT.forEach((x, i) => {
+      const y = mid + swing(x) * S * 0.44;
+      const lit = clamp((head - x + 0.02) / 0.05) * clamp(fade);
+      const bad = second ? i <= 1 : i >= 2;
+      ctx.beginPath();
+      ctx.arc(wide ? x * L : y, wide ? y : x * L, lerp(6, 9, lit), 0, Math.PI * 2);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = "rgba(11,14,17,0.3)";
+      ctx.stroke();
+      if (lit > 0) {
+        ctx.globalAlpha = lit;
+        ctx.fillStyle = bad ? "#F75440" : "#0B0E11";
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+    });
+  });
+
+  return (
+    <section ref={trackRef} id="one-line" data-nav-theme="light" className="relative min-h-[320svh] scroll-mt-20 bg-white md:min-h-[360svh]">
+      <div className="sticky top-0 flex h-[100svh] min-h-[640px] flex-col overflow-hidden pb-10 pt-24 md:pb-14 md:pt-28">
+        <div className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col px-5 sm:px-6 lg:px-10">
+          <div className="grid font-display text-[clamp(2.1rem,5vw,4.6rem)] font-medium leading-[1] tracking-[-0.04em] text-on-surface">
+            {["A six-minute stop becomes a scrapped lot.", "Caught at the heater, the lot ships."].map((title, i) => (
+              <div
+                key={title}
+                ref={(el) => {
+                  titleRefs.current[i] = el;
+                }}
+                style={{ opacity: i === 0 ? 1 : 0 }}
+                className="col-start-1 row-start-1 max-w-[17ch] text-balance"
+              >
+                {i === 0 ? <RevealHeading>{title}</RevealHeading> : <p>{title}</p>}
+              </div>
+            ))}
+          </div>
+
+          <div className="relative mt-8 min-h-0 flex-1">
+            <canvas ref={canvasRef} className="absolute inset-0 h-full w-full md:bottom-auto md:h-[calc(100%-6.5rem)]" aria-hidden />
+            <ul className="absolute inset-0 md:bottom-0 md:top-auto md:h-[6rem]">
+              {POINTS.map((pt, i) => (
+                <li
+                  key={pt.name}
+                  ref={(el) => {
+                    pointRefs.current[i] = el;
+                  }}
+                  style={{ ["--at" as string]: `${AT[i] * 100}%`, ["--lit" as string]: 0, ["--swap" as string]: 0 }}
+                  className="absolute left-[40%] top-[var(--at)] w-[58%] -translate-y-1/2 opacity-[calc(0.35+var(--lit)*0.65)] md:left-[var(--at)] md:top-0 md:w-[11.5rem] md:-translate-x-1/2 md:translate-y-0 md:text-center"
+                >
+                  <p className="font-display text-[1.05rem] font-medium tracking-[-0.018em] text-on-surface md:text-[1.2rem]">{pt.name}</p>
+                  <div className="mt-1 grid text-[0.94rem] leading-6 text-on-surface-variant">
+                    <span className="col-start-1 row-start-1 opacity-[calc(var(--lit)*(1-var(--swap)))]">{pt.before}</span>
+                    <span className="col-start-1 row-start-1 opacity-[calc(var(--lit)*var(--swap))]" aria-hidden={pt.before === pt.after}>
+                      {pt.after}
+                    </span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <p className="mt-4 text-[0.88rem] text-on-surface-variant">Example data.</p>
+        </div>
+      </div>
+    </section>
+  );
+}
