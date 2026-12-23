@@ -4,7 +4,7 @@ const Y = 215, X0 = -120, X1 = 1010;
 const LINES = [
   { y: Y - 26, r: 8, name: "steam", from: 330, to: X1, up: [430, 900], down: [620] },
   { y: Y, r: 6.5, name: "warm", from: X0, to: 700, up: [-60], down: [560] },
-  { y: Y + 24, r: 6.5, name: "cold", from: X0, to: 620, up: [], down: [20, 480] },
+  { y: Y + 24, r: 6.5, name: "cold", from: X0, to: X1, up: [], down: [20, 480, 960] },
 ];
 const Z = 34;
 const run = (only) => (K) => {

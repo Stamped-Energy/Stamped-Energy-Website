@@ -4,6 +4,7 @@
  * scale, so machines can stand on the same floor. Sizes below are in sprite pixels at that scale.
  */
 import { clamp, lerp } from "@/lib/motion/scroll-curve";
+import { drawSolid } from "@/lib/plant/scene";
 
 export type MachineId =
   | "billet-in"
@@ -18,7 +19,6 @@ export type MachineId =
   | "cooling-tower"
   | "heat-exchanger"
   | "pump-skid"
-  | "control-cabinet"
   | "injection-moulding"
   | "conveyor"
   | "air-compressor"
@@ -40,7 +40,6 @@ const SPRITES: Record<MachineId, { w: number; h: number; ox: number; oy: number;
   "cooling-tower": { w: 505, h: 601, ox: 238, oy: 469, sx: -41, sy: -460 },
   "heat-exchanger": { w: 858, h: 679, ox: 451, oy: 408, sx: 9, sy: -144 },
   "pump-skid": { w: 778, h: 521, ox: 340, oy: 286, sx: -12, sy: -208 },
-  "control-cabinet": { w: 458, h: 320, ox: 345, oy: 265, sx: -43, sy: -170 },
   "injection-moulding": { w: 1078, h: 824, ox: 540, oy: 575, sx: 55, sy: -281 },
   conveyor: { w: 629, h: 450, ox: 314, oy: 294, sx: 111, sy: -109 },
   "air-compressor": { w: 853, h: 668, ox: 250, oy: 284, sx: 416, sy: 21 },
@@ -78,24 +77,22 @@ export const FORGE: Plant = {
   ],
 };
 
-/** A heat and utilities plant: boiler and kiln behind, water and heat recovery in front. */
+/**
+ * A heat and utilities plant. The boiler and the kiln stand behind the pipe rack; the pump, the heat
+ * exchanger and the cooling tower stand in front of it as one water circuit.
+ */
 export const PROCESS: Plant = {
   folder: "platform",
-  floor: [-330, -240, 1420, 640],
+  floor: [-330, -240, 1330, 640],
   machines: [
     { id: "steam-boiler", x: -40, y: -20 },
     { id: "rotary-kiln", x: 420, y: -40, size: 1.12 },
-    { id: "cooling-tower", x: 1180, y: 60, size: 1.35 },
     { id: "pump-skid", x: 60, y: 430 },
     { id: "heat-exchanger", x: 580, y: 420 },
-    { id: "control-cabinet", x: 1080, y: 460, size: 1.5 },
+    { id: "cooling-tower", x: 1070, y: 440, size: 1.35 },
   ],
-  route: [
-    [-40, 180],
-    [1180, 180],
-    [1180, 470],
-    [-60, 470],
-  ],
+  // Heat and water move in the pipes, so there is no lane on this floor.
+  route: [],
 };
 
 /** A parts shop: moulding and turning behind, transfer and compressed air in front. */
@@ -237,6 +234,8 @@ export type PlantDraw = {
   /** Material on the route: position of the first piece and how visible it is. */
   flow?: number;
   parts?: number;
+  /** Something that stands in the aisle at depth `y`: drawn after the machines behind it and before those in front. */
+  aisle?: { y: number; draw: () => void };
 };
 
 const LOOK = {
@@ -310,19 +309,20 @@ function drawFloor(ctx: CanvasRenderingContext2D, plant: Plant, v: AnatomyView, 
 function drawParts(ctx: CanvasRenderingContext2D, plant: Plant, v: AnatomyView, o: PlantDraw, z: number) {
   const seen = o.parts ?? 0;
   if (seen <= 0) return;
-  const count = 22;
+  const count = 16;
+  const pieces: { x: number; y: number; heat: number; alpha: number; across: boolean }[] = [];
   for (let i = 0; i < count; i += 1) {
     const t = (((o.flow ?? 0) + i / count) % 1 + 1) % 1;
     const [x, y] = along(plant.route, t);
-    const p = project([x, y, z + 16], v);
     // Hot from the heater to the quench, grey before and after.
     const heat = plant.folder === "home" ? clamp((t - 0.2) / 0.04) * (1 - clamp((t - 0.72) / 0.05)) : 0;
-    const r = 15 * v.scale * 1.7;
-    ctx.globalAlpha = (o.alpha ?? 1) * seen * Math.min(1, t * 24, (1 - t) * 24);
-    ctx.fillStyle = heat > 0.5 ? "#F75440" : LOOK[o.finish].cold;
-    ctx.beginPath();
-    ctx.ellipse(p.x, p.y, r, r * 0.72, 0, 0, Math.PI * 2);
-    ctx.fill();
+    const [nx, ny] = along(plant.route, Math.min(1, t + 0.002));
+    pieces.push({ x, y, heat, alpha: Math.min(1, t * 24, (1 - t) * 24), across: Math.abs(ny - y) > Math.abs(nx - x) });
+  }
+  pieces.sort((a, b) => a.x + a.y - b.x - b.y);
+  for (const q of pieces) {
+    const [w, d] = q.across ? [20, 44] : [44, 20];
+    drawSolid(ctx, v, { x: q.x - w / 2, y: q.y - d / 2, z: z + 1, w, d, h: 18 }, { tone: o.finish === "dark" ? "dark" : "steel", heat: q.heat, alpha: (o.alpha ?? 1) * seen * q.alpha, detail: false });
   }
 }
 
@@ -339,10 +339,18 @@ export function drawAnatomyPlant(ctx: CanvasRenderingContext2D, plant: Plant, v:
     drawFloor(ctx, plant, v, o, z);
     drawParts(ctx, plant, v, o, z);
   }
+  const depth = o.aisle?.y ?? Infinity;
+  const row = (m: Placed) => (m.y > depth ? 1 : 0);
+  let aisleDone = !o.aisle;
   plant.machines
     .map((m, i) => ({ m, i }))
-    .sort((a, b) => a.m.x + a.m.y - b.m.x - b.m.y)
+    .sort((a, b) => row(a.m) - row(b.m) || a.m.x + a.m.y - b.m.x - b.m.y)
     .forEach(({ m, i }) => {
+      if (!aisleDone && row(m)) {
+        aisleDone = true;
+        ctx.globalAlpha = 1;
+        o.aisle?.draw();
+      }
       const s = SPRITES[m.id];
       const base = sprite(plant.folder, m.id, o.finish);
       if (!base) return;

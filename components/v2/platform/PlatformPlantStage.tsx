@@ -8,7 +8,9 @@ import { RevealHeading } from "@/components/v2/shared/RevealHeading";
 import { clamp, lerp, sampleWindow, smootherstep } from "@/lib/motion/scroll-curve";
 import { useTrack } from "@/lib/motion/useTrack";
 import { usePlantSprites } from "@/components/v2/plant/usePlantSprites";
-import { centreOf, drawAnatomyPlant, fitScale, PROCESS, sensorOf, type AnatomyView, type Finish, type MachineId } from "@/lib/plant/anatomy";
+import { useScenePictures } from "@/components/v2/plant/useScenePictures";
+import { centreOf, drawAnatomyPlant, fitScale, PROCESS, project, sensorOf, type AnatomyView, type Finish, type MachineId } from "@/lib/plant/anatomy";
+import { drawLayer } from "@/lib/plant/scene";
 import { drawTag } from "@/lib/plant/tag";
 
 type Stop = {
@@ -25,6 +27,9 @@ type Stop = {
 
 const FINISHES: readonly Finish[] = ["ink", "hot"];
 const MIDDLE = centreOf(PROCESS);
+
+/** The pipe rack in the aisle between the two rows, in floor units. */
+const RACK = { y: 215, z: 36, from: -120, to: 1010 } as const;
 
 /** The camera walks a heat and utilities plant, one agent at a time. */
 const STOPS: readonly Stop[] = [
@@ -90,6 +95,8 @@ export function PlatformPlantStage() {
   const stopRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   usePlantSprites(trackRef, PROCESS, FINISHES);
+  useScenePictures(trackRef, "pipework");
+  useScenePictures(trackRef, "pipework", "hot");
 
   const progress = useTrack(
     trackRef,
@@ -133,15 +140,35 @@ export function PlatformPlantStage() {
     const view: AnatomyView = {
       scale: base * mix(reach(from.zoom), reach(to.zoom)) * (1 - lift),
       cx: wide ? lerp(w * 0.6, w * 0.68, away) : w * 0.5,
-      cy: wide ? lerp(h * 0.75, h * 0.55, away) : lerp(h * 0.62, h * 0.4, away),
+      cy: wide ? lerp(h * 0.7, h * 0.55, away) : lerp(h * 0.62, h * 0.4, away),
       focus: [mix(from.focus[0], to.focus[0]) + Math.sin(seconds * 0.22) * 6, mix(from.focus[1], to.focus[1]), mix(from.focus[2], to.focus[2])],
     };
     const lit = (id: MachineId) => (from.hot.includes(id) ? 1 - k : 0) + (to.hot.includes(id) ? k : 0);
     drawAnatomyPlant(ctx, PROCESS, view, {
       finish: "ink",
       floor: smootherstep(drawn / 0.9),
-      flow: seconds * 0.014,
-      parts: smootherstep(drawn - 1.8),
+      aisle: {
+        y: RACK.y,
+        draw: () => {
+          const up = smootherstep((drawn - 1.1) / 1.2);
+          drawLayer(ctx, "pipework", "rack", view, { alpha: up });
+          // Heat on its way along the rack: three stretches of pipe glow, one after another.
+          for (let n = 0; n < 3; n += 1) {
+            const t = (seconds * 0.045 + n / 3) % 1;
+            const x = lerp(RACK.from - 160, RACK.to, t);
+            ctx.save();
+            ctx.beginPath();
+            [[x, -48], [x + 160, -48], [x + 160, 46], [x, 46]].forEach(([px, dy], i) => {
+              const q = project([clamp(px, RACK.from - 20, RACK.to + 20), RACK.y + dy, RACK.z], view);
+              if (i) ctx.lineTo(q.x, q.y);
+              else ctx.moveTo(q.x, q.y);
+            });
+            ctx.clip();
+            drawLayer(ctx, "pipework", "rack", view, { finish: "hot", alpha: smootherstep((drawn - 2.4) / 0.8) * lerp(0.9, 0.5, away) });
+            ctx.restore();
+          }
+        },
+      },
       build: (_, i) => smootherstep((drawn - 0.25 - i * 0.16) / 1.2),
       hot: (id) => lit(id) * 0.8,
       strength: (id) => (lit(id) > 0 ? 1 : lerp(1, 0.42, away)),
@@ -163,7 +190,7 @@ export function PlatformPlantStage() {
   return (
     <section ref={trackRef} data-nav-theme="light" className="relative min-h-[480svh] bg-white md:min-h-[540svh]">
       <div className="sticky top-0 h-[100svh] min-h-[640px] overflow-hidden">
-        <canvas ref={canvasRef} className="absolute inset-0 h-full w-full font-display" role="img" aria-label="A detailed model of a boiler, a rotary kiln, a cooling tower, a pump, a heat exchanger and a control cabinet on one floor" />
+        <canvas ref={canvasRef} className="absolute inset-0 h-full w-full font-display" role="img" aria-label="A detailed model of a boiler, a rotary kiln, a pump, a heat exchanger and a cooling tower, joined by a pipe rack" />
         <div className="relative mx-auto h-full max-w-[1400px] px-5 sm:px-6 lg:px-10">
           <div
             ref={shadeRef}

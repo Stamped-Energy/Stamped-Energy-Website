@@ -23,10 +23,25 @@ export const aboutContent = {
   story: {
     eyebrow: "Our story",
     title: "How Stamped started",
-    paragraphs: [
-      "We started with energy. The more time we spent on plant floors in India, the clearer it became that energy was only a symptom.",
-      "A furnace holds heat because the press has stopped. The press has stopped because the plan has changed. Most of that is already written down somewhere in the plant, and nobody has the time to join it up.",
-      "So we build the thing that joins it up, and lets a plant try a decision before it has to live with it.",
+    chapters: [
+      {
+        line: "We started with energy.",
+        body: "The more time we spent on plant floors in India, the clearer it became that energy was only a symptom.",
+        imageSrc: "/images/stock/substation-wide.jpg",
+        imageAlt: "Overhead lines and steelwork at an electrical substation",
+      },
+      {
+        line: "The answer was one step back.",
+        body: "A furnace holds heat because the press has stopped. The press has stopped because the plan has changed. Most of that is already written down in the plant, and nobody has the time to join it up.",
+        imageSrc: "/brand/v2/story-hot-bar.jpg",
+        imageAlt: "A glowing steel bar on a roller table, with an operator watching from the side",
+      },
+      {
+        line: "So we build what joins it up.",
+        body: "A plant can now try a decision before it has to live with it.",
+        imageSrc: "/brand/v2/story-line.jpg",
+        imageAlt: "Metal plates moving along an automated line",
+      },
     ],
     whatWeDo: {
       title: "What we do",

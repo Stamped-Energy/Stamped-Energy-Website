@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-import { ScrollWords } from "@/components/about/ScrollWords";
+import { StoryScene } from "@/components/about/StoryScene";
 import { V2ClosingBand } from "@/components/v2/home/V2ClosingBand";
 import { EditorialPageHero } from "@/components/v2/pages/EditorialPageHero";
 import { RevealHeading } from "@/components/v2/shared/RevealHeading";
@@ -16,14 +16,7 @@ export function AboutPageView() {
     <>
       <EditorialPageHero title={hero.title} description={hero.description} imageSrc={hero.heroImageSrc} imageAlt={hero.heroImageAlt} />
 
-      <section data-nav-theme="light" className="bg-white py-28 md:py-44">
-        <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
-          <ScrollWords
-            paragraphs={story.paragraphs}
-            className="max-w-[27ch] font-display text-[clamp(1.75rem,4.1vw,3.7rem)] font-medium leading-[1.12] tracking-[-0.034em] text-on-surface"
-          />
-        </div>
-      </section>
+      <StoryScene title={story.title} chapters={story.chapters} />
 
       <section id="founders" data-nav-theme="light" className="scroll-mt-20 bg-[#F6F6F7] py-24 md:py-36">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
