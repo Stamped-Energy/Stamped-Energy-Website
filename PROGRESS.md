@@ -2,7 +2,7 @@
 
 ## Current Phase
 
-**Handmade pictures (ADR-058)** on branch `feat/editorial-polish-pass`: results, records, limits and agent drawings redone as real plant documents with handwriting; guidance and approved frames added to the design kit.
+**Straight lines and counted marks (ADR-059)** on branch `feat/editorial-polish-pass`: results and limits restored; furnace, investment, records and agents redrawn after the owner's review, with their own phone and tablet layouts. Replaces ADR-058.
 
 **Review pass and design kit (ADR-057)** on branch `feat/editorial-polish-pass`: every page reviewed for design, shop-floor accuracy and code; a separate preview copy for outside opinions; reusable design material in `design-library/kit/`.
 **Refinement pass (ADR-056)** on branch `feat/editorial-polish-pass`: the opening builds a detailed forge line from its parts, the decisions section uses four real plant documents, quality and drift graphics are redrawn, planning has a target figure, and the quality bar is written down in `docs/design/QUALITY_BAR.md`.

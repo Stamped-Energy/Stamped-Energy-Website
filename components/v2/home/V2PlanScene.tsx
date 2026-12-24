@@ -36,7 +36,7 @@ const DECISIONS = [
       { name: "Faster, slightly hotter", says: "Sound, and quicker" },
     ],
     draw: drawSettings,
-    label: "A contour map of good parts over furnace heat and pace. The setting moves to the summit, inside the limits the team set.",
+    label: "A grid of furnace runs at different heat and pace, filled where the parts are sound. The setting moves up, then across to the first sound one, inside the limits the team set.",
   },
   {
     id: "material",
@@ -60,7 +60,7 @@ const DECISIONS = [
       { name: "And a longer furnace", says: "Nothing waits long" },
     ],
     draw: drawEquipment,
-    label: "A plant layout from above. A second press moves the queue to the furnace, and a longer furnace clears it.",
+    label: "Forty-eight trays stacked at five stages. A second press moves the stack to the furnace, and a longer furnace lets it through to dispatch.",
   },
 ] as const;
 

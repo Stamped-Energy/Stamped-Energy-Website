@@ -12,14 +12,14 @@ import { centreOf, drawAnatomyPlant, fitScale, FORGE, project, type AnatomyView,
 import { drawAssembly, preloadAssembly } from "@/lib/plant/assembly";
 
 const FINISHES: readonly Finish[] = ["ink", "hot"];
-/** Reduced motion: loose sheets, one clock, the finished plant. */
+/** Reduced motion: separate strips, one clock, the finished plant. */
 const STILLS = [0, 0.36, 1] as const;
 /** When the first machine starts, the gap to the next, and how long each one takes. */
 const BUILD = { from: 0.55, gap: 0.041, long: 0.125 } as const;
 
 const step = (p: number, from: number, to: number) => smootherstep((p - from) / (to - from));
 
-/** Loose records straighten onto one clock and lie down. Their marks clear, and the plant is put together on that ground. */
+/** Six records, each on its own scale, slide onto one clock and lie down. Their marks clear, and the plant is put together on that ground. */
 export function V2RecordsToModel() {
   const trackRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -52,7 +52,6 @@ export function V2RecordsToModel() {
     const p = progress.current;
     const wide = w >= 900;
     const font = getComputedStyle(canvasRef.current!).fontFamily;
-    const hand = getComputedStyle(document.documentElement).getPropertyValue("--font-kalam") || "cursive";
     const gutter = wide ? Math.max(40, (w - 1400) / 2 + 40) : 20;
     const box: Rect = { x: gutter, y: h * (wide ? 0.36 : 0.31), w: w - gutter * 2, h: h * (wide ? 0.49 : 0.53) };
 
@@ -90,13 +89,10 @@ export function V2RecordsToModel() {
       drawClock(ctx, box, SHEETS.length, { font, wide, show: step(p, 0.17, 0.27), labels, lit });
       const row = box.h / SHEETS.length;
       SHEETS.forEach((sheet, i) => {
-        // One sheet after another, so the eye can follow each into its place.
+        // One strip after another, so the eye can follow each onto the clock.
         const k = step(p, 0.03 + i * 0.02, 0.17 + i * 0.02);
-        const s = wide ? sheet.wide : sheet.small;
-        const arrive = 1 - smootherstep(enter.current * 1.5 - i * 0.1);
-        const sway = Math.sin(seconds * 0.55 + i * 1.7) * (1 - k);
-        const loose: Rect = { x: s.x * w, y: s.y * h + arrive * h * (0.25 + i * 0.05) + sway * 4, w: s.w * w, h: s.h * h, r: (s.r ?? 0) * (1 + arrive * 1.4) + sway * 0.4 };
-        drawSheet(ctx, sheet, loose, { x: box.x, y: box.y + i * row, w: box.w, h: row }, { k, font, wide, labels, lit, hand });
+        const slide = (1 - smootherstep(enter.current * 1.5 - i * 0.1)) * w * (i % 2 ? 0.5 : -0.5);
+        drawSheet(ctx, sheet, { x: box.x, y: box.y + i * row, w: box.w, h: row }, { k, slide, font, wide, labels, lit });
       });
       ctx.restore();
     }
@@ -123,7 +119,7 @@ export function V2RecordsToModel() {
           ref={canvasRef}
           className="absolute inset-0 h-full w-full font-display"
           role="img"
-          aria-label="Six loose plant records straighten onto one clock. The rows lie down and clear into a factory floor, and a forge line of seven machines is put together on it, part by part."
+          aria-label="Six plant records, each on its own scale, slide onto one clock. The rows lie down and clear into a factory floor, and a forge line of seven machines is put together on it, part by part."
         />
         <div className="relative mx-auto flex h-full max-w-[1400px] flex-col justify-between px-5 pb-8 pt-24 sm:px-6 md:pb-12 md:pt-28 lg:px-10">
           <div ref={part(0)}>

@@ -4,7 +4,7 @@ import { brush, chance, HOT, INK, ink, MUTED, step, type Draw } from "./brush";
 
 /**
  * An order: the week as a string-line chart. Every line is one order. It runs level while a stage works on it
- * and slopes down while it waits or moves, so a crowded week and a clear path are both visible at a glance.
+ * and drops straight to the next one, so a crowded week and a clear path are both visible at a glance.
  */
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Mon", "Tue"] as const;
 const STAGES = ["Heat", "Press", "Harden", "Temper", "Check", "Dispatch"] as const;
@@ -19,9 +19,9 @@ const pathFor = (start: number, i: number, slack = 1): Path => {
   let t = start;
   STAGES.forEach((_, s) => {
     out.push({ t, s });
-    t += WORK[s] * (0.86 + chance(i, s) * 0.3);
+    t += WORK[s] * (0.95 + chance(i, s) * 0.1);
     out.push({ t, s });
-    t += (MOVE[s] ?? 0) * slack * (0.6 + chance(i, s + 9) * 0.9);
+    t += (MOVE[s] ?? 0) * slack * (0.9 + chance(i, s + 9) * 0.2);
   });
   return out;
 };
@@ -62,25 +62,26 @@ export const drawOrder: Draw = (ctx, w, h, f, font) => {
   ctx.restore();
   STAGES.forEach((_, s) => rule(left, Y(s), w, Y(s), ink(0.1)));
 
+  // Level while an order is worked on or waits, then straight down to the next stage.
   const trace = (path: Path, until = 1, shift = 0) => {
     const last = clamp(until) * (path.length - 1);
     ctx.beginPath();
-    path.forEach((q, n) => {
-      if (n > Math.ceil(last)) return;
-      const back = n > last ? path[n - 1] : q;
-      const k = n > last ? last - (n - 1) : 1;
-      const [x, y] = [X(lerp(back.t, q.t, k) + shift), Y(lerp(back.s, q.s, k))];
-      if (n) ctx.lineTo(x, y);
-      else ctx.moveTo(x, y);
-    });
+    ctx.moveTo(X(path[0].t + shift), Y(path[0].s));
+    for (let n = 1; n < path.length && n - 1 < last; n += 1) {
+      const [p, q] = [path[n - 1], path[n]];
+      const k = clamp(last - (n - 1));
+      const drops = q.s !== p.s;
+      ctx.lineTo(X(lerp(p.t, q.t, drops ? clamp(k * 2) : k) + shift), Y(p.s));
+      if (drops && k > 0.5) ctx.lineTo(X(q.t + shift), Y(lerp(p.s, q.s, k * 2 - 1)));
+    }
   };
 
   ctx.save();
   ctx.beginPath();
   ctx.rect(left, 0, w - left, h);
   ctx.clip();
-  ctx.lineJoin = "round";
-  ctx.lineCap = "round";
+  ctx.lineJoin = "miter";
+  ctx.lineCap = "butt";
   /** Only the level runs, where a stage is at work on the order. */
   const runs = (path: Path, until: number, shift = 0) => {
     const last = clamp(until) * (path.length - 1);
@@ -126,14 +127,12 @@ export const drawOrder: Draw = (ctx, w, h, f, font) => {
     const [a, b, c, d] = windows[n];
     const grow = step(f, a, b);
     if (grow <= 0) return;
-    const best = n === 2;
     const show = 1 - step(f, c, d);
-    // An earlier attempt stays as a faint trace. The new line has a white edge, so it reads over the week.
-    const heavy = best ? 1 : lerp(0.55, 0.9, show);
-    const colour = best ? HOT : `rgb(${[247, 84, 64].map((v) => Math.round(lerp(255, v, lerp(0.34, 1, show)))).join(",")})`;
-    const passes = [[false, "#FFFFFF", wide ? 7 : 5.5], [true, "#FFFFFF", wide ? 13 : 9.5], [false, colour, (wide ? 2.6 : 2) * heavy], [true, colour, (wide ? 8 : 5.5) * heavy]] as const;
+    if (show <= 0) return;
+    ctx.globalAlpha = show;
+    // An earlier attempt clears before the next. The new line has a white edge, so it reads over the week.
+    const passes = [[false, "#FFFFFF", wide ? 7 : 5.5], [true, "#FFFFFF", wide ? 13 : 9.5], [false, HOT, wide ? 2.6 : 2], [true, HOT, wide ? 8 : 5.5]] as const;
     for (const [level, tint, width] of passes) {
-      if (tint === "#FFFFFF" && show < 0.5 && !best) continue;
       if (level) runs(path, grow);
       else trace(path, grow);
       ctx.strokeStyle = tint;
@@ -149,6 +148,7 @@ export const drawOrder: Draw = (ctx, w, h, f, font) => {
       rule(x0, y, x1, y, HOT, 1.5);
       rule(x1, y - 5, x1, y + 5, HOT, 1.5);
     }
+    ctx.globalAlpha = 1;
   });
   ctx.restore();
 

@@ -17,14 +17,13 @@ export const chance = (i: number, salt = 0) => {
   return v - Math.floor(v);
 };
 
-/** A wandering line with no visible repeat, -1 to 1: what a pen recorder leaves, where a sine wave looks drawn by a machine. */
+/** An uneven reading with no visible repeat, -1 to 1, joined by straight lines the way a logger draws it. */
 export const wander = (x: number, salt = 0) => {
   const at = (v: number, s: number) => {
     const i = Math.floor(v);
-    const t = v - i;
-    return (chance(i, s) + (chance(i + 1, s) - chance(i, s)) * t * t * (3 - 2 * t)) * 2 - 1;
+    return (chance(i, s) + (chance(i + 1, s) - chance(i, s)) * (v - i)) * 2 - 1;
   };
-  return at(x, salt) * 0.55 + at(x * 2.7, salt + 1) * 0.3 + at(x * 7.3, salt + 2) * 0.15;
+  return at(x, salt) * 0.7 + at(x * 3, salt + 1) * 0.3;
 };
 
 export const brush = (ctx: CanvasRenderingContext2D, font: string) => ({

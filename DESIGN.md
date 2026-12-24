@@ -74,7 +74,7 @@ spacing:
 | Layer | File | What it owns |
 |-------|------|----------------|
 | Site chrome colors | `styles/theme.css` | All `--brand-*`, semantics, motion easing vars |
-| Font loading | `app/layout.tsx` | Hanken Grotesk, DM Sans, Azeret Mono, Kalam (handwriting on records only) via `next/font/google` |
+| Font loading | `app/layout.tsx` | Hanken Grotesk, DM Sans, Azeret Mono via `next/font/google` |
 | CSS font aliases | `app/globals.css` | `--font-display`, `--font-sans`, `--font-mono` |
 | Token doc (human + agents) | `docs/design/brand-tokens.md` | Locked palette, type roles, motion tokens |
 | Motion scene colors (legacy slots) | `components/motion-slots/*.css` | v1 chapter fills until page rebuilds — §8 |
@@ -92,7 +92,7 @@ spacing:
 **Visual vocabulary:** each section draws a real plant object or document. The full table is in the quality bar.
 
 1. A full-screen plant film in the hero, with a navigation bar that shrinks to the mark.
-2. Paper records, schedules, contour maps, steel samples and layout drawings in ink on white, with orange for the point being made.
+2. Counted marks, straight schedules, grids of runs and steel samples in ink on white, with orange for the point being made.
 3. Detailed isometric machines for scenes about a whole plant. At most two such scenes on a page.
 4. Real plant photographs, wide and sharp.
 5. One or two obsidian chapters on a page for contrast.

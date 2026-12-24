@@ -17,7 +17,7 @@ const READS = [
   { title: "Heater readings, one shift", says: "Back inside the agreed band" },
   { title: "Forty-eight parts from lot 3307", says: "Five held back before hardening" },
   { title: "Four machines, one night of work", says: "Shafts moved to Press 1" },
-  { title: "Press bearing, vibration", says: "Outer race is wearing. Change it on Sunday" },
+  { title: "Press bearing, vibration each day", says: "Wearing out. Change it on Sunday" },
 ] as const;
 
 /** Reduced motion: one finished picture per agent. */
@@ -58,9 +58,9 @@ export function V2AgentsScene() {
     });
   }, { restSteps: STILLS });
 
-  usePlantCanvas(canvasRef, (ctx, w, h, seconds) => {
+  usePlantCanvas(canvasRef, (ctx, w, h) => {
     const { stage, local } = readStage(progress.current);
-    drawAgentMarks(ctx, w, h, stage, local, seconds, getComputedStyle(canvasRef.current!).fontFamily);
+    drawAgentMarks(ctx, w, h, stage, local, getComputedStyle(canvasRef.current!).fontFamily);
   });
 
   return (
@@ -71,12 +71,12 @@ export function V2AgentsScene() {
       className="relative min-h-[360svh] scroll-mt-20 bg-[#F6F6F7] md:min-h-[400svh]"
     >
       <div className="sticky top-0 h-[100svh] min-h-[640px] overflow-hidden pb-8 pt-20 md:pb-12 md:pt-28">
-        <div className="mx-auto grid h-full max-w-[1400px] grid-rows-[auto_minmax(0,1fr)] gap-6 px-5 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:grid-rows-1 lg:gap-16 lg:px-10">
+        <div className="mx-auto grid h-full max-w-[1400px] grid-rows-[auto_minmax(0,1fr)] gap-7 md:gap-10 px-5 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:grid-rows-1 lg:gap-16 lg:px-10">
           <div className="flex flex-col lg:justify-between">
             <RevealHeading className="max-w-[20ch] text-balance font-display text-[1.35rem] font-medium leading-[1.2] tracking-[-0.022em] text-on-surface md:text-[1.7rem]">
               Four agents work on that model, every shift.
             </RevealHeading>
-            <div className="mt-5 lg:mt-0">
+            <div className="mt-3 md:mt-5 lg:mt-0">
               <ul>
                 {AREAS.map((area, i) => (
                   <li
@@ -88,14 +88,14 @@ export function V2AgentsScene() {
                   >
                     <Link
                       href={area.href}
-                      className="block w-fit font-display text-[clamp(2.3rem,6.4vw,6rem)] font-medium leading-[1.02] tracking-[-0.045em] text-on-surface opacity-[calc(0.46+var(--on)*0.54)] hover:text-primary focus-visible:opacity-100"
+                      className="block w-fit font-display text-[clamp(1.72rem,7.4vw,3.5rem)] lg:text-[clamp(2.3rem,6.4vw,6rem)] font-medium leading-[1.02] tracking-[-0.045em] text-on-surface opacity-[calc(0.46+var(--on)*0.54)] hover:text-primary focus-visible:opacity-100"
                     >
                       {area.title}
                     </Link>
                   </li>
                 ))}
               </ul>
-              <div className="relative mt-5 h-[5.4rem] md:mt-8 md:h-[4.2rem]">
+              <div className="relative mt-3 h-[4.6rem] md:mt-5 md:h-[3.6rem] lg:mt-8 lg:h-[4.2rem]">
                 {AREAS.map((area, i) => (
                   <p
                     key={area.id}
@@ -103,7 +103,7 @@ export function V2AgentsScene() {
                       copyRefs.current[i] = el;
                     }}
                     style={{ opacity: i === 0 ? 1 : 0 }}
-                    className="absolute inset-x-0 top-0 max-w-[44ch] text-[1.02rem] leading-7 text-on-surface-variant md:text-[1.12rem]"
+                    className="absolute inset-x-0 top-0 max-w-[44ch] text-[1rem] leading-6 text-on-surface-variant md:text-[1.12rem] md:leading-7"
                   >
                     {area.copy}
                   </p>
@@ -111,9 +111,9 @@ export function V2AgentsScene() {
               </div>
             </div>
           </div>
-          <div className="relative flex min-h-0 flex-col rounded-[4px] border border-on-surface/15 bg-white p-5 md:p-8 lg:my-auto lg:h-[min(100%,40rem)]">
+          <div className="relative flex min-h-0 flex-col border-t border-on-surface pt-4 md:pt-5">
             <div className="relative min-h-0 flex-1">
-              <canvas ref={canvasRef} className="font-display absolute inset-x-0 bottom-9 top-9 h-[calc(100%-4.5rem)] w-full md:bottom-14 md:top-12 md:h-[calc(100%-6.5rem)]" role="img" aria-label="Forty-eight marks that rearrange into what each agent watches" />
+              <canvas ref={canvasRef} className="font-display absolute inset-x-0 bottom-10 top-10 h-[calc(100%-5rem)] w-full md:bottom-16 md:top-14 md:h-[calc(100%-7.5rem)]" role="img" aria-label="Forty-eight marks that rearrange into what each agent watches" />
               {READS.map((r, i) => (
                 <div
                   key={r.title}

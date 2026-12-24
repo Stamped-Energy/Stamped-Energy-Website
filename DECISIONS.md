@@ -953,6 +953,8 @@ Architecture and workflow decisions for this project.
 
 ## ADR-058: Pictures that look made by people (24 Dec 2026)
 
+**Status:** Replaced by ADR-059 on the same day, after the owner reviewed it.
+
 **Context:** The owner felt that some pictures and movements looked AI generated. The signs were grids of identical marks, sine waves used as readings, squiggles used as writing, soft floating cards, pill labels and bundles of flowing curves.
 
 **Decision:**
@@ -964,3 +966,17 @@ Architecture and workflow decisions for this project.
 - **Surfaces:** labels, cards and slips have square corners and thin edges. Large soft shadows are gone from these scenes.
 
 The signs and their remedies are in `docs/design/QUALITY_BAR.md` under "Made by hand, not generated".
+
+## ADR-059: Straight lines and counted marks (24 Dec 2026)
+
+**Context:** The owner reviewed ADR-058 on the site. The original results and limits scenes did not look AI generated and the new versions did. They also named the furnace contour map, the investment floor plan, the loose records and the four agents, which looked poor on phones and tablets.
+
+**Decision:**
+- The results (a hundred marks) and the limits scene (traces and one signature) are restored exactly.
+- **Furnace:** a grid of runs, filled where parts are sound. The trial moves straight up and straight across.
+- **Investment:** forty-eight trays stacked at five stages. The stack moves from press to furnace to dispatch.
+- **Order:** right-angled lines, and an earlier attempt clears before the next.
+- **Records:** six level strips, each on its own scale, slide onto one clock. No paper, tilt or handwriting. The Kalam font is removed.
+- **Agents:** forty-eight straight marks laid out in the real size of the canvas, with no card, so phones and tablets get a full-width drawing.
+
+The owner's likes and dislikes are listed in `docs/design/QUALITY_BAR.md` under "Made by people, not generated".
