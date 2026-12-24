@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 
 import { RevealHeading } from "@/components/v2/shared/RevealHeading";
-import { PlayButton, SceneTabs } from "@/components/v2/shared/ScenePlayer";
+import { SceneTabs } from "@/components/v2/shared/ScenePlayer";
 import { useMotion } from "@/components/motion/MotionProvider";
 import { StampedMascot, type MascotMode } from "@/components/v2/mascot/StampedMascot";
 import { clamp } from "@/lib/motion/scroll-curve";
@@ -129,7 +129,7 @@ const SCENARIOS: AskScenario[] = [
 ];
 
 /** Seconds each question plays, and the picture it stays on when a visitor picks it. */
-const LENGTHS = SCENARIOS.map(() => 9);
+const LENGTHS = SCENARIOS.map(() => 7);
 const STILLS = SCENARIOS.map((_, i) => (i + 0.96) / SCENARIOS.length);
 /** The share of a question's time after which its answer is complete. */
 const SETTLED = 0.4;
@@ -241,10 +241,7 @@ export function AskAiShowcase({
                   );
                 })}
               </ol>
-              <div className="mt-4 hidden items-center justify-between lg:flex">
-                <span className="text-[0.95rem] text-on-surface-variant">Example data</span>
-                <PlayButton player={player} />
-              </div>
+              <p className="mt-5 hidden text-[0.95rem] text-on-surface-variant lg:block">Example data</p>
             </div>
 
             {/* Right column: the typed question, the mascot and the cited answer */}
@@ -439,7 +436,6 @@ export function AskAiShowcase({
                 })}
               </div>
             </div>
-            <PlayButton player={player} className="justify-self-end lg:hidden" />
           </div>
         </div>
       </div>

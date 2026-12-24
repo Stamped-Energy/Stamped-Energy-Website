@@ -4,7 +4,7 @@ import { useRef } from "react";
 
 import { usePlantCanvas } from "@/components/v2/plant/usePlantCanvas";
 import { RevealHeading } from "@/components/v2/shared/RevealHeading";
-import { PlayButton, SceneTabs } from "@/components/v2/shared/ScenePlayer";
+import { SceneTabs } from "@/components/v2/shared/ScenePlayer";
 import { clamp, lerp, smootherstep } from "@/lib/motion/scroll-curve";
 import { usePlayer } from "@/lib/motion/usePlayer";
 
@@ -23,7 +23,7 @@ const POINTS = [
 const AT = [0.08, 0.29, 0.5, 0.71, 0.92] as const;
 const NAMES = ["Left alone", "Caught at the heater"] as const;
 const MARKS = [0, 0.58] as const;
-const LENGTHS = [8.5, 7.5] as const;
+const LENGTHS = [5.4, 4.8] as const;
 /** Finished pictures: the uncaught stop, then the caught one. */
 const STILLS = [0.46, 1] as const;
 /** The agreed limits, as a share of the drawing's half height. */
@@ -54,7 +54,7 @@ export function DriftScene() {
       el.style.setProperty("--swap", (p < 0.56 ? 0 : 1).toString());
     });
   } });
-  const { progress, paused } = player;
+  const { progress } = player;
 
   usePlantCanvas(canvasRef, (ctx, w, h, seconds) => {
     const p = progress.current;
@@ -152,7 +152,7 @@ export function DriftScene() {
     ctx.font = `500 ${wide ? 14 : 11}px ${getComputedStyle(ctx.canvas).fontFamily}`;
     ctx.fillStyle = "#475569";
     if (wide) ctx.fillText("Inside the limits", 0, at(0, -LIMIT)[1] - 10);
-  }, paused);
+  });
 
   return (
     <section ref={trackRef} id="one-line" data-nav-theme="light" className="relative bg-white">
@@ -198,10 +198,7 @@ export function DriftScene() {
               ))}
             </ul>
           </div>
-          <div className="mt-3 flex items-center justify-between">
-            <p className="text-[0.88rem] text-on-surface-variant">Example data.</p>
-            <PlayButton player={player} />
-          </div>
+          <p className="mt-4 text-[0.88rem] text-on-surface-variant">Example data.</p>
         </div>
       </div>
     </section>

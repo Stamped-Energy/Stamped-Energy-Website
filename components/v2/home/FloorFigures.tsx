@@ -4,10 +4,9 @@ import Link from "next/link";
 import { useRef } from "react";
 
 import { usePlantCanvas } from "@/components/v2/plant/usePlantCanvas";
-import { PlayButton } from "@/components/v2/shared/ScenePlayer";
 import { v2HomeContent } from "@/lib/content";
 import { clamp, lerp, sampleWindow, smootherstep } from "@/lib/motion/scroll-curve";
-import { usePlayer } from "@/lib/motion/usePlayer";
+import { useChapters } from "@/lib/motion/useChapters";
 
 const { items, source } = v2HomeContent.figures;
 
@@ -85,8 +84,6 @@ const UNITS = [
   "Each mark is one per cent of today's energy cost.",
   "Each mark is one order in a hundred. The orange ones would have been late.",
 ] as const;
-/** Seconds each figure plays. */
-const LENGTHS = [5.5, 5.5, 5.5, 5.5, 6.5] as const;
 /** One finished picture per figure. */
 const STILLS = [0.135, 0.335, 0.535, 0.735, 1] as const;
 
@@ -99,8 +96,7 @@ export function FloorFigures() {
   const bigRefs = useRef<(HTMLDivElement | null)[]>([]);
   const listRefs = useRef<(HTMLLIElement | null)[]>([]);
 
-  const player = usePlayer(trackRef, {
-    seconds: LENGTHS,
+  const player = useChapters(trackRef, {
     stills: STILLS,
     apply: (p) => {
       const x = clamp(p, 0, 0.9999) * items.length;
@@ -115,7 +111,7 @@ export function FloorFigures() {
       });
     },
   });
-  const { progress, paused, active, pick } = player;
+  const { progress, active, pick } = player;
 
   usePlantCanvas(canvasRef, (ctx, w, h) => {
     const x = clamp(progress.current, 0, 0.9999) * LAYOUTS.length;
@@ -165,13 +161,13 @@ export function FloorFigures() {
       }
     }
     ctx.globalAlpha = 1;
-  }, paused);
+  });
 
   return (
-    <section ref={trackRef} id="results" data-nav-theme="light" className="relative bg-white">
-      <div className="h-[100svh] max-h-[1100px] min-h-[640px] overflow-hidden pb-6 pt-20 md:min-h-[640px] md:pb-10 md:pt-28">
+    <section ref={trackRef} id="results" data-nav-theme="light" className="relative min-h-[370svh] scroll-mt-0 bg-white md:min-h-[430svh]">
+      <div className="sticky top-0 h-[100dvh] min-h-[600px] overflow-hidden pb-6 pt-20 md:min-h-[640px] md:pb-10 md:pt-28">
         <div className="mx-auto flex h-full max-w-[1400px] flex-col px-5 sm:px-6 lg:px-10">
-          <div className="relative h-[12.6rem] shrink-0 opacity-[var(--veil,1)] md:h-[13.5rem]" aria-hidden>
+          <div className="relative h-[12.6rem] shrink-0 md:h-[13.5rem]" aria-hidden>
             {items.map((item, i) => (
               <div
                 key={item.label}
@@ -193,7 +189,7 @@ export function FloorFigures() {
               </div>
             ))}
           </div>
-          <div className="relative my-7 min-h-0 flex-1 opacity-[var(--veil,1)] md:my-9">
+          <div className="relative my-7 min-h-0 flex-1 md:my-9">
             <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" role="img" aria-label="A hundred marks rearrange for each figure, and the share that a plant saves or gains turns orange." />
           </div>
           <ul className="key-numbers grid shrink-0 grid-cols-5 gap-x-3 md:gap-x-6">
@@ -219,7 +215,6 @@ export function FloorFigures() {
             <Link href="/contact" className="ml-auto whitespace-nowrap border-b border-on-surface/30 pb-0.5 font-display text-[0.95rem] font-medium text-on-surface transition-colors hover:border-primary hover:text-primary md:text-[1.02rem]">
               Book a site survey
             </Link>
-            <PlayButton player={player} />
           </div>
         </div>
       </div>

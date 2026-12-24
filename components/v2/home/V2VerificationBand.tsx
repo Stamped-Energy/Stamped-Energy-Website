@@ -5,7 +5,6 @@ import { useId, useRef } from "react";
 import { SIGNATURE } from "@/components/v2/home/signature";
 import { usePlantCanvas } from "@/components/v2/plant/usePlantCanvas";
 import { RevealHeading } from "@/components/v2/shared/RevealHeading";
-import { PlayButton } from "@/components/v2/shared/ScenePlayer";
 import { v2HomeContent } from "@/lib/content";
 import { clamp, lerp, smootherstep } from "@/lib/motion/scroll-curve";
 import { usePlayer } from "@/lib/motion/usePlayer";
@@ -76,7 +75,7 @@ export function V2VerificationBand() {
   const endRef = useRef<HTMLDivElement>(null);
 
   // It plays once when it comes into view and stays on the signed slip.
-  const player = usePlayer(trackRef, { seconds: [8.5], stills: [1], loop: false, apply: (p) => {
+  const player = usePlayer(trackRef, { seconds: [4.2], stills: [1], loop: false, apply: (p) => {
     if (trackRef.current) {
       trackRef.current.style.setProperty("--in", smootherstep((p - 0.78) / 0.08).toFixed(3));
       trackRef.current.style.setProperty("--sign", clamp((p - 0.86) / 0.11).toFixed(3));
@@ -86,7 +85,7 @@ export function V2VerificationBand() {
     endRef.current.style.opacity = v.toFixed(3);
     endRef.current.style.transform = `translate3d(0, ${((1 - v) * 16).toFixed(1)}px, 0)`;
   } });
-  const { progress, paused } = player;
+  const { progress } = player;
 
   usePlantCanvas(canvasRef, (ctx, w, h) => {
     const wide = w >= 640;
@@ -196,7 +195,7 @@ export function V2VerificationBand() {
       ctx.arc(px, py - (wide ? 0 : 9), (wide ? 6 : 9) * arrived, 0, Math.PI * 2);
       ctx.fill();
     }
-  }, paused);
+  });
 
   return (
     <div ref={trackRef} id="verification" data-nav-theme="dark" className="relative bg-secondary text-white">
@@ -232,12 +231,9 @@ export function V2VerificationBand() {
             <Signature className="h-12 w-auto shrink-0" />
           </div>
           {/* The full sentence waits for a wider screen: the drawing needs the room. */}
-          <div className="mt-5 flex items-end justify-between gap-6 md:mt-7 md:items-center md:gap-10">
-          <div ref={endRef} style={{ opacity: 0 }} className="key-numbers flex flex-1 flex-col gap-1 md:flex-row md:items-baseline md:justify-between md:gap-10">
+          <div ref={endRef} style={{ opacity: 0 }} className="key-numbers mt-5 flex flex-col gap-1 md:mt-7 md:flex-row md:items-baseline md:justify-between md:gap-10">
             <p className="font-display text-[1.35rem] font-medium tracking-[-0.022em] md:text-[1.8rem]">Your team approves what is left.</p>
             <p className="max-w-[46ch] text-[0.98rem] leading-7 text-white/72"><span className="hidden md:inline">{verification.body} </span><span className="text-white/60">Example drawing.</span></p>
-          </div>
-          <PlayButton player={player} tone="dark" />
           </div>
         </div>
       </div>

@@ -23,6 +23,8 @@ type PlayerOptions = {
 const FADE = 0.24;
 /** How much of the screen, or of the scene, has to be in view before it plays. */
 const SEEN = 0.34;
+/** A scene that plays only once waits until more of it can be seen. */
+const SEEN_ONCE = 0.55;
 
 /** Turns time into progress through the marks without a visible change of pace between chapters. */
 function curve(times: readonly number[], marks: readonly number[]) {
@@ -47,18 +49,14 @@ function curve(times: readonly number[], marks: readonly number[]) {
  * Plays a scene on its own clock while it is on screen, so nobody has to scroll to see it move.
  * `progress` runs from 0 to 1 and can be read inside a canvas loop, like the one from `useTrack`.
  * The scene's element gets `--veil` (0 while it jumps) and `--f0`, `--f1`… (how far each chapter is).
- * A visitor can pick a chapter, which plays and then stays, or pause everything. Reduced motion shows
- * finished pictures and still lets them pick.
+ * A visitor can pick a chapter, which plays and then stays until the scene has left the screen.
+ * Reduced motion shows finished pictures and still lets them pick.
  */
 export function usePlayer(ref: RefObject<HTMLElement | null>, options: PlayerOptions) {
   const progress = useRef(0);
-  const paused = useRef(false);
   const latest = useRef(options);
   const pickRef = useRef<(i: number) => void>(() => undefined);
-  const toggleRef = useRef<() => void>(() => undefined);
   const [active, setActive] = useState(0);
-  const [playing, setPlaying] = useState(true);
-  const [ended, setEnded] = useState(false);
 
   useEffect(() => {
     latest.current = options;
@@ -109,11 +107,6 @@ export function usePlayer(ref: RefObject<HTMLElement | null>, options: PlayerOpt
       return;
     }
 
-    const run = (on: boolean) => {
-      running = on;
-      paused.current = false;
-      setPlaying(on);
-    };
     const paint = () => {
       const p = at(t);
       let i = 0;
@@ -151,48 +144,34 @@ export function usePlayer(ref: RefObject<HTMLElement | null>, options: PlayerOpt
       if (!running) return;
       t = Math.min(total, t + dt);
       paint();
-      if (stay >= 0 && progress.current >= stills[stay]) run(false);
+      if (stay >= 0 && progress.current >= stills[stay]) running = false;
       else if (t >= total) {
         if (loop) jump(0);
-        else {
-          run(false);
-          setEnded(true);
-        }
+        else running = false;
       }
     };
 
     pickRef.current = (i) => {
       stay = i;
-      setEnded(false);
-      run(true);
+      running = true;
       jump(times[i]);
       setActive(i);
       chapter = i;
       fills(0);
     };
-    toggleRef.current = () => {
-      if (running) {
-        run(false);
-        paused.current = true;
-        return;
-      }
-      stay = -1;
-      run(true);
-      if (t >= total) {
-        setEnded(false);
-        jump(0);
-      }
-    };
-
     const watch = new IntersectionObserver(
       (entries) => {
         const e = entries[entries.length - 1];
         const seen = e.intersectionRect.height / Math.min(e.rootBounds?.height ?? window.innerHeight, e.boundingClientRect.height);
         cancelAnimationFrame(frame);
         last = 0;
-        if (e.isIntersecting && seen >= SEEN) frame = requestAnimationFrame(tick);
+        if (!e.isIntersecting && loop && stay >= 0) {
+          stay = -1;
+          running = true;
+        }
+        if (e.isIntersecting && seen >= (loop ? SEEN : SEEN_ONCE)) frame = requestAnimationFrame(tick);
       },
-      { threshold: [0, 0.1, 0.2, 0.3, 0.35, 0.4, 0.5, 0.7, 1] },
+      { threshold: [0, 0.1, 0.2, 0.3, 0.35, 0.4, 0.5, 0.55, 0.6, 0.7, 1] },
     );
     paint();
     watch.observe(el);
@@ -203,8 +182,7 @@ export function usePlayer(ref: RefObject<HTMLElement | null>, options: PlayerOpt
   }, [ref]);
 
   const pick = useCallback((i: number) => pickRef.current(i), []);
-  const toggle = useCallback(() => toggleRef.current(), []);
-  return { progress, paused, active, playing, ended, pick, toggle };
+  return { progress, active, pick };
 }
 
 export type Player = ReturnType<typeof usePlayer>;

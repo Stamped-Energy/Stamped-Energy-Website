@@ -97,8 +97,8 @@ Do not imitate a hand-made look. An earlier pass added handwriting, paper and to
 
 - White ground, `#F6F6F7` plates, obsidian for one or two dark chapters. Orange fills carry white text only.
 - Headlines in Hanken Grotesk 500, tight, broken by hand into good lines. Body in DM Sans, about 45 characters wide.
-- **At most one scroll-led scene on a page**, and only where scrolling is the story: Home has the records becoming a model, Platform the walk past the machines, About its three chapters. Every other scene is one screen tall and plays by itself with `usePlayer`.
-- A scene that plays by itself lets the reader choose a part, keeps the part they chose, and has a pause button at the bottom right. Reduced motion shows finished pictures and keeps the choice.
+- **Scroll-led scenes are for what nobody should miss.** On Home that is the records, the world model, the four agents and the results. On Platform the walk past the machines, on About the three chapters. Every other scene is one screen tall and plays by itself with `usePlayer`, quickly: about five seconds a part, or four for a scene that plays once.
+- A reader can choose a part in either kind. A timed scene keeps the part they chose, a scroll-led one scrolls to it. No pause buttons. Reduced motion shows finished pictures and keeps the choice.
 - Start every scene with something already on show. An empty stage looks broken.
 - Two pieces of text never share a place while they change over. The first is gone before the second arrives.
 - A headline stays clear of the drawing at 1280 by 720 and 1366 by 768, the common laptop sizes, as well as at 1440.

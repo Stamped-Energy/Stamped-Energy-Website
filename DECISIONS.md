@@ -1025,12 +1025,12 @@ The owner's likes and dislikes are listed in `docs/design/QUALITY_BAR.md` under 
 
 **Context:** The owner passed on a critique: the pictures were good, but nothing happened unless the reader scrolled. Home was 36 screens tall, and about 31 of them were pinned scenes moved by the scroll. A site review the same day added that the results came late, and that the footer was not up to the rest.
 
-**Decision:**
-- **One scroll-led scene a page at most.** Home keeps the records becoming a model, Platform the walk past the machines, About its three chapters. All three are shorter.
-- **The rest play on their own clock** (`lib/motion/usePlayer.ts`) while about a third of them is in view, and stop when they leave. Each is one screen tall. The world model, the big calls, the agents, the results, ask your plant and the six-minute stop go round. The approval and the plug-in scene play once and stay finished.
-- **The reader is in charge:** a click on a question, step, agent or figure plays it and stays there. Every scene longer than five seconds has a pause button.
+**Decision:** (settled with the owner after a first version with only one scroll-led scene)
+- **Scroll-led, because nobody should skip them:** on Home the records, the world model, the four agents and the results. On Platform the walk past the machines, on About the three chapters. All are shorter than before. Clicking a step, agent or figure scrolls to it (`lib/motion/useChapters.ts`).
+- **Timed, because they are optional:** the big calls, the approval and ask your plant, and on Platform the six-minute stop and the plug-in scene. Each is one screen tall and plays on its own clock (`lib/motion/usePlayer.ts`) while it is in view, at about five seconds a part. The approval and plug-in scenes play once and stay finished.
+- **No pause buttons**, by the owner's choice. A click on a part holds it. The big calls no longer carry the line "Example cases"; the picture's description still says so.
 - **Agents and Industries:** machines and photographs open once on arrival.
 - **Order:** the results come right after the approval scene, with a link to book a survey.
 - **Footer:** one brand block, three short link lists without repeats, one legal line, then the print.
 
-**Consequences:** Home is about 15 screens and Platform about 11. The scenes draw from the same 0 to 1 progress as before, so `useTrack` and `usePlayer` can be swapped. This replaces the rule against tabs and timers in the quality bar.
+**Consequences:** Home is about 23 screens and Platform about 11. The scenes draw from the same 0 to 1 progress either way, so a scene can change from one kind to the other by swapping its hook. This replaces the rule against tabs and timers in the quality bar.

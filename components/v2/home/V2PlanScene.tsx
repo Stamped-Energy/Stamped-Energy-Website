@@ -8,7 +8,7 @@ import { drawMaterial } from "@/components/v2/home/decisions/material";
 import { drawOrder } from "@/components/v2/home/decisions/order";
 import { drawSettings } from "@/components/v2/home/decisions/settings";
 import { RevealHeading } from "@/components/v2/shared/RevealHeading";
-import { PlayButton, SceneTabs } from "@/components/v2/shared/ScenePlayer";
+import { SceneTabs } from "@/components/v2/shared/ScenePlayer";
 import { usePlantCanvas } from "@/components/v2/plant/usePlantCanvas";
 import { clamp, sampleWindow } from "@/lib/motion/scroll-curve";
 import { usePlayer } from "@/lib/motion/usePlayer";
@@ -70,7 +70,7 @@ const KINDS = DECISIONS.map((d) => d.kind);
 /** When each case plays within its question. */
 const CASES = [[0.1, 0.3], [0.34, 0.51], [0.57, 0.77]] as const;
 /** Seconds each question plays. */
-const LENGTHS = [9.5, 9.5, 9.5, 10.5] as const;
+const LENGTHS = [5, 5, 5, 5.4] as const;
 /** One finished picture per question. */
 const STILLS = [0.215, 0.465, 0.715, 1] as const;
 
@@ -94,7 +94,7 @@ export function V2PlanScene() {
       table.style.setProperty("--pick", step(local, 0.74, 0.8).toFixed(3));
     });
   } });
-  const { progress, paused } = player;
+  const { progress } = player;
 
   usePlantCanvas(canvasRef, (ctx, w, h) => {
     const x = clamp(progress.current, 0, 0.9999) * COUNT;
@@ -104,7 +104,7 @@ export function V2PlanScene() {
     ctx.textBaseline = "middle";
     ctx.textAlign = "left";
     DECISIONS[n].draw(ctx, w, h, f, getComputedStyle(ctx.canvas).fontFamily);
-  }, paused);
+  });
 
   return (
     <section
@@ -138,7 +138,7 @@ export function V2PlanScene() {
           <SceneTabs name="Kinds of decision" labels={KINDS} player={player} className="mt-5 shrink-0 md:mt-8" />
 
           <div className="relative mb-5 mt-2 min-h-0 flex-1 opacity-[var(--veil,1)] md:mb-8 md:mt-5">
-            <canvas ref={canvasRef} className="absolute inset-0 h-full w-full font-display" role="img" aria-label={DECISIONS.map((d) => `${d.question} ${d.label}`).join(" ")} />
+            <canvas ref={canvasRef} className="absolute inset-0 h-full w-full font-display" role="img" aria-label={"Example cases. " + DECISIONS.map((d) => `${d.question} ${d.label}`).join(" ")} />
           </div>
 
           <div className="relative h-[9.6rem] shrink-0 opacity-[var(--veil,1)] md:h-[5.4rem]">
@@ -165,10 +165,6 @@ export function V2PlanScene() {
                 })}
               </div>
             ))}
-          </div>
-          <div className="mt-1 flex shrink-0 items-center justify-between">
-            <p className="text-[0.88rem] text-on-surface-variant">Example cases</p>
-            <PlayButton player={player} />
           </div>
         </div>
       </div>

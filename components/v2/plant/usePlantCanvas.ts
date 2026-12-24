@@ -10,8 +10,6 @@ import { useEffect, useRef, type RefObject } from "react";
 export function usePlantCanvas(
   canvasRef: RefObject<HTMLCanvasElement | null>,
   draw: (ctx: CanvasRenderingContext2D, w: number, h: number, seconds: number) => void,
-  /** While this is true the clock stands still, for a scene the visitor has paused. */
-  paused?: RefObject<boolean>,
 ) {
   const drawRef = useRef(draw);
   useEffect(() => {
@@ -43,7 +41,7 @@ export function usePlantCanvas(
       drawRef.current(ctx, w, h, seconds);
     };
     const tick = (now: number) => {
-      seconds += last && !paused?.current ? Math.min(0.05, (now - last) / 1000) : 0;
+      seconds += last ? Math.min(0.05, (now - last) / 1000) : 0;
       last = now;
       paint();
       frame = requestAnimationFrame(tick);
@@ -81,5 +79,5 @@ export function usePlantCanvas(
       window.removeEventListener("plant-sprite", repaint);
       document.fonts.removeEventListener("loadingdone", repaint);
     };
-  }, [canvasRef, paused]);
+  }, [canvasRef]);
 }

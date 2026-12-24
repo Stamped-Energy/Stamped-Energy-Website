@@ -4,7 +4,6 @@ import { useRef } from "react";
 
 import { usePlantCanvas } from "@/components/v2/plant/usePlantCanvas";
 import { RevealHeading } from "@/components/v2/shared/RevealHeading";
-import { PlayButton } from "@/components/v2/shared/ScenePlayer";
 import { clamp, lerp, smootherstep } from "@/lib/motion/scroll-curve";
 import { usePlayer } from "@/lib/motion/usePlayer";
 
@@ -135,15 +134,14 @@ export function PlugInScene() {
   const cellRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   // It plays once when it comes into view and stays lined up.
-  const player = usePlayer(trackRef, {
-    seconds: [8],
+  const { progress } = usePlayer(trackRef, {
+    seconds: [5],
     stills: [1],
     loop: false,
     apply: (p) => {
       if (endRef.current) endRef.current.style.opacity = step(p, 0.72, 0.84).toFixed(3);
     },
   });
-  const { progress } = player;
 
   usePlantCanvas(canvasRef, (ctx, w) => {
     const stage = stageRef.current?.getBoundingClientRect();
@@ -301,12 +299,9 @@ export function PlugInScene() {
               aria-label="Example. Six records of one morning, each with its own clock, slide until 11:40 lines up on all of them. Together they show a die change that ran long."
             />
           </div>
-          <div className="mt-4 flex items-end justify-between gap-6 md:mt-6 md:items-center">
-          <p ref={endRef} style={{ opacity: 0 }} className="max-w-[70ch] text-[1rem] leading-6 text-on-surface-variant md:text-[1.1rem] md:leading-7">
+          <p ref={endRef} style={{ opacity: 0 }} className="mt-4 md:mt-6 max-w-[70ch] text-[1rem] leading-6 text-on-surface-variant md:text-[1.1rem] md:leading-7">
             Stamped lines up their clocks, units and names, and flags the gaps. No new hardware to begin. <span className="text-on-surface-variant/80">Example morning.</span>
           </p>
-          <PlayButton player={player} />
-          </div>
         </div>
       </div>
     </section>
