@@ -7,8 +7,11 @@ import type { Finish, MachineId, Plant } from "@/lib/plant/anatomy";
 import { load, RANK } from "@/lib/plant/load";
 import LIVE from "@/lib/plant/live.json";
 
-/** The part that changes, in the sprite's own pixels, and which finishes have a strip. */
-type Region = { x: number; y: number; w: number; h: number; frames: number; finishes: string[] };
+/**
+ * The part that changes, measured on a sprite `of` pixels wide, and which finishes have a strip. A finish may be stored
+ * at another size, so positions are always worked out from `of` and never from the picture that is being drawn.
+ */
+type Region = { x: number; y: number; w: number; h: number; of: number; frames: number; finishes: string[] };
 const regionOf = (id: MachineId) => (LIVE as Record<string, Region>)[id] as Region | undefined;
 /** Frames a second for the ones that turn all the time. The press moves with its work instead. */
 const SPEED: Partial<Record<MachineId, number>> = { "cooling-tower": 13, "rotary-kiln": 5 };
@@ -27,7 +30,8 @@ export function drawWorking(ctx: CanvasRenderingContext2D, folder: Plant["folder
     ctx.drawImage(still, x, y, w, h);
     return;
   }
-  const [kx, ky] = [w / still.naturalWidth, h / still.naturalHeight];
+  const kx = w / r.of;
+  const ky = kx;
   const dpr = ctx.getTransform().a || 1;
   const snap = (v: number) => Math.round(v * dpr) / dpr;
   // One picture pixel inside the region, where both pictures are the same.
