@@ -3,9 +3,11 @@
  * Every sprite was rendered from its build script with one camera (45 degrees, 30 degrees up) and one
  * scale, so machines can stand on the same floor. Sizes below are in sprite pixels at that scale.
  */
-import { clamp } from "@/lib/motion/scroll-curve";
+import { clamp, smootherstep } from "@/lib/motion/scroll-curve";
 import { drawBuild, preloadAssembly } from "@/lib/plant/assembly";
 import { drawCarts, drawGround, drawReach, drawShadow, isBehind, serving, type Loop } from "@/lib/plant/ground";
+import { load, RANK } from "@/lib/plant/load";
+import { smallOf } from "@/lib/plant/small";
 import { drawWorking } from "@/lib/plant/working";
 
 export type MachineId =
@@ -171,29 +173,20 @@ export function centreOf(plant: Plant): readonly [number, number, number] {
   return [(x0 + x1) / 2, (y0 + y1) / 2, 0];
 }
 
-const cache = new Map<string, HTMLImageElement>();
-export function sprite(folder: Plant["folder"], id: MachineId, finish: Finish): HTMLImageElement | null {
-  const src = `/brand/v2/plant/${folder}/${id}-${finish}.webp`;
-  let img = cache.get(src);
-  if (!img) {
-    img = new Image();
-    img.decoding = "async";
-    // A still canvas (reduced motion) repaints when its sprites arrive.
-    img.onload = () => window.dispatchEvent(new Event("plant-sprite"));
-    img.src = src;
-    cache.set(src, img);
-  }
-  return img.complete && img.naturalWidth ? img : null;
+/** `rank` says how soon it is wanted; see lib/plant/load.ts. */
+export function sprite(folder: Plant["folder"], id: MachineId, finish: Finish, rank: number = RANK.drawn): HTMLImageElement | null {
+  return load(`/brand/v2/plant/${folder}/${id}-${finish}.webp`, rank);
 }
 /** The machine's outline filled with the floor colour. Laid over a machine it quietens it without letting the ones behind show through. */
 const washes = new Map<string, HTMLCanvasElement>();
-export function wash(img: HTMLImageElement, colour: string): HTMLCanvasElement {
-  const key = `${img.src}|${colour}`;
+export function wash(img: HTMLImageElement | HTMLCanvasElement, colour: string, name = "src" in img ? img.src : ""): HTMLCanvasElement {
+  const key = `${name}|${colour}`;
+  const [w, h] = "src" in img ? [img.naturalWidth / 2, img.naturalHeight / 2] : [img.width, img.height];
   let c = washes.get(key);
   if (!c) {
     c = document.createElement("canvas");
-    c.width = Math.round(img.naturalWidth / 2);
-    c.height = Math.round(img.naturalHeight / 2);
+    c.width = Math.round(w);
+    c.height = Math.round(h);
     const g = c.getContext("2d")!;
     g.drawImage(img, 0, 0, c.width, c.height);
     g.globalCompositeOperation = "source-in";
@@ -203,9 +196,25 @@ export function wash(img: HTMLImageElement, colour: string): HTMLCanvasElement {
   }
   return c;
 }
-/** Ask for every sprite early, so nothing pops in while the scene plays. */
+/** Ask for every sprite early, so nothing pops in while the scene plays. The glow comes after the machines. */
 export function preloadPlant(plant: Plant, finishes: readonly Finish[]) {
-  for (const m of plant.machines) for (const f of finishes) sprite(plant.folder, m.id, f);
+  for (const m of plant.machines) for (const f of finishes) sprite(plant.folder, m.id, f, f === "hot" ? RANK.extra : RANK.machine);
+}
+
+const since = new Map<string, number>();
+/**
+ * 0 until every machine of the plant can be drawn, sharp or small, then up to 1 in half a second. Carts, tags and lines
+ * wait for it, so nothing points at an empty floor.
+ */
+export function arrived(plant: Plant, finish: "ink" | "dark") {
+  const key = `${plant.folder}-${finish}`;
+  let from = since.get(key);
+  if (from === undefined) {
+    if (!plant.machines.every((m) => smallOf(plant.folder, m.id, finish) || sprite(plant.folder, m.id, finish))) return 0;
+    from = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? -Infinity : performance.now();
+    since.set(key, from);
+  }
+  return smootherstep((performance.now() - from) / 500);
 }
 
 /** One machine on its own, centred on a point. Returns where its sensor sits. */
@@ -253,33 +262,46 @@ export type PlantDraw = {
 const QUIET = { ink: "#F1F3F6", dark: "#11171D" } as const;
 
 type Standing = { finish: "ink" | "dark"; build: number; hot: number; alpha: number; quiet: number; seconds: number; effort: number; apart?: number };
+/** Machines whose turn to be built came before their parts had arrived. */
+const unbuilt = new Set<string>();
 /** A machine with its shadow, at the point where its origin falls on the canvas. */
 function standing(ctx: CanvasRenderingContext2D, folder: Plant["folder"], id: MachineId, at: { x: number; y: number }, k: number, o: Standing) {
-  if (o.build <= 0) return;
+  const key = `${folder}-${id}-${o.finish}`;
+  if (o.build <= 0) {
+    unbuilt.delete(key);
+    return;
+  }
   const s = SPRITES[id];
   const shade = () => drawShadow(ctx, id, at, k, o.finish === "dark", o.alpha * (1 - o.quiet * 0.7) * clamp(o.build * 2.2));
-  if (o.build < 1) {
-    // Until its pictures are in, a machine leaves the floor empty.
-    if (!preloadAssembly([id], o.finish === "dark")) return;
+  const parts = o.build < 1 && !unbuilt.has(key) && preloadAssembly(folder, [id], o.finish === "dark");
+  if (parts) {
     shade();
     drawBuild(ctx, folder, id, at, k, o.build, o.finish, o.alpha, o.apart);
     return;
   }
   const box = [at.x - s.ox * k, at.y - s.oy * k, s.w * k, s.h * k] as const;
-  const base = sprite(folder, id, o.finish);
+  const sharp = sprite(folder, id, o.finish);
+  const base = sharp ?? smallOf(folder, id, o.finish);
   if (!base) return;
+  let alpha = o.alpha;
+  if (o.build < 1) {
+    // Its parts came too late, so it fades in whole, and stays whole until the scene starts again.
+    unbuilt.add(key);
+    alpha *= smootherstep(o.build * 2.5);
+  }
   shade();
   const hot = clamp(o.hot);
-  ctx.globalAlpha = o.alpha;
-  drawWorking(ctx, folder, id, o.finish, base, box, o.seconds, o.effort);
-  const over = hot > 0.004 ? sprite(folder, id, "hot") : null;
+  ctx.globalAlpha = alpha;
+  if (sharp) drawWorking(ctx, folder, id, o.finish, sharp, box, o.seconds, o.effort);
+  else ctx.drawImage(base, ...box);
+  const over = hot > 0.004 ? sprite(folder, id, "hot", RANK.glow) : null;
   if (over) {
-    ctx.globalAlpha = o.alpha * hot;
+    ctx.globalAlpha = alpha * hot;
     drawWorking(ctx, folder, id, "hot", over, box, o.seconds, o.effort);
   }
   if (o.quiet > 0.004) {
-    ctx.globalAlpha = o.alpha * o.quiet;
-    ctx.drawImage(wash(base, QUIET[o.finish]), ...box);
+    ctx.globalAlpha = alpha * o.quiet;
+    ctx.drawImage(wash(base, QUIET[o.finish], sharp?.src ?? key), ...box);
   }
 }
 
@@ -288,12 +310,14 @@ export function drawAnatomyPlant(ctx: CanvasRenderingContext2D, plant: Plant, v:
   const alpha = o.alpha ?? 1;
   if (alpha <= 0.004) return;
   const seconds = o.seconds ?? 0;
-  const carts = o.carts ?? 0;
+  // The machines come first; what serves them waits until they are there.
+  const here = arrived(plant, o.finish);
+  const carts = (o.carts ?? 0) * here;
   ctx.save();
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = "medium";
   drawGround(ctx, plant, v, z ? "veil" : o.finish, z, alpha * (o.floor ?? 1));
-  if (o.reach) drawReach(ctx, plant, v, { ...o.reach, z, alpha: o.reach.alpha * alpha });
+  if (o.reach) drawReach(ctx, plant, v, { ...o.reach, z, alpha: o.reach.alpha * alpha * here });
   const row = (behind: boolean) =>
     plant.machines
       .map((m, i) => ({ m, i }))
@@ -304,7 +328,7 @@ export function drawAnatomyPlant(ctx: CanvasRenderingContext2D, plant: Plant, v:
           finish: o.finish,
           build: o.build ? clamp(o.build(m.id, i)) : 1,
           hot: o.hot?.(m.id, i) ?? 0,
-          alpha,
+          alpha: alpha * here,
           quiet: 1 - clamp(o.strength?.(m.id, i) ?? 1),
           seconds,
           apart: o.apart,

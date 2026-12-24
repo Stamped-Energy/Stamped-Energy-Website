@@ -5,6 +5,7 @@
  */
 import { clamp, smootherstep } from "@/lib/motion/scroll-curve";
 import { sprite, spriteBox, wash, type MachineId, type Plant } from "@/lib/plant/anatomy";
+import { load, RANK } from "@/lib/plant/load";
 import STAGES from "@/lib/plant/stages.json";
 
 type Box = { ox: number; oy: number; w: number; h: number };
@@ -12,28 +13,18 @@ type Box = { ox: number; oy: number; w: number; h: number };
 type Stages = { parts: Box[]; joined: Box[] };
 const stagesOf = (id: MachineId) => (STAGES as Record<string, Stages>)[id];
 
-const cache = new Map<string, HTMLImageElement>();
 /** The dark finish has its own pictures. The other two are built in the pale one. */
-function picture(id: MachineId, step: string, dark: boolean) {
-  const key = `${id}-${step}${dark ? "-dark" : ""}`;
-  let img = cache.get(key);
-  if (!img) {
-    img = new Image();
-    img.decoding = "async";
-    img.onload = () => window.dispatchEvent(new Event("plant-sprite"));
-    img.src = `/brand/v2/plant/assembly/${key}.webp`;
-    cache.set(key, img);
-  }
-  return img.complete && img.naturalWidth ? img : null;
-}
-/** Asks for every step of these machines. Returns true once they have all arrived. */
-export function preloadAssembly(ids: readonly MachineId[], dark = false) {
+const picture = (id: MachineId, step: string, dark: boolean, rank: number = RANK.drawn) => load(`/brand/v2/plant/assembly/${id}-${step}${dark ? "-dark" : ""}.webp`, rank);
+/** Asks for every step of these machines and the finished ones, first machine first. Returns true once they have all arrived. */
+export function preloadAssembly(folder: Plant["folder"], ids: readonly MachineId[], dark = false, rank: number = RANK.drawn) {
   let ready = true;
-  for (const id of ids) {
+  ids.forEach((id, n) => {
+    const soon = rank + n / 100;
     const { parts, joined } = stagesOf(id);
-    parts.forEach((_, i) => (ready = !!picture(id, `${i}`, dark) && ready));
-    joined.forEach((_, i) => (ready = !!picture(id, `to${i + 1}`, dark) && ready));
-  }
+    parts.forEach((_, i) => (ready = !!picture(id, `${i}`, dark, soon) && ready));
+    joined.forEach((_, i) => (ready = !!picture(id, `to${i + 1}`, dark, soon) && ready));
+    ready = !!sprite(folder, id, dark ? "dark" : "ink", soon) && ready;
+  });
   return ready;
 }
 

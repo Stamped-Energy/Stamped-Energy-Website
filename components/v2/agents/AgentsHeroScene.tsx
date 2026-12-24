@@ -6,7 +6,7 @@ import { usePlantCanvas } from "@/components/v2/plant/usePlantCanvas";
 import { useOpeningClock, usePlantSprites } from "@/components/v2/plant/usePlantSprites";
 import { clamp, lerp, smootherstep } from "@/lib/motion/scroll-curve";
 import { useTrack } from "@/lib/motion/useTrack";
-import { centreOf, drawAnatomyPlant, fitScale, sensorOf, WORKSHOP, type AnatomyView, type Finish, type MachineId } from "@/lib/plant/anatomy";
+import { arrived, centreOf, drawAnatomyPlant, fitScale, sensorOf, WORKSHOP, type AnatomyView, type Finish, type MachineId } from "@/lib/plant/anatomy";
 
 const FINISHES: readonly Finish[] = ["dark", "hot"];
 const MACHINES = WORKSHOP.machines.map((m) => m.id);
@@ -27,7 +27,7 @@ export function AgentsHeroScene() {
   const active = useRef(-1);
   const heat = useRef([0, 0, 0, 0]);
   usePlantSprites(wrapRef, WORKSHOP, FINISHES);
-  const clock = useOpeningClock(MACHINES, true);
+  const clock = useOpeningClock(WORKSHOP.folder, MACHINES, true);
   const progress = useTrack(wrapRef, undefined, { restAt: 0.4, start: "top bottom", end: "bottom top" });
 
   usePlantCanvas(canvasRef, (ctx, w, h, seconds) => {
@@ -66,6 +66,8 @@ export function AgentsHeroScene() {
         link.style.transform = `translate3d(${x.toFixed(1)}px, ${(y - link.offsetHeight).toFixed(1)}px, 0)`;
         link.style.opacity = show.toFixed(3);
       }
+      // The names are links, so they show even while the machines are on their way. The pointers wait.
+      ctx.globalAlpha = arrived(WORKSHOP, "dark");
       ctx.strokeStyle = heat.current[i] > 0.4 ? "#F75440" : "rgba(255,255,255,0.5)";
       ctx.lineWidth = 1;
       ctx.beginPath();
@@ -76,6 +78,7 @@ export function AgentsHeroScene() {
       ctx.beginPath();
       ctx.arc(end.x, end.y - 6, 3.4 * show, 0, Math.PI * 2);
       ctx.fill();
+      ctx.globalAlpha = 1;
     });
   });
 

@@ -11,9 +11,13 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  // A copy put up for opinions stays out of search results.
   async headers() {
-    return process.env.SITE_PREVIEW === "1" ? [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }] : [];
+    return [
+      // The plant scenes use many small pictures. A return visit within a day does not ask for them again.
+      { source: "/brand/v2/:kind(plant|scenes)/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }] },
+      // A copy put up for opinions stays out of search results.
+      ...(process.env.SITE_PREVIEW === "1" ? [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }] : []),
+    ];
   },
   async redirects() {
     return [

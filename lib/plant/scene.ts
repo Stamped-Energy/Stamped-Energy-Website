@@ -4,6 +4,7 @@
  */
 import { clamp } from "@/lib/motion/scroll-curve";
 import { project, type AnatomyView } from "@/lib/plant/anatomy";
+import { load, RANK } from "@/lib/plant/load";
 import META from "@/lib/plant/scenes.json";
 
 export type SceneId = keyof typeof META;
@@ -13,23 +14,11 @@ type Point = readonly [number, number, number];
 
 const metaOf = (scene: SceneId, layer: string) => (META[scene] as Record<string, Box>)[layer];
 
-const cache = new Map<string, HTMLImageElement>();
-function picture(scene: SceneId, layer: string, finish: SceneFinish) {
-  const src = `/brand/v2/scenes/${scene}/${layer}-${finish}.webp`;
-  let img = cache.get(src);
-  if (!img) {
-    img = new Image();
-    img.decoding = "async";
-    img.onload = () => window.dispatchEvent(new Event("plant-sprite"));
-    img.src = src;
-    cache.set(src, img);
-  }
-  return img.complete && img.naturalWidth ? img : null;
-}
+const picture = (scene: SceneId, layer: string, finish: SceneFinish, rank: number = RANK.drawn) => load(`/brand/v2/scenes/${scene}/${layer}-${finish}.webp`, rank);
 
 /** Fetch a scene's pictures before it is on screen. `finishFor` names layers that use another finish. */
 export function preloadScene(scene: SceneId, finish: SceneFinish, finishFor: Record<string, SceneFinish> = {}) {
-  for (const layer of Object.keys(META[scene])) picture(scene, layer, finishFor[layer] ?? finish);
+  for (const layer of Object.keys(META[scene])) picture(scene, layer, finishFor[layer] ?? finish, RANK.machine);
 }
 
 /** Puts a layer's origin at a floor point. `rise` below 1 shows only the lower part, as if it were being built. */

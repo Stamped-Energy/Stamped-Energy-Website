@@ -124,7 +124,7 @@ export function AgentMachine({ agent, label }: { agent: AgentId; label: string }
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   usePlantSprites(wrapRef, WORKSHOP, FINISHES);
-  useAssemblyPictures(wrapRef, useMemo(() => [AGENTS[agent].machine], [agent]));
+  useAssemblyPictures(wrapRef, WORKSHOP.folder, useMemo(() => [AGENTS[agent].machine], [agent]));
   const progress = useTrack(wrapRef, undefined, { start: "top 82%", end: "center 42%" });
 
   usePlantCanvas(canvasRef, (ctx, across, down) => {

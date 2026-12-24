@@ -4,6 +4,7 @@
  */
 import { clamp } from "@/lib/motion/scroll-curve";
 import type { Finish, MachineId, Plant } from "@/lib/plant/anatomy";
+import { load, RANK } from "@/lib/plant/load";
 import LIVE from "@/lib/plant/live.json";
 
 /** The part that changes, in the sprite's own pixels, and which finishes have a strip. */
@@ -12,8 +13,6 @@ const regionOf = (id: MachineId) => (LIVE as Record<string, Region>)[id] as Regi
 /** Frames a second for the ones that turn all the time. The press moves with its work instead. */
 const SPEED: Partial<Record<MachineId, number>> = { "cooling-tower": 13, "rotary-kiln": 5 };
 
-const strips = new Map<string, HTMLImageElement>();
-
 /**
  * Draws a finished machine into the box `x, y, w, h`. `effort` is how hard it is at work, 0 to 1. Until its strip has
  * arrived, and for machines that have none, that is the still sprite. The moving part is set in along whole screen pixels,
@@ -21,7 +20,7 @@ const strips = new Map<string, HTMLImageElement>();
  */
 export function drawWorking(ctx: CanvasRenderingContext2D, folder: Plant["folder"], id: MachineId, finish: Finish, still: HTMLImageElement, [x, y, w, h]: readonly [number, number, number, number], seconds: number, effort: number) {
   const r = regionOf(id);
-  const strip = r?.finishes.includes(finish) ? stripOf(folder, id, finish) : null;
+  const strip = r?.finishes.includes(finish) ? load(`/brand/v2/plant/${folder}/${id}-run-${finish}.webp`, RANK.moving) : null;
   const speed = SPEED[id];
   const frame = !r ? 0 : speed ? Math.floor(seconds * speed) % r.frames : Math.round(clamp(effort) * (r.frames - 1));
   if (!r || !strip || frame === 0) {
@@ -47,16 +46,4 @@ export function drawWorking(ctx: CanvasRenderingContext2D, folder: Plant["folder
   ctx.clip();
   ctx.drawImage(strip, 0, frame * r.h, r.w, r.h, x + r.x * kx, y + r.y * ky, r.w * kx, r.h * ky);
   ctx.restore();
-}
-
-function stripOf(folder: Plant["folder"], id: MachineId, finish: Finish) {
-  const key = `${id}-run-${finish}`;
-  let strip = strips.get(key);
-  if (!strip) {
-    strip = new Image();
-    strip.decoding = "async";
-    strip.src = `/brand/v2/plant/${folder}/${key}.webp`;
-    strips.set(key, strip);
-  }
-  return strip.complete && strip.naturalWidth ? strip : null;
 }

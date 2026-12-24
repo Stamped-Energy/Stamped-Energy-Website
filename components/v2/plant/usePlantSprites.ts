@@ -4,11 +4,14 @@ import { useEffect, useRef, type RefObject } from "react";
 
 import { preloadPlant, type Finish, type MachineId, type Plant } from "@/lib/plant/anatomy";
 import { preloadAssembly } from "@/lib/plant/assembly";
+import { RANK } from "@/lib/plant/load";
+import { preloadSmall } from "@/lib/plant/small";
 
-/** Fetches a plant's sprites when its section is about two screens away. */
+/** Fetches a plant's small stand-ins at once, and its sprites when its section is about two screens away. */
 export function usePlantSprites(ref: RefObject<HTMLElement | null>, plant: Plant, finishes: readonly Finish[]) {
   useEffect(() => {
     if (!ref.current) return;
+    preloadSmall(plant.folder, finishes);
     const io = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
@@ -23,31 +26,31 @@ export function usePlantSprites(ref: RefObject<HTMLElement | null>, plant: Plant
 }
 
 /** The same for the pictures of machines being put together. `ids` must keep its identity between renders. */
-export function useAssemblyPictures(ref: RefObject<HTMLElement | null>, ids: readonly MachineId[]) {
+export function useAssemblyPictures(ref: RefObject<HTMLElement | null>, folder: Plant["folder"], ids: readonly MachineId[]) {
   useEffect(() => {
     if (!ref.current) return;
     const io = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
-        preloadAssembly(ids);
+        preloadAssembly(folder, ids, false, RANK.parts);
         io.disconnect();
       },
-      { rootMargin: "120% 0px" },
+      { rootMargin: "200% 0px" },
     );
     io.observe(ref.current);
     return () => io.disconnect();
-  }, [ref, ids]);
+  }, [ref, folder, ids]);
 }
 
 /**
  * The clock of a scene that opens the page: it starts when every picture is in, so nothing is built out of thin air.
- * If they have not come in eight seconds, the scene is shown finished.
+ * If they have not come in three seconds it starts anyway, and a machine without its parts fades in whole.
  */
-export function useOpeningClock(ids: readonly MachineId[], dark = false) {
+export function useOpeningClock(folder: Plant["folder"], ids: readonly MachineId[], dark = false) {
   const from = useRef(-1);
   return (seconds: number) => {
-    if (from.current < 0 && preloadAssembly(ids, dark)) from.current = seconds;
-    if (from.current < 0) return seconds > 8 ? 99 : 0;
+    if (from.current < 0 && (preloadAssembly(folder, ids, dark) || seconds > 3)) from.current = seconds;
+    if (from.current < 0) return 0;
     return seconds - from.current;
   };
 }

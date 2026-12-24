@@ -9,7 +9,7 @@ import { clamp, lerp, sampleWindow, smootherstep } from "@/lib/motion/scroll-cur
 import { useTrack } from "@/lib/motion/useTrack";
 import { useOpeningClock, usePlantSprites } from "@/components/v2/plant/usePlantSprites";
 import { useScenePictures } from "@/components/v2/plant/useScenePictures";
-import { centreOf, drawAnatomyPlant, fitScale, PROCESS, project, sensorOf, type AnatomyView, type Finish, type MachineId } from "@/lib/plant/anatomy";
+import { arrived, centreOf, drawAnatomyPlant, fitScale, PROCESS, project, sensorOf, type AnatomyView, type Finish, type MachineId } from "@/lib/plant/anatomy";
 import { drawLayer } from "@/lib/plant/scene";
 import { drawTag } from "@/lib/plant/tag";
 
@@ -117,7 +117,7 @@ export function PlatformPlantStage() {
   usePlantSprites(trackRef, PROCESS, FINISHES);
   useScenePictures(trackRef, "pipework");
   useScenePictures(trackRef, "pipework", "hot");
-  const clock = useOpeningClock(MACHINES);
+  const clock = useOpeningClock(PROCESS.folder, MACHINES);
 
   const progress = useTrack(
     trackRef,
@@ -172,7 +172,7 @@ export function PlatformPlantStage() {
       floor: smootherstep(still ? 1 : seconds / 0.9),
       seconds,
       inAisle: () => {
-          const up = smootherstep((drawn - 2.2) / 1.2);
+          const up = smootherstep((drawn - 2.2) / 1.2) * arrived(PROCESS, "ink");
           drawLayer(ctx, "pipework", "rack", view, { alpha: up });
           // Heat on its way along the rack: three stretches of pipe glow, one after another.
           for (let n = 0; n < 3; n += 1) {
@@ -198,7 +198,7 @@ export function PlatformPlantStage() {
     });
     const font = getComputedStyle(canvasRef.current!).fontFamily;
     STOPS.forEach((stop, i) => {
-      const show = sampleWindow(walk, [i + 0.7, i + 1, i + 1.04, i === STOPS.length - 1 ? 9 : i + 1.3]);
+      const show = arrived(PROCESS, "ink") * sampleWindow(walk, [i + 0.7, i + 1, i + 1.04, i === STOPS.length - 1 ? 9 : i + 1.3]);
       drawTag(ctx, sensorOf(PROCESS, stop.hot[0], view), stop.reads, {
         font,
         size: wide ? 15 : 12,

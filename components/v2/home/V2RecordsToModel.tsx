@@ -26,7 +26,7 @@ export function V2RecordsToModel() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const partRefs = useRef<(HTMLDivElement | null)[]>([]);
   usePlantSprites(trackRef, FORGE, FINISHES);
-  useAssemblyPictures(trackRef, MACHINES);
+  useAssemblyPictures(trackRef, FORGE.folder, MACHINES);
 
   const enter = useTrack(trackRef, undefined, { start: "top 90%", end: "top top" });
   const progress = useTrack(

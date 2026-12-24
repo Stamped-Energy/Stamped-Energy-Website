@@ -8,7 +8,7 @@ import { usePlantSprites } from "@/components/v2/plant/usePlantSprites";
 import { RevealHeading } from "@/components/v2/shared/RevealHeading";
 import { clamp, lerp, sampleWindow, smootherstep } from "@/lib/motion/scroll-curve";
 import { useTrack } from "@/lib/motion/useTrack";
-import { centreOf, drawAnatomyPlant, fitScale, FORGE, project, sensorOf, type AnatomyView, type Finish, type MachineId } from "@/lib/plant/anatomy";
+import { arrived, centreOf, drawAnatomyPlant, fitScale, FORGE, project, sensorOf, type AnatomyView, type Finish, type MachineId } from "@/lib/plant/anatomy";
 import { drawTag } from "@/lib/plant/tag";
 import { cn } from "@/lib/utils";
 
@@ -119,6 +119,10 @@ export function V2WorldModelScroll() {
     const testing = sampleWindow(p, [0.43, 0.5, 0.715, 0.765]);
     const landed = step(p, 0.84, 0.92);
 
+    // Tags and ties wait for the machines they belong to.
+    const real = arrived(FORGE, "dark");
+    const copy = Math.min(real, arrived(FORGE, "ink"));
+
     drawAnatomyPlant(ctx, FORGE, view, {
       finish: "dark",
       // Quieter behind the heading and behind the copy.
@@ -132,15 +136,17 @@ export function V2WorldModelScroll() {
     RECORDS.forEach((r, n) => {
       // A phone has room for one record at a time.
       const from = -0.03 + n * 0.066;
-      const show = wide
-        ? step(p, -0.02 + n * 0.025, 0.05 + n * 0.025) * (1 - step(p, 0.2, 0.26))
-        : step(p, from, from + 0.014) * (1 - step(p, from + 0.052, from + 0.066));
+      const show =
+        real *
+        (wide
+          ? step(p, -0.02 + n * 0.025, 0.05 + n * 0.025) * (1 - step(p, 0.2, 0.26))
+          : step(p, from, from + 0.014) * (1 - step(p, from + 0.052, from + 0.066)));
       drawTag(ctx, sensorOf(FORGE, r.id, view), r.name, { font, size, stem: wide ? 44 : 22, show, tone: "white", trace: { seed: r.seed, kind: r.name === "Stop register" ? "stops" : r.name === "Energy meter" ? "bars" : r.name === "Lab sheet" ? "dots" : "line" } });
     });
 
     if (risen > 0) {
       // Each machine stays tied to its own copy.
-      const tied = risen * (1 - testing * 0.8);
+      const tied = copy * risen * (1 - testing * 0.8);
       ctx.save();
       ctx.setLineDash([3, 6]);
       ctx.lineWidth = 1.2;
@@ -184,13 +190,13 @@ export function V2WorldModelScroll() {
       const heater = sensorOf(FORGE, "induction-heater", view, lift);
       if (p >= 0.485 && testing > 0) {
         const t = TRIES[n];
-        const show = testing * step(f, 0, 0.1) * (n < TRIES.length - 1 ? 1 - step(f, 0.92, 1) : 1);
+        const show = copy * testing * step(f, 0, 0.1) * (n < TRIES.length - 1 ? 1 - step(f, 0.92, 1) : 1);
         drawTag(ctx, heater, t.change, { font, size, stem: wide ? 96 : 88, show, tone: "white" });
         drawTag(ctx, sensorOf(FORGE, t.at, view, lift), t.result, {
           font,
           size,
           stem: wide ? 40 : 22,
-          show: testing * step(f, 0.52, 0.64) * (n < TRIES.length - 1 ? 1 - step(f, 0.92, 1) : 1),
+          show: copy * testing * step(f, 0.52, 0.64) * (n < TRIES.length - 1 ? 1 - step(f, 0.92, 1) : 1),
           tone: t.holds ? "orange" : "dark",
           mark: t.holds ? "tick" : "cross",
         });
@@ -198,15 +204,15 @@ export function V2WorldModelScroll() {
 
       // Verify: the approved change travels down to the machine it belongs to.
       const down = step(p, 0.8, 0.9);
-      const carried = step(p, 0.75, 0.79);
+      const carried = copy * step(p, 0.75, 0.79);
       if (carried > 0) {
-        const real = sensorOf(FORGE, "induction-heater", view);
-        const at = { x: lerp(heater.x, real.x, down), y: lerp(heater.y, real.y, down) };
+        const seat = sensorOf(FORGE, "induction-heater", view);
+        const at = { x: lerp(heater.x, seat.x, down), y: lerp(heater.y, seat.y, down) };
         drawTag(ctx, at, down < 0.98 ? "Approved by your team" : "Running, and measured", { font, size, stem: wide ? 40 : 24, show: carried, tone: "orange", mark: "tick" });
       }
 
       // Name the two layers while both are in view.
-      const names = risen * (1 - testing);
+      const names = copy * risen * (1 - testing);
       const [x0, , , y1] = FORGE.floor;
       const label = (text: string, z: number, tone: "white" | "dark") => {
         const q = project([x0 + 700, y1 - 40, z], view);
