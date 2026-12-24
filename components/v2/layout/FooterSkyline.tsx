@@ -7,11 +7,8 @@ import { gsap, useGSAP } from "@/lib/motion/gsap";
 
 /**
  * The steelworks, printed in two colours: white on the footer's own orange.
- * Phones get their own crop around the blast furnace.
+ * Drawn as vectors, so it stays sharp at any size. Phones get their own crop around the blast furnace.
  */
-const WIDE_SET = [1600, 2400, 3180].map((w) => `/brand/v2/footer-print-${w}.webp ${w}w`).join(", ");
-const PHONE_SET = [800, 1330].map((w) => `/brand/v2/footer-print-phone-${w}.webp ${w}w`).join(", ");
-
 export function FooterSkyline() {
   const wrapRef = useRef<HTMLDivElement>(null);
   const printRef = useRef<HTMLDivElement>(null);
@@ -50,11 +47,9 @@ export function FooterSkyline() {
         className="will-change-transform [mask-image:linear-gradient(to_bottom,transparent,#000_9%)]"
       >
         <picture>
-          <source media="(max-width: 639px)" srcSet={PHONE_SET} sizes="100vw" />
+          <source media="(max-width: 639px)" srcSet="/brand/v2/footer-print-phone.svg" />
           <img
-            src="/brand/v2/footer-print-2400.webp"
-            srcSet={WIDE_SET}
-            sizes="100vw"
+            src="/brand/v2/footer-print.svg"
             alt=""
             width={3180}
             height={1175}

@@ -11,6 +11,15 @@
 ## India Today feature picture
 - **File:** `public/brand/v2/press-steel-hall.jpg`, one frame of Pexels clip 6997592 (Pexels License). It is not a picture from the article.
 
+## India Today wordmark
+- **Files:** `public/brand/press/india-today.svg` and `india-today-white.svg` (the same shapes in white, for dark backgrounds).
+- **Source:** the vector wordmark in the header of https://www.indiatoday.in/, taken 24 Dec 2026.
+- **Usage note:** India Today's trademark. Used only to name the outlet on links to its article about Stamped. Does not suggest a partnership.
+
+## Industries opening picture
+- **File:** `public/images/industries-opener.webp`, a brighter crop of `public/industries/chemical_large_blog.jpg`, already in the repo (added in commit 12988c4; its original source is not recorded there).
+- **Usage note:** Atmosphere only. Never presented as a Stamped customer's plant.
+
 ## About story pictures
 - **Files:** `public/brand/v2/story-hot-bar.jpg`, one frame of Pexels clip 32399835, and `public/brand/v2/story-line.jpg`, one frame of Pexels clip 32386533 (Pexels License).
 - **Usage note:** Atmosphere only. Never presented as a Stamped customer's plant.
@@ -19,8 +28,8 @@
 - **Files:** `public/blog/floor-note/*.webp`, drawn by `scripts/article-figures.mjs` from example data. `machine-hall.webp`, the cover, is a copy of `public/images/stock/factory-floor-crates.jpg` with slightly less colour. That photo came with the royalty-free set (Unsplash and Pexels) added in commit 9daf2e2.
 
 ## Footer drawing
-- **Files:** `public/brand/v2/footer-print-{1600,2400,3180}.webp` and the phone crop `footer-print-phone-{800,1330}.webp`.
-- **Source:** the blue steelworks print in the footer area of the Stamped Brand & Foundations Figma file, made with an image model. Cropped, then reprinted in two flat colours: white on `#F75440`.
+- **Files:** `public/brand/v2/footer-print.svg` and the phone crop `footer-print-phone.svg`.
+- **Source:** the blue steelworks print in the footer area of the Stamped Brand & Foundations Figma file, made with an image model. Cropped, then traced into three flat vector tones, from white to a light tint of `#F75440`.
 - **Usage note:** an illustration, never presented as a real plant.
 
 ## Machine drawings
