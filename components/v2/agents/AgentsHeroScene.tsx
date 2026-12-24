@@ -107,7 +107,7 @@ export function AgentsHeroScene() {
                 active.current = -1;
               }}
               style={{ opacity: 0 }}
-              className="absolute left-0 top-0 rounded-md bg-secondary/85 px-2 font-display text-[1.15rem] font-medium tracking-[-0.024em] text-white transition-colors hover:text-primary md:text-[1.7rem]"
+              className="absolute left-0 top-0 after:absolute after:-inset-x-1 after:-inset-y-[7px] rounded-md bg-secondary/85 px-2 font-display text-[1.15rem] font-medium tracking-[-0.024em] text-white transition-colors hover:text-primary md:text-[1.7rem]"
             >
               {label.name}
             </a>
