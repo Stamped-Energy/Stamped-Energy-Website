@@ -11,7 +11,10 @@ type PlayerOptions = {
   stills: readonly number[];
   /** Where each chapter starts, as a share of the scene. Even shares when left out. */
   marks?: readonly number[];
-  /** Start over after the last chapter. Otherwise the scene ends on its finished picture. */
+  /**
+   * Start over after the last chapter. Otherwise the scene plays once and ends on its finished picture, and once it has
+   * begun it plays to that end even if the visitor scrolls on.
+   */
   loop?: boolean;
   /** Holds the start until the scene's pictures are in, for at most four seconds. */
   ready?: () => boolean;
@@ -46,7 +49,7 @@ function curve(times: readonly number[], marks: readonly number[]) {
 }
 
 /**
- * Plays a scene on its own clock while it is on screen, so nobody has to scroll to see it move.
+ * Plays a scene on its own clock when it comes on screen, so nobody has to scroll to see it move.
  * `progress` runs from 0 to 1 and can be read inside a canvas loop, like the one from `useTrack`.
  * The scene's element gets `--veil` (0 while it jumps) and `--f0`, `--f1`… (how far each chapter is).
  * A visitor can pick a chapter, which plays and then stays until the scene has left the screen.
@@ -141,7 +144,10 @@ export function usePlayer(ref: RefObject<HTMLElement | null>, options: PlayerOpt
         veil = Math.min(1, veil + dt / FADE);
         el.style.setProperty("--veil", veil.toFixed(3));
       }
-      if (!running) return;
+      if (!running) {
+        if (!loop) cancelAnimationFrame(frame);
+        return;
+      }
       t = Math.min(total, t + dt);
       paint();
       if (stay >= 0 && progress.current >= stills[stay]) running = false;
@@ -158,9 +164,14 @@ export function usePlayer(ref: RefObject<HTMLElement | null>, options: PlayerOpt
       setActive(i);
       chapter = i;
       fills(0);
+      last = 0;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(tick);
     };
     const watch = new IntersectionObserver(
       (entries) => {
+        // A scene that plays once is never cut short.
+        if (!loop && t > 0 && running) return;
         const e = entries[entries.length - 1];
         const seen = e.intersectionRect.height / Math.min(e.rootBounds?.height ?? window.innerHeight, e.boundingClientRect.height);
         cancelAnimationFrame(frame);

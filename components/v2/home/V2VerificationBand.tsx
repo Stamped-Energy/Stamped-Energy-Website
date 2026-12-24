@@ -86,7 +86,7 @@ export function V2VerificationBand() {
   const countRef = useRef<HTMLSpanElement>(null);
   const saysRef = useRef<HTMLSpanElement>(null);
 
-  // It plays once when it comes into view and stays on the signed slip.
+  // It plays once when it comes into view, to the end even if the visitor scrolls on, and stays on the signed slip.
   const player = usePlayer(trackRef, { seconds: [4.6], stills: [1], loop: false, apply: (p) => {
     if (trackRef.current) {
       trackRef.current.style.setProperty("--in", smootherstep((p - 0.78) / 0.08).toFixed(3));
