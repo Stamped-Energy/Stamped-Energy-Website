@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T07:28:15.514Z",
+  "generatedAt": "2026-12-24T08:21:21.296Z",
   "repository": "Stamped-Energy/Stamped-Energy-Website",
   "baseBranch": "cursor/v2-editorial-website-9a31",
   "sources": {
@@ -11,7 +11,7 @@
     "hairline": "034f4bf (v0.5.1)"
   },
   "summary": {
-    "totalEntries": 1161,
+    "totalEntries": 1244,
     "anatomyMachines": 18,
     "anatomySplitParts": 156,
     "twinMachineArchetypeIcons": 245,
@@ -48,17 +48,17 @@
       "twin-layout": 7,
       "twin-part": 33,
       "twin-machine-icon": 245,
-      "website-component": 41,
+      "website-component": 42,
       "website-motion-legacy": 14,
       "website-mascot": 9,
       "website-docs": 18,
-      "website-brand-asset": 125,
+      "website-brand-asset": 207,
       "machine-exploded-live": 3,
       "website-data": 1,
       "tokens-canonical": 2
     },
     "byStatus": {
-      "canonical": 835,
+      "canonical": 918,
       "reference": 320,
       "superseded": 6
     }
@@ -2309,7 +2309,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 63575
+      "bytes": 63627
     },
     {
       "id": "lib:kit/reference/home-limits-phone.jpg",
@@ -2326,7 +2326,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 35611
+      "bytes": 35882
     },
     {
       "id": "lib:kit/reference/home-order-schedule-desktop.jpg",
@@ -2377,7 +2377,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 62738
+      "bytes": 83051
     },
     {
       "id": "lib:kit/reference/home-records-phone.jpg",
@@ -2394,7 +2394,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 29181
+      "bytes": 33393
     },
     {
       "id": "lib:kit/reference/home-result-energy-desktop.jpg",
@@ -2479,7 +2479,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 66949
+      "bytes": 66847
     },
     {
       "id": "lib:kit/reference/home-shift-clock-phone.jpg",
@@ -2496,7 +2496,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 28343
+      "bytes": 27936
     },
     {
       "id": "lib:kit/reference/home-world-model-desktop.jpg",
@@ -2513,7 +2513,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 90652
+      "bytes": 89661
     },
     {
       "id": "lib:kit/reference/home-world-model-phone.jpg",
@@ -2530,7 +2530,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 25006
+      "bytes": 24937
     },
     {
       "id": "lib:kit/templates/scene.tsx",
@@ -10341,7 +10341,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 10588
+      "bytes": 16604
     },
     {
       "id": "lib:machines/exploded/v2-11-exploded-machine-components.svg",
@@ -19955,7 +19955,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 7697
+      "bytes": 8234
     },
     {
       "id": "site:components/v2/agents/agentsheroscene.tsx",
@@ -19978,7 +19978,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 4824
+      "bytes": 4956
     },
     {
       "id": "site:components/v2/agents/agent-marks.ts",
@@ -20277,7 +20277,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 7927
+      "bytes": 7849
     },
     {
       "id": "site:components/v2/home/v2verificationband.tsx",
@@ -20300,7 +20300,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 10499
+      "bytes": 11180
     },
     {
       "id": "site:components/v2/home/v2verificationpanel.tsx",
@@ -20346,7 +20346,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 12133
+      "bytes": 12450
     },
     {
       "id": "site:components/v2/home/decisions/brush.ts",
@@ -20484,7 +20484,30 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 11277
+      "bytes": 12138
+    },
+    {
+      "id": "site:components/v2/home/signature.ts",
+      "name": "signature.ts",
+      "type": "website-component",
+      "path": "components/v2/home/signature.ts",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "ts",
+      "status": "canonical",
+      "dependencies": [
+        "react",
+        "next",
+        "gsap"
+      ],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (components/v2/home/signature.ts)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 9299
     },
     {
       "id": "site:components/v2/layout/editorialfooter.tsx",
@@ -20668,7 +20691,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 721
+      "bytes": 1898
     },
     {
       "id": "site:components/v2/plant/usescenepictures.ts",
@@ -20737,7 +20760,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 13227
+      "bytes": 13400
     },
     {
       "id": "site:components/v2/platform/pluginscene.tsx",
@@ -21377,7 +21400,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 36509
+      "bytes": 36877
     },
     {
       "id": "site:docs/design/quality_bar.md",
@@ -21396,7 +21419,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 9746
+      "bytes": 10114
     },
     {
       "id": "site:docs/design/scene_guide.md",
@@ -21415,7 +21438,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 3238
+      "bytes": 3615
     },
     {
       "id": "site:docs/design/brand-tokens.md",
@@ -22263,6 +22286,234 @@
       "bytes": 132512
     },
     {
+      "id": "site:public/brand/v2/plant/assembly/air-compressor-0-dark.webp",
+      "name": "air-compressor-0-dark.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/air-compressor-0-dark.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/air-compressor-0-dark.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 7684
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/air-compressor-0.webp",
+      "name": "air-compressor-0.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/air-compressor-0.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/air-compressor-0.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 9096
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/air-compressor-1-dark.webp",
+      "name": "air-compressor-1-dark.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/air-compressor-1-dark.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/air-compressor-1-dark.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 15248
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/air-compressor-1.webp",
+      "name": "air-compressor-1.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/air-compressor-1.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/air-compressor-1.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 15546
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/air-compressor-2-dark.webp",
+      "name": "air-compressor-2-dark.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/air-compressor-2-dark.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/air-compressor-2-dark.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 8952
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/air-compressor-2.webp",
+      "name": "air-compressor-2.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/air-compressor-2.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/air-compressor-2.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 8282
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/air-compressor-3-dark.webp",
+      "name": "air-compressor-3-dark.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/air-compressor-3-dark.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/air-compressor-3-dark.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 9060
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/air-compressor-3.webp",
+      "name": "air-compressor-3.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/air-compressor-3.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/air-compressor-3.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 9030
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/air-compressor-to1-dark.webp",
+      "name": "air-compressor-to1-dark.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/air-compressor-to1-dark.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/air-compressor-to1-dark.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 19696
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/air-compressor-to1.webp",
+      "name": "air-compressor-to1.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/air-compressor-to1.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/air-compressor-to1.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 20836
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/air-compressor-to2-dark.webp",
+      "name": "air-compressor-to2-dark.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/air-compressor-to2-dark.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/air-compressor-to2-dark.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 26400
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/air-compressor-to2.webp",
+      "name": "air-compressor-to2.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/air-compressor-to2.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/air-compressor-to2.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 26702
+    },
+    {
       "id": "site:public/brand/v2/plant/assembly/billet-in-0.webp",
       "name": "billet-in-0.webp",
       "type": "website-brand-asset",
@@ -22681,6 +22932,576 @@
       "bytes": 44036
     },
     {
+      "id": "site:public/brand/v2/plant/assembly/cnc-lathe-0-dark.webp",
+      "name": "cnc-lathe-0-dark.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/cnc-lathe-0-dark.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/cnc-lathe-0-dark.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 6468
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/cnc-lathe-0.webp",
+      "name": "cnc-lathe-0.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/cnc-lathe-0.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/cnc-lathe-0.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 7056
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/cnc-lathe-1-dark.webp",
+      "name": "cnc-lathe-1-dark.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/cnc-lathe-1-dark.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/cnc-lathe-1-dark.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 17806
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/cnc-lathe-1.webp",
+      "name": "cnc-lathe-1.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/cnc-lathe-1.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/cnc-lathe-1.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 17996
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/cnc-lathe-2-dark.webp",
+      "name": "cnc-lathe-2-dark.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/cnc-lathe-2-dark.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/cnc-lathe-2-dark.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 17292
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/cnc-lathe-2.webp",
+      "name": "cnc-lathe-2.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/cnc-lathe-2.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/cnc-lathe-2.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 18756
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/cnc-lathe-3-dark.webp",
+      "name": "cnc-lathe-3-dark.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/cnc-lathe-3-dark.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/cnc-lathe-3-dark.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 25688
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/cnc-lathe-3.webp",
+      "name": "cnc-lathe-3.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/cnc-lathe-3.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/cnc-lathe-3.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 26006
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/cnc-lathe-to1-dark.webp",
+      "name": "cnc-lathe-to1-dark.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/cnc-lathe-to1-dark.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/cnc-lathe-to1-dark.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 21798
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/cnc-lathe-to1.webp",
+      "name": "cnc-lathe-to1.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/cnc-lathe-to1.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/cnc-lathe-to1.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 22522
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/cnc-lathe-to2-dark.webp",
+      "name": "cnc-lathe-to2-dark.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/cnc-lathe-to2-dark.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/cnc-lathe-to2-dark.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 28462
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/cnc-lathe-to2.webp",
+      "name": "cnc-lathe-to2.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/cnc-lathe-to2.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/cnc-lathe-to2.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 29994
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/conveyor-0-dark.webp",
+      "name": "conveyor-0-dark.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/conveyor-0-dark.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/conveyor-0-dark.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 25152
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/conveyor-0.webp",
+      "name": "conveyor-0.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/conveyor-0.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/conveyor-0.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 25196
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/conveyor-1-dark.webp",
+      "name": "conveyor-1-dark.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/conveyor-1-dark.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/conveyor-1-dark.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 18712
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/conveyor-1.webp",
+      "name": "conveyor-1.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/conveyor-1.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/conveyor-1.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 18636
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/conveyor-2-dark.webp",
+      "name": "conveyor-2-dark.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/conveyor-2-dark.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/conveyor-2-dark.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 10620
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/conveyor-2.webp",
+      "name": "conveyor-2.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/conveyor-2.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/conveyor-2.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 10514
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/conveyor-3-dark.webp",
+      "name": "conveyor-3-dark.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/conveyor-3-dark.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/conveyor-3-dark.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 6760
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/conveyor-3.webp",
+      "name": "conveyor-3.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/conveyor-3.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/conveyor-3.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 6714
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/conveyor-to1-dark.webp",
+      "name": "conveyor-to1-dark.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/conveyor-to1-dark.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/conveyor-to1-dark.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 25026
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/conveyor-to1.webp",
+      "name": "conveyor-to1.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/conveyor-to1.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/conveyor-to1.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 25190
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/conveyor-to2-dark.webp",
+      "name": "conveyor-to2-dark.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/conveyor-to2-dark.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/conveyor-to2-dark.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 25384
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/conveyor-to2.webp",
+      "name": "conveyor-to2.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/conveyor-to2.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/conveyor-to2.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 25830
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/cooling-tower-0.webp",
+      "name": "cooling-tower-0.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/cooling-tower-0.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/cooling-tower-0.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 5704
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/cooling-tower-1.webp",
+      "name": "cooling-tower-1.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/cooling-tower-1.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/cooling-tower-1.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 16676
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/cooling-tower-2.webp",
+      "name": "cooling-tower-2.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/cooling-tower-2.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/cooling-tower-2.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 15098
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/cooling-tower-3.webp",
+      "name": "cooling-tower-3.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/cooling-tower-3.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/cooling-tower-3.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 9206
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/cooling-tower-to1.webp",
+      "name": "cooling-tower-to1.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/cooling-tower-to1.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/cooling-tower-to1.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 19010
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/cooling-tower-to2.webp",
+      "name": "cooling-tower-to2.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/cooling-tower-to2.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/cooling-tower-to2.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 27080
+    },
+    {
       "id": "site:public/brand/v2/plant/assembly/dispatch-0.webp",
       "name": "dispatch-0.webp",
       "type": "website-brand-asset",
@@ -22985,6 +23806,120 @@
       "bytes": 77368
     },
     {
+      "id": "site:public/brand/v2/plant/assembly/heat-exchanger-0.webp",
+      "name": "heat-exchanger-0.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/heat-exchanger-0.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/heat-exchanger-0.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 10602
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/heat-exchanger-1.webp",
+      "name": "heat-exchanger-1.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/heat-exchanger-1.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/heat-exchanger-1.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 13308
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/heat-exchanger-2.webp",
+      "name": "heat-exchanger-2.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/heat-exchanger-2.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/heat-exchanger-2.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 12274
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/heat-exchanger-3.webp",
+      "name": "heat-exchanger-3.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/heat-exchanger-3.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/heat-exchanger-3.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 12618
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/heat-exchanger-to1.webp",
+      "name": "heat-exchanger-to1.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/heat-exchanger-to1.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/heat-exchanger-to1.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 20992
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/heat-exchanger-to2.webp",
+      "name": "heat-exchanger-to2.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/heat-exchanger-to2.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/heat-exchanger-to2.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 28230
+    },
+    {
       "id": "site:public/brand/v2/plant/assembly/induction-heater-0.webp",
       "name": "induction-heater-0.webp",
       "type": "website-brand-asset",
@@ -23137,6 +24072,348 @@
       "bytes": 67426
     },
     {
+      "id": "site:public/brand/v2/plant/assembly/injection-moulding-0-dark.webp",
+      "name": "injection-moulding-0-dark.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/injection-moulding-0-dark.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/injection-moulding-0-dark.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 13686
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/injection-moulding-0.webp",
+      "name": "injection-moulding-0.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/injection-moulding-0.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/injection-moulding-0.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 15400
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/injection-moulding-1-dark.webp",
+      "name": "injection-moulding-1-dark.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/injection-moulding-1-dark.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/injection-moulding-1-dark.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 21474
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/injection-moulding-1.webp",
+      "name": "injection-moulding-1.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/injection-moulding-1.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/injection-moulding-1.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 21824
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/injection-moulding-2-dark.webp",
+      "name": "injection-moulding-2-dark.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/injection-moulding-2-dark.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/injection-moulding-2-dark.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 20504
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/injection-moulding-2.webp",
+      "name": "injection-moulding-2.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/injection-moulding-2.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/injection-moulding-2.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 20686
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/injection-moulding-3-dark.webp",
+      "name": "injection-moulding-3-dark.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/injection-moulding-3-dark.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/injection-moulding-3-dark.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 20934
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/injection-moulding-3.webp",
+      "name": "injection-moulding-3.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/injection-moulding-3.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/injection-moulding-3.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 21436
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/injection-moulding-to1-dark.webp",
+      "name": "injection-moulding-to1-dark.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/injection-moulding-to1-dark.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/injection-moulding-to1-dark.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 28974
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/injection-moulding-to1.webp",
+      "name": "injection-moulding-to1.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/injection-moulding-to1.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/injection-moulding-to1.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 30662
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/injection-moulding-to2-dark.webp",
+      "name": "injection-moulding-to2-dark.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/injection-moulding-to2-dark.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/injection-moulding-to2-dark.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 42732
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/injection-moulding-to2.webp",
+      "name": "injection-moulding-to2.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/injection-moulding-to2.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/injection-moulding-to2.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 44676
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/pump-skid-0.webp",
+      "name": "pump-skid-0.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/pump-skid-0.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/pump-skid-0.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 14144
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/pump-skid-1.webp",
+      "name": "pump-skid-1.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/pump-skid-1.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/pump-skid-1.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 12294
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/pump-skid-2.webp",
+      "name": "pump-skid-2.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/pump-skid-2.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/pump-skid-2.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 15780
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/pump-skid-3.webp",
+      "name": "pump-skid-3.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/pump-skid-3.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/pump-skid-3.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 4210
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/pump-skid-to1.webp",
+      "name": "pump-skid-to1.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/pump-skid-to1.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/pump-skid-to1.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 21056
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/pump-skid-to2.webp",
+      "name": "pump-skid-to2.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/pump-skid-to2.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/pump-skid-to2.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 33906
+    },
+    {
       "id": "site:public/brand/v2/plant/assembly/quench-tank-0.webp",
       "name": "quench-tank-0.webp",
       "type": "website-brand-asset",
@@ -23287,6 +24564,234 @@
       "publicSafe": true,
       "clientNamesFlag": [],
       "bytes": 63878
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/rotary-kiln-0.webp",
+      "name": "rotary-kiln-0.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/rotary-kiln-0.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/rotary-kiln-0.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 12772
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/rotary-kiln-1.webp",
+      "name": "rotary-kiln-1.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/rotary-kiln-1.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/rotary-kiln-1.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 15880
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/rotary-kiln-2.webp",
+      "name": "rotary-kiln-2.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/rotary-kiln-2.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/rotary-kiln-2.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 18568
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/rotary-kiln-3.webp",
+      "name": "rotary-kiln-3.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/rotary-kiln-3.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/rotary-kiln-3.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 16478
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/rotary-kiln-to1.webp",
+      "name": "rotary-kiln-to1.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/rotary-kiln-to1.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/rotary-kiln-to1.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 23660
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/rotary-kiln-to2.webp",
+      "name": "rotary-kiln-to2.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/rotary-kiln-to2.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/rotary-kiln-to2.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 33604
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/steam-boiler-0.webp",
+      "name": "steam-boiler-0.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/steam-boiler-0.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/steam-boiler-0.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 13220
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/steam-boiler-1.webp",
+      "name": "steam-boiler-1.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/steam-boiler-1.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/steam-boiler-1.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 15876
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/steam-boiler-2.webp",
+      "name": "steam-boiler-2.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/steam-boiler-2.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/steam-boiler-2.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 11506
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/steam-boiler-3.webp",
+      "name": "steam-boiler-3.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/steam-boiler-3.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/steam-boiler-3.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 26514
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/steam-boiler-to1.webp",
+      "name": "steam-boiler-to1.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/steam-boiler-to1.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/steam-boiler-to1.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 25598
+    },
+    {
+      "id": "site:public/brand/v2/plant/assembly/steam-boiler-to2.webp",
+      "name": "steam-boiler-to2.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/assembly/steam-boiler-to2.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/assembly/steam-boiler-to2.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 32218
     },
     {
       "id": "site:public/brand/v2/plant/home/billet-in-dark.webp",
@@ -23574,6 +25079,44 @@
       "bytes": 132312
     },
     {
+      "id": "site:public/brand/v2/plant/home/forging-press-run-hot.webp",
+      "name": "forging-press-run-hot.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/home/forging-press-run-hot.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/home/forging-press-run-hot.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 218222
+    },
+    {
+      "id": "site:public/brand/v2/plant/home/forging-press-run-ink.webp",
+      "name": "forging-press-run-ink.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/home/forging-press-run-ink.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/home/forging-press-run-ink.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 170520
+    },
+    {
       "id": "site:public/brand/v2/plant/home/induction-heater-dark.webp",
       "name": "induction-heater-dark.webp",
       "type": "website-brand-asset",
@@ -23745,6 +25288,25 @@
       "bytes": 72606
     },
     {
+      "id": "site:public/brand/v2/plant/platform/cooling-tower-run-ink.webp",
+      "name": "cooling-tower-run-ink.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/platform/cooling-tower-run-ink.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/platform/cooling-tower-run-ink.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 14172
+    },
+    {
       "id": "site:public/brand/v2/plant/platform/heat-exchanger-dark.webp",
       "name": "heat-exchanger-dark.webp",
       "type": "website-brand-asset",
@@ -23914,6 +25476,25 @@
       "publicSafe": true,
       "clientNamesFlag": [],
       "bytes": 95296
+    },
+    {
+      "id": "site:public/brand/v2/plant/platform/rotary-kiln-run-ink.webp",
+      "name": "rotary-kiln-run-ink.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/platform/rotary-kiln-run-ink.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/platform/rotary-kiln-run-ink.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 152000
     },
     {
       "id": "site:public/brand/v2/plant/platform/steam-boiler-dark.webp",
