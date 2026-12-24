@@ -1,10 +1,4 @@
-"use client";
-
-import { useRef } from "react";
-
 import { RevealHeading } from "@/components/v2/shared/RevealHeading";
-import { clamp } from "@/lib/motion/scroll-curve";
-import { useTrack } from "@/lib/motion/useTrack";
 
 const QUESTIONS = [
   "Can we take this order for Friday?",
@@ -17,24 +11,8 @@ const QUESTIONS = [
   "Will the new steel lot behave?",
 ] as const;
 
-/** Questions a plant head can put to the model. The one at reading height is dark. */
+/** Questions a plant head can put to the model. Pointing at one quietens the rest. */
 export function TryList() {
-  const listRef = useRef<HTMLUListElement>(null);
-
-  useTrack(
-    listRef,
-    () => {
-      const eye = window.innerHeight * 0.52;
-      const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      listRef.current?.querySelectorAll<HTMLElement>("li").forEach((li) => {
-        const r = li.getBoundingClientRect();
-        const near = still ? 1 : clamp(1.35 - Math.abs(r.top + r.height / 2 - eye) / (r.height * 1.25));
-        li.style.opacity = (0.18 + near * 0.82).toFixed(3);
-      });
-    },
-    { start: "top bottom", end: "bottom top", scrub: 0.2 },
-  );
-
   return (
     <section id="try" data-nav-theme="light" className="scroll-mt-20 bg-white py-20 md:py-44">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:grid lg:grid-cols-[minmax(0,0.5fr)_minmax(0,1fr)] lg:gap-16 lg:px-10">
@@ -46,9 +24,9 @@ export function TryList() {
             Ask in plain words. Every answer comes back with good parts, energy and dates, beside the orders you have already promised.
           </p>
         </div>
-        <ul ref={listRef} className="mt-14 lg:mt-0">
+        <ul className="group mt-10 lg:mt-0">
           {QUESTIONS.map((q) => (
-            <li key={q} className="text-balance py-3 font-display text-[clamp(1.9rem,4vw,3.7rem)] font-medium leading-[1.04] tracking-[-0.042em] text-on-surface md:py-4">
+            <li key={q} className="text-balance py-3 font-display text-[clamp(1.9rem,4vw,3.7rem)] font-medium leading-[1.04] tracking-[-0.042em] text-on-surface transition-opacity duration-300 group-hover:opacity-30 hover:!opacity-100 md:py-4">
               {q}
             </li>
           ))}

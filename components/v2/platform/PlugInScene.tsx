@@ -4,8 +4,9 @@ import { useRef } from "react";
 
 import { usePlantCanvas } from "@/components/v2/plant/usePlantCanvas";
 import { RevealHeading } from "@/components/v2/shared/RevealHeading";
+import { PlayButton } from "@/components/v2/shared/ScenePlayer";
 import { clamp, lerp, smootherstep } from "@/lib/motion/scroll-curve";
-import { useTrack } from "@/lib/motion/useTrack";
+import { usePlayer } from "@/lib/motion/usePlayer";
 
 /**
  * Six records of one morning. Each keeps time in its own way, so the same moment sits in a different
@@ -133,9 +134,16 @@ export function PlugInScene() {
   const endRef = useRef<HTMLParagraphElement>(null);
   const cellRefs = useRef<(HTMLDivElement | null)[]>([]);
 
-  const progress = useTrack(trackRef, (p) => {
-    if (endRef.current) endRef.current.style.opacity = step(p, 0.72, 0.84).toFixed(3);
+  // It plays once when it comes into view and stays lined up.
+  const player = usePlayer(trackRef, {
+    seconds: [8],
+    stills: [1],
+    loop: false,
+    apply: (p) => {
+      if (endRef.current) endRef.current.style.opacity = step(p, 0.72, 0.84).toFixed(3);
+    },
   });
+  const { progress } = player;
 
   usePlantCanvas(canvasRef, (ctx, w) => {
     const stage = stageRef.current?.getBoundingClientRect();
@@ -263,13 +271,16 @@ export function PlugInScene() {
   });
 
   return (
-    <section ref={trackRef} id="plug-in" data-nav-theme="light" className="relative min-h-[280svh] scroll-mt-20 bg-[#F6F6F7] md:min-h-[320svh]">
-      <div className="sticky top-0 h-[100dvh] min-h-[600px] overflow-hidden pb-5 pt-20 md:min-h-[660px] md:pb-12 md:pt-28">
+    <section ref={trackRef} id="plug-in" data-nav-theme="light" className="relative bg-[#F6F6F7]">
+      <div className="h-[100svh] max-h-[1100px] min-h-[600px] overflow-hidden pb-5 pt-20 md:min-h-[660px] md:pb-12 md:pt-28">
         <div className="mx-auto flex h-full max-w-[1400px] flex-col px-5 sm:px-6 lg:px-10">
+          <div className="flex items-start justify-between gap-6">
           <RevealHeading className="max-w-[18ch] text-balance font-display text-[clamp(2.1rem,4.6vw,4.2rem)] font-medium leading-[1] tracking-[-0.04em] text-on-surface">
             It plugs into what you already run.
           </RevealHeading>
-          <div ref={stageRef} className="relative mt-14 min-h-0 flex-1 md:mt-16">
+          <PlayButton player={player} />
+          </div>
+          <div ref={stageRef} className="relative mt-14 min-h-0 flex-1 opacity-[var(--veil,1)] md:mt-16">
             <ul className="grid h-full grid-rows-6 gap-2 md:gap-2.5">
               {SOURCES.map((s, i) => (
                 <li key={s.name} className="grid min-h-0 grid-rows-[auto_minmax(0,1fr)] gap-1 lg:grid-cols-[19rem_minmax(0,1fr)] lg:grid-rows-1 lg:items-stretch lg:gap-8">

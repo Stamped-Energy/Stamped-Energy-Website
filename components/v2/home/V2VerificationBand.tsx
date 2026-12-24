@@ -5,9 +5,10 @@ import { useId, useRef } from "react";
 import { SIGNATURE } from "@/components/v2/home/signature";
 import { usePlantCanvas } from "@/components/v2/plant/usePlantCanvas";
 import { RevealHeading } from "@/components/v2/shared/RevealHeading";
+import { PlayButton } from "@/components/v2/shared/ScenePlayer";
 import { v2HomeContent } from "@/lib/content";
 import { clamp, lerp, smootherstep } from "@/lib/motion/scroll-curve";
-import { useTrack } from "@/lib/motion/useTrack";
+import { usePlayer } from "@/lib/motion/usePlayer";
 
 const { verification } = v2HomeContent;
 
@@ -74,7 +75,8 @@ export function V2VerificationBand() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
 
-  const progress = useTrack(trackRef, (p) => {
+  // It plays once when it comes into view and stays on the signed slip.
+  const player = usePlayer(trackRef, { seconds: [8.5], stills: [1], loop: false, apply: (p) => {
     if (trackRef.current) {
       trackRef.current.style.setProperty("--in", smootherstep((p - 0.78) / 0.08).toFixed(3));
       trackRef.current.style.setProperty("--sign", clamp((p - 0.86) / 0.11).toFixed(3));
@@ -83,7 +85,8 @@ export function V2VerificationBand() {
     const v = smootherstep((p - 0.82) / 0.12);
     endRef.current.style.opacity = v.toFixed(3);
     endRef.current.style.transform = `translate3d(0, ${((1 - v) * 16).toFixed(1)}px, 0)`;
-  });
+  } });
+  const { progress, paused } = player;
 
   usePlantCanvas(canvasRef, (ctx, w, h) => {
     const wide = w >= 640;
@@ -193,16 +196,19 @@ export function V2VerificationBand() {
       ctx.arc(px, py - (wide ? 0 : 9), (wide ? 6 : 9) * arrived, 0, Math.PI * 2);
       ctx.fill();
     }
-  });
+  }, paused);
 
   return (
-    <div ref={trackRef} id="verification" data-nav-theme="dark" className="relative min-h-[250svh] scroll-mt-20 motion-reduce:min-h-0 bg-secondary text-white md:min-h-[280svh]">
-      <div className="sticky top-0 flex h-[100dvh] min-h-[600px] flex-col overflow-hidden pb-6 pt-20 md:min-h-[640px] md:pb-12 md:pt-28">
+    <div ref={trackRef} id="verification" data-nav-theme="dark" className="relative bg-secondary text-white">
+      <div className="flex h-[100svh] max-h-[1100px] min-h-[600px] flex-col overflow-hidden pb-6 pt-20 md:min-h-[640px] md:pb-12 md:pt-28">
         <div className="mx-auto flex min-h-0 w-full max-w-[1400px] flex-1 flex-col px-5 sm:px-6 lg:px-10">
+          <div className="flex items-start justify-between gap-6">
           <RevealHeading bySentence className="max-w-[19ch] text-balance font-display text-[clamp(2.1rem,4.6vw,4.1rem)] font-medium leading-[1.02] tracking-[-0.038em]">
             {verification.title}
           </RevealHeading>
-          <div className="relative mt-7 min-h-0 flex-1 md:mt-10">
+          <PlayButton player={player} tone="dark" />
+          </div>
+          <div className="relative mt-7 min-h-0 flex-1 opacity-[var(--veil,1)] md:mt-10">
             <canvas
               ref={canvasRef}
               className="absolute inset-0 h-full w-full font-display"

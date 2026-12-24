@@ -3,10 +3,11 @@
 import { useRef, useState } from "react";
 
 import { RevealHeading } from "@/components/v2/shared/RevealHeading";
+import { PlayButton, SceneTabs } from "@/components/v2/shared/ScenePlayer";
 import { useMotion } from "@/components/motion/MotionProvider";
 import { StampedMascot, type MascotMode } from "@/components/v2/mascot/StampedMascot";
-import { ScrollTrigger, useGSAP } from "@/lib/motion/gsap";
-import { clamp, lerp } from "@/lib/motion/scroll-curve";
+import { clamp } from "@/lib/motion/scroll-curve";
+import { usePlayer } from "@/lib/motion/usePlayer";
 import { cn } from "@/lib/utils";
 
 type LotRow = {
@@ -127,8 +128,12 @@ const SCENARIOS: AskScenario[] = [
   },
 ];
 
-/** Where the first answer is fully shown, as a share of the whole run. */
-const ANSWERED = 0.38 / SCENARIOS.length;
+/** Seconds each question plays, and the picture it stays on when a visitor picks it. */
+const LENGTHS = SCENARIOS.map(() => 9);
+const STILLS = SCENARIOS.map((_, i) => (i + 0.96) / SCENARIOS.length);
+/** The share of a question's time after which its answer is complete. */
+const SETTLED = 0.4;
+const TAGS = SCENARIOS.map((s) => s.tag);
 
 function pct(value: number, min: number, max: number): number {
   return Math.max(0, Math.min(100, ((value - min) / (max - min)) * 100));
@@ -147,46 +152,20 @@ export function AskAiShowcase({
   surface?: "light" | "muted";
 }) {
   const trackRef = useRef<HTMLElement>(null);
-  const railFillRef = useRef<HTMLDivElement>(null);
-  const [scrollP, setScrollP] = useState(0);
-  const { isReady, prefersReducedMotion } = useMotion();
-
-  useGSAP(
-    () => {
-      if (!trackRef.current) return;
-      // The first question is typed and answered on the way in, so the card is never empty once it is in place.
-      const read = (self: ScrollTrigger) => {
-        const pinnedAt = Math.min(0.9, (0.7 * window.innerHeight) / Math.max(1, self.end - self.start));
-        const p = clamp(self.progress);
-        return p < pinnedAt ? (p / pinnedAt) * ANSWERED : lerp(ANSWERED, 1, (p - pinnedAt) / (1 - pinnedAt));
-      };
-      const st = ScrollTrigger.create({
-        trigger: trackRef.current,
-        start: "top 70%",
-        end: "bottom bottom",
-        scrub: prefersReducedMotion ? true : 0.25,
-        invalidateOnRefresh: true,
-        onUpdate: (self) => {
-          const p = read(self);
-          setScrollP(p);
-          if (railFillRef.current) {
-            railFillRef.current.style.transform = `scaleX(${Math.max(0.05, p).toFixed(4)})`;
-          }
-        },
-      });
-      setScrollP(read(st));
-      return () => st.kill();
+  const { prefersReducedMotion } = useMotion();
+  const [{ activeIdx, localP }, setShown] = useState({ activeIdx: 0, localP: 0 });
+  const player = usePlayer(trackRef, {
+    seconds: LENGTHS,
+    stills: STILLS,
+    apply: (p, chapter) => {
+      // Once the answer is in, nothing changes until the next question, so nothing is drawn again.
+      const local = Math.round(Math.min(SETTLED, p * SCENARIOS.length - chapter) * 500) / 500;
+      setShown((now) => (now.activeIdx === chapter && now.localP === local ? now : { activeIdx: chapter, localP: local }));
     },
-    { scope: trackRef, dependencies: [isReady, prefersReducedMotion], revertOnUpdate: true },
-  );
-
-  // Split 0..1 cleanly into 3 equal scenario slices
-  const slice = 1 / SCENARIOS.length;
-  const activeIdx = Math.min(SCENARIOS.length - 1, Math.floor(scrollP * SCENARIOS.length * 0.999));
-  const localP = clamp((scrollP - activeIdx * slice) / slice);
+  });
   const scenario = SCENARIOS[activeIdx];
 
-  // Under reduced motion, show full question & answer immediately per scroll step.
+  // Under reduced motion, show full question & answer immediately.
   const isTyping = !prefersReducedMotion && localP < 0.13;
   const isThinking = !prefersReducedMotion && localP >= 0.13 && localP < 0.22;
   const shown = prefersReducedMotion ? 1 : clamp((localP - 0.13) / 0.24);
@@ -210,14 +189,14 @@ export function AskAiShowcase({
       id={id}
       data-nav-theme="light"
       className={cn(
-        "relative min-h-[205svh] scroll-mt-20 md:min-h-[220svh]",
+        "relative",
         surface === "muted" ? "bg-[#F6F6F8]" : "bg-white",
       )}
     >
-      <div className="sticky top-0 flex min-h-[100dvh] flex-col justify-center overflow-hidden pb-6 pt-20 md:pb-12 md:pt-28">
+      <div className="flex flex-col justify-center overflow-hidden py-16 md:py-28 lg:min-h-[min(100svh,1100px)]">
         <div className="mx-auto w-full max-w-[1400px] px-5 sm:px-6 lg:px-10">
           <div className="grid items-center gap-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-14">
-            {/* Left column: headline + pure scroll-driven question index (zero buttons) */}
+            {/* Left column: headline and the three questions */}
             <div className="flex min-w-0 flex-col">
               <div className="hidden items-center gap-3 md:flex">
                 <span className="font-display text-[0.88rem] font-medium text-on-surface-variant">
@@ -232,26 +211,21 @@ export function AskAiShowcase({
                 {body}
               </p>
 
-              <div className="mt-5 h-[2px] w-full md:mt-6 overflow-hidden rounded-full bg-black/[0.08]">
-                <div
-                  ref={railFillRef}
-                  className="h-full w-full origin-left bg-primary will-change-transform"
-                  style={{ transform: "scaleX(0.05)" }}
-                />
-              </div>
+              <SceneTabs name="Questions" labels={TAGS} player={player} className="mt-6 lg:hidden" />
 
               {/* On a phone the question is typed in the card below, so the list would say it twice. */}
-              <ol className="mt-5 hidden divide-y divide-outline-variant border-b border-outline-variant lg:block">
+              <ol className="mt-8 hidden border-b border-outline-variant lg:block">
                 {SCENARIOS.map((sc, idx) => {
-                  const isActive = idx === activeIdx;
+                  const isActive = idx === player.active;
                   return (
-                    <li
-                      key={sc.id}
-                      className={cn(
-                        "flex items-center justify-between gap-4 py-3.5 transition-opacity duration-300",
-                        isActive ? "opacity-100" : "opacity-70",
-                      )}
-                    >
+                    <li key={sc.id} className="relative border-t border-outline-variant">
+                      <span className="absolute -top-px left-0 h-0.5 w-full origin-left bg-primary" style={{ transform: `scaleX(var(--f${idx}, 0))` }} aria-hidden />
+                      <button
+                        type="button"
+                        aria-pressed={isActive}
+                        onClick={() => player.pick(idx)}
+                        className={cn("flex w-full cursor-pointer items-center justify-between gap-4 py-4 text-left transition-opacity duration-300 hover:opacity-100", isActive ? "opacity-100" : "opacity-75")}
+                      >
                       <span
                         className={cn(
                           "font-display text-[0.98rem] font-medium tracking-[-0.015em]",
@@ -268,14 +242,16 @@ export function AskAiShowcase({
                       >
                         {sc.tag}
                       </span>
+                      </button>
                     </li>
                   );
                 })}
               </ol>
+              <PlayButton player={player} className="mt-5 hidden lg:grid" />
             </div>
 
-            {/* Right column: live scroll-typed question + mascot reaction + assembled cited answer */}
-            <div className="min-w-0 w-full border border-on-surface/15 bg-white p-4 sm:p-7 md:p-9">
+            {/* Right column: the typed question, the mascot and the cited answer */}
+            <div className="min-w-0 w-full border border-on-surface/15 bg-white opacity-[var(--veil,1)] p-4 sm:p-7 md:p-9">
               {/* Typed prompt bar */}
               <div className="flex items-center gap-3.5 border-b border-on-surface pb-3 sm:pb-4">
                 <StampedMascot mode={mascotMode} size={42} className="shrink-0" label="Stamped assistant" />
@@ -466,6 +442,7 @@ export function AskAiShowcase({
                 })}
               </div>
             </div>
+            <PlayButton player={player} className="justify-self-end lg:hidden" />
           </div>
         </div>
       </div>

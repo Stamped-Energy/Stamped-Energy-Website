@@ -42,7 +42,7 @@ export function StoryScene({ title, chapters }: { title: string; chapters: reado
   );
 
   return (
-    <section ref={trackRef} data-nav-theme="dark" className="relative min-h-[300svh] bg-secondary text-white md:min-h-[340svh]">
+    <section ref={trackRef} data-nav-theme="dark" className="relative min-h-[230svh] bg-secondary text-white md:min-h-[260svh]">
       <h2 className="sr-only">{title}</h2>
       <div className="sticky top-0 h-[100lvh] min-h-[600px] overflow-hidden">
         {chapters.map((c, i) => (

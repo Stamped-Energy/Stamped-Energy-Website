@@ -1,13 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 
 import { usePlantCanvas } from "@/components/v2/plant/usePlantCanvas";
 import { usePlantSprites } from "@/components/v2/plant/usePlantSprites";
 import { RevealHeading } from "@/components/v2/shared/RevealHeading";
+import { PlayButton, SceneTabs } from "@/components/v2/shared/ScenePlayer";
 import { clamp, lerp, sampleWindow, smootherstep } from "@/lib/motion/scroll-curve";
-import { useTrack } from "@/lib/motion/useTrack";
+import { usePlayer } from "@/lib/motion/usePlayer";
 import { arrived, centreOf, drawAnatomyPlant, fitScale, FORGE, project, sensorOf, type AnatomyView, type Finish, type MachineId } from "@/lib/plant/anatomy";
 import { drawTag } from "@/lib/plant/tag";
 import { cn } from "@/lib/utils";
@@ -40,7 +41,11 @@ const LIFT = 980;
 /** On a phone the copy rises less, so both layers fit between the heading and the text. */
 const LIFT_SMALL = 640;
 const FINISHES: readonly Finish[] = ["dark", "ink", "hot"];
-/** Reduced motion: one finished picture per stage. */
+const NAMES = STAGES.map((s) => s.label);
+/** Where each stage starts, and the seconds it plays. The three tries need the most time. */
+const MARKS = [0, 0.225, 0.475, 0.725] as const;
+const LENGTHS = [5.5, 5, 13, 7.5] as const;
+/** One finished picture per stage. */
 const STILLS = [0.16, 0.42, 0.7, 0.97] as const;
 
 const RECORDS: readonly { id: MachineId; name: string; seed: number }[] = [
@@ -77,19 +82,11 @@ const CAMS_SMALL: readonly Cam[] = [
 export function V2WorldModelScroll() {
   const trackRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const barRef = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState(0);
 
   usePlantSprites(trackRef, FORGE, FINISHES);
 
-  const progress = useTrack(
-    trackRef,
-    (p) => {
-      setActive(Math.min(STAGES.length - 1, Math.floor(p * STAGES.length + 0.1)));
-      if (barRef.current) barRef.current.style.transform = `scaleX(${p.toFixed(4)})`;
-    },
-    { restSteps: STILLS },
-  );
+  const player = usePlayer(trackRef, { seconds: LENGTHS, marks: MARKS, stills: STILLS, ready: () => arrived(FORGE, "dark") > 0.5 });
+  const { progress, paused, active } = player;
 
   usePlantCanvas(canvasRef, (ctx, w, h, seconds) => {
     const p = progress.current;
@@ -109,7 +106,7 @@ export function V2WorldModelScroll() {
     const view: AnatomyView = {
       scale: fit * lerp(a.zoom, b.zoom, move) * (wide ? 1 : 1.12),
       cx: wide ? w * 0.66 : w * 0.5,
-      cy: wide ? h * 0.53 : h * 0.5,
+      cy: wide ? h * 0.53 : h * (h < 700 ? 0.465 : 0.45),
       focus: [lerp(a.focus[0], b.focus[0], move) + drift, lerp(a.focus[1], b.focus[1], move) - drift, lerp(a.focus[2], b.focus[2], move)],
     };
 
@@ -191,7 +188,7 @@ export function V2WorldModelScroll() {
       if (p >= 0.485 && testing > 0) {
         const t = TRIES[n];
         const show = copy * testing * step(f, 0, 0.1) * (n < TRIES.length - 1 ? 1 - step(f, 0.92, 1) : 1);
-        drawTag(ctx, heater, t.change, { font, size, stem: wide ? 180 : 88, show, tone: "white" });
+        drawTag(ctx, heater, t.change, { font, size, stem: wide ? 180 : h < 700 ? 60 : 88, show, tone: "white" });
         drawTag(ctx, sensorOf(FORGE, t.at, view, lift), t.result, {
           font,
           size,
@@ -221,23 +218,23 @@ export function V2WorldModelScroll() {
       label("Your plant", 0, "dark");
       label("Its model", lift, "white");
     }
-  });
+  }, paused);
 
   return (
     <section
       ref={trackRef}
       id="world-model"
       data-nav-theme="dark"
-      className="relative min-h-[420svh] scroll-mt-20 bg-secondary text-white md:min-h-[440svh]"
+      className="relative bg-secondary text-white"
     >
-      <div className="sticky top-0 h-[100lvh] min-h-[600px] overflow-hidden md:min-h-[640px]">
+      <div className="relative h-[100svh] max-h-[1100px] min-h-[600px] overflow-hidden md:min-h-[640px]">
         <canvas
           ref={canvasRef}
           role="img"
           aria-label="A forge line and its model. Records rise from each machine, a copy of the plant lifts off it, three changes are tried on the copy, and the one that holds goes down to the real heater."
-          className="absolute inset-0 h-full w-full font-display"
+          className="absolute inset-0 h-full w-full font-display opacity-[var(--veil,1)]"
         />
-        <div className="relative mx-auto flex h-[100dvh] min-h-[600px] max-w-[1400px] flex-col justify-between px-5 pb-6 pt-20 md:min-h-[640px] sm:px-6 md:pb-12 md:pt-28 lg:px-10">
+        <div className="relative mx-auto flex h-full max-w-[1400px] flex-col justify-between px-5 pb-6 pt-20 sm:px-6 md:pb-12 md:pt-28 lg:px-10">
           <RevealHeading className="max-w-[12ch] text-balance font-display text-[clamp(2.1rem,4.3vw,3.9rem)] font-medium leading-[1.01] tracking-[-0.038em]">
             Try a change there first.
           </RevealHeading>
@@ -259,14 +256,13 @@ export function V2WorldModelScroll() {
                 </li>
               ))}
             </ol>
-            <div className="mt-6 h-px w-full bg-white/20">
-              <div ref={barRef} className="h-full origin-left bg-primary" style={{ transform: "scaleX(0)" }} />
-            </div>
-            <div className="mt-4 flex items-center justify-between gap-4 text-[0.86rem] text-white/72">
+            <SceneTabs name="Steps" labels={NAMES} player={player} tone="dark" className="mt-6 md:gap-4" />
+            <div className="mt-2 flex items-center justify-between gap-4 text-[0.86rem] text-white/72">
               <Link href="/platform" className="border-b border-white/40 pb-0.5 font-display font-medium text-white transition-colors hover:border-primary">
                 Explore the platform
               </Link>
-              <span>Example line</span>
+              <span className="ml-auto">Example line</span>
+              <PlayButton player={player} tone="dark" />
             </div>
           </div>
         </div>

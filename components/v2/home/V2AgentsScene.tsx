@@ -6,9 +6,10 @@ import { useRef } from "react";
 import { drawAgentMarks } from "@/components/v2/agents/agent-marks";
 import { usePlantCanvas } from "@/components/v2/plant/usePlantCanvas";
 import { RevealHeading } from "@/components/v2/shared/RevealHeading";
+import { PlayButton } from "@/components/v2/shared/ScenePlayer";
 import { v2HomeContent } from "@/lib/content";
 import { clamp, sampleWindow, smootherstep } from "@/lib/motion/scroll-curve";
-import { useTrack } from "@/lib/motion/useTrack";
+import { usePlayer } from "@/lib/motion/usePlayer";
 
 const AREAS = v2HomeContent.improvementAreas;
 
@@ -20,10 +21,12 @@ const READS = [
   { title: "Press bearing, vibration each day", says: "Wearing out. Change it on Sunday" },
 ] as const;
 
-/** Reduced motion: one finished picture per agent. */
+/** Seconds each agent plays. */
+const LENGTHS = [6.5, 6.5, 6.5, 6.5] as const;
+/** One finished picture per agent. */
 const STILLS = [0.19, 0.44, 0.69, 1] as const;
 
-/** Holds on each agent, then moves to the next in the last fifth of its share of the scroll. */
+/** Holds on each agent, then moves to the next in the last fifth of its time. */
 function readStage(p: number) {
   const x = clamp(p, 0, 0.9999) * AREAS.length;
   const i = Math.floor(x);
@@ -39,7 +42,7 @@ export function V2AgentsScene() {
   const copyRefs = useRef<(HTMLParagraphElement | null)[]>([]);
   const readRefs = useRef<(HTMLDivElement | null)[]>([]);
 
-  const progress = useTrack(trackRef, (p) => {
+  const player = usePlayer(trackRef, { seconds: LENGTHS, stills: STILLS, apply: (p) => {
     const { stage, local } = readStage(p);
     readRefs.current.forEach((el, i) => {
       if (!el) return;
@@ -56,21 +59,22 @@ export function V2AgentsScene() {
         copy.style.transform = `translate3d(0, ${((1 - show) * 10).toFixed(1)}px, 0)`;
       }
     });
-  }, { restSteps: STILLS });
+  } });
+  const { progress, paused, active, pick } = player;
 
   usePlantCanvas(canvasRef, (ctx, w, h) => {
     const { stage, local } = readStage(progress.current);
     drawAgentMarks(ctx, w, h, stage, local, getComputedStyle(canvasRef.current!).fontFamily);
-  });
+  }, paused);
 
   return (
     <section
       ref={trackRef}
       id="agents"
       data-nav-theme="light"
-      className="relative min-h-[360svh] scroll-mt-20 bg-[#F6F6F7] md:min-h-[400svh]"
+      className="relative bg-[#F6F6F7]"
     >
-      <div className="sticky top-0 h-[100dvh] min-h-[600px] overflow-hidden pb-5 pt-20 md:min-h-[640px] md:pb-12 md:pt-28">
+      <div className="h-[100svh] max-h-[1100px] min-h-[600px] overflow-hidden pb-5 pt-20 md:min-h-[640px] md:pb-12 md:pt-28">
         <div className="mx-auto grid h-full max-w-[1400px] grid-rows-[auto_minmax(0,1fr)] gap-4 md:gap-10 px-5 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:grid-rows-1 lg:gap-16 lg:px-10">
           <div className="flex flex-col lg:justify-between">
             <RevealHeading className="max-w-[20ch] text-balance font-display text-[1.35rem] font-medium leading-[1.2] tracking-[-0.022em] text-on-surface md:text-[1.7rem]">
@@ -87,16 +91,18 @@ export function V2AgentsScene() {
                     }}
                     style={{ ["--on" as string]: i === 0 ? 1 : 0 }}
                   >
-                    <Link
-                      href={area.href}
-                      className="block w-fit font-display text-[clamp(1.72rem,7.4vw,3.5rem)] lg:text-[clamp(2.3rem,6.4vw,6rem)] font-medium leading-[1.02] tracking-[-0.045em] text-on-surface opacity-[calc(0.46+var(--on)*0.54)] hover:text-primary focus-visible:opacity-100"
+                    <button
+                      type="button"
+                      aria-pressed={i === active}
+                      onClick={() => pick(i)}
+                      className="block w-fit cursor-pointer text-left font-display text-[clamp(1.72rem,7.4vw,3.5rem)] lg:text-[clamp(2.3rem,6.4vw,6rem)] font-medium leading-[1.02] tracking-[-0.045em] text-on-surface opacity-[calc(0.46+var(--on)*0.54)] transition-opacity duration-300 hover:opacity-100 focus-visible:opacity-100"
                     >
                       {area.title}
-                    </Link>
+                    </button>
                   </li>
                 ))}
               </ul>
-              <div className="relative mt-3 h-[4.6rem] md:mt-5 md:h-[3.6rem] lg:mt-8 lg:h-[4.2rem]">
+              <div className="relative mt-3 h-[4.6rem] opacity-[var(--veil,1)] md:mt-5 md:h-[3.6rem] lg:mt-8 lg:h-[4.2rem]">
                 {AREAS.map((area, i) => (
                   <p
                     key={area.id}
@@ -110,10 +116,17 @@ export function V2AgentsScene() {
                   </p>
                 ))}
               </div>
+              <div className="mt-2 flex items-center justify-between gap-4 lg:mt-4">
+                <Link href={AREAS[active].href} className="border-b border-on-surface/30 pb-0.5 font-display text-[0.95rem] font-medium text-on-surface transition-colors hover:border-primary hover:text-primary">
+                  See the {AREAS[active].title.toLowerCase()} agent
+                </Link>
+                <PlayButton player={player} />
+              </div>
             </div>
           </div>
-          <div className="relative flex min-h-0 flex-col border-t border-on-surface pt-4 md:pt-5">
-            <div className="relative min-h-0 flex-1">
+          <div className="relative flex min-h-0 flex-col border-t border-on-surface/25 pt-4 md:pt-5">
+            <span className="absolute -top-px left-0 h-0.5 w-full origin-left bg-primary" style={{ transform: "scaleX(calc(var(--f0, 0) + var(--f1, 0) + var(--f2, 0) + var(--f3, 0)))" }} aria-hidden />
+            <div className="relative min-h-0 flex-1 opacity-[var(--veil,1)]">
               <canvas ref={canvasRef} className="font-display absolute inset-x-0 bottom-10 top-10 h-[calc(100%-5rem)] w-full md:bottom-16 md:top-14 md:h-[calc(100%-7.5rem)]" role="img" aria-label="Forty-eight marks that rearrange into what each agent watches" />
               {READS.map((r, i) => (
                 <div

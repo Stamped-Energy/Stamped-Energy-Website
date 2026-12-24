@@ -3,9 +3,10 @@
 import { useRef } from "react";
 
 import { usePlantCanvas } from "@/components/v2/plant/usePlantCanvas";
+import { PlayButton } from "@/components/v2/shared/ScenePlayer";
 import { v2HomeContent } from "@/lib/content";
 import { clamp, lerp, sampleWindow, smootherstep } from "@/lib/motion/scroll-curve";
-import { useTrack } from "@/lib/motion/useTrack";
+import { usePlayer } from "@/lib/motion/usePlayer";
 
 const { items, source } = v2HomeContent.figures;
 
@@ -83,7 +84,9 @@ const UNITS = [
   "Each mark is one per cent of today's energy cost.",
   "Each mark is one order in a hundred. The orange ones would have been late.",
 ] as const;
-/** Reduced motion: one finished picture per figure. */
+/** Seconds each figure plays. */
+const LENGTHS = [5.5, 5.5, 5.5, 5.5, 6.5] as const;
+/** One finished picture per figure. */
 const STILLS = [0.135, 0.335, 0.535, 0.735, 1] as const;
 
 const tint = (t: number) => `rgb(${[11, 14, 17].map((v, k) => Math.round(lerp(v, [247, 84, 64][k], clamp(t)))).join(",")})`;
@@ -95,9 +98,10 @@ export function FloorFigures() {
   const bigRefs = useRef<(HTMLDivElement | null)[]>([]);
   const listRefs = useRef<(HTMLLIElement | null)[]>([]);
 
-  const progress = useTrack(
-    trackRef,
-    (p) => {
+  const player = usePlayer(trackRef, {
+    seconds: LENGTHS,
+    stills: STILLS,
+    apply: (p) => {
       const x = clamp(p, 0, 0.9999) * items.length;
       items.forEach((_, i) => {
         const on = sampleWindow(x - i, [i ? -0.1 : -2, i ? 0.06 : -1, i === items.length - 1 ? 8 : 0.82, i === items.length - 1 ? 9 : 0.94]);
@@ -106,12 +110,11 @@ export function FloorFigures() {
           big.style.opacity = on.toFixed(3);
           big.style.transform = `translate3d(0, ${((1 - on) * (x > i ? -18 : 18)).toFixed(1)}px, 0)`;
         }
-        listRefs.current[i]?.style.setProperty("--fill", clamp(x - i).toFixed(3));
         listRefs.current[i]?.style.setProperty("--on", on.toFixed(3));
       });
     },
-    { restSteps: STILLS },
-  );
+  });
+  const { progress, paused, active, pick } = player;
 
   usePlantCanvas(canvasRef, (ctx, w, h) => {
     const x = clamp(progress.current, 0, 0.9999) * LAYOUTS.length;
@@ -161,13 +164,13 @@ export function FloorFigures() {
       }
     }
     ctx.globalAlpha = 1;
-  });
+  }, paused);
 
   return (
-    <section ref={trackRef} id="results" data-nav-theme="light" className="relative min-h-[440svh] scroll-mt-20 bg-white md:min-h-[520svh]">
-      <div className="sticky top-0 h-[100dvh] min-h-[600px] overflow-hidden pb-6 pt-20 md:min-h-[640px] md:pb-10 md:pt-28">
+    <section ref={trackRef} id="results" data-nav-theme="light" className="relative bg-white">
+      <div className="h-[100svh] max-h-[1100px] min-h-[640px] overflow-hidden pb-6 pt-20 md:min-h-[640px] md:pb-10 md:pt-28">
         <div className="mx-auto flex h-full max-w-[1400px] flex-col px-5 sm:px-6 lg:px-10">
-          <div className="relative h-[12.6rem] shrink-0 md:h-[13.5rem]" aria-hidden>
+          <div className="relative h-[12.6rem] shrink-0 opacity-[var(--veil,1)] md:h-[13.5rem]" aria-hidden>
             {items.map((item, i) => (
               <div
                 key={item.label}
@@ -189,27 +192,31 @@ export function FloorFigures() {
               </div>
             ))}
           </div>
-          <div className="relative my-8 min-h-0 flex-1 md:my-10">
+          <div className="relative my-7 min-h-0 flex-1 opacity-[var(--veil,1)] md:my-9">
             <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" role="img" aria-label="A hundred marks rearrange for each figure, and the share that a plant saves or gains turns orange." />
           </div>
-          <ul className="key-numbers grid shrink-0 grid-cols-2 gap-x-5 gap-y-3 md:grid-cols-5 md:gap-x-6">
+          <ul className="key-numbers grid shrink-0 grid-cols-5 gap-x-3 md:gap-x-6">
             {items.map((item, i) => (
               <li
                 key={item.label}
                 ref={(el) => {
                   listRefs.current[i] = el;
                 }}
-                style={{ ["--on" as string]: i ? 0 : 1, ["--fill" as string]: 0 }}
-                className="relative border-t border-outline-variant pt-3 last:col-span-2 md:last:col-span-1 font-display font-medium tracking-[-0.018em]"
+                style={{ ["--on" as string]: i ? 0 : 1 }}
+                className="relative border-t border-outline-variant font-display font-medium tracking-[-0.018em]"
               >
-                <span className="absolute -top-px left-0 h-0.5 w-full origin-left bg-primary" style={{ transform: "scaleX(var(--fill))" }} aria-hidden />
-                <p className="text-[0.95rem] leading-snug text-on-surface opacity-[calc(0.62+var(--on)*0.38)] md:text-[1.05rem]">
-                  Up to {item.value} {item.label}
-                </p>
+                <span className="absolute -top-px left-0 h-0.5 w-full origin-left bg-primary" style={{ transform: `scaleX(var(--f${i}, 0))` }} aria-hidden />
+                <button type="button" aria-label={`Up to ${item.value} ${item.label}`} aria-pressed={i === active} onClick={() => pick(i)} className="block min-h-11 w-full cursor-pointer pt-3 text-left text-[0.95rem] leading-snug text-on-surface opacity-[calc(0.66+var(--on)*0.34)] transition-opacity hover:opacity-100 md:text-[1.05rem]">
+                  <span className="md:hidden">{item.value}</span>
+                  <span className="hidden md:inline">Up to {item.value} {item.label}</span>
+                </button>
               </li>
             ))}
           </ul>
-          <p className="mt-4 shrink-0 text-[0.95rem] text-on-surface-variant">{source}</p>
+          <div className="mt-3 flex shrink-0 items-center justify-between gap-4">
+            <p className="text-[0.95rem] text-on-surface-variant">{source}</p>
+            <PlayButton player={player} />
+          </div>
         </div>
       </div>
     </section>

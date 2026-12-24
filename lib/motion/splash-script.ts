@@ -22,7 +22,7 @@ if(!g){tell("done");return{}}
 var blade=new Path2D("M-45.33-146.16L-44.22-128.04L-18.12-105.21L-.05-48.9L46.61-129.29L46.57-145.02Z");
 // The widest place inside the blade: the view passes through here.
 var PX=7,PY=-117.5,ROOM=27.9;
-var CLOSE=.95,STAGGER=.05,DIVE=1.3,CLOSED=CLOSE+STAGGER*7-.36;
+var CLOSE=.95,STAGGER=.05,DIVE=1.4,CLOSED=CLOSE+STAGGER*7-.36;
 var t=0,last=0,struck=-1,idle=0,spin=0,snap=0,ready=false,skip=false,through=false,drawn=false,next=box,w,h,unit,dpr;
 var frame=self.requestAnimationFrame?function(f){self.requestAnimationFrame(f)}:function(f){setTimeout(f,16)};
 
@@ -47,7 +47,7 @@ function draw(){
   if(next){
     w=next.w;h=next.h;dpr=next.dpr;next=null;
     cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
-    unit=Math.max(132,Math.min(200,Math.min(w,h)*.24))/292;
+    unit=Math.max(68,Math.min(96,Math.min(w,h)*.12))/292;
   }
   // A long pause is dropped instead of jumped over.
   var now=performance.now()/1000,dt=last?Math.min(now-last,.05):0;

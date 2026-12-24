@@ -8,9 +8,10 @@ import { drawMaterial } from "@/components/v2/home/decisions/material";
 import { drawOrder } from "@/components/v2/home/decisions/order";
 import { drawSettings } from "@/components/v2/home/decisions/settings";
 import { RevealHeading } from "@/components/v2/shared/RevealHeading";
+import { PlayButton, SceneTabs } from "@/components/v2/shared/ScenePlayer";
 import { usePlantCanvas } from "@/components/v2/plant/usePlantCanvas";
 import { clamp, sampleWindow } from "@/lib/motion/scroll-curve";
-import { useTrack } from "@/lib/motion/useTrack";
+import { usePlayer } from "@/lib/motion/usePlayer";
 
 /** Four kinds of plant-wide decision, each drawn as the document it is usually argued over. All of them are examples. */
 const DECISIONS = [
@@ -28,7 +29,7 @@ const DECISIONS = [
   },
   {
     id: "settings",
-    kind: "Process settings",
+    kind: "Process",
     question: "Can the furnace run faster without more scrap?",
     cases: [
       { name: "Today's setting", says: "Sound, but slow" },
@@ -65,9 +66,12 @@ const DECISIONS = [
 ] as const;
 
 const COUNT = DECISIONS.length;
+const KINDS = DECISIONS.map((d) => d.kind);
 /** When each case plays within its question. */
 const CASES = [[0.1, 0.3], [0.34, 0.51], [0.57, 0.77]] as const;
-/** Reduced motion: one finished picture per question. */
+/** Seconds each question plays. */
+const LENGTHS = [9.5, 9.5, 9.5, 10.5] as const;
+/** One finished picture per question. */
 const STILLS = [0.215, 0.465, 0.715, 1] as const;
 
 export function V2PlanScene() {
@@ -76,7 +80,7 @@ export function V2PlanScene() {
   const questionRefs = useRef<(HTMLDivElement | null)[]>([]);
   const tableRefs = useRef<(HTMLDivElement | null)[]>([]);
 
-  const progress = useTrack(trackRef, (p) => {
+  const player = usePlayer(trackRef, { seconds: LENGTHS, stills: STILLS, apply: (p) => {
     DECISIONS.forEach((_, i) => {
       const local = clamp(p * COUNT - i);
       const on = sampleWindow(p * COUNT - i, [i === 0 ? -1 : 0, i === 0 ? -0.5 : 0.07, i === COUNT - 1 ? 2 : 0.91, i === COUNT - 1 ? 3 : 0.98]);
@@ -89,7 +93,8 @@ export function V2PlanScene() {
       CASES.forEach(([from, to], c) => table.style.setProperty(`--c${c}`, step(local, from, to).toFixed(3)));
       table.style.setProperty("--pick", step(local, 0.74, 0.8).toFixed(3));
     });
-  }, { restSteps: STILLS });
+  } });
+  const { progress, paused } = player;
 
   usePlantCanvas(canvasRef, (ctx, w, h) => {
     const x = clamp(progress.current, 0, 0.9999) * COUNT;
@@ -99,22 +104,22 @@ export function V2PlanScene() {
     ctx.textBaseline = "middle";
     ctx.textAlign = "left";
     DECISIONS[n].draw(ctx, w, h, f, getComputedStyle(ctx.canvas).fontFamily);
-  });
+  }, paused);
 
   return (
     <section
       ref={trackRef}
       id="simulate"
       data-nav-theme="light"
-      className="relative min-h-[440svh] scroll-mt-20 bg-white md:min-h-[520svh]"
+      className="relative scroll-mt-0 bg-white"
     >
-      <div className="sticky top-0 h-[100dvh] min-h-[600px] overflow-hidden pb-5 pt-20 md:min-h-[640px] md:pb-10 md:pt-28">
+      <div className="h-[100svh] max-h-[1100px] min-h-[620px] overflow-hidden pb-5 pt-20 md:min-h-[660px] md:pb-10 md:pt-28">
         <div className="mx-auto flex h-full max-w-[1400px] flex-col px-5 sm:px-6 lg:px-10">
           <div className="flex shrink-0 flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
             <RevealHeading className="max-w-[19ch] text-balance font-display text-[clamp(1.75rem,4vw,3.6rem)] font-medium leading-[1.01] tracking-[-0.038em] text-on-surface">
               Make the big calls with the whole plant in view.
             </RevealHeading>
-            <div className="relative h-[4.3rem] lg:h-[5.6rem] lg:w-[25rem] lg:shrink-0">
+            <div className="relative h-[2.9rem] opacity-[var(--veil,1)] lg:h-[3.9rem] lg:w-[25rem] lg:shrink-0">
               {DECISIONS.map((d, i) => (
                 <div
                   key={d.id}
@@ -124,18 +129,19 @@ export function V2PlanScene() {
                   style={{ opacity: i === 0 ? 1 : 0 }}
                   className="absolute inset-x-0 bottom-0"
                 >
-                  <p className="text-[0.95rem] text-on-surface-variant">{d.kind}</p>
-                  <h3 className="mt-1 text-balance font-display text-[1.2rem] font-medium leading-[1.18] tracking-[-0.022em] text-on-surface lg:text-[1.6rem]">{d.question}</h3>
+                  <h3 className="text-balance font-display text-[1.2rem] font-medium leading-[1.18] tracking-[-0.022em] text-on-surface lg:text-[1.6rem]">{d.question}</h3>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="relative my-6 min-h-0 flex-1 md:my-9">
+          <SceneTabs name="Kinds of decision" labels={KINDS} player={player} className="mt-5 shrink-0 md:mt-8" />
+
+          <div className="relative mb-5 mt-2 min-h-0 flex-1 opacity-[var(--veil,1)] md:mb-8 md:mt-5">
             <canvas ref={canvasRef} className="absolute inset-0 h-full w-full font-display" role="img" aria-label={DECISIONS.map((d) => `${d.question} ${d.label}`).join(" ")} />
           </div>
 
-          <div className="relative h-[9.6rem] shrink-0 md:h-[5.4rem]">
+          <div className="relative h-[9.6rem] shrink-0 opacity-[var(--veil,1)] md:h-[5.4rem]">
             {DECISIONS.map((d, i) => (
               <div
                 key={d.id}
@@ -160,7 +166,10 @@ export function V2PlanScene() {
               </div>
             ))}
           </div>
-          <p className="shrink-0 text-[0.86rem] text-on-surface-variant">Example cases</p>
+          <div className="mt-1 flex shrink-0 items-center justify-between">
+            <p className="text-[0.88rem] text-on-surface-variant">Example cases</p>
+            <PlayButton player={player} />
+          </div>
         </div>
       </div>
     </section>
