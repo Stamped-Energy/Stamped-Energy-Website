@@ -166,7 +166,7 @@ export function PlatformPlantStage() {
       scale: base * mix(reach(from.zoom), reach(to.zoom)) * (1 - lift) * (1 - low * 0.18),
       cx: wide ? lerp(w * (0.6 + low * 0.07), w * 0.68, away) : w * 0.5,
       cy: wide ? lerp(h * (0.7 + low * 0.09), h * 0.55, away) : lerp(h * 0.79, h * 0.41, away) + Math.sin(k * Math.PI) * (a ? h * 0.1 : 0),
-      focus: [mix(from.focus[0], to.focus[0]) + Math.sin(seconds * 0.22) * 6, mix(from.focus[1], to.focus[1]), mix(from.focus[2], to.focus[2])],
+      focus: [mix(from.focus[0], to.focus[0]), mix(from.focus[1], to.focus[1]), mix(from.focus[2], to.focus[2])],
     };
     const lit = (id: MachineId) => (from.hot.includes(id) ? 1 - k : 0) + (to.hot.includes(id) ? k : 0);
     drawAnatomyPlant(ctx, PROCESS, view, {

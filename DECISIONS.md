@@ -1043,6 +1043,7 @@ The owner's likes and dislikes are listed in `docs/design/QUALITY_BAR.md` under 
 - **Build:** on Home the whole plant stays in view and rises in three layers: beds, bodies, then what is fitted last. No parts hang in the air, no centre line, and the camera only settles back. The scene is shorter. The Agents page keeps its part-by-part assembly.
 - **Press:** the moving part is placed from the width it was measured on (`of` in `live.json`), so a finish stored at another size still fits.
 - **Dark section:** the lifted copy casts black shadows and is a little below white. Outlines of the dark machines are mid grey (`web-sprites/quiet.mjs`, and the DARK colours in `render.mjs`).
+- **Still cameras:** plant scenes move only with the scroll. The slow drift on a clock made every thin edge blink as it crossed pixels.
 - **Agents scene:** an agent's story stays at its start until its turn, so its ending never shows early.
 
 **Consequences:** This replaces the camera and assembly parts of ADR-056 and ADR-060 on Home only.

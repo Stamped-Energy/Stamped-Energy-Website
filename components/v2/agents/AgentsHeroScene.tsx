@@ -43,7 +43,7 @@ export function AgentsHeroScene() {
       scale: fitScale(WORKSHOP, w * (wide ? 0.94 : 1.35), h * (wide ? 1.02 : 0.8)) * lerp(1.06, 1, p),
       cx: w * 0.5,
       cy: h * 0.62,
-      focus: [fx + Math.sin(seconds * 0.2) * 8, fy, 0],
+      focus: [fx, fy, 0],
     };
     drawAnatomyPlant(ctx, WORKSHOP, view, {
       finish: "dark",

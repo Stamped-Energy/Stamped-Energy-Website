@@ -100,13 +100,12 @@ export function V2WorldModelScroll() {
     const cams = wide ? CAMS : CAMS_SMALL;
     const a = cams[i];
     const b = cams[Math.min(i + 1, CAMS.length - 1)];
-    const drift = Math.sin(seconds * 0.25) * 14;
     const fit = wide ? fitScale(FORGE, w * 0.72, h * 0.92) : fitScale(FORGE, w * 1.2, h * 0.62);
     const view: AnatomyView = {
       scale: fit * lerp(a.zoom, b.zoom, move) * (wide ? 1 : 1.12),
       cx: wide ? w * 0.66 : w * 0.5,
       cy: wide ? h * 0.53 : h * (h < 700 ? 0.465 : 0.45),
-      focus: [lerp(a.focus[0], b.focus[0], move) + drift, lerp(a.focus[1], b.focus[1], move) - drift, lerp(a.focus[2], b.focus[2], move)],
+      focus: [lerp(a.focus[0], b.focus[0], move), lerp(a.focus[1], b.focus[1], move), lerp(a.focus[2], b.focus[2], move)],
     };
 
     const risen = step(p, 0.23, 0.4);

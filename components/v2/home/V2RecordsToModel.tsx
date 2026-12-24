@@ -51,12 +51,11 @@ export function V2RecordsToModel() {
     const near = 1 - step(p, 0.5, 0.92);
     const [mx, my] = centreOf(FORGE);
     const full = wide ? fitScale(FORGE, w * 1.02, h * 0.95, 300) : fitScale(FORGE, w * 1.95, h * 0.85);
-    const drift = Math.sin(seconds * 0.25) * 10 * step(p, 0.9, 1);
     const view: AnatomyView = {
       scale: full * lerp(1, 1.07, near),
       cx: w * (wide ? 0.515 : 0.5),
       cy: h * (wide ? 0.575 : 0.45),
-      focus: [mx + drift, my - drift, 0],
+      focus: [mx, my, 0],
     };
 
     const lit = step(p, 0.3, 0.36);

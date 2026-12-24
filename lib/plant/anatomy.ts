@@ -143,6 +143,10 @@ const GX = Math.SQRT1_2 * UNIT;
 const GY = Math.SQRT1_2 * 0.5 * UNIT;
 const GZ = Math.cos(Math.PI / 6) * UNIT;
 
+/**
+ * Move a view only with the scroll. A slow drift on a clock makes every thin line land on new pixels each frame, and the
+ * edges of the machines blink.
+ */
 /** Floor point `focus` sits at the canvas point `cx, cy`; `scale` is CSS pixels per sprite pixel. */
 export type AnatomyView = { scale: number; cx: number; cy: number; focus: readonly [number, number, number] };
 
