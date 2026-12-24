@@ -167,7 +167,7 @@ export const v2HomeContent = {
       { value: "40%", label: "less scrap", note: "Drifting lots are caught while they can still be saved.", machine: "cmm" },
       { value: "30%", label: "less downtime", note: "Wear is seen early and fixed at a planned stop.", machine: "forging-press" },
       { value: "15%", label: "better process efficiency", note: "Each machine runs nearer its own best setting.", machine: "induction-heater" },
-      { value: "10%", label: "lower energy costs", note: "Less heat is held for parts that are still waiting.", machine: "bogie-furnace" },
+      { value: "20%", label: "lower energy costs", note: "Less heat is held for parts that are still waiting.", machine: "bogie-furnace" },
       { value: "20%", label: "more orders on time", note: "The plan is rebuilt the moment the shift changes.", machine: "dispatch", target: true },
     ],
   },

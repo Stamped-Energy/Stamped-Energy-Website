@@ -52,8 +52,8 @@ const output: Layout = (i, done, w, h) => {
 };
 
 /** Energy: a load curve through the day, one block for each per cent. The peaks come off. */
-const LOAD = [3, 3, 4, 4, 6, 8, 8, 7, 5, 4, 4, 5, 7, 8, 8, 5, 3, 3, 3, 2] as const;
-const BLOCKS = LOAD.flatMap((tall, c) => Array.from({ length: tall }, (_, r) => ({ c, r, off: r >= 6 }))).sort((a, b) => Number(a.off) - Number(b.off));
+const LOAD = [3, 3, 3, 3, 7, 8, 8, 8, 5, 4, 3, 5, 8, 8, 8, 5, 3, 3, 3, 2] as const;
+const BLOCKS = LOAD.flatMap((tall, c) => Array.from({ length: tall }, (_, r) => ({ c, r, off: r >= 5 }))).sort((a, b) => Number(a.off) - Number(b.off));
 const energy: Layout = (i, done, w, h) => {
   const { c, r, off } = BLOCKS[Math.min(i, BLOCKS.length - 1)];
   const [cw, ch] = [w / LOAD.length, h / 8.6];
