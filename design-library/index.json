@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T11:15:37.180Z",
+  "generatedAt": "2026-12-24T11:39:47.840Z",
   "repository": "Stamped-Energy/Stamped-Energy-Website",
   "baseBranch": "cursor/v2-editorial-website-9a31",
   "sources": {
@@ -12421,7 +12421,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 5544
+      "bytes": 6007
     },
     {
       "id": "lib:tokens/readme.md",
