@@ -1,17 +1,18 @@
 import { icp } from "@/lib/content/icp";
 import { SITE_ORIGIN } from "@/lib/config/admin-host";
+import { SHARE_ORIGIN } from "@/lib/config/site-preview";
 
 export const SITE_URL = SITE_ORIGIN.replace(/\/$/, "");
 
 export const DEFAULT_OG_IMAGE_PATH = "/og-default.png";
 
-/** Bump when replacing public/og-default.png so social crawlers refetch the asset. */
-export const DEFAULT_OG_IMAGE_VERSION = "20261222-v2-editorial";
+/** Made by `share-image/render.mjs` in the design library. Bump when replacing public/og-default.png so social crawlers refetch the asset. */
+export const DEFAULT_OG_IMAGE_VERSION = "20261224-model";
 
-export const DEFAULT_OG_IMAGE = `${SITE_URL}${DEFAULT_OG_IMAGE_PATH}?v=${DEFAULT_OG_IMAGE_VERSION}`;
+export const DEFAULT_OG_IMAGE = `${SHARE_ORIGIN}${DEFAULT_OG_IMAGE_PATH}?v=${DEFAULT_OG_IMAGE_VERSION}`;
 
 export const DEFAULT_OG_IMAGE_ALT =
-  "Stamped · AI for plant operations. Find and test better ways to run your plant.";
+  "Stamped. Find and test better ways to run your plant. A billet heater and a forging press, with a working model of both above them.";
 
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 

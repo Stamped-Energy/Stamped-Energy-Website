@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { SITE_ORIGIN } from "@/lib/config/admin-host";
+import { SHARE_ORIGIN } from "@/lib/config/site-preview";
 import { siteConfig } from "@/lib/content";
 import {
   DEFAULT_OG_IMAGE,
@@ -19,6 +20,9 @@ export function absoluteUrl(path: string): string {
   }
   return path.startsWith("/") ? `${base}${path}` : `${base}/${path}`;
 }
+
+/** The address a shared link carries. The same as the canonical one, except on a preview copy. */
+export const shareUrl = (path: string) => absoluteUrl(path).replace(SITE_ORIGIN, SHARE_ORIGIN);
 
 /** Home canonical / og:url — must keep trailing slash (Next metadata API strips it on `/`). */
 export const HOME_CANONICAL_URL = absoluteUrl("/");
@@ -52,7 +56,7 @@ function resolveOgImage(image?: string | null): string {
   if (!image) {
     return DEFAULT_OG_IMAGE;
   }
-  return image.startsWith("http") ? image : absoluteUrl(image);
+  return image.startsWith("http") ? image : shareUrl(image);
 }
 
 function buildOpenGraphImages(image?: string | null) {
@@ -100,7 +104,7 @@ export function buildPageMetadata({
     openGraph: {
       title: displayTitle,
       description: metaDescription,
-      ...(isHome ? {} : { url }),
+      ...(isHome ? {} : { url: shareUrl(path) }),
       type,
       siteName: siteConfig.name,
       locale: "en_IN",
