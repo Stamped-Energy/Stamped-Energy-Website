@@ -15,9 +15,9 @@ export const aboutContent = {
     eyebrow: "About Stamped",
     title: "Helping plants run better.",
     description:
-      "Stamped is a small team from IIT Roorkee building AI for plant operations.",
-    heroImageSrc: "/industries/plant/steel/welding.jpg",
-    heroImageAlt: "Welder at work on a plant floor",
+      "Stamped is a team from IIT Roorkee building AI for plant operations.",
+    heroImageSrc: "/brand/v2/story-hot-bar.jpg",
+    heroImageAlt: "A plant worker watching a long hot steel bar move along the line",
   },
 
   story: {
