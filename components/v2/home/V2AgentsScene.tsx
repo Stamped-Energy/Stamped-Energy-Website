@@ -23,13 +23,18 @@ const READS = [
 /** One finished picture per agent. */
 const STILLS = [0.19, 0.44, 0.69, 1] as const;
 
+/** The link and the line change with the name, half way through each move. */
+const MARKS = [0, 0.225, 0.475, 0.725] as const;
+
 /** Holds on each agent, then moves to the next in the last fifth of its share of the scroll. */
 function readStage(p: number) {
   const x = clamp(p, 0, 0.9999) * AREAS.length;
   const i = Math.floor(x);
   const f = x - i;
   const move = i < AREAS.length - 1 ? smootherstep((f - 0.8) / 0.2) : 0;
-  return { stage: i + move, local: clamp(f / 0.72) };
+  // An agent that is still arriving has not started, so nothing of its ending shows early.
+  const played = (n: number) => (n < i ? 1 : n > i ? 0 : clamp(f / 0.72));
+  return { stage: i + move, played };
 }
 
 export function V2AgentsScene() {
@@ -39,12 +44,12 @@ export function V2AgentsScene() {
   const copyRefs = useRef<(HTMLParagraphElement | null)[]>([]);
   const readRefs = useRef<(HTMLDivElement | null)[]>([]);
 
-  const player = useChapters(trackRef, { stills: STILLS, apply: (p) => {
-    const { stage, local } = readStage(p);
+  const player = useChapters(trackRef, { stills: STILLS, marks: MARKS, apply: (p) => {
+    const { stage, played } = readStage(p);
     readRefs.current.forEach((el, i) => {
       if (!el) return;
       el.style.opacity = sampleWindow(stage - i, [-0.4, -0.06, 0.06, 0.4]).toFixed(3);
-      el.style.setProperty("--says", (Math.round(stage) === i ? smootherstep((local - 0.72) / 0.2) : 0).toFixed(3));
+      el.style.setProperty("--says", smootherstep((played(i) - 0.72) / 0.2).toFixed(3));
     });
     AREAS.forEach((_, i) => {
       const on = clamp(1 - Math.abs(stage - i) * 1.6);
@@ -60,8 +65,8 @@ export function V2AgentsScene() {
   const { progress, active, pick } = player;
 
   usePlantCanvas(canvasRef, (ctx, w, h) => {
-    const { stage, local } = readStage(progress.current);
-    drawAgentMarks(ctx, w, h, stage, local, getComputedStyle(canvasRef.current!).fontFamily);
+    const { stage, played } = readStage(progress.current);
+    drawAgentMarks(ctx, w, h, stage, played, getComputedStyle(canvasRef.current!).fontFamily);
   });
 
   return (

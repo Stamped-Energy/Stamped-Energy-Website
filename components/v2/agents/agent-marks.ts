@@ -102,7 +102,8 @@ export function drawAgentMarks(
   h: number,
   /** 0 to 3. Fractions are part-way between two agents. */
   stage: number,
-  local: number,
+  /** How far each agent's own story has played, 0 to 1. It is 0 until its turn, also while its marks are arriving. */
+  show: (n: number) => number,
   font: string,
 ) {
   const small = w < 520;
@@ -113,7 +114,6 @@ export function drawAgentMarks(
   const to = Math.min(3, from + 1);
   const mix = stage - from;
   const guide = (n: number) => clamp(1 - Math.abs(stage - n) * 4);
-  const show = (n: number) => (Math.round(stage) === n ? local : 0);
 
   ctx.save();
   ctx.textBaseline = "middle";
@@ -165,7 +165,7 @@ export function drawAgentMarks(
       ctx.fillRect(0, p.y(row), w, p.tall);
     });
     // Press 2 stops: an open box for as long as it is down.
-    const down = ease(local, 0.06, 0.2);
+    const down = ease(show(2), 0.06, 0.2);
     if (show(2) > 0 && down > 0) {
       const long = lerp(0, STOP.to - STOP.from, down) * p.slot;
       ctx.fillStyle = `rgba(246,246,247,${g2})`;
@@ -173,14 +173,14 @@ export function drawAgentMarks(
       ctx.strokeStyle = `rgba(${INK},${0.8 * g2})`;
       ctx.lineWidth = 1.5;
       ctx.strokeRect(STOP.from * p.slot + 0.75, p.y(1) + 0.75, long - 1.5, p.tall - 1.5);
-      text("Stopped", STOP.from * p.slot + size * 0.8, p.y(1) + p.tall / 2, g2 * ease(local, 0.64, 0.72));
+      text("Stopped", STOP.from * p.slot + size * 0.8, p.y(1) + p.tall / 2, g2 * ease(show(2), 0.64, 0.72));
     }
   }
   if (g3 > 0) along([small ? "7 weeks ago" : "Seven weeks ago", small ? "" : "", ""], g3);
 
   const marks = Array.from({ length: COUNT }, (_, i) => {
     const k = smootherstep(clamp(mix * 1.6 - (i / COUNT) * 0.6));
-    const a = SHAPES[from](i, mix > 0 && from !== Math.round(stage) ? 1 : local, box);
+    const a = SHAPES[from](i, show(from), box);
     if (k <= 0) return { ...a, i };
     const b = SHAPES[to](i, show(to), box);
     return { i, x: lerp(a.x, b.x, k), y: lerp(a.y, b.y, k), w: lerp(a.w, b.w, k), h: lerp(a.h, b.h, k), hot: lerp(a.hot, b.hot, k), hollow: lerp(a.hollow, b.hollow, k) };
