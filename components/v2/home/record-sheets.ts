@@ -44,7 +44,7 @@ const NOTES = [
   [0.5, "Tray 4 short by 2", false],
   [0.655, "Press tripped", true],
   [0.735, "Heater left on", false],
-  [0.85, "Restarted 12:10", true],
+  [0.85, "Restarted 12:10", false],
 ] as const;
 const CARDS = [0.07, 0.24, 0.41, 0.56, 0.71, 0.88];
 /** A controlled heater hunts around its setting. When the press stops, heat climbs fast and drains away slowly. */

@@ -74,7 +74,7 @@ spacing:
 | Layer | File | What it owns |
 |-------|------|----------------|
 | Site chrome colors | `styles/theme.css` | All `--brand-*`, semantics, motion easing vars |
-| Font loading | `app/layout.tsx` | Hanken Grotesk, DM Sans, Azeret Mono via `next/font/google` |
+| Font loading | `app/layout.tsx` | Hanken Grotesk, DM Sans, Azeret Mono, Kalam (handwriting on records only) via `next/font/google` |
 | CSS font aliases | `app/globals.css` | `--font-display`, `--font-sans`, `--font-mono` |
 | Token doc (human + agents) | `docs/design/brand-tokens.md` | Locked palette, type roles, motion tokens |
 | Motion scene colors (legacy slots) | `components/motion-slots/*.css` | v1 chapter fills until page rebuilds — §8 |

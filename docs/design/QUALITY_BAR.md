@@ -32,9 +32,10 @@ Start with the document or object people already argue over, then draw that.
 | An investment | The plant layout from above, with trays queueing | `components/v2/home/decisions/equipment.ts` |
 | A plan being reworked | A shift plan: one job lifted off a stopped press and set down on another | `components/v2/agents/agent-marks.ts` |
 | A lot under inspection | Flanges with a bore and bolt holes, passed by a gauge | `components/v2/agents/agent-marks.ts` |
+| A bearing wearing | A vibration spectrum with shaft and bearing peaks named | `components/v2/agents/agent-marks.ts` |
 | Drift through a line | A bundle of traces, one per billet, leaving its limits | `components/v2/platform/DriftScene.tsx` |
-| Proposals against limits | Thirty lines meeting four gates, one signed off | `components/v2/home/V2VerificationBand.tsx` |
-| A result | The same hundred marks, rearranged for each figure | `components/v2/home/FloorFigures.tsx` |
+| Proposals against limits | Four change slips checked by hand, three refused with a reason, one signed | `components/v2/home/V2VerificationBand.tsx` |
+| A result | The record that would prove it: a scrap tally, a machine run strip, an output chart, a half-hour meter, a dispatch register | `components/v2/home/result-figures.ts` |
 
 Use a different kind of picture for each section. The isometric machines are one tool among many: at most two scenes on a page, and never as wallpaper. Do not reuse a picture on another page.
 
@@ -62,6 +63,24 @@ A plant head forgives a plain picture and never forgives a wrong one.
 - **Match the photograph to the industry.** A cement works has a preheater tower. A chemical works has columns. Look at the picture, not at its file name.
 - **The right person signs.** Process changes go to the process engineer. The shift lead gets checks to make on the floor.
 
+## Made by hand, not generated
+
+The owner's hardest note on an earlier version was that some pictures and movements felt AI generated. These are the signs, and what to do about each.
+
+| It looks generated when | Do this |
+|---|---|
+| A grid of identical shapes stands for a number | Draw the record that would prove the number, and make the count true in it |
+| A sine wave stands for a reading | Use `wander()` from `decisions/brush.ts`, and think about what the machine does: a heater hunts, then climbs fast and cools slowly |
+| Squiggles stand for writing | Write real words in the handwriting face, the ones a shift in charge would write |
+| Every trace looks alike | Give each record its own marks: blocks for stops, bars for energy, points for lab results |
+| Everything sits in a white card with a big soft shadow and round corners | Use the page itself, or paper with square corners and a thin edge |
+| Every label is a pill | Use a ruled line, a tag with square corners or a note in the margin |
+| Bundled curves flow from left to right | Show the decision itself: who proposed it, which limit it broke, who signed |
+| All parts are the same size, angle and spacing | Let each differ by a little, from a fixed `chance(i)` so it never flickers |
+| Things dissolve into each other | Slide one sheet over another, strike a number out, write the new one beside it |
+
+Handwriting (Kalam, `font-hand`) is only for what a person would write: register entries, corrections, ticks and a short note. Blue ink `#1E2F55` for the plant, orange for the change. Printed parts of a form stay in the body face. Never use it for headings, buttons or body copy.
+
 ## Layout and type
 
 - White ground, `#F6F6F7` plates, obsidian for one or two dark chapters. Orange fills carry white text only.
@@ -83,7 +102,7 @@ A plant head forgives a plain picture and never forgives a wrong one.
 
 ## What gets rejected
 
-Uppercase mono labels above headings, numbered sections used as decoration, grids of equal cards, fade-up on everything, fake live data, glows and gradients, thin childish line drawings, rounded boxes standing in for machines, bar pairs beside every option, tabs and timers that drive the story, and any picture that appears twice.
+Uppercase mono labels above headings, numbered sections used as decoration, grids of equal cards, fade-up on everything, fake live data, glows and gradients, thin childish line drawings, grids of identical icons, squiggles in place of words, rounded boxes standing in for machines, bar pairs beside every option, tabs and timers that drive the story, and any picture that appears twice.
 
 ## Before you say it is done
 

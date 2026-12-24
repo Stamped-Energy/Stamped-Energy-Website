@@ -108,8 +108,8 @@
 <text x="0" y="270.85" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="start" fill="#0B0E11">Temper</text>
 <text x="0" y="346.05" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="start" fill="#0B0E11">Check</text>
 <text x="0" y="421.25" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="start" fill="#0B0E11">Dispatch</text>
-<path d="M824.71 -1L872.29 -1A13 13 0 0 1 885.29 12L885.29 12A13 13 0 0 1 872.29 25L824.71 25A13 13 0 0 1 811.71 12L811.71 12A13 13 0 0 1 824.71 -1Z" fill="#0B0E11"/>
+<path d="M813.71 -1L883.29 -1A2 2 0 0 1 885.29 1L885.29 23A2 2 0 0 1 883.29 25L813.71 25A2 2 0 0 1 811.71 23L811.71 1A2 2 0 0 1 813.71 -1Z" fill="#0B0E11"/>
 <text x="821.46" y="17.55" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="13" text-anchor="start" fill="#FFFFFF">Promised</text>
-<path d="M816.8 368L948.12 368A14 14 0 0 1 962.12 382L962.12 382A14 14 0 0 1 948.12 396L816.8 396A14 14 0 0 1 802.8 382L802.8 382A14 14 0 0 1 816.8 368Z" fill="#F75440"/>
+<path d="M804.8 368L960.12 368A2 2 0 0 1 962.12 370L962.12 394A2 2 0 0 1 960.12 396L804.8 396A2 2 0 0 1 802.8 394L802.8 370A2 2 0 0 1 804.8 368Z" fill="#F75440"/>
 <text x="813.3" y="387.9" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="14" text-anchor="start" fill="#FFFFFF">Friday, no overtime</text>
 </svg>

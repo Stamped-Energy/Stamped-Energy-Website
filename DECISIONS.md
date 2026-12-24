@@ -950,3 +950,17 @@ Architecture and workflow decisions for this project.
 - **Layout:** the Platform opening clears its headline on small laptops, article figures are redrawn for phones, notes are shown large while there are fewer than four, and the mark leaves the column on article pages.
 - **Preview copy:** `SITE_PREVIEW=1` keeps a deployment out of search results and stops the enquiry form from saving or sending. The copy runs without database or mail settings, so it shows the bundled article. It must never be set on the live site.
 - **Design kit:** `design-library/kit/` holds approved frames, starters, vector drawings and preview tools.
+
+## ADR-058: Pictures that look made by people (24 Dec 2026)
+
+**Context:** The owner felt that some pictures and movements looked AI generated. The signs were grids of identical marks, sine waves used as readings, squiggles used as writing, soft floating cards, pill labels and bundles of flowing curves.
+
+**Decision:**
+- **Results:** each figure is drawn as the record that would prove it: a scrap tally, a machine run strip, an output chart, a half-hour meter and a dispatch register. The share that changes is counted exactly. One sheet slides over the next.
+- **Limits:** four change slips are checked by hand against the furnace's limits. Three are refused with a reason and one is signed by the process engineer.
+- **Records:** real entries in handwriting, a chart that behaves like a heater, ringed lab values and tie-on load tags.
+- **Agents:** maintenance shows a vibration spectrum with the shaft and bearing peaks named.
+- **Handwriting:** Kalam is added as `font-hand`, only for what a person would write on a record.
+- **Surfaces:** labels, cards and slips have square corners and thin edges. Large soft shadows are gone from these scenes.
+
+The signs and their remedies are in `docs/design/QUALITY_BAR.md` under "Made by hand, not generated".

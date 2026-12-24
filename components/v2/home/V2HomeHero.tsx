@@ -27,6 +27,12 @@ export function V2HomeHero() {
       v.pause();
       return;
     }
+    // The still picture stays until the film has a frame to show, so a slow machine never sees a black opening.
+    const show = () => {
+      v.style.opacity = "1";
+    };
+    if ("requestVideoFrameCallback" in v) v.requestVideoFrameCallback(show);
+    else (v as HTMLVideoElement).addEventListener("timeupdate", show, { once: true });
     // The film plays only while it can be seen.
     const seen = new IntersectionObserver((entries) => {
       if (entries[entries.length - 1].isIntersecting) v.play().catch(() => undefined);
@@ -143,7 +149,7 @@ export function V2HomeHero() {
               playsInline
               preload="metadata"
               aria-hidden="true"
-              className="absolute inset-0 h-full w-full object-cover object-center"
+              className="absolute inset-0 h-full w-full object-cover object-center opacity-0 transition-opacity duration-500"
             >
               <source src={hero.videoSmall} type="video/webm" media="(max-width: 767px)" />
               <source src={hero.video} type="video/webm" />

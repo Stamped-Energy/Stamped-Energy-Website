@@ -328,8 +328,8 @@
 <text x="1170.98" y="73.51" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="middle" fill="#0B0E11">Checks</text>
 <path d="M1135.77 303.97L1208.17 303.97L1208.17 324.97L1135.77 324.97Z" fill="#FFFFFF"/>
 <text x="1171.97" y="319.72" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="middle" fill="#475569">Dispatch</text>
-<path d="M661.03 302.44L741.39 302.44A14 14 0 0 1 755.39 316.44L755.39 316.44A14 14 0 0 1 741.39 330.44L661.03 330.44A14 14 0 0 1 647.03 316.44L647.03 316.44A14 14 0 0 1 661.03 302.44Z" fill="#F75440"/>
+<path d="M649.03 302.44L753.39 302.44A2 2 0 0 1 755.39 304.44L755.39 328.44A2 2 0 0 1 753.39 330.44L649.03 330.44A2 2 0 0 1 647.03 328.44L647.03 304.44A2 2 0 0 1 649.03 302.44Z" fill="#F75440"/>
 <text x="657.53" y="322.34" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="14" text-anchor="start" fill="#FFFFFF">Second press</text>
-<path d="M917.69 276.83L1012.61 276.83A14 14 0 0 1 1026.61 290.83L1026.61 290.83A14 14 0 0 1 1012.61 304.83L917.69 304.83A14 14 0 0 1 903.69 290.83L903.69 290.83A14 14 0 0 1 917.69 276.83Z" fill="#F75440"/>
+<path d="M905.69 276.83L1024.61 276.83A2 2 0 0 1 1026.61 278.83L1026.61 302.83A2 2 0 0 1 1024.61 304.83L905.69 304.83A2 2 0 0 1 903.69 302.83L903.69 278.83A2 2 0 0 1 905.69 276.83Z" fill="#F75440"/>
 <text x="914.19" y="296.73" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="14" text-anchor="start" fill="#FFFFFF">Longer furnace</text>
 </svg>

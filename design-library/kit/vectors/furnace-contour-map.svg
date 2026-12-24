@@ -59,7 +59,7 @@
 <path d="M910 54.88L936 54.88L936 80.88" fill="none" stroke="#0B0E11" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter"/>
 <path d="M910 329.28L936 329.28L936 303.28" fill="none" stroke="#0B0E11" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter"/>
 <path d="M338 329.28L312 329.28L312 303.28" fill="none" stroke="#0B0E11" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter"/>
-<path d="M667.02 315.28L805.62 315.28A14 14 0 0 1 819.62 329.28L819.62 329.28A14 14 0 0 1 805.62 343.28L667.02 343.28A14 14 0 0 1 653.02 329.28L653.02 329.28A14 14 0 0 1 667.02 315.28Z" fill="#0B0E11"/>
+<path d="M655.02 315.28L817.62 315.28A2 2 0 0 1 819.62 317.28L819.62 341.28A2 2 0 0 1 817.62 343.28L655.02 343.28A2 2 0 0 1 653.02 341.28L653.02 317.28A2 2 0 0 1 655.02 315.28Z" fill="#0B0E11"/>
 <text x="663.52" y="335.18" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="14" text-anchor="start" fill="#FFFFFF">Limits your team set</text>
 <path d="M0 392L1300 392" fill="none" stroke="rgba(11,14,17,0.500)" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter"/>
 <path d="M0.5 392L0.5 402" fill="none" stroke="rgba(11,14,17,0.500)" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter"/>
@@ -153,6 +153,6 @@
 <path d="M776.93 130.11A13 13 0 0 1 750.93 130.11A13 13 0 0 1 776.93 130.11M771.08 130.11L784.08 130.11M756.78 130.11L743.78 130.11M763.93 137.26L763.93 150.26M763.93 122.96L763.93 109.96" fill="none" stroke="#F75440" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round"/>
 <text x="455" y="299.3" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="14" text-anchor="start" fill="none" stroke="#F6F6F7" stroke-width="6" stroke-linejoin="round">Today</text>
 <text x="455" y="299.3" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="14" text-anchor="start" fill="#0B0E11">Today</text>
-<path d="M749.19 64.31L858.67 64.31A14 14 0 0 1 872.67 78.31L872.67 78.31A14 14 0 0 1 858.67 92.31L749.19 92.31A14 14 0 0 1 735.19 78.31L735.19 78.31A14 14 0 0 1 749.19 64.31Z" fill="#F75440"/>
+<path d="M737.19 64.31L870.67 64.31A2 2 0 0 1 872.67 66.31L872.67 90.31A2 2 0 0 1 870.67 92.31L737.19 92.31A2 2 0 0 1 735.19 90.31L735.19 66.31A2 2 0 0 1 737.19 64.31Z" fill="#F75440"/>
 <text x="745.69" y="84.21" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="14" text-anchor="start" fill="#FFFFFF">Faster and sound</text>
 </svg>

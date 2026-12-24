@@ -7,6 +7,7 @@ Working material for building new Stamped scenes to the approved standard. Read 
 | `reference/` | Approved frames from the site, desktop and phone. Put your work beside these before you call it finished. |
 | `vectors/` | The site's plant drawings as editable SVG, for slides, documents, Figma and posts. |
 | `templates/drawing.ts` | A finished small drawing, a chart recorder, that shows the drawing style in one page of code. |
+| `components/v2/home/result-figures.ts` | Not in this folder, but the best example of a drawn record: print, handwriting, ruled lines and an honest count. |
 | `templates/Scene.tsx` | A scroll scene with the sticky stage, headline, canvas and reduced-motion still already in place. |
 | `tools/draw.mjs` | Shows a drawing at several moments, desktop and phone, in a few seconds. No site needed. |
 | `tools/walk.mjs` | Photographs a whole page while it scrolls, so faults in the middle of a movement show up. |
@@ -18,7 +19,7 @@ Working material for building new Stamped scenes to the approved standard. Read 
 3. Register it in `tools/drawings.ts`, then look at it: `node design-library/kit/tools/draw.mjs sheet <name>`.
 4. Copy `templates/Scene.tsx`, put your drawing in it and write one headline and one line of text.
 5. Run the site and photograph the page: `node design-library/kit/tools/walk.mjs <name> <path> 1440 900 0.6`, then again at `390 844`.
-6. Compare with `reference/` and go through the seven tests.
+6. Compare with `reference/`, go through the seven tests, then the table "Made by hand, not generated".
 7. Run `node design-library/kit/tools/draw.mjs vectors` if a registered drawing changed, then rebuild the index.
 
 ## Rules for these files

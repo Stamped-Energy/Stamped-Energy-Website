@@ -31,6 +31,7 @@ export function svgContext(width: number, height: number) {
     closePath: () => void (path += "Z"),
     moveTo: (x: number, y: number) => void (path += `M${pt(x, y)}`),
     lineTo: (x: number, y: number) => void (path += `${path ? "L" : "M"}${pt(x, y)}`),
+    quadraticCurveTo: (a: number, b: number, x: number, y: number) => void (path += `Q${pt(a, b)} ${pt(x, y)}`),
     rect: (x: number, y: number, w: number, h: number) => void (path += `M${pt(x, y)}L${pt(x + w, y)}L${pt(x + w, y + h)}L${pt(x, y + h)}Z`),
     arc: (x: number, y: number, r: number, a: number, b: number, back = false) => {
       const turn = back ? -((a - b + Math.PI * 4) % (Math.PI * 2) || Math.PI * 2) : Math.min(Math.PI * 2, b - a);
@@ -75,7 +76,9 @@ export function svgContext(width: number, height: number) {
     const px = size() * zoom();
     const [cx, cy] = pt(x, y).split(" ").map(Number);
     const anchor = s.textAlign === "center" ? "middle" : s.textAlign === "right" ? "end" : "start";
-    return `<text x="${cx}" y="${n(cy + (s.textBaseline === "middle" ? px * 0.35 : 0))}" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="${n(px)}" text-anchor="${anchor}" ${paint}${look()}>${esc(t)}</text>`;
+    const hand = s.font.includes("Kalam");
+    const turn = (Math.atan2(s.m[1], s.m[0]) * 180) / Math.PI;
+    return `<text x="${cx}" y="${n(cy + (s.textBaseline === "middle" ? px * 0.35 : 0))}"${Math.abs(turn) > 0.05 ? ` transform="rotate(${n(turn)} ${cx} ${cy})"` : ""} font-family="${hand ? "Kalam, cursive" : "Hanken Grotesk, sans-serif"}" font-weight="${hand ? 400 : 500}" font-size="${n(px)}" text-anchor="${anchor}" ${paint}${look()}>${esc(t)}</text>`;
   };
   const ctx = new Proxy(api as Record<string, unknown>, {
     get: (t, k: string) => (k in t ? t[k] : (s as Record<string, unknown>)[k]),
