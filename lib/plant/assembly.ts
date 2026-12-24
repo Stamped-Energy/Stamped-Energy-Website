@@ -1,19 +1,20 @@
 /**
- * Puts the forge line's machines together from their parts: the bed, then the body, then everything fitted to it.
+ * Puts the forge line's machines together the way an exploded drawing does: foundation, frame, working parts, drive and
+ * pipework, then what the crew fits last. The parts hang in order above the bed on one centre line and close up in turn.
  * Pictures come from `web-sprites/render.mjs` with STAGES=1; the finished machine is the usual sprite.
  */
 import { clamp, smootherstep } from "@/lib/motion/scroll-curve";
 import { project, sprite, spriteBox, wash, type AnatomyView, type MachineId, type Plant } from "@/lib/plant/anatomy";
 import STAGES from "@/lib/plant/stages.json";
 
-type Group = "a" | "b" | "ab" | "c";
 type Box = { ox: number; oy: number; w: number; h: number };
-const GROUPS: readonly Group[] = ["a", "b", "ab", "c"];
-const boxOf = (id: MachineId, g: Group) => (STAGES as Record<string, Record<Group, Box>>)[id][g];
+/** `parts` are the steps alone. `joined[i]` is everything up to step i + 1, drawn together. */
+type Stages = { parts: Box[]; joined: Box[] };
+const stagesOf = (id: MachineId) => (STAGES as Record<string, Stages>)[id];
 
 const cache = new Map<string, HTMLImageElement>();
-function part(id: MachineId, g: Group) {
-  const key = `${id}-${g}`;
+function picture(id: MachineId, step: string) {
+  const key = `${id}-${step}`;
   let img = cache.get(key);
   if (!img) {
     img = new Image();
@@ -25,7 +26,11 @@ function part(id: MachineId, g: Group) {
   return img.complete && img.naturalWidth ? img : null;
 }
 export function preloadAssembly(plant: Plant) {
-  for (const m of plant.machines) for (const g of GROUPS) part(m.id, g);
+  for (const { id } of plant.machines) {
+    const { parts, joined } = stagesOf(id);
+    parts.forEach((_, i) => picture(id, `${i}`));
+    joined.forEach((_, i) => picture(id, `to${i + 1}`));
+  }
 }
 
 /** A soft shadow on the floor, made once from the machine's bed. */
@@ -34,7 +39,7 @@ const SPREAD = 90;
 function shadowOf(id: MachineId, img: HTMLImageElement) {
   let c = shadows.get(id);
   if (!c) {
-    const b = boxOf(id, "a");
+    const b = stagesOf(id).parts[0];
     c = document.createElement("canvas");
     c.width = Math.round((b.w + SPREAD * 2) / 3);
     c.height = Math.round((b.h + SPREAD * 2) / 3);
@@ -49,8 +54,14 @@ function shadowOf(id: MachineId, img: HTMLImageElement) {
   return c;
 }
 
-/** `u` runs 0 to 1 for one machine. Returns how far each group has settled. */
-const settle = (u: number) => [smootherstep(u / 0.36), smootherstep((u - 0.26) / 0.4), smootherstep((u - 0.58) / 0.42)] as const;
+/** How far above its seat each step hangs, in floor units. */
+const hang = (i: number) => (i ? 85 + i * 85 : 36);
+/** When step `i` of `n` comes down, as a share of the machine's own time. */
+const seat = (u: number, i: number, n: number) => {
+  const long = 0.76 / (n - 1);
+  const from = i ? 0.2 + (i - 1) * long : 0;
+  return smootherstep((u - from) / (i ? long * 1.12 : 0.18));
+};
 
 export function drawAssembly(
   ctx: CanvasRenderingContext2D,
@@ -65,48 +76,71 @@ export function drawAssembly(
     const u = clamp(o.build(i));
     if (u <= 0) continue;
     const k = v.scale * (m.size ?? 1);
-    const [a, b, c] = settle(u);
-    const place = (img: CanvasImageSource, box: Box, drop: number, alpha: number) => {
-      const at = project([m.x, m.y, drop], v);
+    const { parts, joined } = stagesOf(m.id);
+    const n = parts.length;
+    const down = parts.map((_, s) => seat(u, s, n));
+    const place = (img: CanvasImageSource | null, box: Box, lift = 0, alpha = 1) => {
+      if (!img || alpha <= 0) return;
+      const at = project([m.x, m.y, lift], v);
       ctx.globalAlpha = alpha;
       ctx.drawImage(img, at.x - box.ox * k, at.y - box.oy * k, box.w * k, box.h * k);
     };
-    /** A group comes down onto the machine, warm at first and cooling as it lands. */
-    const lower = (g: Group, t: number, from: number) => {
-      const img = part(m.id, g);
-      if (!img || t <= 0) return;
-      const drop = (1 - t) * from;
-      const alpha = clamp(t * 3.2);
-      place(img, boxOf(m.id, g), drop, alpha);
-      const warm = 0.42 * smootherstep((1 - t) / 0.6) * alpha;
-      if (warm > 0.01) place(wash(img, "#F75440"), boxOf(m.id, g), drop, warm);
-    };
 
-    const bed = part(m.id, "a");
+    const bed = picture(m.id, "0");
     if (bed) {
-      const box = boxOf(m.id, "a");
+      const box = parts[0];
       const at = project([m.x, m.y, 0], v);
-      ctx.globalAlpha = 0.14 * a + 0.2 * b;
+      ctx.globalAlpha = 0.12 * down[0] + 0.22 * down[1];
       ctx.drawImage(shadowOf(m.id, bed), at.x - (box.ox + SPREAD) * k, at.y - (box.oy + SPREAD - 26) * k, (box.w + SPREAD * 2) * k, (box.h + SPREAD * 2) * k);
     }
     const whole = sprite(plant.folder, m.id, "ink");
-    if (c >= 1 && whole) {
+    if (u >= 1 && whole) {
       const size = spriteBox(m.id);
-      place(whole, size, 0, 1);
+      place(whole, size);
       const heat = clamp(o.hot?.(i) ?? 0);
-      const hot = heat > 0.004 ? sprite(plant.folder, m.id, "hot") : null;
-      if (hot) place(hot, size, 0, heat);
+      if (heat > 0.004) place(sprite(plant.folder, m.id, "hot"), size, 0, heat);
       continue;
     }
-    if (b < 1) {
-      lower("a", a, 110);
-      lower("b", b, 520);
+
+    /** Everything up to a step as one picture, so parts that pass behind each other are right. */
+    const upTo = (s: number, alpha: number) => {
+      if (s === 0) place(bed, parts[0], 0, alpha);
+      else if (s === n - 1) place(whole, spriteBox(m.id), 0, alpha);
+      else place(picture(m.id, `to${s}`), joined[s - 1], 0, alpha);
+    };
+    const done = down.filter((t) => t >= 1).length;
+    // On a bare bed the centre line stands in front. Once there is a frame, the line runs down behind it.
+    if (done === 1) upTo(0, 1);
+
+    // The centre line the parts come down on. It shortens as the machine closes up.
+    let top = 0;
+    parts.forEach((_, s) => {
+      if (s >= done && s > 0) top = Math.max(top, hang(s) * (1 - down[s]) * clamp((u - 0.03 * s) / 0.05));
+    });
+    if (top > 2) {
+      const [foot, head] = [project([m.x, m.y, 0], v), project([m.x, m.y, top], v)];
+      ctx.globalAlpha = clamp(top / 60);
+      ctx.strokeStyle = "#F75440";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(foot.x, foot.y);
+      ctx.lineTo(head.x, head.y);
+      ctx.stroke();
     }
-    // The joined picture takes over as the body lands, so parts that pass behind each other are right.
-    const both = part(m.id, "ab");
-    if (both && b > 0.86) place(both, boxOf(m.id, "ab"), 0, smootherstep((b - 0.86) / 0.14));
-    lower("c", c, 380);
-    if (whole && c > 0.86) place(whole, spriteBox(m.id), 0, smootherstep((c - 0.86) / 0.14));
+    if (done > 1) upTo(done - 1, 1);
+
+    for (let s = done; s < n; s += 1) {
+      // Each part is solid almost at once, so nothing shows through it on the way down.
+      const shown = clamp((u - 0.03 * s) / 0.05);
+      if (shown <= 0) continue;
+      const img = picture(m.id, `${s}`);
+      const lift = hang(s) * (1 - down[s]) + 30 * (1 - smootherstep(shown));
+      place(img, parts[s], lift, shown);
+      // The one that is moving is warm.
+      const warm = 0.3 * Math.sin(Math.PI * down[s]) * shown;
+      if (img && warm > 0.01) place(wash(img, "#F75440"), parts[s], lift, warm);
+      if (down[s] > 0.9) upTo(s, (down[s] - 0.9) / 0.1);
+    }
   }
   ctx.restore();
 }

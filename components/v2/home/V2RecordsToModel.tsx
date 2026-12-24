@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-import { drawClock, drawSheet, SHEETS, type Rect } from "@/components/v2/home/record-sheets";
+import { cardOf, drawClock, drawSheet, SHEETS, type Rect } from "@/components/v2/home/record-sheets";
 import { usePlantCanvas } from "@/components/v2/plant/usePlantCanvas";
 import { usePlantSprites } from "@/components/v2/plant/usePlantSprites";
 import { RevealHeading } from "@/components/v2/shared/RevealHeading";
@@ -12,14 +12,14 @@ import { centreOf, drawAnatomyPlant, fitScale, FORGE, project, type AnatomyView,
 import { drawAssembly, preloadAssembly } from "@/lib/plant/assembly";
 
 const FINISHES: readonly Finish[] = ["ink", "hot"];
-/** Reduced motion: separate strips, one clock, the finished plant. */
+/** Reduced motion: separate cards, one clock, the finished plant. */
 const STILLS = [0, 0.36, 1] as const;
 /** When the first machine starts, the gap to the next, and how long each one takes. */
-const BUILD = { from: 0.55, gap: 0.041, long: 0.125 } as const;
+const BUILD = { from: 0.52, gap: 0.052, long: 0.125 } as const;
 
 const step = (p: number, from: number, to: number) => smootherstep((p - from) / (to - from));
 
-/** Six records, each on its own scale, slide onto one clock and lie down. Their marks clear, and the plant is put together on that ground. */
+/** Six record cards open out onto one clock and lie down. Their marks clear, and the plant is put together on that ground. */
 export function V2RecordsToModel() {
   const trackRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -40,7 +40,7 @@ export function V2RecordsToModel() {
   const progress = useTrack(
     trackRef,
     (p) => {
-      const windows = [[-2, -1, 0.4, 0.46], [-2, -1, 0.1, 0.16], [0.16, 0.22, 0.4, 0.46], [0.48, 0.55, 2, 3]] as const;
+      const windows = [[-2, -1, 0.4, 0.46], [-2, -1, 0.12, 0.18], [0.2, 0.26, 0.4, 0.46], [0.48, 0.55, 2, 3]] as const;
       partRefs.current.forEach((el, i) => {
         if (el) el.style.opacity = sampleWindow(p, windows[i]).toFixed(3);
       });
@@ -55,20 +55,22 @@ export function V2RecordsToModel() {
     const gutter = wide ? Math.max(40, (w - 1400) / 2 + 40) : 20;
     const box: Rect = { x: gutter, y: h * (wide ? 0.36 : 0.31), w: w - gutter * 2, h: h * (wide ? 0.49 : 0.53) };
 
-    // The camera follows the work around the line, then draws back until the plant fills the screen.
-    const near = step(p, 0.5, 0.62) * (1 - step(p, 0.82, 0.96));
-    const round = lerp(-2.75, 2.5, clamp((p - 0.5) / 0.4));
+    // The camera stays with the machine being built, then draws back until the plant fills the screen.
+    const near = step(p, 0.47, 0.56) * (1 - step(p, 0.86, 0.97));
+    const turn = clamp((p - BUILD.from - BUILD.long * 0.55) / BUILD.gap + 0.5, 0, FORGE.machines.length - 1);
+    const on = Math.min(FORGE.machines.length - 2, Math.floor(turn));
+    const [here, next, go] = [FORGE.machines[on], FORGE.machines[on + 1], smootherstep(turn - on)];
     const [mx, my] = centreOf(FORGE);
     const full = wide ? fitScale(FORGE, w * 1.02, h * 0.95, 300) : fitScale(FORGE, w * 1.95, h * 0.85);
     const drift = Math.sin(seconds * 0.25) * 10 * step(p, 0.9, 1);
     const view: AnatomyView = {
-      scale: full * lerp(1, wide ? 1.9 : 1.45, near),
-      cx: w * lerp(wide ? 0.515 : 0.5, wide ? 0.58 : 0.5, near),
-      cy: h * lerp(wide ? 0.575 : 0.45, wide ? 0.56 : 0.47, near),
-      focus: [lerp(mx, 940 + Math.cos(round) * 640, near) + drift, lerp(my, 245 + Math.sin(round) * 250, near) - drift, 0],
+      scale: full * lerp(1, wide ? 1.7 : 1.3, near),
+      cx: w * lerp(wide ? 0.515 : 0.5, wide ? 0.62 : 0.5, near),
+      cy: h * lerp(wide ? 0.575 : 0.45, wide ? 0.66 : 0.54, near),
+      focus: [lerp(mx, lerp(here.x, next.x, go), near) + drift, lerp(my, lerp(here.y, next.y, go), near) - drift, 0],
     };
 
-    const lit = step(p, 0.27, 0.35);
+    const lit = step(p, 0.3, 0.36);
     const down = step(p, 0.38, 0.53);
     const labels = 1 - step(p, 0.37, 0.42);
     const marks = 1 - step(down, 0.3, 0.9);
@@ -86,13 +88,16 @@ export function V2RecordsToModel() {
       ctx.save();
       ctx.transform(mix[0], mix[1], mix[2], mix[3], mix[4], mix[5]);
       ctx.globalAlpha = marks;
-      drawClock(ctx, box, SHEETS.length, { font, wide, show: step(p, 0.17, 0.27), labels, lit });
+      drawClock(ctx, box, SHEETS.length, { font, wide, show: step(p, 0.2, 0.3), labels, lit });
       const row = box.h / SHEETS.length;
+      const closed = step(p, 0.05, 0.14);
       SHEETS.forEach((sheet, i) => {
-        // One strip after another, so the eye can follow each onto the clock.
-        const k = step(p, 0.03 + i * 0.02, 0.17 + i * 0.02);
-        const slide = (1 - smootherstep(enter.current * 1.5 - i * 0.1)) * w * (i % 2 ? 0.5 : -0.5);
-        drawSheet(ctx, sheet, { x: box.x, y: box.y + i * row, w: box.w, h: row }, { k, slide, font, wide, labels, lit });
+        // One card after another opens out, so the eye can follow each onto the clock.
+        const open = step(p, 0.14 + i * 0.015, 0.23 + i * 0.015);
+        const card = cardOf(sheet, box, wide);
+        // Cards come up from below, straight, one after another.
+        card.y += (1 - smootherstep(enter.current * 1.5 - i * 0.1)) * h * 0.4;
+        drawSheet(ctx, sheet, card, { x: box.x, y: box.y + i * row, w: box.w, h: row }, { flat: closed, open, font, wide, labels, lit });
       });
       ctx.restore();
     }
@@ -113,13 +118,13 @@ export function V2RecordsToModel() {
   const small = "absolute bottom-0 left-0 font-display text-[1.05rem] font-medium leading-snug tracking-[-0.018em] text-on-surface md:text-[1.4rem]";
 
   return (
-    <section ref={trackRef} id="records" data-nav-theme="light" className="relative min-h-[460svh] scroll-mt-20 bg-white md:min-h-[580svh]">
+    <section ref={trackRef} id="records" data-nav-theme="light" className="relative min-h-[540svh] scroll-mt-20 bg-white md:min-h-[680svh]">
       <div className="sticky top-0 h-[100svh] min-h-[620px] overflow-hidden">
         <canvas
           ref={canvasRef}
           className="absolute inset-0 h-full w-full font-display"
           role="img"
-          aria-label="Six plant records, each on its own scale, slide onto one clock. The rows lie down and clear into a factory floor, and a forge line of seven machines is put together on it, part by part."
+          aria-label="Six plant record cards open out onto one clock. The rows lie down and clear into a factory floor, and a forge line of seven machines is put together on it, part by part."
         />
         <div className="relative mx-auto flex h-full max-w-[1400px] flex-col justify-between px-5 pb-8 pt-24 sm:px-6 md:pb-12 md:pt-28 lg:px-10">
           <div ref={part(0)}>

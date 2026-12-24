@@ -2,8 +2,9 @@
 //   node design-library/machines/anatomy/web-sprites/render.mjs <outdir> <finishes> <names...>
 //   node design-library/machines/anatomy/web-sprites/render.mjs out ink,dark,hot forging-press cmm
 // Writes <name>-<finish>.webp and meta.json (size, origin and sensor offset, as used in lib/plant/anatomy.ts).
-// STAGES=1 writes each machine in three groups of parts instead, for assembly scenes: <name>-<a|b|ab|c>.webp and
-// stages.json (size, and offset from the machine's floor origin). a = bed, b = body, ab = both, c = everything fitted after.
+// STAGES=1 writes each machine in the steps it is put together, for assembly scenes: <name>-<n>.webp is the parts of step n
+// alone, <name>-to<n>.webp is everything up to step n, drawn together so parts hide each other correctly. stages.json
+// holds the size of each picture and its offset from the machine's floor origin. The steps are in ORDER below.
 // The figures' own files are never changed: everything is built from a copy in a temporary folder.
 import {execFileSync} from 'node:child_process';import {cpSync} from 'node:fs';import {dirname} from 'node:path';import {fileURLToPath} from 'node:url';
 import {spawn} from 'node:child_process';import {mkdtempSync,rmSync,writeFileSync,readFileSync,mkdirSync,existsSync} from 'node:fs';import {tmpdir} from 'node:os';import {join} from 'node:path';import {createRequire} from 'node:module';
@@ -31,20 +32,32 @@ const HOT=`--anatomy-weight:.9px;--anatomy-paper:#fff;--anatomy-face:#FFF6F4;--a
 const DARK=`--anatomy-weight:.9px;--anatomy-paper:#1A2129;--anatomy-face:#2A343F;--anatomy-top:#35414E;--anatomy-shade-0:#12181E;--anatomy-shade-1:#19212A;--anatomy-shade-2:#202A34;--anatomy-shade-3:#27323D;--anatomy-hi:#F4F6F8;--anatomy-mid:#A9B4BF;--anatomy-lo:#6C7987;--anatomy-faint:#43505D;--anatomy-dot:#F4F6F8;--anatomy-lit-top:#7A2F24;--anatomy-lit-shade:#4E211A;--anatomy-lit:#F75440;--anatomy-halo-opacity:0;`;
 const V={ink:COOL,hot:HOT,dark:DARK};const meta=existsSync(join(out,'meta.json'))?JSON.parse(readFileSync(join(out,'meta.json'))):{};
 if(process.env.STAGES){
- const BED=['base','bogie','feeder','table','scale'],BODY=['structure','elevator','bridge','door','crosshead','process','handling'],stages={};
- const groupOf=q=>BED.includes(q)?'a':BODY.includes(q)?'b':'c';
+ // Foundation, frame, working parts, drive and pipework, then what the crew fits last.
+ const ORDER={
+  'billet-in':[['base'],['scale'],['structure','load'],['controls','utilities','sensor']],
+  'induction-heater':[['base'],['structure','feeder'],['process'],['drive','utilities'],['load','controls','sensor']],
+  'forging-press':[['base'],['structure'],['crosshead','process'],['drive','utilities'],['load','controls','sensor']],
+  'bogie-furnace':[['base','bogie'],['structure'],['door','burners'],['utilities'],['load','controls','instruments','sensor']],
+  'quench-tank':[['base'],['structure'],['elevator','process'],['drive','utilities'],['load','controls','sensor']],
+  'cmm':[['base'],['table'],['bridge'],['load','utilities'],['controls','sensor']],
+  'dispatch':[['base'],['scale','structure'],['load'],['handling'],['controls','utilities','sensor']],
+ },stages={};
  for(const n of names){
   const svg=readFileSync(join(work,'figures',n,`${n}-light.svg`),'utf8').replace(/viewBox="[^"]*"/,'viewBox="0 0 2400 1800" width="2400" height="1800"').replace('class="iso-svg iso stamped','style="'+COOL+'max-width:none;overflow:visible;animation:none" class="iso-svg iso stamped');
   await ev(`document.documentElement.innerHTML='<body style="margin:0;background:transparent"></body>';document.body.innerHTML=${JSON.stringify(svg)};document.querySelector('svg').setAttribute('data-theme','light');document.querySelectorAll('.iso-halo,[class*=halo]').forEach(e=>e.remove());1`);
-  const names2=await ev(`[...new Set([...document.querySelectorAll('[data-section]')].map(e=>e.dataset.section))]`);stages[n]={};
-  for(const g of ['a','b','ab','c']){
-   const show=names2.filter(q=>g.includes(groupOf(q)));
+  const names2=await ev(`[...new Set([...document.querySelectorAll('[data-section]')].map(e=>e.dataset.section))]`);stages[n]={parts:[],joined:[]};
+  const steps=ORDER[n]??[['base'],names2.filter(q=>q!=='base')];const missed=names2.filter(q=>!steps.flat().includes(q));
+  if(missed.length)throw new Error(`${n}: no step for ${missed}`);
+  const shoot=async(show,file)=>{
    const b=await ev(`(()=>{const on=${JSON.stringify(show)};let a=[1e9,1e9,-1e9,-1e9];for(const e of document.querySelectorAll('[data-section]')){const y=on.includes(e.dataset.section);e.style.display=y?'':'none'}for(const e of document.querySelectorAll('[data-section]')){if(e.style.display)continue;for(const q of e.querySelectorAll('path,circle,ellipse,line,rect')){const r=q.getBoundingClientRect();if(!r.width&&!r.height)continue;a=[Math.min(a[0],r.left),Math.min(a[1],r.top),Math.max(a[2],r.right),Math.max(a[3],r.bottom)]}}return a})()`);
    const x=Math.floor(b[0])-3,y=Math.floor(b[1])-3,w=Math.ceil(b[2]-x)+4,h=Math.ceil(b[3]-y)+4;
    const r=await S('Page.captureScreenshot',{format:'png',clip:{x,y,width:w,height:h,scale:sc},captureBeyondViewport:true,optimizeForSpeed:true});
-   await sharp(Buffer.from(r.data,'base64')).webp({quality:80,alphaQuality:88,effort:4}).toFile(join(out,`${n}-${g}.webp`));
-   stages[n][g]={ox:900-x,oy:900-y,w,h};
-  }
+   await sharp(Buffer.from(r.data,'base64')).webp({quality:76,alphaQuality:84,effort:6}).toFile(join(out,file));
+   return {ox:900-x,oy:900-y,w,h};
+  };
+  for(let i=0;i<steps.length;i++)stages[n].parts.push(await shoot(steps[i],`${n}-${i}.webp`));
+  // The first step is its own joined picture, and the last is the finished machine's usual sprite.
+  for(let i=1;i<steps.length-1;i++)stages[n].joined.push(await shoot(steps.slice(0,i+1).flat(),`${n}-to${i}.webp`));
   console.log(n,names2.join(' '));
  }
  writeFileSync(join(out,'stages.json'),JSON.stringify(stages,null,1));
