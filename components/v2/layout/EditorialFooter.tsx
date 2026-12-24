@@ -84,7 +84,7 @@ export function EditorialFooter() {
   return (
     <footer
       data-nav-theme="orange"
-      className="relative overflow-hidden bg-primary text-white"
+      className="relative -mt-px overflow-hidden bg-primary text-white"
     >
       <div className="relative z-10 mx-auto max-w-[1400px] px-5 pt-16 sm:px-6 md:pt-20 lg:px-10">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.35fr)] lg:gap-16">
