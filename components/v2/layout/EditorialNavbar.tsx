@@ -81,6 +81,12 @@ const OPEN_HEIGHT_PX = 62;
 const OPEN_HEIGHT_NARROW_PX = 56;
 // Exact rate measured from stamped.ai.studio: 0.18 deg per px scrolled
 const DEG_PER_PX = 0.18;
+/**
+ * Puts the mark, not the mark and its name, in the middle. The brand starts at the bar's centre line, so
+ * the mark needs only half its own 28px back, whatever the width of the name. GSAP takes over the -50% from the classes.
+ */
+const MARK_CENTRED = { xPercent: 0, yPercent: -50, x: -14 } as const;
+const BRAND_CENTRED = { xPercent: -50, yPercent: -50, x: 0 } as const;
 const MARK_SCALE_OPEN = 1;
 const MARK_SCALE_RETRACTED = 1.286; // 28px -> 36px smoothly via transform
 
@@ -262,7 +268,7 @@ export function EditorialNavbar() {
         height: retracted ? retractedPx : openH,
       });
       gsap.set(fadeEls, { opacity: retracted ? 0 : 1 });
-      gsap.set(brandCenter, { x: retracted ? 34 : 0 });
+      gsap.set(brandCenter, retracted ? MARK_CENTRED : BRAND_CENTRED);
       gsap.set(markEl, { scale: retracted ? markScale : MARK_SCALE_OPEN });
       return;
     }
@@ -276,14 +282,10 @@ export function EditorialNavbar() {
         height: retracted ? retractedPx : openH,
       });
       gsap.set(fadeEls, { opacity: retracted ? 0 : 1, x: 0 });
-      gsap.set(brandCenter, { x: retracted ? 34 : 0 });
+      gsap.set(brandCenter, retracted ? MARK_CENTRED : BRAND_CENTRED);
       gsap.set(markEl, { scale: retracted ? markScale : MARK_SCALE_OPEN });
       return;
     }
-
-    // Center the mark mathematically: inside brandCenter (flex gap 7px + "Stamped" ~68px), shift half the wordmark+gap width right when wordmark fades so the pinwheel NEVER moves off exact viewport center!
-    const wordmarkW = wordmark.offsetWidth || 68;
-    const centerShiftX = (wordmarkW + 7) / 2;
 
     const tl = gsap.timeline({ defaults: { overwrite: "auto" } });
     morphTlRef.current = tl;
@@ -296,7 +298,7 @@ export function EditorialNavbar() {
         ease: "sine.inOut",
       }, 0)
         .to(brandCenter, {
-          x: centerShiftX,
+          ...MARK_CENTRED,
           duration: 0.54,
           ease: FORGIS_EASE,
         }, 0.06)
@@ -320,7 +322,7 @@ export function EditorialNavbar() {
         ease: FORGIS_EASE,
       }, 0)
         .to(brandCenter, {
-          x: 0,
+          ...BRAND_CENTRED,
           duration: 0.5,
           ease: FORGIS_EASE,
         }, 0.02)
