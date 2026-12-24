@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRef } from "react";
 
 import { usePlantCanvas } from "@/components/v2/plant/usePlantCanvas";
@@ -215,6 +216,9 @@ export function FloorFigures() {
           </ul>
           <div className="mt-3 flex shrink-0 items-center justify-between gap-4">
             <p className="text-[0.95rem] text-on-surface-variant">{source}</p>
+            <Link href="/contact" className="ml-auto whitespace-nowrap border-b border-on-surface/30 pb-0.5 font-display text-[0.95rem] font-medium text-on-surface transition-colors hover:border-primary hover:text-primary md:text-[1.02rem]">
+              Book a site survey
+            </Link>
             <PlayButton player={player} />
           </div>
         </div>

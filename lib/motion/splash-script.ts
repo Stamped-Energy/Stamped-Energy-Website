@@ -22,7 +22,7 @@ if(!g){tell("done");return{}}
 var blade=new Path2D("M-45.33-146.16L-44.22-128.04L-18.12-105.21L-.05-48.9L46.61-129.29L46.57-145.02Z");
 // The widest place inside the blade: the view passes through here.
 var PX=7,PY=-117.5,ROOM=27.9;
-var CLOSE=.95,STAGGER=.05,DIVE=1.4,CLOSED=CLOSE+STAGGER*7-.36;
+var CLOSE=.95,STAGGER=.05,DIVE=1.4,CLOSED=CLOSE+STAGGER*7-.46;
 var t=0,last=0,struck=-1,idle=0,spin=0,snap=0,ready=false,skip=false,through=false,drawn=false,next=box,w,h,unit,dpr;
 var frame=self.requestAnimationFrame?function(f){self.requestAnimationFrame(f)}:function(f){setTimeout(f,16)};
 
@@ -64,15 +64,15 @@ function draw(){
   g.fillStyle="#F75440";
 
   // It settles upright from a quarter turn, and the growth takes over from there.
-  var cx=w/2,cy=h/2,turn=idle-(1-out(t/(CLOSED+.29)))*Math.PI/2;
+  var cx=w/2,cy=h/2,turn=idle-(1-out(t/(CLOSED+.39)))*Math.PI/2;
   if(struck<0){
     // Whichever blade is nearest the top is the one to pass through.
     snap=Math.round(turn/(Math.PI/4))*Math.PI/4;
     blades(turn,1,cx,cy,function(i){return apart(i,1)});
   }else{
     var d=t-struck,p=clamp(d/DIVE),far=Math.hypot(w,h)/2*1.04/(ROOM*unit);
-    // It grows at an even rate to the eye, gently at first.
-    var k=Math.exp(Math.log(far)*p*p*(3-2*p));
+    // It grows at an even rate to the eye, gently at first, and is already under way as the last blade lands.
+    var k=Math.exp(Math.log(far)*(.2*p+.8*p*p*(3-2*p)));
     var r=turn-snap+both(p*1.15)*Math.PI/8;
     var px=(PX*Math.cos(r)-PY*Math.sin(r))*unit,py=(PX*Math.sin(r)+PY*Math.cos(r))*unit;
     var stay=1-both(p*1.7),x=cx+px*(stay-k),y=cy+py*(stay-k);
@@ -89,7 +89,7 @@ function draw(){
         return{alpha:a.alpha*(1-both((d-.2-i*.03)/.36)),away:a.away};
       });
     }
-    if(p>.52&&!through){through=true;tell("through")}
+    if(p>.585&&!through){through=true;tell("through")}
     if(p>=1){tell("done");return}
   }
   if(!drawn){drawn=true;tell("drawn")}

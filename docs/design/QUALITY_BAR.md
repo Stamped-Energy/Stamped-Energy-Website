@@ -97,7 +97,9 @@ Do not imitate a hand-made look. An earlier pass added handwriting, paper and to
 
 - White ground, `#F6F6F7` plates, obsidian for one or two dark chapters. Orange fills carry white text only.
 - Headlines in Hanken Grotesk 500, tight, broken by hand into good lines. Body in DM Sans, about 45 characters wide.
-- Start every scene with something already moving. An empty stage at the top of a scroll looks broken.
+- **At most one scroll-led scene on a page**, and only where scrolling is the story: Home has the records becoming a model, Platform the walk past the machines, About its three chapters. Every other scene is one screen tall and plays by itself with `usePlayer`.
+- A scene that plays by itself lets the reader choose a part, keeps the part they chose, and has a pause button at the bottom right. Reduced motion shows finished pictures and keeps the choice.
+- Start every scene with something already on show. An empty stage looks broken.
 - Two pieces of text never share a place while they change over. The first is gone before the second arrives.
 - A headline stays clear of the drawing at 1280 by 720 and 1366 by 768, the common laptop sizes, as well as at 1440.
 - Body copy is 16 pixels or more, supporting labels 14 or more.
@@ -114,7 +116,7 @@ Do not imitate a hand-made look. An earlier pass added handwriting, paper and to
 
 ## What gets rejected
 
-Uppercase mono labels above headings, numbered sections used as decoration, grids of equal cards, fade-up on everything, fake live data, glows and gradients, thin childish line drawings, grids of identical icons, squiggles in place of words, handwriting faces, tilted paper, contour maps, rounded boxes standing in for machines, bar pairs beside every option, tabs and timers that drive the story, and any picture that appears twice.
+Uppercase mono labels above headings, numbered sections used as decoration, grids of equal cards, fade-up on everything, fake live data, glows and gradients, thin childish line drawings, grids of identical icons, squiggles in place of words, handwriting faces, tilted paper, contour maps, rounded boxes standing in for machines, bar pairs beside every option, and any picture that appears twice.
 
 ## Before you say it is done
 

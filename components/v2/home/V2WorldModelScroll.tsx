@@ -192,7 +192,8 @@ export function V2WorldModelScroll() {
         drawTag(ctx, sensorOf(FORGE, t.at, view, lift), t.result, {
           font,
           size,
-          stem: wide ? 40 : 22,
+          // On a phone the press result hangs below its sensor, clear of the change above.
+          stem: wide ? 40 : t.at === "forging-press" ? -30 : 22,
           show: copy * testing * step(f, 0.52, 0.64) * (n < TRIES.length - 1 ? 1 - step(f, 0.92, 1) : 1),
           tone: t.holds ? "orange" : "dark",
           mark: t.holds ? "tick" : "cross",
@@ -235,8 +236,8 @@ export function V2WorldModelScroll() {
           className="absolute inset-0 h-full w-full font-display opacity-[var(--veil,1)]"
         />
         <div className="relative mx-auto flex h-full max-w-[1400px] flex-col justify-between px-5 pb-6 pt-20 sm:px-6 md:pb-12 md:pt-28 lg:px-10">
-          <RevealHeading className="max-w-[12ch] text-balance font-display text-[clamp(2.1rem,4.3vw,3.9rem)] font-medium leading-[1.01] tracking-[-0.038em]">
-            Try a change there first.
+          <RevealHeading className="max-w-[14ch] text-balance font-display text-[clamp(2.1rem,4.3vw,3.9rem)] font-medium leading-[1.01] tracking-[-0.038em]">
+            Try a change on the model first.
           </RevealHeading>
 
           <div className="lg:max-w-[23rem]">

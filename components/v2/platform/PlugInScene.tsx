@@ -274,12 +274,9 @@ export function PlugInScene() {
     <section ref={trackRef} id="plug-in" data-nav-theme="light" className="relative bg-[#F6F6F7]">
       <div className="h-[100svh] max-h-[1100px] min-h-[600px] overflow-hidden pb-5 pt-20 md:min-h-[660px] md:pb-12 md:pt-28">
         <div className="mx-auto flex h-full max-w-[1400px] flex-col px-5 sm:px-6 lg:px-10">
-          <div className="flex items-start justify-between gap-6">
           <RevealHeading className="max-w-[18ch] text-balance font-display text-[clamp(2.1rem,4.6vw,4.2rem)] font-medium leading-[1] tracking-[-0.04em] text-on-surface">
             It plugs into what you already run.
           </RevealHeading>
-          <PlayButton player={player} />
-          </div>
           <div ref={stageRef} className="relative mt-14 min-h-0 flex-1 opacity-[var(--veil,1)] md:mt-16">
             <ul className="grid h-full grid-rows-6 gap-2 md:gap-2.5">
               {SOURCES.map((s, i) => (
@@ -304,9 +301,12 @@ export function PlugInScene() {
               aria-label="Example. Six records of one morning, each with its own clock, slide until 11:40 lines up on all of them. Together they show a die change that ran long."
             />
           </div>
-          <p ref={endRef} style={{ opacity: 0 }} className="mt-4 max-w-[70ch] text-[1rem] leading-6 text-on-surface-variant md:mt-6 md:text-[1.1rem] md:leading-7">
+          <div className="mt-4 flex items-end justify-between gap-6 md:mt-6 md:items-center">
+          <p ref={endRef} style={{ opacity: 0 }} className="max-w-[70ch] text-[1rem] leading-6 text-on-surface-variant md:text-[1.1rem] md:leading-7">
             Stamped lines up their clocks, units and names, and flags the gaps. No new hardware to begin. <span className="text-on-surface-variant/80">Example morning.</span>
           </p>
+          <PlayButton player={player} />
+          </div>
         </div>
       </div>
     </section>

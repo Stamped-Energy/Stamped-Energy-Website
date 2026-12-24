@@ -198,13 +198,7 @@ export function AskAiShowcase({
           <div className="grid items-center gap-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-14">
             {/* Left column: headline and the three questions */}
             <div className="flex min-w-0 flex-col">
-              <div className="hidden items-center gap-3 md:flex">
-                <span className="font-display text-[0.88rem] font-medium text-on-surface-variant">
-                  Example data
-                </span>
-              </div>
-
-              <RevealHeading bySentence className="md:mt-4 text-balance font-display text-[clamp(2.1rem,4.3vw,3.9rem)] font-medium leading-[1.02] tracking-[-0.038em] text-on-surface">
+              <RevealHeading bySentence className="text-balance font-display text-[clamp(2.1rem,4.3vw,3.9rem)] font-medium leading-[1.02] tracking-[-0.038em] text-on-surface">
                 {heading}
               </RevealHeading>
               <p className="mt-4 hidden max-w-md text-[1rem] md:block leading-7 md:text-[1.08rem] text-on-surface-variant">
@@ -247,7 +241,10 @@ export function AskAiShowcase({
                   );
                 })}
               </ol>
-              <PlayButton player={player} className="mt-5 hidden lg:grid" />
+              <div className="mt-4 hidden items-center justify-between lg:flex">
+                <span className="text-[0.95rem] text-on-surface-variant">Example data</span>
+                <PlayButton player={player} />
+              </div>
             </div>
 
             {/* Right column: the typed question, the mascot and the cited answer */}
@@ -258,7 +255,7 @@ export function AskAiShowcase({
                 <div className="min-w-0 flex-1">
                   <p className="flex justify-between gap-2 font-display text-[0.88rem] font-medium text-on-surface-variant">
                     <span>{isTyping || isThinking ? "Reading your records" : "From your records"}</span>
-                    <span className="font-normal md:hidden">Example data</span>
+                    <span className="font-normal lg:hidden">Example data</span>
                   </p>
                   <p className="mt-0.5 font-display text-[0.95rem] font-medium leading-snug text-on-surface sm:truncate sm:text-[1.1rem]">
                     {displayedQuestion}

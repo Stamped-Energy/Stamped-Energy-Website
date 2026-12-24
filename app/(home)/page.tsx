@@ -43,8 +43,8 @@ export default function HomePage() {
       <V2PlanScene />
       <V2AgentsScene />
       <V2VerificationBand />
-      <AskAiShowcase surface="muted" />
       <FloorFigures />
+      <AskAiShowcase surface="muted" />
       <V2FieldNotesBento />
       <V2HomeFaq />
       <V2ClosingBand />

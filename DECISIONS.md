@@ -1014,9 +1014,23 @@ The owner's likes and dislikes are listed in `docs/design/QUALITY_BAR.md` under 
 **Context:** The owner asked for a polished splash screen built around the logo, with the Forgis opening as inspiration.
 
 **Decision:**
-- **Picture:** the eight blades close in on a white sheet and, as they lock, the mark grows in one movement. The orange clears blade by blade to show the hero film inside the shape and the view passes through one blade into the page.
-- **Length:** about 2.2 seconds. The headline starts to rise before the sheet has gone.
+- **Picture:** the eight blades close in on a white sheet, at about a tenth of its height, and as they lock, the mark grows in one movement. The orange clears blade by blade to show the hero film inside the shape and the view passes through one blade into the page.
+- **Length:** about 2.3 seconds. The headline starts to rise before the sheet has gone.
 - **When:** each time Home is opened or reloaded. Moving between pages, section links, the back button and reduced motion skip it. A click, key, touch or scroll skips ahead.
 - **How:** a small script in the page itself (`lib/motion/splash-script.ts`), so it starts before the rest of the site has loaded. It waits for the first film picture for at most 5 seconds, with the mark turning slowly. The drawing runs in a worker, so the page starting up cannot make it stutter.
 
 **Consequences:** the hero entrance waits on `data-splash` in `styles/v2-editorial.css`. Keep both in step.
+
+## ADR-063: Scenes play by themselves (24 Dec 2026)
+
+**Context:** The owner passed on a critique: the pictures were good, but nothing happened unless the reader scrolled. Home was 36 screens tall, and about 31 of them were pinned scenes moved by the scroll. A site review the same day added that the results came late, and that the footer was not up to the rest.
+
+**Decision:**
+- **One scroll-led scene a page at most.** Home keeps the records becoming a model, Platform the walk past the machines, About its three chapters. All three are shorter.
+- **The rest play on their own clock** (`lib/motion/usePlayer.ts`) while about a third of them is in view, and stop when they leave. Each is one screen tall. The world model, the big calls, the agents, the results, ask your plant and the six-minute stop go round. The approval and the plug-in scene play once and stay finished.
+- **The reader is in charge:** a click on a question, step, agent or figure plays it and stays there. Every scene longer than five seconds has a pause button.
+- **Agents and Industries:** machines and photographs open once on arrival.
+- **Order:** the results come right after the approval scene, with a link to book a survey.
+- **Footer:** one brand block, three short link lists without repeats, one legal line, then the print.
+
+**Consequences:** Home is about 15 screens and Platform about 11. The scenes draw from the same 0 to 1 progress as before, so `useTrack` and `usePlayer` can be swapped. This replaces the rule against tabs and timers in the quality bar.

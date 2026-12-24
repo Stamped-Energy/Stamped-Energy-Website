@@ -38,7 +38,7 @@ export function FooterSkyline() {
   return (
     <div
       ref={wrapRef}
-      className="pointer-events-none relative w-full overflow-hidden sm:-mt-[min(4vw,44px)]"
+      className="pointer-events-none relative w-full overflow-hidden -mt-2 sm:-mt-[min(2vw,24px)]"
       aria-hidden
     >
       {/* The mask melts the top of the print into the page, so no edge can show in the sky. */}

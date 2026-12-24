@@ -202,12 +202,9 @@ export function V2VerificationBand() {
     <div ref={trackRef} id="verification" data-nav-theme="dark" className="relative bg-secondary text-white">
       <div className="flex h-[100svh] max-h-[1100px] min-h-[600px] flex-col overflow-hidden pb-6 pt-20 md:min-h-[640px] md:pb-12 md:pt-28">
         <div className="mx-auto flex min-h-0 w-full max-w-[1400px] flex-1 flex-col px-5 sm:px-6 lg:px-10">
-          <div className="flex items-start justify-between gap-6">
           <RevealHeading bySentence className="max-w-[19ch] text-balance font-display text-[clamp(2.1rem,4.6vw,4.1rem)] font-medium leading-[1.02] tracking-[-0.038em]">
             {verification.title}
           </RevealHeading>
-          <PlayButton player={player} tone="dark" />
-          </div>
           <div className="relative mt-7 min-h-0 flex-1 opacity-[var(--veil,1)] md:mt-10">
             <canvas
               ref={canvasRef}
@@ -235,9 +232,12 @@ export function V2VerificationBand() {
             <Signature className="h-12 w-auto shrink-0" />
           </div>
           {/* The full sentence waits for a wider screen: the drawing needs the room. */}
-          <div ref={endRef} style={{ opacity: 0 }} className="key-numbers mt-5 flex flex-col gap-1 md:mt-7 md:flex-row md:items-baseline md:justify-between md:gap-10">
+          <div className="mt-5 flex items-end justify-between gap-6 md:mt-7 md:items-center md:gap-10">
+          <div ref={endRef} style={{ opacity: 0 }} className="key-numbers flex flex-1 flex-col gap-1 md:flex-row md:items-baseline md:justify-between md:gap-10">
             <p className="font-display text-[1.35rem] font-medium tracking-[-0.022em] md:text-[1.8rem]">Your team approves what is left.</p>
             <p className="max-w-[46ch] text-[0.98rem] leading-7 text-white/72"><span className="hidden md:inline">{verification.body} </span><span className="text-white/60">Example drawing.</span></p>
+          </div>
+          <PlayButton player={player} tone="dark" />
           </div>
         </div>
       </div>

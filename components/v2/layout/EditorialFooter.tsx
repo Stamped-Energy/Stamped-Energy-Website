@@ -7,70 +7,34 @@ import { COMPANY_LINKEDIN_URL } from "@/lib/seo/constants";
 
 type FooterLink = { label: string; href: string };
 
-const FOOTER_COLUMNS: readonly {
-  title: string;
-  links: readonly FooterLink[];
-  spanMobile?: boolean;
-}[] = [
-  {
-    title: "Product",
-    links: [
-      { label: "Platform", href: "/platform" },
-      { label: "Agents", href: "/solutions" },
-      { label: "Industries", href: "/industries" },
-    ],
-  },
-  {
-    title: "Agents",
-    links: [
-      { label: "Process", href: "/solutions#process" },
-      { label: "Quality", href: "/solutions#quality" },
-      { label: "Planning", href: "/solutions#planning" },
-      { label: "Maintenance", href: "/solutions#maintenance" },
-    ],
-  },
-  {
-    title: "Company",
-    spanMobile: true,
-    links: [
-      { label: "About", href: "/about" },
-      { label: "Field Notes", href: "/case-studies" },
-      { label: "Book a site survey", href: "/contact" },
-    ],
-  },
+const EXPLORE: readonly FooterLink[] = [
+  { label: "Platform", href: "/platform" },
+  { label: "Industries", href: "/industries" },
+  { label: "Field Notes", href: "/case-studies" },
+  { label: "About", href: "/about" },
+];
+
+const AGENTS: readonly FooterLink[] = [
+  { label: "Process", href: "/solutions#process" },
+  { label: "Quality", href: "/solutions#quality" },
+  { label: "Planning", href: "/solutions#planning" },
+  { label: "Maintenance", href: "/solutions#maintenance" },
 ];
 
 /** White on orange: links answer with an underline, since the colour is already spent. */
 const LINK =
-  "underline decoration-transparent decoration-1 underline-offset-[5px] transition-colors duration-200 hover:decoration-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white";
+  "underline decoration-transparent decoration-1 underline-offset-[6px] transition-colors duration-200 hover:decoration-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white";
+const BIG = `inline-block whitespace-nowrap py-1 font-display text-[1.25rem] font-medium leading-[1.4] tracking-[-0.02em] md:text-[1.4rem] ${LINK}`;
+const TITLE = "text-[1rem] leading-6";
 
-function FooterColumn({
-  title,
-  links,
-  spanMobile,
-}: {
-  title: string;
-  links: readonly FooterLink[];
-  spanMobile?: boolean;
-}) {
+function LinkList({ title, titleHref, links }: { title: string; titleHref?: string; links: readonly FooterLink[] }) {
   return (
-    <div className={spanMobile ? "relative z-10 col-span-2 sm:col-span-1" : "relative z-10"}>
-      <p className="border-t border-white/45 pt-4 font-display text-[1.02rem] font-semibold tracking-[-0.01em]">
-        {title}
-      </p>
-      <ul
-        className={
-          spanMobile
-            ? "mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5 sm:block sm:space-y-2.5"
-            : "mt-4 space-y-2.5"
-        }
-      >
+    <div>
+      <p className={TITLE}>{titleHref ? <Link href={titleHref} className={LINK}>{title}</Link> : title}</p>
+      <ul className="mt-3 md:mt-4">
         {links.map((link) => (
           <li key={link.href}>
-            <Link
-              href={link.href}
-              className={`whitespace-nowrap text-[1.02rem] font-medium leading-7 ${LINK}`}
-            >
+            <Link href={link.href} className={BIG}>
               {link.label}
             </Link>
           </li>
@@ -86,62 +50,51 @@ export function EditorialFooter() {
       data-nav-theme="orange"
       className="relative -mt-px overflow-hidden bg-primary text-white shadow-[0_1px_0_var(--color-primary)]"
     >
-      <div className="relative z-10 mx-auto max-w-[1400px] px-5 pt-16 sm:px-6 md:pt-20 lg:px-10">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.35fr)] lg:gap-16">
-          <div className="max-w-xs">
+      <div className="relative z-10 mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
+        <div className="grid gap-12 border-t border-white/50 pb-12 pt-10 md:pb-16 md:pt-14 lg:grid-cols-12 lg:gap-x-8">
+          <div className="lg:col-span-5">
             <Link
               href="/"
               aria-label="Stamped home"
-              className="inline-flex items-center gap-[10px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white [&_path]:fill-white"
+              className="inline-flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white md:gap-4 [&_path]:fill-white [&_svg]:size-11 md:[&_svg]:size-14"
             >
-              <StampedMarkSvg size={36} />
-              <span className="font-display text-[1.85rem] font-semibold leading-none tracking-[-0.035em]">
+              <StampedMarkSvg size={56} />
+              <span className="font-display text-[2.4rem] font-semibold leading-none tracking-[-0.045em] md:text-[3.2rem]">
                 {siteConfig.name}
               </span>
             </Link>
-
-            <p className="mt-5 font-display text-[1.25rem] font-medium leading-snug tracking-[-0.015em]">
+            <p className="mt-4 font-display text-[1.25rem] font-medium leading-snug tracking-[-0.02em] md:mt-6 md:text-[1.4rem]">
               AI for plant operations.
             </p>
+          </div>
 
-            <div className="mt-7 space-y-1 text-[1rem] font-medium leading-7">
-              <p>© {new Date().getFullYear()} Stamped. All rights reserved.</p>
-              <p className="flex flex-wrap items-center gap-2">
-                <a
-                  href={`mailto:${siteConfig.contactEmail}`}
-                  className={LINK}
-                >
-                  {siteConfig.contactEmail}
-                </a>
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-[1fr_1fr_1.5fr] lg:col-span-7 lg:gap-x-8">
+            <LinkList title="Explore" links={EXPLORE} />
+            <LinkList title="Agents" titleHref="/solutions" links={AGENTS} />
+            <div className="col-span-2 sm:col-span-1">
+              <p className={TITLE}>Contact</p>
+              <ul className="mt-3 md:mt-4">
+                <li>
+                  <a href={`mailto:${siteConfig.contactEmail}`} className={BIG}>
+                    {siteConfig.contactEmail}
+                  </a>
+                </li>
                 {COMPANY_LINKEDIN_URL ? (
-                  <>
-                    <span aria-hidden>
-                      /
-                    </span>
-                    <a
-                      href={COMPANY_LINKEDIN_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={LINK}
-                    >
+                  <li>
+                    <a href={COMPANY_LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className={BIG}>
                       LinkedIn
                     </a>
-                  </>
+                  </li>
                 ) : null}
-              </p>
+              </ul>
             </div>
           </div>
-
-          <div className="grid grid-cols-2 gap-x-6 gap-y-9 sm:grid-cols-3 sm:gap-x-8">
-            {FOOTER_COLUMNS.map((col) => (
-              <FooterColumn
-                key={col.title}
-                title={col.title}
-                links={col.links}
-                spanMobile={col.spanMobile}
-              />
-            ))}
-          </div>
+        </div>
+        <div className="flex items-center justify-between gap-6 border-t border-white/50 pt-4 text-[1rem] leading-6 md:pt-5">
+          <p>© {new Date().getFullYear()} Stamped<span className="hidden sm:inline">. All rights reserved.</span></p>
+          <a href="#top" className={`shrink-0 ${LINK}`}>
+            Back to top
+          </a>
         </div>
       </div>
 
