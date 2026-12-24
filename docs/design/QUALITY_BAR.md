@@ -24,8 +24,8 @@ Start with the document or object people already argue over, then draw that.
 
 | To show | Draw | Where it lives |
 |---|---|---|
-| Scattered plant data | Six flat strips, each on its own scale, that slide level onto one shift clock | `components/v2/home/record-sheets.ts` |
-| A world model | A forge line put together part by part | `lib/plant/assembly.ts` |
+| Scattered plant data | Six flat record cards in a strict grid. Each closes to its own row, then opens out along one shift clock | `components/v2/home/record-sheets.ts` |
+| A world model | A forge line put together like an exploded drawing: foundation, frame, working parts, pipework, fittings | `lib/plant/assembly.ts` |
 | A scheduling choice | A string-line chart, one line per order | `components/v2/home/decisions/order.ts` |
 | A setting inside limits | A grid of runs, filled where parts are sound. The trial moves straight up, then straight across | `components/v2/home/decisions/settings.ts` |
 | A change of material | Steel grains under a microscope and a hardness gauge | `components/v2/home/decisions/material.ts` |

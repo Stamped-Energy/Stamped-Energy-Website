@@ -2,6 +2,8 @@
 
 ## Current Phase
 
+**Record cards and exploded assembly (ADR-060)** on branch `feat/editorial-polish-pass`: Home's records open as six straight cards that close to rows and open out onto one clock; each machine is built in four or five steps on a centre line, with the camera on the machine being built.
+
 **Straight lines and counted marks (ADR-059)** on branch `feat/editorial-polish-pass`: results and limits restored; furnace, investment, records and agents redrawn after the owner's review, with their own phone and tablet layouts. Replaces ADR-058.
 
 **Review pass and design kit (ADR-057)** on branch `feat/editorial-polish-pass`: every page reviewed for design, shop-floor accuracy and code; a separate preview copy for outside opinions; reusable design material in `design-library/kit/`.

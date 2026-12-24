@@ -980,3 +980,15 @@ The signs and their remedies are in `docs/design/QUALITY_BAR.md` under "Made by 
 - **Agents:** forty-eight straight marks laid out in the real size of the canvas, with no card, so phones and tablets get a full-width drawing.
 
 The owner's likes and dislikes are listed in `docs/design/QUALITY_BAR.md` under "Made by people, not generated".
+
+## ADR-060: Record cards and an exploded assembly (24 Dec 2026)
+
+**Context:** The owner asked whether the records scene should start with cards again, and for a more refined machine assembly in the same direction. ADR-059's strips already looked half sorted, so lining them up said little. What had looked AI generated was tilt, handwriting and overlap, not cards.
+
+**Decision:**
+- **Cards:** six straight, flat cards in a strict grid, each set out the way that record is kept. No tilt, shadow, handwriting or overlap.
+- **Movement:** every card first closes to the height of its own row, then opens out along the clock, one after another. A line of cards fills exactly the height of its rows, so no card crosses another.
+- **Assembly:** each machine is split into four or five steps: foundation, frame, working parts, drive and pipework, then what the crew fits last. The parts hang in order on one orange centre line and close up in turn. The part that is moving is warm.
+- **Camera:** it stays with the machine being built, then draws back to the whole plant.
+
+**Consequences:** The part pictures in `public/brand/v2/plant/assembly/` are replaced, at about 1.6 MB in all. This changes the records and assembly parts of ADR-059 and ADR-056.

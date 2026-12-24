@@ -11,12 +11,12 @@ The technical half of [`QUALITY_BAR.md`](QUALITY_BAR.md).
 | `clamp`, `lerp`, `smootherstep`, `sampleWindow` in `lib/motion/scroll-curve.ts` | All timing. |
 | `RevealHeading` | Headline entrance. |
 | `lib/plant/anatomy.ts` | Plants made of detailed machines: `FORGE` (Home), `PROCESS` (Platform), `WORKSHOP` (Agents). |
-| `lib/plant/assembly.ts` | Puts the forge line together from three groups of parts. |
+| `lib/plant/assembly.ts` | Puts the forge line together in four or five steps per machine, on one centre line. |
 | `lib/plant/scene.ts` | Layered pictures and solid blocks in the same camera. |
 
 ## Pattern
 
-1. A section of 280 to 580 `svh` with a sticky stage of `100svh` inside it. No `overflow-hidden` on anything above the sticky element.
+1. A section of 280 to 680 `svh` with a sticky stage of `100svh` inside it. No `overflow-hidden` on anything above the sticky element.
 2. One function per picture that takes progress and draws everything. Keep state out of it, so scrolling back works.
 3. Name the moments as windows, for example `step(p, 0.38, 0.53)`. Let neighbouring windows overlap a little so the screen is never empty.
 4. Text sits in HTML above the canvas. Only labels attached to a mark are drawn on the canvas.
@@ -32,7 +32,7 @@ node design-library/machines/anatomy/web-sprites/render.mjs <outdir> ink,dark,ho
 STAGES=1 SCALE=1.1 node design-library/machines/anatomy/web-sprites/render.mjs <outdir> ink forging-press
 ```
 
-The second form writes the bed, body and fittings separately, with `stages.json` for `lib/plant/stages.json`. Each machine takes up to a minute, so render two or three groups side by side. Pictures go in `public/brand/v2/plant/`. The words "design-library/" must not appear in anything that ships.
+The second form writes each step of the build on its own and joined to the steps before it (`ORDER` in the script lists the steps), with `stages.json` for `lib/plant/stages.json`. Each machine takes up to a minute, so render two or three groups side by side. Pictures go in `public/brand/v2/plant/`. The words "design-library/" must not appear in anything that ships.
 
 ## Speed
 
