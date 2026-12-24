@@ -114,7 +114,28 @@ const WEEK = [
 ] as const;
 /** Each part of a gap is twelve minutes. */
 const PART = 0.2;
+/** What the pen has already drawn never changes, so it is kept as a picture and only the orange is drawn afresh. */
+let strip: { key: string; picture: HTMLCanvasElement } | null = null;
 const downtime: Figure = (ctx, w, h, done, pens) => {
+  if (typeof document === "undefined") {
+    runStrip(ctx, w, h, 0, pens, true);
+  } else {
+    const sharp = ctx.canvas.width / Math.max(1, ctx.canvas.clientWidth || w);
+    const key = [w, h, sharp, document.fonts.check(`12px ${pens.type}`)].join();
+    if (strip?.key !== key) {
+      const picture = document.createElement("canvas");
+      [picture.width, picture.height] = [Math.ceil(w * sharp), Math.ceil(h * sharp)];
+      const own = picture.getContext("2d");
+      if (!own) return;
+      own.scale(sharp, sharp);
+      runStrip(own, w, h, 0, pens, true);
+      strip = { key, picture };
+    }
+    ctx.drawImage(strip.picture, 0, 0, strip.picture.width / sharp, strip.picture.height / sharp);
+  }
+  if (done > 0) runStrip(ctx, w, h, done, pens, false);
+};
+const runStrip = (ctx: CanvasRenderingContext2D, w: number, h: number, done: number, pens: Pens, still: boolean) => {
   const { print, line } = tools(ctx, pens);
   const wide = w >= 720;
   const left = wide ? 74 : 36;
@@ -125,7 +146,7 @@ const downtime: Figure = (ctx, w, h, done, pens) => {
   const gap = wide ? 2.3 : 1.7;
   WEEK.forEach(([day, stops], d) => {
     const y = (d + 0.5) * row;
-    print(day, 0, y + size * 0.35, size, "left", INK);
+    if (still) print(day, 0, y + size * 0.35, size, "left", INK);
     const shake = (from: number, to: number, colour: string, salt: number) => {
       ctx.strokeStyle = colour;
       ctx.lineWidth = wide ? 1.35 : 1;
@@ -139,14 +160,15 @@ const downtime: Figure = (ctx, w, h, done, pens) => {
     };
     let at = 0;
     for (const [from, long, saved] of stops) {
-      shake(X(at), X(from), INK, d + 1);
+      if (still) shake(X(at), X(from), INK, d + 1);
       at = from + long * PART;
-      line(X(from), y, X(at), y, INK, 1.2);
+      if (still) line(X(from), y, X(at), y, INK, 1.2);
       const filled = step(done, d * 0.06, d * 0.06 + 0.6) * saved * PART;
       if (filled > 0) shake(X(at - filled), X(at), HOT, d + 20);
     }
-    shake(X(at), w, INK, d + 1);
+    if (still) shake(X(at), w, INK, d + 1);
   });
+  if (!still) return;
   for (let q = 0; q <= 24; q += wide ? 2 : 6) {
     line(X(q) - (q === 24 ? 0.5 : 0), h - foot + 2, X(q) - (q === 24 ? 0.5 : 0), h - foot + 8, "rgba(11,14,17,0.5)");
     print(`${String(q).padStart(2, "0")}:00`, X(q), h - 1, wide ? 13 : 10.5, q === 0 ? "left" : q === 24 ? "right" : "center");

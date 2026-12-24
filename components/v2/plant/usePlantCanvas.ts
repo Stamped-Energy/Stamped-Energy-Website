@@ -67,6 +67,8 @@ export function usePlantCanvas(
     if (still) {
       window.addEventListener("scroll", repaint, { passive: true });
       window.addEventListener("plant-sprite", repaint);
+      // Lettering can arrive after the picture was painted.
+      document.fonts.addEventListener("loadingdone", repaint);
     }
 
     return () => {
@@ -75,6 +77,7 @@ export function usePlantCanvas(
       resize.disconnect();
       window.removeEventListener("scroll", repaint);
       window.removeEventListener("plant-sprite", repaint);
+      document.fonts.removeEventListener("loadingdone", repaint);
     };
   }, [canvasRef]);
 }
