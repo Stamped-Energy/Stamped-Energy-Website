@@ -1029,7 +1029,7 @@ The owner's likes and dislikes are listed in `docs/design/QUALITY_BAR.md` under 
 - **Scroll-led, because nobody should skip them:** on Home the records, the world model, the four agents and the results. On Platform the walk past the machines, on About the three chapters. All are shorter than before. Clicking a step, agent or figure scrolls to it (`lib/motion/useChapters.ts`).
 - **Timed, because they are optional:** the big calls, the approval and ask your plant, and on Platform the six-minute stop and the plug-in scene. Each is one screen tall and plays on its own clock (`lib/motion/usePlayer.ts`) while it is in view, at about five seconds a part. The approval and plug-in scenes play once and stay finished.
 - **No pause buttons**, by the owner's choice. A click on a part holds it. The big calls no longer carry the line "Example cases"; the picture's description still says so.
-- **Agents and Industries:** machines and photographs open once on arrival.
+- **Every page except Home is fully scroll-led again** (changed later the same day by the owner, since those pages carry little motion). This covers the timed Platform scenes and shorter tracks above. The Agents machines assemble with the scroll and stay assembled.
 - **Order:** the results come right after the approval scene, with a link to book a survey.
 - **Footer:** one brand block, three short link lists without repeats, one legal line, then the print.
 

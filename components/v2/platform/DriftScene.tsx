@@ -4,13 +4,12 @@ import { useRef } from "react";
 
 import { usePlantCanvas } from "@/components/v2/plant/usePlantCanvas";
 import { RevealHeading } from "@/components/v2/shared/RevealHeading";
-import { SceneTabs } from "@/components/v2/shared/ScenePlayer";
 import { clamp, lerp, smootherstep } from "@/lib/motion/scroll-curve";
-import { usePlayer } from "@/lib/motion/usePlayer";
+import { useTrack } from "@/lib/motion/useTrack";
 
 /**
  * One small stop travels down the line and grows into scrap. Then the same stop is caught at the
- * heater and the rest of the line stays calm. It plays by itself, and either half can be chosen.
+ * heater and the rest of the line stays calm. The scroll moves the disturbance, nothing plays on a timer.
  */
 const POINTS = [
   { name: "Press", before: "Stops for six minutes", after: "Stops for six minutes" },
@@ -21,10 +20,7 @@ const POINTS = [
 ] as const;
 
 const AT = [0.08, 0.29, 0.5, 0.71, 0.92] as const;
-const NAMES = ["Left alone", "Caught at the heater"] as const;
-const MARKS = [0, 0.58] as const;
-const LENGTHS = [5.4, 4.8] as const;
-/** Finished pictures: the uncaught stop, then the caught one. */
+/** Reduced motion: the uncaught stop, then the caught one. */
 const STILLS = [0.46, 1] as const;
 /** The agreed limits, as a share of the drawing's half height. */
 const LIMIT = 0.46;
@@ -38,7 +34,7 @@ export function DriftScene() {
   const titleRefs = useRef<(HTMLDivElement | null)[]>([]);
   const pointRefs = useRef<(HTMLLIElement | null)[]>([]);
 
-  const player = usePlayer(trackRef, { seconds: LENGTHS, marks: MARKS, stills: STILLS, apply: (p) => {
+  const progress = useTrack(trackRef, (p) => {
     const swap = step(p, 0.52, 0.62);
     titleRefs.current.forEach((el, i) => {
       if (!el) return;
@@ -53,8 +49,7 @@ export function DriftScene() {
       el.style.setProperty("--lit", lit.toFixed(3));
       el.style.setProperty("--swap", (p < 0.56 ? 0 : 1).toString());
     });
-  } });
-  const { progress } = player;
+  }, { restSteps: STILLS });
 
   usePlantCanvas(canvasRef, (ctx, w, h, seconds) => {
     const p = progress.current;
@@ -155,8 +150,8 @@ export function DriftScene() {
   });
 
   return (
-    <section ref={trackRef} id="one-line" data-nav-theme="light" className="relative bg-white">
-      <div className="flex h-[100svh] max-h-[1100px] min-h-[620px] flex-col overflow-hidden pb-5 pt-20 md:min-h-[640px] md:pb-14 md:pt-28">
+    <section ref={trackRef} id="one-line" data-nav-theme="light" className="relative min-h-[320svh] scroll-mt-20 bg-white md:min-h-[360svh]">
+      <div className="sticky top-0 flex h-[100dvh] min-h-[600px] flex-col overflow-hidden pb-5 pt-20 md:min-h-[640px] md:pb-14 md:pt-28">
         <div className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col px-5 sm:px-6 lg:px-10">
           <div className="grid font-display text-[clamp(2.1rem,5vw,4.6rem)] font-medium leading-[1] tracking-[-0.04em] text-on-surface">
             {["A six-minute stop becomes a scrapped lot.", "Caught at the heater, the lot ships."].map((title, i) => (
@@ -173,9 +168,7 @@ export function DriftScene() {
             ))}
           </div>
 
-          <SceneTabs name="What happens to the stop" labels={NAMES} player={player} className="mt-6 max-w-[34rem] md:mt-8" />
-
-          <div className="relative mt-6 min-h-0 flex-1 opacity-[var(--veil,1)] md:mt-8">
+          <div className="relative mt-8 min-h-0 flex-1">
             <canvas ref={canvasRef} className="font-display absolute inset-0 h-full w-full md:bottom-auto md:h-[calc(100%-6.5rem)]" aria-hidden />
             <ul className="absolute inset-0 md:bottom-0 md:top-auto md:h-[6rem]">
               {POINTS.map((pt, i) => (

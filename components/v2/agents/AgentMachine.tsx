@@ -6,8 +6,7 @@ import { usePlantCanvas } from "@/components/v2/plant/usePlantCanvas";
 import { useAssemblyPictures, usePlantSprites } from "@/components/v2/plant/usePlantSprites";
 import type { agentRows } from "@/lib/content/agent-rows";
 import { clamp, lerp, smootherstep } from "@/lib/motion/scroll-curve";
-import { usePlayer } from "@/lib/motion/usePlayer";
-import { preloadAssembly } from "@/lib/plant/assembly";
+import { useTrack } from "@/lib/motion/useTrack";
 import { wander } from "@/components/v2/home/decisions/brush";
 import { drawMachine, sizeOf, WORKSHOP, type Finish, type MachineId } from "@/lib/plant/anatomy";
 
@@ -126,8 +125,8 @@ export function AgentMachine({ agent, label }: { agent: AgentId; label: string }
   const canvasRef = useRef<HTMLCanvasElement>(null);
   usePlantSprites(wrapRef, WORKSHOP, FINISHES);
   useAssemblyPictures(wrapRef, WORKSHOP.folder, useMemo(() => [AGENTS[agent].machine], [agent]));
-  // It is put together once, as it comes into view, and waits for its parts.
-  const { progress } = usePlayer(wrapRef, { seconds: [4.6], stills: [1], loop: false, ready: () => preloadAssembly(WORKSHOP.folder, [AGENTS[agent].machine]) });
+  // The scroll puts the machine together. Scrolling back never takes it apart.
+  const progress = useTrack(wrapRef, undefined, { start: "top 82%", end: "center 42%", keep: true });
 
   usePlantCanvas(canvasRef, (ctx, across, down) => {
     const [w, h] = [across / BLEED.x, down / BLEED.y];

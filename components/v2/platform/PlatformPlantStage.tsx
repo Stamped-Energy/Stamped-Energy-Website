@@ -213,7 +213,7 @@ export function PlatformPlantStage() {
   });
 
   return (
-    <section ref={trackRef} data-nav-theme="light" className="relative min-h-[380svh] bg-white md:min-h-[420svh]">
+    <section ref={trackRef} data-nav-theme="light" className="relative min-h-[480svh] bg-white md:min-h-[540svh]">
       <div className="sticky top-0 h-[100lvh] min-h-[600px] overflow-hidden md:min-h-[640px]">
         <canvas ref={canvasRef} className="absolute inset-0 h-full w-full font-display" role="img" aria-label="A detailed model of a boiler, a rotary kiln, a pump, a heat exchanger and a cooling tower, joined by a pipe rack" />
         <div className="relative mx-auto h-[100dvh] min-h-[600px] max-w-[1400px] md:min-h-[640px] px-5 sm:px-6 lg:px-10">
