@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T12:21:04.213Z",
+  "generatedAt": "2026-12-24T13:21:09.193Z",
   "repository": "Stamped-Energy/Stamped-Energy-Website",
   "baseBranch": "cursor/v2-editorial-website-9a31",
   "sources": {
@@ -11,7 +11,7 @@
     "hairline": "034f4bf (v0.5.1)"
   },
   "summary": {
-    "totalEntries": 1255,
+    "totalEntries": 1252,
     "anatomyMachines": 18,
     "anatomySplitParts": 156,
     "twinMachineArchetypeIcons": 245,
@@ -52,13 +52,13 @@
       "website-motion-legacy": 14,
       "website-mascot": 9,
       "website-docs": 18,
-      "website-brand-asset": 215,
+      "website-brand-asset": 212,
       "machine-exploded-live": 3,
       "website-data": 1,
       "tokens-canonical": 2
     },
     "byStatus": {
-      "canonical": 929,
+      "canonical": 926,
       "reference": 320,
       "superseded": 6
     }
@@ -678,7 +678,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 507
+      "bytes": 533
     },
     {
       "id": "lib:components/figma-elements/01-brand-cover-and-pov.svg",
@@ -20213,7 +20213,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 4558
+      "bytes": 4792
     },
     {
       "id": "site:components/v2/home/v2homefaq.tsx",
@@ -20397,7 +20397,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 12738
+      "bytes": 12821
     },
     {
       "id": "site:components/v2/home/decisions/brush.ts",
@@ -20466,7 +20466,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 6592
+      "bytes": 6586
     },
     {
       "id": "site:components/v2/home/decisions/order.ts",
@@ -20581,7 +20581,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 5039
+      "bytes": 5077
     },
     {
       "id": "site:components/v2/layout/editorialnavbar.tsx",
@@ -20627,7 +20627,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 2224
+      "bytes": 2012
     },
     {
       "id": "site:components/v2/layout/useeditorialnavtheme.ts",
@@ -20696,7 +20696,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 2759
+      "bytes": 2785
     },
     {
       "id": "site:components/v2/plant/useplantcanvas.ts",
@@ -21834,99 +21834,42 @@
       "bytes": 110607
     },
     {
-      "id": "site:public/brand/v2/footer-print-1600.webp",
-      "name": "footer-print-1600.webp",
+      "id": "site:public/brand/v2/footer-print-phone.svg",
+      "name": "footer-print-phone.svg",
       "type": "website-brand-asset",
-      "path": "public/brand/v2/footer-print-1600.webp",
+      "path": "public/brand/v2/footer-print-phone.svg",
       "parts": [],
       "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
       "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
-      "format": "webp",
+      "format": "svg",
       "status": "canonical",
       "dependencies": [],
       "licence": "Stamped Energy",
       "whereUsedOnSite": [
-        "in-place (public/brand/v2/footer-print-1600.webp)"
+        "in-place (public/brand/v2/footer-print-phone.svg)"
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 138758
+      "bytes": 199854
     },
     {
-      "id": "site:public/brand/v2/footer-print-2400.webp",
-      "name": "footer-print-2400.webp",
+      "id": "site:public/brand/v2/footer-print.svg",
+      "name": "footer-print.svg",
       "type": "website-brand-asset",
-      "path": "public/brand/v2/footer-print-2400.webp",
+      "path": "public/brand/v2/footer-print.svg",
       "parts": [],
       "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
       "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
-      "format": "webp",
+      "format": "svg",
       "status": "canonical",
       "dependencies": [],
       "licence": "Stamped Energy",
       "whereUsedOnSite": [
-        "in-place (public/brand/v2/footer-print-2400.webp)"
+        "in-place (public/brand/v2/footer-print.svg)"
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 249622
-    },
-    {
-      "id": "site:public/brand/v2/footer-print-3180.webp",
-      "name": "footer-print-3180.webp",
-      "type": "website-brand-asset",
-      "path": "public/brand/v2/footer-print-3180.webp",
-      "parts": [],
-      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
-      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
-      "format": "webp",
-      "status": "canonical",
-      "dependencies": [],
-      "licence": "Stamped Energy",
-      "whereUsedOnSite": [
-        "in-place (public/brand/v2/footer-print-3180.webp)"
-      ],
-      "publicSafe": true,
-      "clientNamesFlag": [],
-      "bytes": 407454
-    },
-    {
-      "id": "site:public/brand/v2/footer-print-phone-1330.webp",
-      "name": "footer-print-phone-1330.webp",
-      "type": "website-brand-asset",
-      "path": "public/brand/v2/footer-print-phone-1330.webp",
-      "parts": [],
-      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
-      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
-      "format": "webp",
-      "status": "canonical",
-      "dependencies": [],
-      "licence": "Stamped Energy",
-      "whereUsedOnSite": [
-        "in-place (public/brand/v2/footer-print-phone-1330.webp)"
-      ],
-      "publicSafe": true,
-      "clientNamesFlag": [],
-      "bytes": 134786
-    },
-    {
-      "id": "site:public/brand/v2/footer-print-phone-800.webp",
-      "name": "footer-print-phone-800.webp",
-      "type": "website-brand-asset",
-      "path": "public/brand/v2/footer-print-phone-800.webp",
-      "parts": [],
-      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
-      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
-      "format": "webp",
-      "status": "canonical",
-      "dependencies": [],
-      "licence": "Stamped Energy",
-      "whereUsedOnSite": [
-        "in-place (public/brand/v2/footer-print-phone-800.webp)"
-      ],
-      "publicSafe": true,
-      "clientNamesFlag": [],
-      "bytes": 71544
+      "bytes": 606408
     },
     {
       "id": "site:public/brand/v2/hero-film-1080.webm",
