@@ -163,7 +163,6 @@ export const v2HomeContent = {
   /** Approved figures. The wording and the source line travel together. `target` marks a figure we aim for and have not measured. */
   figures: {
     source: "Seen across plants using Stamped.",
-    targetSource: "Our target for the planning agent.",
     items: [
       { value: "40%", label: "less scrap", note: "Drifting lots are caught while they can still be saved.", machine: "cmm" },
       { value: "30%", label: "less downtime", note: "Wear is seen early and fixed at a planned stop.", machine: "forging-press" },

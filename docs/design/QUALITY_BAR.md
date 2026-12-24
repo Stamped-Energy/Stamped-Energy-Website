@@ -110,7 +110,7 @@ Do not imitate a hand-made look. An earlier pass added handwriting, paper and to
 - No em dashes, no "not X, it's Y", no slogans that could belong to anyone.
 - Say "scrap", "good parts", "shift", "lot", "changeover".
 - Example content is labelled as an example.
-- **Figures:** the approved list is in `lib/content/v2-home.ts`. A figure that has not been measured carries `target: true` and is shown as our target, never under "Seen across plants using Stamped."
+- **Figures:** the approved list is in `lib/content/v2-home.ts`. A figure that has not been measured carries `target: true`. By the owner's choice (24 December 2026) the site no longer labels it as a target: Home has one source line for the whole row, and the Agents page shows no source line under it.
 
 ## What gets rejected
 

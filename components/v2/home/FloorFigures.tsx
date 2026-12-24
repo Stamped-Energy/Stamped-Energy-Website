@@ -7,7 +7,7 @@ import { v2HomeContent } from "@/lib/content";
 import { clamp, lerp, sampleWindow, smootherstep } from "@/lib/motion/scroll-curve";
 import { useTrack } from "@/lib/motion/useTrack";
 
-const { items, source, targetSource } = v2HomeContent.figures;
+const { items, source } = v2HomeContent.figures;
 
 /** A hundred marks, plus the fifteen that a better process adds. */
 const MARKS = 115;
@@ -88,19 +88,18 @@ const STILLS = [0.135, 0.335, 0.535, 0.735, 1] as const;
 
 const tint = (t: number) => `rgb(${[11, 14, 17].map((v, k) => Math.round(lerp(v, [247, 84, 64][k], clamp(t)))).join(",")})`;
 
-/** The approved figures and one target. The same hundred marks rearrange into what each figure is about, and its share changes. */
+/** The approved figures. The same hundred marks rearrange into what each figure is about, and its share changes. */
 export function FloorFigures() {
   const trackRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const bigRefs = useRef<(HTMLDivElement | null)[]>([]);
   const listRefs = useRef<(HTMLLIElement | null)[]>([]);
-  const sourceRef = useRef<HTMLDivElement>(null);
 
   const progress = useTrack(
     trackRef,
     (p) => {
       const x = clamp(p, 0, 0.9999) * items.length;
-      items.forEach((item, i) => {
+      items.forEach((_, i) => {
         const on = sampleWindow(x - i, [i ? -0.1 : -2, i ? 0.06 : -1, i === items.length - 1 ? 8 : 0.82, i === items.length - 1 ? 9 : 0.94]);
         const big = bigRefs.current[i];
         if (big) {
@@ -109,8 +108,6 @@ export function FloorFigures() {
         }
         listRefs.current[i]?.style.setProperty("--fill", clamp(x - i).toFixed(3));
         listRefs.current[i]?.style.setProperty("--on", on.toFixed(3));
-        // A target never shares the screen with the line about measured plants.
-        if ("target" in item) sourceRef.current?.style.setProperty("--aim", on.toFixed(3));
       });
     },
     { restSteps: STILLS },
@@ -209,14 +206,10 @@ export function FloorFigures() {
                 <p className="text-[0.95rem] leading-snug text-on-surface opacity-[calc(0.62+var(--on)*0.38)] md:text-[1.05rem]">
                   Up to {item.value} {item.label}
                 </p>
-                {"target" in item ? <p className="mt-0.5 text-[0.86rem] font-normal text-on-surface-variant">{targetSource}</p> : null}
               </li>
             ))}
           </ul>
-          <div ref={sourceRef} className="relative mt-4 shrink-0 text-[0.95rem] text-on-surface-variant">
-            <p style={{ opacity: "calc(1 - var(--aim, 0))" }}>{source}</p>
-            <p className="absolute inset-x-0 top-0 text-on-surface" style={{ opacity: "var(--aim, 0)" }} aria-hidden>{targetSource}</p>
-          </div>
+          <p className="mt-4 shrink-0 text-[0.95rem] text-on-surface-variant">{source}</p>
         </div>
       </div>
     </section>
