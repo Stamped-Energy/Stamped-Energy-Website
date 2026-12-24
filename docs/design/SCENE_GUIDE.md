@@ -38,6 +38,10 @@ The second form writes each step of the build on its own and joined to the steps
 
 ## Speed
 
+- Ask for plant and scene pictures through `load()` in `lib/plant/load.ts`, with a rank. What is on screen goes first; the glow and moving parts go last.
+- Each plant has one small stand-in sheet (`lib/plant/small.ts`), so its machines show at once and turn sharp later. After changing a machine picture, run `node design-library/machines/anatomy/web-sprites/small.mjs`.
+- Carts, tags and lines wait for `arrived(plant, finish)`. Nothing points at an empty floor.
+- Test on a slowed connection (75 KB a second) as well as a fast one.
 - Work out heavy shapes once and keep them (see `contours()` and `structure()` in the decisions folder).
 - Fetch pictures one to two screens ahead with an `IntersectionObserver`.
 - Keep a scene under about 1.5 MB of pictures.
