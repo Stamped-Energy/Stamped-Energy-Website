@@ -56,7 +56,7 @@ export function FooterSkyline() {
             alt=""
             width={3180}
             height={1175}
-            loading="lazy"
+            fetchPriority="low"
             decoding="async"
             className="block aspect-[1330/1130] w-full select-none object-cover object-bottom sm:aspect-[3180/1175] sm:max-h-[780px]"
           />
