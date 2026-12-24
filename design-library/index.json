@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T10:35:43.042Z",
+  "generatedAt": "2026-12-24T10:57:44.579Z",
   "repository": "Stamped-Energy/Stamped-Energy-Website",
   "baseBranch": "cursor/v2-editorial-website-9a31",
   "sources": {
@@ -11,7 +11,7 @@
     "hairline": "034f4bf (v0.5.1)"
   },
   "summary": {
-    "totalEntries": 1250,
+    "totalEntries": 1251,
     "anatomyMachines": 18,
     "anatomySplitParts": 156,
     "twinMachineArchetypeIcons": 245,
@@ -20,7 +20,7 @@
     "mascotEntries": 20,
     "publicUnsafeFlagged": 18,
     "byType": {
-      "docs": 50,
+      "docs": 51,
       "brand": 23,
       "brand-provenance": 11,
       "component-board": 26,
@@ -58,7 +58,7 @@
       "tokens-canonical": 2
     },
     "byStatus": {
-      "canonical": 924,
+      "canonical": 925,
       "reference": 320,
       "superseded": 6
     }
@@ -12407,6 +12407,23 @@
       "bytes": 2988
     },
     {
+      "id": "lib:share-image/render.mjs",
+      "name": "render.mjs",
+      "type": "docs",
+      "path": "design-library/share-image/render.mjs",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "mjs",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy (internal)",
+      "whereUsedOnSite": [],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 5544
+    },
+    {
       "id": "lib:tokens/readme.md",
       "name": "README.md",
       "type": "tokens",
@@ -20041,7 +20058,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 11737
+      "bytes": 11096
     },
     {
       "id": "site:components/v2/home/v2agentsscene.tsx",
@@ -21436,7 +21453,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 10114
+      "bytes": 10217
     },
     {
       "id": "site:docs/design/scene_guide.md",
@@ -21455,7 +21472,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 4153
+      "bytes": 4485
     },
     {
       "id": "site:docs/design/brand-tokens.md",
