@@ -57,7 +57,7 @@ function NavTextLink({
       tabIndex={tabIndex}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "whitespace-nowrap rounded-full px-3 py-1.5 font-display text-[0.86rem] font-medium tracking-[-0.01em] transition-colors duration-200",
+        "whitespace-nowrap rounded-full px-2 py-1.5 lg:px-3 font-display text-[0.86rem] font-medium tracking-[-0.01em] transition-colors duration-200",
         isLightGlass
           ? active
             ? "bg-black/[0.06] text-on-surface"
@@ -130,8 +130,9 @@ export function EditorialNavbar() {
   const { isReady, prefersReducedMotion } = useMotion();
   const navTheme = useEditorialNavTheme(pathname);
 
-  const isLightGlass = navTheme === "light";
-  const isOrangeZone = navTheme === "orange";
+  // The open menu is dark, so the bar over it is too.
+  const isLightGlass = navTheme === "light" && !menuOpen;
+  const isOrangeZone = navTheme === "orange" && !menuOpen;
 
   const retracted = pastTop && scrolledDown && !hovered && !focused && !manualExpanded && !menuOpen;
 
@@ -163,12 +164,14 @@ export function EditorialNavbar() {
 
   useEffect(() => {
     if (!menuOpen) return;
+    // A phone turned on its side, or a window made wider, has the full bar again.
+    if (isDesktop) return setMenuOpen(false);
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") setMenuOpen(false);
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [menuOpen]);
+  }, [menuOpen, isDesktop]);
 
   useEffect(() => {
     lastScrollY.current = window.scrollY;
@@ -386,7 +389,50 @@ export function EditorialNavbar() {
         }
       }}
     >
-      <div ref={shellRef} className="mx-auto flex w-full max-w-[76rem] justify-center">
+      {/* The open menu on a phone: the whole screen, large names, and the call to action within reach of a thumb. */}
+      <div
+        id="editorial-mobile-drawer"
+        inert={!menuOpen}
+        data-open={menuOpen}
+        className="v2-menu pointer-events-auto fixed inset-x-0 top-0 h-[100lvh] bg-secondary text-white md:hidden"
+      >
+        <div className="flex h-[100dvh] flex-col justify-between overflow-y-auto overscroll-contain px-5 pb-6 pt-24">
+          <nav aria-label="Menu">
+            <ul>
+              {[{ label: "Home", href: "/" }, ...editorialNavLeft, ...editorialNavRight].map((link, i) => {
+                const active = isActive(link.href, pathname, "activePrefixes" in link ? link.activePrefixes : undefined);
+                return (
+                  <li key={link.href} style={{ ["--n" as string]: i }} className="v2-menu-row border-b border-white/14">
+                    <Link
+                      href={link.href}
+                      aria-current={active ? "page" : undefined}
+                      onClick={() => setMenuOpen(false)}
+                      className="flex items-center justify-between py-[clamp(0.7rem,1.9svh,1.15rem)] font-display text-[clamp(1.9rem,9vw,2.5rem)] font-medium leading-none tracking-[-0.04em] active:text-primary"
+                    >
+                      {link.label}
+                      {active ? <span className="h-2.5 w-2.5 bg-primary" aria-hidden /> : null}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+          <div style={{ ["--n" as string]: 6 }} className="v2-menu-row mt-8">
+            <Link
+              href={siteConfig.primaryCta.href}
+              onClick={() => setMenuOpen(false)}
+              className="v2-cta-pill flex h-14 items-center justify-center bg-primary font-display text-[1.05rem] font-medium text-on-primary"
+            >
+              {siteConfig.primaryCta.label}
+            </Link>
+            <a href={`mailto:${siteConfig.contactEmail}`} className="mt-3 flex h-11 items-center justify-center text-[1rem] text-white/75">
+              {siteConfig.contactEmail}
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div ref={shellRef} className="relative mx-auto flex w-full max-w-[76rem] justify-center">
         <div
           ref={capsuleRef}
           data-nav-retracted={retracted ? "true" : "false"}
@@ -399,7 +445,6 @@ export function EditorialNavbar() {
             "justify-center md:h-[62px]",
             barGlassClasses,
             retracted && "cursor-pointer",
-            menuOpen && "rounded-2xl",
           )}
         >
           {/* Left desktop nav overlay (absolute so narrowing capsule never squashes or reflows text) */}
@@ -465,11 +510,11 @@ export function EditorialNavbar() {
             ref={rightNavRef}
             aria-hidden={retracted}
             className={cn(
-              "hidden items-center gap-3 whitespace-nowrap md:absolute md:right-2.5 md:top-1/2 md:flex md:-translate-y-1/2 lg:gap-4",
+              "hidden items-center gap-2 whitespace-nowrap md:absolute md:right-2.5 md:top-1/2 md:flex md:-translate-y-1/2 lg:gap-4",
               retracted && "pointer-events-none",
             )}
           >
-            <nav className="flex items-center gap-1.5 lg:gap-2" aria-label="Primary right">
+            <nav className="flex items-center gap-0.5 lg:gap-2" aria-label="Primary right">
               {editorialNavRight.map((link) => (
                 <NavTextLink
                   key={link.href}
@@ -485,7 +530,7 @@ export function EditorialNavbar() {
               href={siteConfig.primaryCta.href}
               tabIndex={retracted ? -1 : undefined}
               className={cn(
-                "v2-cta-pill v2-cta-wipe inline-flex h-10 shrink-0 items-center justify-center px-5 font-display text-[0.84rem] font-medium tracking-[-0.005em] transition-colors duration-300",
+                "v2-cta-pill v2-cta-wipe inline-flex h-10 shrink-0 items-center justify-center px-4 font-display text-[0.84rem] font-medium tracking-[-0.005em] lg:px-5 transition-colors duration-300",
                 isOrangeZone
                   ? "bg-secondary text-white hover:brightness-110"
                   : isLightGlass
@@ -505,7 +550,7 @@ export function EditorialNavbar() {
             aria-hidden={retracted}
             className={cn(
               retracted && "pointer-events-none",
-              "absolute right-2.5 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 shrink-0 items-center justify-center rounded-full border transition-colors md:hidden",
+              "absolute right-1.5 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 shrink-0 items-center justify-center rounded-full border transition-colors md:hidden",
               isLightGlass
                 ? "border-[#0B0E11]/[0.14] text-on-surface hover:bg-black/[0.04]"
                 : "border-white/[0.20] text-white hover:bg-white/[0.10]",
@@ -518,60 +563,18 @@ export function EditorialNavbar() {
               setMenuOpen((o) => !o);
             }}
           >
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden>
-              {menuOpen ? (
-                <>
-                  <path d="M3.5 3.5L12.5 12.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                  <path d="M12.5 3.5L3.5 12.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                </>
-              ) : (
-                <>
-                  <path d="M2.5 5.25H13.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                  <path d="M2.5 10.75H13.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                </>
-              )}
-            </svg>
+            <span className="relative block h-4 w-4" aria-hidden>
+              {[["top-[4.5px]", "translate-y-[2.75px] rotate-45"], ["top-[10px]", "-translate-y-[2.75px] -rotate-45"]].map(([at, crossed]) => (
+                <span
+                  key={at}
+                  className={cn("absolute left-[2px] h-[1.5px] w-3 bg-current transition-transform duration-300 ease-out motion-reduce:transition-none", at, menuOpen && crossed)}
+                />
+              ))}
+            </span>
           </button>
         </div>
       </div>
 
-      {menuOpen && !retracted ? (
-        <div
-          id="editorial-mobile-drawer"
-          className={cn(
-            "pointer-events-auto mx-auto mt-2 max-h-[calc(100svh-5.5rem)] max-w-[76rem] overflow-y-auto rounded-2xl border p-6 backdrop-blur-2xl backdrop-saturate-[180%] md:hidden",
-            isLightGlass
-              ? "border-[#0B0E11]/[0.10] bg-white/[0.94] text-on-surface shadow-[0_20px_50px_rgba(11,14,17,0.12)]"
-              : "border-white/[0.16] bg-[#0B0E11]/[0.92] text-white shadow-[0_20px_50px_rgba(0,0,0,0.40)]",
-          )}
-        >
-          <div className="grid gap-8">
-            <div className="flex flex-col gap-3">
-              {[...editorialNavLeft, ...editorialNavRight].map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setMenuOpen(false)}
-                  className={cn(
-                    "font-display text-2xl font-medium tracking-[-0.02em] transition-colors",
-                    isLightGlass ? "text-on-surface hover:text-primary" : "text-white hover:text-primary",
-                  )}
-                >
-                  {link.label}
-                </Link>
-              ))}
-            </div>
-
-            <Link
-              href={siteConfig.primaryCta.href}
-              onClick={() => setMenuOpen(false)}
-              className="v2-cta-pill inline-flex h-12 items-center justify-center bg-primary px-6 font-display text-sm font-medium text-on-primary transition-opacity hover:opacity-92"
-            >
-              {siteConfig.primaryCta.label}
-            </Link>
-          </div>
-        </div>
-      ) : null}
     </header>
   );
 }
