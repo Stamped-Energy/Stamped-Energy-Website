@@ -19,21 +19,21 @@ async function draw() {
   const K = 0.3, LIFT = 560, [cx, cy] = [838, 500];
   const p = (x, y, z) => [cx + (x - 1150 - y) * GX * K, cy + ((x - 1150 + y) * GY - z * GZ) * K];
   const mark = await (await fetch('/brand/v2/stamped-mark.svg')).text();
-  document.documentElement.style.cssText = 'overflow:hidden;background:#0B0E11';
-  document.body.innerHTML = `<div style="position:fixed;inset:0;z-index:99999;background:#0B0E11;color:#fff;width:1200px;height:630px;overflow:hidden">
+  document.documentElement.style.cssText = 'overflow:hidden;background:#fff';
+  document.body.innerHTML = `<div style="position:fixed;inset:0;z-index:99999;background:linear-gradient(100deg,#fff 42%,#EEF0F3);color:#0B0E11;width:1200px;height:630px;overflow:hidden">
     <canvas width="2400" height="1260" style="position:absolute;inset:0;width:1200px;height:630px"></canvas>
     <div style="position:absolute;left:64px;top:56px;display:flex;align-items:center;gap:14px;font:500 36px var(--font-hanken-grotesk);letter-spacing:-0.03em"><span id="m" style="width:46px;height:46px;display:block">${mark}</span>Stamped</div>
     <div style="position:absolute;left:62px;bottom:122px;font:500 71px/0.99 var(--font-hanken-grotesk);letter-spacing:-0.042em">Find and test<br>better ways to<br>run your plant.</div>
-    <div style="position:absolute;left:65px;bottom:62px;font:400 27px/1.3 var(--font-dm-sans);color:rgba(255,255,255,.8)">AI for plant operations.</div></div>`;
+    <div style="position:absolute;left:65px;bottom:62px;font:400 27px/1.3 var(--font-dm-sans);color:#475569">AI for plant operations.</div></div>`;
   const svg = document.querySelector('#m svg'); svg.style.cssText = 'width:100%;height:100%';
   const c = document.querySelector('canvas').getContext('2d'); c.scale(2, 2); c.imageSmoothingQuality = 'high';
   const load = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
   const pic = {};
   for (const [id] of AT) for (const f of ['dark', 'ink', 'hot']) pic[id + f] = await load(`/brand/v2/plant/home/${id}-${f}.webp`);
-  // Dots on the real floor, brightest under the plant and gone before the words.
+  // Dots on the real floor, darkest under the plant and gone before the words.
   for (let x = -600; x < 3000; x += 60) for (let y = -900; y < 1900; y += 60) {
     const [a, b] = p(x, y, 0), far = Math.hypot((a - 880) / 420, (b - 470) / 250);
-    if (far < 1) { c.fillStyle = `rgba(150,170,190,${(0.42 * (1 - far)).toFixed(3)})`; c.fillRect(a - 0.8, b - 0.6, 1.6, 1.2); }
+    if (far < 1) { c.fillStyle = `rgba(71,85,105,${(0.5 * (1 - far)).toFixed(3)})`; c.fillRect(a - 0.8, b - 0.6, 1.6, 1.2); }
   }
   const layer = (z, f) => {
     for (const [id, x, y] of AT) {
@@ -42,11 +42,19 @@ async function draw() {
       if (f === 'ink' && id === 'induction-heater') { c.globalAlpha = 0.95; c.drawImage(pic[id + 'hot'], ...box); c.globalAlpha = 1; }
     }
   };
+  // Each machine leaves a soft shadow, so the white copy stands clear of the white page.
+  const shadow = (z, f, alpha) => {
+    c.save(); c.globalAlpha = alpha; c.filter = 'brightness(0) blur(22px)';
+    for (const [id, x, y] of AT) { const [w, h, ox, oy] = S[id], [a, b] = p(x, y, z); c.drawImage(pic[id + f], a - ox * K + 8, b - oy * K + 16, w * K, h * K); }
+    c.restore();
+  };
+  shadow(0, 'dark', 0.22);
   layer(0, 'dark');
   // Each machine is tied to its own copy.
   c.strokeStyle = 'rgba(247,84,64,.85)'; c.lineWidth = 1.6; c.setLineDash([4, 6]);
   for (const [, x, y] of AT) { c.beginPath(); c.moveTo(...p(x, y, 0)); c.lineTo(...p(x, y, LIFT)); c.stroke(); }
   c.setLineDash([]);
+  shadow(LIFT, 'ink', 0.2);
   layer(LIFT, 'ink');
   await document.fonts.ready;
 }
