@@ -13,12 +13,43 @@ const regionOf = (id: MachineId) => (LIVE as Record<string, Region>)[id] as Regi
 const SPEED: Partial<Record<MachineId, number>> = { "cooling-tower": 13, "rotary-kiln": 5 };
 
 const strips = new Map<string, HTMLImageElement>();
-const pictures = new Map<string, { canvas: HTMLCanvasElement; frame: number }>();
 
-/** `effort` is how hard a machine is at work, 0 to 1. Until the strip has arrived the still sprite is used. */
-export function workingPicture(folder: Plant["folder"], id: MachineId, finish: Finish, still: HTMLImageElement, seconds: number, effort: number): CanvasImageSource {
+/**
+ * Draws a finished machine into the box `x, y, w, h`. `effort` is how hard it is at work, 0 to 1. Until its strip has
+ * arrived, and for machines that have none, that is the still sprite. The moving part is set in along whole screen pixels,
+ * so no seam shows, and nothing is repainted off screen.
+ */
+export function drawWorking(ctx: CanvasRenderingContext2D, folder: Plant["folder"], id: MachineId, finish: Finish, still: HTMLImageElement, [x, y, w, h]: readonly [number, number, number, number], seconds: number, effort: number) {
   const r = regionOf(id);
-  if (!r?.finishes.includes(finish)) return still;
+  const strip = r?.finishes.includes(finish) ? stripOf(folder, id, finish) : null;
+  const speed = SPEED[id];
+  const frame = !r ? 0 : speed ? Math.floor(seconds * speed) % r.frames : Math.round(clamp(effort) * (r.frames - 1));
+  if (!r || !strip || frame === 0) {
+    ctx.drawImage(still, x, y, w, h);
+    return;
+  }
+  const [kx, ky] = [w / still.naturalWidth, h / still.naturalHeight];
+  const dpr = ctx.getTransform().a || 1;
+  const snap = (v: number) => Math.round(v * dpr) / dpr;
+  // One picture pixel inside the region, where both pictures are the same.
+  const [l, t] = [snap(x + (r.x + 1.5) * kx), snap(y + (r.y + 1.5) * ky)];
+  const [cw, ch] = [snap(x + (r.x + r.w - 1.5) * kx) - l, snap(y + (r.y + r.h - 1.5) * ky) - t];
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(x - 2, y - 2, w + 4, h + 4);
+  ctx.rect(l, t, cw, ch);
+  ctx.clip("evenodd");
+  ctx.drawImage(still, x, y, w, h);
+  ctx.restore();
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(l, t, cw, ch);
+  ctx.clip();
+  ctx.drawImage(strip, 0, frame * r.h, r.w, r.h, x + r.x * kx, y + r.y * ky, r.w * kx, r.h * ky);
+  ctx.restore();
+}
+
+function stripOf(folder: Plant["folder"], id: MachineId, finish: Finish) {
   const key = `${id}-run-${finish}`;
   let strip = strips.get(key);
   if (!strip) {
@@ -27,24 +58,5 @@ export function workingPicture(folder: Plant["folder"], id: MachineId, finish: F
     strip.src = `/brand/v2/plant/${folder}/${key}.webp`;
     strips.set(key, strip);
   }
-  if (!strip.complete || !strip.naturalWidth) return still;
-  const speed = SPEED[id];
-  const frame = speed ? Math.floor(seconds * speed) % r.frames : Math.round(clamp(effort) * (r.frames - 1));
-  if (!speed && frame === 0) return still;
-  let made = pictures.get(key);
-  if (!made) {
-    const canvas = document.createElement("canvas");
-    canvas.width = still.naturalWidth;
-    canvas.height = still.naturalHeight;
-    canvas.getContext("2d")!.drawImage(still, 0, 0);
-    made = { canvas, frame: -1 };
-    pictures.set(key, made);
-  }
-  if (made.frame !== frame) {
-    const g = made.canvas.getContext("2d")!;
-    g.clearRect(r.x, r.y, r.w, r.h);
-    g.drawImage(strip, 0, frame * r.h, r.w, r.h, r.x, r.y, r.w, r.h);
-    made.frame = frame;
-  }
-  return made.canvas;
+  return strip.complete && strip.naturalWidth ? strip : null;
 }

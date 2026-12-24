@@ -174,7 +174,8 @@ export function V2VerificationBand() {
       ctx.textAlign = wide ? "center" : "left";
       const count = `${LEFT[n]} left`;
       if (wide) {
-        ctx.fillText(g.label, g.x * L, h - 28);
+        // On a tablet the limits stand too close for two words.
+        ctx.fillText(L < 560 ? g.label.split(" ").pop()!.replace(/^./, (c) => c.toUpperCase()) : g.label, g.x * L, h - 28);
         ctx.fillStyle = `rgba(255,255,255,${(0.68 * smootherstep((head - g.x) / 0.05)).toFixed(3)})`;
         ctx.fillText(count, g.x * L, h - 6);
       } else {

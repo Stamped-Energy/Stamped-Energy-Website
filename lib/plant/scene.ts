@@ -46,7 +46,7 @@ export function drawLayer(
   const o = project(at, v);
   const [x, y, w, h] = [o.x - m.ox * v.scale, o.y - m.oy * v.scale, m.w * v.scale, m.h * v.scale];
   ctx.save();
-  ctx.imageSmoothingQuality = "high";
+  ctx.imageSmoothingQuality = "medium";
   ctx.globalAlpha *= alpha;
   if (rise < 1) {
     ctx.beginPath();

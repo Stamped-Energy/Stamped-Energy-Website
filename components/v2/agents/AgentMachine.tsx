@@ -12,6 +12,8 @@ import { drawMachine, sizeOf, WORKSHOP, type Finish, type MachineId } from "@/li
 
 type AgentId = (typeof agentRows)[number]["id"];
 const FINISHES: readonly Finish[] = ["ink", "hot"];
+/** The canvas reaches this much past its box, so a shadow is never cut off. */
+const BLEED = { x: 1.05, y: 1.16 } as const;
 const INK = "#0B0E11";
 const HOT = "#F75440";
 const step = (p: number, from: number, to: number) => smootherstep((p - from) / (to - from));
@@ -125,7 +127,8 @@ export function AgentMachine({ agent, label }: { agent: AgentId; label: string }
   useAssemblyPictures(wrapRef, useMemo(() => [AGENTS[agent].machine], [agent]));
   const progress = useTrack(wrapRef, undefined, { start: "top 82%", end: "center 42%" });
 
-  usePlantCanvas(canvasRef, (ctx, w, h) => {
+  usePlantCanvas(canvasRef, (ctx, across, down) => {
+    const [w, h] = [across / BLEED.x, down / BLEED.y];
     const { machine, title, done, card } = AGENTS[agent];
     const p = clamp(progress.current);
     const font = getComputedStyle(canvasRef.current!).fontFamily;
@@ -133,11 +136,13 @@ export function AgentMachine({ agent, label }: { agent: AgentId; label: string }
     const size = sizeOf(machine);
     const cw = small ? 208 : 288;
     const ch = small ? 118 : 156;
-    const scale = Math.min((w * 0.98) / size.w, (h - ch * 0.86) / size.h);
+    // Room on the right and below for the shadow.
+    const [right, below] = [w * 0.09, h * 0.03];
+    const scale = Math.min((w - right) / size.w, (h - below - ch * 0.82) / size.h);
     const lit = drawMachine(ctx, "agents", machine, {
       finish: "ink",
-      cx: w * 0.5,
-      cy: h - (size.h * scale) / 2,
+      cx: (w - right) / 2,
+      cy: h - below - (size.h * scale) / 2,
       scale,
       build: p / 0.4,
       hot: step(p, 0.36, 0.46) * (1 - step(p, 0.52, 0.7)) * 0.7,
@@ -196,8 +201,8 @@ export function AgentMachine({ agent, label }: { agent: AgentId; label: string }
   });
 
   return (
-    <div ref={wrapRef} className="aspect-[600/560] w-full">
-      <canvas ref={canvasRef} className="h-full w-full font-display" role="img" aria-label={`${label}. Example data.`} />
+    <div ref={wrapRef} className="relative aspect-[600/560] w-full">
+      <canvas ref={canvasRef} style={{ width: `${BLEED.x * 100}%`, height: `${BLEED.y * 100}%` }} className="pointer-events-none absolute left-0 top-0 max-w-none font-display" role="img" aria-label={`${label}. Example data.`} />
     </div>
   );
 }

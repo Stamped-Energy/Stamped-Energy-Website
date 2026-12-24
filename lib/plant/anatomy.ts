@@ -6,7 +6,7 @@
 import { clamp } from "@/lib/motion/scroll-curve";
 import { drawBuild, preloadAssembly } from "@/lib/plant/assembly";
 import { drawCarts, drawGround, drawReach, drawShadow, isBehind, serving, type Loop } from "@/lib/plant/ground";
-import { workingPicture } from "@/lib/plant/working";
+import { drawWorking } from "@/lib/plant/working";
 
 export type MachineId =
   | "billet-in"
@@ -123,8 +123,8 @@ export const WORKSHOP: Plant = {
   ],
   aisle: 215,
   loop: {
-    back: 178,
-    front: 242,
+    back: 150,
+    front: 214,
     from: 60,
     to: 1130,
     carts: 2,
@@ -218,7 +218,7 @@ export function drawMachine(
   const s = SPRITES[id];
   const at = { x: o.cx + (s.ox - s.w / 2) * o.scale, y: o.cy + (s.oy - s.h / 2) * o.scale };
   ctx.save();
-  ctx.imageSmoothingQuality = "high";
+  ctx.imageSmoothingQuality = "medium";
   standing(ctx, folder, id, at, o.scale, { finish: o.finish, build: clamp(o.build ?? 1), hot: o.hot ?? 0, alpha: 1, quiet: 0, seconds: o.seconds ?? 0, effort: 0 });
   ctx.restore();
   return { x: at.x + s.sx * o.scale, y: at.y + s.sy * o.scale };
@@ -265,19 +265,22 @@ function standing(ctx: CanvasRenderingContext2D, folder: Plant["folder"], id: Ma
     drawBuild(ctx, folder, id, at, k, o.build, o.finish, o.alpha, o.apart);
     return;
   }
-  const put = (img: CanvasImageSource | null, alpha: number) => {
-    if (!img || alpha <= 0.004) return;
-    ctx.globalAlpha = alpha;
-    ctx.drawImage(img, at.x - s.ox * k, at.y - s.oy * k, s.w * k, s.h * k);
-  };
+  const box = [at.x - s.ox * k, at.y - s.oy * k, s.w * k, s.h * k] as const;
   const base = sprite(folder, id, o.finish);
   if (!base) return;
   shade();
   const hot = clamp(o.hot);
-  put(workingPicture(folder, id, o.finish, base, o.seconds, o.effort), o.alpha);
+  ctx.globalAlpha = o.alpha;
+  drawWorking(ctx, folder, id, o.finish, base, box, o.seconds, o.effort);
   const over = hot > 0.004 ? sprite(folder, id, "hot") : null;
-  if (over) put(workingPicture(folder, id, "hot", over, o.seconds, o.effort), o.alpha * hot);
-  if (o.quiet > 0.004) put(wash(base, QUIET[o.finish]), o.alpha * o.quiet);
+  if (over) {
+    ctx.globalAlpha = o.alpha * hot;
+    drawWorking(ctx, folder, id, "hot", over, box, o.seconds, o.effort);
+  }
+  if (o.quiet > 0.004) {
+    ctx.globalAlpha = o.alpha * o.quiet;
+    ctx.drawImage(wash(base, QUIET[o.finish]), ...box);
+  }
 }
 
 export function drawAnatomyPlant(ctx: CanvasRenderingContext2D, plant: Plant, v: AnatomyView, o: PlantDraw) {
@@ -288,7 +291,7 @@ export function drawAnatomyPlant(ctx: CanvasRenderingContext2D, plant: Plant, v:
   const carts = o.carts ?? 0;
   ctx.save();
   ctx.imageSmoothingEnabled = true;
-  ctx.imageSmoothingQuality = "high";
+  ctx.imageSmoothingQuality = "medium";
   drawGround(ctx, plant, v, z ? "veil" : o.finish, z, alpha * (o.floor ?? 1));
   if (o.reach) drawReach(ctx, plant, v, { ...o.reach, z, alpha: o.reach.alpha * alpha });
   const row = (behind: boolean) =>

@@ -185,7 +185,7 @@ export function V2WorldModelScroll() {
       if (p >= 0.485 && testing > 0) {
         const t = TRIES[n];
         const show = testing * step(f, 0, 0.1) * (n < TRIES.length - 1 ? 1 - step(f, 0.92, 1) : 1);
-        drawTag(ctx, heater, t.change, { font, size, stem: wide ? 96 : 54, show, tone: "white" });
+        drawTag(ctx, heater, t.change, { font, size, stem: wide ? 96 : 88, show, tone: "white" });
         drawTag(ctx, sensorOf(FORGE, t.at, view, lift), t.result, {
           font,
           size,
