@@ -13,11 +13,12 @@ export function V2HomeFaq() {
         <RevealHeading className="h-fit max-w-[14ch] text-balance font-display text-[clamp(2.2rem,4.6vw,4.1rem)] font-medium leading-[1.01] tracking-[-0.038em] text-on-surface lg:sticky lg:top-32">
           {faq.title}
         </RevealHeading>
-        <ul className="divide-y divide-outline-variant border-y border-outline-variant">
+        {/* One answer is open at a time, and the other questions step back while it is read. */}
+        <ul className="group/faq divide-y divide-outline-variant border-y border-outline-variant">
           {faq.items.map((item) => (
             <li key={item.id}>
-              <details className="group py-6">
-                <summary className="cursor-pointer list-none font-display text-[1.1rem] font-medium text-on-surface transition-colors hover:text-primary marker:content-none">
+              <details name="home-faq" className="group py-6">
+                <summary className="cursor-pointer list-none font-display text-[1.1rem] font-medium text-on-surface transition-[color,opacity] duration-300 hover:text-primary group-has-[details[open]]/faq:opacity-60 group-open:!opacity-100 focus-visible:!opacity-100 hover:!opacity-100 marker:content-none">
                   <span className="flex items-start justify-between gap-6">
                     <span>{item.question}</span>
                     <span

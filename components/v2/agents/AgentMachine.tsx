@@ -18,6 +18,9 @@ const INK = "#0B0E11";
 const HOT = "#F75440";
 const step = (p: number, from: number, to: number) => smootherstep((p - from) / (to - from));
 
+/** On a phone the machine comes up from below its text, so it starts as soon as it is in view. */
+const startsAt = () => (window.innerWidth < 1024 ? "top 82%" : "top 48%");
+
 type Card = (ctx: CanvasRenderingContext2D, w: number, h: number, p: number, s: number) => void;
 
 /** What the agent reads from the lit sensor. Each drawing fills a card of w by h. Example data. */
@@ -121,12 +124,14 @@ const AGENTS: Record<AgentId, { machine: MachineId; title: string; done: string;
 
 /** One machine from the line, the part its agent reads, and what the agent sees there. */
 export function AgentMachine({ agent, label }: { agent: AgentId; label: string }) {
+  const roomRef = useRef<HTMLDivElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   usePlantSprites(wrapRef, WORKSHOP, FINISHES);
   useAssemblyPictures(wrapRef, WORKSHOP.folder, useMemo(() => [AGENTS[agent].machine], [agent]));
-  // The scroll puts the machine together. Scrolling back never takes it apart.
-  const progress = useTrack(wrapRef, undefined, { start: "top 82%", end: "center 42%", keep: true });
+  // The scroll puts the machine together while it holds still, and never so fast that it cannot be followed.
+  // Scrolling back never takes it apart.
+  const progress = useTrack(roomRef, undefined, { start: startsAt, end: "bottom 92%", keep: true, pace: 3 });
 
   usePlantCanvas(canvasRef, (ctx, across, down) => {
     const [w, h] = [across / BLEED.x, down / BLEED.y];
@@ -146,6 +151,8 @@ export function AgentMachine({ agent, label }: { agent: AgentId; label: string }
       cy: h - below - (size.h * scale) / 2,
       scale,
       build: p / 0.4,
+      // Close enough that no part starts outside the picture.
+      apart: 0.4,
       hot: step(p, 0.36, 0.46) * (1 - step(p, 0.52, 0.7)) * 0.7,
     });
 
@@ -202,8 +209,10 @@ export function AgentMachine({ agent, label }: { agent: AgentId; label: string }
   });
 
   return (
-    <div ref={wrapRef} className="relative aspect-[600/560] w-full">
+    <div ref={roomRef} className="min-w-0 pb-[42svh] lg:pb-0">
+    <div ref={wrapRef} className="sticky aspect-[600/560] w-full top-[max(5.5rem,calc(50svh-48vw))] lg:top-[max(5.5rem,calc(50svh-18rem))]">
       <canvas ref={canvasRef} style={{ width: `${BLEED.x * 100}%`, height: `${BLEED.y * 100}%` }} className="pointer-events-none absolute left-0 top-0 max-w-none font-display" role="img" aria-label={`${label}. Example data.`} />
+    </div>
     </div>
   );
 }

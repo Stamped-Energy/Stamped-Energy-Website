@@ -3,7 +3,6 @@
 import { useRef } from "react";
 
 import { RevealHeading } from "@/components/v2/shared/RevealHeading";
-import { clamp } from "@/lib/motion/scroll-curve";
 import { useTrack } from "@/lib/motion/useTrack";
 
 const QUESTIONS = [
@@ -17,7 +16,7 @@ const QUESTIONS = [
   "Will the new steel lot behave?",
 ] as const;
 
-/** Questions a plant head can put to the model. The one at reading height is dark. */
+/** Questions a plant head can put to the model. Only the one nearest to reading height is dark, so they are read one at a time. */
 export function TryList() {
   const listRef = useRef<HTMLUListElement>(null);
 
@@ -26,10 +25,14 @@ export function TryList() {
     () => {
       const eye = window.innerHeight * 0.52;
       const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      listRef.current?.querySelectorAll<HTMLElement>("li").forEach((li) => {
+      const rows = [...(listRef.current?.querySelectorAll<HTMLElement>("li") ?? [])];
+      const away = rows.map((li) => {
         const r = li.getBoundingClientRect();
-        const near = still ? 1 : clamp(1.35 - Math.abs(r.top + r.height / 2 - eye) / (r.height * 1.25));
-        li.style.opacity = (0.18 + near * 0.82).toFixed(3);
+        return Math.abs(r.top + r.height / 2 - eye);
+      });
+      const nearest = away.indexOf(Math.min(...away));
+      rows.forEach((li, i) => {
+        li.style.opacity = still || i === nearest ? "1" : "0.2";
       });
     },
     { start: "top bottom", end: "bottom top", scrub: 0.2 },
@@ -48,7 +51,7 @@ export function TryList() {
         </div>
         <ul ref={listRef} className="mt-14 lg:mt-0">
           {QUESTIONS.map((q) => (
-            <li key={q} className="text-balance py-3 font-display text-[clamp(1.9rem,4vw,3.7rem)] font-medium leading-[1.04] tracking-[-0.042em] text-on-surface md:py-4">
+            <li key={q} className="text-balance py-3 font-display text-[clamp(1.9rem,4vw,3.7rem)] font-medium leading-[1.04] tracking-[-0.042em] text-on-surface transition-opacity duration-300 md:py-4">
               {q}
             </li>
           ))}

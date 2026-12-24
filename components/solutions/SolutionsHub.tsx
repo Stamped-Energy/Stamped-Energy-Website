@@ -4,6 +4,7 @@ import { AgentsHeroScene } from "@/components/v2/agents/AgentsHeroScene";
 import { EditorialPageHero } from "@/components/v2/pages/EditorialPageHero";
 import { RevealHeading } from "@/components/v2/shared/RevealHeading";
 import { agentRows } from "@/lib/content/agent-rows";
+import { cn } from "@/lib/utils";
 
 export function SolutionsHub() {
   return (
@@ -18,8 +19,9 @@ export function SolutionsHub() {
       <div data-nav-theme="light" className="bg-white">
         {agentRows.map((agent, i) => (
           <section key={agent.id} id={agent.id} className="scroll-mt-16 border-t border-outline-variant">
-            <div className="mx-auto grid max-w-[1400px] items-center gap-12 px-5 py-20 sm:px-6 md:py-32 lg:grid-cols-2 lg:gap-24 lg:px-10">
-              <div className={i % 2 ? "lg:order-2" : undefined}>
+            {/* On a wide screen the row is taller than the screen and both halves hold still, so the machine has time to come together. */}
+            <div className="mx-auto grid max-w-[1400px] gap-12 px-5 py-20 sm:px-6 md:py-28 lg:min-h-[190svh] lg:grid-cols-2 lg:gap-24 lg:px-10">
+              <div className={cn("lg:sticky lg:top-[max(5.5rem,calc(50svh-21rem))] lg:self-start", i % 2 === 1 && "lg:order-2")}>
                 <RevealHeading className="font-display text-[clamp(3rem,7.4vw,7rem)] font-medium leading-[0.96] tracking-[-0.05em] text-on-surface">
                   {agent.name}
                 </RevealHeading>
@@ -53,7 +55,7 @@ export function SolutionsHub() {
           </RevealHeading>
           <div className="key-numbers">
             <p className="font-display text-[clamp(2.4rem,4.6vw,4rem)] font-medium leading-none tracking-[-0.045em] text-primary">
-              Up to 10% <span className="text-white">lower energy costs</span>
+              Up to 20% <span className="text-white">lower energy costs</span>
             </p>
             <p className="mt-3 text-[0.92rem] text-white/72">Seen across plants using Stamped.</p>
             <p className="mt-8 max-w-[44ch] border-t border-white/20 pt-6 text-[1.08rem] leading-8 text-white/80">

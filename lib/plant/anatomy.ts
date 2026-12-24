@@ -226,13 +226,13 @@ export function drawMachine(
   ctx: CanvasRenderingContext2D,
   folder: Plant["folder"],
   id: MachineId,
-  o: { finish: "ink" | "dark"; cx: number; cy: number; scale: number; build?: number; hot?: number; seconds?: number },
+  o: { finish: "ink" | "dark"; cx: number; cy: number; scale: number; build?: number; hot?: number; seconds?: number; apart?: number },
 ) {
   const s = SPRITES[id];
   const at = { x: o.cx + (s.ox - s.w / 2) * o.scale, y: o.cy + (s.oy - s.h / 2) * o.scale };
   ctx.save();
   ctx.imageSmoothingQuality = "medium";
-  standing(ctx, folder, id, at, o.scale, { finish: o.finish, build: clamp(o.build ?? 1), hot: o.hot ?? 0, alpha: 1, quiet: 0, seconds: o.seconds ?? 0, effort: 0 });
+  standing(ctx, folder, id, at, o.scale, { finish: o.finish, build: clamp(o.build ?? 1), hot: o.hot ?? 0, alpha: 1, quiet: 0, seconds: o.seconds ?? 0, effort: 0, apart: o.apart });
   ctx.restore();
   return { x: at.x + s.sx * o.scale, y: at.y + s.sy * o.scale };
 }

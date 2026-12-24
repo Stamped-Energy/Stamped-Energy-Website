@@ -892,7 +892,7 @@ Architecture and workflow decisions for this project.
 
 **Decision:** Every plant on the site is drawn from the anatomy machines, rendered as sprites with one camera (`lib/plant/anatomy.ts`). `lib/plant/engine.ts` is removed. Home has a forge line, Platform a heat and utilities plant, and Agents a parts shop, so no page repeats another's machines. The world model scene now shows a copy lifting off the plant, three changes tried on it, and the one that holds going down to the real machine. On Platform, the Ask section is replaced by six plant sources wired into a control cabinet. The hero film is cut from six licensed clips.
 
-**Figures:** Up to 40% less scrap, 30% less downtime, 15% better process efficiency and 10% lower energy costs. They always carry "Seen across plants using Stamped." and stay off the simulation scenes and the Planning agent. No other percentage may be added.
+**Figures:** Up to 40% less scrap, 30% less downtime, 15% better process efficiency and 20% lower energy costs (energy was 10% until the owner corrected it on 25 Dec 2026). They always carry "Seen across plants using Stamped." and stay off the simulation scenes and the Planning agent. No other percentage may be added.
 
 **Changes ADR-052:** Maintenance is described in the present tense, because "being built next" beside a downtime figure contradicted itself. The old plant engine is retired.
 
@@ -1028,8 +1028,8 @@ The owner's likes and dislikes are listed in `docs/design/QUALITY_BAR.md` under 
 **Decision:** (settled with the owner after a first version with only one scroll-led scene)
 - **Scroll-led, because nobody should skip them:** on Home the records, the world model, the four agents and the results. On Platform the walk past the machines, on About the three chapters. All are shorter than before. Clicking a step, agent or figure scrolls to it (`lib/motion/useChapters.ts`).
 - **Timed, because they are optional:** the big calls, the approval and ask your plant, and on Platform the six-minute stop and the plug-in scene. Each is one screen tall and plays on its own clock (`lib/motion/usePlayer.ts`) while it is in view, at about five seconds a part. The approval and plug-in scenes play once and stay finished. Once begun, such a scene runs to its end even if the visitor scrolls on.
-- **No pause buttons**, by the owner's choice. A click on a part holds it. The big calls no longer carry the line "Example cases"; the picture's description still says so.
-- **Every page except Home is fully scroll-led again** (changed later the same day by the owner, since those pages carry little motion). This covers the timed Platform scenes and shorter tracks above. The Agents machines assemble with the scroll and stay assembled.
+- **No pause buttons**, by the owner's choice. A click on a part starts that part from its beginning, and the scene carries on from there (changed 25 Dec 2026; it used to hold). The big calls no longer carry the line "Example cases"; the picture's description still says so.
+- **Every page except Home is fully scroll-led again** (changed later the same day by the owner, since those pages carry little motion). This covers the timed Platform scenes and shorter tracks above. The Agents machines assemble with the scroll and stay assembled. Each holds still on screen while it does, and takes at least 3 seconds however fast the scroll is (25 Dec 2026).
 - **Order:** the results come right after the approval scene, with a link to book a survey.
 - **Footer:** one brand block, three short link lists without repeats, one legal line, then the print.
 

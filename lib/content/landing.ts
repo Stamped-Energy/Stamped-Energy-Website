@@ -351,7 +351,7 @@ export const landingContent = {
         id: "cost",
         question: "What does it cost, and how do we start?",
         answer:
-          "You start with a site survey: a few days on your floor and a written read-out. If it makes sense, a paid pilot runs on one line for 8 to 12 weeks. We agree only the pilot price up front. The annual price is set after you have seen the results.",
+          "You start with a site survey: a few days on your floor and a written read-out. If it makes sense, a paid pilot follows on one line. Deployment takes under a week, and the pilot runs for 8 to 12 weeks. We agree only the pilot price up front. The annual price is set after you have seen the results.",
       },
     ] satisfies HomeFaqItem[],
   },
