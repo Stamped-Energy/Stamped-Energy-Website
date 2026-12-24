@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T06:28:20.795Z",
+  "generatedAt": "2026-12-24T06:31:30.600Z",
   "repository": "Stamped-Energy/Stamped-Energy-Website",
   "baseBranch": "cursor/v2-editorial-website-9a31",
   "sources": {
@@ -2105,7 +2105,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 54183
+      "bytes": 57056
     },
     {
       "id": "lib:kit/reference/home-agent-planning-phone.jpg",
@@ -2122,7 +2122,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 26455
+      "bytes": 28083
     },
     {
       "id": "lib:kit/reference/home-agent-process-desktop.jpg",
