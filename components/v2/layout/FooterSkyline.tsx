@@ -6,8 +6,9 @@ import { useMotion } from "@/components/motion/MotionProvider";
 import { gsap, useGSAP } from "@/lib/motion/gsap";
 
 /**
- * The steelworks, standing on the footer's own orange.
- * Drawn by scripts/footer-print.mjs from a small model, so it stays sharp at any size. Phones get their own crop around the blast furnace.
+ * The steelworks print, in white ink on the footer's own orange. The file holds only the ink, white on black;
+ * screen blending lets the orange through wherever there is none, so no edge or box can show.
+ * Phones get their own crop around the blast furnace.
  */
 export function FooterSkyline() {
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -38,7 +39,7 @@ export function FooterSkyline() {
   return (
     <div
       ref={wrapRef}
-      className="pointer-events-none relative w-full overflow-hidden -mt-2 sm:-mt-[min(2vw,24px)]"
+      className="pointer-events-none relative w-full mix-blend-screen overflow-hidden -mt-2 sm:-mt-[min(2vw,24px)]"
       aria-hidden
     >
       {/* The mask melts the top of the print into the page, so no edge can show in the sky. */}
@@ -47,12 +48,14 @@ export function FooterSkyline() {
         className="will-change-transform [mask-image:linear-gradient(to_bottom,transparent,#000_9%)]"
       >
         <picture>
-          <source media="(max-width: 639px)" srcSet="/brand/v2/footer-print-phone.svg" />
+          <source media="(max-width: 639px)" srcSet="/brand/v2/footer-print-phone.webp" />
           <img
-            src="/brand/v2/footer-print.svg"
+            src="/brand/v2/footer-print.webp"
+            srcSet="/brand/v2/footer-print-1600.webp 1600w, /brand/v2/footer-print.webp 3180w"
+            sizes="100vw"
             alt=""
-            width={2880}
-            height={1064}
+            width={3180}
+            height={1175}
             loading="lazy"
             decoding="async"
             className="block aspect-[1330/1130] w-full select-none object-cover object-bottom sm:aspect-[3180/1175] sm:max-h-[780px]"

@@ -28,8 +28,8 @@
 - **Files:** `public/blog/floor-note/*.webp`, drawn by `scripts/article-figures.mjs` from example data. `machine-hall.webp`, the cover, is a copy of `public/images/stock/factory-floor-crates.jpg` with slightly less colour. That photo came with the royalty-free set (Unsplash and Pexels) added in commit 9daf2e2.
 
 ## Footer drawing
-- **Files:** `public/brand/v2/footer-print.svg` and the phone crop `footer-print-phone.svg`.
-- **Source:** our own drawing, made by `scripts/footer-print.mjs` from a small geometric model. It keeps the subject of the steelworks print in the Stamped Brand & Foundations Figma file.
+- **Files:** `public/brand/v2/footer-print.webp`, the smaller `footer-print-1600.webp` and the phone crop `footer-print-phone.webp`.
+- **Source:** the blue steelworks print in the footer area of the Stamped Brand & Foundations Figma file, made with an image model. Kept in full tone as white ink on black, with the open ground softened. The page lays it over its own orange.
 - **Usage note:** an illustration, never presented as a real plant.
 
 ## Machine drawings
