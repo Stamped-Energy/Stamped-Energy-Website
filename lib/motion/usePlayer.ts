@@ -7,7 +7,7 @@ import { clamp } from "@/lib/motion/scroll-curve";
 type PlayerOptions = {
   /** How long each chapter plays, in seconds. */
   seconds: readonly number[];
-  /** The finished picture of each chapter, as a share of the scene. A chosen chapter plays up to here and stays. */
+  /** The finished picture of each chapter, as a share of the scene. Reduced motion shows these. */
   stills: readonly number[];
   /** Where each chapter starts, as a share of the scene. Even shares when left out. */
   marks?: readonly number[];
@@ -52,7 +52,7 @@ function curve(times: readonly number[], marks: readonly number[]) {
  * Plays a scene on its own clock when it comes on screen, so nobody has to scroll to see it move.
  * `progress` runs from 0 to 1 and can be read inside a canvas loop, like the one from `useTrack`.
  * The scene's element gets `--veil` (0 while it jumps) and `--f0`, `--f1`… (how far each chapter is).
- * A visitor can pick a chapter, which plays and then stays until the scene has left the screen.
+ * A visitor can pick a chapter: it starts from its beginning, and the scene carries on from there.
  * Reduced motion shows finished pictures and still lets them pick.
  */
 export function usePlayer(ref: RefObject<HTMLElement | null>, options: PlayerOptions) {
@@ -78,7 +78,6 @@ export function usePlayer(ref: RefObject<HTMLElement | null>, options: PlayerOpt
     let t = 0;
     let chapter = 0;
     let running = true;
-    let stay = -1;
     let veil = 1;
     let goal = -1;
     let waited = 0;
@@ -115,8 +114,7 @@ export function usePlayer(ref: RefObject<HTMLElement | null>, options: PlayerOpt
       let i = 0;
       while (i < n - 1 && p >= marks[i + 1]) i += 1;
       show(p, i);
-      const end = stay === i ? stills[i] : marks[i + 1];
-      fills(clamp((p - marks[i]) / (end - marks[i])));
+      fills(clamp((p - marks[i]) / (marks[i + 1] - marks[i])));
     };
     const jump = (to: number) => {
       goal = to;
@@ -150,15 +148,13 @@ export function usePlayer(ref: RefObject<HTMLElement | null>, options: PlayerOpt
       }
       t = Math.min(total, t + dt);
       paint();
-      if (stay >= 0 && progress.current >= stills[stay]) running = false;
-      else if (t >= total) {
+      if (t >= total) {
         if (loop) jump(0);
         else running = false;
       }
     };
 
     pickRef.current = (i) => {
-      stay = i;
       running = true;
       jump(times[i]);
       setActive(i);
@@ -176,10 +172,6 @@ export function usePlayer(ref: RefObject<HTMLElement | null>, options: PlayerOpt
         const seen = e.intersectionRect.height / Math.min(e.rootBounds?.height ?? window.innerHeight, e.boundingClientRect.height);
         cancelAnimationFrame(frame);
         last = 0;
-        if (!e.isIntersecting && loop && stay >= 0) {
-          stay = -1;
-          running = true;
-        }
         if (e.isIntersecting && seen >= (loop ? SEEN : SEEN_ONCE)) frame = requestAnimationFrame(tick);
       },
       { threshold: [0, 0.1, 0.2, 0.3, 0.35, 0.4, 0.5, 0.55, 0.6, 0.7, 1] },

@@ -128,7 +128,7 @@ const SCENARIOS: AskScenario[] = [
   },
 ];
 
-/** Seconds each question plays, and the picture it stays on when a visitor picks it. */
+/** Seconds each question plays, and its finished picture. */
 const LENGTHS = SCENARIOS.map(() => 5);
 const STILLS = SCENARIOS.map((_, i) => (i + 0.96) / SCENARIOS.length);
 /** The share of a question's time after which its answer is complete. */
