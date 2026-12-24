@@ -28,7 +28,7 @@ export async function V2FieldNotesBento() {
           <div className="flex flex-col justify-between gap-14 p-7 md:p-12 lg:min-h-[30rem]">
             <p className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 font-display text-[1.1rem] font-medium tracking-[-0.015em] md:text-[1.3rem]">
               {/* eslint-disable-next-line @next/next/no-img-element -- vector wordmark, nothing to resize */}
-              <img src="/brand/press/india-today-white.svg" alt={fieldNotes.press.outlet} width={244} height={30} className="h-[22px] w-auto md:h-[28px]" />
+              <img src="/brand/press/india-today-white.svg" alt={fieldNotes.press.outlet} width={244} height={30} loading="lazy" className="h-[22px] w-auto md:h-[28px]" />
               <span className="text-[0.95rem] font-normal text-white/72">{fieldNotes.press.date}</span>
             </p>
             <div>

@@ -1017,6 +1017,6 @@ The owner's likes and dislikes are listed in `docs/design/QUALITY_BAR.md` under 
 - **Picture:** the eight blades close in on a white sheet, press once and punch through it. The hero film shows inside the shape and the view passes through one blade into the page.
 - **Length:** about 2.7 seconds. The headline starts to rise before the sheet has gone.
 - **When:** each time Home is opened or reloaded. Moving between pages, section links, the back button and reduced motion skip it. A click, key, touch or scroll skips ahead.
-- **How:** a small script in the page itself (`lib/motion/splash-script.ts`), so it starts before the rest of the site has loaded. It waits for the first film picture, for at most 3.2 seconds.
+- **How:** a small script in the page itself (`lib/motion/splash-script.ts`), so it starts before the rest of the site has loaded. It waits for the first film picture for at most 5 seconds, with the mark turning slowly. The drawing runs in a worker, so the page starting up cannot make it stutter.
 
 **Consequences:** the hero entrance waits on `data-splash` in `styles/v2-editorial.css`. Keep both in step.

@@ -137,6 +137,7 @@ export function V2HomeHero() {
             alt="Molten steel pouring in a steel works"
             fill
             priority
+            fetchPriority="high"
             className="object-cover object-center"
             sizes="100vw"
           />

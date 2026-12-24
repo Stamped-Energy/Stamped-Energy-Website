@@ -11,7 +11,7 @@ export function SplashScreen() {
       className="v2-splash"
       aria-hidden
       suppressHydrationWarning
-      dangerouslySetInnerHTML={{ __html: `<canvas></canvas><script>${SPLASH_SCRIPT}</script>` }}
+      dangerouslySetInnerHTML={{ __html: `<canvas style="background:#fff"></canvas><script>${SPLASH_SCRIPT}</script>` }}
     />
   );
 }

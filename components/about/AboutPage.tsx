@@ -72,7 +72,7 @@ export function AboutPageView() {
           <a href={press.href} target="_blank" rel="noopener noreferrer" className="group block">
             <p className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[1rem] text-on-surface-variant">
               {/* eslint-disable-next-line @next/next/no-img-element -- vector wordmark, nothing to resize */}
-              <img src="/brand/press/india-today.svg" alt={press.outlet} width={244} height={30} className="h-[26px] w-auto md:h-[34px]" />
+              <img src="/brand/press/india-today.svg" alt={press.outlet} width={244} height={30} loading="lazy" className="h-[26px] w-auto md:h-[34px]" />
               <span>{press.date}</span>
             </p>
             <p className="mt-4 max-w-[24ch] text-balance font-display text-[clamp(1.8rem,3.9vw,3.4rem)] font-medium leading-[1.06] tracking-[-0.034em] text-on-surface transition-colors group-hover:text-primary">
