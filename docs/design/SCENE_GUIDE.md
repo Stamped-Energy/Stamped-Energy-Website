@@ -55,3 +55,7 @@ A drawing is a plain function of a canvas, a size and progress. Bundle it with `
 - `design-library/kit/templates/Scene.tsx` and `drawing.ts` are working copies of the pattern above.
 - `node design-library/kit/tools/draw.mjs sheet <name>` shows a drawing at several moments without the site running.
 - `node design-library/kit/tools/walk.mjs <name> <path> <width> <height> <step>` photographs a page as it scrolls.
+
+## The picture on a shared link
+
+`design-library/share-image/render.mjs` draws `public/og-default.png` from the site's own lettering and machines, with the dev server running. After a change, bump `DEFAULT_OG_IMAGE_VERSION` in `lib/seo/constants.ts`. Look at it 210 pixels wide before you keep it: that is how a chat shows it.
