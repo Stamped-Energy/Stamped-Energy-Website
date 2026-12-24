@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T10:57:44.579Z",
+  "generatedAt": "2026-12-24T11:15:37.180Z",
   "repository": "Stamped-Energy/Stamped-Energy-Website",
   "baseBranch": "cursor/v2-editorial-website-9a31",
   "sources": {
@@ -20035,7 +20035,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 11235
+      "bytes": 11457
     },
     {
       "id": "site:components/v2/home/floorfigures.tsx",
@@ -20058,7 +20058,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 11096
+      "bytes": 11113
     },
     {
       "id": "site:components/v2/home/v2agentsscene.tsx",
@@ -20081,7 +20081,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 6429
+      "bytes": 6619
     },
     {
       "id": "site:components/v2/home/v2anatomystage.tsx",
@@ -20127,7 +20127,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 3170
+      "bytes": 3187
     },
     {
       "id": "site:components/v2/home/v2costthesis.tsx",
@@ -20288,7 +20288,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 8127
+      "bytes": 8183
     },
     {
       "id": "site:components/v2/home/v2recordstomodel.tsx",
@@ -20311,7 +20311,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 7863
+      "bytes": 7880
     },
     {
       "id": "site:components/v2/home/v2verificationband.tsx",
@@ -20334,7 +20334,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 11180
+      "bytes": 11338
     },
     {
       "id": "site:components/v2/home/v2verificationpanel.tsx",
@@ -20380,7 +20380,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 12686
+      "bytes": 12738
     },
     {
       "id": "site:components/v2/home/decisions/brush.ts",
@@ -20587,7 +20587,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 22947
+      "bytes": 23525
     },
     {
       "id": "site:components/v2/layout/footerskyline.tsx",
@@ -20771,7 +20771,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 9187
+      "bytes": 9203
     },
     {
       "id": "site:components/v2/platform/platformplantstage.tsx",
@@ -20794,7 +20794,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 13477
+      "bytes": 13788
     },
     {
       "id": "site:components/v2/platform/pluginscene.tsx",
@@ -20817,7 +20817,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 12844
+      "bytes": 12861
     },
     {
       "id": "site:components/v2/platform/trylist.tsx",
@@ -20863,7 +20863,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 20724
+      "bytes": 22587
     },
     {
       "id": "site:components/v2/shared/revealheading.tsx",
@@ -21453,7 +21453,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 10217
+      "bytes": 10323
     },
     {
       "id": "site:docs/design/scene_guide.md",
@@ -21472,7 +21472,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 4485
+      "bytes": 4896
     },
     {
       "id": "site:docs/design/brand-tokens.md",
