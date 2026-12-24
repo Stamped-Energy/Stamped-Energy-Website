@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 
 import { BlogArticleView } from "@/components/blog/BlogArticleView";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { LOCAL_POSTS, NOT_FROM_DATABASE } from "@/lib/blog/local-posts";
 import { getPublishedPostBySlug, getRelatedPosts } from "@/lib/blog/posts";
 import { prisma } from "@/lib/blog/db";
 import { breadcrumbHome, generateBreadcrumbSchema } from "@/lib/seo/breadcrumbs";
@@ -17,15 +18,16 @@ type BlogArticlePageProps = {
 export const revalidate = 60;
 
 export async function generateStaticParams() {
+  const local = LOCAL_POSTS.map((post) => ({ slug: post.slug }));
   try {
     const posts = await prisma.blogPost.findMany({
-      where: { status: "PUBLISHED" },
+      where: { status: "PUBLISHED", slug: { notIn: NOT_FROM_DATABASE } },
       select: { slug: true },
     });
-    return posts.map((post) => ({ slug: post.slug }));
+    return [...local, ...posts.map((post) => ({ slug: post.slug }))];
   } catch (error) {
     console.error("[generateStaticParams] blog", error);
-    return [];
+    return local;
   }
 }
 

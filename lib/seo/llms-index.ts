@@ -332,10 +332,7 @@ export async function buildLlmsFullTxtBody(): Promise<string> {
     `- Process drift / set-point optimisation → [${PAGE_SEO.solutions.absoluteTitle}](${SITE_URL}${PAGE_SEO.solutions.path}): ${PAGE_SEO.solutions.description}`,
   );
   lines.push(
-    `- Furnace idle / weekend holding energy → [Weekend furnace holding: the silent cost in heat treatment](${SITE_URL}/blog/weekend-furnace-holding-heat-treatment-cost): ${BLOG_POST_SEO_META_DESCRIPTION["weekend-furnace-holding-heat-treatment-cost"]}`,
-  );
-  lines.push(
-    `- Maximum demand (MD) charges → [Why shift-start kills die casting margins](${SITE_URL}/blog/shift-start-die-casting-margins): ${BLOG_POST_SEO_META_DESCRIPTION["shift-start-die-casting-margins"]}`,
+    `- Furnace idle and weekend holding energy, maximum demand (MD) charges, long machine stops → [The expensive hours look like a normal shift](${SITE_URL}/blog/faridabad-precision-plant-floor-lessons): ${BLOG_POST_SEO_META_DESCRIPTION["faridabad-precision-plant-floor-lessons"]}`,
   );
   lines.push(
     `- Using existing ERP / SCADA / quality data (no new hardware) → [${PAGE_SEO.platform.absoluteTitle}](${SITE_URL}${PAGE_SEO.platform.path}): ${PAGE_SEO.platform.description}`,

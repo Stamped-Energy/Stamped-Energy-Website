@@ -56,19 +56,40 @@ const nextConfig: NextConfig = {
       { source: "/solutions/equipment-intelligence", destination: "/solutions#maintenance", permanent: true },
       { source: "/industries/:slug(automotive|steel|cement|pharma|chemical)", destination: "/industries#:slug", permanent: true },
       // Legacy blog slugs → the published posts (one hop, no chains).
+      // Older notes, folded into one (RETIRED_SLUGS in lib/blog/local-posts.ts).
+      {
+        source: "/blog/weekend-furnace-holding-heat-treatment-cost",
+        destination: "/blog/faridabad-precision-plant-floor-lessons",
+        permanent: true,
+      },
+      {
+        source: "/blog/shift-start-die-casting-margins",
+        destination: "/blog/faridabad-precision-plant-floor-lessons",
+        permanent: true,
+      },
+      {
+        source: "/blog/metering-to-prescriptions-intelligence-gap",
+        destination: "/blog/faridabad-precision-plant-floor-lessons",
+        permanent: true,
+      },
+      {
+        source: "/blog/2025-energy-reality-check-indian-manufacturers",
+        destination: "/blog/faridabad-precision-plant-floor-lessons",
+        permanent: true,
+      },
       {
         source: "/blog/prescriptive-energy-forging-heat-treatment-plants",
-        destination: "/blog/weekend-furnace-holding-heat-treatment-cost",
+        destination: "/blog/faridabad-precision-plant-floor-lessons",
         permanent: true,
       },
       {
         source: "/blog/weekend-furnace-holding-silent-cost",
-        destination: "/blog/weekend-furnace-holding-heat-treatment-cost",
+        destination: "/blog/faridabad-precision-plant-floor-lessons",
         permanent: true,
       },
       {
         source: "/blog/why-shift-start-kills-die-casting-margins",
-        destination: "/blog/shift-start-die-casting-margins",
+        destination: "/blog/faridabad-precision-plant-floor-lessons",
         permanent: true,
       },
     ];

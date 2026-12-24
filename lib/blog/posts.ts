@@ -2,7 +2,7 @@ import type { BlogPost, ContentFormat, PostStatus, Prisma } from "@prisma/client
 
 import { getCategoryLabel } from "@/lib/blog/constants";
 import { prisma } from "@/lib/blog/db";
-import { listLocalPosts, localPost } from "@/lib/blog/local-posts";
+import { listLocalPosts, localPost, NOT_FROM_DATABASE } from "@/lib/blog/local-posts";
 import {
   assertHomepageSpotlightAvailable,
   getNextHomepageOrder,
@@ -120,10 +120,14 @@ function mapListItem(post: BlogPost & { author: { name: string } }): BlogPostLis
 }
 
 /**
- * The bundled notes stand in only where there is no database, or while the site is being built.
+ * The notes kept with the code are always served. They stand in for the whole list only where there is no
+ * database, or while the site is being built.
  * On a running site a failed query is thrown, so the last good page stays up instead of a shorter copy or a 404.
  */
 const mayUseLocalPosts = () => !process.env.DATABASE_URL || process.env.NEXT_PHASE === "phase-production-build";
+
+const newestFirst = (posts: BlogPostListItem[]) =>
+  posts.sort((a, b) => (b.publishedAt ?? b.createdAt).localeCompare(a.publishedAt ?? a.createdAt));
 
 export async function listPublishedPosts(options?: {
   page?: number;
@@ -137,6 +141,7 @@ export async function listPublishedPosts(options?: {
   const skip = (page - 1) * limit;
 
   const where: Prisma.BlogPostWhereInput = {
+    slug: { notIn: NOT_FROM_DATABASE },
     status: "PUBLISHED",
     publishedAt: { lte: new Date() },
   };
@@ -164,8 +169,7 @@ export async function listPublishedPosts(options?: {
         where,
         include: { author: { select: { name: true } } },
         orderBy: { publishedAt: "desc" },
-        skip,
-        take: limit,
+        take: skip + limit,
       }),
       prisma.blogPost.count({ where }),
     ]);
@@ -179,10 +183,12 @@ export async function listPublishedPosts(options?: {
       pagination: { page, limit, total: all.length, totalPages: Math.ceil(all.length / limit), hasMore: skip + posts.length < all.length },
     };
   }
-  const [posts, total] = found;
+  const local = listLocalPosts(options);
+  const posts = newestFirst([...local, ...found[0].map(mapListItem)]).slice(skip, skip + limit);
+  const total = found[1] + local.length;
 
   return {
-    posts: posts.map(mapListItem),
+    posts,
     pagination: {
       page,
       limit,
@@ -197,6 +203,7 @@ export async function listPublishedPosts(options?: {
 export async function listPublishedPostsForSitemap(): Promise<BlogPostListItem[]> {
   const posts = await prisma.blogPost.findMany({
     where: {
+      slug: { notIn: NOT_FROM_DATABASE },
       status: "PUBLISHED",
       publishedAt: { lte: new Date() },
     },
@@ -204,10 +211,11 @@ export async function listPublishedPostsForSitemap(): Promise<BlogPostListItem[]
     orderBy: [{ featured: "desc" }, { publishedAt: "desc" }],
   });
 
-  return posts.map(mapListItem);
+  return [...listLocalPosts(), ...posts.map(mapListItem)];
 }
 
 export async function getPublishedPostBySlug(slug: string): Promise<BlogPostDTO | null> {
+  if (NOT_FROM_DATABASE.includes(slug)) return localPost(slug);
   try {
     const post = await prisma.blogPost.findFirst({
       where: {
@@ -222,7 +230,7 @@ export async function getPublishedPostBySlug(slug: string): Promise<BlogPostDTO 
   } catch (error) {
     if (!mayUseLocalPosts()) throw error;
     console.error("[getPublishedPostBySlug]", error);
-    return localPost(slug);
+    return null;
   }
 }
 
@@ -230,7 +238,7 @@ export async function getRelatedPosts(slug: string, category: string, limit = 3)
   try {
     const posts = await prisma.blogPost.findMany({
       where: {
-        slug: { not: slug },
+        slug: { notIn: [slug, ...NOT_FROM_DATABASE] },
         status: "PUBLISHED",
         category,
         publishedAt: { lte: new Date() },

@@ -38,6 +38,35 @@ function hotIdle() {
     ${text(70, 822, "Example. The next batch was at inspection.", { size: 32, fill: SOFT, weight: 400 })}`);
 }
 
+function emptyWeekend() {
+  const pitch = 72, side = 58;
+  const hours = Array.from({ length: 40 }, (_, i) => rect(70 + (i % 10) * pitch, 176 + Math.floor(i / 10) * pitch, side, side, HOT, 6)).join("");
+  return sheet(860, 860, "One furnace, one empty weekend", `
+    ${hours}
+    ${text(70, 518, "40 hours held hot, no batch inside", { size: 38 })}
+    ${line(70, 560, 790, 560, INK, 2)}
+    ${text(70, 622, "90 kW × 40 hours × ₹10 a unit", { size: 38, fill: SOFT, weight: 400 })}
+    ${text(70, 734, "₹36,000", { size: 104 })}
+    ${text(70, 822, "Example. One square is one hour.", { size: 32, fill: SOFT, weight: 400 })}`);
+}
+
+function beforeTheFirstJob() {
+  // Minutes after 06:30, on a scale that ends at 07:20.
+  const x = (m) => 70 + (m / 50) * 720;
+  const first = 34;
+  const rows = [["Furnace 1", 5], ["Compressors", 6], ["Furnace 2", 7], ["Furnace 3", 10]];
+  return sheet(860, 860, "All on before the first job", `
+    ${rows.map(([name, at], i) => {
+      const y = 226 + i * 104;
+      return `${text(x(at), y - 14, name, { size: 34 })}${rect(x(at), y, x(first) - x(at), 44, HOT)}${rect(x(first), y, x(50) - x(first), 44, INK)}`;
+    }).join("")}
+    ${line(x(first), 176, x(first), 690, INK, 3)}
+    ${text(x(first) + 16, 668, "First job", { size: 34 })}
+    ${line(70, 690, 790, 690, INK, 2)}
+    ${[[5, "06:35"], [first, "07:04"]].map(([m, t]) => line(x(m), 690, x(m), 704, INK, 2) + text(x(m), 748, t, { size: 32, fill: SOFT, anchor: "middle" })).join("")}
+    ${text(70, 822, "Example. Orange is power before any work.", { size: 32, fill: SOFT, weight: 400 })}`);
+}
+
 function longStops() {
   const mins = [96, 71, 58, 44, 33, 24, 16, 11, 8, 7, 5, 4.5, 4, 4, 3.5, 3.5, 3, 3, 3, 2.5, 2.5, 2.5, 2, 2, 2, 2, 1.5, 1.5, 1.5, 1.5, 1, 1, 1, 1, 1, 1];
   const [base, unit, pitch] = [700, 4.9, 720 / mins.length];
@@ -85,7 +114,7 @@ function trail() {
     ${text(70, 822, "Example trail. Each step points to a record.", { size: 32, fill: SOFT, weight: 400 })}`);
 }
 
-const FIGURES = { "hot-with-nothing-inside": hotIdle(), "long-stops": longStops(), "what-can-wait": whatCanWait(), "back-to-the-cause": trail() };
+const FIGURES = { "empty-weekend": emptyWeekend(), "before-the-first-job": beforeTheFirstJob(), "hot-with-nothing-inside": hotIdle(), "long-stops": longStops(), "what-can-wait": whatCanWait(), "back-to-the-cause": trail() };
 
 const port = 20000 + (process.pid % 20000);
 const profile = mkdtempSync(join(tmpdir(), "cdp-"));

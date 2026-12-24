@@ -5,37 +5,51 @@ import faridabad from "@/lib/content/articles/faridabad-precision-plant-floor-le
 import { richDocToPlainText, type JSONContent } from "@/lib/rich-content/document";
 
 /**
- * The latest note, kept with the code: a shorter edit than the one published in the database, with its own
- * pictures (scripts/article-figures.mjs). It is served only when the database cannot be reached.
+ * The one field note, kept with the code with its own pictures (scripts/article-figures.mjs). It is always served
+ * from here, in place of the longer copy in the database, so edit it here and not in the admin.
  */
 const author = getAuthorProfile("vinayak");
 export const LOCAL_POSTS: readonly BlogPostDTO[] = [
   {
     id: "local-faridabad-precision-plant-floor-lessons",
-    title: "Where energy efficiency breaks down on a precision manufacturing floor",
+    title: "The expensive hours look like a normal shift",
     slug: "faridabad-precision-plant-floor-lessons",
     excerpt:
-      "Expensive energy decisions on a plant floor look like a normal shift. Here is where to look, and what to check this week.",
+      "Furnaces held hot for no batch. Everything starting at once before the first job. Here is where a plant pays for power it did not need, and five checks for this week.",
     content: richDocToPlainText(faridabad as JSONContent),
     contentFormat: "RICH",
     bodyJson: JSON.stringify(faridabad),
     coverImage: "/blog/floor-note/machine-hall.webp",
     category: "plant-intelligence",
     categoryLabel: getCategoryLabel("plant-intelligence"),
-    tags: ["heat treatment", "plant intelligence", "precision manufacturing", "faridabad", "energy efficiency"],
+    tags: ["heat treatment", "furnace holding", "maximum demand", "precision manufacturing", "faridabad", "energy efficiency"],
     status: "PUBLISHED",
     featured: false,
     homepageFeatured: true,
     homepageOrder: 0,
-    readTimeMin: 4,
+    readTimeMin: 6,
     authorName: author.name,
     authorProfile: author.id,
     author,
     publishedAt: "2026-09-21T16:10:46.773Z",
     createdAt: "2026-09-21T16:10:46.773Z",
-    updatedAt: "2026-12-24T09:00:00.000Z",
+    updatedAt: "2026-12-25T09:00:00.000Z",
   },
 ];
+
+/**
+ * Older notes folded into the one above. They stay in the database but are no longer listed or opened, and
+ * next.config.ts sends their addresses to it. Take a slug out of both places to bring a note back.
+ */
+export const RETIRED_SLUGS: readonly string[] = [
+  "weekend-furnace-holding-heat-treatment-cost",
+  "shift-start-die-casting-margins",
+  "metering-to-prescriptions-intelligence-gap",
+  "2025-energy-reality-check-indian-manufacturers",
+];
+
+/** What the database must not serve: retired notes, and any note kept with the code. */
+export const NOT_FROM_DATABASE: string[] = [...RETIRED_SLUGS, ...LOCAL_POSTS.map((p) => p.slug)];
 
 export const localPost = (slug: string) => LOCAL_POSTS.find((p) => p.slug === slug) ?? null;
 
