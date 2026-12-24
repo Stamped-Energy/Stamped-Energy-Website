@@ -6,8 +6,8 @@ import { useMotion } from "@/components/motion/MotionProvider";
 import { gsap, useGSAP } from "@/lib/motion/gsap";
 
 /**
- * The steelworks, printed in two colours: white on the footer's own orange.
- * Drawn as vectors, so it stays sharp at any size. Phones get their own crop around the blast furnace.
+ * The steelworks, standing on the footer's own orange.
+ * Drawn by scripts/footer-print.mjs from a small model, so it stays sharp at any size. Phones get their own crop around the blast furnace.
  */
 export function FooterSkyline() {
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -51,8 +51,8 @@ export function FooterSkyline() {
           <img
             src="/brand/v2/footer-print.svg"
             alt=""
-            width={3180}
-            height={1175}
+            width={2880}
+            height={1064}
             loading="lazy"
             decoding="async"
             className="block aspect-[1330/1130] w-full select-none object-cover object-bottom sm:aspect-[3180/1175] sm:max-h-[780px]"

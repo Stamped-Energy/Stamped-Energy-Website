@@ -21,7 +21,7 @@
 - **Usage note:** Atmosphere only. Never presented as a Stamped customer's plant.
 
 ## About story pictures
-- **Files:** `public/brand/v2/story-hot-bar.jpg`, one frame of Pexels clip 32399835, and `public/brand/v2/story-line.jpg`, one frame of Pexels clip 32386533 (Pexels License).
+- **Files:** `public/brand/v2/story-hot-bar.jpg`, which opens the About page, one frame of Pexels clip 32399835, and `public/brand/v2/story-line.jpg`, one frame of Pexels clip 32386533 (Pexels License).
 - **Usage note:** Atmosphere only. Never presented as a Stamped customer's plant.
 
 ## Faridabad note pictures
@@ -29,7 +29,7 @@
 
 ## Footer drawing
 - **Files:** `public/brand/v2/footer-print.svg` and the phone crop `footer-print-phone.svg`.
-- **Source:** the blue steelworks print in the footer area of the Stamped Brand & Foundations Figma file, made with an image model. Cropped, then traced into three flat vector tones, from white to a light tint of `#F75440`.
+- **Source:** our own drawing, made by `scripts/footer-print.mjs` from a small geometric model. It keeps the subject of the steelworks print in the Stamped Brand & Foundations Figma file.
 - **Usage note:** an illustration, never presented as a real plant.
 
 ## Machine drawings
