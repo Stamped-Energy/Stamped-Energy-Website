@@ -164,7 +164,7 @@ export function FloorFigures() {
   });
 
   return (
-    <section ref={trackRef} id="results" data-nav-theme="light" className="relative min-h-[370svh] scroll-mt-0 bg-white md:min-h-[430svh]">
+    <section ref={trackRef} id="results" data-nav-theme="light" className="relative min-h-[370svh] scroll-mt-0 bg-white md:min-h-[430svh] motion-reduce:min-h-[330svh]!">
       <div className="sticky top-0 h-[100dvh] min-h-[600px] overflow-hidden pb-6 pt-20 md:min-h-[640px] md:pb-10 md:pt-28">
         <div className="mx-auto flex h-full max-w-[1400px] flex-col px-5 sm:px-6 lg:px-10">
           <div className="relative h-[12.6rem] shrink-0 md:h-[13.5rem]" aria-hidden>

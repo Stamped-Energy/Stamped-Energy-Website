@@ -68,7 +68,7 @@ const C = centreOf(FORGE);
 const CAMS: readonly Cam[] = [
   { focus: [1080, 210, 120], zoom: 1.4 },
   { focus: [C[0], C[1], LIFT / 2], zoom: 0.8 },
-  { focus: [985, 260, LIFT + 60], zoom: 1.1 },
+  { focus: [985, 260, LIFT + 185], zoom: 1.02 },
   { focus: [900, 200, LIFT / 2 + 20], zoom: 0.84 },
 ];
 const CAMS_SMALL: readonly Cam[] = [
@@ -224,7 +224,7 @@ export function V2WorldModelScroll() {
       ref={trackRef}
       id="world-model"
       data-nav-theme="dark"
-      className="relative min-h-[360svh] scroll-mt-0 bg-secondary text-white md:min-h-[400svh]"
+      className="relative min-h-[360svh] scroll-mt-0 bg-secondary text-white md:min-h-[400svh] motion-reduce:min-h-[290svh]!"
     >
       <div className="sticky top-0 h-[100lvh] min-h-[600px] overflow-hidden md:min-h-[640px]">
         <canvas

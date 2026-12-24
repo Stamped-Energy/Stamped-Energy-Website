@@ -205,7 +205,7 @@ export function AskAiShowcase({
                 {body}
               </p>
 
-              <SceneTabs name="Questions" labels={TAGS} player={player} className="mt-6 lg:hidden" />
+              <SceneTabs name="Questions" labels={TAGS} player={player} steps className="mt-6 lg:hidden" />
 
               {/* On a phone the question is typed in the card below, so the list would say it twice. */}
               <ol className="mt-8 hidden border-b border-outline-variant lg:block">

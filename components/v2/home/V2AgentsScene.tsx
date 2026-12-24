@@ -74,7 +74,7 @@ export function V2AgentsScene() {
       ref={trackRef}
       id="agents"
       data-nav-theme="light"
-      className="relative min-h-[330svh] scroll-mt-0 bg-[#F6F6F7] md:min-h-[360svh]"
+      className="relative min-h-[330svh] scroll-mt-0 bg-[#F6F6F7] md:min-h-[360svh] motion-reduce:min-h-[290svh]!"
     >
       <div className="sticky top-0 h-[100dvh] min-h-[600px] overflow-hidden pb-5 pt-20 md:min-h-[640px] md:pb-12 md:pt-28">
         <div className="mx-auto grid h-full max-w-[1400px] grid-rows-[auto_minmax(0,1fr)] gap-4 md:gap-10 px-5 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:grid-rows-1 lg:gap-16 lg:px-10">

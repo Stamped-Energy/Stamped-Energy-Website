@@ -109,7 +109,7 @@ export function V2RecordsToModel() {
   const small = "absolute bottom-0 left-0 font-display text-[1.05rem] font-medium leading-snug tracking-[-0.018em] text-on-surface md:text-[1.4rem]";
 
   return (
-    <section ref={trackRef} id="records" data-nav-theme="light" className="relative min-h-[320svh] scroll-mt-20 bg-white md:min-h-[360svh]">
+    <section ref={trackRef} id="records" data-nav-theme="light" className="relative min-h-[320svh] scroll-mt-20 bg-white md:min-h-[360svh] motion-reduce:min-h-[240svh]!">
       <div className="sticky top-0 h-[100dvh] min-h-[600px] md:min-h-[620px] overflow-hidden">
         <canvas
           ref={canvasRef}

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
 
 import { clamp } from "@/lib/motion/scroll-curve";
+import { softCut } from "@/lib/motion/soft-cut";
 
 type PlayerOptions = {
   /** How long each chapter plays, in seconds. */
@@ -104,8 +105,12 @@ export function usePlayer(ref: RefObject<HTMLElement | null>, options: PlayerOpt
         // The still canvases repaint when they hear this.
         window.dispatchEvent(new Event("plant-sprite"));
       };
+      el.dataset.still = "";
       still(loop ? 0 : n - 1);
-      pickRef.current = still;
+      pickRef.current = (i) => {
+        still(i);
+        softCut(el);
+      };
       return;
     }
 

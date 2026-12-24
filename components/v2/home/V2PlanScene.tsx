@@ -135,7 +135,7 @@ export function V2PlanScene() {
             </div>
           </div>
 
-          <SceneTabs name="Kinds of decision" labels={KINDS} player={player} className="mt-5 shrink-0 md:mt-8" />
+          <SceneTabs name="Kinds of decision" labels={KINDS} player={player} steps className="mt-5 shrink-0 md:mt-8" />
 
           <div className="relative mb-5 mt-2 min-h-0 flex-1 opacity-[var(--veil,1)] md:mb-8 md:mt-5">
             <canvas ref={canvasRef} className="absolute inset-0 h-full w-full font-display" role="img" aria-label={"Example cases. " + DECISIONS.map((d) => `${d.question} ${d.label}`).join(" ")} />

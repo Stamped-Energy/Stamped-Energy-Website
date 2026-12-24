@@ -535,3 +535,10 @@ html[data-splash] .v2-splash {
     transition: none !important;
   }
 }
+
+/* Reduced motion: words that change with the picture fade in place. */
+@media (prefers-reduced-motion: reduce) {
+  [data-still] [style*="opacity"] {
+    transition: opacity 0.35s ease-out;
+  }
+}

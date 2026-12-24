@@ -15,6 +15,8 @@ export function IndustriesIndex() {
   useTrack(
     listRef,
     () => {
+      // Reduced motion keeps every photograph open and still.
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const vh = window.innerHeight;
       rowRefs.current.forEach((row) => {
         if (!row) return;

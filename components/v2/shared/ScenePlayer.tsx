@@ -5,10 +5,13 @@ import { cn } from "@/lib/utils";
 
 type Tone = "light" | "dark";
 
-/** The chapters of a scene. Each line fills as its chapter goes by, and choosing one brings it on screen. */
-export function SceneTabs({ labels, player, name, tone = "light", className }: { labels: readonly string[]; player: Player; name: string; tone?: Tone; className?: string }) {
+/** The chapters of a scene. Each line fills as its chapter goes by, and choosing one brings it on screen.
+ * `steps` adds a "Next" button for visitors with reduced motion, because a timed scene does not move on by itself for them. */
+export function SceneTabs({ labels, player, name, tone = "light", steps = false, className }: { labels: readonly string[]; player: Player; name: string; tone?: Tone; steps?: boolean; className?: string }) {
   const dark = tone === "dark";
+  const next = (player.active + 1) % labels.length;
   return (
+    <>
     <div role="group" aria-label={name} className={cn("flex gap-3 md:gap-6", className)}>
       {labels.map((label, i) => {
         const on = i === player.active;
@@ -30,5 +33,11 @@ export function SceneTabs({ labels, player, name, tone = "light", className }: {
         );
       })}
     </div>
+    {steps ? (
+      <button type="button" onClick={() => player.pick(next)} className="mt-3 hidden min-h-11 shrink-0 self-start border-b border-on-surface/30 font-display text-[0.98rem] font-medium text-on-surface hover:border-primary hover:text-primary motion-reduce:block">
+        Next: {labels[next]}
+      </button>
+    ) : null}
+    </>
   );
 }

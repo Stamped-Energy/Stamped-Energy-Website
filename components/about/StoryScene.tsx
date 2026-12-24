@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useRef } from "react";
 
+import { useMotion } from "@/components/motion/MotionProvider";
 import { clamp, sampleWindow, smootherstep } from "@/lib/motion/scroll-curve";
 import { useTrack } from "@/lib/motion/useTrack";
 
@@ -17,6 +18,7 @@ export function StoryScene({ title, chapters }: { title: string; chapters: reado
   const frameRefs = useRef<(HTMLDivElement | null)[]>([]);
   const copyRefs = useRef<(HTMLDivElement | null)[]>([]);
   const n = chapters.length;
+  const { prefersReducedMotion } = useMotion();
 
   useTrack(
     trackRef,
@@ -26,7 +28,9 @@ export function StoryScene({ title, chapters }: { title: string; chapters: reado
         const open = i ? smootherstep((x - i + 0.22) / 0.4) : 1;
         const frame = frameRefs.current[i];
         if (frame) {
-          frame.style.clipPath = `inset(${((1 - open) * 100).toFixed(2)}% 0 0 0)`;
+          // Reduced motion fades to the next photograph in place of the wipe.
+          frame.style.clipPath = prefersReducedMotion ? "none" : `inset(${((1 - open) * 100).toFixed(2)}% 0 0 0)`;
+          frame.style.opacity = prefersReducedMotion ? String(Math.round(open)) : "1";
           frame.style.setProperty("--zoom", (1.12 - 0.12 * clamp((x - i + 0.3) / 1.3)).toFixed(4));
         }
         const copy = copyRefs.current[i];
@@ -42,7 +46,7 @@ export function StoryScene({ title, chapters }: { title: string; chapters: reado
   );
 
   return (
-    <section ref={trackRef} data-nav-theme="dark" className="relative min-h-[300svh] bg-secondary text-white md:min-h-[340svh]">
+    <section ref={trackRef} data-nav-theme="dark" className="relative min-h-[300svh] bg-secondary text-white md:min-h-[340svh] motion-reduce:min-h-[240svh]!">
       <h2 className="sr-only">{title}</h2>
       <div className="sticky top-0 h-[100lvh] min-h-[600px] overflow-hidden">
         {chapters.map((c, i) => (
@@ -51,7 +55,7 @@ export function StoryScene({ title, chapters }: { title: string; chapters: reado
             ref={(el) => {
               frameRefs.current[i] = el;
             }}
-            style={{ clipPath: i ? "inset(100% 0 0 0)" : undefined }}
+            style={{ clipPath: i ? "inset(100% 0 0 0)" : undefined, opacity: 1 }}
             className="absolute inset-0 overflow-hidden bg-secondary"
           >
             <Image src={c.imageSrc} alt={c.imageAlt} fill sizes="100vw" className="scale-[var(--zoom,1.12)] object-cover" />

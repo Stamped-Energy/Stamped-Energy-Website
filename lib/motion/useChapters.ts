@@ -2,6 +2,7 @@
 
 import { useCallback, useRef, useState, type RefObject } from "react";
 
+import { useMotion } from "@/components/motion/MotionProvider";
 import type { Player } from "@/lib/motion/usePlayer";
 import { clamp } from "@/lib/motion/scroll-curve";
 import { useTrack } from "@/lib/motion/useTrack";
@@ -17,6 +18,7 @@ export function useChapters(
   const [active, setActive] = useState(0);
   const shown = useRef(0);
   const n = stills.length;
+  const calm = useMotion().prefersReducedMotion;
 
   const progress = useTrack(
     ref,
@@ -25,7 +27,7 @@ export function useChapters(
       let i = 0;
       while (i < n - 1 && p >= from(i + 1)) i += 1;
       for (let k = 0; k < n; k += 1) {
-        ref.current?.style.setProperty(`--f${k}`, k === i ? clamp((p - from(i)) / (from(i + 1) - from(i))).toFixed(4) : "0");
+        ref.current?.style.setProperty(`--f${k}`, k !== i ? "0" : calm ? "1" : clamp((p - from(i)) / (from(i + 1) - from(i))).toFixed(4));
       }
       if (i !== shown.current) {
         shown.current = i;
@@ -41,12 +43,11 @@ export function useChapters(
       const el = ref.current;
       if (!el) return;
       const top = el.getBoundingClientRect().top + window.scrollY;
-      const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       // Reduced motion shows even steps, so it goes to the middle of the step.
       const at = calm ? (i + 0.5) / n : stills[i];
       window.scrollTo({ top: top + at * (el.offsetHeight - window.innerHeight), behavior: calm ? "instant" : "smooth" });
     },
-    [ref, stills, n],
+    [ref, stills, n, calm],
   );
 
   return { progress, active, pick };
