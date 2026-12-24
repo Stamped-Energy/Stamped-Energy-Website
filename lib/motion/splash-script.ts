@@ -1,8 +1,9 @@
 /**
  * The opening of the home page, as a script that runs before the page is drawn.
  *
- * The eight blades of the mark close in on a white sheet, press once like a die, and punch through it. The film shows
- * inside the shape, then the view passes through one blade into the page.
+ * The eight blades of the mark close in on a white sheet, and as they lock the mark grows straight towards the reader.
+ * The orange gives way to the film inside the shape, and the view passes through one blade into the page. The size only
+ * ever goes up: the owner did not want a dip or a second start (24 December 2026).
  *
  * It plays when the home page is opened or reloaded, never when a reader moves between pages. Reduced motion, a link to
  * a section, the back button and a hidden tab all skip it. A click, key press, touch or scroll goes straight to the page.
@@ -21,8 +22,8 @@ if(!g){tell("done");return{}}
 var blade=new Path2D("M-45.33-146.16L-44.22-128.04L-18.12-105.21L-.05-48.9L46.61-129.29L46.57-145.02Z");
 // The widest place inside the blade: the view passes through here.
 var PX=7,PY=-117.5,ROOM=27.9;
-var CLOSE=.95,STAGGER=.05,LIFT=.2,PRESS=.12,DIVE=1.15,CLOSED=CLOSE+STAGGER*7-.22;
-var t=0,last=0,lift=-1,struck=-1,idle=0,ready=false,skip=false,through=false,drawn=false,next=box,w,h,unit,dpr;
+var CLOSE=.95,STAGGER=.05,DIVE=1.3,CLOSED=CLOSE+STAGGER*7-.36;
+var t=0,last=0,struck=-1,idle=0,spin=0,snap=0,ready=false,skip=false,through=false,drawn=false,next=box,w,h,unit,dpr;
 var frame=self.requestAnimationFrame?function(f){self.requestAnimationFrame(f)}:function(f){setTimeout(f,16)};
 
 function clamp(v){return v<0?0:v>1?1:v}
@@ -52,36 +53,42 @@ function draw(){
   var now=performance.now()/1000,dt=last?Math.min(now-last,.05):0;
   last=now;t+=dt;
   if(struck<0){
-    if(skip)struck=t;
-    else if(lift<0&&t>=CLOSED){if(ready)lift=t;else if(t>CLOSED+.3)idle+=dt*.5*clamp((t-CLOSED-.3)/.6)}
-    else if(lift>=0&&t-lift>=LIFT+PRESS)struck=t;
-    if(struck>=0)tell("open");
-  }
+    // Waiting for the film, the mark turns slowly.
+    if(t>CLOSED+.3)spin=.5*clamp((t-CLOSED-.3)/.6);
+    if(skip||(ready&&t>=CLOSED)){struck=t;tell("open")}
+  }else spin*=1-Math.min(1,dt*3);
+  idle+=dt*spin;
   g.setTransform(1,0,0,1,0,0);
   g.globalCompositeOperation="source-over";
   g.fillStyle="#fff";g.fillRect(0,0,cv.width,cv.height);
   g.fillStyle="#F75440";
 
-  // It settles upright from a quarter turn, then lifts a little and comes down.
-  var cx=w/2,cy=h/2,turn=idle-(1-out(t/(CLOSED+.15)))*Math.PI/2,scale=1;
+  // It settles upright from a quarter turn, and the growth takes over from there.
+  var cx=w/2,cy=h/2,turn=idle-(1-out(t/(CLOSED+.29)))*Math.PI/2;
   if(struck<0){
-    if(lift>=0){var l=t-lift;scale=l<LIFT?1+.1*both(l/LIFT):1.1-.18*Math.pow(clamp((l-LIFT)/PRESS),2)}
-    blades(turn,scale,cx,cy,function(i){return apart(i,1)});
-  }else{
-    var d=t-struck,p=clamp((d-.1)/DIVE),far=Math.hypot(w,h)/2*1.04/(ROOM*unit);
-    // It grows at an even rate to the eye, gently at first.
-    var k=.92*Math.exp(Math.log(far/.92)*p*p*(3-2*p));
     // Whichever blade is nearest the top is the one to pass through.
-    var r=turn-Math.round(turn/(Math.PI/4))*Math.PI/4+both(p*1.15)*Math.PI/8;
+    snap=Math.round(turn/(Math.PI/4))*Math.PI/4;
+    blades(turn,1,cx,cy,function(i){return apart(i,1)});
+  }else{
+    var d=t-struck,p=clamp(d/DIVE),far=Math.hypot(w,h)/2*1.04/(ROOM*unit);
+    // It grows at an even rate to the eye, gently at first.
+    var k=Math.exp(Math.log(far)*p*p*(3-2*p));
+    var r=turn-snap+both(p*1.15)*Math.PI/8;
     var px=(PX*Math.cos(r)-PY*Math.sin(r))*unit,py=(PX*Math.sin(r)+PY*Math.cos(r))*unit;
     var stay=1-both(p*1.7),x=cx+px*(stay-k),y=cy+py*(stay-k);
-    // A reader who skips ahead still sees the last blades slide home.
-    var left=1-both(d/.3),late=left>0&&struck<CLOSED?function(i){return apart(i,left)}:null;
-    if(late)r=turn+both(p*1.15)*Math.PI/8;
+    // The last blade is still sliding home as the growth starts, more so for a reader who skips ahead.
+    var left=1-both(d/.3),late=left>0?function(i){return apart(i,left)}:null;
+    if(late)r+=snap;
     g.globalCompositeOperation="destination-out";
     blades(r,k,x,y,late);
-    var heat=1-clamp(d/.42);
-    if(heat>0){g.globalCompositeOperation="source-over";g.fillStyle="rgba(247,84,64,"+(heat*heat).toFixed(3)+")";blades(r,k,x,y,late)}
+    // The orange holds while the mark starts to grow, then clears blade by blade, in the order they came in.
+    if(d<.85){
+      g.globalCompositeOperation="source-over";
+      blades(r,k,x,y,function(i){
+        var a=late?late(i):{alpha:1,away:0};
+        return{alpha:a.alpha*(1-both((d-.2-i*.03)/.36)),away:a.away};
+      });
+    }
     if(p>.52&&!through){through=true;tell("through")}
     if(p>=1){tell("done");return}
   }
