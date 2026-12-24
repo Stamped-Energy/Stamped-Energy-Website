@@ -7,7 +7,7 @@ export const SITE_URL = SITE_ORIGIN.replace(/\/$/, "");
 export const DEFAULT_OG_IMAGE_PATH = "/og-default.png";
 
 /** Made by `share-image/render.mjs` in the design library. Bump when replacing public/og-default.png so social crawlers refetch the asset. */
-export const DEFAULT_OG_IMAGE_VERSION = "20261224-press";
+export const DEFAULT_OG_IMAGE_VERSION = "20261224-press-2";
 
 export const DEFAULT_OG_IMAGE = `${SHARE_ORIGIN}${DEFAULT_OG_IMAGE_PATH}?v=${DEFAULT_OG_IMAGE_VERSION}`;
 

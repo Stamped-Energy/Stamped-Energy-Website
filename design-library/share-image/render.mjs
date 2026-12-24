@@ -16,7 +16,8 @@ const chrome = process.env.CHROME ?? 'C:/Program Files/Google/Chrome/Application
 /** Runs in the page: replaces it with the picture. */
 async function draw(press) {
   // One machine, white, with the block that does the work in the brand's orange.
-  const [x, y, w, h] = [574, 18, 607, 593];
+  // It keeps the same clear margin as the words: nothing comes nearer than 56 to an edge.
+  const [x, y, w, h] = [592, 58, 526, 514];
   const mark = await (await fetch('/brand/v2/stamped-mark.svg')).text();
   document.documentElement.style.cssText = 'overflow:hidden;background:#fff';
   document.body.innerHTML = `<div style="position:fixed;inset:0;z-index:99999;background:linear-gradient(100deg,#fff 42%,#EEF0F3);color:#0B0E11;width:1200px;height:630px;overflow:hidden">
@@ -30,11 +31,22 @@ async function draw(press) {
   const pic = await load(press);
   // Dots on the floor, darkest under the machine and gone before the words.
   for (let i = -30; i < 60; i += 1) for (let j = -30; j < 60; j += 1) {
-    const a = 880 + (i - j) * 26, b = 420 + (i + j) * 13, far = Math.hypot((a - 890) / 420, (b - 430) / 260);
+    const a = 868 + (i - j) * 26, b = 436 + (i + j) * 13, far = Math.hypot((a - 868) / 330, (b - 446) / 172);
     if (far < 1) { c.fillStyle = `rgba(71,85,105,${(0.6 * (1 - far)).toFixed(3)})`; c.fillRect(a - 0.9, b - 0.7, 1.8, 1.4); }
   }
-  // A soft shadow, so the white machine stands clear of the white page.
-  c.save(); c.globalAlpha = 0.24; c.filter = 'brightness(0) blur(26px)'; c.drawImage(pic, x + 8, y + 20, w, h); c.restore();
+  // The shadow lies on the floor, where the base plate meets it, and falls to the right, away from the light that
+  // brightens the left faces. The plate, camera and origin are the ones in lib/plant/ground.ts and anatomy.ts.
+  const k = w / 1135, [ox, oy] = [x + 501 * k, y + 854 * k];
+  const floor = ([u, v]) => [ox + (u - v) * 1.431 * k, oy + ((u + v) * 0.7155 + 10.5) * k];
+  const plate = (more, grow = 0) => {
+    c.beginPath();
+    for (const [u0, v0, u1, v1] of [[-178, -144, 296, 12], [-178, 12, 166, 170]])
+      [[u0 - grow, v0 - grow], [u1 + more + grow, v0 - grow], [u1 + more + grow, v1 + grow], [u0 - grow, v1 + grow]].map(floor).forEach(([a, b], n) => (n ? c.lineTo(a, b) : c.moveTo(a, b)));
+    c.fill();
+  };
+  for (const [more, grow, blur, strength] of [[46, 0, 13, 0.2], [14, 0, 5, 0.22], [2, 1, 1.5, 0.28]]) {
+    c.save(); c.filter = `blur(${blur * 2}px)`; c.fillStyle = `rgba(30,41,59,${strength})`; plate(more, grow); c.restore();
+  }
   c.drawImage(pic, x, y, w, h);
   await document.fonts.ready;
 }
