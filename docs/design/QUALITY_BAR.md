@@ -118,7 +118,7 @@ Uppercase mono labels above headings, numbered sections used as decoration, grid
 
 ## Before you say it is done
 
-1. Look at each scene at five or more scroll positions, at 1440, 820 and 390 pixels wide, with `design-library/kit/tools/walk.mjs`. Most faults are in the middle of a movement. Check the first screen at 1366 by 768 too.
+1. Look at each scene at five or more scroll positions, at 1440 and 820 pixels wide, and on phones at 360 by 640, 360 by 704 and 393 by 745 (what is left of a real screen after the browser bars), with `design-library/kit/tools/walk.mjs`. Most faults are in the middle of a movement. Check the first screen at 1366 by 768 too.
 2. Check with reduced motion on.
 3. Compare it with the approved frames in `design-library/kit/reference/`.
 4. Check that no label touches a line, leaves the drawing or falls below 11 pixels.

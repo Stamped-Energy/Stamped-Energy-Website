@@ -11,7 +11,7 @@ const STEPS = [
 export function ContactPageView() {
   return (
     <section id="survey" data-nav-theme="light" className="bg-white">
-      <div className="mx-auto grid max-w-[1400px] gap-14 px-5 pb-24 pt-32 sm:px-6 md:pt-44 lg:min-h-[100svh] lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-24 lg:px-10 lg:pb-20">
+      <div className="mx-auto grid max-w-[1400px] gap-14 px-5 pb-16 pt-28 sm:px-6 md:pt-44 lg:min-h-[100svh] lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-24 lg:px-10 lg:pb-20">
         <div className="flex flex-col justify-between gap-14">
           <div>
             <RevealHeading

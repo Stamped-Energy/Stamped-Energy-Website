@@ -53,7 +53,7 @@ export function V2ClosingBand() {
           <StampedMarkSvg size={640} />
         </div>
 
-        <div className="relative mx-auto flex min-h-[84svh] max-w-[1400px] flex-col justify-between gap-16 px-5 pb-14 pt-28 sm:px-6 md:pb-20 md:pt-36 lg:px-10">
+        <div className="relative mx-auto flex min-h-[72svh] md:min-h-[84svh] max-w-[1400px] flex-col justify-between gap-16 px-5 pb-12 pt-20 sm:px-6 md:pb-20 md:pt-36 lg:px-10">
           <RevealHeading className="max-w-[18ch] text-balance font-display text-[clamp(2.9rem,8vw,7.25rem)] font-medium leading-[0.97] tracking-[-0.045em]">
             {closing.title}
           </RevealHeading>

@@ -230,14 +230,14 @@ export function V2WorldModelScroll() {
       data-nav-theme="dark"
       className="relative min-h-[420svh] scroll-mt-20 bg-secondary text-white md:min-h-[440svh]"
     >
-      <div className="sticky top-0 h-[100svh] min-h-[640px] overflow-hidden">
+      <div className="sticky top-0 h-[100lvh] min-h-[600px] overflow-hidden md:min-h-[640px]">
         <canvas
           ref={canvasRef}
           role="img"
           aria-label="A forge line and its model. Records rise from each machine, a copy of the plant lifts off it, three changes are tried on the copy, and the one that holds goes down to the real heater."
           className="absolute inset-0 h-full w-full font-display"
         />
-        <div className="relative mx-auto flex h-full max-w-[1400px] flex-col justify-between px-5 pb-8 pt-24 sm:px-6 md:pb-12 md:pt-28 lg:px-10">
+        <div className="relative mx-auto flex h-[100dvh] min-h-[600px] max-w-[1400px] flex-col justify-between px-5 pb-6 pt-20 md:min-h-[640px] sm:px-6 md:pb-12 md:pt-28 lg:px-10">
           <RevealHeading className="max-w-[12ch] text-balance font-display text-[clamp(2.1rem,4.3vw,3.9rem)] font-medium leading-[1.01] tracking-[-0.038em]">
             Try a change there first.
           </RevealHeading>

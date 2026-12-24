@@ -157,13 +157,15 @@ export function PlatformPlantStage() {
     const drawn = still ? 9 : clock(seconds);
     const away = clamp(walk);
     const base = wide ? fitScale(PROCESS, w * 0.66, h * 0.86) : fitScale(PROCESS, w * 1.25, h * 0.6);
+    // On a phone the plant takes the room under the headline, then stands above the agent's name.
+    // While the words change it sinks a little, so the lower half of the screen is never bare.
     // On a short laptop screen the plant opens lower and smaller, clear of the headline.
     const low = wide ? clamp((840 - h) / 90) * (1 - away) : 0;
-    const reach = (z: number) => (wide ? z : Math.max(0.86, z * 0.72));
+    const reach = (z: number) => (wide ? z : Math.max(1.08, z * 0.94));
     const view: AnatomyView = {
       scale: base * mix(reach(from.zoom), reach(to.zoom)) * (1 - lift) * (1 - low * 0.18),
       cx: wide ? lerp(w * (0.6 + low * 0.07), w * 0.68, away) : w * 0.5,
-      cy: wide ? lerp(h * (0.7 + low * 0.09), h * 0.55, away) : lerp(h * 0.62, h * 0.33, away),
+      cy: wide ? lerp(h * (0.7 + low * 0.09), h * 0.55, away) : lerp(h * 0.79, h * 0.41, away) + Math.sin(k * Math.PI) * (a ? h * 0.1 : 0),
       focus: [mix(from.focus[0], to.focus[0]) + Math.sin(seconds * 0.22) * 6, mix(from.focus[1], to.focus[1]), mix(from.focus[2], to.focus[2])],
     };
     const lit = (id: MachineId) => (from.hot.includes(id) ? 1 - k : 0) + (to.hot.includes(id) ? k : 0);
@@ -212,16 +214,16 @@ export function PlatformPlantStage() {
 
   return (
     <section ref={trackRef} data-nav-theme="light" className="relative min-h-[480svh] bg-white md:min-h-[540svh]">
-      <div className="sticky top-0 h-[100svh] min-h-[640px] overflow-hidden">
+      <div className="sticky top-0 h-[100lvh] min-h-[600px] overflow-hidden md:min-h-[640px]">
         <canvas ref={canvasRef} className="absolute inset-0 h-full w-full font-display" role="img" aria-label="A detailed model of a boiler, a rotary kiln, a pump, a heat exchanger and a cooling tower, joined by a pipe rack" />
-        <div className="relative mx-auto h-full max-w-[1400px] px-5 sm:px-6 lg:px-10">
+        <div className="relative mx-auto h-[100dvh] min-h-[600px] max-w-[1400px] md:min-h-[640px] px-5 sm:px-6 lg:px-10">
           <div
             ref={shadeRef}
             style={{ opacity: 0 }}
             className="absolute inset-y-0 -left-[50vw] right-[52%] hidden bg-white [mask-image:linear-gradient(to_right,#000_82%,transparent)] lg:block"
             aria-hidden
           />
-          <div ref={heroRef} className="absolute inset-x-5 top-28 sm:inset-x-6 md:top-32 lg:inset-x-10">
+          <div ref={heroRef} className="absolute inset-x-5 top-24 sm:inset-x-6 md:top-32 lg:inset-x-10">
             <RevealHeading
               as="h1"
               immediate
@@ -241,14 +243,14 @@ export function PlatformPlantStage() {
                 stopRefs.current[i] = el;
               }}
               style={{ opacity: 0 }}
-              className="absolute inset-x-5 bottom-8 sm:inset-x-6 lg:inset-x-auto lg:bottom-auto lg:left-10 lg:top-1/2 lg:w-[29rem] lg:-translate-y-1/2"
+              className="absolute inset-x-5 bottom-6 sm:inset-x-6 lg:inset-x-auto lg:bottom-auto lg:left-10 lg:top-1/2 lg:w-[29rem] lg:-translate-y-1/2"
             >
-              <div className="-mx-5 -mb-8 bg-[linear-gradient(to_bottom,transparent,#fff_3.5rem)] px-5 pb-8 pt-14 sm:-mx-6 sm:px-6 lg:m-0 lg:bg-none lg:p-0">
+              <div className="-mx-5 -mb-28 bg-[linear-gradient(to_bottom,transparent,#fff_3.5rem)] px-5 pb-28 pt-14 sm:-mx-6 sm:px-6 lg:m-0 lg:bg-none lg:p-0">
                 <h2 className="font-display text-[clamp(2.3rem,5.4vw,5rem)] font-medium leading-none tracking-[-0.045em] text-on-surface">{stop.name}</h2>
                 <p className="mt-3 max-w-[24ch] font-display text-[1.2rem] font-medium leading-snug tracking-[-0.02em] text-on-surface md:mt-5 md:text-[1.45rem]">
                   {stop.line}
                 </p>
-                <p className="mt-3 max-w-[46ch] text-[0.98rem] leading-[1.6] text-on-surface-variant md:mt-4 md:text-[1.04rem] md:leading-7">{stop.how}</p>
+                <p className="mt-3 hidden max-w-[46ch] text-[0.98rem] leading-[1.6] text-on-surface-variant md:mt-4 md:block md:text-[1.04rem] md:leading-7">{stop.how}</p>
                 <dl className="mt-5 hidden max-w-[27rem] text-[0.98rem] leading-6 lg:block">
                   {[["Reads", stop.from], ["Tells", stop.to]].map(([term, text]) => (
                     <div key={term} className="grid grid-cols-[4.5rem_minmax(0,1fr)] border-t border-outline-variant py-2.5">

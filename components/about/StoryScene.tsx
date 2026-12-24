@@ -44,7 +44,7 @@ export function StoryScene({ title, chapters }: { title: string; chapters: reado
   return (
     <section ref={trackRef} data-nav-theme="dark" className="relative min-h-[300svh] bg-secondary text-white md:min-h-[340svh]">
       <h2 className="sr-only">{title}</h2>
-      <div className="sticky top-0 h-[100svh] min-h-[600px] overflow-hidden">
+      <div className="sticky top-0 h-[100lvh] min-h-[600px] overflow-hidden">
         {chapters.map((c, i) => (
           <div
             key={c.imageSrc}
@@ -58,7 +58,7 @@ export function StoryScene({ title, chapters }: { title: string; chapters: reado
             <div className="absolute inset-0 bg-[#0B0E11]/62" />
           </div>
         ))}
-        <div className="relative mx-auto h-full max-w-[1400px] px-5 sm:px-6 lg:px-10">
+        <div className="relative mx-auto h-[100dvh] min-h-[600px] max-w-[1400px] px-5 sm:px-6 lg:px-10">
           {chapters.map((c, i) => (
             <div
               key={c.line}
@@ -66,7 +66,7 @@ export function StoryScene({ title, chapters }: { title: string; chapters: reado
                 copyRefs.current[i] = el;
               }}
               style={{ opacity: i ? 0 : 1 }}
-              className="absolute inset-x-5 bottom-14 sm:inset-x-6 md:bottom-20 lg:inset-x-10"
+              className="absolute inset-x-5 bottom-9 sm:inset-x-6 md:bottom-20 lg:inset-x-10"
             >
               <p className="max-w-[15ch] text-balance font-display text-[clamp(2.7rem,7.4vw,7rem)] font-medium leading-[0.97] tracking-[-0.046em]">{c.line}</p>
               <p className="mt-6 max-w-[46ch] text-[1.08rem] leading-8 text-white/85 md:mt-8 md:text-[1.25rem] md:leading-9">{c.body}</p>

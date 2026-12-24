@@ -13,7 +13,7 @@ export async function V2FieldNotesBento() {
   const [lead, second] = content.items;
 
   return (
-    <section data-nav-theme="light" className="bg-white py-24 md:py-36">
+    <section data-nav-theme="light" className="bg-white py-16 md:py-36">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
         <RevealHeading className="max-w-[12ch] font-display text-[clamp(2.4rem,5.6vw,5.2rem)] font-medium leading-[0.98] tracking-[-0.044em] text-on-surface">
           {fieldNotes.title}
@@ -49,7 +49,7 @@ export async function V2FieldNotesBento() {
           </ScrollParallax>
         </a>
 
-        <div className="mt-20 grid gap-12 md:mt-28 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] md:items-end md:gap-10 lg:gap-16">
+        <div className="mt-16 grid gap-10 md:mt-28 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] md:items-end md:gap-10 lg:gap-16">
           {[lead, second].map((item, i) =>
             item ? (
               <Link key={item.href} href={item.href} className={second ? "group block" : "group grid md:col-span-2 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] md:items-end md:gap-10 lg:gap-16"}>

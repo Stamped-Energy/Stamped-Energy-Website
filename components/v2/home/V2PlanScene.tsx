@@ -108,7 +108,7 @@ export function V2PlanScene() {
       data-nav-theme="light"
       className="relative min-h-[440svh] scroll-mt-20 bg-white md:min-h-[520svh]"
     >
-      <div className="sticky top-0 h-[100svh] min-h-[640px] overflow-hidden pb-6 pt-24 md:pb-10 md:pt-28">
+      <div className="sticky top-0 h-[100dvh] min-h-[600px] overflow-hidden pb-5 pt-20 md:min-h-[640px] md:pb-10 md:pt-28">
         <div className="mx-auto flex h-full max-w-[1400px] flex-col px-5 sm:px-6 lg:px-10">
           <div className="flex shrink-0 flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
             <RevealHeading className="max-w-[19ch] text-balance font-display text-[clamp(1.75rem,4vw,3.6rem)] font-medium leading-[1.01] tracking-[-0.038em] text-on-surface">
@@ -150,8 +150,8 @@ export function V2PlanScene() {
                   return (
                     <div key={c.name} className="relative border-t border-outline-variant pt-2.5 md:pt-4">
                       <span className={`absolute -top-px left-0 h-0.5 w-full origin-left ${best ? "bg-primary" : "bg-on-surface"}`} style={{ transform: `scaleX(var(--c${n}, 0))` }} aria-hidden />
-                      <div className="flex items-baseline justify-between gap-4 md:block" style={{ opacity: `calc(0.62 + var(--c${n}, 0) * 0.38${best ? "" : " - var(--pick, 0) * 0.02"})` }}>
-                        <p className="font-display text-[0.98rem] font-medium leading-tight tracking-[-0.018em] text-on-surface md:text-[1.2rem]">{c.name}</p>
+                      <div className="flex items-baseline justify-between gap-3 md:block" style={{ opacity: `calc(0.62 + var(--c${n}, 0) * 0.38${best ? "" : " - var(--pick, 0) * 0.02"})` }}>
+                        <p className="whitespace-nowrap font-display text-[0.95rem] font-medium leading-tight md:whitespace-normal tracking-[-0.018em] text-on-surface md:text-[1.2rem]">{c.name}</p>
                         <p className="shrink-0 text-right text-[0.9rem] leading-tight text-on-surface-variant md:mt-1.5 md:text-left md:text-[1rem]">{c.says}</p>
                       </div>
                     </div>

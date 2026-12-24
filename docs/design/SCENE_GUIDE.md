@@ -18,12 +18,12 @@ The technical half of [`QUALITY_BAR.md`](QUALITY_BAR.md).
 
 ## Pattern
 
-1. A section of 280 to 680 `svh` with a sticky stage of `100svh` inside it. No `overflow-hidden` on anything above the sticky element.
+1. A section of 280 to 680 `svh` with a sticky stage inside it. The section uses `svh`, so it never jumps. The stage uses `100dvh`, so it fills the screen whether or not the browser bars are showing. If the picture runs to the edges, make the stage `100lvh` and put the words in a `100dvh` box. A `100svh` stage leaves a bare strip at the bottom once the bars slide away. No `overflow-hidden` on anything above the sticky element.
 2. One function per picture that takes progress and draws everything. Keep state out of it, so scrolling back works.
 3. Name the moments as windows, for example `step(p, 0.38, 0.53)`. Let neighbouring windows overlap a little so the screen is never empty.
 4. Text sits in HTML above the canvas. Only labels attached to a mark are drawn on the canvas.
 5. Set `data-nav-theme` to `light` or `dark` on the section so the navigation bar follows.
-6. Phones get their own composition: fewer columns, a closer camera, or the drawing turned on its side.
+6. Phones get their own composition: fewer columns, a closer camera, or the drawing turned on its side. Everything must fit in 360 by 640, the most common phone with its browser bars showing, and still fill 412 by 785.
 
 ## Machine pictures
 

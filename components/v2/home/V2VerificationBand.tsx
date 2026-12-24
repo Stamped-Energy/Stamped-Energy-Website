@@ -197,12 +197,12 @@ export function V2VerificationBand() {
 
   return (
     <div ref={trackRef} id="verification" data-nav-theme="dark" className="relative min-h-[250svh] scroll-mt-20 motion-reduce:min-h-0 bg-secondary text-white md:min-h-[280svh]">
-      <div className="sticky top-0 flex h-[100svh] min-h-[640px] flex-col overflow-hidden pb-8 pt-24 md:pb-12 md:pt-28">
+      <div className="sticky top-0 flex h-[100dvh] min-h-[600px] flex-col overflow-hidden pb-6 pt-20 md:min-h-[640px] md:pb-12 md:pt-28">
         <div className="mx-auto flex min-h-0 w-full max-w-[1400px] flex-1 flex-col px-5 sm:px-6 lg:px-10">
           <RevealHeading bySentence className="max-w-[19ch] text-balance font-display text-[clamp(2.1rem,4.6vw,4.1rem)] font-medium leading-[1.02] tracking-[-0.038em]">
             {verification.title}
           </RevealHeading>
-          <div className="relative mt-10 min-h-0 flex-1">
+          <div className="relative mt-7 min-h-0 flex-1 md:mt-10">
             <canvas
               ref={canvasRef}
               className="absolute inset-0 h-full w-full font-display"
@@ -228,9 +228,10 @@ export function V2VerificationBand() {
             </div>
             <Signature className="h-12 w-auto shrink-0" />
           </div>
+          {/* The full sentence waits for a wider screen: the drawing needs the room. */}
           <div ref={endRef} style={{ opacity: 0 }} className="key-numbers mt-5 flex flex-col gap-1 md:mt-7 md:flex-row md:items-baseline md:justify-between md:gap-10">
             <p className="font-display text-[1.35rem] font-medium tracking-[-0.022em] md:text-[1.8rem]">Your team approves what is left.</p>
-            <p className="max-w-[46ch] text-[0.98rem] leading-7 text-white/72">{verification.body} <span className="text-white/60">Example drawing.</span></p>
+            <p className="max-w-[46ch] text-[0.98rem] leading-7 text-white/72"><span className="hidden md:inline">{verification.body} </span><span className="text-white/60">Example drawing.</span></p>
           </div>
         </div>
       </div>

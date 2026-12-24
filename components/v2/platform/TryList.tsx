@@ -36,7 +36,7 @@ export function TryList() {
   );
 
   return (
-    <section id="try" data-nav-theme="light" className="scroll-mt-20 bg-white py-28 md:py-44">
+    <section id="try" data-nav-theme="light" className="scroll-mt-20 bg-white py-20 md:py-44">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:grid lg:grid-cols-[minmax(0,0.5fr)_minmax(0,1fr)] lg:gap-16 lg:px-10">
         <div className="h-fit lg:sticky lg:top-[38vh]">
           <RevealHeading className="max-w-[14ch] font-display text-[1.6rem] font-medium leading-[1.15] tracking-[-0.028em] text-on-surface md:text-[2rem]">

@@ -151,7 +151,7 @@ export function DriftScene() {
 
   return (
     <section ref={trackRef} id="one-line" data-nav-theme="light" className="relative min-h-[320svh] scroll-mt-20 bg-white md:min-h-[360svh]">
-      <div className="sticky top-0 flex h-[100svh] min-h-[640px] flex-col overflow-hidden pb-10 pt-24 md:pb-14 md:pt-28">
+      <div className="sticky top-0 flex h-[100dvh] min-h-[600px] flex-col overflow-hidden pb-5 pt-20 md:min-h-[640px] md:pb-14 md:pt-28">
         <div className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col px-5 sm:px-6 lg:px-10">
           <div className="grid font-display text-[clamp(2.1rem,5vw,4.6rem)] font-medium leading-[1] tracking-[-0.04em] text-on-surface">
             {["A six-minute stop becomes a scrapped lot.", "Caught at the heater, the lot ships."].map((title, i) => (

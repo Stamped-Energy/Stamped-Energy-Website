@@ -18,7 +18,7 @@ export function AboutPageView() {
 
       <StoryScene title={story.title} chapters={story.chapters} />
 
-      <section id="founders" data-nav-theme="light" className="scroll-mt-20 bg-[#F6F6F7] py-24 md:py-36">
+      <section id="founders" data-nav-theme="light" className="scroll-mt-20 bg-[#F6F6F7] py-16 md:py-36">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
           <RevealHeading className="max-w-[16ch] text-balance font-display text-[clamp(2.3rem,5.6vw,5.2rem)] font-medium leading-[0.99] tracking-[-0.044em] text-on-surface">
             {team.title}
@@ -54,7 +54,7 @@ export function AboutPageView() {
         </div>
       </section>
 
-      <section data-nav-theme="dark" className="bg-secondary py-28 text-white md:py-44">
+      <section data-nav-theme="dark" className="bg-secondary py-20 text-white md:py-44">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
           <ul>
             {values.items.map((item) => (
@@ -67,7 +67,7 @@ export function AboutPageView() {
         </div>
       </section>
 
-      <section data-nav-theme="light" className="bg-white py-24 md:py-36">
+      <section data-nav-theme="light" className="bg-white py-16 md:py-36">
         <div className="mx-auto grid max-w-[1400px] gap-12 px-5 sm:px-6 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] md:items-end lg:gap-20 lg:px-10">
           <a href={press.href} target="_blank" rel="noopener noreferrer" className="group block">
             <p className="text-[1rem] text-on-surface-variant">India Today, {press.date}</p>

@@ -113,14 +113,14 @@ export function V2RecordsToModel() {
 
   return (
     <section ref={trackRef} id="records" data-nav-theme="light" className="relative min-h-[540svh] scroll-mt-20 bg-white md:min-h-[680svh]">
-      <div className="sticky top-0 h-[100svh] min-h-[620px] overflow-hidden">
+      <div className="sticky top-0 h-[100dvh] min-h-[600px] md:min-h-[620px] overflow-hidden">
         <canvas
           ref={canvasRef}
           className="absolute inset-0 h-full w-full font-display"
           role="img"
           aria-label="Six loose plant records are straightened and set out on one clock. The rows lie down and clear into a factory floor, and a forge line of seven machines is put together on it, part by part."
         />
-        <div className="relative mx-auto flex h-full max-w-[1400px] flex-col justify-between px-5 pb-8 pt-24 sm:px-6 md:pb-12 md:pt-28 lg:px-10">
+        <div className="relative mx-auto flex h-full max-w-[1400px] flex-col justify-between px-5 pb-6 pt-20 sm:px-6 md:pb-12 md:pt-28 lg:px-10">
           <div ref={part(0)}>
             <RevealHeading className={`value-proposition max-w-[18ch] ${big}`}>Your plant already keeps the records.</RevealHeading>
           </div>
