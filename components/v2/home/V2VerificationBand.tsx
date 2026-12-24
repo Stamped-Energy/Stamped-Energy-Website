@@ -106,7 +106,8 @@ export function V2VerificationBand() {
   const { progress } = player;
 
   usePlantCanvas(canvasRef, (ctx, w, h) => {
-    const wide = w >= 640;
+    // The same width at which the slip moves beside the drawing.
+    const wide = window.innerWidth >= 768;
     // On phones the proposals fall from top to bottom instead of running across.
     const S = wide ? h - 58 : w;
     // The change that passes runs on to the slip your team signs.
@@ -216,19 +217,19 @@ export function V2VerificationBand() {
 
   return (
     <div ref={trackRef} id="verification" data-nav-theme="dark" className="relative bg-secondary text-white">
-      <div className="flex h-[100svh] max-h-[1100px] min-h-[720px] flex-col overflow-hidden pb-6 pt-20 md:min-h-[640px] md:pb-12 md:pt-28">
+      <div className="flex min-h-[min(100svh,1100px)] flex-col overflow-hidden pb-6 pt-20 md:pb-12 md:pt-28 md:[@media(max-height:820px)]:pb-6 md:[@media(max-height:820px)]:pt-20">
         <div className="mx-auto flex min-h-0 w-full max-w-[1400px] flex-1 flex-col px-5 sm:px-6 lg:px-10">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-10">
-          <RevealHeading bySentence className="max-w-[19ch] text-balance font-display text-[clamp(2.1rem,4.6vw,4.1rem)] font-medium leading-[1.02] tracking-[-0.038em]">
+          <RevealHeading bySentence className="max-w-[19ch] text-balance font-display text-[clamp(2.1rem,4.6vw,4.1rem)] md:[@media(max-height:820px)]:text-[clamp(2.1rem,3.6vw,3rem)] font-medium leading-[1.02] tracking-[-0.038em]">
             {verification.title}
           </RevealHeading>
           {/* Many are tried, one is given: the count falls at every limit. */}
           <p className="flex items-baseline gap-2.5 font-display font-medium md:w-[316px] md:shrink-0 md:flex-col md:gap-1" aria-hidden>
-            <span ref={countRef} className="text-[2.1rem] leading-none tracking-[-0.045em] tabular-nums transition-colors duration-300 md:text-[clamp(4rem,6.6vw,6.2rem)] md:leading-[0.86]">{TOTAL}</span>
+            <span ref={countRef} className="text-[2.1rem] leading-none tracking-[-0.045em] tabular-nums transition-colors duration-300 md:text-[clamp(4rem,6.6vw,6.2rem)] md:leading-[0.86] md:[@media(max-height:820px)]:text-[4rem]">{TOTAL}</span>
             <span ref={saysRef} className="text-[1.1rem] tracking-[-0.018em] md:mt-2 md:text-[1.35rem]">simulations run</span>
           </p>
           </div>
-          <div className="relative mt-7 min-h-0 flex-1 opacity-[var(--veil,1)] md:mt-10">
+          <div className="relative mt-7 min-h-[250px] flex-1 opacity-[var(--veil,1)] md:mt-10 md:min-h-[350px] md:[@media(max-height:820px)]:mt-6">
             <canvas
               ref={canvasRef}
               className="absolute inset-0 h-full w-full font-display"
@@ -236,7 +237,7 @@ export function V2VerificationBand() {
               aria-label="Example. Thirty simulated changes meet four plant limits, and the best one, which passes them all, is signed off by the process engineer."
             />
             <div
-              className="absolute right-0 top-[calc(50%-29px)] hidden w-[316px] -translate-y-1/2 rounded-[14px] bg-white p-6 text-on-surface opacity-[var(--in,1)] sm:block"
+              className="absolute right-0 top-[calc(50%-29px)] hidden w-[316px] -translate-y-1/2 rounded-[14px] bg-white p-6 text-on-surface opacity-[var(--in,1)] md:block"
             >
               <p className="text-[0.95rem] text-on-surface-variant">Best of {TOTAL} simulations</p>
               <p className="mt-2 font-display text-[1.45rem] font-medium leading-[1.16] tracking-[-0.025em]">Load furnace 2 six minutes earlier.</p>
@@ -247,7 +248,7 @@ export function V2VerificationBand() {
             </div>
           </div>
           {/* On a phone the line runs down into the slip. */}
-          <div className="flex shrink-0 items-end justify-between gap-4 rounded-[12px] bg-white px-4 py-3.5 text-on-surface opacity-[var(--in,1)] sm:hidden">
+          <div className="flex shrink-0 items-end justify-between gap-4 rounded-[12px] bg-white px-4 py-3.5 text-on-surface opacity-[var(--in,1)] md:hidden">
             <div>
               <p className="font-display text-[1.08rem] font-medium leading-tight tracking-[-0.02em]">Load six minutes earlier.</p>
               <p className="mt-1 text-[0.86rem] text-on-surface-variant">Approved by the process engineer</p>
