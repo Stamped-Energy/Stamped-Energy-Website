@@ -76,9 +76,8 @@ export function svgContext(width: number, height: number) {
     const px = size() * zoom();
     const [cx, cy] = pt(x, y).split(" ").map(Number);
     const anchor = s.textAlign === "center" ? "middle" : s.textAlign === "right" ? "end" : "start";
-    const hand = s.font.includes("Kalam");
     const turn = (Math.atan2(s.m[1], s.m[0]) * 180) / Math.PI;
-    return `<text x="${cx}" y="${n(cy + (s.textBaseline === "middle" ? px * 0.35 : 0))}"${Math.abs(turn) > 0.05 ? ` transform="rotate(${n(turn)} ${cx} ${cy})"` : ""} font-family="${hand ? "Kalam, cursive" : "Hanken Grotesk, sans-serif"}" font-weight="${hand ? 400 : 500}" font-size="${n(px)}" text-anchor="${anchor}" ${paint}${look()}>${esc(t)}</text>`;
+    return `<text x="${cx}" y="${n(cy + (s.textBaseline === "middle" ? px * 0.35 : 0))}"${Math.abs(turn) > 0.05 ? ` transform="rotate(${n(turn)} ${cx} ${cy})"` : ""} font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="${n(px)}" text-anchor="${anchor}" ${paint}${look()}>${esc(t)}</text>`;
   };
   const ctx = new Proxy(api as Record<string, unknown>, {
     get: (t, k: string) => (k in t ? t[k] : (s as Record<string, unknown>)[k]),

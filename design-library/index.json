@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T05:49:28.168Z",
+  "generatedAt": "2026-12-24T06:28:20.795Z",
   "repository": "Stamped-Energy/Stamped-Energy-Website",
   "baseBranch": "cursor/v2-editorial-website-9a31",
   "sources": {
@@ -11,7 +11,7 @@
     "hairline": "034f4bf (v0.5.1)"
   },
   "summary": {
-    "totalEntries": 1139,
+    "totalEntries": 1135,
     "anatomyMachines": 18,
     "anatomySplitParts": 156,
     "twinMachineArchetypeIcons": 245,
@@ -20,7 +20,7 @@
     "mascotEntries": 20,
     "publicUnsafeFlagged": 18,
     "byType": {
-      "docs": 53,
+      "docs": 50,
       "brand": 23,
       "brand-provenance": 11,
       "component-board": 26,
@@ -48,7 +48,7 @@
       "twin-layout": 7,
       "twin-part": 33,
       "twin-machine-icon": 245,
-      "website-component": 42,
+      "website-component": 41,
       "website-motion-legacy": 14,
       "website-mascot": 9,
       "website-docs": 18,
@@ -58,7 +58,7 @@
       "tokens-canonical": 2
     },
     "byStatus": {
-      "canonical": 813,
+      "canonical": 809,
       "reference": 320,
       "superseded": 6
     }
@@ -2054,7 +2054,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 2308
+      "bytes": 2292
     },
     {
       "id": "lib:kit/reference/home-agent-maintenance-desktop.jpg",
@@ -2071,7 +2071,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 50022
+      "bytes": 64820
     },
     {
       "id": "lib:kit/reference/home-agent-maintenance-phone.jpg",
@@ -2088,7 +2088,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 24133
+      "bytes": 27518
     },
     {
       "id": "lib:kit/reference/home-agent-planning-desktop.jpg",
@@ -2105,7 +2105,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 54909
+      "bytes": 54183
     },
     {
       "id": "lib:kit/reference/home-agent-planning-phone.jpg",
@@ -2122,13 +2122,13 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 27001
+      "bytes": 26455
     },
     {
-      "id": "lib:kit/reference/home-change-slips-desktop.jpg",
-      "name": "home-change-slips-desktop.jpg",
+      "id": "lib:kit/reference/home-agent-process-desktop.jpg",
+      "name": "home-agent-process-desktop.jpg",
       "type": "docs",
-      "path": "design-library/kit/reference/home-change-slips-desktop.jpg",
+      "path": "design-library/kit/reference/home-agent-process-desktop.jpg",
       "parts": [],
       "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
       "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
@@ -2139,13 +2139,13 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 58081
+      "bytes": 54767
     },
     {
-      "id": "lib:kit/reference/home-change-slips-phone.jpg",
-      "name": "home-change-slips-phone.jpg",
+      "id": "lib:kit/reference/home-agent-process-phone.jpg",
+      "name": "home-agent-process-phone.jpg",
       "type": "docs",
-      "path": "design-library/kit/reference/home-change-slips-phone.jpg",
+      "path": "design-library/kit/reference/home-agent-process-phone.jpg",
       "parts": [],
       "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
       "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
@@ -2156,13 +2156,13 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 26445
+      "bytes": 25082
     },
     {
-      "id": "lib:kit/reference/home-furnace-map-desktop.jpg",
-      "name": "home-furnace-map-desktop.jpg",
+      "id": "lib:kit/reference/home-agent-quality-desktop.jpg",
+      "name": "home-agent-quality-desktop.jpg",
       "type": "docs",
-      "path": "design-library/kit/reference/home-furnace-map-desktop.jpg",
+      "path": "design-library/kit/reference/home-agent-quality-desktop.jpg",
       "parts": [],
       "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
       "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
@@ -2173,13 +2173,13 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 105486
+      "bytes": 62471
     },
     {
-      "id": "lib:kit/reference/home-furnace-map-phone.jpg",
-      "name": "home-furnace-map-phone.jpg",
+      "id": "lib:kit/reference/home-agent-quality-phone.jpg",
+      "name": "home-agent-quality-phone.jpg",
       "type": "docs",
-      "path": "design-library/kit/reference/home-furnace-map-phone.jpg",
+      "path": "design-library/kit/reference/home-agent-quality-phone.jpg",
       "parts": [],
       "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
       "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
@@ -2190,7 +2190,41 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 42531
+      "bytes": 30138
+    },
+    {
+      "id": "lib:kit/reference/home-furnace-runs-desktop.jpg",
+      "name": "home-furnace-runs-desktop.jpg",
+      "type": "docs",
+      "path": "design-library/kit/reference/home-furnace-runs-desktop.jpg",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "jpg",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy (internal)",
+      "whereUsedOnSite": [],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 90101
+    },
+    {
+      "id": "lib:kit/reference/home-furnace-runs-phone.jpg",
+      "name": "home-furnace-runs-phone.jpg",
+      "type": "docs",
+      "path": "design-library/kit/reference/home-furnace-runs-phone.jpg",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "jpg",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy (internal)",
+      "whereUsedOnSite": [],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 39576
     },
     {
       "id": "lib:kit/reference/home-hero-desktop.jpg",
@@ -2207,7 +2241,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 39418
+      "bytes": 93407
     },
     {
       "id": "lib:kit/reference/home-hero-phone.jpg",
@@ -2224,7 +2258,75 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 20138
+      "bytes": 31623
+    },
+    {
+      "id": "lib:kit/reference/home-investment-stacks-desktop.jpg",
+      "name": "home-investment-stacks-desktop.jpg",
+      "type": "docs",
+      "path": "design-library/kit/reference/home-investment-stacks-desktop.jpg",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "jpg",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy (internal)",
+      "whereUsedOnSite": [],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 56410
+    },
+    {
+      "id": "lib:kit/reference/home-investment-stacks-phone.jpg",
+      "name": "home-investment-stacks-phone.jpg",
+      "type": "docs",
+      "path": "design-library/kit/reference/home-investment-stacks-phone.jpg",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "jpg",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy (internal)",
+      "whereUsedOnSite": [],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 26492
+    },
+    {
+      "id": "lib:kit/reference/home-limits-desktop.jpg",
+      "name": "home-limits-desktop.jpg",
+      "type": "docs",
+      "path": "design-library/kit/reference/home-limits-desktop.jpg",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "jpg",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy (internal)",
+      "whereUsedOnSite": [],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 63575
+    },
+    {
+      "id": "lib:kit/reference/home-limits-phone.jpg",
+      "name": "home-limits-phone.jpg",
+      "type": "docs",
+      "path": "design-library/kit/reference/home-limits-phone.jpg",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "jpg",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy (internal)",
+      "whereUsedOnSite": [],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 35611
     },
     {
       "id": "lib:kit/reference/home-order-schedule-desktop.jpg",
@@ -2241,7 +2343,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 83421
+      "bytes": 74011
     },
     {
       "id": "lib:kit/reference/home-order-schedule-phone.jpg",
@@ -2258,41 +2360,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 37656
-    },
-    {
-      "id": "lib:kit/reference/home-plant-layout-desktop.jpg",
-      "name": "home-plant-layout-desktop.jpg",
-      "type": "docs",
-      "path": "design-library/kit/reference/home-plant-layout-desktop.jpg",
-      "parts": [],
-      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
-      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
-      "format": "jpg",
-      "status": "canonical",
-      "dependencies": [],
-      "licence": "Stamped Energy (internal)",
-      "whereUsedOnSite": [],
-      "publicSafe": true,
-      "clientNamesFlag": [],
-      "bytes": 80140
-    },
-    {
-      "id": "lib:kit/reference/home-plant-layout-phone.jpg",
-      "name": "home-plant-layout-phone.jpg",
-      "type": "docs",
-      "path": "design-library/kit/reference/home-plant-layout-phone.jpg",
-      "parts": [],
-      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
-      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
-      "format": "jpg",
-      "status": "canonical",
-      "dependencies": [],
-      "licence": "Stamped Energy (internal)",
-      "whereUsedOnSite": [],
-      "publicSafe": true,
-      "clientNamesFlag": [],
-      "bytes": 30833
+      "bytes": 35212
     },
     {
       "id": "lib:kit/reference/home-records-desktop.jpg",
@@ -2309,7 +2377,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 100342
+      "bytes": 60044
     },
     {
       "id": "lib:kit/reference/home-records-phone.jpg",
@@ -2326,13 +2394,13 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 39917
+      "bytes": 24148
     },
     {
-      "id": "lib:kit/reference/home-result-output-desktop.jpg",
-      "name": "home-result-output-desktop.jpg",
+      "id": "lib:kit/reference/home-result-energy-desktop.jpg",
+      "name": "home-result-energy-desktop.jpg",
       "type": "docs",
-      "path": "design-library/kit/reference/home-result-output-desktop.jpg",
+      "path": "design-library/kit/reference/home-result-energy-desktop.jpg",
       "parts": [],
       "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
       "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
@@ -2343,13 +2411,13 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 66888
+      "bytes": 67195
     },
     {
-      "id": "lib:kit/reference/home-result-output-phone.jpg",
-      "name": "home-result-output-phone.jpg",
+      "id": "lib:kit/reference/home-result-energy-phone.jpg",
+      "name": "home-result-energy-phone.jpg",
       "type": "docs",
-      "path": "design-library/kit/reference/home-result-output-phone.jpg",
+      "path": "design-library/kit/reference/home-result-energy-phone.jpg",
       "parts": [],
       "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
       "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
@@ -2360,13 +2428,13 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 28484
+      "bytes": 30121
     },
     {
-      "id": "lib:kit/reference/home-result-register-desktop.jpg",
-      "name": "home-result-register-desktop.jpg",
+      "id": "lib:kit/reference/home-result-scrap-desktop.jpg",
+      "name": "home-result-scrap-desktop.jpg",
       "type": "docs",
-      "path": "design-library/kit/reference/home-result-register-desktop.jpg",
+      "path": "design-library/kit/reference/home-result-scrap-desktop.jpg",
       "parts": [],
       "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
       "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
@@ -2377,13 +2445,13 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 71625
+      "bytes": 102879
     },
     {
-      "id": "lib:kit/reference/home-result-register-phone.jpg",
-      "name": "home-result-register-phone.jpg",
+      "id": "lib:kit/reference/home-result-scrap-phone.jpg",
+      "name": "home-result-scrap-phone.jpg",
       "type": "docs",
-      "path": "design-library/kit/reference/home-result-register-phone.jpg",
+      "path": "design-library/kit/reference/home-result-scrap-phone.jpg",
       "parts": [],
       "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
       "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
@@ -2394,41 +2462,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 35680
-    },
-    {
-      "id": "lib:kit/reference/home-result-tally-desktop.jpg",
-      "name": "home-result-tally-desktop.jpg",
-      "type": "docs",
-      "path": "design-library/kit/reference/home-result-tally-desktop.jpg",
-      "parts": [],
-      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
-      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
-      "format": "jpg",
-      "status": "canonical",
-      "dependencies": [],
-      "licence": "Stamped Energy (internal)",
-      "whereUsedOnSite": [],
-      "publicSafe": true,
-      "clientNamesFlag": [],
-      "bytes": 65089
-    },
-    {
-      "id": "lib:kit/reference/home-result-tally-phone.jpg",
-      "name": "home-result-tally-phone.jpg",
-      "type": "docs",
-      "path": "design-library/kit/reference/home-result-tally-phone.jpg",
-      "parts": [],
-      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
-      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
-      "format": "jpg",
-      "status": "canonical",
-      "dependencies": [],
-      "licence": "Stamped Energy (internal)",
-      "whereUsedOnSite": [],
-      "publicSafe": true,
-      "clientNamesFlag": [],
-      "bytes": 32040
+      "bytes": 38543
     },
     {
       "id": "lib:kit/reference/home-shift-clock-desktop.jpg",
@@ -2445,7 +2479,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 59387
+      "bytes": 66971
     },
     {
       "id": "lib:kit/reference/home-shift-clock-phone.jpg",
@@ -2462,7 +2496,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 28141
+      "bytes": 28117
     },
     {
       "id": "lib:kit/reference/home-world-model-desktop.jpg",
@@ -2479,7 +2513,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 90305
+      "bytes": 88439
     },
     {
       "id": "lib:kit/reference/home-world-model-phone.jpg",
@@ -2496,7 +2530,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 24981
+      "bytes": 24860
     },
     {
       "id": "lib:kit/templates/scene.tsx",
@@ -2564,7 +2598,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 2613
+      "bytes": 1883
     },
     {
       "id": "lib:kit/tools/svg-context.ts",
@@ -2581,7 +2615,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 6220
+      "bytes": 6042
     },
     {
       "id": "lib:kit/tools/walk.mjs",
@@ -2615,7 +2649,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 5580
+      "bytes": 6233
     },
     {
       "id": "lib:kit/vectors/agent-planning.svg",
@@ -2632,7 +2666,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 10128
+      "bytes": 8054
     },
     {
       "id": "lib:kit/vectors/agent-process.svg",
@@ -2649,7 +2683,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 13380
+      "bytes": 5980
     },
     {
       "id": "lib:kit/vectors/agent-quality.svg",
@@ -2666,13 +2700,13 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 50149
+      "bytes": 5362
     },
     {
-      "id": "lib:kit/vectors/furnace-contour-map.svg",
-      "name": "furnace-contour-map.svg",
+      "id": "lib:kit/vectors/furnace-run-grid.svg",
+      "name": "furnace-run-grid.svg",
       "type": "docs",
-      "path": "design-library/kit/vectors/furnace-contour-map.svg",
+      "path": "design-library/kit/vectors/furnace-run-grid.svg",
       "parts": [],
       "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
       "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
@@ -2683,7 +2717,24 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 290587
+      "bytes": 45391
+    },
+    {
+      "id": "lib:kit/vectors/investment-stacks.svg",
+      "name": "investment-stacks.svg",
+      "type": "docs",
+      "path": "design-library/kit/vectors/investment-stacks.svg",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "svg",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy (internal)",
+      "whereUsedOnSite": [],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 6820
     },
     {
       "id": "lib:kit/vectors/order-schedule.svg",
@@ -2700,109 +2751,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 27196
-    },
-    {
-      "id": "lib:kit/vectors/plant-layout.svg",
-      "name": "plant-layout.svg",
-      "type": "docs",
-      "path": "design-library/kit/vectors/plant-layout.svg",
-      "parts": [],
-      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
-      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
-      "format": "svg",
-      "status": "canonical",
-      "dependencies": [],
-      "licence": "Stamped Energy (internal)",
-      "whereUsedOnSite": [],
-      "publicSafe": true,
-      "clientNamesFlag": [],
-      "bytes": 74487
-    },
-    {
-      "id": "lib:kit/vectors/result-dispatch-register.svg",
-      "name": "result-dispatch-register.svg",
-      "type": "docs",
-      "path": "design-library/kit/vectors/result-dispatch-register.svg",
-      "parts": [],
-      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
-      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
-      "format": "svg",
-      "status": "canonical",
-      "dependencies": [],
-      "licence": "Stamped Energy (internal)",
-      "whereUsedOnSite": [],
-      "publicSafe": true,
-      "clientNamesFlag": [],
-      "bytes": 15997
-    },
-    {
-      "id": "lib:kit/vectors/result-half-hour-meter.svg",
-      "name": "result-half-hour-meter.svg",
-      "type": "docs",
-      "path": "design-library/kit/vectors/result-half-hour-meter.svg",
-      "parts": [],
-      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
-      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
-      "format": "svg",
-      "status": "canonical",
-      "dependencies": [],
-      "licence": "Stamped Energy (internal)",
-      "whereUsedOnSite": [],
-      "publicSafe": true,
-      "clientNamesFlag": [],
-      "bytes": 12068
-    },
-    {
-      "id": "lib:kit/vectors/result-output-chart.svg",
-      "name": "result-output-chart.svg",
-      "type": "docs",
-      "path": "design-library/kit/vectors/result-output-chart.svg",
-      "parts": [],
-      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
-      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
-      "format": "svg",
-      "status": "canonical",
-      "dependencies": [],
-      "licence": "Stamped Energy (internal)",
-      "whereUsedOnSite": [],
-      "publicSafe": true,
-      "clientNamesFlag": [],
-      "bytes": 17358
-    },
-    {
-      "id": "lib:kit/vectors/result-run-strip.svg",
-      "name": "result-run-strip.svg",
-      "type": "docs",
-      "path": "design-library/kit/vectors/result-run-strip.svg",
-      "parts": [],
-      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
-      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
-      "format": "svg",
-      "status": "canonical",
-      "dependencies": [],
-      "licence": "Stamped Energy (internal)",
-      "whereUsedOnSite": [],
-      "publicSafe": true,
-      "clientNamesFlag": [],
-      "bytes": 87861
-    },
-    {
-      "id": "lib:kit/vectors/result-scrap-tally.svg",
-      "name": "result-scrap-tally.svg",
-      "type": "docs",
-      "path": "design-library/kit/vectors/result-scrap-tally.svg",
-      "parts": [],
-      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
-      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
-      "format": "svg",
-      "status": "canonical",
-      "dependencies": [],
-      "licence": "Stamped Energy (internal)",
-      "whereUsedOnSite": [],
-      "publicSafe": true,
-      "clientNamesFlag": [],
-      "bytes": 19505
+      "bytes": 28138
     },
     {
       "id": "lib:kit/vectors/starter-recorder.svg",
@@ -20052,7 +20001,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 13837
+      "bytes": 10997
     },
     {
       "id": "site:components/v2/home/floorfigures.tsx",
@@ -20075,7 +20024,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 6987
+      "bytes": 11737
     },
     {
       "id": "site:components/v2/home/v2agentsscene.tsx",
@@ -20098,7 +20047,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 6416
+      "bytes": 6429
     },
     {
       "id": "site:components/v2/home/v2anatomystage.tsx",
@@ -20305,7 +20254,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 8040
+      "bytes": 8127
     },
     {
       "id": "site:components/v2/home/v2recordstomodel.tsx",
@@ -20328,7 +20277,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 7769
+      "bytes": 7570
     },
     {
       "id": "site:components/v2/home/v2verificationband.tsx",
@@ -20351,7 +20300,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 10446
+      "bytes": 10499
     },
     {
       "id": "site:components/v2/home/v2verificationpanel.tsx",
@@ -20420,7 +20369,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 2451
+      "bytes": 2306
     },
     {
       "id": "site:components/v2/home/decisions/equipment.ts",
@@ -20443,7 +20392,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 9985
+      "bytes": 4602
     },
     {
       "id": "site:components/v2/home/decisions/material.ts",
@@ -20489,7 +20438,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 6939
+      "bytes": 6900
     },
     {
       "id": "site:components/v2/home/decisions/settings.ts",
@@ -20512,7 +20461,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 13101
+      "bytes": 4722
     },
     {
       "id": "site:components/v2/home/record-sheets.ts",
@@ -20535,30 +20484,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 15854
-    },
-    {
-      "id": "site:components/v2/home/result-figures.ts",
-      "name": "result-figures.ts",
-      "type": "website-component",
-      "path": "components/v2/home/result-figures.ts",
-      "parts": [],
-      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
-      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
-      "format": "ts",
-      "status": "canonical",
-      "dependencies": [
-        "react",
-        "next",
-        "gsap"
-      ],
-      "licence": "Stamped Energy",
-      "whereUsedOnSite": [
-        "in-place (components/v2/home/result-figures.ts)"
-      ],
-      "publicSafe": true,
-      "clientNamesFlag": [],
-      "bytes": 14129
+      "bytes": 8438
     },
     {
       "id": "site:components/v2/layout/editorialfooter.tsx",
@@ -20719,7 +20645,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 2670
+      "bytes": 2863
     },
     {
       "id": "site:components/v2/plant/useplantsprites.ts",
@@ -21470,7 +21396,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 9706
+      "bytes": 9530
     },
     {
       "id": "site:docs/design/scene_guide.md",

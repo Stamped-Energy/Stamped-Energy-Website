@@ -30,17 +30,17 @@ const JOBS: readonly Job[] = [
   { name: "Flanges", row: 0, long: 4, before: 5, after: 4.15, from: 0.3, to: 0.42 },
   { name: "Hubs", row: 0, long: 3, before: 10, after: 12.45, from: 0.3, to: 0.42 },
   { name: "Rings", row: 1, long: 3, before: 0, after: 0, from: 0, to: 1 },
-  { name: "Yokes", row: 1, long: 4, before: 8.6, after: 12, from: 0.16, to: 0.3 },
+  { name: "Yokes", row: 1, long: 3, before: 8.6, after: 12.6, from: 0.16, to: 0.3 },
   { name: "Load 1", row: 2, long: 4, before: 0, after: 0, from: 0, to: 1 },
   { name: "Load 2", row: 2, long: 5, before: 5.4, after: 4.15, from: 0.68, to: 0.82 },
-  { name: "Load 3", row: 2, long: 4, before: 12, after: 9.3, from: 0.71, to: 0.88 },
+  { name: "Load 3", row: 2, long: 5, before: 11, after: 9.3, from: 0.71, to: 0.88 },
   { name: "Gears", row: 3, long: 4, before: 1, after: 1, from: 0, to: 1 },
   { name: "Flanges", row: 3, long: 5, before: 6.4, after: 5.15, from: 0.74, to: 0.88 },
   { name: "Rings", row: 3, long: 4, before: 12, after: 10.3, from: 0.77, to: 0.94 },
   { name: "Shafts", row: 1, long: 4, before: 4.2, after: 8.3, from: 0.42, to: 0.54 },
 ];
 const MOVED = JOBS.length - 1;
-const STOP = { from: 3.15, to: 11.85 } as const;
+const STOP = { from: 3.15, to: 12.45 } as const;
 const OF = JOBS.flatMap((j, job) => Array.from({ length: j.long }, (_, n) => ({ job, n })));
 
 const plan = ({ w, h, foot, small }: Box) => {

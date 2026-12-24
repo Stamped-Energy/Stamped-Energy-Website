@@ -14,8 +14,8 @@
 <path d="M0 228.25L600 228.25L600 292.38L0 292.38Z" fill="rgba(11,14,17,0.06)"/>
 <text x="0" y="324.38" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="start" fill="rgba(71,85,105,1)">Lathe</text>
 <path d="M0 330.38L600 330.38L600 394.5L0 394.5Z" fill="rgba(11,14,17,0.06)"/>
-<path d="M118.13 126.13L444.38 126.13L444.38 190.25L118.13 190.25Z" fill="rgba(246,246,247,1)"/>
-<path d="M118.88 126.88L443.63 126.88L443.63 189.5L118.88 189.5Z" fill="none" stroke="rgba(11,14,17,0.8)" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter"/>
+<path d="M118.13 126.13L466.87 126.13L466.87 190.25L118.13 190.25Z" fill="rgba(246,246,247,1)"/>
+<path d="M118.88 126.88L466.12 126.88L466.12 189.5L118.88 189.5Z" fill="none" stroke="rgba(11,14,17,0.8)" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter"/>
 <path d="M0 24L38.5 24L38.5 88.13L0 88.13Z" fill="rgb(11,14,17)"/>
 <path d="M37.5 24L76 24L76 88.13L37.5 88.13Z" fill="rgb(11,14,17)"/>
 <path d="M75 24L113.5 24L113.5 88.13L75 88.13Z" fill="rgb(11,14,17)"/>
@@ -30,10 +30,9 @@
 <path d="M0 126.13L38.5 126.13L38.5 190.25L0 190.25Z" fill="rgb(11,14,17)"/>
 <path d="M37.5 126.13L76 126.13L76 190.25L37.5 190.25Z" fill="rgb(11,14,17)"/>
 <path d="M75 126.13L112.5 126.13L112.5 190.25L75 190.25Z" fill="rgb(11,14,17)"/>
-<path d="M450 126.13L488.5 126.13L488.5 190.25L450 190.25Z" fill="rgb(11,14,17)"/>
-<path d="M487.5 126.13L526 126.13L526 190.25L487.5 190.25Z" fill="rgb(11,14,17)"/>
-<path d="M525 126.13L563.5 126.13L563.5 190.25L525 190.25Z" fill="rgb(11,14,17)"/>
-<path d="M562.5 126.13L600 126.13L600 190.25L562.5 190.25Z" fill="rgb(11,14,17)"/>
+<path d="M472.5 126.13L511 126.13L511 190.25L472.5 190.25Z" fill="rgb(11,14,17)"/>
+<path d="M510 126.13L548.5 126.13L548.5 190.25L510 190.25Z" fill="rgb(11,14,17)"/>
+<path d="M547.5 126.13L585 126.13L585 190.25L547.5 190.25Z" fill="rgb(11,14,17)"/>
 <path d="M0 228.25L38.5 228.25L38.5 292.38L0 292.38Z" fill="rgb(11,14,17)"/>
 <path d="M37.5 228.25L76 228.25L76 292.38L37.5 292.38Z" fill="rgb(11,14,17)"/>
 <path d="M75 228.25L113.5 228.25L113.5 292.38L75 292.38Z" fill="rgb(11,14,17)"/>
@@ -43,6 +42,7 @@
 <path d="M277.5 228.25L316 228.25L316 292.38L277.5 292.38Z" fill="rgb(11,14,17)"/>
 <path d="M315 228.25L353.5 228.25L353.5 292.38L315 292.38Z" fill="rgb(11,14,17)"/>
 <path d="M352.5 228.25L390 228.25L390 292.38L352.5 292.38Z" fill="rgb(11,14,17)"/>
+<path d="M412.5 228.25L451 228.25L451 292.38L412.5 292.38Z" fill="rgb(11,14,17)"/>
 <path d="M450 228.25L488.5 228.25L488.5 292.38L450 292.38Z" fill="rgb(11,14,17)"/>
 <path d="M487.5 228.25L526 228.25L526 292.38L487.5 292.38Z" fill="rgb(11,14,17)"/>
 <path d="M525 228.25L563.5 228.25L563.5 292.38L525 292.38Z" fill="rgb(11,14,17)"/>
@@ -68,10 +68,10 @@
 <text x="167.63" y="61.31" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="start" fill="rgba(255,255,255,1)">Flanges</text>
 <text x="478.88" y="61.31" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="start" fill="rgba(255,255,255,1)">Hubs</text>
 <text x="12" y="163.44" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="start" fill="rgba(255,255,255,1)">Rings</text>
-<text x="462" y="163.44" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="start" fill="rgba(255,255,255,1)">Yokes</text>
+<text x="484.5" y="163.44" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="start" fill="rgba(255,255,255,1)">Yokes</text>
 <text x="12" y="265.56" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="start" fill="rgba(255,255,255,1)">Load 1</text>
 <text x="214.5" y="265.56" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="start" fill="rgba(255,255,255,1)">Load 2</text>
-<text x="462" y="265.56" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="start" fill="rgba(255,255,255,1)">Load 3</text>
+<text x="424.5" y="265.56" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="start" fill="rgba(255,255,255,1)">Load 3</text>
 <text x="49.5" y="367.69" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="start" fill="rgba(255,255,255,1)">Gears</text>
 <text x="252" y="367.69" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="start" fill="rgba(255,255,255,1)">Flanges</text>
 <text x="462" y="367.69" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="start" fill="rgba(255,255,255,1)">Rings</text>

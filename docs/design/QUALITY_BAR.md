@@ -34,7 +34,7 @@ Start with the document or object people already argue over, then draw that.
 | A lot under inspection | Forty-eight parts, five of which slide out along their own row | `components/v2/agents/agent-marks.ts` |
 | A bearing wearing | One bar a day, climbing in a straight line to a limit, with the days ahead left open | `components/v2/agents/agent-marks.ts` |
 | Drift through a line | A bundle of traces, one per billet, leaving its limits | `components/v2/platform/DriftScene.tsx` |
-| Proposals against limits | Thirty-two traces meeting four sets of limits, one left to sign | `components/v2/home/V2VerificationBand.tsx` |
+| Proposals against limits | Thirty traces meeting four sets of limits, one left to sign | `components/v2/home/V2VerificationBand.tsx` |
 | A result | A hundred counted marks that rearrange, with the share that changes in orange | `components/v2/home/FloorFigures.tsx` |
 
 Use a different kind of picture for each section. The isometric machines are one tool among many: at most two scenes on a page, and never as wallpaper. Do not reuse a picture on another page.
