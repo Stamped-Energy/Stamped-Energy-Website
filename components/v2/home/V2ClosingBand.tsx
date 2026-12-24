@@ -47,7 +47,7 @@ export function V2ClosingBand() {
       <div ref={panelRef} className="relative overflow-hidden bg-primary text-white will-change-[clip-path]">
         <div
           ref={markRef}
-          className="pointer-events-none absolute -bottom-[34vw] -right-[24vw] w-[84vw] opacity-[0.16] will-change-transform md:-bottom-[19vw] md:-right-[9vw] md:w-[46vw] [&_path]:fill-white [&_svg]:h-auto [&_svg]:w-full"
+          className="pointer-events-none absolute -right-[34vw] bottom-[4vw] w-[80vw] opacity-[0.16] will-change-transform md:-right-[11vw] md:bottom-auto md:top-[calc(50%-20vw)] md:w-[40vw] [&_path]:fill-white [&_svg]:h-auto [&_svg]:w-full"
           aria-hidden
         >
           <StampedMarkSvg size={640} />

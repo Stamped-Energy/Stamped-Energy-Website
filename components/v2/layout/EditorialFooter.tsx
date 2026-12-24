@@ -40,6 +40,10 @@ const FOOTER_COLUMNS: readonly {
   },
 ];
 
+/** White on orange: links answer with an underline, since the colour is already spent. */
+const LINK =
+  "underline decoration-transparent decoration-1 underline-offset-[5px] transition-colors duration-200 hover:decoration-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white";
+
 function FooterColumn({
   title,
   links,
@@ -51,21 +55,21 @@ function FooterColumn({
 }) {
   return (
     <div className={spanMobile ? "relative z-10 col-span-2 sm:col-span-1" : "relative z-10"}>
-      <p className="font-display text-[0.88rem] font-medium text-on-surface-variant">
+      <p className="border-t border-white/45 pt-4 font-display text-[1.02rem] font-semibold tracking-[-0.01em]">
         {title}
       </p>
       <ul
         className={
           spanMobile
-            ? "mt-5 grid grid-cols-2 gap-x-8 gap-y-2.5 sm:block sm:space-y-2.5"
-            : "mt-5 space-y-2.5"
+            ? "mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5 sm:block sm:space-y-2.5"
+            : "mt-4 space-y-2.5"
         }
       >
         {links.map((link) => (
           <li key={link.href}>
             <Link
               href={link.href}
-              className="whitespace-nowrap text-[0.9rem] leading-6 text-on-surface/78 transition-colors duration-200 hover:text-primary"
+              className={`whitespace-nowrap text-[1.02rem] font-medium leading-7 ${LINK}`}
             >
               {link.label}
             </Link>
@@ -79,47 +83,46 @@ function FooterColumn({
 export function EditorialFooter() {
   return (
     <footer
-      data-nav-theme="light"
-      className="relative overflow-hidden bg-white text-on-surface"
+      data-nav-theme="orange"
+      className="relative overflow-hidden bg-primary text-white"
     >
-      <div className="relative z-10 mx-auto max-w-[1400px] px-5 pt-20 sm:px-6 md:pt-24 lg:px-10 lg:pt-28">
-        <div className="grid gap-14 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.35fr)] lg:gap-16">
+      <div className="relative z-10 mx-auto max-w-[1400px] px-5 pt-16 sm:px-6 md:pt-20 lg:px-10">
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.35fr)] lg:gap-16">
           <div className="max-w-xs">
             <Link
               href="/"
               aria-label="Stamped home"
-              className="inline-flex items-center gap-[10px]"
+              className="inline-flex items-center gap-[10px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white [&_path]:fill-white"
             >
-              <StampedMarkSvg size={32} />
-              <span className="font-display text-[1.6rem] font-semibold leading-none tracking-[-0.035em] text-on-surface">
+              <StampedMarkSvg size={36} />
+              <span className="font-display text-[1.85rem] font-semibold leading-none tracking-[-0.035em]">
                 {siteConfig.name}
               </span>
             </Link>
 
-
-            <p className="mt-5 max-w-[26ch] font-display text-[1.12rem] font-normal leading-snug tracking-[-0.015em] text-balance text-on-surface">
+            <p className="mt-5 font-display text-[1.25rem] font-medium leading-snug tracking-[-0.015em]">
               AI for plant operations.
             </p>
 
-            <div className="mt-7 space-y-1 text-[0.82rem] leading-6 text-on-surface-variant">
+            <div className="mt-7 space-y-1 text-[1rem] font-medium leading-7">
               <p>© {new Date().getFullYear()} Stamped. All rights reserved.</p>
               <p className="flex flex-wrap items-center gap-2">
                 <a
                   href={`mailto:${siteConfig.contactEmail}`}
-                  className="transition-colors hover:text-primary"
+                  className={LINK}
                 >
                   {siteConfig.contactEmail}
                 </a>
                 {COMPANY_LINKEDIN_URL ? (
                   <>
-                    <span className="text-outline-variant" aria-hidden>
+                    <span aria-hidden>
                       /
                     </span>
                     <a
                       href={COMPANY_LINKEDIN_URL}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="transition-colors hover:text-primary"
+                      className={LINK}
                     >
                       LinkedIn
                     </a>
@@ -129,7 +132,7 @@ export function EditorialFooter() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 sm:gap-x-10">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-9 sm:grid-cols-3 sm:gap-x-8">
             {FOOTER_COLUMNS.map((col) => (
               <FooterColumn
                 key={col.title}
@@ -142,7 +145,7 @@ export function EditorialFooter() {
         </div>
       </div>
 
-      {/* Engraved red-duotone steel plant illustration rising seamlessly from pure white */}
+      {/* The plant stands on the same orange as the links, so the footer is one picture. */}
       <FooterSkyline />
     </footer>
   );
