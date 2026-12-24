@@ -3,7 +3,7 @@
 import { useEffect, useRef, type RefObject } from "react";
 
 import { preloadPlant, type Finish, type MachineId, type Plant } from "@/lib/plant/anatomy";
-import { preloadAssembly } from "@/lib/plant/assembly";
+import { preloadAssembly, preloadLayers } from "@/lib/plant/assembly";
 import { RANK } from "@/lib/plant/load";
 import { preloadSmall } from "@/lib/plant/small";
 
@@ -26,20 +26,20 @@ export function usePlantSprites(ref: RefObject<HTMLElement | null>, plant: Plant
 }
 
 /** The same for the pictures of machines being put together. `ids` must keep its identity between renders. */
-export function useAssemblyPictures(ref: RefObject<HTMLElement | null>, folder: Plant["folder"], ids: readonly MachineId[]) {
+export function useAssemblyPictures(ref: RefObject<HTMLElement | null>, folder: Plant["folder"], ids: readonly MachineId[], layers = false) {
   useEffect(() => {
     if (!ref.current) return;
     const io = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
-        preloadAssembly(folder, ids, false, RANK.parts);
+        (layers ? preloadLayers : preloadAssembly)(folder, ids, false, RANK.parts);
         io.disconnect();
       },
       { rootMargin: "200% 0px" },
     );
     io.observe(ref.current);
     return () => io.disconnect();
-  }, [ref, folder, ids]);
+  }, [ref, folder, ids, layers]);
 }
 
 /**

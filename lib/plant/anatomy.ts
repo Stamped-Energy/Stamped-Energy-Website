@@ -4,7 +4,7 @@
  * scale, so machines can stand on the same floor. Sizes below are in sprite pixels at that scale.
  */
 import { clamp, smootherstep } from "@/lib/motion/scroll-curve";
-import { drawBuild, preloadAssembly } from "@/lib/plant/assembly";
+import { drawBuild, drawLayers, preloadAssembly, preloadLayers } from "@/lib/plant/assembly";
 import { drawCarts, drawGround, drawReach, drawShadow, isBehind, serving, type Loop } from "@/lib/plant/ground";
 import { load, RANK } from "@/lib/plant/load";
 import { smallOf } from "@/lib/plant/small";
@@ -248,6 +248,8 @@ export type PlantDraw = {
   build?: (id: MachineId, i: number) => number;
   /** How far apart the parts of a machine hang while it is put together. 1 is the full spread. */
   apart?: number;
+  /** Builds each machine in three calm layers instead of part by part. */
+  layers?: boolean;
   hot?: (id: MachineId, i: number) => number;
   strength?: (id: MachineId, i: number) => number;
   /** How visible the carts are. */
@@ -261,7 +263,7 @@ export type PlantDraw = {
 /** What a machine is quietened to: the colour of the ground behind it. */
 const QUIET = { ink: "#F1F3F6", dark: "#11171D" } as const;
 
-type Standing = { finish: "ink" | "dark"; build: number; hot: number; alpha: number; quiet: number; seconds: number; effort: number; apart?: number };
+type Standing = { finish: "ink" | "dark"; build: number; hot: number; alpha: number; quiet: number; seconds: number; effort: number; apart?: number; layers?: boolean; onBlack?: boolean };
 /** Machines whose turn to be built came before their parts had arrived. */
 const unbuilt = new Set<string>();
 /** A machine with its shadow, at the point where its origin falls on the canvas. */
@@ -272,11 +274,12 @@ function standing(ctx: CanvasRenderingContext2D, folder: Plant["folder"], id: Ma
     return;
   }
   const s = SPRITES[id];
-  const shade = () => drawShadow(ctx, id, at, k, o.finish === "dark", o.alpha * (1 - o.quiet * 0.7) * clamp(o.build * 2.2));
-  const parts = o.build < 1 && !unbuilt.has(key) && preloadAssembly(folder, [id], o.finish === "dark");
+  const shade = () => drawShadow(ctx, id, at, k, o.finish === "dark" || !!o.onBlack, o.alpha * (1 - o.quiet * 0.7) * clamp(o.build * 2.2));
+  const parts = o.build < 1 && !unbuilt.has(key) && (o.layers ? preloadLayers : preloadAssembly)(folder, [id], o.finish === "dark");
   if (parts) {
     shade();
-    drawBuild(ctx, folder, id, at, k, o.build, o.finish, o.alpha, o.apart);
+    if (o.layers) drawLayers(ctx, folder, id, at, k, o.build, o.finish, o.alpha);
+    else drawBuild(ctx, folder, id, at, k, o.build, o.finish, o.alpha, o.apart);
     return;
   }
   const box = [at.x - s.ox * k, at.y - s.oy * k, s.w * k, s.h * k] as const;
@@ -294,6 +297,11 @@ function standing(ctx: CanvasRenderingContext2D, folder: Plant["folder"], id: Ma
   ctx.globalAlpha = alpha;
   if (sharp) drawWorking(ctx, folder, id, o.finish, sharp, box, o.seconds, o.effort);
   else ctx.drawImage(base, ...box);
+  if (o.onBlack) {
+    // Pure white glares on a black page.
+    ctx.globalAlpha = alpha * 0.1;
+    ctx.drawImage(wash(base, "#0B0E11", sharp?.src ?? key), ...box);
+  }
   const over = hot > 0.004 ? sprite(folder, id, "hot", RANK.glow) : null;
   if (over) {
     ctx.globalAlpha = alpha * hot;
@@ -332,13 +340,16 @@ export function drawAnatomyPlant(ctx: CanvasRenderingContext2D, plant: Plant, v:
           quiet: 1 - clamp(o.strength?.(m.id, i) ?? 1),
           seconds,
           apart: o.apart,
+          layers: o.layers,
+          // The lifted pale copy hangs over the dark plant.
+          onBlack: z > 0 && o.finish === "ink",
           effort: carts > 0.5 ? serving(plant.loop, m.id, seconds) : 0,
         }),
       );
   row(true);
   ctx.globalAlpha = 1;
   o.inAisle?.();
-  drawCarts(ctx, plant, v, { seconds, dark: o.finish === "dark", z, alpha: alpha * carts });
+  drawCarts(ctx, plant, v, { seconds, dark: o.finish === "dark", shade: o.finish === "dark" || z > 0, z, alpha: alpha * carts });
   row(false);
   ctx.restore();
 }

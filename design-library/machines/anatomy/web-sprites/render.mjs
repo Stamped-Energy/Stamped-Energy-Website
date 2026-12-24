@@ -6,7 +6,7 @@
 // alone, <name>-to<n>.webp is everything up to step n, drawn together so parts hide each other correctly. stages.json
 // holds the size of each picture and its offset from the machine's floor origin. The steps are in ORDER below.
 // FRAMES=1 writes a working machine: <name>-run-<finish>.webp stacks the moving region at each of the machine's POSES, and
-// live.json gives that region inside the finished sprite, in the sprite's own pixels. See POSES below.
+// live.json gives that region inside the finished sprite, measured on a sprite `of` pixels wide. See POSES below.
 // PICK=crosshead prints that one section in solid Stamped orange, and leaves the rest in the chosen finish.
 // The figures' own files are never changed: everything is built from a copy in a temporary folder.
 import {execFileSync} from 'node:child_process';import {cpSync} from 'node:fs';import {dirname} from 'node:path';import {fileURLToPath} from 'node:url';
@@ -53,7 +53,8 @@ await S('Page.enable');await S('Emulation.setDeviceMetricsOverride',{width:2400,
 // cool greys, deeper shading than the documentation figures
 const COOL=`--anatomy-weight:.95px;--anatomy-paper:#fff;--anatomy-face:#FCFCFD;--anatomy-top:#fff;--anatomy-shade-0:#B9C0C8;--anatomy-shade-1:#D0D5DB;--anatomy-shade-2:#E2E6EA;--anatomy-shade-3:#F1F3F5;--anatomy-hi:#14181D;--anatomy-mid:#626B76;--anatomy-lo:#98A1AB;--anatomy-faint:#CBD0D6;--anatomy-dot:#14181D;--anatomy-lit-top:#fff;--anatomy-lit-shade:#FFE3DE;--anatomy-lit:#F75440;--anatomy-halo-opacity:0;`;
 const HOT=`--anatomy-weight:.9px;--anatomy-paper:#fff;--anatomy-face:#FFF6F4;--anatomy-top:#FFFAF9;--anatomy-lit-top:#FFFAF9;--anatomy-lit-shade:#FFD0C8;--anatomy-shade-0:#F9A396;--anatomy-shade-1:#FCBFB5;--anatomy-shade-2:#FDD6CF;--anatomy-shade-3:#FFEAE6;--anatomy-hi:#B9301E;--anatomy-mid:#E2452F;--anatomy-lo:#F47D6D;--anatomy-faint:#FAC0B7;--anatomy-dot:#B9301E;--anatomy-lit:#F75440;--anatomy-halo-opacity:0;`;
-const DARK=`--anatomy-weight:.9px;--anatomy-paper:#1A2129;--anatomy-face:#2A343F;--anatomy-top:#35414E;--anatomy-shade-0:#12181E;--anatomy-shade-1:#19212A;--anatomy-shade-2:#202A34;--anatomy-shade-3:#27323D;--anatomy-hi:#F4F6F8;--anatomy-mid:#A9B4BF;--anatomy-lo:#6C7987;--anatomy-faint:#43505D;--anatomy-dot:#F4F6F8;--anatomy-lit-top:#7A2F24;--anatomy-lit-shade:#4E211A;--anatomy-lit:#F75440;--anatomy-halo-opacity:0;`;
+// Quiet outlines: near-white ones break into bright specks when the sprite is shrunk on a black page.
+const DARK=`--anatomy-weight:.9px;--anatomy-paper:#1A2129;--anatomy-face:#2A343F;--anatomy-top:#35414E;--anatomy-shade-0:#12181E;--anatomy-shade-1:#19212A;--anatomy-shade-2:#202A34;--anatomy-shade-3:#27323D;--anatomy-hi:#7F8D9B;--anatomy-mid:#66737F;--anatomy-lo:#505D6A;--anatomy-faint:#3D4954;--anatomy-dot:#66737F;--anatomy-lit-top:#7A2F24;--anatomy-lit-shade:#4E211A;--anatomy-lit:#F75440;--anatomy-halo-opacity:0;`;
 const SOLID=`--anatomy-paper:#F75440;--anatomy-face:#F75440;--anatomy-top:#FF7F6C;--anatomy-lit-top:#FF7F6C;--anatomy-lit-shade:#F75440;--anatomy-shade-0:#CF3E2B;--anatomy-shade-1:#DD4632;--anatomy-shade-2:#EA4D39;--anatomy-shade-3:#F75440;--anatomy-hi:#7E1D10;--anatomy-mid:#A93020;--anatomy-lo:#C23E2C;--anatomy-faint:#E04C38;--anatomy-dot:#A93020;`;
 const V={ink:COOL,hot:HOT,dark:DARK};const meta=existsSync(join(out,'meta.json'))?JSON.parse(readFileSync(join(out,'meta.json'))):{};
 if(process.env.STAGES){
@@ -114,7 +115,7 @@ if(process.env.STAGES){
   for(const q of raws.slice(1))for(let i=0;i<q.data.length;i+=4)if(Math.abs(q.data[i]-raws[0].data[i])>12||Math.abs(q.data[i+3]-raws[0].data[i+3])>12){const x=(i/4)%iw,y=Math.floor(i/4/iw);if(x<a[0])a[0]=x;if(y<a[1])a[1]=y;if(x>a[2])a[2]=x;if(y>a[3])a[3]=y}
   const R={left:Math.max(0,a[0]-3),top:Math.max(0,a[1]-3)};R.width=Math.min(iw,a[2]+4)-R.left;R.height=Math.min(ih,a[3]+4)-R.top;
   for(const v of vars.split(','))await sharp({create:{width:R.width,height:R.height*shots.length,channels:4,background:{r:0,g:0,b:0,alpha:0}}}).composite(await Promise.all(shots.map(async(q,i)=>({input:await sharp(q[v]).extract(R).png().toBuffer(),left:0,top:i*R.height})))).webp({quality:70,alphaQuality:80,effort:6}).toFile(join(out,`${n}-run-${v}.webp`));
-  live[n]={x:R.left,y:R.top,w:R.width,h:R.height,frames:shots.length};console.log(n,JSON.stringify(live[n]),iw,ih);
+  live[n]={x:R.left,y:R.top,w:R.width,h:R.height,of:iw,frames:shots.length};console.log(n,JSON.stringify(live[n]),iw,ih);
  }
  writeFileSync(join(out,'live.json'),JSON.stringify(live));
 }else

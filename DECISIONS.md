@@ -1034,3 +1034,15 @@ The owner's likes and dislikes are listed in `docs/design/QUALITY_BAR.md` under 
 - **Footer:** one brand block, three short link lists without repeats, one legal line, then the print.
 
 **Consequences:** Home is about 23 screens and Platform about 11. The scenes draw from the same 0 to 1 progress either way, so a scene can change from one kind to the other by swapping its hook. This replaces the rule against tabs and timers in the quality bar.
+
+## ADR-064: A calmer world model build, and quieter machines on black (24 Dec 2026)
+
+**Context:** The owner found the part-by-part assembly on Home too complex to follow. They also saw the press come out of its frame, a glow round the machines in the dark section, and captions that flashed before fading in.
+
+**Decision:**
+- **Build:** on Home the whole plant stays in view and rises in three layers: beds, bodies, then what is fitted last. No parts hang in the air, no centre line, and the camera only settles back. The scene is shorter. The Agents page keeps its part-by-part assembly.
+- **Press:** the moving part is placed from the width it was measured on (`of` in `live.json`), so a finish stored at another size still fits.
+- **Dark section:** the lifted copy casts black shadows and is a little below white. Outlines of the dark machines are mid grey (`web-sprites/quiet.mjs`, and the DARK colours in `render.mjs`).
+- **Agents scene:** an agent's story stays at its start until its turn, so its ending never shows early.
+
+**Consequences:** This replaces the camera and assembly parts of ADR-056 and ADR-060 on Home only.

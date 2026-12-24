@@ -236,7 +236,7 @@ function block(
   fill(ring.map(([x, y]) => at(x, y, b.z + b.h)), c.top);
 }
 
-export function drawCarts(ctx: CanvasRenderingContext2D, plant: Plant, v: AnatomyView, o: { seconds: number; dark: boolean; z?: number; alpha: number }) {
+export function drawCarts(ctx: CanvasRenderingContext2D, plant: Plant, v: AnatomyView, o: { seconds: number; dark: boolean; shade: boolean; z?: number; alpha: number }) {
   if (!plant.loop || o.alpha <= 0.004) return;
   const z = o.z ?? 0;
   const c = TONES[o.dark ? "dark" : "ink"];
@@ -250,9 +250,9 @@ export function drawCarts(ctx: CanvasRenderingContext2D, plant: Plant, v: Anatom
     ctx.translate(x + 7, y);
     ctx.rotate(turn);
     // Three soft steps read as a blurred shadow at this size.
-    ctx.fillStyle = o.dark ? "rgb(0,0,0)" : "rgb(30,41,59)";
+    ctx.fillStyle = o.shade ? "rgb(0,0,0)" : "rgb(30,41,59)";
     for (const grow of [12, 6, 1]) {
-      ctx.globalAlpha = o.alpha * (o.dark ? 0.2 : 0.075);
+      ctx.globalAlpha = o.alpha * (o.shade ? 0.2 : 0.075);
       ctx.beginPath();
       ctx.roundRect(-46 - grow, -28 - grow, 92 + grow * 2, 56 + grow * 2, 6 + grow);
       ctx.fill();

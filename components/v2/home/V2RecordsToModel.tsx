@@ -6,7 +6,7 @@ import { drawClock, drawSheet, looseOf, SHEETS, type Rect } from "@/components/v
 import { usePlantCanvas } from "@/components/v2/plant/usePlantCanvas";
 import { useAssemblyPictures, usePlantSprites } from "@/components/v2/plant/usePlantSprites";
 import { RevealHeading } from "@/components/v2/shared/RevealHeading";
-import { clamp, lerp, sampleWindow, smootherstep } from "@/lib/motion/scroll-curve";
+import { lerp, sampleWindow, smootherstep } from "@/lib/motion/scroll-curve";
 import { useTrack } from "@/lib/motion/useTrack";
 import { centreOf, drawAnatomyPlant, fitScale, FORGE, project, type AnatomyView, type Finish } from "@/lib/plant/anatomy";
 import { serving } from "@/lib/plant/ground";
@@ -16,17 +16,17 @@ const MACHINES = FORGE.machines.map((m) => m.id);
 /** Reduced motion: the loose sheets, one clock, the finished plant. */
 const STILLS = [0, 0.36, 1] as const;
 /** When the first machine starts, the gap to the next, and how long each one takes. */
-const BUILD = { from: 0.52, gap: 0.052, long: 0.125 } as const;
+const BUILD = { from: 0.52, gap: 0.024, long: 0.25 } as const;
 
 const step = (p: number, from: number, to: number) => smootherstep((p - from) / (to - from));
 
-/** Six loose records are straightened onto one clock and lie down. Their marks clear, and the plant is put together on that ground. */
+/** Six loose records are straightened onto one clock and lie down. Their marks clear, and the whole plant rises on that ground in three layers: beds, bodies, then what is fitted last. */
 export function V2RecordsToModel() {
   const trackRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const partRefs = useRef<(HTMLDivElement | null)[]>([]);
   usePlantSprites(trackRef, FORGE, FINISHES);
-  useAssemblyPictures(trackRef, FORGE.folder, MACHINES);
+  useAssemblyPictures(trackRef, FORGE.folder, MACHINES, true);
 
   const enter = useTrack(trackRef, undefined, { start: "top 90%", end: "top top" });
   const progress = useTrack(
@@ -47,19 +47,16 @@ export function V2RecordsToModel() {
     const gutter = wide ? Math.max(40, (w - 1400) / 2 + 40) : 20;
     const box: Rect = { x: gutter, y: h * (wide ? 0.36 : 0.31), w: w - gutter * 2, h: h * (wide ? 0.49 : 0.53) };
 
-    // The camera stays with the machine being built, then draws back until the plant fills the screen.
-    const near = step(p, 0.47, 0.56) * (1 - step(p, 0.86, 0.97));
-    const turn = clamp((p - BUILD.from - BUILD.long * 0.55) / BUILD.gap + 0.5, 0, FORGE.machines.length - 1);
-    const on = Math.min(FORGE.machines.length - 2, Math.floor(turn));
-    const [here, next, go] = [FORGE.machines[on], FORGE.machines[on + 1], smootherstep(turn - on)];
+    // The camera holds the whole plant in view and only settles back a little, so there is one thing to watch.
+    const near = 1 - step(p, 0.5, 0.92);
     const [mx, my] = centreOf(FORGE);
     const full = wide ? fitScale(FORGE, w * 1.02, h * 0.95, 300) : fitScale(FORGE, w * 1.95, h * 0.85);
     const drift = Math.sin(seconds * 0.25) * 10 * step(p, 0.9, 1);
     const view: AnatomyView = {
-      scale: full * lerp(1, wide ? 1.7 : 1.3, near),
-      cx: w * lerp(wide ? 0.515 : 0.5, wide ? 0.62 : 0.5, near),
-      cy: h * lerp(wide ? 0.575 : 0.45, wide ? 0.66 : 0.54, near),
-      focus: [lerp(mx, lerp(here.x, next.x, go), near) + drift, lerp(my, lerp(here.y, next.y, go), near) - drift, 0],
+      scale: full * lerp(1, 1.07, near),
+      cx: w * (wide ? 0.515 : 0.5),
+      cy: h * (wide ? 0.575 : 0.45),
+      focus: [mx + drift, my - drift, 0],
     };
 
     const lit = step(p, 0.3, 0.36);
@@ -73,6 +70,7 @@ export function V2RecordsToModel() {
         finish: "ink",
         floor: step(down, 0.28, 0.85),
         build: (_, i) => (p - BUILD.from - i * BUILD.gap) / BUILD.long,
+        layers: true,
         seconds,
         carts: run,
         // The finished plant runs: the machine the first cart has reached is the one that lights.
@@ -112,13 +110,13 @@ export function V2RecordsToModel() {
   const small = "absolute bottom-0 left-0 font-display text-[1.05rem] font-medium leading-snug tracking-[-0.018em] text-on-surface md:text-[1.4rem]";
 
   return (
-    <section ref={trackRef} id="records" data-nav-theme="light" className="relative min-h-[360svh] scroll-mt-20 bg-white md:min-h-[420svh]">
+    <section ref={trackRef} id="records" data-nav-theme="light" className="relative min-h-[320svh] scroll-mt-20 bg-white md:min-h-[360svh]">
       <div className="sticky top-0 h-[100dvh] min-h-[600px] md:min-h-[620px] overflow-hidden">
         <canvas
           ref={canvasRef}
           className="absolute inset-0 h-full w-full font-display"
           role="img"
-          aria-label="Six loose plant records are straightened and set out on one clock. The rows lie down and clear into a factory floor, and a forge line of seven machines is put together on it, part by part."
+          aria-label="Six loose plant records are straightened and set out on one clock. The rows lie down and clear into a factory floor, and a forge line of seven machines rises on it in three layers."
         />
         <div className="relative mx-auto flex h-full max-w-[1400px] flex-col justify-between px-5 pb-6 pt-20 sm:px-6 md:pb-12 md:pt-28 lg:px-10">
           <div ref={part(0)}>
