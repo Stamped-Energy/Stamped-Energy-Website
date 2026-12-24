@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { Container } from "@/components/ui/Container";
-import { Button } from "@/components/ui/Button";
-
 export const metadata: Metadata = {
   title: "Page not found",
   robots: {
@@ -14,24 +11,23 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <section className="flex min-h-[60vh] items-center bg-surface section-y">
-      <Container className="mx-auto max-w-lg text-center">
-        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">404</p>
-        <h1 className="mt-3 font-display text-3xl font-extrabold text-on-surface">
-          Page not found
+    <section data-nav-theme="light" className="flex min-h-[100svh] items-center bg-white">
+      <div className="mx-auto w-full max-w-[1400px] px-5 py-32 sm:px-6 lg:px-10">
+        <h1 className="max-w-[11ch] font-display text-[clamp(2.8rem,7vw,6.6rem)] font-medium leading-[0.97] tracking-[-0.048em] text-on-surface">
+          This page has moved or gone.
         </h1>
-        <p className="mt-3 text-sm leading-7 text-on-surface-variant">
-          The page you requested does not exist or may have moved.
-        </p>
-        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <Button href="/" variant="primary">
+        <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5 font-display text-[1.05rem] font-medium">
+          <Link href="/" className="v2-cta-pill v2-cta-wipe inline-flex h-12 items-center bg-primary px-7 text-[0.95rem] text-white transition-all hover:brightness-[1.05]">
             Back to home
-          </Button>
-          <Link href="/contact" className="text-sm font-semibold text-primary hover:underline">
+          </Link>
+          <Link href="/solutions" className="border-b border-on-surface/30 pb-0.5 text-on-surface hover:border-primary hover:text-primary">
+            See the agents
+          </Link>
+          <Link href="/contact" className="border-b border-on-surface/30 pb-0.5 text-on-surface hover:border-primary hover:text-primary">
             Contact us
           </Link>
         </div>
-      </Container>
+      </div>
     </section>
   );
 }
