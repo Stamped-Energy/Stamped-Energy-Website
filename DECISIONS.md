@@ -1008,3 +1008,15 @@ The owner's likes and dislikes are listed in `docs/design/QUALITY_BAR.md` under 
 - **Signature:** a filled pen mark with real pressure, written in stroke order. It is no real person's name.
 
 **Consequences:** This replaces the card grid of ADR-060 and the floor, lane and moving boxes of ADR-056. `drawFloor`, `drawParts` and `drawAssembly` are gone; see `lib/plant/ground.ts` and `lib/plant/working.ts`.
+
+## ADR-062: The home page opens with the mark being stamped (24 Dec 2026)
+
+**Context:** The owner asked for a polished splash screen built around the logo, with the Forgis opening as inspiration.
+
+**Decision:**
+- **Picture:** the eight blades close in on a white sheet, press once and punch through it. The hero film shows inside the shape and the view passes through one blade into the page.
+- **Length:** about 2.7 seconds. The headline starts to rise before the sheet has gone.
+- **When:** each time Home is opened or reloaded. Moving between pages, section links, the back button and reduced motion skip it. A click, key, touch or scroll skips ahead.
+- **How:** a small script in the page itself (`lib/motion/splash-script.ts`), so it starts before the rest of the site has loaded. It waits for the first film picture, for at most 3.2 seconds.
+
+**Consequences:** the hero entrance waits on `data-splash` in `styles/v2-editorial.css`. Keep both in step.

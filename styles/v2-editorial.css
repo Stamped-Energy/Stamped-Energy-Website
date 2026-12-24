@@ -503,6 +503,30 @@
   .v2-settle {
     animation: v2-settle 2.2s var(--ease-expo-out) both;
   }
+
+  /* The opening: the hero waits behind the sheet, the film first and then the words. */
+  html[data-splash="on"] .v2-settle,
+  html:is([data-splash="on"], [data-splash="open"]) :is(.v2-enter, .rh-immediate .rh-inner) {
+    animation-play-state: paused;
+  }
+}
+
+/* The opening sheet. Script shows it by setting data-splash (lib/motion/splash-script.ts). */
+.v2-splash {
+  display: none;
+}
+
+html[data-splash] .v2-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: block;
+}
+
+.v2-splash canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 @media (prefers-reduced-motion: reduce) {
