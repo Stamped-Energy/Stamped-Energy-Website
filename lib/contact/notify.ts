@@ -28,6 +28,11 @@ function displayValue(value: string | null | undefined): string {
   return value?.trim() ? value : "-";
 }
 
+/** What a visitor typed is shown as text, never run as part of the email. */
+function escapeHtml(value: string): string {
+  return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
 function buildEmailHtml(submission: ContactSubmissionInput, receivedAt: string): string {
   const rows = [
     ["Name", submission.name],
@@ -42,7 +47,7 @@ function buildEmailHtml(submission: ContactSubmissionInput, receivedAt: string):
   const tableRows = rows
     .map(
       ([label, value]) =>
-        `<tr><td style="padding:8px 12px;border-bottom:1px solid #e3e7e1;color:#5a403c;font-size:13px;">${label}</td><td style="padding:8px 12px;border-bottom:1px solid #e3e7e1;color:#191c1a;font-size:13px;font-weight:600;">${value}</td></tr>`,
+        `<tr><td style="padding:8px 12px;border-bottom:1px solid #e3e7e1;color:#5a403c;font-size:13px;">${label}</td><td style="padding:8px 12px;border-bottom:1px solid #e3e7e1;color:#191c1a;font-size:13px;font-weight:600;">${escapeHtml(value)}</td></tr>`,
     )
     .join("");
 
@@ -72,7 +77,7 @@ export async function sendContactNotification(
   const { error } = await resend.emails.send({
     from: getFromAddress(),
     to: recipients,
-    subject: `Site survey request - ${submission.company}`,
+    subject: `Site survey request - ${submission.company.replace(/\s+/g, " ").slice(0, 120)}`,
     html: buildEmailHtml(submission, receivedAt),
   });
 
