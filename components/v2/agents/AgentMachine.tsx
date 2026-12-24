@@ -174,7 +174,7 @@ export function AgentMachine({ agent, label }: { agent: AgentId; label: string }
     ctx.strokeStyle = "rgba(11,14,17,0.16)";
     ctx.lineWidth = 1;
     ctx.beginPath();
-    ctx.roundRect(x, y, cw, ch, 14);
+    ctx.roundRect(x, y, cw, ch, 3);
     ctx.fill();
     ctx.stroke();
     const pad = small ? 13 : 18;
