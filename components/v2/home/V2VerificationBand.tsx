@@ -1,7 +1,8 @@
 "use client";
 
-import { useRef } from "react";
+import { useId, useRef } from "react";
 
+import { SIGNATURE } from "@/components/v2/home/signature";
 import { usePlantCanvas } from "@/components/v2/plant/usePlantCanvas";
 import { RevealHeading } from "@/components/v2/shared/RevealHeading";
 import { v2HomeContent } from "@/lib/content";
@@ -45,18 +46,25 @@ const PROPOSALS = Array.from({ length: TOTAL }, (_, i) => {
 /** How many proposals are still alive after each limit. */
 const LEFT = GATES.map((_, n) => PROPOSALS.filter((q) => q.stop > n).length);
 
-function Signature({ className = "-mt-14 h-12 w-[13.5rem]" }: { className?: string }) {
+/** When each stroke is written, as shares of `--sign`: the name, a lift of the pen, then the line under it. */
+const STROKES = [[0, 0.74], [0.84, 1]] as const;
+
+function Signature({ className = "-mt-[4.6rem] mb-[-0.55rem] ml-1 h-[5rem] w-auto" }: { className?: string }) {
+  const id = useId();
   return (
-    <svg viewBox="0 0 220 48" className={className} fill="none" aria-hidden>
-      <path
-        d="M6 34C16 10 24 6 24 18S12 44 20 40 38 14 44 16s-8 22 0 20 12-16 18-16-6 16 0 16 12-22 20-28 6 10-2 22 6 10 14 0 10-12 14-8-8 14 0 14 14-14 20-14-4 14 4 13 20-18 60-17"
-        pathLength={1}
-        stroke="#F75440"
-        strokeWidth={2.6}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        style={{ strokeDasharray: 1, strokeDashoffset: "calc(1 - var(--sign, 1))" }}
-      />
+    <svg viewBox={`0 0 ${SIGNATURE.w} ${SIGNATURE.h}`} className={className} fill="none" aria-hidden>
+      {SIGNATURE.strokes.map(({ ink, pen }, i) => {
+        const [from, to] = STROKES[i];
+        const written = `clamp(0, (var(--sign, 1) - ${from}) / ${(to - from).toFixed(2)}, 1)`;
+        return (
+          <g key={i}>
+            <mask id={`${id}-${i}`} maskUnits="userSpaceOnUse" x="0" y="0" width={SIGNATURE.w} height={SIGNATURE.h}>
+              <path d={pen} pathLength={1} stroke="#fff" strokeWidth={7} strokeLinejoin="round" style={{ strokeDasharray: "1 2", strokeDashoffset: `calc(1.02 - 1.02 * ${written})` }} />
+            </mask>
+            <path d={ink} fill="#0B0E11" mask={`url(#${id}-${i})`} />
+          </g>
+        );
+      })}
     </svg>
   );
 }
@@ -69,7 +77,7 @@ export function V2VerificationBand() {
   const progress = useTrack(trackRef, (p) => {
     if (trackRef.current) {
       trackRef.current.style.setProperty("--in", smootherstep((p - 0.78) / 0.08).toFixed(3));
-      trackRef.current.style.setProperty("--sign", smootherstep((p - 0.87) / 0.1).toFixed(3));
+      trackRef.current.style.setProperty("--sign", clamp((p - 0.86) / 0.11).toFixed(3));
     }
     if (!endRef.current) return;
     const v = smootherstep((p - 0.82) / 0.12);
@@ -207,7 +215,7 @@ export function V2VerificationBand() {
               <p className="mt-2 font-display text-[1.45rem] font-medium leading-[1.16] tracking-[-0.025em]">Load six minutes earlier.</p>
               <div className="mt-20 border-t border-on-surface/25 pt-3">
                 <Signature />
-                <p className="mt-2 text-[0.95rem] text-on-surface-variant">Approved by the process engineer</p>
+                <p className="mt-4 text-[0.95rem] text-on-surface-variant">Approved by the process engineer</p>
               </div>
             </div>
           </div>
@@ -217,7 +225,7 @@ export function V2VerificationBand() {
               <p className="font-display text-[1.08rem] font-medium leading-tight tracking-[-0.02em]">Load six minutes earlier.</p>
               <p className="mt-1 text-[0.86rem] text-on-surface-variant">Approved by the process engineer</p>
             </div>
-            <Signature className="h-8 w-28 shrink-0" />
+            <Signature className="h-12 w-auto shrink-0" />
           </div>
           <div ref={endRef} style={{ opacity: 0 }} className="key-numbers mt-5 flex flex-col gap-1 md:mt-7 md:flex-row md:items-baseline md:justify-between md:gap-10">
             <p className="font-display text-[1.35rem] font-medium tracking-[-0.022em] md:text-[1.8rem]">Your team approves what is left.</p>

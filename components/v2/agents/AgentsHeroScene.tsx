@@ -3,12 +3,13 @@
 import { useRef } from "react";
 
 import { usePlantCanvas } from "@/components/v2/plant/usePlantCanvas";
-import { usePlantSprites } from "@/components/v2/plant/usePlantSprites";
+import { useOpeningClock, usePlantSprites } from "@/components/v2/plant/usePlantSprites";
 import { clamp, lerp, smootherstep } from "@/lib/motion/scroll-curve";
 import { useTrack } from "@/lib/motion/useTrack";
 import { centreOf, drawAnatomyPlant, fitScale, sensorOf, WORKSHOP, type AnatomyView, type Finish, type MachineId } from "@/lib/plant/anatomy";
 
 const FINISHES: readonly Finish[] = ["dark", "hot"];
+const MACHINES = WORKSHOP.machines.map((m) => m.id);
 
 /** The machine each agent is shown with further down the page. */
 const LABELS: readonly { id: string; name: string; at: MachineId; lift: number; end?: boolean }[] = [
@@ -26,6 +27,7 @@ export function AgentsHeroScene() {
   const active = useRef(-1);
   const heat = useRef([0, 0, 0, 0]);
   usePlantSprites(wrapRef, WORKSHOP, FINISHES);
+  const clock = useOpeningClock(MACHINES, true);
   const progress = useTrack(wrapRef, undefined, { restAt: 0.4, start: "top bottom", end: "bottom top" });
 
   usePlantCanvas(canvasRef, (ctx, w, h, seconds) => {
@@ -35,7 +37,7 @@ export function AgentsHeroScene() {
       heat.current[i] += ((active.current === i ? 1 : 0) - heat.current[i]) * 0.14;
     });
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const drawn = still ? 9 : seconds;
+    const drawn = still ? 9 : clock(seconds);
     const [fx, fy] = centreOf(WORKSHOP);
     const view: AnatomyView = {
       scale: fitScale(WORKSHOP, w * (wide ? 0.94 : 1.35), h * (wide ? 1.02 : 0.8)) * lerp(1.06, 1, p),
@@ -45,17 +47,18 @@ export function AgentsHeroScene() {
     };
     drawAnatomyPlant(ctx, WORKSHOP, view, {
       finish: "dark",
-      flow: seconds * 0.018,
-      parts: smootherstep(drawn - 1.6),
-      floor: smootherstep(drawn / 0.8),
-      build: (_, i) => smootherstep((drawn - 0.25 - i * 0.18) / 1.2),
+      seconds,
+      carts: smootherstep(drawn - 3.2),
+      floor: smootherstep(still ? 1 : seconds / 0.9),
+      build: (_, i) => (drawn - 0.2 - i * 0.28) / 2.5,
+      apart: 0.4,
       hot: (id) => LABELS.reduce((sum, l, i) => sum + (l.at === id ? heat.current[i] : 0), 0),
     });
 
     LABELS.forEach((label, i) => {
       const end = sensorOf(WORKSHOP, label.at, view);
       const link = linkRefs.current[i];
-      const show = smootherstep((drawn - 1.2 - i * 0.14) / 0.6);
+      const show = smootherstep((drawn - 2.5 - i * 0.16) / 0.7);
       const y = Math.max(h * 0.09, end.y - (wide ? h * (0.1 + label.lift * 0.3) : 34 + i * 16));
       const width = link?.offsetWidth ?? 0;
       const x = clamp(label.end ? end.x - width : end.x, 14, w - width - 14);

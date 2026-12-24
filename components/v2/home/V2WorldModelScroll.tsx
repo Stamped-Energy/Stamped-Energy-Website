@@ -123,8 +123,8 @@ export function V2WorldModelScroll() {
       finish: "dark",
       // Quieter behind the heading and behind the copy.
       strength: (id) => lerp(1, 0.5, testing) * (id === "dispatch" && wide ? lerp(0.3, 1, risen) : 1),
-      flow: seconds * 0.012,
-      parts: lerp(0.9, 0.3, testing),
+      seconds,
+      carts: lerp(1, 0.35, testing),
       hot: (id) => (id === "induction-heater" ? landed : 0),
     });
 
@@ -165,9 +165,12 @@ export function V2WorldModelScroll() {
       drawAnatomyPlant(ctx, FORGE, view, {
         finish: "ink",
         lift,
-        alpha: clamp(risen * 1.6),
-        flow: seconds * 0.02,
-        parts: risen,
+        // It parts from the plant at once, so the two are never seen through each other for long.
+        alpha: smootherstep(risen * 7),
+        seconds,
+        carts: risen * (1 - testing),
+        // Along the aisle, the change can be seen on its way.
+        reach: { from: "induction-heater", to: TRIES[n].at, reach, alpha: p >= 0.485 ? testing * (n < TRIES.length - 1 ? 1 - step(f, 0.92, 1) : 1) : 0 },
         // The effect of a change runs from the heater to the machine where it shows.
         hot: (_, k) => {
           const holdsNow = testing > 0 && p >= 0.485;
@@ -206,7 +209,7 @@ export function V2WorldModelScroll() {
       const names = risen * (1 - testing);
       const [x0, , , y1] = FORGE.floor;
       const label = (text: string, z: number, tone: "white" | "dark") => {
-        const q = project([x0 + 700, y1, z], view);
+        const q = project([x0 + 700, y1 - 40, z], view);
         drawTag(ctx, { x: q.x, y: q.y }, text, { font, size, stem: -size * 3.4, show: names, tone });
       };
       label("Your plant", 0, "dark");

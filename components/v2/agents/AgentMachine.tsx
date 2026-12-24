@@ -1,9 +1,9 @@
 "use client";
 
-import { useRef } from "react";
+import { useMemo, useRef } from "react";
 
 import { usePlantCanvas } from "@/components/v2/plant/usePlantCanvas";
-import { usePlantSprites } from "@/components/v2/plant/usePlantSprites";
+import { useAssemblyPictures, usePlantSprites } from "@/components/v2/plant/usePlantSprites";
 import type { agentRows } from "@/lib/content/agent-rows";
 import { clamp, lerp, smootherstep } from "@/lib/motion/scroll-curve";
 import { useTrack } from "@/lib/motion/useTrack";
@@ -122,6 +122,7 @@ export function AgentMachine({ agent, label }: { agent: AgentId; label: string }
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   usePlantSprites(wrapRef, WORKSHOP, FINISHES);
+  useAssemblyPictures(wrapRef, useMemo(() => [AGENTS[agent].machine], [agent]));
   const progress = useTrack(wrapRef, undefined, { start: "top 82%", end: "center 42%" });
 
   usePlantCanvas(canvasRef, (ctx, w, h) => {
@@ -138,11 +139,11 @@ export function AgentMachine({ agent, label }: { agent: AgentId; label: string }
       cx: w * 0.5,
       cy: h - (size.h * scale) / 2,
       scale,
-      build: step(p, 0, 0.34),
-      hot: step(p, 0.3, 0.42) * (1 - step(p, 0.52, 0.7)) * 0.7,
+      build: p / 0.4,
+      hot: step(p, 0.36, 0.46) * (1 - step(p, 0.52, 0.7)) * 0.7,
     });
 
-    const show = step(p, 0.32, 0.46);
+    const show = step(p, 0.38, 0.5);
     if (show <= 0) return;
     // The card keeps to the side with room and points at the sensor.
     const x = clamp(lit.x < w / 2 ? w - cw - 2 : 2, 2, w - cw - 2);

@@ -7,7 +7,7 @@ import { usePlantCanvas } from "@/components/v2/plant/usePlantCanvas";
 import { RevealHeading } from "@/components/v2/shared/RevealHeading";
 import { clamp, lerp, sampleWindow, smootherstep } from "@/lib/motion/scroll-curve";
 import { useTrack } from "@/lib/motion/useTrack";
-import { usePlantSprites } from "@/components/v2/plant/usePlantSprites";
+import { useOpeningClock, usePlantSprites } from "@/components/v2/plant/usePlantSprites";
 import { useScenePictures } from "@/components/v2/plant/useScenePictures";
 import { centreOf, drawAnatomyPlant, fitScale, PROCESS, project, sensorOf, type AnatomyView, type Finish, type MachineId } from "@/lib/plant/anatomy";
 import { drawLayer } from "@/lib/plant/scene";
@@ -31,6 +31,7 @@ type Stop = {
 };
 
 const FINISHES: readonly Finish[] = ["ink", "hot"];
+const MACHINES = PROCESS.machines.map((m) => m.id);
 const MIDDLE = centreOf(PROCESS);
 
 /** The pipe rack in the aisle between the two rows, in floor units. */
@@ -116,6 +117,7 @@ export function PlatformPlantStage() {
   usePlantSprites(trackRef, PROCESS, FINISHES);
   useScenePictures(trackRef, "pipework");
   useScenePictures(trackRef, "pipework", "hot");
+  const clock = useOpeningClock(MACHINES);
 
   const progress = useTrack(
     trackRef,
@@ -152,7 +154,7 @@ export function PlatformPlantStage() {
     // The camera lifts a little between machines, the way a person steps back to look along the line.
     const lift = a === 0 ? 0 : Math.sin(k * Math.PI) * 0.22;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const drawn = still ? 9 : seconds;
+    const drawn = still ? 9 : clock(seconds);
     const away = clamp(walk);
     const base = wide ? fitScale(PROCESS, w * 0.66, h * 0.86) : fitScale(PROCESS, w * 1.25, h * 0.6);
     // On a short laptop screen the plant opens lower and smaller, clear of the headline.
@@ -167,11 +169,10 @@ export function PlatformPlantStage() {
     const lit = (id: MachineId) => (from.hot.includes(id) ? 1 - k : 0) + (to.hot.includes(id) ? k : 0);
     drawAnatomyPlant(ctx, PROCESS, view, {
       finish: "ink",
-      floor: smootherstep(drawn / 0.9),
-      aisle: {
-        y: RACK.y,
-        draw: () => {
-          const up = smootherstep((drawn - 1.1) / 1.2);
+      floor: smootherstep(still ? 1 : seconds / 0.9),
+      seconds,
+      inAisle: () => {
+          const up = smootherstep((drawn - 2.2) / 1.2);
           drawLayer(ctx, "pipework", "rack", view, { alpha: up });
           // Heat on its way along the rack: three stretches of pipe glow, one after another.
           for (let n = 0; n < 3; n += 1) {
@@ -185,12 +186,13 @@ export function PlatformPlantStage() {
               else ctx.moveTo(q.x, q.y);
             });
             ctx.clip();
-            drawLayer(ctx, "pipework", "rack", view, { finish: "hot", alpha: smootherstep((drawn - 2.4) / 0.8) * lerp(0.9, 0.5, away) });
+            drawLayer(ctx, "pipework", "rack", view, { finish: "hot", alpha: smootherstep((drawn - 3.6) / 0.8) * lerp(0.9, 0.5, away) });
             ctx.restore();
           }
-        },
       },
-      build: (_, i) => smootherstep((drawn - 0.25 - i * 0.16) / 1.2),
+      build: (_, i) => (drawn - 0.2 - i * 0.24) / 2.5,
+      // The headline is right above, so the parts hang close.
+      apart: 0.34,
       hot: (id) => lit(id) * 0.8,
       strength: (id) => (lit(id) > 0 ? 1 : lerp(1, 0.42, away)),
     });

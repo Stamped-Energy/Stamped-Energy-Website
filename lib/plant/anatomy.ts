@@ -3,8 +3,10 @@
  * Every sprite was rendered from its build script with one camera (45 degrees, 30 degrees up) and one
  * scale, so machines can stand on the same floor. Sizes below are in sprite pixels at that scale.
  */
-import { clamp, lerp } from "@/lib/motion/scroll-curve";
-import { drawSolid } from "@/lib/plant/scene";
+import { clamp } from "@/lib/motion/scroll-curve";
+import { drawBuild, preloadAssembly } from "@/lib/plant/assembly";
+import { drawCarts, drawGround, drawReach, drawShadow, isBehind, serving, type Loop } from "@/lib/plant/ground";
+import { workingPicture } from "@/lib/plant/working";
 
 export type MachineId =
   | "billet-in"
@@ -49,32 +51,46 @@ const SPRITES: Record<MachineId, { w: number; h: number; ox: number; oy: number;
 export type Placed = { id: MachineId; x: number; y: number; size?: number };
 export type Plant = {
   folder: "home" | "platform" | "agents";
-  /** Floor rectangle in floor units: x from, y from, x to, y to. */
+  /** The ground the machines take up, in floor units: x from, y from, x to, y to. It fades out past this. */
   floor: readonly [number, number, number, number];
   machines: readonly Placed[];
-  /** Where material travels, as floor points. */
-  route: readonly (readonly [number, number])[];
+  /** Depth of the open aisle. Machines behind it are drawn first, then what is in it, then the front row. */
+  aisle?: number;
+  /** The carts that carry work along the aisle. */
+  loop?: Loop;
 };
 
 /** A forge line that turns back on itself: billets in at the top, finished parts out at the left. */
 export const FORGE: Plant = {
   folder: "home",
-  floor: [-190, -220, 2090, 690],
+  floor: [-190, -220, 2090, 810],
   machines: [
     { id: "billet-in", x: 330, y: 0 },
     { id: "induction-heater", x: 800, y: 40 },
     { id: "forging-press", x: 1500, y: 0 },
-    { id: "bogie-furnace", x: 1690, y: 500 },
-    { id: "quench-tank", x: 1120, y: 490 },
-    { id: "cmm", x: 630, y: 490 },
-    { id: "dispatch", x: 120, y: 500 },
+    { id: "bogie-furnace", x: 1690, y: 620 },
+    { id: "quench-tank", x: 1120, y: 610 },
+    { id: "cmm", x: 630, y: 610 },
+    { id: "dispatch", x: 120, y: 620 },
   ],
-  route: [
-    [330, 0],
-    [1890, 0],
-    [1890, 500],
-    [40, 500],
-  ],
+  // Wide enough that the front row does not hide what passes behind it.
+  aisle: 380,
+  loop: {
+    back: 226,
+    front: 314,
+    from: 90,
+    to: 1840,
+    carts: 3,
+    stops: [
+      { at: "billet-in", x: 370, row: "back", load: 1, heat: 0, formed: 0 },
+      { at: "induction-heater", x: 960, row: "back", load: 1, heat: 1, formed: 0 },
+      { at: "forging-press", x: 1500, row: "back", load: 1, heat: 0.7, formed: 1 },
+      { at: "bogie-furnace", x: 1720, row: "front", load: 1, heat: 1, formed: 1 },
+      { at: "quench-tank", x: 1170, row: "front", load: 1, heat: 0, formed: 1 },
+      { at: "cmm", x: 610, row: "front", load: 1, heat: 0, formed: 1 },
+      { at: "dispatch", x: 140, row: "front", load: 0, heat: 0, formed: 1 },
+    ],
+  },
 };
 
 /**
@@ -91,8 +107,8 @@ export const PROCESS: Plant = {
     { id: "heat-exchanger", x: 580, y: 420 },
     { id: "cooling-tower", x: 1070, y: 440, size: 1.35 },
   ],
-  // Heat and water move in the pipes, so there is no lane on this floor.
-  route: [],
+  // Heat and water move in the pipes, so nothing drives on this floor.
+  aisle: 215,
 };
 
 /** A parts shop: moulding and turning behind, transfer and compressed air in front. */
@@ -105,10 +121,19 @@ export const WORKSHOP: Plant = {
     { id: "conveyor", x: 240, y: 390, size: 1.35 },
     { id: "air-compressor", x: 720, y: 350, size: 1.1 },
   ],
-  route: [
-    [-70, 195],
-    [1310, 195],
-  ],
+  aisle: 215,
+  loop: {
+    back: 178,
+    front: 242,
+    from: 60,
+    to: 1130,
+    carts: 2,
+    stops: [
+      { at: "injection-moulding", x: 330, row: "back", load: 1, heat: 0, formed: 0 },
+      { at: "cnc-lathe", x: 930, row: "back", load: 1, heat: 0, formed: 1 },
+      { at: "conveyor", x: 240, row: "front", load: 0, heat: 0, formed: 1 },
+    ],
+  },
 };
 
 const UNIT = 1.6 * Math.sqrt(1.6);
@@ -188,36 +213,15 @@ export function drawMachine(
   ctx: CanvasRenderingContext2D,
   folder: Plant["folder"],
   id: MachineId,
-  o: { finish: "ink" | "dark"; cx: number; cy: number; scale: number; build?: number; hot?: number; alpha?: number },
+  o: { finish: "ink" | "dark"; cx: number; cy: number; scale: number; build?: number; hot?: number; seconds?: number },
 ) {
   const s = SPRITES[id];
-  const w = s.w * o.scale;
-  const h = s.h * o.scale;
-  const left = o.cx - w / 2;
-  const top = o.cy - h / 2;
-  const up = clamp(o.build ?? 1);
-  const alpha = o.alpha ?? 1;
-  const base = sprite(folder, id, o.finish);
+  const at = { x: o.cx + (s.ox - s.w / 2) * o.scale, y: o.cy + (s.oy - s.h / 2) * o.scale };
   ctx.save();
   ctx.imageSmoothingQuality = "high";
-  if (base && up > 0) {
-    if (up < 1) {
-      ctx.globalAlpha = alpha * 0.18 * clamp(up * 5);
-      ctx.drawImage(base, left, top, w, h);
-      ctx.beginPath();
-      ctx.rect(left, top + h * (1 - up), w, h * up + 1);
-      ctx.clip();
-    }
-    ctx.globalAlpha = alpha;
-    ctx.drawImage(base, left, top, w, h);
-    const over = (o.hot ?? 0) > 0.004 ? sprite(folder, id, "hot") : null;
-    if (over) {
-      ctx.globalAlpha = alpha * clamp(o.hot ?? 0);
-      ctx.drawImage(over, left, top, w, h);
-    }
-  }
+  standing(ctx, folder, id, at, o.scale, { finish: o.finish, build: clamp(o.build ?? 1), hot: o.hot ?? 0, alpha: 1, quiet: 0, seconds: o.seconds ?? 0, effort: 0 });
   ctx.restore();
-  return { x: left + (s.ox + s.sx) * o.scale, y: top + (s.oy + s.sy) * o.scale };
+  return { x: at.x + s.sx * o.scale, y: at.y + s.sy * o.scale };
 }
 /** Size and origin of a finished sprite. */
 export const spriteBox = (id: MachineId) => SPRITES[id];
@@ -229,175 +233,85 @@ export type PlantDraw = {
   lift?: number;
   alpha?: number;
   floor?: number;
-  /** 0 hidden, 1 standing: machines rise out of the floor. */
+  /** The plant's own clock: carts, working machines. */
+  seconds?: number;
+  /** 0 nothing there, 1 finished. In between, the machine is being put together. */
   build?: (id: MachineId, i: number) => number;
+  /** How far apart the parts of a machine hang while it is put together. 1 is the full spread. */
+  apart?: number;
   hot?: (id: MachineId, i: number) => number;
   strength?: (id: MachineId, i: number) => number;
-  /** Material on the route: position of the first piece and how visible it is. */
-  flow?: number;
-  parts?: number;
-  /** Something that stands in the aisle at depth `y`: drawn after the machines behind it and before those in front. */
-  aisle?: { y: number; draw: () => void };
+  /** How visible the carts are. */
+  carts?: number;
+  /** How far a change at one machine has reached along the aisle. */
+  reach?: { from: MachineId; to: MachineId; reach: number; alpha: number };
+  /** Something else that stands in the aisle. */
+  inAisle?: () => void;
 };
 
-const LOOK = {
-  ink: { floor: "#F1F3F5", edge: "#C9CFD6", side: "#DDE1E6", grid: "rgba(11,14,17,0.055)", lane: "#FFFFFF", cold: "#7C8794" },
-  dark: { floor: "#141A21", edge: "#46525F", side: "#0F1419", grid: "rgba(255,255,255,0.06)", lane: "#1D252E", cold: "#A9B4BF" },
-} as const;
+/** What a machine is quietened to: the colour of the ground behind it. */
+const QUIET = { ink: "#F1F3F6", dark: "#11171D" } as const;
 
-function polygon(ctx: CanvasRenderingContext2D, pts: readonly { x: number; y: number }[]) {
-  ctx.beginPath();
-  pts.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
-  ctx.closePath();
-}
-
-function along(route: Plant["route"], t: number): [number, number] {
-  const len = route.slice(1).map((p, i) => Math.hypot(p[0] - route[i][0], p[1] - route[i][1]));
-  let d = clamp(t) * len.reduce((a, b) => a + b, 0);
-  for (let i = 0; i < len.length; i += 1) {
-    if (d <= len[i] || i === len.length - 1) {
-      const k = clamp(d / len[i]);
-      return [lerp(route[i][0], route[i + 1][0], k), lerp(route[i][1], route[i + 1][1], k)];
-    }
-    d -= len[i];
+type Standing = { finish: "ink" | "dark"; build: number; hot: number; alpha: number; quiet: number; seconds: number; effort: number; apart?: number };
+/** A machine with its shadow, at the point where its origin falls on the canvas. */
+function standing(ctx: CanvasRenderingContext2D, folder: Plant["folder"], id: MachineId, at: { x: number; y: number }, k: number, o: Standing) {
+  if (o.build <= 0) return;
+  const s = SPRITES[id];
+  const shade = () => drawShadow(ctx, id, at, k, o.finish === "dark", o.alpha * (1 - o.quiet * 0.7) * clamp(o.build * 2.2));
+  if (o.build < 1) {
+    // Until its pictures are in, a machine leaves the floor empty.
+    if (!preloadAssembly([id], o.finish === "dark")) return;
+    shade();
+    drawBuild(ctx, folder, id, at, k, o.build, o.finish, o.alpha, o.apart);
+    return;
   }
-  return [...route[0]] as [number, number];
-}
-
-function drawFloor(ctx: CanvasRenderingContext2D, plant: Plant, v: AnatomyView, o: PlantDraw, z: number) {
-  const c = LOOK[o.finish];
-  const [x0, y0, x1, y1] = plant.floor;
-  const at = (x: number, y: number, h = 0) => project([x, y, z + h], v);
-  ctx.lineWidth = 1;
-  ctx.fillStyle = c.side;
-  polygon(ctx, [at(x0, y1), at(x1, y1), at(x1, y0), at(x1, y0, -22), at(x1, y1, -22), at(x0, y1, -22)]);
-  ctx.fill();
-  ctx.fillStyle = c.floor;
-  ctx.strokeStyle = c.edge;
-  polygon(ctx, [at(x0, y0), at(x1, y0), at(x1, y1), at(x0, y1)]);
-  ctx.fill();
-  ctx.stroke();
-  ctx.strokeStyle = c.grid;
-  ctx.beginPath();
-  const bay = 155;
-  for (let x = x0 + bay; x < x1; x += bay) {
-    const a = at(x, y0);
-    const b = at(x, y1);
-    ctx.moveTo(a.x, a.y);
-    ctx.lineTo(b.x, b.y);
-  }
-  for (let y = y0 + bay; y < y1; y += bay) {
-    const a = at(x0, y);
-    const b = at(x1, y);
-    ctx.moveTo(a.x, a.y);
-    ctx.lineTo(b.x, b.y);
-  }
-  ctx.stroke();
-  // The transfer lane between machines.
-  ctx.lineJoin = "round";
-  for (const [width, colour] of [[62, c.edge], [58, c.lane]] as const) {
-    ctx.beginPath();
-    plant.route.forEach(([x, y], i) => {
-      const p = at(x, y);
-      if (i) ctx.lineTo(p.x, p.y);
-      else ctx.moveTo(p.x, p.y);
-    });
-    ctx.lineWidth = width * v.scale * 1.7;
-    ctx.strokeStyle = colour;
-    ctx.stroke();
-  }
-}
-
-function drawParts(ctx: CanvasRenderingContext2D, plant: Plant, v: AnatomyView, o: PlantDraw, z: number) {
-  const seen = o.parts ?? 0;
-  if (seen <= 0) return;
-  const count = 16;
-  const pieces: { x: number; y: number; heat: number; alpha: number; across: boolean }[] = [];
-  for (let i = 0; i < count; i += 1) {
-    const t = (((o.flow ?? 0) + i / count) % 1 + 1) % 1;
-    const [x, y] = along(plant.route, t);
-    // Hot from the heater to the quench, grey before and after.
-    const heat = plant.folder === "home" ? clamp((t - 0.2) / 0.04) * (1 - clamp((t - 0.72) / 0.05)) : 0;
-    const [nx, ny] = along(plant.route, Math.min(1, t + 0.002));
-    pieces.push({ x, y, heat, alpha: Math.min(1, t * 24, (1 - t) * 24), across: Math.abs(ny - y) > Math.abs(nx - x) });
-  }
-  pieces.sort((a, b) => a.x + a.y - b.x - b.y);
-  for (const q of pieces) {
-    const [w, d] = q.across ? [20, 44] : [44, 20];
-    drawSolid(ctx, v, { x: q.x - w / 2, y: q.y - d / 2, z: z + 1, w, d, h: 18 }, { tone: o.finish === "dark" ? "dark" : "steel", heat: q.heat, alpha: (o.alpha ?? 1) * seen * q.alpha, detail: false });
-  }
+  const put = (img: CanvasImageSource | null, alpha: number) => {
+    if (!img || alpha <= 0.004) return;
+    ctx.globalAlpha = alpha;
+    ctx.drawImage(img, at.x - s.ox * k, at.y - s.oy * k, s.w * k, s.h * k);
+  };
+  const base = sprite(folder, id, o.finish);
+  if (!base) return;
+  shade();
+  const hot = clamp(o.hot);
+  put(workingPicture(folder, id, o.finish, base, o.seconds, o.effort), o.alpha);
+  const over = hot > 0.004 ? sprite(folder, id, "hot") : null;
+  if (over) put(workingPicture(folder, id, "hot", over, o.seconds, o.effort), o.alpha * hot);
+  if (o.quiet > 0.004) put(wash(base, QUIET[o.finish]), o.alpha * o.quiet);
 }
 
 export function drawAnatomyPlant(ctx: CanvasRenderingContext2D, plant: Plant, v: AnatomyView, o: PlantDraw) {
   const z = o.lift ?? 0;
   const alpha = o.alpha ?? 1;
   if (alpha <= 0.004) return;
+  const seconds = o.seconds ?? 0;
+  const carts = o.carts ?? 0;
   ctx.save();
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = "high";
-  const floor = o.floor ?? 1;
-  if (floor > 0) {
-    ctx.globalAlpha = alpha * floor;
-    drawFloor(ctx, plant, v, o, z);
-    drawParts(ctx, plant, v, o, z);
-  }
-  const depth = o.aisle?.y ?? Infinity;
-  const row = (m: Placed) => (m.y > depth ? 1 : 0);
-  let aisleDone = !o.aisle;
-  plant.machines
-    .map((m, i) => ({ m, i }))
-    .sort((a, b) => row(a.m) - row(b.m) || a.m.x + a.m.y - b.m.x - b.m.y)
-    .forEach(({ m, i }) => {
-      if (!aisleDone && row(m)) {
-        aisleDone = true;
-        ctx.globalAlpha = 1;
-        o.aisle?.draw();
-      }
-      const s = SPRITES[m.id];
-      const base = sprite(plant.folder, m.id, o.finish);
-      if (!base) return;
-      const k = v.scale * (m.size ?? 1);
-      const at = project([m.x, m.y, z], v);
-      const left = at.x - s.ox * k;
-      const top = at.y - s.oy * k;
-      const w = s.w * k;
-      const h = s.h * k;
-      const up = o.build ? clamp(o.build(m.id, i)) : 1;
-      const strong = alpha;
-      const quiet = 1 - clamp(o.strength?.(m.id, i) ?? 1);
-      if (up <= 0) return;
-      const edge = top + h * (1 - up);
-      if (up < 1) {
-        // A faint outline arrives first, then the solid machine rises through it.
-        ctx.globalAlpha = strong * 0.2 * clamp(up * 5);
-        ctx.drawImage(base, left, top, w, h);
-        ctx.save();
-        ctx.beginPath();
-        ctx.rect(left, edge, w, h * up + 1);
-        ctx.clip();
-      }
-      ctx.globalAlpha = strong;
-      ctx.drawImage(base, left, top, w, h);
-      const hot = clamp(o.hot?.(m.id, i) ?? 0);
-      const over = hot > 0.004 ? sprite(plant.folder, m.id, "hot") : null;
-      if (over) {
-        ctx.globalAlpha = strong * hot;
-        ctx.drawImage(over, left, top, w, h);
-      }
-      if (quiet > 0.004) {
-        ctx.globalAlpha = strong * quiet;
-        ctx.drawImage(wash(base, LOOK[o.finish].floor), left, top, w, h);
-      }
-      if (up < 1) {
-        ctx.restore();
-        ctx.globalAlpha = alpha * Math.min(1, up * 8, (1 - up) * 8);
-        ctx.strokeStyle = "#F75440";
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.moveTo(left + w * 0.12, edge);
-        ctx.lineTo(left + w * 0.88, edge);
-        ctx.stroke();
-      }
-    });
+  drawGround(ctx, plant, v, z ? "veil" : o.finish, z, alpha * (o.floor ?? 1));
+  if (o.reach) drawReach(ctx, plant, v, { ...o.reach, z, alpha: o.reach.alpha * alpha });
+  const row = (behind: boolean) =>
+    plant.machines
+      .map((m, i) => ({ m, i }))
+      .filter(({ m }) => isBehind(plant, m) === behind)
+      .sort((a, b) => a.m.x + a.m.y - b.m.x - b.m.y)
+      .forEach(({ m, i }) =>
+        standing(ctx, plant.folder, m.id, project([m.x, m.y, z], v), v.scale * (m.size ?? 1), {
+          finish: o.finish,
+          build: o.build ? clamp(o.build(m.id, i)) : 1,
+          hot: o.hot?.(m.id, i) ?? 0,
+          alpha,
+          quiet: 1 - clamp(o.strength?.(m.id, i) ?? 1),
+          seconds,
+          apart: o.apart,
+          effort: carts > 0.5 ? serving(plant.loop, m.id, seconds) : 0,
+        }),
+      );
+  row(true);
+  ctx.globalAlpha = 1;
+  o.inAisle?.();
+  drawCarts(ctx, plant, v, { seconds, dark: o.finish === "dark", z, alpha: alpha * carts });
+  row(false);
   ctx.restore();
 }

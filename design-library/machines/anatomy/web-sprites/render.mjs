@@ -5,6 +5,8 @@
 // STAGES=1 writes each machine in the steps it is put together, for assembly scenes: <name>-<n>.webp is the parts of step n
 // alone, <name>-to<n>.webp is everything up to step n, drawn together so parts hide each other correctly. stages.json
 // holds the size of each picture and its offset from the machine's floor origin. The steps are in ORDER below.
+// FRAMES=1 writes a working machine: <name>-run-<finish>.webp stacks the moving region at each of the machine's POSES, and
+// live.json gives that region inside the finished sprite, in the sprite's own pixels. See POSES below.
 // The figures' own files are never changed: everything is built from a copy in a temporary folder.
 import {execFileSync} from 'node:child_process';import {cpSync} from 'node:fs';import {dirname} from 'node:path';import {fileURLToPath} from 'node:url';
 import {spawn} from 'node:child_process';import {mkdtempSync,rmSync,writeFileSync,readFileSync,mkdirSync,existsSync} from 'node:fs';import {tmpdir} from 'node:os';import {join} from 'node:path';import {createRequire} from 'node:module';
@@ -17,7 +19,28 @@ for(const n of new Set([...names,'billet-in'])){mkdirSync(join(work,'figures',n)
 {const f=join(work,'kit','iso-kit.mjs'),k=readFileSync(f,'utf8'),a=k.indexOf('export function fitProjection'),b=k.indexOf('const escape =',a);
 if(a<0||b<0)throw new Error('kit changed: fitProjection not found');
 writeFileSync(f,k.slice(0,a)+'export function fitProjection() { return { origin: [900, 900], scale: 1.6, azimuth: 45, elevation: 30 }; }\n'+k.slice(b))}
-for(const n of names)execFileSync(process.execPath,[join('figures',n,'build.mjs')],{cwd:work,stdio:'ignore'});
+// How each machine moves: edits to its copied build script, where POSE is the position, and the positions to render.
+const TURN=Math.PI*2;
+const POSES={
+ // The slide comes down on the billet. The upper die goes with it, and the columns stay whole.
+ 'forging-press':{at:[0,2,5,9,13,17,20,23,25],edit:[
+  ['cr0: 320, cr1: 360 };','cr0: 320, cr1: 360 };let MOVE=0;const POSE=+(process.env.POSE??0);Z.ch0-=POSE;Z.ch1-=POSE;'],
+  ['function add(svg, b, name = "") {','function add(svg, b, name = "") {if(MOVE){const dy=at([0,0,0])[1]-at([0,0,1])[1];svg=`<g transform="translate(0,${dy*MOVE})">${svg}</g>`;b=[b[0],b[1],b[2]-MOVE,b[3],b[4],b[5]-MOVE]}'],
+  ['  // upper die + holder','  MOVE=POSE;Z.ch0+=POSE;'],
+  ['SEC = "structure";\n// columns','MOVE=0;Z.ch0-=POSE;SEC = "structure";\n// columns'],
+  ['top = Z.ch1 - 6;','top = 232;']]},
+ // One blade's turn, so the last frame runs into the first.
+ 'cooling-tower':{at:[0,1,2,3,4].map(i=>i/5*TURN/6),edit:[['* Math.PI * 2 + 0.35;','* Math.PI * 2 + 0.35 + +(process.env.POSE??0);']]},
+ // The bolts on the tyres and the gear move on by one place.
+ 'rotary-kiln':{at:[0,1,2,3,4,5].map(i=>i/6),edit:[
+  ['14, P, { all: true, phase: 0.2 }',`14, P, { all: true, phase: 0.2 - +(process.env.POSE??0)*${TURN/14} }`],
+  ['18, P, { all: true, phase: 0.15 }',`18, P, { all: true, phase: 0.15 - +(process.env.POSE??0)*${TURN/18} }`],
+  ['8, P, { all: true, phase: 0.3 }',`8, P, { all: true, phase: 0.3 + +(process.env.POSE??0)*${TURN/8} }`],
+  ['SG + 6, RG, 150, P, { least: 0.1 }',`SG + 6, RG, 150, P, { least: 0.1, phase: -+(process.env.POSE??0)*${TURN/150*7} }`]]},
+};
+if(process.env.FRAMES)for(const n of names){const f=join(work,'figures',n,'build.mjs');let t=readFileSync(f,'utf8').replace(/\r\n/g,'\n');for(const [a,b] of POSES[n].edit){if(t.split(a).length!==2)throw new Error(`${n}: expected one "${a}", found ${t.split(a).length-1}`);t=t.replace(a,()=>b)}writeFileSync(f,t)}
+const draw=(n,pose=0)=>execFileSync(process.execPath,[join('figures',n,'build.mjs')],{cwd:work,stdio:['ignore','ignore','inherit'],env:{...process.env,POSE:String(pose)}});
+if(!process.env.FRAMES)for(const n of names)draw(n);
 mkdirSync(out,{recursive:true});
 const port=20000+process.pid%20000,dir=mkdtempSync(join(tmpdir(),'cdp-')),sleep=ms=>new Promise(r=>setTimeout(r,ms));
 spawn(process.env.CHROME??'C:/Program Files/Google/Chrome/Application/chrome.exe',['--headless=new','--remote-debugging-port='+port,'--user-data-dir='+dir,'--no-first-run','about:blank'],{stdio:'ignore'});
@@ -41,9 +64,18 @@ if(process.env.STAGES){
   'quench-tank':[['base'],['structure'],['elevator','process'],['drive','utilities'],['load','controls','sensor']],
   'cmm':[['base'],['table'],['bridge'],['load','utilities'],['controls','sensor']],
   'dispatch':[['base'],['scale','structure'],['load'],['handling'],['controls','utilities','sensor']],
+  'steam-boiler':[['base'],['structure','process'],['burner','economizer'],['fuel','utilities','controls','sensor']],
+  'rotary-kiln':[['base'],['structure'],['process','load'],['drive','utilities','controls','sensor']],
+  'pump-skid':[['base'],['process','drive','coupling'],['suction','discharge'],['controls','sensor']],
+  'heat-exchanger':[['base'],['structure','process'],['shell-side','tube-side'],['manifold','controls','sensor']],
+  'cooling-tower':[['base'],['structure','process'],['drive','access'],['utilities','controls','sensor']],
+  'injection-moulding':[['base'],['clamp','mould','load'],['injection','drive'],['structure','utilities','controls','sensor']],
+  'cnc-lathe':[['base'],['spindle','drive','turret','load'],['structure'],['chip-conveyor','utilities','controls','sensor']],
+  'conveyor':[['base','structure'],['process','drive'],['load'],['controls','utilities','sensor']],
+  'air-compressor':[['base'],['structure','process','drive'],['receiver','dryer'],['utilities','controls','sensor']],
  },stages={};
  for(const n of names){
-  const svg=readFileSync(join(work,'figures',n,`${n}-light.svg`),'utf8').replace(/viewBox="[^"]*"/,'viewBox="0 0 2400 1800" width="2400" height="1800"').replace('class="iso-svg iso stamped','style="'+COOL+'max-width:none;overflow:visible;animation:none" class="iso-svg iso stamped');
+  const svg=readFileSync(join(work,'figures',n,`${n}-light.svg`),'utf8').replace(/viewBox="[^"]*"/,'viewBox="0 0 2400 1800" width="2400" height="1800"').replace('class="iso-svg iso stamped','style="'+V[vars]+'max-width:none;overflow:visible;animation:none" class="iso-svg iso stamped');
   await ev(`document.documentElement.innerHTML='<body style="margin:0;background:transparent"></body>';document.body.innerHTML=${JSON.stringify(svg)};document.querySelector('svg').setAttribute('data-theme','light');document.querySelectorAll('.iso-halo,[class*=halo]').forEach(e=>e.remove());1`);
   const names2=await ev(`[...new Set([...document.querySelectorAll('[data-section]')].map(e=>e.dataset.section))]`);stages[n]={parts:[],joined:[]};
   const steps=ORDER[n]??[['base'],names2.filter(q=>q!=='base')];const missed=names2.filter(q=>!steps.flat().includes(q));
@@ -61,6 +93,28 @@ if(process.env.STAGES){
   console.log(n,names2.join(' '));
  }
  writeFileSync(join(out,'stages.json'),JSON.stringify(stages,null,1));
+}else if(process.env.FRAMES){
+ const live={},px=1.35;
+ for(const n of names){
+  const shots=[];
+  for(const pose of POSES[n].at){draw(n,pose);const raw=readFileSync(join(work,'figures',n,`${n}-light.svg`),'utf8');
+   const row={};for(const v of vars.split(',')){
+    const svg=raw.replace(/viewBox="[^"]*"/,'viewBox="0 0 2400 1800" width="2400" height="1800"').replace('class="iso-svg iso stamped','style="'+V[v]+'max-width:none;overflow:visible;animation:none" class="iso-svg iso stamped');
+    await ev(`document.documentElement.innerHTML='<body style="margin:0;background:transparent"></body>';document.body.innerHTML=${JSON.stringify(svg)};document.querySelectorAll('.iso-halo,[class*=halo]').forEach(e=>e.remove());document.querySelector('svg').setAttribute('data-theme','light');1`);
+    const box=live[n]?.box??await ev(`(()=>{let a=[1e9,1e9,-1e9,-1e9];for(const e of document.querySelectorAll('svg path,svg circle,svg ellipse,svg line,svg rect')){const r=e.getBoundingClientRect();if(!r.width&&!r.height)continue;a=[Math.min(a[0],r.left),Math.min(a[1],r.top),Math.max(a[2],r.right),Math.max(a[3],r.bottom)]}return a})()`);
+    live[n]??={box};const x=Math.floor(box[0])-3,y=Math.floor(box[1])-3,w=Math.ceil(box[2]-x)+4,h=Math.ceil(box[3]-y)+4;
+    const r=await S('Page.captureScreenshot',{format:'png',clip:{x,y,width:w,height:h,scale:px},captureBeyondViewport:true,optimizeForSpeed:true});
+    row[v]=Buffer.from(r.data,'base64');live[n].size=[w,h];
+   }shots.push(row)}
+  // The region is everything that differs between any two poses.
+  const f0=vars.split(',')[0],raws=await Promise.all(shots.map(q=>sharp(q[f0]).ensureAlpha().raw().toBuffer({resolveWithObject:true})));
+  const {width:iw,height:ih}=raws[0].info;let a=[1e9,1e9,-1,-1];
+  for(const q of raws.slice(1))for(let i=0;i<q.data.length;i+=4)if(Math.abs(q.data[i]-raws[0].data[i])>12||Math.abs(q.data[i+3]-raws[0].data[i+3])>12){const x=(i/4)%iw,y=Math.floor(i/4/iw);if(x<a[0])a[0]=x;if(y<a[1])a[1]=y;if(x>a[2])a[2]=x;if(y>a[3])a[3]=y}
+  const R={left:Math.max(0,a[0]-3),top:Math.max(0,a[1]-3)};R.width=Math.min(iw,a[2]+4)-R.left;R.height=Math.min(ih,a[3]+4)-R.top;
+  for(const v of vars.split(','))await sharp({create:{width:R.width,height:R.height*shots.length,channels:4,background:{r:0,g:0,b:0,alpha:0}}}).composite(await Promise.all(shots.map(async(q,i)=>({input:await sharp(q[v]).extract(R).png().toBuffer(),left:0,top:i*R.height})))).webp({quality:70,alphaQuality:80,effort:6}).toFile(join(out,`${n}-run-${v}.webp`));
+  live[n]={x:R.left,y:R.top,w:R.width,h:R.height,frames:shots.length};console.log(n,JSON.stringify(live[n]),iw,ih);
+ }
+ writeFileSync(join(out,'live.json'),JSON.stringify(live));
 }else
 for(const n of names)for(const v of vars.split(',')){
  let svg=readFileSync(join(work,'figures',n,`${n}-light.svg`),'utf8').replace(/viewBox="[^"]*"/,'viewBox="0 0 2400 1800" width="2400" height="1800"').replace('class="iso-svg iso stamped','style="'+V[v]+'max-width:none;overflow:visible;animation:none" class="iso-svg iso stamped');

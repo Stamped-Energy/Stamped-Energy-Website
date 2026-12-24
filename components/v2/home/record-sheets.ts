@@ -1,8 +1,7 @@
 /**
- * Six shop-floor records. Each starts as its own flat card, set out the way that record is kept: a trace, a list, bars,
- * notes, a table, numbered trays. First every card closes to the height of its own row (`flat`), then each opens out along
- * the shared clock (`open`) and its marks go level to their true times. The rows of a line of cards fill exactly the
- * height of that line, so no card ever crosses another. All entries are examples.
+ * Six shop-floor records. They start loose, one over another, each set out the way that record is kept: a trace, a list,
+ * bars, notes, a table, numbered trays. Each is straightened into its own row (`flat`), then opens out along the shared
+ * clock (`open`) and its marks go level to their true times. All entries are examples.
  */
 import { clamp, lerp, smootherstep } from "@/lib/motion/scroll-curve";
 
@@ -10,24 +9,24 @@ import { chance } from "./decisions/brush";
 
 export type Rect = { x: number; y: number; w: number; h: number };
 type Kind = "chart" | "register" | "meter" | "book" | "lab" | "cards";
-/** Where the card stands, on a grid of twelve columns: two lines of cards on a wide screen, three on a narrow one. */
-type Slot = readonly [column: number, line: number, columns: number];
+/** Where the sheet lies, as shares of the screen, and how far it is turned, in degrees. */
+type Slot = readonly [x: number, y: number, w: number, h: number, turn: number];
 export type RecordSheet = { kind: Kind; name: string; wide: Slot; small: Slot };
 
 export const SHEETS: readonly RecordSheet[] = [
-  { kind: "chart", name: "Heater chart", wide: [0, 0, 5], small: [0, 0, 7] },
-  { kind: "register", name: "Stop register", wide: [5, 0, 4], small: [7, 0, 5] },
-  { kind: "meter", name: "Energy meter", wide: [9, 0, 3], small: [0, 1, 5] },
-  { kind: "book", name: "Handover book", wide: [0, 1, 4], small: [5, 1, 7] },
-  { kind: "lab", name: "Lab sheet", wide: [4, 1, 3], small: [0, 2, 6] },
-  { kind: "cards", name: "Load cards", wide: [7, 1, 5], small: [6, 2, 6] },
+  { kind: "chart", name: "Heater chart", wide: [0.045, 0.37, 0.29, 0.4, -6], small: [0.03, 0.27, 0.64, 0.19, -5] },
+  { kind: "register", name: "Stop register", wide: [0.235, 0.47, 0.25, 0.4, 4], small: [0.4, 0.345, 0.56, 0.21, 6] },
+  { kind: "meter", name: "Energy meter", wide: [0.72, 0.13, 0.235, 0.34, 5], small: [0.04, 0.455, 0.52, 0.17, 3] },
+  { kind: "book", name: "Handover book", wide: [0.425, 0.3, 0.33, 0.33, -3], small: [0.34, 0.565, 0.62, 0.17, -4] },
+  { kind: "lab", name: "Lab sheet", wide: [0.475, 0.575, 0.23, 0.33, 7], small: [0.035, 0.68, 0.48, 0.17, -5] },
+  { kind: "cards", name: "Load cards", wide: [0.675, 0.5, 0.29, 0.35, -5], small: [0.45, 0.735, 0.5, 0.14, 5] },
 ];
-export function cardOf(sheet: RecordSheet, box: Rect, wide: boolean): Rect {
-  const [column, line, columns] = wide ? sheet.wide : sheet.small;
-  const lines = wide ? 2 : 3;
-  const gap = wide ? 16 : 8;
-  const [cw, ch] = [(box.w + gap) / 12, (box.h + gap) / lines];
-  return { x: box.x + column * cw, y: box.y + line * ch, w: columns * cw - gap, h: ch - gap };
+/** The sheet as it lies at the start, on a stage of `w` by `h`. */
+export function looseOf(sheet: RecordSheet, w: number, h: number, wide: boolean): Rect & { turn: number } {
+  const [x, y, sw, sh, turn] = wide ? sheet.wide : sheet.small;
+  // On a very wide screen the pile keeps its shape and stays with the page column.
+  const across = wide ? Math.min(w, 1560) : w;
+  return { x: (w - across) / 2 + x * across, y: y * h, w: sw * across, h: sh * h, turn: (turn * Math.PI) / 180 };
 }
 
 /** One shift, six in the morning to two in the afternoon. The marked stretch is where all six records move. */
@@ -76,7 +75,7 @@ export function drawSheet(
   sheet: RecordSheet,
   card: Rect,
   row: Rect,
-  o: { flat: number; open: number; font: string; wide: boolean; labels: number; lit: number },
+  o: { flat: number; open: number; turn: number; font: string; wide: boolean; labels: number; lit: number },
 ) {
   const { flat, open, font, wide } = o;
   const name = wide ? LABEL : 0;
@@ -90,7 +89,7 @@ export function drawSheet(
   /** From a place on the card to a time on the clock. */
   const X = (from: number, t: number) => lerp(from, a.x + t * a.w, open);
   /** Words leave while the lines of a card close up, and come back once there is room beside each other. */
-  const words = Math.max(1 - smootherstep(flat / 0.4), smootherstep((open - 0.45) / 0.45));
+  const words = Math.max(1 - smootherstep(flat / 0.4), smootherstep((open - 0.72) / 0.28));
   const middle = a.y + a.h / 2;
   const colourAt = (t: number) => (inMark(t) && o.lit > 0.5 ? HOT : INK);
   const type = (size: number) => {
@@ -102,13 +101,24 @@ export function drawSheet(
   ctx.textBaseline = "middle";
   ctx.textAlign = "left";
 
-  // The card: a flat plate with a ruled top. It opens out into the row and clears.
+  // The sheet: white, with a thin edge and a ruled top. It turns straight as it closes, opens out into the row and clears.
   const own = 1 - smootherstep((open - 0.3) / 0.6);
+  const [x, y, w, h] = [lerp(card.x, row.x, open), lerp(card.y, row.y + 3, flat), lerp(card.w, row.w, open), lerp(card.h, row.h - 6, flat)];
+  ctx.translate(x + w / 2, y + h / 2);
+  ctx.rotate(o.turn * (1 - flat));
+  ctx.translate(-x - w / 2, -y - h / 2);
   if (own > 0.01) {
-    const [x, y, w, h] = [lerp(card.x, row.x, open), lerp(card.y, row.y + 3, flat), lerp(card.w, row.w, open), lerp(card.h, row.h - 6, flat)];
     ctx.globalAlpha = alpha * own;
-    ctx.fillStyle = "#F6F6F7";
+    // It lies closer to the desk as it goes flat, so its shadow draws in.
+    ctx.shadowColor = `rgba(30,41,59,${(0.17 * (1 - flat * 0.7)).toFixed(3)})`;
+    ctx.shadowBlur = lerp(wide ? 34 : 18, 4, flat) * (window.devicePixelRatio || 1);
+    ctx.shadowOffsetY = lerp(wide ? 14 : 8, 1, flat) * (window.devicePixelRatio || 1);
+    ctx.fillStyle = "#FFFFFF";
     ctx.fillRect(x, y, w, h);
+    ctx.shadowColor = "transparent";
+    ctx.strokeStyle = "rgba(11,14,17,0.14)";
+    ctx.lineWidth = 1;
+    ctx.strokeRect(x, y, w, h);
     ctx.fillStyle = INK;
     ctx.fillRect(x, y, w, wide ? 2 : 1.5);
   }

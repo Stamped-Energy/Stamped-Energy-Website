@@ -1,40 +1,32 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 
-import { cardOf, drawClock, drawSheet, SHEETS, type Rect } from "@/components/v2/home/record-sheets";
+import { drawClock, drawSheet, looseOf, SHEETS, type Rect } from "@/components/v2/home/record-sheets";
 import { usePlantCanvas } from "@/components/v2/plant/usePlantCanvas";
-import { usePlantSprites } from "@/components/v2/plant/usePlantSprites";
+import { useAssemblyPictures, usePlantSprites } from "@/components/v2/plant/usePlantSprites";
 import { RevealHeading } from "@/components/v2/shared/RevealHeading";
 import { clamp, lerp, sampleWindow, smootherstep } from "@/lib/motion/scroll-curve";
 import { useTrack } from "@/lib/motion/useTrack";
 import { centreOf, drawAnatomyPlant, fitScale, FORGE, project, type AnatomyView, type Finish } from "@/lib/plant/anatomy";
-import { drawAssembly, preloadAssembly } from "@/lib/plant/assembly";
+import { serving } from "@/lib/plant/ground";
 
 const FINISHES: readonly Finish[] = ["ink", "hot"];
-/** Reduced motion: separate cards, one clock, the finished plant. */
+const MACHINES = FORGE.machines.map((m) => m.id);
+/** Reduced motion: the loose sheets, one clock, the finished plant. */
 const STILLS = [0, 0.36, 1] as const;
 /** When the first machine starts, the gap to the next, and how long each one takes. */
 const BUILD = { from: 0.52, gap: 0.052, long: 0.125 } as const;
 
 const step = (p: number, from: number, to: number) => smootherstep((p - from) / (to - from));
 
-/** Six record cards open out onto one clock and lie down. Their marks clear, and the plant is put together on that ground. */
+/** Six loose records are straightened onto one clock and lie down. Their marks clear, and the plant is put together on that ground. */
 export function V2RecordsToModel() {
   const trackRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const partRefs = useRef<(HTMLDivElement | null)[]>([]);
   usePlantSprites(trackRef, FORGE, FINISHES);
-  useEffect(() => {
-    if (!trackRef.current) return;
-    const io = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      preloadAssembly(FORGE);
-      io.disconnect();
-    }, { rootMargin: "120% 0px" });
-    io.observe(trackRef.current);
-    return () => io.disconnect();
-  }, []);
+  useAssemblyPictures(trackRef, MACHINES);
 
   const enter = useTrack(trackRef, undefined, { start: "top 90%", end: "top top" });
   const progress = useTrack(
@@ -76,7 +68,16 @@ export function V2RecordsToModel() {
     const marks = 1 - step(down, 0.3, 0.9);
     const run = step(p, 0.94, 0.99);
 
-    if (down > 0.25) drawAnatomyPlant(ctx, FORGE, view, { finish: "ink", build: () => 0, floor: step(down, 0.28, 0.85), flow: seconds * 0.012, parts: run });
+    if (down > 0.25)
+      drawAnatomyPlant(ctx, FORGE, view, {
+        finish: "ink",
+        floor: step(down, 0.28, 0.85),
+        build: (_, i) => (p - BUILD.from - i * BUILD.gap) / BUILD.long,
+        seconds,
+        carts: run,
+        // The finished plant runs: the machine the first cart has reached is the one that lights.
+        hot: (id) => run * 0.9 * serving(FORGE.loop, id, seconds, true),
+      });
 
     if (marks > 0.004) {
       // The rows face the screen until they lie down as the ground.
@@ -90,25 +91,18 @@ export function V2RecordsToModel() {
       ctx.globalAlpha = marks;
       drawClock(ctx, box, SHEETS.length, { font, wide, show: step(p, 0.2, 0.3), labels, lit });
       const row = box.h / SHEETS.length;
-      const closed = step(p, 0.05, 0.14);
       SHEETS.forEach((sheet, i) => {
-        // One card after another opens out, so the eye can follow each onto the clock.
-        const open = step(p, 0.14 + i * 0.015, 0.23 + i * 0.015);
-        const card = cardOf(sheet, box, wide);
-        // Cards come up from below, straight, one after another.
-        card.y += (1 - smootherstep(enter.current * 1.5 - i * 0.1)) * h * 0.4;
-        drawSheet(ctx, sheet, card, { x: box.x, y: box.y + i * row, w: box.w, h: row }, { flat: closed, open, font, wide, labels, lit });
+        // One sheet after another is straightened, and is already opening out as it lands, so the eye can follow each home.
+        const flat = step(p, 0.055 + i * 0.016, 0.16 + i * 0.016);
+        const open = step(p, 0.115 + i * 0.016, 0.225 + i * 0.016);
+        const { turn, ...card } = looseOf(sheet, w, h, wide);
+        // They are dropped in one by one, and lift a little as if air moved under them.
+        const drop = 1 - smootherstep(enter.current * 1.7 - i * 0.13);
+        card.y += drop * h * 0.55 + Math.sin(seconds * 0.7 + i * 1.7) * (wide ? 3.5 : 2);
+        drawSheet(ctx, sheet, card, { x: box.x, y: box.y + i * row, w: box.w, h: row }, { flat, open, turn: turn * (1 + drop * 2.4) + Math.sin(seconds * 0.5 + i * 2.3) * 0.006, font, wide, labels, lit });
       });
       ctx.restore();
     }
-
-    if (p < BUILD.from) return;
-    // The finished plant runs: heat moves down the line, one machine to the next.
-    const beat = (seconds * 0.32) % (FORGE.machines.length + 2);
-    drawAssembly(ctx, FORGE, view, {
-      build: (i) => (p - BUILD.from - i * BUILD.gap) / BUILD.long,
-      hot: (i) => run * 0.9 * smootherstep(1 - Math.abs(beat - i - 0.8) / 0.95),
-    });
   });
 
   const part = (i: number) => (el: HTMLDivElement | null) => {
@@ -124,7 +118,7 @@ export function V2RecordsToModel() {
           ref={canvasRef}
           className="absolute inset-0 h-full w-full font-display"
           role="img"
-          aria-label="Six plant record cards open out onto one clock. The rows lie down and clear into a factory floor, and a forge line of seven machines is put together on it, part by part."
+          aria-label="Six loose plant records are straightened and set out on one clock. The rows lie down and clear into a factory floor, and a forge line of seven machines is put together on it, part by part."
         />
         <div className="relative mx-auto flex h-full max-w-[1400px] flex-col justify-between px-5 pb-8 pt-24 sm:px-6 md:pb-12 md:pt-28 lg:px-10">
           <div ref={part(0)}>
