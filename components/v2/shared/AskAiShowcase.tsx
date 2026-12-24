@@ -129,10 +129,10 @@ const SCENARIOS: AskScenario[] = [
 ];
 
 /** Seconds each question plays, and the picture it stays on when a visitor picks it. */
-const LENGTHS = SCENARIOS.map(() => 7);
+const LENGTHS = SCENARIOS.map(() => 5);
 const STILLS = SCENARIOS.map((_, i) => (i + 0.96) / SCENARIOS.length);
 /** The share of a question's time after which its answer is complete. */
-const SETTLED = 0.4;
+const SETTLED = 0.32;
 const TAGS = SCENARIOS.map((s) => s.tag);
 
 function pct(value: number, min: number, max: number): number {
@@ -166,13 +166,13 @@ export function AskAiShowcase({
   const scenario = SCENARIOS[activeIdx];
 
   // Under reduced motion, show full question & answer immediately.
-  const isTyping = !prefersReducedMotion && localP < 0.13;
-  const isThinking = !prefersReducedMotion && localP >= 0.13 && localP < 0.22;
-  const shown = prefersReducedMotion ? 1 : clamp((localP - 0.13) / 0.24);
+  const isTyping = !prefersReducedMotion && localP < 0.12;
+  const isThinking = !prefersReducedMotion && localP >= 0.12 && localP < 0.17;
+  const shown = prefersReducedMotion ? 1 : clamp((localP - 0.12) / 0.18);
 
   const typedLen = prefersReducedMotion
     ? scenario.question.length
-    : Math.max(1, Math.round(clamp(localP / 0.12) * scenario.question.length));
+    : Math.max(1, Math.round(clamp(localP / 0.11) * scenario.question.length));
   const displayedQuestion = scenario.question.slice(0, typedLen);
 
   const mascotMode: MascotMode = prefersReducedMotion
