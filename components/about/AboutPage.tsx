@@ -70,7 +70,11 @@ export function AboutPageView() {
       <section data-nav-theme="light" className="bg-white py-16 md:py-36">
         <div className="mx-auto grid max-w-[1400px] gap-12 px-5 sm:px-6 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] md:items-end lg:gap-20 lg:px-10">
           <a href={press.href} target="_blank" rel="noopener noreferrer" className="group block">
-            <p className="text-[1rem] text-on-surface-variant">India Today, {press.date}</p>
+            <p className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[1rem] text-on-surface-variant">
+              {/* eslint-disable-next-line @next/next/no-img-element -- vector wordmark, nothing to resize */}
+              <img src="/brand/press/india-today.svg" alt={press.outlet} width={244} height={30} className="h-[26px] w-auto md:h-[34px]" />
+              <span>{press.date}</span>
+            </p>
             <p className="mt-4 max-w-[24ch] text-balance font-display text-[clamp(1.8rem,3.9vw,3.4rem)] font-medium leading-[1.06] tracking-[-0.034em] text-on-surface transition-colors group-hover:text-primary">
               {press.title}
             </p>

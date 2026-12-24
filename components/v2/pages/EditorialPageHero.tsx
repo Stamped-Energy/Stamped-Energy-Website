@@ -60,7 +60,7 @@ export function EditorialPageHero({ title, description, imageSrc, imageAlt = "",
           className="relative h-[52svh] min-h-[320px] overflow-hidden bg-secondary md:h-[78svh]"
         >
           <div ref={imageRef} className="absolute inset-0 will-change-transform" style={{ transform: "scale(1.16)" }}>
-            <Image src={imageSrc} alt={imageAlt} fill priority sizes="100vw" className="object-cover" />
+            <Image src={imageSrc} alt={imageAlt} fill priority sizes="(max-width: 767px) 230vw, 116vw" className="object-cover" />
           </div>
         </div>
       ) : null}

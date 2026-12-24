@@ -33,7 +33,7 @@ export function SolutionsHub() {
                     </p>
                     {"target" in agent.figure ? null : <p className="mt-3 text-[0.92rem] text-on-surface-variant">Seen across plants using Stamped.</p>}
                 </div>
-                <figure className="mt-9 max-w-[30rem] border-l-2 border-primary pl-5">
+                <figure className="mt-9 max-w-[30rem]">
                   <figcaption className="text-[0.9rem] text-on-surface-variant">Example, sent to the {agent.to}</figcaption>
                   <blockquote className="mt-2 font-display text-[1.08rem] font-medium leading-[1.45] tracking-[-0.012em] text-on-surface">
                     {agent.example}
