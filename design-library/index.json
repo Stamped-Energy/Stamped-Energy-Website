@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T08:21:21.296Z",
+  "generatedAt": "2026-12-24T10:35:43.042Z",
   "repository": "Stamped-Energy/Stamped-Energy-Website",
   "baseBranch": "cursor/v2-editorial-website-9a31",
   "sources": {
@@ -11,7 +11,7 @@
     "hairline": "034f4bf (v0.5.1)"
   },
   "summary": {
-    "totalEntries": 1244,
+    "totalEntries": 1250,
     "anatomyMachines": 18,
     "anatomySplitParts": 156,
     "twinMachineArchetypeIcons": 245,
@@ -30,7 +30,7 @@
       "gallery": 2,
       "machine-tool": 9,
       "machine-anatomy": 36,
-      "machine-metadata": 62,
+      "machine-metadata": 63,
       "machine-part": 156,
       "machine-kit": 8,
       "machine-exploded": 1,
@@ -52,13 +52,13 @@
       "website-motion-legacy": 14,
       "website-mascot": 9,
       "website-docs": 18,
-      "website-brand-asset": 207,
+      "website-brand-asset": 212,
       "machine-exploded-live": 3,
       "website-data": 1,
       "tokens-canonical": 2
     },
     "byStatus": {
-      "canonical": 918,
+      "canonical": 924,
       "reference": 320,
       "superseded": 6
     }
@@ -10344,6 +10344,23 @@
       "bytes": 16604
     },
     {
+      "id": "lib:machines/anatomy/web-sprites/small.mjs",
+      "name": "web-sprites / small.mjs",
+      "type": "machine-metadata",
+      "path": "design-library/machines/anatomy/web-sprites/small.mjs",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/stamped-external",
+      "sourceCommit": "eafa12fd438481b01cb7466b58fa36fcee7a7011",
+      "format": "mjs",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy (built with anatomy kit, MIT)",
+      "whereUsedOnSite": [],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 1883
+    },
+    {
       "id": "lib:machines/exploded/v2-11-exploded-machine-components.svg",
       "name": "v2-11-exploded-machine-components.svg",
       "type": "machine-exploded",
@@ -19955,7 +19972,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 8234
+      "bytes": 8251
     },
     {
       "id": "site:components/v2/agents/agentsheroscene.tsx",
@@ -19978,7 +19995,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 4956
+      "bytes": 5167
     },
     {
       "id": "site:components/v2/agents/agent-marks.ts",
@@ -20277,7 +20294,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 7849
+      "bytes": 7863
     },
     {
       "id": "site:components/v2/home/v2verificationband.tsx",
@@ -20346,7 +20363,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 12450
+      "bytes": 12686
     },
     {
       "id": "site:components/v2/home/decisions/brush.ts",
@@ -20691,7 +20708,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 1898
+      "bytes": 2194
     },
     {
       "id": "site:components/v2/plant/usescenepictures.ts",
@@ -20760,7 +20777,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 13400
+      "bytes": 13477
     },
     {
       "id": "site:components/v2/platform/pluginscene.tsx",
@@ -21438,7 +21455,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 3615
+      "bytes": 4153
     },
     {
       "id": "site:docs/design/brand-tokens.md",
@@ -25552,6 +25569,101 @@
       "publicSafe": true,
       "clientNamesFlag": [],
       "bytes": 110568
+    },
+    {
+      "id": "site:public/brand/v2/plant/small/agents-dark.webp",
+      "name": "agents-dark.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/small/agents-dark.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/small/agents-dark.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 17362
+    },
+    {
+      "id": "site:public/brand/v2/plant/small/agents-ink.webp",
+      "name": "agents-ink.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/small/agents-ink.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/small/agents-ink.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 34572
+    },
+    {
+      "id": "site:public/brand/v2/plant/small/home-dark.webp",
+      "name": "home-dark.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/small/home-dark.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/small/home-dark.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 34386
+    },
+    {
+      "id": "site:public/brand/v2/plant/small/home-ink.webp",
+      "name": "home-ink.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/small/home-ink.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/small/home-ink.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 59656
+    },
+    {
+      "id": "site:public/brand/v2/plant/small/platform-ink.webp",
+      "name": "platform-ink.webp",
+      "type": "website-brand-asset",
+      "path": "public/brand/v2/plant/small/platform-ink.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (public/brand/v2/plant/small/platform-ink.webp)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 36310
     },
     {
       "id": "site:public/brand/v2/press-steel-hall.jpg",
