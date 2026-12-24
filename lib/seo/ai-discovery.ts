@@ -1,3 +1,4 @@
+import { industriesFaq } from "@/lib/content/industry-rows";
 import { landingContent } from "@/lib/content/landing";
 import { platformContent } from "@/lib/content/platform";
 import { siteConfig } from "@/lib/content/site";
@@ -43,7 +44,7 @@ export function buildAiSummary() {
 }
 
 export function buildAiFaq() {
-  const items = [...landingContent.faq.items, ...platformContent.faq, ...solutionsContent.areas.flatMap((area) => area.faq)];
+  const items = [...landingContent.faq.items, ...platformContent.faq, ...solutionsContent.hubFaq, ...solutionsContent.areas.flatMap((area) => area.faq), ...industriesFaq];
   return {
     faqs: items.map(({ question, answer }) => ({ question, answer })),
     dateModified: CONTENT_UPDATED,

@@ -1,6 +1,8 @@
 import { V2ClosingBand } from "@/components/v2/home/V2ClosingBand";
 import { IndustriesIndex } from "@/components/industries/IndustriesIndex";
 import { EditorialPageHero } from "@/components/v2/pages/EditorialPageHero";
+import { FaqSection } from "@/components/ui/FaqSection";
+import { industriesFaq } from "@/lib/content/industry-rows";
 import { RevealHeading } from "@/components/v2/shared/RevealHeading";
 
 export function IndustriesHubPage() {
@@ -20,6 +22,7 @@ export function IndustriesHubPage() {
           </RevealHeading>
         </div>
       </section>
+      <FaqSection id="faq" items={industriesFaq} title="Before you decide it fits" className="bg-[#F6F6F7]" />
       <V2ClosingBand />
     </>
   );

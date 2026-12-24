@@ -74,6 +74,24 @@ function pushAboutTheNameSection(lines: string[], siteUrl: string): void {
   pushBlank(lines);
 }
 
+/** The four measured figures, and the questions answered on the Agents page. */
+function pushAgentsFaqSection(lines: string[], siteUrl: string) {
+  lines.push("## Results seen across plants using Stamped");
+  pushBlank(lines);
+  lines.push("- Up to 40% less scrap");
+  lines.push("- Up to 30% less downtime");
+  lines.push("- Up to 15% better process efficiency");
+  lines.push("- Up to 20% lower energy costs");
+  pushBlank(lines);
+  lines.push(`## Agents FAQ (${siteUrl}/solutions)`);
+  pushBlank(lines);
+  for (const item of solutionsContent.hubFaq) {
+    lines.push(`- Q: ${item.question}`);
+    lines.push(`  A: ${item.answer}`);
+  }
+  pushBlank(lines);
+}
+
 /** Static site guide for AI crawlers (llms.txt body). Copy canon: Stamped copy v3 (3 Oct 2026). */
 export function buildLlmsTxtBody(): string {
   const SITE_URL = llmsSiteUrl();
@@ -185,6 +203,7 @@ export function buildLlmsTxtBody(): string {
   }
   pushBlank(lines);
 
+  pushAgentsFaqSection(lines, SITE_URL);
   lines.push("## Solution area FAQs");
   pushBlank(lines);
   for (const area of solutionsContent.areas) {
@@ -210,7 +229,7 @@ export function buildLlmsTxtBody(): string {
     "- How are results measured? → Against the plant's own baseline, in the units the team already tracks. What the pilot should achieve is agreed in writing during the site survey, together with the price of the pilot.",
   );
   lines.push(
-    "- How does an engagement start? → A site survey of a few days on the floor, then a written read-out, then, if it makes sense, a paid pilot on one line for 8 to 12 weeks.",
+    "- How does an engagement start? → A site survey of a few days on the floor, then a written read-out, then, if it makes sense, a paid pilot on one line for 8 to 12 weeks. Deployment takes under a week.",
   );
   lines.push(`- How is it priced? → ${PRICING_ANSWER}`);
   pushBlank(lines);
@@ -262,16 +281,6 @@ export function buildLlmsTxtBody(): string {
   pushBlank(lines);
 
   pushPressAndThirdPartyMentionsSection(lines);
-
-  lines.push("## Off-site GEO status");
-  pushBlank(lines);
-  lines.push("- Google Search Console: registered by team");
-  lines.push(
-    `- LinkedIn Company Page sameAs: ${COMPANY_LINKEDIN_URL || "pending (set COMPANY_LINKEDIN_URL in lib/seo/constants.ts)"}`,
-  );
-  lines.push(`- Product showcase sameAs: ${SHOWCASE_URL}`);
-  lines.push("- Google Business Profile, Wikidata, Crunchbase, Bing Webmaster Tools: not done");
-  pushBlank(lines);
 
   lines.push("## Crawling");
   pushBlank(lines);
@@ -363,6 +372,7 @@ export async function buildLlmsFullTxtBody(): Promise<string> {
     pushBlank(lines);
   }
 
+  pushAgentsFaqSection(lines, SITE_URL);
   lines.push("## Solution area FAQs");
   pushBlank(lines);
   for (const area of solutionsContent.areas) {

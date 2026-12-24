@@ -92,7 +92,7 @@ export const PAGE_SEO = {
     keywords: ["book a site survey", "manufacturing efficiency survey India", "AI for plant operations"],
   },
   industries: {
-    absoluteTitle: "Industries | Stamped",
+    absoluteTitle: "AI for auto component, steel and cement plants | Stamped",
     description:
       "AI for plant operations in auto components, steel, cement, pharma and chemicals. The process changes from plant to plant, the way we model it does not.",
     path: "/industries",

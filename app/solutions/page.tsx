@@ -6,8 +6,9 @@ import { solutionsContent } from "@/lib/content/solutions";
 import { breadcrumbHome, generateBreadcrumbSchema } from "@/lib/seo/breadcrumbs";
 import { buildPageMetadataFromConfig } from "@/lib/seo/metadata";
 import { PAGE_SEO } from "@/lib/seo/pages";
-import { SITE_URL } from "@/lib/seo/constants";
-import { buildWebPageSchema } from "@/lib/seo/schemas";
+import { agentRows } from "@/lib/content/agent-rows";
+import { ORGANIZATION_ID, SITE_URL } from "@/lib/seo/constants";
+import { buildFaqSchema, buildWebPageSchema } from "@/lib/seo/schemas";
 import type { WebPage } from "schema-dts";
 
 export const metadata: Metadata = buildPageMetadataFromConfig(PAGE_SEO.solutions);
@@ -19,17 +20,29 @@ const breadcrumbSchema = generateBreadcrumbSchema([
 
 const collectionSchema = buildWebPageSchema(PAGE_SEO.solutions, {
   "@type": "CollectionPage",
-  hasPart: solutionsContent.areas.map((area) => ({
-    "@type": "WebPage",
-    name: area.title,
-    url: `${SITE_URL}${area.href}`,
-  })),
+  mainEntity: {
+    "@type": "ItemList",
+    itemListElement: agentRows.map((agent, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      item: {
+        "@type": "Service",
+        "@id": `${SITE_URL}/solutions#${agent.id}`,
+        name: `${agent.name} agent`,
+        serviceType: "AI agent for manufacturing plants",
+        description: `${agent.promise} ${agent.how}`,
+        url: `${SITE_URL}/solutions#${agent.id}`,
+        provider: { "@id": ORGANIZATION_ID },
+        areaServed: { "@type": "Country", name: "India" },
+      },
+    })),
+  },
 } as Partial<WebPage>);
 
 export default function SolutionsPage() {
   return (
     <>
-      <JsonLd data={[breadcrumbSchema, collectionSchema]} />
+      <JsonLd data={[breadcrumbSchema, collectionSchema, buildFaqSchema([...solutionsContent.hubFaq])]} />
       <SolutionsHub />
     </>
   );

@@ -78,7 +78,7 @@ Stamped recommends and your team decides.
 - [Process](https://stamped.work/solutions#process): Better settings, control rules and restart routines for each line, tried on a model first and applied inside limits set beforehand.
 - [Quality](https://stamped.work/solutions#quality): Link process data to every lot, get a warning while a batch can still be saved, and have each lot's record ready when the auditor or the customer asks.
 - [Planning](https://stamped.work/solutions#planning): When the plan breaks, get a re-plan that accounts for the whole plant, along with what each option would do to output and delivery.
-- [Maintenance](https://stamped.work/solutions#maintenance): We are building this next: maintenance that says what to fix and when, ranked by what each stop costs and planned around your production.
+- [Maintenance](https://stamped.work/solutions#maintenance): Learns what healthy looks like for each machine from the signals it already gives, then names the likely part and the cheapest hour to fix it.
 - Energy: Energy follows every operating decision. Counted inside every action in all four areas.
 Hub: [What we improve](https://stamped.work/solutions)
 
@@ -87,7 +87,7 @@ Hub: [What we improve](https://stamped.work/solutions)
 - [Stamped | Industrial AI from monitoring to improving](https://stamped.work/): Stamped models your processes and equipment from the data you already log, finds where output, quality and energy are lost, and recommends the fix.
 - [How it works on ERP, SCADA and quality data | Stamped](https://stamped.work/platform): Stamped connects to the ERP, SCADA/MES and quality records your plant already runs. No hardware retrofit. Stamped recommends and your team decides.
 - [AI agents for manufacturing plants | Stamped](https://stamped.work/solutions): Four AI agents for process, quality, planning and maintenance. Each tries its fix on a model of your plant first, inside limits your team sets.
-- [Industries | Stamped](https://stamped.work/industries): AI for plant operations in auto components, steel, cement, pharma and chemicals. The process changes from plant to plant, the way we model it does not.
+- [AI for auto component, steel and cement plants | Stamped](https://stamped.work/industries): AI for plant operations in auto components, steel, cement, pharma and chemicals. The process changes from plant to plant, the way we model it does not.
 - [Notes from the plant floor | Stamped](https://stamped.work/case-studies): Notes from the plant floor on rejections, restarts, heat treatment, maximum demand charges, machining and maintenance, for plant heads and line engineers.
 - [About Stamped | Built by IIT Roorkee engineers](https://stamped.work/about): Stamped is built by IIT Roorkee engineers Vinayak Raizada and Utso Sarkar. We turn plant data into actions across process, quality and planning.
 - [Book a site survey | Stamped](https://stamped.work/contact): A few days on your floor with your plant head, quality and maintenance teams, then a written read-out of where efficiency is lost and what to change first.
@@ -101,31 +101,57 @@ Hub: [What we improve](https://stamped.work/solutions)
 
 ## Homepage FAQ
 
-- Q: What does Stamped actually do?
-  A: It builds a working model of your plant from the records you already keep. Agents use that model to find where you are losing good parts, time or energy, try the fix on the model, and bring your team the ones that hold up.
-- Q: Do we have to install anything?
+- Q: What is Stamped?
+  A: Stamped is industrial AI for factories. It builds a working model of your plant from the records you already keep. Four AI agents use that model to find where you are losing good parts, time or energy, test the fix on the model, and bring your team the changes that hold up.
+- Q: What results can a plant expect from Stamped?
+  A: Plants using Stamped have seen up to 40% less scrap, up to 30% less downtime, up to 15% better process efficiency and up to 20% lower energy costs. Every plant starts from a different place, so your results are measured against your own baseline.
+- Q: How long does it take to deploy Stamped?
+  A: Deployment takes under a week, because Stamped reads the records your plant already keeps. A site survey of a few days comes first, and a paid pilot on one line then runs for 8 to 12 weeks.
+- Q: Do we need new sensors or hardware?
   A: Not to start. Stamped is software that reads from the machines, meters, SCADA, MES and ERP you already run. It sits beside them and does not replace them.
 - Q: Half our records are on paper or in Excel. Is that enough?
-  A: Often, yes. The site survey tells you plainly whether what you record today is enough to start on one line, and what is worth recording if it is not.
-- Q: Who decides what changes on the line?
-  A: Your team. Your plant head sets the limits, and an engineer approves each change with the records behind it in front of them. Every change is logged.
-- Q: Where does our data go?
-  A: We sign an NDA before the survey, and we work only with the data your team agrees to share.
-- Q: What does it cost, and how do we start?
-  A: You start with a site survey: a few days on your floor and a written read-out. If it makes sense, a paid pilot runs on one line for 8 to 12 weeks. We agree only the pilot price up front. The annual price is set after you have seen the results.
+  A: Often, yes. Stamped can start from paper registers, Excel sheets and machine exports. The site survey tells you plainly whether what you record today is enough for one line, and what is worth recording if it is not.
+- Q: Does the AI change anything on the line by itself?
+  A: Not without your approval. Your plant head sets the limits, and an engineer approves each change with the records behind it in front of them. Every change is logged.
+- Q: Is our plant data safe with Stamped?
+  A: We sign an NDA before the site survey, and we work only with the data your team agrees to share.
+- Q: What does Stamped cost, and how do we start?
+  A: You start with a site survey: a few days on your floor and a written read-out. If it makes sense, a paid pilot follows on one line, with deployment in under a week. Only the pilot price is agreed up front. The annual price is set after you have seen the results.
 
 ## How it works FAQ
 
-- Q: What does the model need to start?
-  A: Whatever you record now: controller and SCADA exports, meters, load cards, lab sheets, ERP, Excel and paper registers. Stamped lines up the clocks, units and names, and flags gaps instead of guessing.
-- Q: How does it decide what to bring us first?
+- Q: What data does Stamped need to start?
+  A: Whatever your plant records now: controller and SCADA exports, meters, load cards, lab sheets, ERP, Excel and paper registers. Stamped lines up the clocks, units and names, and flags gaps instead of guessing.
+- Q: How does Stamped decide which problem to fix first?
   A: Each possible fix is tried on the model and checked against the day's plan. What is left is ranked by what the loss is costing you.
-- Q: How does a recommendation reach the floor?
-  A: It goes to the person who owns that work, on WhatsApp or on screen, with what to do, by when and why. Their decision and the result stay on record.
-- Q: How do we know a change worked?
+- Q: How do recommendations reach the shop floor?
+  A: Each recommendation goes to the person who owns that work, on WhatsApp or on screen, with what to do, by when and why. Their decision and the result stay on record.
+- Q: How do you prove that a change worked?
   A: The result is compared with matched batches from the same line, in the units your team already tracks. What it shows goes back into the model.
-- Q: Does it replace our MES, ERP or planning tool?
-  A: No. Stamped sits above them and reads what they record. Your tools stay where they are.
+- Q: Does Stamped replace our MES, ERP or SCADA?
+  A: No. MES, ERP and SCADA record and run the plant. Stamped reads what they record, tests changes on a model and recommends the ones that hold up. Your tools stay where they are.
+
+## Results seen across plants using Stamped
+
+- Up to 40% less scrap
+- Up to 30% less downtime
+- Up to 15% better process efficiency
+- Up to 20% lower energy costs
+
+## Agents FAQ (https://stamped.work/solutions)
+
+- Q: What are AI agents for manufacturing?
+  A: AI agents for manufacturing are software that watches a plant for one kind of loss, finds the likely cause and proposes a change. Stamped has four: process, quality, planning and maintenance. All four work on the same model of your plant, so a fix in one place is checked against the rest.
+- Q: How can AI reduce scrap in a factory?
+  A: The Quality agent links process readings, material and lab results to every lot. When a lot starts to look like the ones that failed before, it warns the quality engineer while the lot can still be saved, with the likely causes ranked.
+- Q: What happens when a machine breaks down mid-shift?
+  A: The Planning agent tries the workable orders of work on the model and shows what each does to output, energy and delivery dates. Your planner picks one. Promise dates and customer priority stay with the planner.
+- Q: Can Stamped warn us before a machine fails?
+  A: Yes, when the wear shows in the signals the machine already gives. The Maintenance agent learns what healthy looks like for each machine, flags one that is moving away from it, and names the likely part and the cheapest hour to fix it.
+- Q: Do the agents change machine settings on their own?
+  A: Not without your approval. Your plant head sets the limits, an engineer approves each change, and every change is logged. Holding and releasing lots stays with your quality team.
+- Q: Is there a separate agent for energy?
+  A: No. Energy is counted inside all four. Every option shows its energy per good part beside output and quality, so a saving never comes at the cost of good parts.
 
 ## Solution area FAQs
 
@@ -135,7 +161,7 @@ Hub: [What we improve](https://stamped.work/solutions)
 - Q: Where do most process losses come from?
   A: Most process losses come from a setting that has slowly drifted, a restart that night shift handles differently from day shift, or a line running faster than the next station can absorb, far more often than from a broken machine.
 - Q: How are setting changes approved on the line?
-  A: Yes, once your engineer has approved that kind of change, and only inside limits set beforehand. Your plant head sets the limits, every change is logged, and loads that must stay on stay with you.
+  A: Your engineer approves each kind of change before it is used, and it only runs inside limits set beforehand. Your plant head sets the limits, every change is logged, and loads that must stay on stay with you.
 - Q: How is energy counted in process changes?
   A: Restarts, reheats and settings that have drifted all use energy that never ends up in a good part, so every process change shows what it does to energy per good part as well as to output and quality.
 
@@ -160,8 +186,8 @@ Hub: [What we improve](https://stamped.work/solutions)
   A: Grouping similar work, filling loads and timing heat-up to the moment the next job is ready keep machines from running hot and empty, and tariff windows are weighed as one input to the plan.
 
 ### Maintenance (https://stamped.work/solutions#maintenance)
-- Q: Is maintenance available yet?
-  A: Not yet. We are building it next. It will rank stops by what they cost, flag machines starting to drift and suggest the best window for the fix, planned around production.
+- Q: How does Stamped help plan maintenance?
+  A: It flags machines that are starting to drift from their healthy behaviour, names the likely part and suggests the cheapest hour for the fix, planned around production.
 
 ## Common questions Stamped answers
 
@@ -170,7 +196,7 @@ Hub: [What we improve](https://stamped.work/solutions)
 - Who is it for? → Mid-market manufacturers in India, from a few hundred crore rupees of revenue upward; automotive components first.
 - Does it need new hardware? → No. Stamped connects to the systems the plant already runs, so there is nothing new to install before work starts.
 - How are results measured? → Against the plant's own baseline, in the units the team already tracks. What the pilot should achieve is agreed in writing during the site survey, together with the price of the pilot.
-- How does an engagement start? → A site survey of a few days on the floor, then a written read-out, then, if it makes sense, a paid pilot on one line for 8 to 12 weeks.
+- How does an engagement start? → A site survey of a few days on the floor, then a written read-out, then, if it makes sense, a paid pilot on one line for 8 to 12 weeks. Deployment takes under a week.
 - How is it priced? → We don't publish prices, because they depend on the plant. During the site survey we agree only the price of the pilot, once we know which line and which problem it will cover. The pilot is a paid engagement of 8 to 12 weeks, priced on its own and not tied to an annual contract value, and the annual contract price is decided afterwards, based on the results of the pilot.
 
 ## Industry FAQs (summary)
@@ -180,52 +206,52 @@ Hub: [What we improve](https://stamped.work/solutions)
   A: We are starting with forging, heat-treatment and machining plants that supply OEMs, where a single rejection can cost far more than the part itself.
 - Q: Does Stamped work for die casting and rubber moulding?
   A: The same four areas apply there, and the site survey tells us which signals matter on your cells, whether that is die temperature and shot profile in die casting or compound batch and cure settings in rubber moulding.
-- Q: Do we have to install anything?
+- Q: Do we need new sensors or hardware?
   A: Not to start. Stamped is software that reads from the machines, meters, SCADA, MES and ERP you already run. It sits beside them and does not replace them.
-- Q: Who decides what changes on the line?
-  A: Your team. Your plant head sets the limits, and an engineer approves each change with the records behind it in front of them. Every change is logged.
-- Q: What does it cost, and how do we start?
-  A: You start with a site survey: a few days on your floor and a written read-out. If it makes sense, a paid pilot runs on one line for 8 to 12 weeks. We agree only the pilot price up front. The annual price is set after you have seen the results.
+- Q: Does the AI change anything on the line by itself?
+  A: Not without your approval. Your plant head sets the limits, and an engineer approves each change with the records behind it in front of them. Every change is logged.
+- Q: What does Stamped cost, and how do we start?
+  A: You start with a site survey: a few days on your floor and a written read-out. If it makes sense, a paid pilot follows on one line, with deployment in under a week. Only the pilot price is agreed up front. The annual price is set after you have seen the results.
 
 ### More good tonnes from every heat.
 - Q: Has Stamped worked with steel plants?
   A: Our first deployments are with auto-component makers, including forging and heat treatment, which share a lot with a melt shop and a rolling mill. In steel we start the same way, with a site survey on your floor and a written read-out of where we would begin.
 - Q: Does it work for induction furnace plants as well as arc furnaces?
   A: The approach is the same for both, because it learns from your own heats. The site survey tells us which furnace, lab and mill records you already have and where the first finding is most likely to come from.
-- Q: Do we have to install anything?
+- Q: Do we need new sensors or hardware?
   A: Not to start. Stamped is software that reads from the machines, meters, SCADA, MES and ERP you already run. It sits beside them and does not replace them.
-- Q: What does it cost, and how do we start?
-  A: You start with a site survey: a few days on your floor and a written read-out. If it makes sense, a paid pilot runs on one line for 8 to 12 weeks. We agree only the pilot price up front. The annual price is set after you have seen the results.
+- Q: What does Stamped cost, and how do we start?
+  A: You start with a site survey: a few days on your floor and a written read-out. If it makes sense, a paid pilot follows on one line, with deployment in under a week. Only the pilot price is agreed up front. The annual price is set after you have seen the results.
 
 ### More good clinker from the kiln you already run.
 - Q: Has Stamped worked with cement plants?
   A: Our first deployments are with auto-component makers. In cement we start the same way, with a site survey on your floor and a written read-out of where we would begin, and we publish results only with a plant's written permission.
 - Q: Does Stamped replace our kiln control or expert system?
   A: No. Stamped works alongside the control systems you already run and sends its recommendations to your team. Stamped recommends and your team decides.
-- Q: Do we have to install anything?
+- Q: Do we need new sensors or hardware?
   A: Not to start. Stamped is software that reads from the machines, meters, SCADA, MES and ERP you already run. It sits beside them and does not replace them.
-- Q: What does it cost, and how do we start?
-  A: You start with a site survey: a few days on your floor and a written read-out. If it makes sense, a paid pilot runs on one line for 8 to 12 weeks. We agree only the pilot price up front. The annual price is set after you have seen the results.
+- Q: What does Stamped cost, and how do we start?
+  A: You start with a site survey: a few days on your floor and a written read-out. If it makes sense, a paid pilot follows on one line, with deployment in under a week. Only the pilot price is agreed up front. The annual price is set after you have seen the results.
 
 ### More batches right the first time.
 - Q: Has Stamped worked with pharma plants?
   A: Our first deployments are with auto-component makers. In pharma we start the same way, with a site survey on your floor and a written read-out of where we would begin, and we work within your quality system and change control.
 - Q: Does Stamped make release or GMP decisions?
   A: No. Release and disposition stay with your QA team, and Stamped gathers the records and flags what looks unusual so they can decide faster. Stamped recommends and your team decides.
-- Q: Do we have to install anything?
+- Q: Do we need new sensors or hardware?
   A: Not to start. Stamped is software that reads from the machines, meters, SCADA, MES and ERP you already run. It sits beside them and does not replace them.
-- Q: What does it cost, and how do we start?
-  A: You start with a site survey: a few days on your floor and a written read-out. If it makes sense, a paid pilot runs on one line for 8 to 12 weeks. We agree only the pilot price up front. The annual price is set after you have seen the results.
+- Q: What does Stamped cost, and how do we start?
+  A: You start with a site survey: a few days on your floor and a written read-out. If it makes sense, a paid pilot follows on one line, with deployment in under a week. Only the pilot price is agreed up front. The annual price is set after you have seen the results.
 
 ### More on-spec batches from the reactors you already have.
 - Q: Has Stamped worked with chemical plants?
   A: Our first deployments are with auto-component makers. In chemicals we start the same way, with a site survey on your floor and a written read-out of where we would begin, and we publish results only with a plant's written permission.
 - Q: Does Stamped change our recipes or control system?
   A: No. Stamped works alongside the control system you already run and sends its recommendations to your team. Stamped recommends and your team decides.
-- Q: Do we have to install anything?
+- Q: Do we need new sensors or hardware?
   A: Not to start. Stamped is software that reads from the machines, meters, SCADA, MES and ERP you already run. It sits beside them and does not replace them.
-- Q: What does it cost, and how do we start?
-  A: You start with a site survey: a few days on your floor and a written read-out. If it makes sense, a paid pilot runs on one line for 8 to 12 weeks. We agree only the pilot price up front. The annual price is set after you have seen the results.
+- Q: What does Stamped cost, and how do we start?
+  A: You start with a site survey: a few days on your floor and a written read-out. If it makes sense, a paid pilot follows on one line, with deployment in under a week. Only the pilot price is agreed up front. The annual price is set after you have seen the results.
 
 ## Notes from the plant floor
 
@@ -258,13 +284,6 @@ Mid-market manufacturers in India, from a few hundred crore rupees of revenue up
 ## Press and third-party mentions
 
 - [IIT Roorkee's Stamped wants to help factories reduce scrap and electricity bills using AI](https://www.indiatoday.in/education-today/news/story/iit-roorkees-stamped-wants-to-help-factories-reduce-scrap-and-electricity-bills-using-ai-3052243-2026-12-02) (India Today, 2026-12-02)
-
-## Off-site GEO status
-
-- Google Search Console: registered by team
-- LinkedIn Company Page sameAs: https://www.linkedin.com/company/stamped-ai
-- Product showcase sameAs: https://showcase.stamped.work
-- Google Business Profile, Wikidata, Crunchbase, Bing Webmaster Tools: not done
 
 ## Crawling
 

@@ -241,33 +241,33 @@ export const platformContent = {
   faq: [
     {
       id: "data",
-      question: "What does the model need to start?",
+      question: "What data does Stamped need to start?",
       answer:
-        "Whatever you record now: controller and SCADA exports, meters, load cards, lab sheets, ERP, Excel and paper registers. Stamped lines up the clocks, units and names, and flags gaps instead of guessing.",
+        "Whatever your plant records now: controller and SCADA exports, meters, load cards, lab sheets, ERP, Excel and paper registers. Stamped lines up the clocks, units and names, and flags gaps instead of guessing.",
     },
     {
       id: "ranked",
-      question: "How does it decide what to bring us first?",
+      question: "How does Stamped decide which problem to fix first?",
       answer:
         "Each possible fix is tried on the model and checked against the day's plan. What is left is ranked by what the loss is costing you.",
     },
     {
       id: "reach",
-      question: "How does a recommendation reach the floor?",
+      question: "How do recommendations reach the shop floor?",
       answer:
-        "It goes to the person who owns that work, on WhatsApp or on screen, with what to do, by when and why. Their decision and the result stay on record.",
+        "Each recommendation goes to the person who owns that work, on WhatsApp or on screen, with what to do, by when and why. Their decision and the result stay on record.",
     },
     {
       id: "checked",
-      question: "How do we know a change worked?",
+      question: "How do you prove that a change worked?",
       answer:
         "The result is compared with matched batches from the same line, in the units your team already tracks. What it shows goes back into the model.",
     },
     {
       id: "replace",
-      question: "Does it replace our MES, ERP or planning tool?",
+      question: "Does Stamped replace our MES, ERP or SCADA?",
       answer:
-        "No. Stamped sits above them and reads what they record. Your tools stay where they are.",
+        "No. MES, ERP and SCADA record and run the plant. Stamped reads what they record, tests changes on a model and recommends the ones that hold up. Your tools stay where they are.",
     },
   ] satisfies IndustryFaqItem[],
 } as const;

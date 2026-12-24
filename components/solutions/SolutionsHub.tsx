@@ -3,7 +3,9 @@ import { AgentMachine } from "@/components/v2/agents/AgentMachine";
 import { AgentsHeroScene } from "@/components/v2/agents/AgentsHeroScene";
 import { EditorialPageHero } from "@/components/v2/pages/EditorialPageHero";
 import { RevealHeading } from "@/components/v2/shared/RevealHeading";
+import { FaqSection } from "@/components/ui/FaqSection";
 import { agentRows } from "@/lib/content/agent-rows";
+import { solutionsContent } from "@/lib/content/solutions";
 import { cn } from "@/lib/utils";
 
 export function SolutionsHub() {
@@ -19,8 +21,8 @@ export function SolutionsHub() {
       <div data-nav-theme="light" className="bg-white">
         {agentRows.map((agent, i) => (
           <section key={agent.id} id={agent.id} className="scroll-mt-16 border-t border-outline-variant">
-            {/* On a wide screen the row is taller than the screen and both halves hold still, so the machine has time to come together. */}
-            <div className="mx-auto grid max-w-[1400px] gap-12 px-5 py-20 sm:px-6 md:py-28 lg:min-h-[190svh] lg:grid-cols-2 lg:gap-24 lg:px-10">
+            {/* On a wide screen the row is a little taller than the screen and both halves hold still for a moment, so the machine has time to come together. */}
+            <div className="mx-auto grid max-w-[1400px] gap-12 px-5 py-20 sm:px-6 md:py-28 lg:min-h-[135svh] motion-reduce:min-h-0! lg:grid-cols-2 lg:gap-24 lg:px-10">
               <div className={cn("lg:sticky lg:top-[max(5.5rem,calc(50svh-21rem))] lg:self-start", i % 2 === 1 && "lg:order-2")}>
                 <RevealHeading className="font-display text-[clamp(3rem,7.4vw,7rem)] font-medium leading-[0.96] tracking-[-0.05em] text-on-surface">
                   {agent.name}
@@ -64,6 +66,7 @@ export function SolutionsHub() {
           </div>
         </div>
       </section>
+      <FaqSection id="faq" items={solutionsContent.hubFaq} title="What plants ask about the agents" />
       <V2ClosingBand />
     </>
   );

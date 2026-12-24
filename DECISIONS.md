@@ -1029,7 +1029,7 @@ The owner's likes and dislikes are listed in `docs/design/QUALITY_BAR.md` under 
 - **Scroll-led, because nobody should skip them:** on Home the records, the world model, the four agents and the results. On Platform the walk past the machines, on About the three chapters. All are shorter than before. Clicking a step, agent or figure scrolls to it (`lib/motion/useChapters.ts`).
 - **Timed, because they are optional:** the big calls, the approval and ask your plant, and on Platform the six-minute stop and the plug-in scene. Each is one screen tall and plays on its own clock (`lib/motion/usePlayer.ts`) while it is in view, at about five seconds a part. The approval and plug-in scenes play once and stay finished. Once begun, such a scene runs to its end even if the visitor scrolls on.
 - **No pause buttons**, by the owner's choice. A click on a part starts that part from its beginning, and the scene carries on from there (changed 25 Dec 2026; it used to hold). The big calls no longer carry the line "Example cases"; the picture's description still says so.
-- **Every page except Home is fully scroll-led again** (changed later the same day by the owner, since those pages carry little motion). This covers the timed Platform scenes and shorter tracks above. The Agents machines assemble with the scroll and stay assembled. Each holds still on screen while it does, and takes at least 3 seconds however fast the scroll is (25 Dec 2026).
+- **Every page except Home is fully scroll-led again** (changed later the same day by the owner, since those pages carry little motion). This covers the timed Platform scenes and shorter tracks above. The Agents machines assemble with the scroll and stay assembled. Each holds still on screen while it does, and the scroll only starts it: it then plays to its end in about five seconds, so a visitor who jumps to an agent or stops scrolling never finds a machine half built (25 Dec 2026).
 - **Order:** the results come right after the approval scene, with a link to book a survey.
 - **Footer:** one brand block, three short link lists without repeats, one legal line, then the print.
 
@@ -1047,3 +1047,15 @@ The owner's likes and dislikes are listed in `docs/design/QUALITY_BAR.md` under 
 - **Agents scene:** an agent's story stays at its start until its turn, so its ending never shows early.
 
 **Consequences:** This replaces the camera and assembly parts of ADR-056 and ADR-060 on Home only.
+
+## ADR-065: Reduced motion as its own version, and questions people search for (25 Dec 2026)
+
+**Context:** With reduced motion on, pages kept the scroll length meant for animation, so the same still sat on screen for several turns, some steps had no words, and Industries still opened its photographs by scroll. Separately, the Agents and Industries pages answered no questions, and the files for AI assistants still said Maintenance was not available.
+
+**Decision:**
+- **Reduced motion:** each scene is a few finished pictures, about half a screen of scroll each, joined by a short fade (`lib/motion/soft-cut.ts`). Nothing slides, wipes or grows. Timed scenes do not move on by themselves, so they get a "Next" button that only these visitors see.
+- **Questions:** Home, Platform, Agents and Industries each show their own, worded the way people ask them, with the answer in the first sentence. The same text feeds the page, its FAQPage data and the assistant files.
+- **Structured data:** each agent is a Service offered by the Stamped organisation, and the India Today article is linked from the organisation.
+- **`public/llms.txt`** is written by `npm run seo:llms`. Run it after any change to the copy.
+
+**Consequences:** Google stopped showing FAQ results in May 2026, so the questions earn their place as readable answers, with the markup as a help to other readers. No figure, customer or capability may appear in an answer that is not already agreed.

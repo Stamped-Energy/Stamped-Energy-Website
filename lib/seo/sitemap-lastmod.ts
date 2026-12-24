@@ -2,13 +2,13 @@ import { execSync } from "node:child_process";
 
 /** ISO date fallback when git file history is unavailable at build (e.g. shallow Vercel clone). */
 export const STATIC_PAGE_LAST_MODIFIED_FALLBACK: Record<string, string> = {
-  "/": "2026-12-23",
-  "/platform": "2026-12-23",
-  "/solutions": "2026-12-23",
-  "/about": "2026-12-23",
+  "/": "2026-12-25",
+  "/platform": "2026-12-25",
+  "/solutions": "2026-12-25",
+  "/about": "2026-12-25",
   "/case-studies": "2026-12-23",
   "/contact": "2026-12-23",
-  "/industries": "2026-12-23",
+  "/industries": "2026-12-25",
 };
 
 const PAGE_SEO_SOURCE = "lib/seo/pages.ts";

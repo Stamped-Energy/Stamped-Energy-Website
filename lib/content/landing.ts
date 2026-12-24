@@ -319,13 +319,25 @@ export const landingContent = {
     items: [
       {
         id: "what-is-stamped",
-        question: "What does Stamped actually do?",
+        question: "What is Stamped?",
         answer:
-          "It builds a working model of your plant from the records you already keep. Agents use that model to find where you are losing good parts, time or energy, try the fix on the model, and bring your team the ones that hold up.",
+          "Stamped is industrial AI for factories. It builds a working model of your plant from the records you already keep. Four AI agents use that model to find where you are losing good parts, time or energy, test the fix on the model, and bring your team the changes that hold up.",
+      },
+      {
+        id: "results",
+        question: "What results can a plant expect from Stamped?",
+        answer:
+          "Plants using Stamped have seen up to 40% less scrap, up to 30% less downtime, up to 15% better process efficiency and up to 20% lower energy costs. Every plant starts from a different place, so your results are measured against your own baseline.",
+      },
+      {
+        id: "deployment-time",
+        question: "How long does it take to deploy Stamped?",
+        answer:
+          "Deployment takes under a week, because Stamped reads the records your plant already keeps. A site survey of a few days comes first, and a paid pilot on one line then runs for 8 to 12 weeks.",
       },
       {
         id: "hardware",
-        question: "Do we have to install anything?",
+        question: "Do we need new sensors or hardware?",
         answer:
           "Not to start. Stamped is software that reads from the machines, meters, SCADA, MES and ERP you already run. It sits beside them and does not replace them.",
       },
@@ -333,25 +345,25 @@ export const landingContent = {
         id: "paper-records",
         question: "Half our records are on paper or in Excel. Is that enough?",
         answer:
-          "Often, yes. The site survey tells you plainly whether what you record today is enough to start on one line, and what is worth recording if it is not.",
+          "Often, yes. Stamped can start from paper registers, Excel sheets and machine exports. The site survey tells you plainly whether what you record today is enough for one line, and what is worth recording if it is not.",
       },
       {
         id: "who-decides",
-        question: "Who decides what changes on the line?",
+        question: "Does the AI change anything on the line by itself?",
         answer:
-          "Your team. Your plant head sets the limits, and an engineer approves each change with the records behind it in front of them. Every change is logged.",
+          "Not without your approval. Your plant head sets the limits, and an engineer approves each change with the records behind it in front of them. Every change is logged.",
       },
       {
         id: "data",
-        question: "Where does our data go?",
+        question: "Is our plant data safe with Stamped?",
         answer:
-          "We sign an NDA before the survey, and we work only with the data your team agrees to share.",
+          "We sign an NDA before the site survey, and we work only with the data your team agrees to share.",
       },
       {
         id: "cost",
-        question: "What does it cost, and how do we start?",
+        question: "What does Stamped cost, and how do we start?",
         answer:
-          "You start with a site survey: a few days on your floor and a written read-out. If it makes sense, a paid pilot follows on one line. Deployment takes under a week, and the pilot runs for 8 to 12 weeks. We agree only the pilot price up front. The annual price is set after you have seen the results.",
+          "You start with a site survey: a few days on your floor and a written read-out. If it makes sense, a paid pilot follows on one line, with deployment in under a week. Only the pilot price is agreed up front. The annual price is set after you have seen the results.",
       },
     ] satisfies HomeFaqItem[],
   },

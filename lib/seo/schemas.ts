@@ -133,6 +133,13 @@ export const organizationSchema: WithContext<Organization> = {
     ...(COMPANY_LINKEDIN_URL ? [COMPANY_LINKEDIN_URL] : []),
     SHOWCASE_URL,
   ],
+  subjectOf: {
+    "@type": "NewsArticle",
+    headline: "IIT Roorkee's Stamped wants to help factories reduce scrap and electricity bills using AI",
+    url: "https://www.indiatoday.in/education-today/news/story/iit-roorkees-stamped-wants-to-help-factories-reduce-scrap-and-electricity-bills-using-ai-3052243-2026-12-02",
+    datePublished: "2026-12-02",
+    publisher: { "@type": "Organization", name: "India Today" },
+  },
   hasOfferCatalog: buildStampedSuiteOfferCatalog(),
 };
 

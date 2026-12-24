@@ -1,3 +1,5 @@
+import type { IndustryFaqItem } from "@/lib/content/types";
+
 /** /industries copy, one row per industry. */
 export const industryRows = [
   {
@@ -36,3 +38,37 @@ export const industryRows = [
     imageAlt: "Distillation columns and pipework at a chemical works",
   },
 ] as const;
+
+/** The questions shown on /industries and in its FAQPage JSON-LD. Taken from the approved industry pages. */
+export const industriesFaq: readonly IndustryFaqItem[] = [
+  {
+    id: "which",
+    question: "Which industries does Stamped work with?",
+    answer:
+      "Stamped starts with auto component makers: forging, heat treatment, casting and machining plants that supply vehicle makers. The same approach applies in steel, cement, pharma and chemical plants that record their process.",
+  },
+  {
+    id: "experience",
+    question: "Has Stamped worked with steel, cement, pharma or chemical plants?",
+    answer:
+      "Our first deployments are with auto component makers. In the other industries we start the same way, with a site survey on your floor and a written read-out of where we would begin.",
+  },
+  {
+    id: "casting",
+    question: "Does Stamped work for die casting and rubber moulding?",
+    answer:
+      "Yes. The site survey tells us which signals matter on your cells, such as die temperature and shot profile in die casting, or compound batch and cure settings in rubber moulding.",
+  },
+  {
+    id: "control",
+    question: "Does Stamped replace our kiln, furnace or batch control system?",
+    answer:
+      "No. Stamped works alongside the control system you already run and sends its recommendations to your team, who decide.",
+  },
+  {
+    id: "gmp",
+    question: "Does Stamped make release or GMP decisions in pharma?",
+    answer:
+      "No. Release and disposition stay with your QA team. Stamped gathers the records and flags what looks unusual, so they can decide faster.",
+  },
+];
