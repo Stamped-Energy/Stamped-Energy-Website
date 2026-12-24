@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T12:11:39.539Z",
+  "generatedAt": "2026-12-24T12:21:04.213Z",
   "repository": "Stamped-Energy/Stamped-Energy-Website",
   "baseBranch": "cursor/v2-editorial-website-9a31",
   "sources": {
@@ -11,7 +11,7 @@
     "hairline": "034f4bf (v0.5.1)"
   },
   "summary": {
-    "totalEntries": 1254,
+    "totalEntries": 1255,
     "anatomyMachines": 18,
     "anatomySplitParts": 156,
     "twinMachineArchetypeIcons": 245,
@@ -20,7 +20,7 @@
     "mascotEntries": 20,
     "publicUnsafeFlagged": 18,
     "byType": {
-      "docs": 51,
+      "docs": 52,
       "brand": 23,
       "brand-provenance": 11,
       "component-board": 26,
@@ -58,7 +58,7 @@
       "tokens-canonical": 2
     },
     "byStatus": {
-      "canonical": 928,
+      "canonical": 929,
       "reference": 320,
       "superseded": 6
     }
@@ -10341,7 +10341,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 16604
+      "bytes": 17195
     },
     {
       "id": "lib:machines/anatomy/web-sprites/small.mjs",
@@ -12407,6 +12407,23 @@
       "bytes": 2988
     },
     {
+      "id": "lib:share-image/press.webp",
+      "name": "press.webp",
+      "type": "docs",
+      "path": "design-library/share-image/press.webp",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "webp",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy (internal)",
+      "whereUsedOnSite": [],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 282808
+    },
+    {
       "id": "lib:share-image/render.mjs",
       "name": "render.mjs",
       "type": "docs",
@@ -12421,7 +12438,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 6007
+      "bytes": 4938
     },
     {
       "id": "lib:tokens/readme.md",
@@ -20564,7 +20581,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 5032
+      "bytes": 5039
     },
     {
       "id": "site:components/v2/layout/editorialnavbar.tsx",
