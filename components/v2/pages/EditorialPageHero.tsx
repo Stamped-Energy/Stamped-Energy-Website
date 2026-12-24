@@ -5,7 +5,7 @@ import { useRef, type ReactNode } from "react";
 
 import { LoopingFilm, type Film } from "@/components/v2/shared/LoopingFilm";
 import { RevealHeading } from "@/components/v2/shared/RevealHeading";
-import { lerp, smootherstep } from "@/lib/motion/scroll-curve";
+import { clamp, lerp, smootherstep } from "@/lib/motion/scroll-curve";
 import { useTrack } from "@/lib/motion/useTrack";
 
 type EditorialPageHeroProps = {
@@ -30,9 +30,13 @@ export function EditorialPageHero({ title, description, imageSrc, imageAlt = "",
   useTrack(
     frameRef,
     (p) => {
-      const open = smootherstep(p / 0.62);
+      // On a phone it is full width from the start. Elsewhere it is fully open by the time its lower edge comes on screen, so no strip of white shows between it and what follows.
+      const el = frameRef.current;
+      const [screen, tall] = [window.innerHeight, el?.offsetHeight ?? 1];
+      const from = clamp((screen - (el ? el.getBoundingClientRect().top + window.scrollY : screen)) / (screen + tall));
+      const open = window.innerWidth < 768 ? 1 : smootherstep((p - from) / Math.max(0.1, tall / (screen + tall) - from));
       if (frameRef.current) {
-        const side = lerp(window.innerWidth >= 768 ? 2.8 : 5, 0, open);
+        const side = lerp(2.8, 0, open);
         frameRef.current.style.clipPath = `inset(0% ${side.toFixed(2)}% round ${lerp(28, 0, open).toFixed(1)}px)`;
       }
       if (imageRef.current) imageRef.current.style.transform = `translate3d(0, ${lerp(-7, 7, p).toFixed(2)}%, 0) scale(1.16)`;
@@ -59,8 +63,7 @@ export function EditorialPageHero({ title, description, imageSrc, imageAlt = "",
       {imageSrc ? (
         <div
           ref={frameRef}
-          style={{ clipPath: "inset(0% 2.8% round 28px)" }}
-          className="relative h-[52svh] min-h-[320px] overflow-hidden bg-secondary md:h-[78svh]"
+          className="relative -mb-px h-[52svh] md:[clip-path:inset(0%_2.8%_round_28px)] min-h-[320px] overflow-hidden bg-secondary md:h-[78svh]"
         >
           <div ref={imageRef} className="absolute inset-0 will-change-transform" style={{ transform: "scale(1.16)" }}>
             <Image src={imageSrc} alt={imageAlt} fill priority sizes="(max-width: 767px) 230vw, 116vw" className="object-cover" />

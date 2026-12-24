@@ -21,7 +21,7 @@
 - **Usage note:** Atmosphere only. Never presented as a Stamped customer's plant.
 
 ## About opening film
-- **Files:** `public/brand/v2/about-film-1080.mp4` and the square phone cut `about-film-720.mp4`. Silent, 11.4 s, loops without a visible join. `about-film-poster.jpg` is its first frame.
+- **Files:** `public/brand/v2/about-film-1440.mp4` (2560 x 1440) and the square phone cut `about-film-phone.mp4` (1080 x 1080). Silent, 11.4 s, loops without a visible join. `about-film-poster.jpg` is its first frame.
 - **Source:** three Pexels clips from the Home film's set: plant from the air 19587106, hot bar 32399835, crane hall 6997592 (Pexels License).
 - **Usage note:** Atmosphere only. Never presented as a Stamped customer's plant.
 
