@@ -46,7 +46,7 @@ const OF = JOBS.flatMap((j, job) => Array.from({ length: j.long }, (_, n) => ({ 
 const plan = ({ w, h, foot, small }: Box) => {
   const pitch = (h - foot) / 4;
   const name = small ? 17 : 24;
-  return { slot: w / 16, y: (row: number) => row * pitch + name, tall: pitch - name - (small ? 8 : 14) };
+  return { slot: w / 16, y: (row: number) => row * pitch + name, tall: Math.max(6, pitch - name - (small ? 8 : 14)) };
 };
 const jobAt = (box: Box, job: number, t: number) => {
   const j = JOBS[job];
@@ -218,6 +218,9 @@ export function drawAgentMarks(
     JOBS.forEach((j, n) => {
       const { x, y } = jobAt(box, n, show(2));
       const name = small ? j.name.replace("Load ", "L") : j.name;
+      ctx.font = `500 ${size}px ${font}`;
+      // On a narrow screen a short job goes without its name.
+      if (p.tall < size || ctx.measureText(name).width > j.long * p.slot - (small ? 8 : 20)) return;
       text(name, x + (small ? 6 : 12), y + p.tall / 2, g2, "left", "255,255,255");
     });
   if (g3 > 0) {
