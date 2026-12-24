@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useRef, type ReactNode } from "react";
 
+import { LoopingFilm, type Film } from "@/components/v2/shared/LoopingFilm";
 import { RevealHeading } from "@/components/v2/shared/RevealHeading";
 import { lerp, smootherstep } from "@/lib/motion/scroll-curve";
 import { useTrack } from "@/lib/motion/useTrack";
@@ -12,6 +13,8 @@ type EditorialPageHeroProps = {
   description: string;
   imageSrc?: string;
   imageAlt?: string;
+  /** A short loop that starts on the picture. */
+  film?: Film;
   /** Replaces the photograph with a drawn scene. */
   children?: ReactNode;
 };
@@ -20,7 +23,7 @@ type EditorialPageHeroProps = {
  * Page opening: one large statement on white, then a picture that widens to the full screen as the
  * page moves. The statement is readable before any script runs.
  */
-export function EditorialPageHero({ title, description, imageSrc, imageAlt = "", children }: EditorialPageHeroProps) {
+export function EditorialPageHero({ title, description, imageSrc, imageAlt = "", film, children }: EditorialPageHeroProps) {
   const frameRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLDivElement>(null);
 
@@ -61,6 +64,7 @@ export function EditorialPageHero({ title, description, imageSrc, imageAlt = "",
         >
           <div ref={imageRef} className="absolute inset-0 will-change-transform" style={{ transform: "scale(1.16)" }}>
             <Image src={imageSrc} alt={imageAlt} fill priority sizes="(max-width: 767px) 230vw, 116vw" className="object-cover" />
+            {film ? <LoopingFilm film={film} /> : null}
           </div>
         </div>
       ) : null}

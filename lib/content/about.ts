@@ -16,8 +16,9 @@ export const aboutContent = {
     title: "Helping plants run better.",
     description:
       "Stamped is a team from IIT Roorkee building AI for plant operations.",
-    heroImageSrc: "/brand/v2/story-hot-bar.jpg",
-    heroImageAlt: "A plant worker watching a long hot steel bar move along the line",
+    heroImageSrc: "/brand/v2/about-film-poster.jpg",
+    heroImageAlt: "A steel plant and its yards seen from the air",
+    heroFilm: { wide: "/brand/v2/about-film-1080.mp4", phone: "/brand/v2/about-film-720.mp4" },
   },
 
   story: {

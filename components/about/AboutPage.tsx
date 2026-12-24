@@ -14,7 +14,7 @@ export function AboutPageView() {
   const { press } = v2HomeContent.fieldNotes;
   return (
     <>
-      <EditorialPageHero title={hero.title} description={hero.description} imageSrc={hero.heroImageSrc} imageAlt={hero.heroImageAlt} />
+      <EditorialPageHero title={hero.title} description={hero.description} imageSrc={hero.heroImageSrc} imageAlt={hero.heroImageAlt} film={hero.heroFilm} />
 
       <StoryScene title={story.title} chapters={story.chapters} />
 

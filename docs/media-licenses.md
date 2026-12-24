@@ -20,8 +20,13 @@
 - **File:** `public/images/industries-opener.webp`, a brighter crop of `public/industries/chemical_large_blog.jpg`, already in the repo (added in commit 12988c4; its original source is not recorded there).
 - **Usage note:** Atmosphere only. Never presented as a Stamped customer's plant.
 
+## About opening film
+- **Files:** `public/brand/v2/about-film-1080.mp4` and the square phone cut `about-film-720.mp4`. Silent, 11.4 s, loops without a visible join. `about-film-poster.jpg` is its first frame.
+- **Source:** three Pexels clips from the Home film's set: plant from the air 19587106, hot bar 32399835, crane hall 6997592 (Pexels License).
+- **Usage note:** Atmosphere only. Never presented as a Stamped customer's plant.
+
 ## About story pictures
-- **Files:** `public/brand/v2/story-hot-bar.jpg`, which opens the About page, one frame of Pexels clip 32399835, and `public/brand/v2/story-line.jpg`, one frame of Pexels clip 32386533 (Pexels License).
+- **Files:** `public/brand/v2/story-hot-bar.jpg`, one frame of Pexels clip 32399835, and `public/brand/v2/story-line.jpg`, one frame of Pexels clip 32386533 (Pexels License).
 - **Usage note:** Atmosphere only. Never presented as a Stamped customer's plant.
 
 ## Faridabad note pictures
