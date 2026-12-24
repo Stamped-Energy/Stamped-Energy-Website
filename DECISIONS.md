@@ -992,3 +992,19 @@ The owner's likes and dislikes are listed in `docs/design/QUALITY_BAR.md` under 
 - **Camera:** it stays with the machine being built, then draws back to the whole plant.
 
 **Consequences:** The part pictures in `public/brand/v2/plant/assembly/` are replaced, at about 1.6 MB in all. This changes the records and assembly parts of ADR-059 and ADR-056.
+
+## ADR-061: An edgeless floor, carts in the aisle and machines that work (24 Dec 2026)
+
+**Context:** The owner's review of the plant scenes: boxes slid underneath the machines, and the floor slab and the white lane drawn on it looked poor. They asked for the first records opening back, where the records start jumbled and are then straightened, for a better signature, and for the same care on every page with machines.
+
+**Decision:**
+- **Floor:** no slab, bay lines or lane. A soft tint and fine dots, both worked out in floor units, fade into the page. The lifted copy in the world model scene has its own dark, fading ground.
+- **Shadows:** one tight shadow at each base and one long one away from the light, along the grid.
+- **Work in progress:** carts drive a loop in the open aisle between the rows and wait at each machine. They are drawn after the back row and before the front row, so nothing passes under a base. The billets glow after the heater, are shorter after the press and go grey at the quench. On Home, the machine that has the first cart is the one that lights.
+- **Working machines:** the press closes on its work, the kiln's tyres turn and the tower's fan spins, from short strips of rendered pictures.
+- **Assembly everywhere:** Platform and Agents machines are put together in steps, as on Home, instead of being uncovered from the bottom up. An opening scene waits until its parts have arrived.
+- **A change on its way:** in the world model scene an orange line runs along the aisle from the heater to the machine where the result shows.
+- **Records:** six loose, overlapping sheets with typed entries. Each is turned straight into its row and opens out onto the clock, one after another. No handwriting.
+- **Signature:** a filled pen mark with real pressure, written in stroke order. It is no real person's name.
+
+**Consequences:** This replaces the card grid of ADR-060 and the floor, lane and moving boxes of ADR-056. `drawFloor`, `drawParts` and `drawAssembly` are gone; see `lib/plant/ground.ts` and `lib/plant/working.ts`.

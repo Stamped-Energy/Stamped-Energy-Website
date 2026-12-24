@@ -24,7 +24,7 @@ Start with the document or object people already argue over, then draw that.
 
 | To show | Draw | Where it lives |
 |---|---|---|
-| Scattered plant data | Six flat record cards in a strict grid. Each closes to its own row, then opens out along one shift clock | `components/v2/home/record-sheets.ts` |
+| Scattered plant data | Six loose sheets, one over another, each set out the way that record is kept. Each is straightened into its own row, then opens out along one shift clock | `components/v2/home/record-sheets.ts` |
 | A world model | A forge line put together like an exploded drawing: foundation, frame, working parts, pipework, fittings | `lib/plant/assembly.ts` |
 | A scheduling choice | A string-line chart, one line per order | `components/v2/home/decisions/order.ts` |
 | A setting inside limits | A grid of runs, filled where parts are sound. The trial moves straight up, then straight across | `components/v2/home/decisions/settings.ts` |
@@ -48,6 +48,9 @@ Use a different kind of picture for each section. The isometric machines are one
 - Stagger by a small amount so the eye can follow one item. Ease with `smootherstep`.
 - Give the camera a reason to move: follow the work, then draw back to show the whole.
 - When a surface changes role, clear it. Records fade as they become the floor.
+- A floor has no edge. It fades into the page, and shadows hold the machines down.
+- Moving work keeps to the open aisle. It never passes under a machine, and it stops where something is done to it.
+- Movement shows cause: a cart arrives, the press closes, the billet comes away shorter.
 - Let parts arrive warm and cool to ink. Orange always means "look here".
 - Idle movement is slow and small. No bouncing, no particles, no dots running along lines.
 - With reduced motion, show finished still pictures through `restSteps` or `restAt`.
@@ -78,7 +81,7 @@ What follows from that:
 
 | Do | Avoid |
 |---|---|
-| Straight lines, square corners, level and upright movement | Random curves, wavy contours, tilts |
+| Straight lines, square corners, level and upright movement | Random curves, wavy contours, tilts that are never put straight |
 | One kind of mark, repeated, where each one counts something you can name | Many small ornamental details |
 | Say what a mark is: "Each square is one tray." | A pattern with no unit |
 | Black marks, thin rules and one orange, edge to edge | Cards, shadows, hatching, dashed ghosts |

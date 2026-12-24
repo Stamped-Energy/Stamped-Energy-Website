@@ -2,6 +2,8 @@
 
 ## Current Phase
 
+**Edgeless floor, carts and working machines (ADR-061)** on branch `feat/editorial-polish-pass`: records start as a loose pile and are straightened onto one clock; every plant scene has a floor that fades out, shadows on the grid and carts in an open aisle; Platform and Agents machines are put together part by part; the press, kiln and tower fan move; the engineer's signature is redrawn.
+
 **Record cards and exploded assembly (ADR-060)** on branch `feat/editorial-polish-pass`: Home's records open as six straight cards that close to rows and open out onto one clock; each machine is built in four or five steps on a centre line, with the camera on the machine being built.
 
 **Straight lines and counted marks (ADR-059)** on branch `feat/editorial-polish-pass`: results and limits restored; furnace, investment, records and agents redrawn after the owner's review, with their own phone and tablet layouts. Replaces ADR-058.

@@ -11,7 +11,9 @@ The technical half of [`QUALITY_BAR.md`](QUALITY_BAR.md).
 | `clamp`, `lerp`, `smootherstep`, `sampleWindow` in `lib/motion/scroll-curve.ts` | All timing. |
 | `RevealHeading` | Headline entrance. |
 | `lib/plant/anatomy.ts` | Plants made of detailed machines: `FORGE` (Home), `PROCESS` (Platform), `WORKSHOP` (Agents). |
-| `lib/plant/assembly.ts` | Puts the forge line together in four or five steps per machine, on one centre line. |
+| `lib/plant/assembly.ts` | Puts any of the machines together in four or five steps, on one centre line, in the pale or dark finish. |
+| `lib/plant/ground.ts` | The fading floor, the shadows, the carts in the aisle and the line that shows how far a change reaches. |
+| `lib/plant/working.ts` | The moving part of a machine at work: press, kiln, tower fan. |
 | `lib/plant/scene.ts` | Layered pictures and solid blocks in the same camera. |
 
 ## Pattern
@@ -32,7 +34,7 @@ node design-library/machines/anatomy/web-sprites/render.mjs <outdir> ink,dark,ho
 STAGES=1 SCALE=1.1 node design-library/machines/anatomy/web-sprites/render.mjs <outdir> ink forging-press
 ```
 
-The second form writes each step of the build on its own and joined to the steps before it (`ORDER` in the script lists the steps), with `stages.json` for `lib/plant/stages.json`. Each machine takes up to a minute, so render two or three groups side by side. Pictures go in `public/brand/v2/plant/`. The words "design-library/" must not appear in anything that ships.
+The second form writes each step of the build on its own and joined to the steps before it (`ORDER` in the script lists the steps), with `stages.json` for `lib/plant/stages.json`. Each machine takes up to a minute, so render two or three groups side by side. `FRAMES=1` renders the moving part of a machine at each of its `POSES`, and `live.json` gives its place for `lib/plant/live.json`. Pictures go in `public/brand/v2/plant/`. The words "design-library/" must not appear in anything that ships.
 
 ## Speed
 
