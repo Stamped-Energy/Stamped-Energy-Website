@@ -237,7 +237,7 @@ export const drawEquipment: Draw = (ctx, w, h, f, font) => {
   const chipSize = wide ? 14 : 11;
   const waits = wide ? at(430, 92) : at(456, 326);
   chip("Work waits here", waits.x, waits.y, chipSize, INK, "#FFFFFF", step(f, 0.1, 0.16) * (1 - step(f, 0.32, 0.37)));
-  const moved = wide ? at(757, 92) : at(757, 326);
+  const moved = at(757, 92);
   chip("Now it waits here", moved.x, moved.y, chipSize, INK, "#FFFFFF", step(f, 0.48, 0.53) * (1 - step(f, 0.56, 0.61)));
   const added = at(712, 318);
   chip("Second press", added.x, added.y, chipSize, HOT, "#FFFFFF", step(f, 0.38, 0.44));

@@ -141,7 +141,7 @@ export function V2VerificationBand() {
       const depth = clamp(i - x + 0.1, 0, 3);
       const rest = PILE[Math.min(i, PILE.length - 1)];
       const [sx, sy] = wide ? [w * 0.73 - el.offsetWidth / 2, h * 0.52 - el.offsetHeight / 2] : [(w - el.offsetWidth) / 2, h - el.offsetHeight - 12];
-      const to = wide ? { x: w * (0.2 + rest.x) - el.offsetWidth / 2, y: h * (0.62 + rest.y) - el.offsetHeight / 2, s: 0.46 } : { x: sx + rest.x * w, y: sy - 34 + i * 9, s: 0.93 };
+      const to = wide ? { x: w * (0.4 + rest.x) - el.offsetWidth / 2, y: h * (0.63 + rest.y) - el.offsetHeight / 2, s: 0.44 } : { x: sx + rest.x * w, y: sy - 34 + i * 9, s: 0.93 };
       const lift = Math.sin(away * Math.PI) * -26;
       el.style.zIndex = String(wide && away > 0 ? 20 + i : away > 0.5 ? i : 10 - i);
       el.style.transform = `translate3d(${lerp(sx + depth * 7, to.x, away).toFixed(1)}px, ${(lerp(sy + depth * 6, to.y, away) + lift).toFixed(1)}px, 0) rotate(${lerp(depth * [0.9, -0.8, 1.2, 0.7][i], rest.turn * (wide ? 1 : 0.4), away).toFixed(2)}deg) scale(${lerp(1, to.s, away).toFixed(3)})`;

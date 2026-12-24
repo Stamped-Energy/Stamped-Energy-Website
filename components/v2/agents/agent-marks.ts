@@ -1,3 +1,4 @@
+import { chance } from "@/components/v2/home/decisions/brush";
 import { clamp, lerp, smootherstep } from "@/lib/motion/scroll-curve";
 
 /**
@@ -299,7 +300,7 @@ export function drawAgentMarks(
       ctx.arc(cx + off, cy - off * 0.6, 6.6 * size, 0, Math.PI * 2);
       ctx.fill();
       for (let n = 0; n < 6; n += 1) {
-        const turn = (n / 6) * Math.PI * 2 + 0.5;
+        const turn = (n / 6) * Math.PI * 2 + chance(i, 5) * 6;
         ctx.beginPath();
         ctx.arc(cx + Math.cos(turn) * 17 * size, cy + Math.sin(turn) * 17 * size, 2 * size, 0, Math.PI * 2);
         ctx.fill();

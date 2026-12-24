@@ -111,9 +111,9 @@ export function drawSheet(
   if (paper > 0.01) {
     ctx.save();
     ctx.globalAlpha = paper;
-    ctx.shadowColor = "rgba(11,14,17,0.2)";
-    ctx.shadowBlur = 44;
-    ctx.shadowOffsetY = 20;
+    ctx.shadowColor = "rgba(11,14,17,0.22)";
+    ctx.shadowBlur = 7;
+    ctx.shadowOffsetY = 2;
     ctx.fillStyle = "#FFFFFF";
     ctx.beginPath();
     ctx.roundRect(0, 0, w, h, 5);
@@ -156,12 +156,12 @@ export function drawSheet(
       });
     }
     if (sheet.kind === "book") {
-      const fold = ctx.createLinearGradient(w * 0.42, 0, w * 0.58, 0);
+      const fold = ctx.createLinearGradient(w * 0.485, 0, w * 0.515, 0);
       fold.addColorStop(0, "rgba(11,14,17,0)");
       fold.addColorStop(0.5, "rgba(11,14,17,0.16)");
       fold.addColorStop(1, "rgba(11,14,17,0)");
       ctx.fillStyle = fold;
-      ctx.fillRect(w * 0.42, 0, w * 0.16, h);
+      ctx.fillRect(w * 0.485, 0, w * 0.03, h);
       for (let i = 1; i <= 8; i += 1) rule(0, n.y + (i / 8) * n.h, w, n.y + (i / 8) * n.h, faint);
     }
     if (sheet.kind === "lab") {
@@ -256,7 +256,10 @@ export function drawSheet(
       const [x, y] = at((i % 2) * half + pad + chance(i, 11) * 8, n.y + (Math.floor(i / 2) * 2 + 0.66) * (n.h / 8), a.x + t * a.w, a.y + a.h * (wide && i % 2 ? 0.74 : 0.36));
       ctx.save();
       if (!wide && !short) ctx.globalAlpha *= 1 - smootherstep(k / 0.6);
-      write(words, x, y, wide ? lerp(20, 16, k) : lerp(12, 10.5, k), colourAt(t + 0.01) === INK ? PEN : "#F75440", (chance(i, 12) - 0.6) * 0.07 * (1 - k));
+      // The last note of the shift ends at the edge of the row.
+      ctx.font = `400 ${wide ? 16 : 10.5}px ${hand}`;
+      const over = Math.max(0, a.x + t * a.w + ctx.measureText(words).width - (a.x + a.w)) * k;
+      write(words, x - over, y, wide ? lerp(20, 16, k) : lerp(12, 10.5, k), colourAt(t + 0.01) === INK ? PEN : "#F75440", (chance(i, 12) - 0.6) * 0.07 * (1 - k));
       ctx.restore();
     });
   }
