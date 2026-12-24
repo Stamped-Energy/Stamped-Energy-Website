@@ -50,11 +50,11 @@ const RECORDS: readonly { id: MachineId; name: string; seed: number }[] = [
   { id: "quench-tank", name: "Lab sheet", seed: 4 },
 ];
 
-/** Three changes tried on the model. `at` is the machine where the result shows. */
+/** Three example changes tried on the model, with example numbers that fit a forging heater near 1,230 °C. `at` is the machine where the result shows. */
 const TRIES: readonly { change: string; at: MachineId; result: string; holds: boolean }[] = [
-  { change: "Run the heater hotter", at: "bogie-furnace", result: "Uses more energy", holds: false },
-  { change: "Run it much cooler", at: "forging-press", result: "Press load too high", holds: false },
-  { change: "A little cooler, same pace", at: "dispatch", result: "Every limit holds", holds: true },
+  { change: "Heater 40 °C hotter", at: "bogie-furnace", result: "Energy use up 3%", holds: false },
+  { change: "Heater 60 °C cooler", at: "forging-press", result: "Press load 8% over limit", holds: false },
+  { change: "Heater 15 °C cooler, same pace", at: "dispatch", result: "Every limit holds", holds: true },
 ];
 
 const step = (p: number, from: number, to: number) => smootherstep((p - from) / (to - from));
@@ -191,7 +191,7 @@ export function V2WorldModelScroll() {
       if (p >= 0.485 && testing > 0) {
         const t = TRIES[n];
         const show = copy * testing * step(f, 0, 0.1) * (n < TRIES.length - 1 ? 1 - step(f, 0.92, 1) : 1);
-        drawTag(ctx, heater, t.change, { font, size, stem: wide ? 96 : 88, show, tone: "white" });
+        drawTag(ctx, heater, t.change, { font, size, stem: wide ? 180 : 88, show, tone: "white" });
         drawTag(ctx, sensorOf(FORGE, t.at, view, lift), t.result, {
           font,
           size,

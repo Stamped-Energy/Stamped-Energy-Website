@@ -112,7 +112,7 @@ export const drawMaterial: Draw = (ctx, w, h, f, font) => {
   ctx.restore();
 
   const size = wide ? 14 : 11;
-  const labels = ["Steel you use today", "New steel, same recipe", "Cooled much slower", "Cooled slightly slower"];
+  const labels = ["Steel you use today", "New steel, same recipe", "Cooled 30% slower", "Cooled 10% slower"];
   const n = SWEEPS.filter(([a]) => f > a + 0.02).length;
   type(size);
   const lw = ctx.measureText(labels[n]).width / 2 + size * 0.75;

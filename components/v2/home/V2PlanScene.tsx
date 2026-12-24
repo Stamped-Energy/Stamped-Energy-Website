@@ -32,8 +32,8 @@ const DECISIONS = [
     question: "Can the furnace run faster without more scrap?",
     cases: [
       { name: "Today's setting", says: "Sound, but slow" },
-      { name: "Faster, same heat", says: "Parts come out soft" },
-      { name: "Faster, slightly hotter", says: "Sound, and quicker" },
+      { name: "10% faster, same heat", says: "Parts come out soft" },
+      { name: "10% faster, 15 °C hotter", says: "Sound, and quicker" },
     ],
     draw: drawSettings,
     label: "A grid of furnace runs at different heat and pace, filled where the parts are sound. The setting moves up, then across to the first sound one, inside the limits the team set.",
@@ -44,8 +44,8 @@ const DECISIONS = [
     question: "What if we switch to another steel supplier?",
     cases: [
       { name: "New steel, same recipe", says: "Too hard" },
-      { name: "Cool much slower", says: "Too soft" },
-      { name: "Cool slightly slower", says: "Within the drawing" },
+      { name: "Cool 30% slower", says: "Too soft" },
+      { name: "Cool 10% slower", says: "Within the drawing" },
     ],
     draw: drawMaterial,
     label: "Steel grains under a microscope. Their bands tighten and open as each recipe is tried, until hardness is back in the allowed range.",
