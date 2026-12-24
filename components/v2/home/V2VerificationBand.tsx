@@ -46,6 +46,16 @@ const PROPOSALS = Array.from({ length: TOTAL }, (_, i) => {
 /** How many proposals are still alive after each limit. */
 const LEFT = GATES.map((_, n) => PROPOSALS.filter((q) => q.stop > n).length);
 
+/** The simulations are already on their way when the scene arrives. */
+const headAt = (p: number) => lerp(0.17, 1.02, smootherstep(p / 0.82));
+
+/** The running count beside the headline: how many simulations are left, and what they are. */
+const countAt = (head: number) => {
+  const passed = GATES.filter((g) => head >= g.x + 0.01).length;
+  const left = passed ? LEFT[passed - 1] : TOTAL;
+  return { left, says: left === TOTAL ? "simulations run" : left > 1 ? "still inside your limits" : "best change for you" };
+};
+
 /** When each stroke is written, as shares of `--sign`: the name, a lift of the pen, then the line under it. */
 const STROKES = [[0, 0.74], [0.84, 1]] as const;
 
@@ -73,12 +83,20 @@ export function V2VerificationBand() {
   const trackRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
+  const countRef = useRef<HTMLSpanElement>(null);
+  const saysRef = useRef<HTMLSpanElement>(null);
 
   // It plays once when it comes into view and stays on the signed slip.
-  const player = usePlayer(trackRef, { seconds: [4.2], stills: [1], loop: false, apply: (p) => {
+  const player = usePlayer(trackRef, { seconds: [4.6], stills: [1], loop: false, apply: (p) => {
     if (trackRef.current) {
       trackRef.current.style.setProperty("--in", smootherstep((p - 0.78) / 0.08).toFixed(3));
       trackRef.current.style.setProperty("--sign", clamp((p - 0.86) / 0.11).toFixed(3));
+    }
+    const { left, says } = countAt(headAt(p));
+    if (countRef.current && saysRef.current && countRef.current.textContent !== String(left)) {
+      countRef.current.textContent = String(left);
+      saysRef.current.textContent = says;
+      countRef.current.style.color = left === 1 ? "var(--color-primary)" : "";
     }
     if (!endRef.current) return;
     const v = smootherstep((p - 0.82) / 0.12);
@@ -95,8 +113,7 @@ export function V2VerificationBand() {
     const L = wide ? w - SLIP : h;
     const endY = 0.5;
     const at = (x: number, y: number): [number, number] => (wide ? [x * L, y * S] : [y * S, x * L]);
-    // The proposals are already on their way when the scene arrives.
-    const head = lerp(0.17, 1.02, smootherstep(progress.current / 0.82));
+    const head = headAt(progress.current);
 
     PROPOSALS.forEach((q) => {
       const xs = [0, ...GATES.slice(0, q.cross.length).map((g) => g.x)];
@@ -199,23 +216,30 @@ export function V2VerificationBand() {
 
   return (
     <div ref={trackRef} id="verification" data-nav-theme="dark" className="relative bg-secondary text-white">
-      <div className="flex h-[100svh] max-h-[1100px] min-h-[600px] flex-col overflow-hidden pb-6 pt-20 md:min-h-[640px] md:pb-12 md:pt-28">
+      <div className="flex h-[100svh] max-h-[1100px] min-h-[720px] flex-col overflow-hidden pb-6 pt-20 md:min-h-[640px] md:pb-12 md:pt-28">
         <div className="mx-auto flex min-h-0 w-full max-w-[1400px] flex-1 flex-col px-5 sm:px-6 lg:px-10">
+          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-10">
           <RevealHeading bySentence className="max-w-[19ch] text-balance font-display text-[clamp(2.1rem,4.6vw,4.1rem)] font-medium leading-[1.02] tracking-[-0.038em]">
             {verification.title}
           </RevealHeading>
+          {/* Many are tried, one is given: the count falls at every limit. */}
+          <p className="flex items-baseline gap-2.5 font-display font-medium md:w-[316px] md:shrink-0 md:flex-col md:gap-1" aria-hidden>
+            <span ref={countRef} className="text-[2.1rem] leading-none tracking-[-0.045em] tabular-nums transition-colors duration-300 md:text-[clamp(4rem,6.6vw,6.2rem)] md:leading-[0.86]">{TOTAL}</span>
+            <span ref={saysRef} className="text-[1.1rem] tracking-[-0.018em] md:mt-2 md:text-[1.35rem]">simulations run</span>
+          </p>
+          </div>
           <div className="relative mt-7 min-h-0 flex-1 opacity-[var(--veil,1)] md:mt-10">
             <canvas
               ref={canvasRef}
               className="absolute inset-0 h-full w-full font-display"
               role="img"
-              aria-label="Example. Thirty proposed changes meet four plant limits, and the one that passes them all is signed off by the process engineer."
+              aria-label="Example. Thirty simulated changes meet four plant limits, and the best one, which passes them all, is signed off by the process engineer."
             />
             <div
               className="absolute right-0 top-[calc(50%-29px)] hidden w-[316px] -translate-y-1/2 rounded-[14px] bg-white p-6 text-on-surface opacity-[var(--in,1)] sm:block"
             >
-              <p className="text-[0.95rem] text-on-surface-variant">Furnace 2, next batch</p>
-              <p className="mt-2 font-display text-[1.45rem] font-medium leading-[1.16] tracking-[-0.025em]">Load six minutes earlier.</p>
+              <p className="text-[0.95rem] text-on-surface-variant">Best of {TOTAL} simulations</p>
+              <p className="mt-2 font-display text-[1.45rem] font-medium leading-[1.16] tracking-[-0.025em]">Load furnace 2 six minutes earlier.</p>
               <div className="mt-20 border-t border-on-surface/25 pt-3">
                 <Signature />
                 <p className="mt-4 text-[0.95rem] text-on-surface-variant">Approved by the process engineer</p>
@@ -232,7 +256,7 @@ export function V2VerificationBand() {
           </div>
           {/* The full sentence waits for a wider screen: the drawing needs the room. */}
           <div ref={endRef} style={{ opacity: 0 }} className="key-numbers mt-5 flex flex-col gap-1 md:mt-7 md:flex-row md:items-baseline md:justify-between md:gap-10">
-            <p className="font-display text-[1.35rem] font-medium tracking-[-0.022em] md:text-[1.8rem]">Your team approves what is left.</p>
+            <p className="font-display text-[1.35rem] font-medium tracking-[-0.022em] md:text-[1.8rem]">Your team approves it.</p>
             <p className="max-w-[46ch] text-[0.98rem] leading-7 text-white/72"><span className="hidden md:inline">{verification.body} </span><span className="text-white/60">Example drawing.</span></p>
           </div>
         </div>
