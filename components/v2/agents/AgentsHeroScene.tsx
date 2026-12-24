@@ -5,7 +5,6 @@ import { useRef } from "react";
 import { usePlantCanvas } from "@/components/v2/plant/usePlantCanvas";
 import { useOpeningClock, usePlantSprites } from "@/components/v2/plant/usePlantSprites";
 import { clamp, lerp, smootherstep } from "@/lib/motion/scroll-curve";
-import { useTrack } from "@/lib/motion/useTrack";
 import { arrived, centreOf, drawAnatomyPlant, fitScale, sensorOf, WORKSHOP, type AnatomyView, type Finish, type MachineId } from "@/lib/plant/anatomy";
 
 const FINISHES: readonly Finish[] = ["dark", "hot"];
@@ -19,7 +18,7 @@ const LABELS: readonly { id: string; name: string; at: MachineId; lift: number; 
   { id: "maintenance", name: "Maintenance", at: "air-compressor", lift: 0.05, end: true },
 ];
 
-/** One plant, four agents. Pointing at a name lights the machines it watches. */
+/** One plant, four agents. It comes together by itself when the page opens, and the scroll does not move it. Pointing at a name lights the machines it watches. */
 export function AgentsHeroScene() {
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -28,11 +27,9 @@ export function AgentsHeroScene() {
   const heat = useRef([0, 0, 0, 0]);
   usePlantSprites(wrapRef, WORKSHOP, FINISHES);
   const clock = useOpeningClock(WORKSHOP.folder, MACHINES, true);
-  const progress = useTrack(wrapRef, undefined, { restAt: 0.4, start: "top bottom", end: "bottom top" });
 
   usePlantCanvas(canvasRef, (ctx, w, h, seconds) => {
     const wide = w >= 700;
-    const p = progress.current;
     LABELS.forEach((_, i) => {
       heat.current[i] += ((active.current === i ? 1 : 0) - heat.current[i]) * 0.14;
     });
@@ -40,7 +37,7 @@ export function AgentsHeroScene() {
     const drawn = still ? 9 : clock(seconds);
     const [fx, fy] = centreOf(WORKSHOP);
     const view: AnatomyView = {
-      scale: fitScale(WORKSHOP, w * (wide ? 0.94 : 1.35), h * (wide ? 1.02 : 0.8)) * lerp(1.06, 1, p),
+      scale: fitScale(WORKSHOP, w * (wide ? 0.94 : 1.35), h * (wide ? 1.02 : 0.8)) * 1.03,
       cx: w * 0.5,
       cy: h * 0.62,
       focus: [fx, fy, 0],

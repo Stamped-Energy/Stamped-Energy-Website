@@ -14,7 +14,6 @@ import { softCut } from "@/lib/motion/soft-cut";
  * turn pass `restSteps` instead: the scroll then moves between those still pictures.
  * With `pace` the scene follows the scroll but never runs through in fewer than that many seconds, and it finishes
  * what the scroll has asked for even when the scroll has stopped.
- * With `run` the scroll only starts the scene, which then plays to its end over `pace` seconds.
  * With `keep` the scene only moves forward, so what has been put together stays when the reader scrolls back.
  */
 export function useTrack(
@@ -28,8 +27,7 @@ export function useTrack(
     end = "bottom bottom",
     keep = false,
     pace = 0,
-    run = false,
-  }: { restAt?: number; restSteps?: readonly number[]; scrub?: number; start?: string | (() => string); end?: string; keep?: boolean; pace?: number; run?: boolean } = {},
+  }: { restAt?: number; restSteps?: readonly number[]; scrub?: number; start?: string | (() => string); end?: string; keep?: boolean; pace?: number } = {},
 ) {
   const progress = useRef(0);
   const applyRef = useRef(apply);
@@ -57,7 +55,7 @@ export function useTrack(
       };
       const set = (raw: number) => {
         furthest.current = Math.max(furthest.current, clamp(raw));
-        const p = run ? (furthest.current > 0 ? 1 : 0) : keep ? furthest.current : clamp(raw);
+        const p = keep ? furthest.current : clamp(raw);
         const still = restSteps ? restSteps[Math.min(restSteps.length - 1, Math.floor(p * restSteps.length))] : restAt;
         if (pace && !prefersReducedMotion) {
           goal.current = p;
@@ -87,7 +85,7 @@ export function useTrack(
         st.kill();
       };
     },
-    { scope: trackRef, dependencies: [isReady, prefersReducedMotion, restAt, restSteps, scrub, start, end, keep, pace, run], revertOnUpdate: true },
+    { scope: trackRef, dependencies: [isReady, prefersReducedMotion, restAt, restSteps, scrub, start, end, keep, pace], revertOnUpdate: true },
   );
 
   return progress;

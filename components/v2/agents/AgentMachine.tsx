@@ -3,7 +3,7 @@
 import { useMemo, useRef } from "react";
 
 import { usePlantCanvas } from "@/components/v2/plant/usePlantCanvas";
-import { useAssemblyPictures, usePlantSprites } from "@/components/v2/plant/usePlantSprites";
+import { useAssemblyPictures, useOpeningClock, usePlantSprites } from "@/components/v2/plant/usePlantSprites";
 import type { agentRows } from "@/lib/content/agent-rows";
 import { clamp, lerp, smootherstep } from "@/lib/motion/scroll-curve";
 import { useTrack } from "@/lib/motion/useTrack";
@@ -19,7 +19,7 @@ const HOT = "#F75440";
 const step = (p: number, from: number, to: number) => smootherstep((p - from) / (to - from));
 
 /** On a phone the machine comes up from below its text, so it starts as soon as it is in view. */
-const startsAt = () => (window.innerWidth < 1024 ? "top 72%" : "top 48%");
+const startsAt = () => (window.innerWidth < 1024 ? "top 82%" : "top 48%");
 
 type Card = (ctx: CanvasRenderingContext2D, w: number, h: number, p: number, s: number) => void;
 
@@ -129,14 +129,18 @@ export function AgentMachine({ agent, label }: { agent: AgentId; label: string }
   const canvasRef = useRef<HTMLCanvasElement>(null);
   usePlantSprites(wrapRef, WORKSHOP, FINISHES);
   useAssemblyPictures(wrapRef, WORKSHOP.folder, useMemo(() => [AGENTS[agent].machine], [agent]));
-  // The scroll starts it, and it then plays to the end, so a visitor who stops or jumps here never finds it half built.
+  // The scroll puts the machine together while it holds still, and never so fast that it cannot be followed.
   // Scrolling back never takes it apart.
-  const progress = useTrack(roomRef, undefined, { start: startsAt, end: "bottom 92%", run: true, pace: 4.6 });
+  const progress = useTrack(roomRef, undefined, { start: startsAt, end: "bottom 92%", keep: true, pace: 3 });
 
-  usePlantCanvas(canvasRef, (ctx, across, down) => {
+  // After a jump straight to an agent its parts may still be on their way, so the building waits for them.
+  const parts = useOpeningClock(WORKSHOP.folder, useMemo(() => [AGENTS[agent].machine], [agent]));
+
+  usePlantCanvas(canvasRef, (ctx, across, down, seconds) => {
     const [w, h] = [across / BLEED.x, down / BLEED.y];
     const { machine, title, done, card } = AGENTS[agent];
-    const p = clamp(progress.current);
+    const at = clamp(progress.current);
+    const p = at >= 0.4 || parts(seconds) > 0 ? at : 0;
     const font = getComputedStyle(canvasRef.current!).fontFamily;
     const small = w < 480;
     const size = sizeOf(machine);
@@ -209,7 +213,7 @@ export function AgentMachine({ agent, label }: { agent: AgentId; label: string }
   });
 
   return (
-    <div ref={roomRef} className="min-w-0 pb-[12svh] motion-reduce:pb-0 lg:pb-0">
+    <div ref={roomRef} className="min-w-0 pb-[42svh] motion-reduce:pb-0 lg:pb-0">
     <div ref={wrapRef} className="sticky aspect-[600/560] w-full top-[max(5.5rem,calc(50svh-48vw))] lg:top-[max(5.5rem,calc(50svh-18rem))]">
       <canvas ref={canvasRef} style={{ width: `${BLEED.x * 100}%`, height: `${BLEED.y * 100}%` }} className="pointer-events-none absolute left-0 top-0 max-w-none font-display" role="img" aria-label={`${label}. Example data.`} />
     </div>
