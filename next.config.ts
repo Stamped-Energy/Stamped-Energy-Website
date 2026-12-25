@@ -2,6 +2,10 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  experimental: {
+    // The styles travel inside the page: on a slow phone the opening no longer waits for a second file.
+    inlineCss: true,
+  },
   images: {
     remotePatterns: [
       {
@@ -10,6 +14,14 @@ const nextConfig: NextConfig = {
         pathname: "/**",
       },
     ],
+  },
+  async headers() {
+    return [
+      // The plant scenes use many small pictures. A return visit within a day does not ask for them again.
+      { source: "/brand/v2/:kind(plant|scenes)/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }] },
+      // A copy put up for opinions stays out of search results.
+      ...(process.env.SITE_PREVIEW === "1" ? [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }] : []),
+    ];
   },
   async redirects() {
     return [
@@ -39,30 +51,55 @@ const nextConfig: NextConfig = {
         destination: "/case-studies",
         permanent: true,
       },
-      // Copy v3 (ADR-033): old solution pillars map to the new improvement areas.
-      { source: "/solutions/load-energy", destination: "/solutions/process", permanent: true },
-      { source: "/solutions/energy", destination: "/solutions/process", permanent: true },
-      { source: "/solutions/control", destination: "/solutions/process", permanent: true },
-      { source: "/solutions/production", destination: "/solutions/planning", permanent: true },
+      // One Agents page and one Industries page (ADR-052). Old addresses land on the matching section.
+      { source: "/solutions/:area(process|quality|planning|maintenance)", destination: "/solutions#:area", permanent: true },
+      { source: "/solutions/load-energy", destination: "/solutions#process", permanent: true },
+      { source: "/solutions/energy", destination: "/solutions#process", permanent: true },
+      { source: "/solutions/control", destination: "/solutions#process", permanent: true },
+      { source: "/solutions/production", destination: "/solutions#planning", permanent: true },
+      { source: "/solutions/equipment-intelligence", destination: "/solutions#maintenance", permanent: true },
+      { source: "/industries/:slug(automotive|steel|cement|pharma|chemical)", destination: "/industries#:slug", permanent: true },
+      // Legacy blog slugs → the published posts (one hop, no chains).
+      // Older notes, folded into one (RETIRED_SLUGS in lib/blog/local-posts.ts).
       {
-        source: "/solutions/equipment-intelligence",
-        destination: "/solutions/maintenance",
+        source: "/blog/weekend-furnace-holding-heat-treatment-cost",
+        destination: "/blog/faridabad-precision-plant-floor-lessons",
         permanent: true,
       },
-      // Legacy blog slugs → the published posts (one hop, no chains).
+      {
+        source: "/blog/shift-start-die-casting-margins",
+        destination: "/blog/faridabad-precision-plant-floor-lessons",
+        permanent: true,
+      },
+      {
+        source: "/blog/metering-to-prescriptions-intelligence-gap",
+        destination: "/blog/faridabad-precision-plant-floor-lessons",
+        permanent: true,
+      },
+      {
+        source: "/blog/2025-energy-reality-check-indian-manufacturers",
+        destination: "/blog/faridabad-precision-plant-floor-lessons",
+        permanent: true,
+      },
       {
         source: "/blog/prescriptive-energy-forging-heat-treatment-plants",
-        destination: "/blog/weekend-furnace-holding-heat-treatment-cost",
+        destination: "/blog/faridabad-precision-plant-floor-lessons",
         permanent: true,
       },
       {
         source: "/blog/weekend-furnace-holding-silent-cost",
-        destination: "/blog/weekend-furnace-holding-heat-treatment-cost",
+        destination: "/blog/faridabad-precision-plant-floor-lessons",
         permanent: true,
       },
       {
         source: "/blog/why-shift-start-kills-die-casting-margins",
-        destination: "/blog/shift-start-die-casting-margins",
+        destination: "/blog/faridabad-precision-plant-floor-lessons",
+        permanent: true,
+      },
+      // Removed long ago, but search engines still list it.
+      {
+        source: "/blog/energy-decision-layer-large-chemical-plants-india",
+        destination: "/blog/faridabad-precision-plant-floor-lessons",
         permanent: true,
       },
     ];

@@ -1,0 +1,521 @@
+{
+  "type": "doc",
+  "content": [
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "On a precision manufacturing floor in Faridabad, the expensive decisions looked like a normal shift."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "A furnace was up to temperature before its load was confirmed. A heat-treatment basket went in half full. A machining cell stood ready while its next job sat in another bay. Each choice was reasonable to the person who made it. Repeated every day, together they became a cost."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "So the useful question is "
+        },
+        {
+          "type": "text",
+          "text": "when the power was used, and what the plant was waiting for",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": ". Here are the hours worth checking first on any floor that runs furnaces and machines together."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Hot, with nothing inside"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "attrs": {
+        "src": "/blog/floor-note/hot-with-nothing-inside.webp",
+        "alt": "Example shift. The furnace stays at temperature for more than two hours between two batches while the next batch waits at inspection."
+      }
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "Furnaces are often held hot while the next charge waits for inspection, staging or a go-ahead. When the load is minutes away, that is the right call. When nobody can say whether it is coming, the plant is paying for heat with nothing to show."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "Dropping the temperature on instinct is no better, because the reheat costs time as well. Put three facts in front of heat treatment and production together: "
+        },
+        {
+          "type": "text",
+          "text": "is the charge ready, when is it expected, and what else needs this furnace.",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": " Then holding becomes a decision, and stops being a habit."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "The weekend with no batches"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "attrs": {
+        "src": "/blog/floor-note/empty-weekend.webp",
+        "alt": "Example. Forty squares, one for each hour a furnace is held hot over an empty weekend. At 90 kilowatts and 10 rupees a unit, that is 36,000 rupees."
+      }
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "The same habit costs most when nobody is there. The last batch clears on Friday evening and nothing is planned until Monday. The furnace stays hot anyway, because Monday must not start cold."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "The sum is short. Take the power the furnace draws while holding, the empty hours, and your rate per unit. At 90 kW, 40 hours and ₹10, "
+        },
+        {
+          "type": "text",
+          "text": "one furnace costs ₹36,000 in one weekend",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": ". Those are example numbers, so put in your own."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "The worry about Monday is fair, and the answer is in the plan. Heat the furnace to be ready for the first confirmed batch, whatever the clock usually says. Some furnaces and linings should not be cooled that often, so the heat-treatment lead sets how far it may drop."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "The first half hour of the shift"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "attrs": {
+        "src": "/blog/floor-note/before-the-first-job.webp",
+        "alt": "Example morning. Three furnaces and the compressors all start between 06:35 and 06:40. The first job starts at 07:04."
+      }
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "Take an example morning. At 06:35 the furnaces start to heat. The compressors follow a minute later. The first job begins at 07:04. For nearly half an hour everything pulls power together, and nothing is being made."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "Many industrial tariffs charge for the highest demand of the month as well as for units used. "
+        },
+        {
+          "type": "text",
+          "text": "One crowded morning can set that charge.",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": " Starting the furnaces one after another, about ten minutes apart, can bring the peak down. It needs a changed start list and no new equipment, as long as the first job is still ready on time."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "The loss sits between machines"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "Much of the waste belongs to no single machine. A forging cools while the next station finishes a changeover. A finishing line runs at full power for a nearly empty rack. Each department looks busy, and the order is not moving."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "A dashboard for one machine will miss this, because neither machine is broken. You have to see both sides of the handoff. Then the choices are simple: delay the first start, bring forward a job that fits, or confirm the next station before the heat is lost."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Short stops are work. Long stops are a clue."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "attrs": {
+        "src": "/blog/floor-note/long-stops.webp",
+        "alt": "Example of every stop on one CNC cell in a day, longest first. Five stops run past thirty minutes. The rest are short."
+      }
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "On CNC machines it is tempting to count every pause as waste. Most pauses under five minutes are the job itself: a tool change, a fixture, clearing chips. Flag those and the shop stops listening."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "The ones to study run "
+        },
+        {
+          "type": "text",
+          "text": "past thirty minutes",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": " and come back on the same cells, shift after shift. Their causes usually sit upstream. Material was not ready, inspection was pending, or the next job had not been staged. What looks like an idle machine is often a planning problem."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "When power is short, know what can wait"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "attrs": {
+        "src": "/blog/floor-note/what-can-wait.webp",
+        "alt": "Example afternoon. Three loads must keep running. An empty furnace, a thin finishing rack and a CNC start can begin later."
+      }
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "The grid dips, or the generator reaches its limit. Someone has to choose what stays on, usually within minutes."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "A batch already in soak cannot be interrupted. An order leaving tonight cannot slip. An empty oven waiting for its charge can wait, and so can a CNC start that is due tomorrow. If the plant has agreed this order beforehand, a bad afternoon becomes a short list."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Keep the reason beside the bill"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "attrs": {
+        "src": "/blog/floor-note/back-to-the-cause.webp",
+        "alt": "Example trail from a higher bill, to a demand peak, to a furnace held hot, to an inspection gauge out for repair."
+      }
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "A higher bill arrives as one number. By then the shift that caused it is weeks old, and electrical, production and maintenance each have their own version."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "A record of what ran, what waited and who decided settles that quickly. It also shows what to fix. Sometimes the cause of a power peak is a gauge that was out for repair."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Five checks for this week"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "One furnace.",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": " Take yesterday’s temperature chart and lay the load times beside it. Mark every stretch that was hot and empty, and ask what the next batch was waiting for."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "Eight weekends.",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": " From the production plan, count how many had no batches. For those, look up what the furnaces drew, and do the sum above."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "One morning.",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": " Write down when each furnace and compressor started, and when the first job did. The gap is your room to move."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "One CNC cell.",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": " List only the stops longer than thirty minutes, with the cause beside each. Three days are enough to see which cause keeps returning."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "One page for a power cut.",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": " Agree with production, quality and electrical which loads must run and which starts can move. Pin it where the shift in charge can see it."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "All of this needs records from two departments on the same table. One rule stays fixed throughout: "
+        },
+        {
+          "type": "text",
+          "text": "nobody shortens a qualified recipe to save power.",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": " The room to improve is in loading and timing."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Where Stamped fits"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "Stamped reads what the plant already records: furnace and machine states, load confirmations, production deadlines and past runs. It brings them together, so nobody has to keep another system up to date."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "When a furnace is about to be held for a load that is not ready, the person who owns that decision hears about it while there is still time to act, with the reason attached. "
+        },
+        {
+          "type": "text",
+          "text": "The plant decides what happens next.",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

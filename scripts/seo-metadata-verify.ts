@@ -38,7 +38,7 @@ if (aboutCanonical !== "https://stamped.work/about") {
   failures.push(`About canonical expected https://stamped.work/about, got ${aboutCanonical}`);
 }
 
-const lastmods = ["/", "/about", "/solutions/process"].map((path) => ({
+const lastmods = ["/", "/about", "/solutions"].map((path) => ({
   path,
   date: getStaticPageLastModified(path)?.toISOString() ?? "missing",
 }));
@@ -87,15 +87,15 @@ function assertNoProductJsonLd(route: string, html: string): void {
   }
 }
 
-for (const route of ["/", "/about", "/solutions/process"]) {
+for (const route of ["/", "/about", "/solutions"]) {
   const html =
-    route === "/solutions/process"
-      ? readFileSync(join(root, ".next/server/app/solutions/process.html"), "utf-8")
+    route === "/solutions"
+      ? readFileSync(join(root, ".next/server/app/solutions.html"), "utf-8")
       : readBuiltHtml(route);
   assertNoProductJsonLd(route, html);
 }
 
-if (absoluteUrl("/solutions/process") !== "https://stamped.work/solutions/process") {
+if (absoluteUrl("/solutions") !== "https://stamped.work/solutions") {
   failures.push("Non-root absoluteUrl should not add trailing slash");
 }
 

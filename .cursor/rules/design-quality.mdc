@@ -1,0 +1,13 @@
+---
+description: Quality bar for anything a visitor sees - pages, animation, images, copy
+alwaysApply: true
+---
+
+# Design quality
+
+Before changing anything a visitor sees, read `docs/design/QUALITY_BAR.md`. Before building an animation, also read `docs/design/SCENE_GUIDE.md`.
+
+- Every picture starts from a real plant object or document. If it would fit another company's site, redraw it.
+- One idea per screen, and the picture owns the screen.
+- Look at each scene at five or more scroll positions, at 1440 and 390 pixels, before calling it done.
+- Unmeasured figures are shown as targets.

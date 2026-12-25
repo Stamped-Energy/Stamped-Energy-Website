@@ -2,6 +2,8 @@
 
 ## Project
 
+**Anything a visitor will see is held to [`docs/design/QUALITY_BAR.md`](docs/design/QUALITY_BAR.md).** Read it first, then [`docs/design/SCENE_GUIDE.md`](docs/design/SCENE_GUIDE.md) if the work moves. The current site is the reference for look and finish. Start new scenes from [`design-library/kit/`](design-library/kit/README.md), which has approved frames, starter files, editable drawings and preview tools.
+
 Main website for Stamped Energy. Read [`docs/design/INSPIRATION.md`](docs/design/INSPIRATION.md) before design work, and add an entry when a new reference is used. **Editorial design system (locked 22 Dec 2026):** [`DESIGN.md`](DESIGN.md), [`docs/design/brand-tokens.md`](docs/design/brand-tokens.md), and handoff assets in [`docs/design/v2-handoff/`](docs/design/v2-handoff/) (`STAMPED_WEBSITE_DESIGN_SYSTEM.md`, `FORGIS_MOTION_STUDY.md`, SVGs, motion prototype).
 
 ## Copy SSOT
@@ -42,14 +44,15 @@ Before completion:
 | `docs/openmontage-brand/references/homepage-animation-backlog.md` | **Homepage MotionSlots** — A00–A12 + B01 shipped. Twin: OpenMontage `brand/stamped/references/…` |
 | `external/brand/` | Portable public copy canon for agents in the platform pack |
 
-## Open work — homepage animations
+## Homepage scenes
 
-Hero (A00), problem (A01–A03), product (A04), How it works pin with stage visuals (A05–A08), solutions area loops (A09–A12) and Impact rule draw (B01) are shipped (ADR-036). Optional P1 polish is inventoried in [`docs/openmontage-brand/references/homepage-animation-backlog.md`](docs/openmontage-brand/references/homepage-animation-backlog.md). Status checkbox: `PROGRESS.md`.
+The homepage is built from the scroll scenes in `components/v2/home/`. The older MotionSlot backlog is kept for history only.
 
 ## Rule Activation
 
 | Rule | When |
 |------|------|
+| design-quality | Always, for anything a visitor sees |
 | rule-awareness | Always - load all rules before acting |
 | think-before-code, briefing | Always - route to thinking skills before non-trivial build |
 | planning, communication, documentation | Always |

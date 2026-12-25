@@ -50,10 +50,10 @@ export type IndustryMatrixRow = {
 };
 
 export const IMPROVEMENT_AREA_LABELS: Record<ImprovementAreaKey, { label: string; href: string }> = {
-  process: { label: "Process", href: "/solutions/process" },
-  quality: { label: "Quality", href: "/solutions/quality" },
-  planning: { label: "Planning", href: "/solutions/planning" },
-  maintenance: { label: "Maintenance", href: "/solutions/maintenance" },
+  process: { label: "Process", href: "/solutions#process" },
+  quality: { label: "Quality", href: "/solutions#quality" },
+  planning: { label: "Planning", href: "/solutions#planning" },
+  maintenance: { label: "Maintenance", href: "/solutions#maintenance" },
 };
 
 export const industriesContent = {
@@ -64,7 +64,7 @@ export const industriesContent = {
       "Stamped is built for auto-component, steel and cement plants, and the same four areas apply in pharma and chemical plants. Each page below explains what Stamped looks at there.",
     heroImageSrc: INDUSTRY_IMAGES.forging,
     heroImageAlt: "Forging press line on an auto-component plant floor",
-    primaryCta: { label: "Explore auto components", href: "/industries/automotive" } satisfies CtaLink,
+    primaryCta: { label: "Explore auto components", href: "/industries#automotive" } satisfies CtaLink,
     secondaryCta: { label: "Book a site survey", href: "/contact" } satisfies CtaLink,
     thesis: {
       eyebrow: "Across industries",
@@ -79,7 +79,7 @@ export const industriesContent = {
         {
           id: "automotive",
           name: "Auto components",
-          href: "/industries/automotive",
+          href: "/industries#automotive",
           cells: {
             process: "Restarts, die and heater temperature, shot and cure settings",
             quality: "Lots at risk of rejection, audit and 8D records",
@@ -90,7 +90,7 @@ export const industriesContent = {
         {
           id: "steel",
           name: "Steel",
-          href: "/industries/steel",
+          href: "/industries#steel",
           cells: {
             process: "Charge mix, power practice and tap temperature",
             quality: "Chemistry misses and rolling rejects",
@@ -101,7 +101,7 @@ export const industriesContent = {
         {
           id: "cement",
           name: "Cement",
-          href: "/industries/cement",
+          href: "/industries#cement",
           cells: {
             process: "Kiln stability, false air, mill settings",
             quality: "Free lime and fineness",
@@ -112,7 +112,7 @@ export const industriesContent = {
         {
           id: "pharma",
           name: "Pharma",
-          href: "/industries/pharma",
+          href: "/industries#pharma",
           cells: {
             process: "Granulation, drying and compression",
             quality: "Deviations, OOS and batch records",
@@ -123,7 +123,7 @@ export const industriesContent = {
         {
           id: "chemical",
           name: "Chemicals",
-          href: "/industries/chemical",
+          href: "/industries#chemical",
           cells: {
             process: "Batch phases against your best batches",
             quality: "Off-spec batches and certificates",
@@ -143,7 +143,7 @@ export const industriesContent = {
           id: "automotive",
           slug: "automotive",
           name: "Auto components",
-          href: "/industries/automotive",
+          href: "/industries#automotive",
           imageSrc: INDUSTRY_IMAGES.dieCasting,
           imageAlt: "Auto-component plant floor",
           equipment: ["Scrap", "Customer complaints", "Audits", "On-time delivery"],
@@ -154,7 +154,7 @@ export const industriesContent = {
           id: "steel",
           slug: "steel",
           name: "Steel",
-          href: "/industries/steel",
+          href: "/industries#steel",
           imageSrc: INDUSTRY_IMAGES.steel,
           imageAlt: "Hot steel billets on a rolling mill line",
           equipment: ["Power per tonne", "Heat chemistry", "Yield", "Cobbles"],
@@ -165,7 +165,7 @@ export const industriesContent = {
           id: "cement",
           slug: "cement",
           name: "Cement",
-          href: "/industries/cement",
+          href: "/industries#cement",
           imageSrc: INDUSTRY_IMAGES.cement,
           imageAlt: "Cement plant with silos and kiln at twilight",
           equipment: ["Kiln stability", "Free lime", "Heat and power per tonne", "Kiln stops"],
@@ -176,7 +176,7 @@ export const industriesContent = {
           id: "pharma",
           slug: "pharma",
           name: "Pharma",
-          href: "/industries/pharma",
+          href: "/industries#pharma",
           imageSrc: INDUSTRY_IMAGES.pharma,
           imageAlt: "Operators in a pharmaceutical cleanroom",
           equipment: ["Right first time", "Deviations", "Batch records", "HVAC and utilities"],
@@ -187,7 +187,7 @@ export const industriesContent = {
           id: "chemical",
           slug: "chemical",
           name: "Chemicals",
-          href: "/industries/chemical",
+          href: "/industries#chemical",
           imageSrc: INDUSTRY_IMAGES.chemical,
           imageAlt: "Chemical plant towers and piping",
           equipment: ["Reactor yield", "Cycle time", "Off-spec batches", "Steam and cooling"],
@@ -205,7 +205,7 @@ export const industriesContent = {
         {
           id: "forging",
           name: "Forging",
-          href: "/industries/automotive#forging",
+          href: "/industries#automotive",
           imageSrc: INDUSTRY_IMAGES.forging,
           imageAlt: "Forging press line",
           focus: "Billet temperature, restarts, die temperature and press pacing.",
@@ -213,7 +213,7 @@ export const industriesContent = {
         {
           id: "heat-treatment",
           name: "Heat treatment",
-          href: "/industries/automotive#heat-treatment",
+          href: "/industries#automotive",
           imageSrc: INDUSTRY_IMAGES.heatTreatment,
           imageAlt: "Heat treatment furnace in operation",
           focus: "Quench and ageing, furnace loading and idle hours.",
@@ -221,7 +221,7 @@ export const industriesContent = {
         {
           id: "precision-machining",
           name: "Precision machining",
-          href: "/industries/automotive#precision-machining",
+          href: "/industries#automotive",
           imageSrc: INDUSTRY_IMAGES.machining,
           imageAlt: "CNC machining centre",
           focus: "Tool life, first-off rejection and setups.",
@@ -229,7 +229,7 @@ export const industriesContent = {
         {
           id: "die-casting",
           name: "Die casting",
-          href: "/industries/automotive#die-casting",
+          href: "/industries#automotive",
           imageSrc: INDUSTRY_IMAGES.dieCasting,
           imageAlt: "Molten metal pour on a die-casting line",
           focus: "Porosity, die temperature, shot profile and holding furnaces.",
@@ -237,7 +237,7 @@ export const industriesContent = {
         {
           id: "rubber-moulding",
           name: "Rubber moulding",
-          href: "/industries/automotive#rubber-moulding",
+          href: "/industries#automotive",
           imageSrc: INDUSTRY_IMAGES.rubberMoulding,
           imageAlt: "Rubber moulding presses",
           focus: "Cure settings per compound batch, flash, voids and idle presses.",
@@ -274,7 +274,7 @@ export const industriesContent = {
       tagline: "Less scrap reaches your OEM.",
       description:
         "We are starting with forging, heat-treatment and machining plants that supply OEMs, where a single rejection can cost far more than the part itself.",
-      href: "/industries/automotive",
+      href: "/industries#automotive",
       heroImageSrc: INDUSTRY_IMAGES.forging,
       heroImageAlt: "Forging press line on an auto-component plant floor",
       segments: [],
@@ -288,7 +288,7 @@ export const industriesContent = {
       tagline: "More good tonnes from every heat.",
       description:
         "Melt-shop yield and power per tonne, heat chemistry right the first time, and rolling without cobbles or quality rejects.",
-      href: "/industries/steel",
+      href: "/industries#steel",
       heroImageSrc: INDUSTRY_IMAGES.steel,
       heroImageAlt: "Hot steel billets on a rolling mill line",
       segments: [],
@@ -302,7 +302,7 @@ export const industriesContent = {
       tagline: "More good clinker from the kiln you already run.",
       description:
         "Kiln stability, heat and power per tonne, free lime and fineness, and fewer kiln and mill stops.",
-      href: "/industries/cement",
+      href: "/industries#cement",
       heroImageSrc: INDUSTRY_IMAGES.cement,
       heroImageAlt: "Cement plant with silos and kiln at twilight",
       segments: [],
@@ -315,7 +315,7 @@ export const industriesContent = {
       name: "Pharma",
       tagline: "More batches right the first time.",
       description: "Batch consistency, deviations and batch records, campaign planning, and HVAC and utilities.",
-      href: "/industries/pharma",
+      href: "/industries#pharma",
       heroImageSrc: INDUSTRY_IMAGES.pharma,
       heroImageAlt: "Operators in a pharmaceutical cleanroom",
       segments: [],
@@ -328,7 +328,7 @@ export const industriesContent = {
       name: "Chemicals",
       tagline: "More on-spec batches from the reactors you already have.",
       description: "Reactor yield, batch cycle time, off-spec batches, and steam and cooling.",
-      href: "/industries/chemical",
+      href: "/industries#chemical",
       heroImageSrc: INDUSTRY_IMAGES.chemical,
       heroImageAlt: "Chemical plant towers and piping",
       segments: [],

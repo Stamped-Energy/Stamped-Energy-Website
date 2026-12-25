@@ -52,6 +52,11 @@ export function validateContactSubmission(
     return { ok: false, error: "Company name is required.", field: "company" };
   }
 
+  // Far longer than any real answer, so only a flood is turned away.
+  if ([name, company, location, whatsapp].some((v) => v.length > 200) || billSize.length > 2000) {
+    return { ok: false, error: "That is longer than the form can take. Please shorten it." };
+  }
+
   const hasWhatsapp = whatsapp.length > 0;
   const hasEmail = email.length > 0;
 

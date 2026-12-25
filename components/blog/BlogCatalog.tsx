@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 
+import { RevealHeading } from "@/components/v2/shared/RevealHeading";
 import { BlogPostCard } from "@/components/blog/BlogPostCard";
 import { BLOG_CATEGORIES } from "@/lib/blog/constants";
 import type { BlogPostListItem } from "@/lib/blog/posts";
@@ -11,6 +11,8 @@ import { cn } from "@/lib/utils";
 
 type BlogCatalogProps = {
   initialPosts: BlogPostListItem[];
+  /** Topics that have at least one note. */
+  topics: string[];
   initialHasMore: boolean;
   initialPage: number;
 };
@@ -35,19 +37,17 @@ function SearchIcon({ className }: { className?: string }) {
 
 export function BlogCatalog({
   initialPosts,
+  topics,
   initialHasMore,
   initialPage,
 }: BlogCatalogProps) {
-  const searchParams = useSearchParams();
-  const urlSearch = searchParams.get("search")?.trim() ?? "";
   const [posts, setPosts] = useState(initialPosts);
   const [activeCategory, setActiveCategory] = useState("all");
-  const [search, setSearch] = useState(urlSearch);
+  const [search, setSearch] = useState("");
   const [page, setPage] = useState(initialPage);
   const [hasMore, setHasMore] = useState(initialHasMore);
   const [isLoading, setIsLoading] = useState(false);
   const [fetchError, setFetchError] = useState<string | null>(null);
-  const [hydratedSearch, setHydratedSearch] = useState(false);
 
   const fetchPosts = useCallback(
     async (options: { page: number; category: string; search: string; append: boolean }) => {
@@ -88,14 +88,15 @@ export function BlogCatalog({
     [],
   );
 
+  // Read after load, not with useSearchParams: that would leave the notes out of the served HTML.
   useEffect(() => {
-    if (hydratedSearch || !urlSearch) {
+    const urlSearch = new URLSearchParams(window.location.search).get("search")?.trim();
+    if (!urlSearch) {
       return;
     }
-    setHydratedSearch(true);
     setSearch(urlSearch);
     void fetchPosts({ page: 1, category: "all", search: urlSearch, append: false });
-  }, [fetchPosts, hydratedSearch, urlSearch]);
+  }, [fetchPosts]);
 
   const handleCategoryChange = async (categoryId: string) => {
     setActiveCategory(categoryId);
@@ -107,9 +108,12 @@ export function BlogCatalog({
     await fetchPosts({ page: 1, category: activeCategory, search, append: false });
   };
 
+  // The newest note leads, and the rest follow in a grid. A few notes alone are each shown large.
+  const large = (index: number) => index === 0 || (!hasMore && posts.length < 4);
+
   const filterButtonClass = (isActive: boolean) =>
     cn(
-      "shrink-0 whitespace-nowrap rounded-full border px-4 py-2 font-mono text-[0.62rem] font-semibold uppercase tracking-[0.12em] transition-colors",
+      "shrink-0 whitespace-nowrap rounded-full border px-5 py-2.5 font-display text-[0.95rem] font-medium transition-colors",
       isActive
         ? "border-secondary bg-secondary text-white"
         : "border-outline-variant bg-white text-on-surface-variant hover:border-on-surface/40 hover:text-on-surface",
@@ -119,14 +123,14 @@ export function BlogCatalog({
     <section
       id="blog-catalog"
       data-nav-theme="light"
-      className="scroll-mt-20 bg-[#F6F6F7] py-20 md:py-28"
+      className="scroll-mt-20 bg-[#F6F6F7] py-14 md:py-20"
     >
       <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <h2 className="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-medium tracking-[-0.028em] text-on-surface">
+            <RevealHeading className="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-medium tracking-[-0.028em] text-on-surface">
               Browse by topic
-            </h2>
+            </RevealHeading>
           </div>
 
           <form onSubmit={handleSearch} className="flex w-full gap-2 md:w-auto md:min-w-[22rem]" role="search">
@@ -135,11 +139,12 @@ export function BlogCatalog({
             </label>
             <input
               id="blog-search"
+              name="search"
               type="search"
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               placeholder="Search field notes..."
-              className="h-11 min-w-0 flex-1 rounded-full border border-outline-variant bg-white px-5 text-sm text-on-surface outline-none placeholder:text-on-surface-variant/65 focus:border-primary"
+              className="h-11 min-w-0 flex-1 rounded-full border border-outline-variant bg-white px-5 text-base text-on-surface outline-none placeholder:text-on-surface-variant/65 focus:border-primary"
             />
             <button
               type="submit"
@@ -164,7 +169,7 @@ export function BlogCatalog({
             >
               All
             </button>
-            {BLOG_CATEGORIES.map((category) => (
+            {BLOG_CATEGORIES.filter((category) => topics.includes(category.id)).map((category) => (
               <button
                 key={category.id}
                 type="button"
@@ -180,9 +185,9 @@ export function BlogCatalog({
         </div>
 
         {posts.length > 0 ? (
-          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {posts.map((post) => (
-              <BlogPostCard key={post.id} post={post} />
+          <div aria-busy={isLoading} className={cn("mt-10 grid gap-6 transition-opacity duration-200 md:grid-cols-2 lg:grid-cols-3", isLoading && "opacity-50")}>
+            {posts.map((post, index) => (
+              <BlogPostCard key={post.id} post={post} large={large(index)} className={large(index) ? "md:col-span-2 lg:col-span-3" : undefined} />
             ))}
           </div>
         ) : null}

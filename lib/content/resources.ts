@@ -1,10 +1,5 @@
 import type { ResourceCard } from "./types";
 
-const RESOURCE_IMAGES = {
-  dieCasting: "/industries/die-casting.jpeg",
-  heatTreatment: "/industries/heat-treatment.webp",
-} as const;
-
 /** Homepage resources fallback (used when the CMS is unavailable). Copy v3: "Notes from the plant floor." */
 export const resourcesContent = {
   eyebrow: "Resources",
@@ -13,27 +8,26 @@ export const resourcesContent = {
     "Field notes and write-ups from Indian plant floors, on process, quality, planning, maintenance and energy.",
   items: [
     {
-      id: "die-cast-blog",
+      id: "forging-line-blog",
       type: "blog",
-      title: "Why shift-start kills die casting margins",
-      description:
-        "Furnace pre-heat overlap, holding loads, and the demand peak your incomer meter sees every morning.",
-      href: "/blog/shift-start-die-casting-margins",
+      title: "How a forging line cut overheating scrap by 54%",
+      description: "Hot billets caught early, fewer reheats, and each defect traced back to its cause.",
+      href: "/blog/forging-line-overheating-scrap",
       tag: "Blog",
-      imageSrc: RESOURCE_IMAGES.dieCasting,
-      imageAlt: "Die casting cell at shift start",
+      imageSrc: "/blog/forging-note/cover.webp",
+      imageAlt: "A glowing bar in a dark forging machine",
       readMoreLabel: "Read the note →",
     },
     {
-      id: "ht-blog",
+      id: "precision-floor-blog",
       type: "blog",
-      title: "Weekend furnace holding: the silent cost",
+      title: "The expensive hours look like a normal shift",
       description:
-        "How batch heat treatment furnaces stay hot through the weekend with no parts scheduled, and what to do about it.",
-      href: "/blog/weekend-furnace-holding-heat-treatment-cost",
+        "Furnaces held hot for no batch, crowded shift starts, and five checks for this week. From one precision plant in Faridabad.",
+      href: "/blog/faridabad-precision-plant-floor-lessons",
       tag: "Blog",
-      imageSrc: RESOURCE_IMAGES.heatTreatment,
-      imageAlt: "Batch heat treatment furnace",
+      imageSrc: "/blog/floor-note/machine-hall.webp",
+      imageAlt: "A machining hall with parts waiting in crates",
       readMoreLabel: "Read the note →",
     },
   ] satisfies ResourceCard[],

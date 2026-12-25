@@ -1,0 +1,43 @@
+/** /solutions copy, one row per agent. Examples are illustrative and carry no measured result. */
+export const agentRows = [
+  {
+    id: "process",
+    name: "Process",
+    promise: "Finds the setting each machine runs best at.",
+    how: "It learns how the machine behaves from your best runs, then tries the next setting on the model. What works there is trialled on matched batches before it stays.",
+    to: "process engineer",
+    example: "This batch is heating slower than your best runs of the same grade. Raising the setpoint within the agreed band brings it back.",
+    figure: { value: "Up to 15%", label: "better process efficiency" },
+    drawing: "An injection moulding machine with its barrel temperature settling inside an approved band",
+  },
+  {
+    id: "quality",
+    name: "Quality",
+    promise: "Catches the batch while it can still be saved.",
+    how: "It joins process readings, material and lab results for every lot. When one starts to look like the lots that failed, it says so, with the likely causes ranked and the records beside them.",
+    to: "quality engineer",
+    example: "Lot 3307 may miss its hardness. The likeliest cause is the press stop at 11:40. Hold it before hardening.",
+    figure: { value: "Up to 40%", label: "less scrap" },
+    drawing: "A turning centre with one doubtful lot marked among good ones",
+  },
+  {
+    id: "planning",
+    name: "Planning",
+    promise: "Rebuilds the plan when the shift changes.",
+    how: "A breakdown, a rush order or late material changes everything after it. It tries the workable sequences on the model and shows what each does to output, energy and dates.",
+    to: "production planner",
+    example: "Press 2 is down until 4 pm. Running Friday's order first keeps it on time and the furnace full.",
+    figure: { value: "Up to 20%", label: "more orders on time", target: true },
+    drawing: "A conveyor of parts with its jobs moving into a better order",
+  },
+  {
+    id: "maintenance",
+    name: "Maintenance",
+    promise: "Notices a machine wearing before it stops.",
+    how: "It learns what healthy looks like for each machine from the signals it already gives. When one moves away from that, your team gets the likely part and the cheapest hour to fix it.",
+    to: "maintenance lead",
+    example: "Compressor 1 has run loaded for longer every day this week with no change in demand. Check for a leak on Line B at Sunday's stop.",
+    figure: { value: "Up to 30%", label: "less downtime" },
+    drawing: "A screw compressor with its load cycles growing longer through the week",
+  },
+] as const;

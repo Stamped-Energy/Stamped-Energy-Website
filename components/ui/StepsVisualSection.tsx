@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import { RevealHeading } from "@/components/v2/shared/RevealHeading";
 import { SolutionMediaSlot } from "@/components/solutions/SolutionMediaSlot";
 import { ScrollDriftCard } from "@/components/v2/shared/ScrollMotion";
 import { cn } from "@/lib/utils";
@@ -21,9 +22,9 @@ export function StepsVisualSection({ id, heading, paragraph, steps, visual, clas
       <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
         <div className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
           <div className="min-w-0">
-            <h2 className="max-w-xl text-balance font-display text-[clamp(1.9rem,3.3vw,2.85rem)] font-medium leading-[1.06] tracking-[-0.028em] text-on-surface">
+            <RevealHeading className="max-w-xl text-balance font-display text-[clamp(1.9rem,3.3vw,2.85rem)] font-medium leading-[1.06] tracking-[-0.028em] text-on-surface">
               {heading}
-            </h2>
+            </RevealHeading>
             <p className="mt-5 max-w-xl text-[0.98rem] leading-8 text-on-surface-variant">
               {paragraph}
             </p>

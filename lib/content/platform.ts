@@ -241,33 +241,33 @@ export const platformContent = {
   faq: [
     {
       id: "data",
-      question: "What data does Stamped use?",
+      question: "What data does Stamped need to start?",
       answer:
-        "Stamped reads from your machines, control systems, meters, ERP, quality registers and what operators enter, then lines up the clocks, units and names, because each system records them its own way.",
-    },
-    {
-      id: "install",
-      question: "Do we need to install new hardware or another system?",
-      answer:
-        "No hardware retrofit is needed to get started. Stamped is software that works with the systems your plant already runs, and it is not another MES or CMMS: your MES, ERP and SCADA are where the data comes from.",
+        "Whatever your plant records now: controller and SCADA exports, meters, load cards, lab sheets, ERP, Excel and paper registers. Stamped lines up the clocks, units and names, and flags gaps instead of guessing.",
     },
     {
       id: "ranked",
-      question: "How does Stamped decide which actions come first?",
+      question: "How does Stamped decide which problem to fix first?",
       answer:
-        "Stamped builds models of each line from its own history to learn what normal looks like and spot where efficiency is lost. Each possible fix is checked against the day's plan and production constraints, and what is left is ranked by what it is costing you.",
+        "Each possible fix is tried on the model and checked against the day's plan. What is left is ranked by what the loss is costing you.",
     },
     {
       id: "reach",
-      question: "How do actions reach the team?",
+      question: "How do recommendations reach the shop floor?",
       answer:
-        "Each action goes to its owner on WhatsApp or on screen, with what to do, by when and why, and your team decides. It stays open until it is closed, and every decision and result is kept on record.",
+        "Each recommendation goes to the person who owns that work, on WhatsApp or on screen, with what to do, by when and why. Their decision and the result stay on record.",
     },
     {
       id: "checked",
-      question: "How do we know a change worked?",
+      question: "How do you prove that a change worked?",
       answer:
-        "Once your team makes a change, Stamped checks the result against your own baseline. What each result shows goes back into the models, so the next recommendation is better.",
+        "The result is compared with matched batches from the same line, in the units your team already tracks. What it shows goes back into the model.",
+    },
+    {
+      id: "replace",
+      question: "Does Stamped replace our MES, ERP or SCADA?",
+      answer:
+        "No. MES, ERP and SCADA record and run the plant. Stamped reads what they record, tests changes on a model and recommends the ones that hold up. Your tools stay where they are.",
     },
   ] satisfies IndustryFaqItem[],
 } as const;

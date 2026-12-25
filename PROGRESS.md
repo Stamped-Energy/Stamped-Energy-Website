@@ -2,6 +2,23 @@
 
 ## Current Phase
 
+**Edgeless floor, carts and working machines (ADR-061)** on branch `feat/editorial-polish-pass`: records start as a loose pile and are straightened onto one clock; every plant scene has a floor that fades out, shadows on the grid and carts in an open aisle; Platform and Agents machines are put together part by part; the press, kiln and tower fan move; the engineer's signature is redrawn.
+
+**Record cards and exploded assembly (ADR-060)** on branch `feat/editorial-polish-pass`: Home's records open as six straight cards that close to rows and open out onto one clock; each machine is built in four or five steps on a centre line, with the camera on the machine being built.
+
+**Straight lines and counted marks (ADR-059)** on branch `feat/editorial-polish-pass`: results and limits restored; furnace, investment, records and agents redrawn after the owner's review, with their own phone and tablet layouts. Replaces ADR-058.
+
+**Review pass and design kit (ADR-057)** on branch `feat/editorial-polish-pass`: every page reviewed for design, shop-floor accuracy and code; a separate preview copy for outside opinions; reusable design material in `design-library/kit/`.
+**Refinement pass (ADR-056)** on branch `feat/editorial-polish-pass`: the opening builds a detailed forge line from its parts, the decisions section uses four real plant documents, quality and drift graphics are redrawn, planning has a target figure, and the quality bar is written down in `docs/design/QUALITY_BAR.md`.
+
+**Records opening and wider decisions (ADR-055)** on branch `feat/editorial-polish-pass`: Home opens with loose paper records that line up on one clock and become the ground of the plant model; the decisions scene covers orders, settings, material and investment; the results have their own scene; Platform describes each agent more fully; the Faridabad note is a four-minute read with its own pictures.
+
+**Element mix pass (ADR-054)** on branch `feat/editorial-polish-pass`: the isometric machines are kept to the Home records and world model scenes, the Platform plant and the Agents hero. Decisions, agents, limits and results on Home are flat data graphics, the plug-in section lines up six real records, the About story is told in photographs, the footer drawing is clean, and the article page has a new layout with the latest note bundled for previews without a database. No pull request yet, waiting for the owner's review.
+
+**Plant model pass (ADR-052)** on branch `feat/editorial-polish-pass`: records now draw a plant model, a simulation scene tries three decisions on it, the Platform, Agents, Industries, About and survey pages are rebuilt, and the site is down to seven main pages. No pull request yet, waiting for the owner's review.
+
+**Site audit and polish pass (ADR-051)** on branch `feat/editorial-polish-pass`: the homepage follows one example lot from records to model to limits, headings rise line by line, the closing section is full width, and inner pages lose their tiny uppercase labels and warm off-white grounds. Notes in `docs/design-notes/2026-12-23-site-audit-and-polish-pass.md`.
+
 **Self-improving system on the site (ADR-042):** `/platform` has a new section, "A system that gets better every week.", with its own animation, and an "Ask your plant" item; How it works mentions the once-a-shift sweep; the homepage calls Stamped a self-improving agentic system, says the models retrain on each result, and adds the FAQ "Does Stamped get better over time?".
 
 **Motion, mobile and solution pages (ADR-041):** the What Stamped does animation resumes instead of replaying after scrolling away; How it works and `/platform` no longer run past a phone screen; solution pages have two-sentence intros, four example actions each and a new "How Stamped ..." section with an animation per area.
@@ -72,6 +89,7 @@
 - [x] **Four-outcome copy pass (ADR-030)** - H1 Turn plant data into action; hero Rx carousel + Asset Health examples; snapshots synced; two pillars unchanged
 - [x] **CMS rich-text H1 (ADR-031)** - TipTap levels 1–3; H1 toolbar; larger `.rich-article h1`; markdown `#` import; AI prompts updated
 - [x] **Resources IA consolidation (ADR-032)** - `/resources` removed; 308 → `/case-studies`; nav/footer Resources unified; BlogHero plant photo; guides SSOT deleted; `npm run build` green
+- [x] **Anatomy pass (ADR-053, 2026-12-23)** - every plant scene drawn from the anatomy machines, new hero film, approved figures on Home and Agents, plug-in scene on Platform, shrinking navbar restored
 
 ## Remaining Phases
 

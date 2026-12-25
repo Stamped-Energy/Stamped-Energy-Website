@@ -14,27 +14,20 @@ export default function GlobalError({ error, reset }: ErrorProps) {
   }, [error]);
 
   return (
-    <div className="flex min-h-[60vh] flex-col items-center justify-center px-6 py-16 text-center">
-      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">Something went wrong</p>
-      <h1 className="mt-3 max-w-md text-2xl font-bold text-on-surface">This page did not load correctly</h1>
-      <p className="mt-3 max-w-sm text-sm leading-6 text-on-surface-variant">
-        Try again or refresh the page. If the problem continues, navigate from the home page.
-      </p>
-      <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-        <button
-          type="button"
-          onClick={reset}
-          className="inline-flex h-11 items-center justify-center rounded-md border-2 border-primary bg-primary px-5 text-sm font-semibold text-on-primary"
-        >
-          Try again
-        </button>
-        <Link
-          href="/"
-          className="inline-flex h-11 items-center justify-center rounded-md border-2 border-primary px-5 text-sm font-semibold text-primary"
-        >
-          Go home
-        </Link>
+    <section data-nav-theme="light" className="flex min-h-[100svh] items-center bg-white">
+      <div className="mx-auto w-full max-w-[1400px] px-5 py-32 sm:px-6 lg:px-10">
+        <h1 className="max-w-[12ch] font-display text-[clamp(2.8rem,7vw,6.6rem)] font-medium leading-[0.97] tracking-[-0.048em] text-on-surface">
+          This page did not load.
+        </h1>
+        <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5 font-display text-[1.05rem] font-medium">
+          <button type="button" onClick={reset} className="v2-cta-pill v2-cta-wipe inline-flex h-12 cursor-pointer items-center bg-primary px-7 text-[0.95rem] text-white transition-all hover:brightness-[1.05]">
+            Try again
+          </button>
+          <Link href="/" className="border-b border-on-surface/30 pb-0.5 text-on-surface hover:border-primary hover:text-primary">
+            Back to home
+          </Link>
+        </div>
       </div>
-    </div>
+    </section>
   );
 }

@@ -1,0 +1,140 @@
+"use client";
+
+import { useRef } from "react";
+
+import { drawClock, drawSheet, looseOf, SHEETS, type Rect } from "@/components/v2/home/record-sheets";
+import { usePlantCanvas } from "@/components/v2/plant/usePlantCanvas";
+import { useAssemblyPictures, usePlantSprites } from "@/components/v2/plant/usePlantSprites";
+import { RevealHeading } from "@/components/v2/shared/RevealHeading";
+import { lerp, sampleWindow, smootherstep } from "@/lib/motion/scroll-curve";
+import { useTrack } from "@/lib/motion/useTrack";
+import { centreOf, drawAnatomyPlant, fitScale, FORGE, project, type AnatomyView, type Finish } from "@/lib/plant/anatomy";
+import { serving } from "@/lib/plant/ground";
+
+const FINISHES: readonly Finish[] = ["ink", "hot"];
+const MACHINES = FORGE.machines.map((m) => m.id);
+/** Reduced motion: the loose sheets, one clock, the finished plant. */
+const STILLS = [0, 0.36, 1] as const;
+/** When the first machine starts, the gap to the next, and how long each one takes. */
+const BUILD = { from: 0.52, gap: 0.024, long: 0.25 } as const;
+
+const step = (p: number, from: number, to: number) => smootherstep((p - from) / (to - from));
+
+/** Six loose records are straightened onto one clock and lie down. Their marks clear, and the whole plant rises on that ground in three layers: beds, bodies, then what is fitted last. */
+export function V2RecordsToModel() {
+  const trackRef = useRef<HTMLElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const partRefs = useRef<(HTMLDivElement | null)[]>([]);
+  usePlantSprites(trackRef, FORGE, FINISHES);
+  useAssemblyPictures(trackRef, FORGE.folder, MACHINES, true);
+
+  const enter = useTrack(trackRef, undefined, { start: "top 90%", end: "top top" });
+  const progress = useTrack(
+    trackRef,
+    (p) => {
+      const windows = [[-2, -1, 0.4, 0.46], [-2, -1, 0.12, 0.18], [0.2, 0.26, 0.4, 0.46], [0.48, 0.55, 2, 3]] as const;
+      partRefs.current.forEach((el, i) => {
+        if (el) el.style.opacity = sampleWindow(p, windows[i]).toFixed(3);
+      });
+    },
+    { restSteps: STILLS },
+  );
+
+  usePlantCanvas(canvasRef, (ctx, w, h, seconds) => {
+    const p = progress.current;
+    const wide = w >= 900;
+    const font = getComputedStyle(canvasRef.current!).fontFamily;
+    const gutter = wide ? Math.max(40, (w - 1400) / 2 + 40) : 20;
+    const box: Rect = { x: gutter, y: h * (wide ? 0.36 : 0.31), w: w - gutter * 2, h: h * (wide ? 0.49 : 0.53) };
+
+    // The camera holds the whole plant in view and only settles back a little, so there is one thing to watch.
+    const near = 1 - step(p, 0.5, 0.92);
+    const [mx, my] = centreOf(FORGE);
+    const full = wide ? fitScale(FORGE, w * 1.02, h * 0.95, 300) : fitScale(FORGE, w * 1.95, h * 0.85);
+    const view: AnatomyView = {
+      scale: full * lerp(1, 1.07, near),
+      cx: w * (wide ? 0.515 : 0.5),
+      cy: h * (wide ? 0.575 : 0.45),
+      focus: [mx, my, 0],
+    };
+
+    const lit = step(p, 0.3, 0.36);
+    const down = step(p, 0.38, 0.53);
+    const labels = 1 - step(p, 0.37, 0.42);
+    const marks = 1 - step(down, 0.3, 0.9);
+    const run = step(p, 0.94, 0.99);
+
+    if (down > 0.25)
+      drawAnatomyPlant(ctx, FORGE, view, {
+        finish: "ink",
+        floor: step(down, 0.28, 0.85),
+        build: (_, i) => (p - BUILD.from - i * BUILD.gap) / BUILD.long,
+        layers: true,
+        seconds,
+        carts: run,
+        // The finished plant runs: the machine the first cart has reached is the one that lights.
+        hot: (id) => run * 0.9 * serving(FORGE.loop, id, seconds, true),
+      });
+
+    if (marks > 0.004) {
+      // The rows face the screen until they lie down as the ground.
+      const [x0, y0, x1, y1] = FORGE.floor;
+      const [o, right, front] = [project([x0, y0, 0], view), project([x1, y0, 0], view), project([x0, y1, 0], view)];
+      const m = [(right.x - o.x) / box.w, (right.y - o.y) / box.w, (front.x - o.x) / box.h, (front.y - o.y) / box.h];
+      const flat = [m[0], m[1], m[2], m[3], o.x - m[0] * box.x - m[2] * box.y, o.y - m[1] * box.x - m[3] * box.y];
+      const mix = [1, 0, 0, 1, 0, 0].map((v, i) => lerp(v, flat[i], down));
+      ctx.save();
+      ctx.transform(mix[0], mix[1], mix[2], mix[3], mix[4], mix[5]);
+      ctx.globalAlpha = marks;
+      drawClock(ctx, box, SHEETS.length, { font, wide, show: step(p, 0.2, 0.3), labels, lit });
+      const row = box.h / SHEETS.length;
+      SHEETS.forEach((sheet, i) => {
+        // One sheet after another is straightened, and is already opening out as it lands, so the eye can follow each home.
+        const flat = step(p, 0.055 + i * 0.016, 0.16 + i * 0.016);
+        const open = step(p, 0.115 + i * 0.016, 0.225 + i * 0.016);
+        const { turn, ...card } = looseOf(sheet, w, h, wide);
+        // They are dropped in one by one, and lift a little as if air moved under them.
+        const drop = 1 - smootherstep(enter.current * 1.7 - i * 0.13);
+        card.y += drop * h * 0.55 + Math.sin(seconds * 0.7 + i * 1.7) * (wide ? 3.5 : 2);
+        drawSheet(ctx, sheet, card, { x: box.x, y: box.y + i * row, w: box.w, h: row }, { flat, open, turn: turn * (1 + drop * 2.4) + Math.sin(seconds * 0.5 + i * 2.3) * 0.006, font, wide, labels, lit });
+      });
+      ctx.restore();
+    }
+  });
+
+  const part = (i: number) => (el: HTMLDivElement | null) => {
+    partRefs.current[i] = el;
+  };
+  const big = "font-display text-[clamp(1.95rem,4.3vw,3.9rem)] font-medium leading-[1.01] tracking-[-0.038em] text-on-surface";
+  const small = "absolute bottom-0 left-0 font-display text-[1.05rem] font-medium leading-snug tracking-[-0.018em] text-on-surface md:text-[1.4rem]";
+
+  return (
+    <section ref={trackRef} id="records" data-nav-theme="light" className="relative min-h-[320svh] scroll-mt-20 bg-white md:min-h-[360svh] motion-reduce:min-h-[240svh]!">
+      <div className="sticky top-0 h-[100dvh] min-h-[600px] md:min-h-[620px] overflow-hidden">
+        <canvas
+          ref={canvasRef}
+          className="absolute inset-0 h-full w-full font-display"
+          role="img"
+          aria-label="Six loose plant records are straightened and set out on one clock. The rows lie down and clear into a factory floor, and a forge line of seven machines rises on it in three layers."
+        />
+        <div className="relative mx-auto flex h-full max-w-[1400px] flex-col justify-between px-5 pb-6 pt-20 sm:px-6 md:pb-12 md:pt-28 lg:px-10">
+          <div ref={part(0)}>
+            <RevealHeading className={`value-proposition max-w-[18ch] ${big}`}>Your plant already keeps the records.</RevealHeading>
+          </div>
+          <div className="relative">
+            <div ref={part(1)} className={small}>
+              Charts, registers, meters, books and cards, each kept by a different team.
+            </div>
+            <div ref={part(2)} style={{ opacity: 0 }} className={small}>
+              Stamped puts them on one clock.
+            </div>
+            <div ref={part(3)} style={{ opacity: 0 }}>
+              <h2 className={`max-w-[13ch] text-balance ${big}`}>Stamped turns them into a world model.</h2>
+              <p className="mt-3 max-w-[42ch] text-[1.02rem] leading-7 text-on-surface-variant md:mt-5 md:text-[1.12rem]">It runs the way your plant does, machine by machine.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

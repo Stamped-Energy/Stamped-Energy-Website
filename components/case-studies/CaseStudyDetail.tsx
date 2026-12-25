@@ -54,7 +54,7 @@ export function CaseStudyDetailView({ study }: CaseStudyDetailViewProps) {
           >
             ← Field notes
           </Link>
-          <p className="mt-5 font-mono text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-on-surface-variant">
+          <p className="mt-5 font-display text-[0.8rem] font-medium text-on-surface-variant">
             {study.tag ? `${study.categoryLabel} · ${study.tag}` : study.categoryLabel}
           </p>
           <h1 className="mt-4 max-w-3xl font-display text-[clamp(1.75rem,4vw,2.5rem)] font-medium leading-[1.08] tracking-[-0.03em] text-on-surface">
@@ -66,7 +66,7 @@ export function CaseStudyDetailView({ study }: CaseStudyDetailViewProps) {
               {study.metrics.map((metric) => (
                 <div key={metric.label} className="bg-white px-3 py-4 text-center">
                   <p className="font-display text-lg font-medium text-on-surface md:text-xl">{metric.value}</p>
-                  <p className="mt-1 font-mono text-[0.6rem] uppercase tracking-[0.08em] text-on-surface-variant">
+                  <p className="mt-1 font-display text-[0.8rem] font-medium text-on-surface-variant">
                     {metric.label}
                   </p>
                 </div>

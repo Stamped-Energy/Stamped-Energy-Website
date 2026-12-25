@@ -24,7 +24,7 @@ export {
   type SolutionArea,
   type SolutionAreaSlug,
 } from "./solutions";
-export { editorialNavLeft, editorialNavRight, footerLinks, navLinks, siteConfig } from "./site";
+export { editorialNavLeft, editorialNavRight, navLinks, siteConfig } from "./site";
 export { v2HomeContent } from "./v2-home";
 export type * from "./types";
 export type { CaseStudyCategory, CaseStudyDetail } from "./caseStudies";

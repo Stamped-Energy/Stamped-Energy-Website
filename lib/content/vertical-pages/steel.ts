@@ -170,6 +170,6 @@ export const steelPage: VerticalPageContent = {
         "The approach is the same for both, because it learns from your own heats. The site survey tells us which furnace, lab and mill records you already have and where the first finding is most likely to come from.",
     },
     homeFaq("hardware"),
-    homeFaq("start"),
+    homeFaq("cost"),
   ],
 };

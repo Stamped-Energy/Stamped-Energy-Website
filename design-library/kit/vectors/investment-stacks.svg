@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 430" width="1300" height="430">
+<defs></defs>
+<path d="M0 359.8L1300 359.8" fill="none" stroke="#0B0E11" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter"/>
+<path d="M0 367.8L102.86 367.8L102.86 393.8L0 393.8Z" fill="#0B0E11"/>
+<text x="0" y="424.05" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="17" text-anchor="start" fill="#0B0E11">Heater</text>
+<path d="M260 367.8L362.86 367.8L362.86 393.8L260 393.8Z" fill="#0B0E11"/>
+<path d="M372.4 368.4L483 368.4L483 393.2L372.4 393.2Z" fill="none" stroke="rgba(11,14,17,0.300)" stroke-width="1.2" stroke-linecap="butt" stroke-linejoin="miter"/>
+<path d="M371.8 367.8L483.6 367.8L483.6 393.8L371.8 393.8Z" fill="#F75440"/>
+<text x="260" y="424.05" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="17" text-anchor="start" fill="#0B0E11">Press</text>
+<path d="M520 367.8L622.86 367.8L622.86 393.8L520 393.8Z" fill="#0B0E11"/>
+<path d="M623.46 368.4L734.06 368.4L734.06 393.2L623.46 393.2Z" fill="none" stroke="rgba(11,14,17,0.300)" stroke-width="1.2" stroke-linecap="butt" stroke-linejoin="miter"/>
+<path d="M622.86 367.8L734.66 367.8L734.66 393.8L622.86 393.8Z" fill="#F75440"/>
+<text x="520" y="424.05" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="17" text-anchor="start" fill="#0B0E11">Furnace</text>
+<path d="M780 367.8L882.86 367.8L882.86 393.8L780 393.8Z" fill="#0B0E11"/>
+<text x="780" y="424.05" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="17" text-anchor="start" fill="#0B0E11">Checks</text>
+<text x="1040" y="424.05" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="17" text-anchor="start" fill="#0B0E11">Dispatched</text>
+<text x="1040" y="386.05" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="start" fill="#475569">Each square is one tray.</text>
+<path d="M1041.07 314.45L1077.21 314.45L1077.21 350.58L1041.07 350.58Z" fill="#0B0E11"/>
+<path d="M1085.79 314.45L1121.93 314.45L1121.93 350.58L1085.79 350.58Z" fill="#0B0E11"/>
+<path d="M1130.51 314.45L1166.65 314.45L1166.65 350.58L1130.51 350.58Z" fill="#0B0E11"/>
+<path d="M1175.23 314.45L1211.37 314.45L1211.37 350.58L1175.23 350.58Z" fill="#0B0E11"/>
+<path d="M1219.95 314.45L1256.09 314.45L1256.09 350.58L1219.95 350.58Z" fill="#0B0E11"/>
+<path d="M1041.07 269.73L1077.21 269.73L1077.21 305.86L1041.07 305.86Z" fill="#0B0E11"/>
+<path d="M1085.79 269.73L1121.93 269.73L1121.93 305.86L1085.79 305.86Z" fill="#0B0E11"/>
+<path d="M1130.51 269.73L1166.65 269.73L1166.65 305.86L1130.51 305.86Z" fill="#0B0E11"/>
+<path d="M1175.23 269.73L1211.37 269.73L1211.37 305.86L1175.23 305.86Z" fill="#0B0E11"/>
+<path d="M1219.95 269.73L1256.09 269.73L1256.09 305.86L1219.95 305.86Z" fill="#0B0E11"/>
+<path d="M1041.07 225.01L1077.21 225.01L1077.21 261.14L1041.07 261.14Z" fill="#F75440"/>
+<path d="M1085.79 225.01L1121.93 225.01L1121.93 261.14L1085.79 261.14Z" fill="#F75440"/>
+<path d="M1130.51 225.01L1166.65 225.01L1166.65 261.14L1130.51 261.14Z" fill="#F75440"/>
+<path d="M1175.23 225.01L1211.37 225.01L1211.37 261.14L1175.23 261.14Z" fill="#F75440"/>
+<path d="M1219.95 225.01L1256.09 225.01L1256.09 261.14L1219.95 261.14Z" fill="#F75440"/>
+<path d="M1041.07 180.29L1077.21 180.29L1077.21 216.42L1041.07 216.42Z" fill="#F75440"/>
+<path d="M1085.79 180.29L1121.93 180.29L1121.93 216.42L1085.79 216.42Z" fill="#F75440"/>
+<path d="M1130.51 180.29L1166.65 180.29L1166.65 216.42L1130.51 216.42Z" fill="#F75440"/>
+<path d="M1175.23 180.29L1211.37 180.29L1211.37 216.42L1175.23 216.42Z" fill="#F75440"/>
+<path d="M1219.95 180.29L1256.09 180.29L1256.09 216.42L1219.95 216.42Z" fill="#F75440"/>
+<path d="M1041.07 135.57L1077.21 135.57L1077.21 171.7L1041.07 171.7Z" fill="#F75440"/>
+<path d="M1085.79 135.57L1121.93 135.57L1121.93 171.7L1085.79 171.7Z" fill="#F75440"/>
+<path d="M1130.51 135.57L1166.65 135.57L1166.65 171.7L1130.51 171.7Z" fill="#F75440"/>
+<path d="M1175.23 135.57L1211.37 135.57L1211.37 171.7L1175.23 171.7Z" fill="#F75440"/>
+<path d="M1219.95 135.57L1256.09 135.57L1256.09 171.7L1219.95 171.7Z" fill="#F75440"/>
+<path d="M1041.07 90.85L1077.21 90.85L1077.21 126.98L1041.07 126.98Z" fill="#F75440"/>
+<path d="M1085.79 90.85L1121.93 90.85L1121.93 126.98L1085.79 126.98Z" fill="#F75440"/>
+<path d="M1130.51 90.85L1166.65 90.85L1166.65 126.98L1130.51 126.98Z" fill="#F75440"/>
+<path d="M1175.23 90.85L1211.37 90.85L1211.37 126.98L1175.23 126.98Z" fill="#F75440"/>
+<path d="M1219.95 90.85L1256.09 90.85L1256.09 126.98L1219.95 126.98Z" fill="#F75440"/>
+<path d="M1041.07 46.13L1077.21 46.13L1077.21 82.26L1041.07 82.26Z" fill="#F75440"/>
+<path d="M1085.79 46.13L1121.93 46.13L1121.93 82.26L1085.79 82.26Z" fill="#F75440"/>
+<path d="M1130.51 46.13L1166.65 46.13L1166.65 82.26L1130.51 82.26Z" fill="#F75440"/>
+<path d="M1175.23 46.13L1211.37 46.13L1211.37 82.26L1175.23 82.26Z" fill="#F75440"/>
+<path d="M781.07 314.45L817.21 314.45L817.21 350.58L781.07 350.58Z" fill="#0B0E11"/>
+<path d="M825.79 314.45L861.93 314.45L861.93 350.58L825.79 350.58Z" fill="#0B0E11"/>
+<path d="M870.51 314.45L906.65 314.45L906.65 350.58L870.51 350.58Z" fill="#0B0E11"/>
+<path d="M521.07 314.45L557.21 314.45L557.21 350.58L521.07 350.58Z" fill="#0B0E11"/>
+<path d="M565.79 314.45L601.93 314.45L601.93 350.58L565.79 350.58Z" fill="#0B0E11"/>
+<path d="M610.51 314.45L646.65 314.45L646.65 350.58L610.51 350.58Z" fill="#0B0E11"/>
+<path d="M655.23 314.45L691.37 314.45L691.37 350.58L655.23 350.58Z" fill="#0B0E11"/>
+<path d="M699.95 314.45L736.09 314.45L736.09 350.58L699.95 350.58Z" fill="#0B0E11"/>
+<path d="M261.07 314.45L297.21 314.45L297.21 350.58L261.07 350.58Z" fill="#0B0E11"/>
+<path d="M305.79 314.45L341.93 314.45L341.93 350.58L305.79 350.58Z" fill="#0B0E11"/>
+<path d="M350.51 314.45L386.65 314.45L386.65 350.58L350.51 350.58Z" fill="#0B0E11"/>
+<path d="M395.23 314.45L431.37 314.45L431.37 350.58L395.23 350.58Z" fill="#0B0E11"/>
+<path d="M1.07 314.45L37.21 314.45L37.21 350.58L1.07 350.58Z" fill="#0B0E11"/>
+<path d="M45.79 314.45L81.93 314.45L81.93 350.58L45.79 350.58Z" fill="#0B0E11"/>
+<text x="0" y="292.78" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="22" text-anchor="start" fill="#475569">2</text>
+<text x="260" y="292.78" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="22" text-anchor="start" fill="#475569">4</text>
+<text x="520" y="292.78" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="22" text-anchor="start" fill="#475569">5</text>
+<text x="780" y="292.78" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="22" text-anchor="start" fill="#475569">3</text>
+<text x="1040" y="29.9" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="34" text-anchor="start" fill="#F75440">34</text>
+</svg>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440" width="600" height="440">
+<defs></defs>
+<path d="M0 408.5L600 408.5" fill="none" stroke="rgba(11,14,17,0.5)" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter"/>
+<text x="0" y="434.75" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="start" fill="rgba(71,85,105,1)">Seven weeks ago</text>
+<text x="300" y="434.75" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="middle" fill="rgba(71,85,105,1)"></text>
+<text x="600" y="434.75" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="end" fill="rgba(71,85,105,1)"></text>
+<path d="M0 322.58L8.25 322.58L8.25 408.5L0 408.5Z" fill="rgb(11,14,17)"/>
+<path d="M12.5 323.01L20.75 323.01L20.75 408.5L12.5 408.5Z" fill="rgb(11,14,17)"/>
+<path d="M25 325.76L33.25 325.76L33.25 408.5L25 408.5Z" fill="rgb(11,14,17)"/>
+<path d="M37.5 335.33L45.75 335.33L45.75 408.5L37.5 408.5Z" fill="rgb(11,14,17)"/>
+<path d="M50 316.85L58.25 316.85L58.25 408.5L50 408.5Z" fill="rgb(11,14,17)"/>
+<path d="M62.5 332L70.75 332L70.75 408.5L62.5 408.5Z" fill="rgb(11,14,17)"/>
+<path d="M75 347.67L83.25 347.67L83.25 408.5L75 408.5Z" fill="rgb(11,14,17)"/>
+<path d="M87.5 319.51L95.75 319.51L95.75 408.5L87.5 408.5Z" fill="rgb(11,14,17)"/>
+<path d="M100 316.85L108.25 316.85L108.25 408.5L100 408.5Z" fill="rgb(11,14,17)"/>
+<path d="M112.5 330.68L120.75 330.68L120.75 408.5L112.5 408.5Z" fill="rgb(11,14,17)"/>
+<path d="M125 318.95L133.25 318.95L133.25 408.5L125 408.5Z" fill="rgb(11,14,17)"/>
+<path d="M137.5 322.12L145.75 322.12L145.75 408.5L137.5 408.5Z" fill="rgb(11,14,17)"/>
+<path d="M150 322.76L158.25 322.76L158.25 408.5L150 408.5Z" fill="rgb(11,14,17)"/>
+<path d="M162.5 341.07L170.75 341.07L170.75 408.5L162.5 408.5Z" fill="rgb(11,14,17)"/>
+<path d="M175 316.91L183.25 316.91L183.25 408.5L175 408.5Z" fill="rgb(11,14,17)"/>
+<path d="M187.5 321.71L195.75 321.71L195.75 408.5L187.5 408.5Z" fill="rgb(11,14,17)"/>
+<path d="M200 330.19L208.25 330.19L208.25 408.5L200 408.5Z" fill="rgb(11,14,17)"/>
+<path d="M212.5 331.74L220.75 331.74L220.75 408.5L212.5 408.5Z" fill="rgb(11,14,17)"/>
+<path d="M225 324.49L233.25 324.49L233.25 408.5L225 408.5Z" fill="rgb(11,14,17)"/>
+<path d="M237.5 327.68L245.75 327.68L245.75 408.5L237.5 408.5Z" fill="rgb(11,14,17)"/>
+<path d="M250 355.56L258.25 355.56L258.25 408.5L250 408.5Z" fill="rgb(11,14,17)"/>
+<path d="M262.5 327.87L270.75 327.87L270.75 408.5L262.5 408.5Z" fill="rgb(11,14,17)"/>
+<path d="M275 321.93L283.25 321.93L283.25 408.5L275 408.5Z" fill="rgb(11,14,17)"/>
+<path d="M287.5 332.05L295.75 332.05L295.75 408.5L287.5 408.5Z" fill="rgb(11,14,17)"/>
+<path d="M300 317.53L308.25 317.53L308.25 408.5L300 408.5Z" fill="rgb(11,14,17)"/>
+<path d="M312.5 333.49L320.75 333.49L320.75 408.5L312.5 408.5Z" fill="rgb(11,14,17)"/>
+<path d="M325 321.77L333.25 321.77L333.25 408.5L325 408.5Z" fill="rgb(11,14,17)"/>
+<path d="M337.5 350.7L345.75 350.7L345.75 408.5L337.5 408.5Z" fill="rgb(11,14,17)"/>
+<path d="M350 308.21L358.25 308.21L358.25 408.5L350 408.5Z" fill="rgb(11,14,17)"/>
+<path d="M362.5 290.69L370.75 290.69L370.75 408.5L362.5 408.5Z" fill="rgb(11,14,17)"/>
+<path d="M375 294.96L383.25 294.96L383.25 408.5L375 408.5Z" fill="rgb(247,84,64)"/>
+<path d="M387.5 278.31L395.75 278.31L395.75 408.5L387.5 408.5Z" fill="rgb(247,84,64)"/>
+<path d="M400 260.33L408.25 260.33L408.25 408.5L400 408.5Z" fill="rgb(247,84,64)"/>
+<path d="M412.5 244.95L420.75 244.95L420.75 408.5L412.5 408.5Z" fill="rgb(247,84,64)"/>
+<path d="M425 250.33L433.25 250.33L433.25 408.5L425 408.5Z" fill="rgb(247,84,64)"/>
+<path d="M437.5 228.68L445.75 228.68L445.75 408.5L437.5 408.5Z" fill="rgb(247,84,64)"/>
+<path d="M450 212.26L458.25 212.26L458.25 408.5L450 408.5Z" fill="rgb(247,84,64)"/>
+<path d="M462.5 197.02L470.75 197.02L470.75 408.5L462.5 408.5Z" fill="rgb(247,84,64)"/>
+<path d="M475 182.5L483.25 182.5L483.25 408.5L475 408.5Z" fill="rgb(247,84,64)"/>
+<path d="M488.25 174.85L495 174.85L495 407.75L488.25 407.75Z" fill="none" stroke="rgb(247,84,64)" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter"/>
+<path d="M500.75 162.26L507.5 162.26L507.5 407.75L500.75 407.75Z" fill="none" stroke="rgb(247,84,64)" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter"/>
+<path d="M513.25 165.02L520 165.02L520 407.75L513.25 407.75Z" fill="none" stroke="rgb(247,84,64)" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter"/>
+<path d="M525.75 132.15L532.5 132.15L532.5 407.75L525.75 407.75Z" fill="none" stroke="rgb(247,84,64)" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter"/>
+<path d="M538.25 125.51L545 125.51L545 407.75L538.25 407.75Z" fill="none" stroke="rgb(247,84,64)" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter"/>
+<path d="M550.75 108.16L557.5 108.16L557.5 407.75L550.75 407.75Z" fill="none" stroke="rgb(247,84,64)" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter"/>
+<path d="M563.25 100.8L570 100.8L570 407.75L563.25 407.75Z" fill="none" stroke="rgb(247,84,64)" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter"/>
+<path d="M575.75 84.18L582.5 84.18L582.5 407.75L575.75 407.75Z" fill="none" stroke="rgb(247,84,64)" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter"/>
+<path d="M588.25 73.38L595 73.38L595 407.75L588.25 407.75Z" fill="none" stroke="rgb(247,84,64)" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter"/>
+<path d="M0 138.89L600 138.89" fill="none" stroke="rgba(11,14,17,0.75)" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter"/>
+<text x="0" y="129.14" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="start" fill="rgba(71,85,105,1)">Limit</text>
+<text x="479.13" y="434.75" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="end" fill="rgba(71,85,105,1)">Today</text>
+<path d="M516.63 30L516.63 408.5" fill="none" stroke="rgba(11,14,17,1)" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter"/>
+<text x="516.63" y="20.25" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="middle" fill="rgba(11,14,17,1)">Sunday</text>
+</svg>

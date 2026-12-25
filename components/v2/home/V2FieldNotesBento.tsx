@@ -1,102 +1,88 @@
 import Link from "next/link";
 
 import { ContentImage } from "@/components/ui/ContentImage";
-import { ScrollDriftCard, ScrollParallax } from "@/components/v2/shared/ScrollMotion";
-import { getHomepageResourceContent } from "@/lib/content/homepage-spotlight";
+import { RevealHeading } from "@/components/v2/shared/RevealHeading";
+import { ScrollParallax } from "@/components/v2/shared/ScrollMotion";
 import { v2HomeContent } from "@/lib/content";
+import { getHomepageResourceContent } from "@/lib/content/homepage-spotlight";
 
+/** Press first, then two field notes. A single note sits beside its title and fills the row. */
 export async function V2FieldNotesBento() {
   const { fieldNotes } = v2HomeContent;
   const { content } = await getHomepageResourceContent();
-  const posts = content.items.slice(0, 2);
-  const lead = posts[0];
+  const [lead, second] = content.items;
 
   return (
-    <section data-nav-theme="light" className="bg-[#F6F6F8] py-20 md:py-28">
+    <section data-nav-theme="light" className="bg-white py-16 md:py-36">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
-        <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-          <ScrollDriftCard yFrom={20} yTo={0}>
-            <h2 className="text-balance font-display text-[clamp(2rem,3.4vw,3rem)] font-medium tracking-[-0.03em] text-on-surface">
-              {fieldNotes.title}
-            </h2>
-          </ScrollDriftCard>
-          <Link
-            href="/case-studies"
-            className="inline-flex w-fit items-center gap-2 rounded-full border border-black/[0.10] bg-white px-5 py-2.5 font-display text-[0.86rem] font-medium text-on-surface transition-colors hover:border-on-surface"
-          >
-            All field notes
-            <span aria-hidden>→</span>
-          </Link>
-        </div>
+        <RevealHeading className="max-w-[12ch] font-display text-[clamp(2.4rem,5.6vw,5.2rem)] font-medium leading-[0.98] tracking-[-0.044em] text-on-surface">
+          {fieldNotes.title}
+        </RevealHeading>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {lead ? (
-            <Link
-              href={lead.href}
-              className="group relative min-h-[300px] overflow-hidden rounded-3xl bg-secondary md:col-span-2 md:min-h-[390px]"
-            >
-              <ScrollParallax yFrom={-6} yTo={6} scaleFrom={1.05} scaleTo={1.12} className="absolute inset-0">
-                <ContentImage
-                  src={lead.imageSrc}
-                  alt={lead.imageAlt}
-                  fill
-                  className="object-cover opacity-88 transition-transform duration-700 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:scale-[1.03]"
-                />
-              </ScrollParallax>
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-secondary/92 via-secondary/30 to-transparent" />
-              <div className="pointer-events-none absolute bottom-0 left-0 p-7 text-white sm:p-9">
-                {lead.tag ? (
-                  <span className="inline-flex rounded-full bg-white/16 px-3 py-1 font-display text-[0.78rem] font-medium text-white backdrop-blur-md">
-                    {lead.tag}
-                  </span>
-                ) : null}
-                <h3 className="mt-3 max-w-xl font-display text-[1.55rem] font-medium leading-tight tracking-[-0.02em] sm:text-[1.95rem]">
-                  {lead.title}
-                </h3>
-              </div>
-            </Link>
-          ) : null}
-
-          <div className="flex flex-col gap-6">
-            <ScrollDriftCard yFrom={26} yTo={0} className="flex-1 flex flex-col">
-              <a
-                href={fieldNotes.press.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex flex-1 flex-col justify-between rounded-3xl bg-white p-7 transition-shadow duration-300 hover:shadow-[0_12px_32px_rgba(11,14,17,0.07)]"
-              >
-                <p className="font-display text-[0.8rem] font-medium text-primary">
-                  {fieldNotes.press.date}
-                </p>
-                <h3 className="mt-4 font-display text-[1.18rem] font-medium leading-snug tracking-[-0.015em] text-on-surface">
-                  {fieldNotes.press.title}
-                </h3>
-                <span className="mt-6 font-display text-[0.84rem] font-medium text-on-surface-variant transition-colors group-hover:text-primary">
-                  Read press note →
-                </span>
-              </a>
-            </ScrollDriftCard>
-
-            {posts[1] ? (
-              <ScrollDriftCard yFrom={40} yTo={0} className="flex-1 flex flex-col">
-                <Link
-                  href={posts[1].href}
-                  className="group flex flex-1 flex-col justify-between rounded-3xl bg-white p-7 transition-shadow duration-300 hover:shadow-[0_12px_32px_rgba(11,14,17,0.07)]"
-                >
-                  <p className="font-display text-[0.8rem] font-medium text-on-surface-variant">
-                    Field note
-                  </p>
-                  <h3 className="mt-3 font-display text-[1.18rem] font-medium leading-snug tracking-[-0.015em] text-on-surface">
-                    {posts[1].title}
-                  </h3>
-                  <span className="mt-4 font-display text-[0.84rem] font-medium text-primary">
-                    Read note →
-                  </span>
-                </Link>
-              </ScrollDriftCard>
-            ) : null}
+        <a
+          href={fieldNotes.press.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group mt-12 grid overflow-hidden rounded-[24px] bg-secondary text-white md:mt-16 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]"
+        >
+          <div className="flex flex-col justify-between gap-14 p-7 md:p-12 lg:min-h-[30rem]">
+            <p className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 font-display text-[1.1rem] font-medium tracking-[-0.015em] md:text-[1.3rem]">
+              {/* eslint-disable-next-line @next/next/no-img-element -- vector wordmark, nothing to resize */}
+              <img src="/brand/press/india-today.svg" alt={fieldNotes.press.outlet} width={244} height={30} loading="lazy" className="box-content h-[22px] w-auto rounded-[6px] bg-white px-4 py-3 md:h-[30px] md:px-5 md:py-4" />
+              <span className="text-[0.95rem] font-normal text-white/72">{fieldNotes.press.date}</span>
+            </p>
+            <div>
+              <h3 className="max-w-[20ch] text-balance font-display text-[clamp(1.8rem,3.5vw,3.3rem)] font-medium leading-[1.04] tracking-[-0.036em]">
+                {fieldNotes.press.title}
+              </h3>
+              <span className="mt-8 inline-flex h-12 items-center rounded-full bg-white px-6 font-display text-[0.95rem] font-medium text-on-surface transition-colors duration-300 group-hover:bg-primary group-hover:text-white">
+                Read the story
+              </span>
+            </div>
           </div>
+          <ScrollParallax yFrom={-6} yTo={6} scaleFrom={1.14} scaleTo={1.14} className="relative min-h-[17rem] lg:min-h-0">
+            <ContentImage
+              src="/brand/v2/press-steel-hall.jpg"
+              alt="Sparks beside a ladle in a steel works crane hall"
+              fill
+              className="object-cover transition-transform duration-1000 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:scale-[1.03]"
+            />
+          </ScrollParallax>
+        </a>
+
+        <div className="mt-16 grid gap-10 md:mt-28 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] md:items-end md:gap-10 lg:gap-16">
+          {[lead, second].map((item, i) =>
+            item ? (
+              <Link key={item.href} href={item.href} className={second ? "group block" : "group grid md:col-span-2 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] md:items-end md:gap-10 lg:gap-16"}>
+                <ScrollParallax
+                  yFrom={-6}
+                  yTo={6}
+                  scaleFrom={1.14}
+                  scaleTo={1.14}
+                  className={`relative rounded-[20px] bg-secondary ${i ? "aspect-[4/3]" : "aspect-[16/10]"}`}
+                >
+                  <ContentImage
+                    src={item.imageSrc}
+                    alt={item.imageAlt}
+                    fill
+                    className="object-cover transition-transform duration-1000 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:scale-[1.03]"
+                  />
+                </ScrollParallax>
+                <h3
+                  className={`mt-6 max-w-[26ch] text-balance font-display font-medium leading-[1.14] tracking-[-0.028em] text-on-surface transition-colors group-hover:text-primary ${i ? "text-[1.35rem] md:text-[1.6rem]" : "text-[1.6rem] md:text-[2.2rem]"}`}
+                >
+                  {item.title}
+                </h3>
+              </Link>
+            ) : null,
+          )}
         </div>
+        <Link
+          href="/case-studies"
+          className="mt-12 inline-block border-b border-on-surface/30 pb-0.5 font-display text-[1.02rem] font-medium text-on-surface transition-colors hover:border-primary hover:text-primary"
+        >
+          All field notes
+        </Link>
       </div>
     </section>
   );

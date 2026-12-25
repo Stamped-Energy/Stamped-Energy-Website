@@ -4,6 +4,7 @@ import { Azeret_Mono, DM_Sans, Hanken_Grotesk } from "next/font/google";
 
 import { SiteChrome } from "@/components/layout/SiteChrome";
 import { MotionProvider } from "@/components/motion/MotionProvider";
+import { SplashScreen } from "@/components/v2/layout/SplashScreen";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { siteConfig } from "@/lib/content";
 import { GEO_METADATA } from "@/lib/seo/constants";
@@ -32,6 +33,8 @@ const azeretMono = Azeret_Mono({
   subsets: ["latin"],
   variable: "--font-azeret-mono",
   weight: ["400", "500", "600"],
+  // Small labels on a few pages only, so it is fetched where it is used.
+  preload: false,
   display: "swap",
 });
 
@@ -64,6 +67,7 @@ export default function RootLayout({
         className="min-h-screen bg-surface font-sans text-on-surface antialiased"
         suppressHydrationWarning
       >
+        <SplashScreen />
         <JsonLd data={[organizationSchema, websiteSchema]} />
         <MotionProvider>
           <SiteChrome>{children}</SiteChrome>

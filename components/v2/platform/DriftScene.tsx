@@ -1,0 +1,199 @@
+"use client";
+
+import { useRef } from "react";
+
+import { usePlantCanvas } from "@/components/v2/plant/usePlantCanvas";
+import { RevealHeading } from "@/components/v2/shared/RevealHeading";
+import { clamp, lerp, smootherstep } from "@/lib/motion/scroll-curve";
+import { useTrack } from "@/lib/motion/useTrack";
+
+/**
+ * One small stop travels down the line and grows into scrap. Then the same stop is caught at the
+ * heater and the rest of the line stays calm. The scroll moves the disturbance, nothing plays on a timer.
+ */
+const POINTS = [
+  { name: "Press", before: "Stops for six minutes", after: "Stops for six minutes" },
+  { name: "Heater", before: "Keeps heating the waiting billet", after: "Eased back while the press waits" },
+  { name: "Die", before: "Fills differently", after: "Fills as it should" },
+  { name: "Quench", before: "Hardness drifts", after: "Hardness holds" },
+  { name: "Inspection", before: "Lot is scrapped", after: "Lot ships" },
+] as const;
+
+const AT = [0.08, 0.29, 0.5, 0.71, 0.92] as const;
+/** Reduced motion: the uncaught stop, then the caught one. */
+const STILLS = [0.46, 1] as const;
+/** The agreed limits, as a share of the drawing's half height. */
+const LIMIT = 0.46;
+/** Forty-six billets from one lot. Each keeps its own place in the bundle. */
+const STRANDS = Array.from({ length: 46 }, (_, i) => ({ lane: ((i + 0.5) / 46) * 2 - 1, pace: 7 + ((i * 7) % 11) * 0.9, phase: (i * 2.399) % (Math.PI * 2) }));
+const step = (p: number, from: number, to: number) => smootherstep((p - from) / (to - from));
+
+export function DriftScene() {
+  const trackRef = useRef<HTMLElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const titleRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const pointRefs = useRef<(HTMLLIElement | null)[]>([]);
+
+  const progress = useTrack(trackRef, (p) => {
+    const swap = step(p, 0.52, 0.62);
+    titleRefs.current.forEach((el, i) => {
+      if (!el) return;
+      const on = i === 0 ? 1 - clamp(swap * 2) : clamp(swap * 2 - 1);
+      el.style.opacity = on.toFixed(3);
+      el.style.transform = `translate3d(0, ${((i === 0 ? -1 : 1) * (1 - on) * 22).toFixed(1)}px, 0)`;
+    });
+    const head = p < 0.56 ? step(p, 0, 0.46) * 1.05 : step(p, 0.6, 0.94) * 1.05;
+    pointRefs.current.forEach((el, i) => {
+      if (!el) return;
+      const lit = clamp((head - AT[i] + 0.06) / 0.08);
+      el.style.setProperty("--lit", lit.toFixed(3));
+      el.style.setProperty("--swap", (p < 0.56 ? 0 : 1).toString());
+    });
+  }, { restSteps: STILLS });
+
+  usePlantCanvas(canvasRef, (ctx, w, h, seconds) => {
+    const p = progress.current;
+    const wide = w >= 700;
+    const L = wide ? w : h;
+    const S = wide ? h : w * 0.34;
+    const second = p >= 0.56;
+    const head = Math.min(1, second ? step(p, 0.6, 0.94) * 1.05 : step(p, 0, 0.46) * 1.05);
+    const fade = p > 0.46 && p < 0.6 ? clamp(Math.abs(p - 0.56) / 0.08) : 1;
+    // `x` runs along the line, `y` across it from -1 to 1. On a phone the line runs downwards.
+    const at = (x: number, y: number): [number, number] => (wide ? [x * L, S * (0.5 + y * 0.48)] : [S * (0.5 + y * 0.48), x * L]);
+    const area = (x0: number, y0: number, x1: number, y1: number) => {
+      const [ax, ay] = at(x0, y0);
+      const [bx, by] = at(x1, y1);
+      return [Math.min(ax, bx), Math.min(ay, by), Math.abs(bx - ax), Math.abs(by - ay)] as const;
+    };
+    /** How far the lot has spread by this point. Caught at the heater, it closes up again. */
+    const spread = (x: number) =>
+      second ? 0.1 + 0.3 * Math.exp(-(((x - 0.17) / 0.085) ** 2)) : 0.1 + 0.95 * smootherstep((x - 0.06) / 0.94) ** 0.9;
+
+    ctx.fillStyle = "#F6F6F7";
+    ctx.fillRect(...area(0, -LIMIT, 1, LIMIT));
+    ctx.strokeStyle = "rgba(11,14,17,0.5)";
+    ctx.lineWidth = 1.25;
+    ctx.setLineDash([5, 6]);
+    for (const y of [-LIMIT, LIMIT]) {
+      ctx.beginPath();
+      ctx.moveTo(...at(0, y));
+      ctx.lineTo(...at(1, y));
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
+
+    // One strand for each billet in the lot.
+    const reach = Math.max(...Array.from({ length: 41 }, (_, i) => spread((i / 40) * head)));
+    const strands = (from: number, to: number, outside = false) => {
+      const steps = Math.max(2, Math.round((to - from) * 64));
+      STRANDS.forEach((q) => {
+        // A strand that cannot reach the limit needs no orange pass.
+        if (outside && (Math.abs(q.lane) * 0.68 + 0.32) * reach < LIMIT) return;
+        ctx.beginPath();
+        for (let i = 0; i <= steps; i += 1) {
+          const x = lerp(from, to, i / steps);
+          const own = q.lane * 0.68 + 0.32 * Math.sin(x * q.pace + q.phase + seconds * 0.35);
+          const [px, py] = at(x, own * spread(x));
+          if (i) ctx.lineTo(px, py);
+          else ctx.moveTo(px, py);
+        }
+        ctx.stroke();
+      });
+    };
+    if (head > 0.004) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(...area(0, -1.05, head, 1.05));
+      ctx.clip();
+      ctx.globalAlpha = fade;
+      ctx.lineJoin = "round";
+      ctx.lineWidth = wide ? 1.3 : 1;
+      ctx.strokeStyle = "rgba(11,14,17,0.72)";
+      strands(0, head);
+      // Whatever leaves the limits turns orange.
+      for (const side of [-1, 1]) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(...area(0, side * LIMIT, 1, side * 1.1));
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fill();
+        ctx.clip();
+        ctx.strokeStyle = "#F75440";
+        ctx.lineWidth = wide ? 1.7 : 1.3;
+        strands(0, head, true);
+        ctx.restore();
+      }
+      ctx.restore();
+      if (head < 0.995) {
+        ctx.strokeStyle = "#F75440";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(...at(head, -0.98));
+        ctx.lineTo(...at(head, 0.98));
+        ctx.stroke();
+      }
+    }
+    // The five stations.
+    AT.forEach((x) => {
+      const lit = clamp((head - x + 0.02) / 0.05) * fade;
+      ctx.strokeStyle = `rgba(11,14,17,${lerp(0.16, 0.7, lit).toFixed(3)})`;
+      ctx.lineWidth = 1.25;
+      ctx.beginPath();
+      ctx.moveTo(...at(x, -1));
+      ctx.lineTo(...at(x, 1));
+      ctx.stroke();
+    });
+    ctx.font = `500 ${wide ? 14 : 11}px ${getComputedStyle(ctx.canvas).fontFamily}`;
+    ctx.fillStyle = "#475569";
+    if (wide) ctx.fillText("Inside the limits", 0, at(0, -LIMIT)[1] - 10);
+  });
+
+  return (
+    <section ref={trackRef} id="one-line" data-nav-theme="light" className="relative min-h-[320svh] scroll-mt-20 bg-white md:min-h-[360svh] motion-reduce:min-h-[200svh]!">
+      <div className="sticky top-0 flex h-[100dvh] min-h-[600px] flex-col overflow-hidden pb-5 pt-20 md:min-h-[640px] md:pb-14 md:pt-28">
+        <div className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col px-5 sm:px-6 lg:px-10">
+          <div className="grid font-display text-[clamp(2.1rem,5vw,4.6rem)] font-medium leading-[1] tracking-[-0.04em] text-on-surface">
+            {["A six-minute stop becomes a scrapped lot.", "Caught at the heater, the lot ships."].map((title, i) => (
+              <div
+                key={title}
+                ref={(el) => {
+                  titleRefs.current[i] = el;
+                }}
+                style={{ opacity: i === 0 ? 1 : 0 }}
+                className="col-start-1 row-start-1 max-w-[17ch] text-balance"
+              >
+                {i === 0 ? <RevealHeading>{title}</RevealHeading> : <p>{title}</p>}
+              </div>
+            ))}
+          </div>
+
+          <div className="relative mt-8 min-h-0 flex-1">
+            <canvas ref={canvasRef} className="font-display absolute inset-0 h-full w-full md:bottom-auto md:h-[calc(100%-6.5rem)]" aria-hidden />
+            <ul className="absolute inset-0 md:bottom-0 md:top-auto md:h-[6rem]">
+              {POINTS.map((pt, i) => (
+                <li
+                  key={pt.name}
+                  ref={(el) => {
+                    pointRefs.current[i] = el;
+                  }}
+                  style={{ ["--at" as string]: `${AT[i] * 100}%`, ["--lit" as string]: 0, ["--swap" as string]: 0 }}
+                  className="absolute left-[40%] top-[var(--at)] w-[58%] -translate-y-1/2 opacity-[calc(0.35+var(--lit)*0.65)] md:left-[var(--at)] md:top-0 md:w-[11.5rem] md:-translate-x-1/2 md:translate-y-0 md:text-center"
+                >
+                  <p className="font-display text-[1.05rem] font-medium tracking-[-0.018em] text-on-surface md:text-[1.2rem]">{pt.name}</p>
+                  <div className="mt-1 grid text-[0.94rem] leading-6 text-on-surface-variant">
+                    <span className="col-start-1 row-start-1 opacity-[calc(var(--lit)*(1-var(--swap)))]">{pt.before}</span>
+                    <span className="col-start-1 row-start-1 opacity-[calc(var(--lit)*var(--swap))]" aria-hidden={pt.before === pt.after}>
+                      {pt.after}
+                    </span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <p className="mt-4 text-[0.88rem] text-on-surface-variant">Example data.</p>
+        </div>
+      </div>
+    </section>
+  );
+}

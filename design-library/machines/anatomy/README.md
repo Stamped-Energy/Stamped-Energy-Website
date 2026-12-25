@@ -17,7 +17,8 @@ is lit in Stamped coral.
 
 Brand placement follows `design/brand-book/DESIGN.md`: use these figures where one machine is the
 point (what the twin models, where a sensor sits, how a maintenance flag is raised). Do not use them as
-wallpaper behind copy, and do not use them for whole-line views. Use the twin components for those.
+wallpaper behind copy, and do not use them for whole-line views in product UI. Use the twin components for those. The marketing site is
+the exception: its plant scenes are built from these figures (ADR-053).
 
 ## Layout
 
@@ -29,6 +30,9 @@ wallpaper behind copy, and do not use them for whole-line views. Use the twin co
   caption and readout) and `<name>.svg`, `<name>-light.svg` (styled standalone SVG).
 - `export.mjs` → `export/<name>/`: flattened SVGs (plain attributes, no CSS, for Figma, PowerPoint and
   Slides) and PNGs at 2× and 4×, plus `export/index.html` as a contact sheet.
+
+- `web-sprites/render.mjs`: renders figures as website sprites with one shared camera, in light, dark and
+  orange finishes. The website's copies are in `public/brand/v2/plant/`. The usage notes are at the top of the file.
 
 ## Figures (22 Dec 2026)
 

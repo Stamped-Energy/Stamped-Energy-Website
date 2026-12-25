@@ -865,3 +865,197 @@ Architecture and workflow decisions for this project.
 **Rationale:** Single source of truth in-repo before back-porting finalized docs to `stamped-external`. Preserving CSS variable names avoids breaking `/admin` and shipped pages while new editorial pages are built on top.
 
 **Impact:** `DESIGN.md`, `docs/design/brand-tokens.md`, `AGENTS.md`, `styles/theme.css`, `app/globals.css`, `app/layout.tsx`, `docs/design/v2-handoff/*`. Supersedes warm beige + Space Grotesk / Inter / IBM Plex Mono as the **site chrome** standard (ADR-017 typography on marketing chrome). Does not change `lib/content/` copy in this ADR.
+
+## ADR-051: Homepage follows one example lot (23 Dec 2026)
+
+**Context:** The audit in `docs/design-notes/2026-12-23-site-audit-and-polish-pass.md` found that the homepage described its story in cards and stock photos without showing it, and that no headline used the masked reveal in our motion spec.
+
+**Decision:** Lot 3307, already the example in Ask AI, now runs through the records, world model and limits scenes. The records grid and the four stock photos are replaced by drawings that change as the visitor scrolls. Headings use `RevealHeading`. The closing call to action is a full-width orange section on the homepage and inner pages.
+
+**Rules:** Example data is always labelled. Text is hidden only by script, only below the fold, and never with reduced motion. The 16-band arc appears once on the homepage, in the limits scene. Small uppercase mono labels are replaced by sentence-case labels, except in the footer.
+
+**Unchanged:** Main headline, SEO titles, schemas, routes, photos and video.
+
+## ADR-052: The plant model carries the story, and seven pages (23 Dec 2026)
+
+**Context:** The owner asked for the records section to become a working model, for simulation to be shown, for better machine and agent animations, for less text, and for one industries page or none.
+
+**Decision:** One plant, drawn in code (`lib/plant/engine.ts`), stands for the world model everywhere. Homepage records draw it, a new scene tries three decisions on it, the Platform page walks along it and the Agents page labels it. The exploded machine is removed. Pages are Home, Platform, Agents (`/solutions`), Industries, About, Field Notes and Contact. Old agent and industry addresses redirect to the matching section.
+
+**Why one Agents page:** The four agents share one model and one method, so separate pages would repeat each other. Split one out when it has a customer story, screens and enough of its own to say.
+
+**Rules:** Comparisons are labelled as examples and show relative bars, never a claimed result. Maintenance is described as being built next. Scenes with several states use `restSteps` in `useTrack`, so reduced motion still shows each one. The survey form asks for name, company, WhatsApp or email, and one optional note.
+
+## ADR-053: Anatomy machines draw every plant, and the approved figures are shown (23 Dec 2026)
+
+**Context:** The owner found the simple plant drawing too plain beside the machine anatomy figures, asked for clearer world model scenes, a richer hero film, the approved improvement figures in view, and no artwork shared between pages.
+
+**Decision:** Every plant on the site is drawn from the anatomy machines, rendered as sprites with one camera (`lib/plant/anatomy.ts`). `lib/plant/engine.ts` is removed. Home has a forge line, Platform a heat and utilities plant, and Agents a parts shop, so no page repeats another's machines. The world model scene now shows a copy lifting off the plant, three changes tried on it, and the one that holds going down to the real machine. On Platform, the Ask section is replaced by six plant sources wired into a control cabinet. The hero film is cut from six licensed clips.
+
+**Figures:** Up to 40% less scrap, 30% less downtime, 15% better process efficiency and 20% lower energy costs (energy was 10% until the owner corrected it on 25 Dec 2026). They always carry "Seen across plants using Stamped." and stay off the simulation scenes and the Planning agent. No other percentage may be added.
+
+**Changes ADR-052:** Maintenance is described in the present tense, because "being built next" beside a downtime figure contradicted itself. The old plant engine is retired.
+
+**Navbar:** It shrinks to the mark on scroll again, including after a link is clicked, and on phones, where a tap opens it.
+
+## ADR-054: The isometric style is one element among several (24 Dec 2026)
+
+**Context:** The owner found the machine drawings used in too many places, the section under the hero too plain beside them, a PLC with cables wrong for the plug-in section, and random lines in the footer. They then asked for the isometric style not to become the whole identity.
+
+**Decision:** Machines and other isometric drawings appear only where a physical plant is the subject: the Home records scene (a printer builds a model plant from six records) and world model, the Platform plant, and the Agents hero. Everything else uses an element that suits its idea:
+- Plant decisions: a week plan with a lane for each stage.
+- Agents: forty-eight marks read against their own scales. No "Example data" label, by the owner's choice.
+- Limits: thirty lines through four limits, ending at a signed change slip.
+- Results: a hundred strokes per figure, the approved share dropping away or added.
+- Plug-in: six records on six clocks sliding until 11:40 lines up.
+- About story: three full-screen photographs.
+- Footer: the plant engraving, cropped above the pipe rack.
+
+**Platform plant:** The boiler and kiln stand behind a pipe rack; the pump, heat exchanger and cooling tower stand in front as one water circuit. The control cabinet and the moving dots are gone. Heat moves as lit stretches of pipe.
+
+**Articles:** `lib/blog/local-posts.ts` holds a copy of the latest published note. It is served only when the database cannot be reached, and edits belong in the database.
+
+**Changes ADR-053:** The control cabinet, the machines beside the figures and the forging press in the limits scene are removed.
+
+## ADR-055: Loose records become the model, and big calls go beyond planning (24 Dec 2026)
+
+**Context:** The owner liked the earlier scattered records and asked for them to lead into the plant model. They also found that all three plant-wide examples were planning, wanted a better results animation and more words on each Platform agent, and asked for a shorter article with better pictures.
+
+**Decision:**
+- **Records:** six paper records straighten onto one shift clock. The rows lie down as the bed of the model and the plant is built on top of them. The record trays and rollers are removed from the printer scene.
+- **Decisions:** one example each of an order, a process setting, a material and an investment, each with its own picture in `components/v2/home/decisions/`.
+- **Results:** one pinned scene. The same hundred marks rearrange for each approved figure, and all four figures stay readable below.
+- **Article:** the bundled copy is a shorter edit with pictures drawn by `scripts/article-figures.mjs`. The database copy and its pictures in `public/blog/` are unchanged.
+
+## ADR-056: Real documents as pictures, a plant built from parts, and a written quality bar (24 Dec 2026)
+
+**Context:** The owner asked for more refined animation across the site, more detailed machines at a larger size in the opening, a less crowded decisions section, a better quality graphic, a plant photograph on the Faridabad note, and a planning figure. They like the overall look and want future work held to it.
+
+**Decision:**
+- **Opening:** the records clear as they become the floor. The forge line is then put together from its real parts (`lib/plant/assembly.ts`) with a camera that follows the work. The next scene uses the same plant, so the model just built is the one being used. The miniature plant and its portal are removed.
+- **Decisions:** one question at a time over a full-width picture: a string-line schedule, a contour map, a steel sample and a plant layout. The cases sit in one row below.
+- **Agents:** quality parts are flanges measured by a passing gauge, with faulty bores off centre.
+- **Platform:** drift is shown by a bundle of billet traces leaving the agreed limits.
+- **Figures:** "Up to 20% more orders on time" is added for planning. It has not been measured, so it carries `target: true` and is labelled as our target.
+- **Documents:** `docs/design/QUALITY_BAR.md` and `docs/design/SCENE_GUIDE.md` are the reference for new work, linked from `DESIGN.md`, `AGENTS.md`, `CLAUDE.md` and an always-on Cursor rule.
+- **Follow-up, same day:** the furnace map's dots and thick line are replaced by a crosshair, a route that follows the slope and a live contour of equal results. Trays travel through the machines, steel grains glow as a recipe passes, and orders that make way leave a dotted trace. The planning agent now shows a job lifted off a stopped press and set down on another.
+
+## ADR-057: Review pass, preview copy and a design kit (24 Dec 2026)
+
+**Context:** The owner likes the look and asked for one more review of every page, a preview link to show other people before the site goes live, and design material that lets other agents reach the same quality.
+
+**Decision:**
+- **Shop-floor facts:** the steel case is about cooling rate, orders run heat to dispatch in the real sequence, examples agree with their pictures, and each figure changes the exact number of marks it claims.
+- **Clarity:** the limits scene opens with proposals already moving and a phone version of the signed slip. The ask-your-plant panel answers sooner and keeps its height. The second world model chapter is retitled "Try a change there first." Text never overlaps while scenes change.
+- **Layout:** the Platform opening clears its headline on small laptops, article figures are redrawn for phones, notes are shown large while there are fewer than four, and the mark leaves the column on article pages.
+- **Preview copy:** `SITE_PREVIEW=1` keeps a deployment out of search results and stops the enquiry form from saving or sending. The copy runs without database or mail settings, so it shows the bundled article. It must never be set on the live site.
+- **Design kit:** `design-library/kit/` holds approved frames, starters, vector drawings and preview tools.
+
+## ADR-058: Pictures that look made by people (24 Dec 2026)
+
+**Status:** Replaced by ADR-059 on the same day, after the owner reviewed it.
+
+**Context:** The owner felt that some pictures and movements looked AI generated. The signs were grids of identical marks, sine waves used as readings, squiggles used as writing, soft floating cards, pill labels and bundles of flowing curves.
+
+**Decision:**
+- **Results:** each figure is drawn as the record that would prove it: a scrap tally, a machine run strip, an output chart, a half-hour meter and a dispatch register. The share that changes is counted exactly. One sheet slides over the next.
+- **Limits:** four change slips are checked by hand against the furnace's limits. Three are refused with a reason and one is signed by the process engineer.
+- **Records:** real entries in handwriting, a chart that behaves like a heater, ringed lab values and tie-on load tags.
+- **Agents:** maintenance shows a vibration spectrum with the shaft and bearing peaks named.
+- **Handwriting:** Kalam is added as `font-hand`, only for what a person would write on a record.
+- **Surfaces:** labels, cards and slips have square corners and thin edges. Large soft shadows are gone from these scenes.
+
+The signs and their remedies are in `docs/design/QUALITY_BAR.md` under "Made by hand, not generated".
+
+## ADR-059: Straight lines and counted marks (24 Dec 2026)
+
+**Context:** The owner reviewed ADR-058 on the site. The original results and limits scenes did not look AI generated and the new versions did. They also named the furnace contour map, the investment floor plan, the loose records and the four agents, which looked poor on phones and tablets.
+
+**Decision:**
+- The results (a hundred marks) and the limits scene (traces and one signature) are restored exactly.
+- **Furnace:** a grid of runs, filled where parts are sound. The trial moves straight up and straight across.
+- **Investment:** forty-eight trays stacked at five stages. The stack moves from press to furnace to dispatch.
+- **Order:** right-angled lines, and an earlier attempt clears before the next.
+- **Records:** six level strips, each on its own scale, slide onto one clock. No paper, tilt or handwriting. The Kalam font is removed.
+- **Agents:** forty-eight straight marks laid out in the real size of the canvas, with no card, so phones and tablets get a full-width drawing.
+
+The owner's likes and dislikes are listed in `docs/design/QUALITY_BAR.md` under "Made by people, not generated".
+
+## ADR-060: Record cards and an exploded assembly (24 Dec 2026)
+
+**Context:** The owner asked whether the records scene should start with cards again, and for a more refined machine assembly in the same direction. ADR-059's strips already looked half sorted, so lining them up said little. What had looked AI generated was tilt, handwriting and overlap, not cards.
+
+**Decision:**
+- **Cards:** six straight, flat cards in a strict grid, each set out the way that record is kept. No tilt, shadow, handwriting or overlap.
+- **Movement:** every card first closes to the height of its own row, then opens out along the clock, one after another. A line of cards fills exactly the height of its rows, so no card crosses another.
+- **Assembly:** each machine is split into four or five steps: foundation, frame, working parts, drive and pipework, then what the crew fits last. The parts hang in order on one orange centre line and close up in turn. The part that is moving is warm.
+- **Camera:** it stays with the machine being built, then draws back to the whole plant.
+
+**Consequences:** The part pictures in `public/brand/v2/plant/assembly/` are replaced, at about 1.6 MB in all. This changes the records and assembly parts of ADR-059 and ADR-056.
+
+## ADR-061: An edgeless floor, carts in the aisle and machines that work (24 Dec 2026)
+
+**Context:** The owner's review of the plant scenes: boxes slid underneath the machines, and the floor slab and the white lane drawn on it looked poor. They asked for the first records opening back, where the records start jumbled and are then straightened, for a better signature, and for the same care on every page with machines.
+
+**Decision:**
+- **Floor:** no slab, bay lines or lane. A soft tint and fine dots, both worked out in floor units, fade into the page. The lifted copy in the world model scene has its own dark, fading ground.
+- **Shadows:** one tight shadow at each base and one long one away from the light, along the grid.
+- **Work in progress:** carts drive a loop in the open aisle between the rows and wait at each machine. They are drawn after the back row and before the front row, so nothing passes under a base. The billets glow after the heater, are shorter after the press and go grey at the quench. On Home, the machine that has the first cart is the one that lights.
+- **Working machines:** the press closes on its work, the kiln's tyres turn and the tower's fan spins, from short strips of rendered pictures.
+- **Assembly everywhere:** Platform and Agents machines are put together in steps, as on Home, instead of being uncovered from the bottom up. An opening scene waits until its parts have arrived.
+- **A change on its way:** in the world model scene an orange line runs along the aisle from the heater to the machine where the result shows.
+- **Records:** six loose, overlapping sheets with typed entries. Each is turned straight into its row and opens out onto the clock, one after another. No handwriting.
+- **Signature:** a filled pen mark with real pressure, written in stroke order. It is no real person's name.
+
+**Consequences:** This replaces the card grid of ADR-060 and the floor, lane and moving boxes of ADR-056. `drawFloor`, `drawParts` and `drawAssembly` are gone; see `lib/plant/ground.ts` and `lib/plant/working.ts`.
+
+## ADR-062: The home page opens with the mark being stamped (24 Dec 2026)
+
+**Context:** The owner asked for a polished splash screen built around the logo, with the Forgis opening as inspiration.
+
+**Decision:**
+- **Picture:** the eight blades close in on a white sheet, at about a tenth of its height, and as they lock, the mark grows in one movement. The orange clears blade by blade to show the hero film inside the shape and the view passes through one blade into the page.
+- **Length:** about 2.3 seconds. The headline starts to rise before the sheet has gone.
+- **When:** each time Home is opened or reloaded. Moving between pages, section links, the back button and reduced motion skip it. A click, key, touch or scroll skips ahead.
+- **How:** a small script in the page itself (`lib/motion/splash-script.ts`), so it starts before the rest of the site has loaded. It waits for the first film picture for at most 5 seconds, with the mark turning slowly. The drawing runs in a worker, so the page starting up cannot make it stutter.
+
+**Consequences:** the hero entrance waits on `data-splash` in `styles/v2-editorial.css`. Keep both in step.
+
+## ADR-063: Scenes play by themselves (24 Dec 2026)
+
+**Context:** The owner passed on a critique: the pictures were good, but nothing happened unless the reader scrolled. Home was 36 screens tall, and about 31 of them were pinned scenes moved by the scroll. A site review the same day added that the results came late, and that the footer was not up to the rest.
+
+**Decision:** (settled with the owner after a first version with only one scroll-led scene)
+- **Scroll-led, because nobody should skip them:** on Home the records, the world model, the four agents and the results. On Platform the walk past the machines, on About the three chapters. All are shorter than before. Clicking a step, agent or figure scrolls to it (`lib/motion/useChapters.ts`).
+- **Timed, because they are optional:** the big calls, the approval and ask your plant, and on Platform the six-minute stop and the plug-in scene. Each is one screen tall and plays on its own clock (`lib/motion/usePlayer.ts`) while it is in view, at about five seconds a part. The approval and plug-in scenes play once and stay finished. Once begun, such a scene runs to its end even if the visitor scrolls on.
+- **No pause buttons**, by the owner's choice. A click on a part starts that part from its beginning, and the scene carries on from there (changed 25 Dec 2026; it used to hold). The big calls no longer carry the line "Example cases"; the picture's description still says so.
+- **Every page except Home is fully scroll-led again** (changed later the same day by the owner, since those pages carry little motion). This covers the timed Platform scenes and shorter tracks above. The Agents machines assemble with the scroll and stay assembled. Each holds still on screen while it does, and takes at least 3 seconds however fast the scroll is. A version where the scroll only started it, and it then played by itself, was tried and undone by the owner. The dark opening picture on that page plays by itself and does not follow the scroll (25 Dec 2026).
+- **Order:** the results come right after the approval scene, with a link to book a survey.
+- **Footer:** one brand block, three short link lists without repeats, one legal line, then the print.
+
+**Consequences:** Home is about 23 screens and Platform about 11. The scenes draw from the same 0 to 1 progress either way, so a scene can change from one kind to the other by swapping its hook. This replaces the rule against tabs and timers in the quality bar.
+
+## ADR-064: A calmer world model build, and quieter machines on black (24 Dec 2026)
+
+**Context:** The owner found the part-by-part assembly on Home too complex to follow. They also saw the press come out of its frame, a glow round the machines in the dark section, and captions that flashed before fading in.
+
+**Decision:**
+- **Build:** on Home the whole plant stays in view and rises in three layers: beds, bodies, then what is fitted last. No parts hang in the air, no centre line, and the camera only settles back. The scene is shorter. The Agents page keeps its part-by-part assembly.
+- **Press:** the moving part is placed from the width it was measured on (`of` in `live.json`), so a finish stored at another size still fits.
+- **Dark section:** the lifted copy casts black shadows and is a little below white. Outlines of the dark machines are mid grey (`web-sprites/quiet.mjs`, and the DARK colours in `render.mjs`).
+- **Still cameras:** plant scenes move only with the scroll. The slow drift on a clock made every thin edge blink as it crossed pixels.
+- **Agents scene:** an agent's story stays at its start until its turn, so its ending never shows early.
+
+**Consequences:** This replaces the camera and assembly parts of ADR-056 and ADR-060 on Home only.
+
+## ADR-065: Reduced motion as its own version, and questions people search for (25 Dec 2026)
+
+**Context:** With reduced motion on, pages kept the scroll length meant for animation, so the same still sat on screen for several turns, some steps had no words, and Industries still opened its photographs by scroll. Separately, the Agents and Industries pages answered no questions, and the files for AI assistants still said Maintenance was not available.
+
+**Decision:**
+- **Reduced motion:** each scene is a few finished pictures, about half a screen of scroll each, joined by a short fade (`lib/motion/soft-cut.ts`). Nothing slides, wipes or grows. Timed scenes do not move on by themselves, so they get a "Next" button that only these visitors see.
+- **Questions:** Home, Platform, Agents and Industries each show their own, worded the way people ask them, with the answer in the first sentence. The same text feeds the page, its FAQPage data and the assistant files.
+- **Structured data:** each agent is a Service offered by the Stamped organisation, and the India Today article is linked from the organisation.
+- **`public/llms.txt`** is written by `npm run seo:llms`. Run it after any change to the copy.
+
+**Consequences:** Google stopped showing FAQ results in May 2026, so the questions earn their place as readable answers, with the markup as a help to other readers. No figure, customer or capability may appear in an answer that is not already agreed.

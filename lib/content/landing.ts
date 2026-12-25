@@ -1,4 +1,3 @@
-import { PRICING_ANSWER } from "./engagement";
 import type { CtaLink, HomeFaqItem, HomeProblemPoint, IndustryItem } from "./types";
 
 /**
@@ -280,8 +279,8 @@ export const landingContent = {
     cta: { label: "See all industries", href: "/industries" } satisfies CtaLink,
     moreLabel: "The same four areas apply in",
     more: [
-      { label: "Pharma", href: "/industries/pharma" },
-      { label: "Chemicals", href: "/industries/chemical" },
+      { label: "Pharma", href: "/industries#pharma" },
+      { label: "Chemicals", href: "/industries#chemical" },
     ] satisfies CtaLink[],
     items: [
       {
@@ -289,7 +288,7 @@ export const landingContent = {
         name: "Auto components",
         focus: "Forging, heat treatment and machining: scrap, audits and on-time delivery.",
         description: "Forging, heat treatment and machining: scrap, audits and on-time delivery.",
-        href: "/industries/automotive",
+        href: "/industries#automotive",
         imageSrc: "/industries/forging.jpg",
         imageAlt: "Forging press line on an auto-component plant floor",
       },
@@ -298,7 +297,7 @@ export const landingContent = {
         name: "Steel",
         focus: "Power per tonne, heat chemistry, yield and cobbles.",
         description: "Power per tonne, heat chemistry, yield and cobbles.",
-        href: "/industries/steel",
+        href: "/industries#steel",
         imageSrc: "/industries/steel.png",
         imageAlt: "Hot steel billets on a rolling mill line",
       },
@@ -307,7 +306,7 @@ export const landingContent = {
         name: "Cement",
         focus: "Kiln stability, free lime, and heat and power per tonne.",
         description: "Kiln stability, free lime, and heat and power per tonne.",
-        href: "/industries/cement",
+        href: "/industries#cement",
         imageSrc: "/industries/cement.png",
         imageAlt: "Cement plant with silos and kiln at twilight",
       },
@@ -316,66 +315,55 @@ export const landingContent = {
 
   faq: {
     eyebrow: "FAQ",
-    title: "Questions plant leaders ask",
+    title: "Before you ask us in",
     items: [
       {
         id: "what-is-stamped",
-        question: "What does Stamped do?",
+        question: "What is Stamped?",
         answer:
-          "Stamped connects to the systems already in your plant and learns how it actually runs. It finds where efficiency is lost across process, quality, planning and maintenance, improves control, alerts your team in real time while a lot can still be saved, and sends ranked actions to the people who can act on them, then checks the results against your own baseline.",
+          "Stamped is industrial AI for factories. It builds a working model of your plant from the records you already keep. Four AI agents use that model to find where you are losing good parts, time or energy, test the fix on the model, and bring your team the changes that hold up.",
+      },
+      {
+        id: "results",
+        question: "What results can a plant expect from Stamped?",
+        answer:
+          "Plants using Stamped have seen up to 40% less scrap, up to 30% less downtime, up to 15% better process efficiency and up to 20% lower energy costs. Every plant starts from a different place, so your results are measured against your own baseline.",
+      },
+      {
+        id: "deployment-time",
+        question: "How long does it take to deploy Stamped?",
+        answer:
+          "Deployment takes under a week, because Stamped reads the records your plant already keeps. A site survey of a few days comes first, and a paid pilot on one line then runs for 8 to 12 weeks.",
       },
       {
         id: "hardware",
-        question: "Do we need new hardware, or another system next to MES, ERP and SCADA?",
+        question: "Do we need new sensors or hardware?",
         answer:
-          "No hardware retrofit is needed to get started, because Stamped is software that works with the systems you already run. It is not another MES or CMMS: your MES, ERP and SCADA are where the data comes from, and Stamped works alongside them. Stamped brings their data onto one timeline, so they finally work as one picture of the plant.",
-      },
-      {
-        id: "ai-agent",
-        question: "Is Stamped an AI agent for manufacturing?",
-        answer:
-          "In plain terms, yes. Stamped's AI agents for manufacturing read your plant's data on every shift, spot what is costing you output or quality, and send the right person a specific next step. It does the checking your best engineer would do if they could watch every line on every shift.",
-      },
-      {
-        id: "supervisors",
-        question: "Who decides what changes, and what does Stamped add if my supervisors already know the plant?",
-        answer:
-          "Your team decides. Your plant head sets the limits, Stamped acts only inside them, and every change is logged. Your senior supervisors usually know the plant well, and Stamped is built to back them up: it looks at every line on every shift, including the shifts they are not on, and writes down what it finds with the reasoning, so the night shift gets the same advice the day shift gets from your best hands.",
-      },
-      {
-        id: "gets-better",
-        question: "Does Stamped get better over time?",
-        answer:
-          "Yes. It learns from every action your team accepts, adjusts or turns down, and from the ones it chose to hold back, and its models are retrained on your plant's data as it runs. Each improvement is tested on past shifts before your team approves it, so the advice gets sharper every week.",
-      },
-      {
-        id: "data",
-        question: "Where does our data go?",
-        answer:
-          "We sign an NDA before the site survey, and during the survey and the pilot we work only with the data your team agrees to share.",
-      },
-      {
-        id: "reach-the-floor",
-        question: "How do actions reach the floor, and how much of my team's time does this take?",
-        answer:
-          "Each action goes on WhatsApp or on screen to the supervisor, engineer or maintenance lead who already owns that work, so nobody has to learn a new system before they can act on one, and nothing sits on a screen that only the plant head opens once a month. During the site survey we need some hours with your plant head and your quality and maintenance leads, planned around production.",
-      },
-      {
-        id: "start",
-        question: "How do we start?",
-        answer:
-          "We start with a site survey, which means a few days on your floor and a written read-out of where efficiency is being lost and what we would change first. If it makes sense, that is followed by a paid pilot on one line for eight to twelve weeks.",
-      },
-      {
-        id: "cost",
-        question: "What does it cost?",
-        answer: PRICING_ANSWER,
+          "Not to start. Stamped is software that reads from the machines, meters, SCADA, MES and ERP you already run. It sits beside them and does not replace them.",
       },
       {
         id: "paper-records",
-        question: "Some of our records are still on paper or in Excel. Can we start?",
+        question: "Half our records are on paper or in Excel. Is that enough?",
         answer:
-          "Yes. Most plants keep some registers on paper or in Excel, and the site survey tells you plainly whether what you already record is enough to start on one line, and what would be worth recording if it is not.",
+          "Often, yes. Stamped can start from paper registers, Excel sheets and machine exports. The site survey tells you plainly whether what you record today is enough for one line, and what is worth recording if it is not.",
+      },
+      {
+        id: "who-decides",
+        question: "Does the AI change anything on the line by itself?",
+        answer:
+          "Not without your approval. Your plant head sets the limits, and an engineer approves each change with the records behind it in front of them. Every change is logged.",
+      },
+      {
+        id: "data",
+        question: "Is our plant data safe with Stamped?",
+        answer:
+          "We sign an NDA before the site survey, and we work only with the data your team agrees to share.",
+      },
+      {
+        id: "cost",
+        question: "What does Stamped cost, and how do we start?",
+        answer:
+          "You start with a site survey: a few days on your floor and a written read-out. If it makes sense, a paid pilot follows on one line, with deployment in under a week. Only the pilot price is agreed up front. The annual price is set after you have seen the results.",
       },
     ] satisfies HomeFaqItem[],
   },

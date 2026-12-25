@@ -4,6 +4,7 @@ import { icp } from "@/lib/content/icp";
 import { platformContent } from "@/lib/content/platform";
 import { navLinks } from "@/lib/content/site";
 import { solutionsContent } from "@/lib/content/solutions";
+import { v2HomeContent } from "@/lib/content/v2-home";
 import { VERTICAL_SLUGS, getVerticalPage } from "@/lib/content/vertical-pages";
 import { formatLlmsProductsSection, STAMPED_SUITE_NAME } from "@/lib/seo/brand";
 import { COMPANY_LINKEDIN_URL, SEO_KEYWORDS, SHOWCASE_URL } from "@/lib/seo/constants";
@@ -47,16 +48,7 @@ const STATIC_SEO_ENTRIES: PageSeoConfig[] = [
   PAGE_SEO.home,
   PAGE_SEO.platform,
   PAGE_SEO.solutions,
-  PAGE_SEO.solutionsProcess,
-  PAGE_SEO.solutionsQuality,
-  PAGE_SEO.solutionsPlanning,
-  PAGE_SEO.solutionsMaintenance,
   PAGE_SEO.industries,
-  PAGE_SEO.industriesAutomotive,
-  PAGE_SEO.industriesSteel,
-  PAGE_SEO.industriesCement,
-  PAGE_SEO.industriesPharma,
-  PAGE_SEO.industriesChemical,
   PAGE_SEO.caseStudies,
   PAGE_SEO.about,
   PAGE_SEO.contact,
@@ -79,7 +71,39 @@ function pushAboutTheNameSection(lines: string[], siteUrl: string): void {
   lines.push(
     `- Suite: ${STAMPED_SUITE_NAME} — product lines cover process, quality, production and planning, maintenance, control and energy.`,
   );
-  lines.push("- Legacy URL /solutions/load-energy now redirects (308) to /solutions/process.");
+  lines.push("- Agent pages under /solutions/ and industry pages under /industries/ now redirect (308) to sections of /solutions and /industries.");
+  pushBlank(lines);
+}
+
+/** What a plant asks for, the agent that answers it, and where the evidence is. Facts only. */
+function pushProblemsSection(lines: string[], siteUrl: string) {
+  lines.push("## Plant problems Stamped solves");
+  pushBlank(lines);
+  lines.push(`- Scrap, rejections and rework: Quality and Process agents (${siteUrl}/solutions#quality)`);
+  lines.push(`- Drifting settings, reheats and slow restarts: Process agent (${siteUrl}/solutions#process)`);
+  lines.push(`- Breakdowns and unplanned downtime: Maintenance agent (${siteUrl}/solutions#maintenance)`);
+  lines.push(`- Plans that break mid-shift and late orders: Planning agent (${siteUrl}/solutions#planning)`);
+  lines.push(`- Energy bills, furnace holding and maximum demand charges: counted by all four agents (${siteUrl}/blog/faridabad-precision-plant-floor-lessons)`);
+  pushBlank(lines);
+  lines.push(`Evidence: on one forging line in India, overheating scrap fell by about 54% (${siteUrl}/blog/forging-line-overheating-scrap).`);
+  pushBlank(lines);
+}
+
+/** The four measured figures, and the questions answered on the Agents page. */
+function pushAgentsFaqSection(lines: string[], siteUrl: string) {
+  lines.push("## Results seen across plants using Stamped");
+  pushBlank(lines);
+  lines.push("- Up to 40% less scrap");
+  lines.push("- Up to 30% less downtime");
+  lines.push("- Up to 15% better process efficiency");
+  lines.push("- Up to 20% lower energy costs");
+  pushBlank(lines);
+  lines.push(`## Agents FAQ (${siteUrl}/solutions)`);
+  pushBlank(lines);
+  for (const item of solutionsContent.hubFaq) {
+    lines.push(`- Q: ${item.question}`);
+    lines.push(`  A: ${item.answer}`);
+  }
   pushBlank(lines);
 }
 
@@ -138,6 +162,7 @@ export function buildLlmsTxtBody(): string {
     pushBlank(lines);
   }
 
+  pushProblemsSection(lines, SITE_URL);
   lines.push("## Navigation");
   pushBlank(lines);
   lines.push(navLinks.map((item) => item.label).join(" · "));
@@ -173,8 +198,8 @@ export function buildLlmsTxtBody(): string {
   lines.push("## Homepage snapshot");
   pushBlank(lines);
   lines.push(`- Badge: ${landingContent.hero.badge}`);
-  lines.push(`- H1: ${landingContent.hero.headline}`);
-  lines.push(`- Supporting: ${landingContent.hero.supportingLine}`);
+  lines.push(`- H1: ${v2HomeContent.hero.headline}`);
+  lines.push(`- Supporting: ${v2HomeContent.hero.valueProposition}`);
   lines.push("- FAQ section: visible on homepage with FAQPage JSON-LD");
   pushBlank(lines);
 
@@ -194,6 +219,7 @@ export function buildLlmsTxtBody(): string {
   }
   pushBlank(lines);
 
+  pushAgentsFaqSection(lines, SITE_URL);
   lines.push("## Solution area FAQs");
   pushBlank(lines);
   for (const area of solutionsContent.areas) {
@@ -219,7 +245,7 @@ export function buildLlmsTxtBody(): string {
     "- How are results measured? → Against the plant's own baseline, in the units the team already tracks. What the pilot should achieve is agreed in writing during the site survey, together with the price of the pilot.",
   );
   lines.push(
-    "- How does an engagement start? → A site survey of a few days on the floor, then a written read-out, then, if it makes sense, a paid pilot on one line for 8 to 12 weeks.",
+    "- How does an engagement start? → A site survey of a few days on the floor, then a written read-out, then, if it makes sense, a paid pilot on one line for 8 to 12 weeks. Deployment takes under a week.",
   );
   lines.push(`- How is it priced? → ${PRICING_ANSWER}`);
   pushBlank(lines);
@@ -272,16 +298,6 @@ export function buildLlmsTxtBody(): string {
 
   pushPressAndThirdPartyMentionsSection(lines);
 
-  lines.push("## Off-site GEO status");
-  pushBlank(lines);
-  lines.push("- Google Search Console: registered by team");
-  lines.push(
-    `- LinkedIn Company Page sameAs: ${COMPANY_LINKEDIN_URL || "pending (set COMPANY_LINKEDIN_URL in lib/seo/constants.ts)"}`,
-  );
-  lines.push(`- Product showcase sameAs: ${SHOWCASE_URL}`);
-  lines.push("- Google Business Profile, Wikidata, Crunchbase, Bing Webmaster Tools: not done");
-  pushBlank(lines);
-
   lines.push("## Crawling");
   pushBlank(lines);
   lines.push(
@@ -326,22 +342,22 @@ export async function buildLlmsFullTxtBody(): Promise<string> {
   lines.push("## Pages by plant question");
   pushBlank(lines);
   lines.push(
-    `- Rejection rate / process drift → [${PAGE_SEO.solutionsQuality.absoluteTitle}](${SITE_URL}${PAGE_SEO.solutionsQuality.path}): ${PAGE_SEO.solutionsQuality.description}`,
+    `- Rejection rate / process drift → [${PAGE_SEO.solutions.absoluteTitle}](${SITE_URL}${PAGE_SEO.solutions.path}): ${PAGE_SEO.solutions.description}`,
   );
   lines.push(
-    `- Process drift / set-point optimisation → [${PAGE_SEO.solutionsProcess.absoluteTitle}](${SITE_URL}${PAGE_SEO.solutionsProcess.path}): ${PAGE_SEO.solutionsProcess.description}`,
+    `- Process drift / set-point optimisation → [${PAGE_SEO.solutions.absoluteTitle}](${SITE_URL}${PAGE_SEO.solutions.path}): ${PAGE_SEO.solutions.description}`,
   );
   lines.push(
-    `- Furnace idle / weekend holding energy → [Weekend furnace holding: the silent cost in heat treatment](${SITE_URL}/blog/weekend-furnace-holding-heat-treatment-cost): ${BLOG_POST_SEO_META_DESCRIPTION["weekend-furnace-holding-heat-treatment-cost"]}`,
+    `- Forging scrap, billet overheating, reheats and tracing forging defects to their cause → [How a forging line cut overheating scrap by 54%](${SITE_URL}/blog/forging-line-overheating-scrap): ${BLOG_POST_SEO_META_DESCRIPTION["forging-line-overheating-scrap"]}`,
   );
   lines.push(
-    `- Maximum demand (MD) charges → [Why shift-start kills die casting margins](${SITE_URL}/blog/shift-start-die-casting-margins): ${BLOG_POST_SEO_META_DESCRIPTION["shift-start-die-casting-margins"]}`,
+    `- Furnace idle and weekend holding energy, maximum demand (MD) charges, long machine stops → [The expensive hours look like a normal shift](${SITE_URL}/blog/faridabad-precision-plant-floor-lessons): ${BLOG_POST_SEO_META_DESCRIPTION["faridabad-precision-plant-floor-lessons"]}`,
   );
   lines.push(
     `- Using existing ERP / SCADA / quality data (no new hardware) → [${PAGE_SEO.platform.absoluteTitle}](${SITE_URL}${PAGE_SEO.platform.path}): ${PAGE_SEO.platform.description}`,
   );
   lines.push(
-    `- Forging and auto-component plants → [${PAGE_SEO.industriesAutomotive.absoluteTitle}](${SITE_URL}${PAGE_SEO.industriesAutomotive.path}): ${PAGE_SEO.industriesAutomotive.description}`,
+    `- Forging and auto-component plants → [${PAGE_SEO.industries.absoluteTitle}](${SITE_URL}${PAGE_SEO.industries.path}): ${PAGE_SEO.industries.description}`,
   );
   lines.push(
     `- Is Stamped an MES? → [${PAGE_SEO.platform.absoluteTitle}](${SITE_URL}${PAGE_SEO.platform.path}): ${PAGE_SEO.platform.description}`,
@@ -372,6 +388,7 @@ export async function buildLlmsFullTxtBody(): Promise<string> {
     pushBlank(lines);
   }
 
+  pushAgentsFaqSection(lines, SITE_URL);
   lines.push("## Solution area FAQs");
   pushBlank(lines);
   for (const area of solutionsContent.areas) {

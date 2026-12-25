@@ -5,83 +5,68 @@ import { useRef } from "react";
 
 import { useMotion } from "@/components/motion/MotionProvider";
 import { StampedMarkSvg } from "@/components/v2/layout/EditorialNavbar";
+import { RevealHeading } from "@/components/v2/shared/RevealHeading";
 import { v2HomeContent } from "@/lib/content";
 import { gsap, useGSAP } from "@/lib/motion/gsap";
 
+/** Closing moment: signal orange opens from an inset frame to the full width of the page. */
 export function V2ClosingBand() {
   const { closing } = v2HomeContent;
   const wrapRef = useRef<HTMLElement>(null);
-  const cardRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
   const markRef = useRef<HTMLDivElement>(null);
   const { isReady, prefersReducedMotion } = useMotion();
 
   useGSAP(
     () => {
       if (!isReady || prefersReducedMotion || !wrapRef.current) return;
-      if (cardRef.current) {
-        gsap.fromTo(
-          cardRef.current,
-          { scale: 0.95, y: 26 },
-          {
-            scale: 1,
-            y: 0,
-            ease: "none",
-            scrollTrigger: {
-              trigger: wrapRef.current,
-              start: "top 92%",
-              end: "top 40%",
-              scrub: 0.45,
-            },
-          },
-        );
-      }
-      if (markRef.current) {
-        gsap.fromTo(
-          markRef.current,
-          { rotate: -24 },
-          {
-            rotate: 68,
-            ease: "none",
-            scrollTrigger: {
-              trigger: markRef.current,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: 0.5,
-            },
-          },
-        );
-      }
+      gsap.fromTo(
+        panelRef.current,
+        { clipPath: "inset(7% 1.4% 0% 1.4% round 36px)" },
+        {
+          clipPath: "inset(0% 0% 0% 0% round 0px)",
+          ease: "none",
+          scrollTrigger: { trigger: wrapRef.current, start: "top 88%", end: "top 12%", scrub: 0.4 },
+        },
+      );
+      gsap.fromTo(
+        markRef.current,
+        { rotate: -30 },
+        {
+          rotate: 60,
+          ease: "none",
+          scrollTrigger: { trigger: wrapRef.current, start: "top bottom", end: "bottom top", scrub: 0.5 },
+        },
+      );
     },
     { scope: wrapRef, dependencies: [isReady, prefersReducedMotion] },
   );
 
   return (
-    <section ref={wrapRef} data-nav-theme="light" className="bg-white pb-8 pt-10 md:pt-16">
-      <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-10">
+    <section ref={wrapRef} data-nav-theme="orange" className="bg-white">
+      <div ref={panelRef} className="relative overflow-hidden bg-primary text-white will-change-[clip-path]">
         <div
-          ref={cardRef}
-          className="flex flex-col gap-10 rounded-[28px] bg-primary px-7 py-14 text-white will-change-transform sm:px-10 md:rounded-[36px] md:px-14 md:py-20 lg:flex-row lg:items-end lg:justify-between lg:px-16"
+          ref={markRef}
+          className="pointer-events-none absolute -right-[34vw] bottom-[4vw] w-[80vw] opacity-[0.16] will-change-transform md:-right-[11vw] md:bottom-auto md:top-[calc(50%-20vw)] md:w-[40vw] [&_path]:fill-white [&_svg]:h-auto [&_svg]:w-full"
+          aria-hidden
         >
-          <div className="max-w-2xl">
-            <h2 className="font-display text-[clamp(2rem,3.8vw,3.15rem)] font-medium leading-[1.06] tracking-[-0.032em] text-balance">
-              {closing.title}
-            </h2>
-            <p className="mt-4 max-w-xl text-[0.98rem] leading-7 text-white/92 md:text-[1.04rem]">
-              {closing.body}
-            </p>
-          </div>
-          <Link
-            href={closing.cta.href}
-            className="v2-cta-pill inline-flex h-13 shrink-0 items-center justify-center bg-secondary px-8 py-3.5 font-display text-[0.92rem] font-medium text-white transition-all duration-200 hover:bg-white hover:text-on-surface"
-          >
-            {closing.cta.label}
-          </Link>
+          <StampedMarkSvg size={640} />
         </div>
 
-        {/* Quiet Forgis-inspired closing brand-mark moment */}
-        <div className="flex flex-col items-center justify-center pt-20 pb-4 md:pt-28">
-          <div ref={markRef} className="will-change-transform" aria-hidden>
-            <StampedMarkSvg size={88} />
+        <div className="relative mx-auto flex min-h-[58svh] md:min-h-[74svh] max-w-[1400px] flex-col justify-between gap-16 px-5 pb-16 pt-20 sm:px-6 md:pb-24 md:pt-32 lg:px-10">
+          <RevealHeading className="max-w-[18ch] text-balance font-display text-[clamp(2.9rem,8vw,7.25rem)] font-medium leading-[0.97] tracking-[-0.045em]">
+            {closing.title}
+          </RevealHeading>
+          <div className="flex flex-col items-start gap-8 md:flex-row md:items-end md:gap-14">
+            <Link
+              href={closing.cta.href}
+              className="v2-cta-pill inline-flex h-14 shrink-0 items-center justify-center bg-secondary px-9 font-display text-[1rem] font-medium text-white transition-colors duration-200 hover:bg-white hover:text-on-surface"
+            >
+              {closing.cta.label}
+            </Link>
+            <p className="max-w-[40ch] font-display text-[1.1rem] font-medium leading-[1.45] tracking-[-0.01em] md:text-[1.25rem]">
+              {closing.body}
+            </p>
           </div>
         </div>
       </div>

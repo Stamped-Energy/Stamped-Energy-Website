@@ -1,114 +1,92 @@
 import Image from "next/image";
-import Link from "next/link";
 
+import { StoryScene } from "@/components/about/StoryScene";
 import { V2ClosingBand } from "@/components/v2/home/V2ClosingBand";
 import { EditorialPageHero } from "@/components/v2/pages/EditorialPageHero";
-import { AboutOriginChoreography } from "@/components/v2/about/AboutOriginChoreography";
-import { ScrollDriftCard, ScrollParallax, ScrollRuleDraw } from "@/components/v2/shared/ScrollMotion";
+import { RevealHeading } from "@/components/v2/shared/RevealHeading";
+import { ScrollParallax } from "@/components/v2/shared/ScrollMotion";
+import { v2HomeContent } from "@/lib/content";
 import { aboutContent } from "@/lib/content/about";
 import { siteConfig } from "@/lib/content/site";
 
 export function AboutPageView() {
+  const { hero, story, team, values } = aboutContent;
+  const { press } = v2HomeContent.fieldNotes;
   return (
     <>
-      <EditorialPageHero
-        index="About"
-        title={aboutContent.hero.title}
-        description={aboutContent.hero.description}
-        imageSrc={aboutContent.hero.heroImageSrc}
-        imageAlt={aboutContent.hero.heroImageAlt}
-        cta={{ label: "Book a site survey", href: "/contact" }}
-        secondaryCta={{ label: "Meet the founders", href: "#founders" }}
-      />
+      <EditorialPageHero title={hero.title} description={hero.description} imageSrc={hero.heroImageSrc} imageAlt={hero.heroImageAlt} film={hero.heroFilm} />
 
-      <AboutOriginChoreography />
+      <StoryScene title={story.title} chapters={story.chapters} />
 
-      {/* Founders */}
-      <section id="founders" data-nav-theme="light" className="scroll-mt-24 bg-white pb-24 pt-28 md:pb-32 md:pt-32">
+      <section id="founders" data-nav-theme="light" className="scroll-mt-20 bg-[#F6F6F7] py-16 md:py-36">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
-          <div className="max-w-2xl">
-            <h2 className="text-balance font-display text-[clamp(2rem,3.6vw,3.1rem)] font-medium leading-[1.06] tracking-[-0.03em] text-on-surface">
-              {aboutContent.team.title}
-            </h2>
-            <p className="mt-4 text-[1rem] leading-7 text-on-surface-variant">
-              {aboutContent.team.description}
-            </p>
-          </div>
-
-          <ScrollRuleDraw className="mt-12" />
-
-          <div className="mt-12 grid gap-12 md:grid-cols-2 md:gap-16">
-            {aboutContent.team.members.map((member, idx) => (
-              <ScrollDriftCard key={member.id} yFrom={18 + idx * 10} yTo={0}>
-                <article className="group">
-                  <ScrollParallax className="relative aspect-[4/4.1] w-full max-w-md rounded-3xl bg-[#F6F6F7]" yFrom={-3} yTo={3} scaleFrom={1.03} scaleTo={1.06}>
-                    <Image
-                      src={member.imageSrc}
-                      alt={member.imageAlt}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 448px"
-                      className="object-cover object-top grayscale-[14%] transition-transform duration-700 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:scale-[1.02]"
-                    />
-                  </ScrollParallax>
-                  <div className="mt-6 flex max-w-md items-center justify-between gap-4">
-                    <h3 className="font-display text-[1.55rem] font-medium tracking-[-0.02em] text-on-surface">
-                      {member.name}
-                    </h3>
-                    <a
-                      href={member.linkedIn}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex h-8 items-center rounded-full border border-outline-variant px-3.5 font-display text-[0.78rem] font-medium text-on-surface-variant transition-colors hover:border-primary hover:text-primary"
-                    >
-                      LinkedIn →
-                    </a>
-                  </div>
-                  <p className="mt-3 max-w-md text-[0.94rem] leading-7 text-on-surface-variant">
-                    {member.bio}
-                  </p>
-                </article>
-              </ScrollDriftCard>
+          <RevealHeading className="max-w-[16ch] text-balance font-display text-[clamp(2.3rem,5.6vw,5.2rem)] font-medium leading-[0.99] tracking-[-0.044em] text-on-surface">
+            {team.title}
+          </RevealHeading>
+          <div className="mt-14 grid gap-14 md:mt-20 md:grid-cols-2 md:gap-10 lg:gap-16">
+            {team.members.map((member, i) => (
+              <article key={member.id} className={i === 1 ? "md:mt-28" : undefined}>
+                <ScrollParallax className="relative aspect-[4/5] w-full rounded-[20px] bg-white" yFrom={-4} yTo={4} scaleFrom={1.09} scaleTo={1.09}>
+                  <Image
+                    src={member.imageSrc}
+                    alt={member.imageAlt}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 640px"
+                    className="object-cover object-top grayscale"
+                  />
+                </ScrollParallax>
+                <div className="mt-7 flex items-baseline justify-between gap-4 border-t border-on-surface pt-5">
+                  <h3 className="font-display text-[1.7rem] font-medium tracking-[-0.028em] text-on-surface md:text-[2.1rem]">{member.name}</h3>
+                  <a
+                    href={member.linkedIn}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="shrink-0 border-b border-on-surface/30 pb-0.5 font-display text-[0.95rem] font-medium transition-colors hover:border-primary hover:text-primary"
+                  >
+                    LinkedIn
+                  </a>
+                </div>
+                <p className="mt-1 text-[0.98rem] text-on-surface-variant">{member.role}</p>
+                <p className="mt-4 max-w-[44ch] text-[1.02rem] leading-7 text-on-surface-variant">{member.bio}</p>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Open hairline principles + quiet hiring line */}
-      <section data-nav-theme="light" className="bg-[#F6F6F7] py-24 md:py-28">
+      <section data-nav-theme="dark" className="bg-secondary py-20 text-white md:py-44">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
-          <div className="grid gap-12 md:grid-cols-3 md:gap-14">
-            {aboutContent.values.items.map((item, i) => (
-              <ScrollDriftCard
-                key={item.id}
-                yFrom={12 + i * 6}
-                yTo={0}
-                className="flex flex-col border-t border-outline-variant pt-7"
-              >
-                <span className="font-mono text-[0.66rem] font-semibold tracking-[0.14em] text-primary">
-                  0{i + 1}
-                </span>
-                <h3 className="mt-4 font-display text-[1.35rem] font-medium tracking-[-0.02em] text-on-surface">
-                  {item.title}
-                </h3>
-                <p className="mt-2.5 max-w-sm text-[0.93rem] leading-7 text-on-surface-variant">
-                  {item.description}
-                </p>
-              </ScrollDriftCard>
+          <ul>
+            {values.items.map((item) => (
+              <li key={item.id} className="grid gap-4 border-t border-white/20 py-9 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:items-baseline md:gap-14 md:py-12">
+                <RevealHeading className="font-display text-[clamp(2.2rem,5.4vw,5rem)] font-medium leading-[0.99] tracking-[-0.044em]">{item.title}</RevealHeading>
+                <p className="max-w-[42ch] text-[1.08rem] leading-8 text-white/72">{item.description}</p>
+              </li>
             ))}
-          </div>
+          </ul>
+        </div>
+      </section>
 
-          <ScrollRuleDraw className="mt-16" />
-
-          <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-[0.95rem] text-on-surface-variant">
-              Building industrial software from first principles? Write to us directly.
+      <section data-nav-theme="light" className="bg-white py-16 md:py-36">
+        <div className="mx-auto grid max-w-[1400px] gap-12 px-5 sm:px-6 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] md:items-end lg:gap-20 lg:px-10">
+          <a href={press.href} target="_blank" rel="noopener noreferrer" className="group block">
+            <p className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[1rem] text-on-surface-variant">
+              {/* eslint-disable-next-line @next/next/no-img-element -- vector wordmark, nothing to resize */}
+              <img src="/brand/press/india-today.svg" alt={press.outlet} width={244} height={30} loading="lazy" className="h-[26px] w-auto md:h-[34px]" />
+              <span>{press.date}</span>
             </p>
-            <Link
+            <p className="mt-4 max-w-[24ch] text-balance font-display text-[clamp(1.8rem,3.9vw,3.4rem)] font-medium leading-[1.06] tracking-[-0.034em] text-on-surface transition-colors group-hover:text-primary">
+              {press.title}
+            </p>
+          </a>
+          <div className="border-t border-outline-variant pt-6">
+            <p className="max-w-[30ch] font-display text-[1.25rem] font-medium leading-snug tracking-[-0.02em] text-on-surface">Want to build this with us?</p>
+            <a
               href={`mailto:${siteConfig.contactEmail}`}
-              className="v2-cta-pill inline-flex h-10 items-center gap-2 self-start border border-outline-variant bg-white px-5 font-display text-[0.84rem] font-medium text-on-surface transition-colors hover:border-primary hover:text-primary sm:self-auto"
+              className="mt-3 inline-block border-b border-on-surface/30 pb-0.5 text-[1.02rem] transition-colors hover:border-primary hover:text-primary"
             >
-              Join us: {siteConfig.contactEmail} →
-            </Link>
+              {siteConfig.contactEmail}
+            </a>
           </div>
         </div>
       </section>

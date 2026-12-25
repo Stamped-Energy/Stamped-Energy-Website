@@ -1,0 +1,536 @@
+{
+  "type": "doc",
+  "content": [
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "A forging plant in India let us work on one line. We had a billet heater, a press, and the records both machines already kept."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "Every shift, some billets left the heater too hot and were scrapped on the spot. That metal had been bought, cut and heated, and it never became a part. Everyone on the line knew about it. Nobody could say when it would happen next."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "By the end, "
+        },
+        {
+          "type": "text",
+          "text": "overheating scrap was down by about 54%",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": ". The temperature limit had not moved, and nothing new was bolted to the line. This is how it went."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Two machines, two diaries"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "The heater logged one reading a second. So did the press. Neither knew about the other. When a part was rejected days later, nobody could say how hot its billet had been."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "So the first job was plain. We matched each forging to the billet pushed just before it. Now every part had a history: "
+        },
+        {
+          "type": "text",
+          "text": "how hot it left the heater, how long it waited, how hard the press hit it, and what had happened on the line just before.",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "Almost everything that follows came out of that one join."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Hot billets come in spells"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "attrs": {
+        "src": "/blog/forging-note/hot-spell.webp",
+        "alt": "Example. Billet temperatures drift up and stay above the limit for a run of pushes. With one small step down as the drift begins, the run stays under the limit."
+      }
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "The scrap looked random from the floor. In the record it had a shape. "
+        },
+        {
+          "type": "text",
+          "text": "About three in four overheated billets came in a hot spell",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": ", when the heater drifted up and stayed there for a run of pushes."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "That changes the problem. One hot billet is over before anyone can act. A spell lasts long enough to catch."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "The simple answer is to set the heater lower. It works, and it hands you a different bill. Hot scrap falls, cold billets rise, and each cold one goes back to be heated again."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Looking inside the coil"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "attrs": {
+        "src": "/blog/forging-note/three-options.webp",
+        "alt": "Example. For the twelve billets still in the coil, the model predicts nine too hot if the heater steps up, six if it holds, and one if it steps down."
+      }
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "A heater answers slowly. By the time a hot billet reaches the sensor at the exit, the ones behind it are already nearly as hot. Reacting to the exit means arriving late every time."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "Our process agent works from a model of the coil, fitted on that heater’s own runs. It follows the billets still inside, where no sensor can see them. At each push it asks what they will read at the exit if the heater "
+        },
+        {
+          "type": "text",
+          "text": "holds, steps down, or steps up",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": ", and picks the step that keeps the most billets inside the window. Engineers call this model predictive control."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "Two changes came out of it: a slightly lower aim, and one small step whenever the line began to drift. Down when it ran hot, up when it ran cold."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "attrs": {
+        "src": "/blog/forging-note/scrap-by-half.webp",
+        "alt": "Of every 100 billets once scrapped for overheating, 54 are now kept and 46 are still scrapped."
+      }
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "Overheating scrap fell by about 54%. Cold billets stayed roughly where they were, so the saving did not come back as reheats."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Heating the same metal twice"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "attrs": {
+        "src": "/blog/forging-note/extra-heats.webp",
+        "alt": "For every 100 heats the plan allowed, the line ran 118. Eighteen were extra."
+      }
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "The same record showed a second loss. For the good parts it made, the line was running "
+        },
+        {
+          "type": "text",
+          "text": "about 18% more heats than planned",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": ". Two habits explained most of it."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "The heater ran ahead of the press.",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": " Good billets came out at the right temperature and found the press busy. They cooled, and went round again. We timed the pusher to the press’s slower strokes and paused it when the press paused. The surplus fell by between a quarter and two thirds, and the press ran as fast as before."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "Stops let the coil go cold.",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": " After each one, the first billets out were too cold to forge. For a short stop, holding the coil at low power costs less than reheating that opening run. For a long one, it is better to empty it."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "From a defect back to its cause"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "attrs": {
+        "src": "/blog/forging-note/four-conditions.webp",
+        "alt": "Share of parts forged under each condition. Press force outside the normal blow 6.6%, billet near the bottom of its window 3.7%, slow move from heater to die 3.1%, first parts after a stop 2.9%."
+      }
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "Scrap at the heater is easy to count. Defects are harder, because they show up at inspection, long after the moment that made them. With a history for every part, we could work backwards."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "About one part in seven",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": " had been forged under at least one condition known to cause defects. Four conditions covered them all, and each has a physical reason behind it."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "The billet was at the cold edge.",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": " The press gives every billet the same blows. Colder metal flows less, so corners do not fill and edges can crack. The record agreed: on the part made most often, colder billets needed more force."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "It waited on the way.",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": " Most billets reach the die in about seven seconds. Some took more than thirty, losing heat all the while."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "The die was cold.",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": " The first few parts after a stop meet a die that has not warmed up again."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "The blow was unusual.",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": " When the force is far from that part’s normal, something about that stroke was different, and it is worth a look before the part moves on."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "A flagged part can still be a good one. What the flags give quality is a short list, with a reason beside each. Compare flagged parts with the rest from the same shift, find the condition that rejects the most, and fix that one first."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "What the plant kept in its own hands"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "Every change was tried on the model before it was tried on metal. Someone at the plant approved it. The forging window and the scrap limit stayed exactly where the plant had set them, and the operator could overrule any step."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "That is a large part of why it worked. An operator will follow a suggestion that comes with a reason, and will switch off one that does not."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Try this on your own heater"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "Plot one day of exit temperatures in order.",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": " If the hot ones sit together, you have spells, and spells can be caught."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "Count heats against good parts.",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": " The gap between that and your plan is metal you paid to heat twice."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "Pick ten rejected parts.",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": " Try to find the temperature of the billet each one came from. If you cannot, start there."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "This was one line, and one part of the plant. The records were there all along, one reading a second. They had never been put side by side."
+        }
+      ]
+    }
+  ]
+}

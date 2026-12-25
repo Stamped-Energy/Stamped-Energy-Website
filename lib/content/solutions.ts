@@ -53,7 +53,7 @@ const HOW_CTA = { label: "See how it works", href: "/platform" } satisfies CtaLi
 const areas: SolutionArea[] = [
   {
     slug: "process",
-    href: "/solutions/process",
+    href: "/solutions#process",
     title: "Process",
     heading: "Run every process closer to its best.",
     homeSummary:
@@ -121,7 +121,7 @@ const areas: SolutionArea[] = [
         id: "decides",
         question: "How are setting changes approved on the line?",
         answer:
-          "Yes, once your engineer has approved that kind of change, and only inside limits set beforehand. Your plant head sets the limits, every change is logged, and loads that must stay on stay with you.",
+          "Your engineer approves each kind of change before it is used, and it only runs inside limits set beforehand. Your plant head sets the limits, every change is logged, and loads that must stay on stay with you.",
       },
       {
         id: "energy",
@@ -136,7 +136,7 @@ const areas: SolutionArea[] = [
   },
   {
     slug: "quality",
-    href: "/solutions/quality",
+    href: "/solutions#quality",
     title: "Quality",
     heading: "Catch the bad batch while it can still be saved.",
     homeSummary:
@@ -212,7 +212,7 @@ const areas: SolutionArea[] = [
   },
   {
     slug: "planning",
-    href: "/solutions/planning",
+    href: "/solutions#planning",
     title: "Planning",
     heading: "Plan around how your plant really runs.",
     homeSummary:
@@ -285,29 +285,28 @@ const areas: SolutionArea[] = [
   },
   {
     slug: "maintenance",
-    status: "coming-soon",
-    href: "/solutions/maintenance",
+    href: "/solutions#maintenance",
     title: "Maintenance",
     heading: "Know which machine is starting to wear before it stops.",
     homeSummary:
-      "We are building this next: maintenance that says what to fix and when, ranked by what each stop costs and planned around your production.",
+      "Learns what healthy looks like for each machine from the signals it already gives, then names the likely part and the cheapest hour to fix it.",
     intro:
-      "We are building this next. Stamped will watch how each machine behaves from run to run and tell your team when one starts to drift, while there is still time to plan the fix around production.",
+      "Stamped watches how each machine behaves from run to run and tells your team when one starts to drift, while there is still time to plan the fix around production.",
     method: {
-      heading: "How it will work",
+      heading: "How it works",
       paragraph:
-        "Stamped will watch energy per good unit and machine signals for the slow drift that usually comes before a failure, and say what it sees and how sure it is.",
+        "Stamped watches energy per good unit and machine signals for the slow drift that usually comes before a failure, and says what it sees and how sure it is.",
       steps: [],
     },
     examples: [],
     energyNote:
-      "Energy per good unit creeping up on the same job is often the first sign of a fault, so energy drift will be one of the signals maintenance hears about.",
+      "Energy per good unit creeping up on the same job is often the first sign of a fault, so energy drift is one of the signals maintenance hears about.",
     faq: [
       {
         id: "when",
-        question: "Is maintenance available yet?",
+        question: "How does Stamped help plan maintenance?",
         answer:
-          "Not yet. We are building it next. It will rank stops by what they cost, flag machines starting to drift and suggest the best window for the fix, planned around production.",
+          "It flags machines that are starting to drift from their healthy behaviour, names the likely part and suggests the cheapest hour for the fix, planned around production.",
       },
     ],
     heroImageSrc: "/images/stock/control-panel-gauges.jpg",
@@ -321,13 +320,71 @@ export const solutionsContent = {
     eyebrow: "What we improve",
     title: "Agents for every part of the plant.",
     description:
-      "Stamped models your processes and equipment from the data you already log, then its agents find the change that cuts the loss in process, quality and planning, inside limits set beforehand. Maintenance is coming next.",
+      "Stamped models your processes and equipment from the data you already log, then its agents find the change that cuts the loss in process, quality, planning and maintenance, inside limits set beforehand.",
     heroImageSrc: "/images/stock/factory-hall.jpg",
     heroImageAlt: "Wide factory hall with work cells and utilities",
     primaryCta: PRIMARY_CTA,
     secondaryCta: HOW_CTA,
     areaCtaLabel: "Learn more",
   },
+
+  /** The questions shown on the Agents page and in its FAQPage JSON-LD. */
+  hubFaq: [
+    {
+      id: "what",
+      question: "What are AI agents for manufacturing?",
+      answer:
+        "AI agents for manufacturing are software that watches a plant for one kind of loss, finds the likely cause and proposes a change. Stamped has four: process, quality, planning and maintenance. All four work on the same model of your plant, so a fix in one place is checked against the rest.",
+    },
+    {
+      id: "problems",
+      question: "Which plant problems can Stamped solve?",
+      answer:
+        "Scrap and rejections, reheats and rework, settings that drift, slow restarts, breakdowns, plans that fall apart mid-shift, and high energy bills. Stamped works from the records your plant already keeps, and starts with the one line where the loss costs you the most.",
+    },
+    {
+      id: "scrap",
+      question: "How can AI reduce scrap in a factory?",
+      answer:
+        "The Quality agent links process readings, material and lab results to every lot. When a lot starts to look like the ones that failed before, it warns the quality engineer while the lot can still be saved, with the likely causes ranked. The Process agent keeps the settings on target. On one forging line, overheating scrap fell by about 54%.",
+    },
+    {
+      id: "breakdown",
+      question: "What happens when a machine breaks down mid-shift?",
+      answer:
+        "The Planning agent tries the workable orders of work on the model and shows what each does to output, energy and delivery dates. Your planner picks one. Promise dates and customer priority stay with the planner.",
+    },
+    {
+      id: "wear",
+      question: "Can Stamped warn us before a machine fails?",
+      answer:
+        "Yes, when the wear shows in the signals the machine already gives. The Maintenance agent learns what healthy looks like for each machine, flags one that is moving away from it, and names the likely part and the cheapest hour to fix it.",
+    },
+    {
+      id: "approve",
+      question: "Do the agents change machine settings on their own?",
+      answer:
+        "Not without your approval. Your plant head sets the limits, an engineer approves each change, and every change is logged. Holding and releasing lots stays with your quality team.",
+    },
+    {
+      id: "energy",
+      question: "Is there a separate agent for energy?",
+      answer:
+        "No. Energy is counted inside all four. Every option shows its energy per good part beside output and quality, so a saving never comes at the cost of good parts.",
+    },
+    {
+      id: "energy-bill",
+      question: "How can a plant cut its energy bill without new machines?",
+      answer:
+        "Look first at energy that never reaches a good part: furnaces held hot with no batch, metal heated twice, and machines all starting together at the top of a shift. Stamped finds these in your own records and tests a better plan. Plants using Stamped have seen up to 20% lower energy costs.",
+    },
+    {
+      id: "dashboard",
+      question: "How is Stamped different from a dashboard?",
+      answer:
+        "A dashboard shows you what happened. Stamped names the likely cause, tries the fix on a model of your plant, and brings your engineer a change to approve. Afterwards it checks the result against your own baseline.",
+    },
+  ] satisfies IndustryFaqItem[],
 
   areas,
 

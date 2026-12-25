@@ -1,196 +1,266 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 
-import { useMotion } from "@/components/motion/MotionProvider";
-import { gsap, ScrollTrigger, useGSAP } from "@/lib/motion/gsap";
-import { clamp } from "@/lib/motion/scroll-curve";
+import { usePlantCanvas } from "@/components/v2/plant/usePlantCanvas";
+import { usePlantSprites } from "@/components/v2/plant/usePlantSprites";
+import { RevealHeading } from "@/components/v2/shared/RevealHeading";
+import { SceneTabs } from "@/components/v2/shared/ScenePlayer";
+import { clamp, lerp, sampleWindow, smootherstep } from "@/lib/motion/scroll-curve";
+import { useChapters } from "@/lib/motion/useChapters";
+import { arrived, centreOf, drawAnatomyPlant, fitScale, FORGE, project, sensorOf, type AnatomyView, type Finish, type MachineId } from "@/lib/plant/anatomy";
+import { drawTag } from "@/lib/plant/tag";
 import { cn } from "@/lib/utils";
 
 const STAGES = [
   {
     id: "sense",
     label: "Sense",
-    heading: "One live picture from existing records",
-    line: "Stamped connects to the records your plant already keeps, from controller and SCADA exports to energy meters, lab sheets and paper registers, to build one live picture of the floor.",
-    image: "/images/stock/kw-volt-amp-meters.jpg",
-    alt: "Industrial kilowatt, voltage and ampere analog panel meters",
-    caption: "Energy meters, PLC logs, lab records",
+    line: "Stamped reads what your plant already records: machine charts, stop registers, energy meters, lab sheets.",
   },
   {
     id: "model",
     label: "Model",
-    heading: "Physics calibrated on your own runs",
-    line: "Those records become a world model of your plant, built on the physics of each process and calibrated on your own runs so it starts from the plant you actually run today.",
-    image: "/industries/plant/steel/melt.jpg",
-    alt: "Steel foundry melt floor with furnace pots and overhead crane",
-    caption: "Kilns, furnaces, presses, utilities",
+    line: "Those records build a working copy of your plant. It follows the physics of each process, so it behaves the way your line does.",
   },
   {
     id: "simulate",
     label: "Simulate",
-    heading: "Candidate changes tested offline first",
-    line: "Specialised agents work on top of that model to find where good parts, uptime or energy are lost, testing candidate changes on the model first to see how they ripple across the line.",
-    image: "/images/stock/hot-metal-worker.jpg",
-    alt: "Glowing steel billet held inside an industrial forming clamp",
-    caption: "Thermal envelope, cycle speed, power load",
+    line: "Each change is tried on the copy first. If it would upset a machine further down the line, you see it here.",
   },
   {
     id: "verify",
     label: "Verify",
-    heading: "Evidence attached, team approved",
-    line: "Every recommendation comes with the plant records behind it. Your team approves each change, and the gain is measured against matched batches in your own numbers.",
-    image: "/images/stock/caliper-inspection.jpg",
-    alt: "Machinist checking a turned steel part with a caliper",
-    caption: "Evidence, human sign-off, rollback ready",
+    line: "Your team approves the change that holds. It goes to the real line, and the gain is measured in your own numbers.",
   },
 ] as const;
 
+/** Height of the model above the plant, in floor units. */
+const LIFT = 980;
+/** On a phone the copy rises less, so both layers fit between the heading and the text. */
+const LIFT_SMALL = 640;
+const FINISHES: readonly Finish[] = ["dark", "ink", "hot"];
+const NAMES = STAGES.map((s) => s.label);
+/** Where each stage starts. */
+const MARKS = [0, 0.225, 0.475, 0.725] as const;
+/** One finished picture per stage. */
+const STILLS = [0.16, 0.42, 0.7, 0.97] as const;
+
+const RECORDS: readonly { id: MachineId; name: string; seed: number }[] = [
+  { id: "induction-heater", name: "Heater chart", seed: 1 },
+  { id: "forging-press", name: "Stop register", seed: 2 },
+  { id: "bogie-furnace", name: "Energy meter", seed: 3 },
+  { id: "quench-tank", name: "Lab sheet", seed: 4 },
+];
+
+/** Three example changes tried on the model, with example numbers that fit a forging heater near 1,230 °C. `at` is the machine where the result shows. */
+const TRIES: readonly { change: string; at: MachineId; result: string; holds: boolean }[] = [
+  { change: "Heater 40 °C hotter", at: "bogie-furnace", result: "Energy use up 3%", holds: false },
+  { change: "Heater 60 °C cooler", at: "forging-press", result: "Press load 8% over limit", holds: false },
+  { change: "Heater 15 °C cooler, same pace", at: "dispatch", result: "Every limit holds", holds: true },
+];
+
+const step = (p: number, from: number, to: number) => smootherstep((p - from) / (to - from));
+
+type Cam = { focus: readonly [number, number, number]; zoom: number };
+const C = centreOf(FORGE);
+const CAMS: readonly Cam[] = [
+  { focus: [1080, 210, 120], zoom: 1.4 },
+  { focus: [C[0], C[1], LIFT / 2], zoom: 0.8 },
+  { focus: [985, 260, LIFT + 185], zoom: 1.02 },
+  { focus: [900, 200, LIFT / 2 + 20], zoom: 0.84 },
+];
+const CAMS_SMALL: readonly Cam[] = [
+  { focus: [1000, 210, 60], zoom: 1.15 },
+  { focus: [C[0], C[1], LIFT_SMALL / 2], zoom: 0.8 },
+  { focus: [1000, 240, LIFT_SMALL - 60], zoom: 0.95 },
+  { focus: [900, 200, LIFT_SMALL / 2], zoom: 0.8 },
+];
+
 export function V2WorldModelScroll() {
   const trackRef = useRef<HTMLElement>(null);
-  const progressBarRef = useRef<HTMLDivElement>(null);
-  const photoInnerRef = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState(0);
-  const { isReady, prefersReducedMotion } = useMotion();
+  const canvasRef = useRef<HTMLCanvasElement>(null);
 
-  useGSAP(
-    () => {
-      if (!trackRef.current) return;
+  usePlantSprites(trackRef, FORGE, FINISHES);
 
-      const update = (rawP: number) => {
-        const p = clamp(rawP);
-        // Reserve brief readable holds for all four stages.
-        const idx = Math.min(STAGES.length - 1, Math.floor(p * STAGES.length * 0.999));
-        setActive((prev) => (prev === idx ? prev : idx));
+  const player = useChapters(trackRef, { marks: MARKS, stills: STILLS });
+  const { progress, active } = player;
 
-        if (progressBarRef.current) {
-          progressBarRef.current.style.transform = `scaleX(${Math.max(0.06, p).toFixed(4)})`;
-        }
+  usePlantCanvas(canvasRef, (ctx, w, h, seconds) => {
+    const p = progress.current;
+    const wide = w >= 900;
+    const font = getComputedStyle(canvasRef.current!).fontFamily;
+    const size = wide ? 15 : 12;
 
-        if (!prefersReducedMotion && photoInnerRef.current) {
-          const yPct = (0.5 - p) * 10;
-          const sc = 1.03 + p * 0.06;
-          photoInnerRef.current.style.transform = `translate3d(0, ${yPct.toFixed(2)}%, 0) scale(${sc.toFixed(3)})`;
-        }
-      };
+    // Camera holds on each stage and travels in between.
+    const x = clamp(p, 0, 0.9999) * CAMS.length;
+    const i = Math.floor(x);
+    const move = i < CAMS.length - 1 ? smootherstep((x - i - 0.7) / 0.3) : 0;
+    const cams = wide ? CAMS : CAMS_SMALL;
+    const a = cams[i];
+    const b = cams[Math.min(i + 1, CAMS.length - 1)];
+    const fit = wide ? fitScale(FORGE, w * 0.72, h * 0.92) : fitScale(FORGE, w * 1.2, h * 0.62);
+    const view: AnatomyView = {
+      scale: fit * lerp(a.zoom, b.zoom, move) * (wide ? 1 : 1.12),
+      cx: wide ? w * 0.66 : w * 0.5,
+      cy: wide ? h * 0.53 : h * (h < 700 ? 0.465 : 0.45),
+      focus: [lerp(a.focus[0], b.focus[0], move), lerp(a.focus[1], b.focus[1], move), lerp(a.focus[2], b.focus[2], move)],
+    };
 
-      const st = ScrollTrigger.create({
-        trigger: trackRef.current,
-        start: "top top",
-        end: "bottom bottom",
-        scrub: prefersReducedMotion ? true : 0.3,
-        invalidateOnRefresh: true,
-        onUpdate: (self) => update(self.progress),
+    const risen = step(p, 0.23, 0.4);
+    const high = wide ? LIFT : LIFT_SMALL;
+    const lift = high * risen;
+    const testing = sampleWindow(p, [0.43, 0.5, 0.715, 0.765]);
+    const landed = step(p, 0.84, 0.92);
+
+    // Tags and ties wait for the machines they belong to.
+    const real = arrived(FORGE, "dark");
+    const copy = Math.min(real, arrived(FORGE, "ink"));
+
+    drawAnatomyPlant(ctx, FORGE, view, {
+      finish: "dark",
+      // Quieter behind the heading and behind the copy.
+      strength: (id) => lerp(1, 0.5, testing) * (id === "dispatch" && wide ? lerp(0.3, 1, risen) : 1),
+      seconds,
+      carts: lerp(1, 0.35, testing),
+      hot: (id) => (id === "induction-heater" ? landed : 0),
+    });
+
+    // Sense: every machine hands over the record it already keeps.
+    RECORDS.forEach((r, n) => {
+      // A phone has room for one record at a time.
+      const from = -0.03 + n * 0.066;
+      const show =
+        real *
+        (wide
+          ? step(p, -0.02 + n * 0.025, 0.05 + n * 0.025) * (1 - step(p, 0.2, 0.26))
+          : step(p, from, from + 0.014) * (1 - step(p, from + 0.052, from + 0.066)));
+      drawTag(ctx, sensorOf(FORGE, r.id, view), r.name, { font, size, stem: wide ? 44 : 22, show, tone: "white", trace: { seed: r.seed, kind: r.name === "Stop register" ? "stops" : r.name === "Energy meter" ? "bars" : r.name === "Lab sheet" ? "dots" : "line" } });
+    });
+
+    if (risen > 0) {
+      // Each machine stays tied to its own copy.
+      const tied = copy * risen * (1 - testing * 0.8);
+      ctx.save();
+      ctx.setLineDash([3, 6]);
+      ctx.lineWidth = 1.2;
+      FORGE.machines.forEach((m) => {
+        const from = project([m.x, m.y, 0], view);
+        const to = project([m.x, m.y, lift], view);
+        ctx.strokeStyle = `rgba(247,84,64,${(tied * 0.8).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.moveTo(from.x, from.y);
+        ctx.lineTo(to.x, to.y);
+        ctx.stroke();
+      });
+      ctx.restore();
+
+      const trial = clamp((p - 0.485) / 0.205, 0, 0.9999) * TRIES.length;
+      const n = Math.floor(trial);
+      const f = trial - n;
+      const reach = step(f, 0.12, 0.62);
+      const order = FORGE.machines.map((m) => m.id);
+      const start = order.indexOf("induction-heater");
+      const stop = order.indexOf(TRIES[n].at);
+      drawAnatomyPlant(ctx, FORGE, view, {
+        finish: "ink",
+        lift,
+        // It parts from the plant at once, so the two are never seen through each other for long.
+        alpha: smootherstep(risen * 7),
+        seconds,
+        carts: risen * (1 - testing),
+        // Along the aisle, the change can be seen on its way.
+        reach: { from: "induction-heater", to: TRIES[n].at, reach, alpha: p >= 0.485 ? testing * (n < TRIES.length - 1 ? 1 - step(f, 0.92, 1) : 1) : 0 },
+        // The effect of a change runs from the heater to the machine where it shows.
+        hot: (_, k) => {
+          const holdsNow = testing > 0 && p >= 0.485;
+          if (k === start) return Math.max(holdsNow ? testing : 0, step(p, 0.72, 0.76) * (1 - landed));
+          if (!holdsNow || k < start || k > stop) return 0;
+          const head = start + reach * (stop - start + 0.6);
+          return testing * clamp(1 - Math.abs(head - k) / 0.9) + (k === stop ? testing * step(f, 0.5, 0.66) * 0.9 : 0);
+        },
       });
 
-      update(st.progress);
+      const heater = sensorOf(FORGE, "induction-heater", view, lift);
+      if (p >= 0.485 && testing > 0) {
+        const t = TRIES[n];
+        const show = copy * testing * step(f, 0, 0.1) * (n < TRIES.length - 1 ? 1 - step(f, 0.92, 1) : 1);
+        drawTag(ctx, heater, t.change, { font, size, stem: wide ? 180 : h < 700 ? 60 : 88, show, tone: "white" });
+        drawTag(ctx, sensorOf(FORGE, t.at, view, lift), t.result, {
+          font,
+          size,
+          // On a phone the press result hangs below its sensor, clear of the change above.
+          stem: wide ? 40 : t.at === "forging-press" ? -30 : 22,
+          show: copy * testing * step(f, 0.52, 0.64) * (n < TRIES.length - 1 ? 1 - step(f, 0.92, 1) : 1),
+          tone: t.holds ? "orange" : "dark",
+          mark: t.holds ? "tick" : "cross",
+        });
+      }
 
-      return () => st.kill();
-    },
-    { scope: trackRef, dependencies: [isReady, prefersReducedMotion] },
-  );
+      // Verify: the approved change travels down to the machine it belongs to.
+      const down = step(p, 0.8, 0.9);
+      const carried = copy * step(p, 0.75, 0.79);
+      if (carried > 0) {
+        const seat = sensorOf(FORGE, "induction-heater", view);
+        const at = { x: lerp(heater.x, seat.x, down), y: lerp(heater.y, seat.y, down) };
+        drawTag(ctx, at, down < 0.98 ? "Approved by your team" : "Running, and measured", { font, size, stem: wide ? 40 : 24, show: carried, tone: "orange", mark: "tick" });
+      }
 
-  const current = STAGES[active] ?? STAGES[0];
+      // Name the two layers while both are in view.
+      const names = copy * risen * (1 - testing);
+      const [x0, , , y1] = FORGE.floor;
+      const label = (text: string, z: number, tone: "white" | "dark") => {
+        const q = project([x0 + 700, y1 - 40, z], view);
+        drawTag(ctx, { x: q.x, y: q.y }, text, { font, size, stem: -size * 3.4, show: names, tone });
+      };
+      label("Your plant", 0, "dark");
+      label("Its model", lift, "white");
+    }
+  });
 
   return (
     <section
       ref={trackRef}
       id="world-model"
       data-nav-theme="dark"
-      className="relative min-h-[195svh] scroll-mt-20 bg-white px-2 py-2 sm:px-3 md:min-h-[215svh] md:px-4"
+      className="relative min-h-[360svh] scroll-mt-0 bg-secondary text-white md:min-h-[400svh] motion-reduce:min-h-[290svh]!"
     >
-      <div className="sticky top-2 flex min-h-[calc(100svh-1rem)] flex-col justify-center overflow-hidden rounded-[28px] bg-secondary px-5 pb-8 pt-20 text-white sm:px-8 md:top-4 md:min-h-[calc(100svh-2rem)] md:rounded-[36px] md:px-12 md:pb-12 md:pt-24 lg:px-14">
-        <div className="mx-auto grid w-full max-w-[1360px] items-center gap-5 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-14">
-          {/* Left: headline + pure scroll-driven stage readout (no buttons) */}
-          <div className="flex flex-col">
-            <h2 className="text-balance font-display text-[clamp(2rem,4vw,3.45rem)] font-medium leading-[1.04] tracking-[-0.034em]">
-              One world model of your plant.
-            </h2>
+      <div className="sticky top-0 h-[100lvh] min-h-[600px] overflow-hidden md:min-h-[640px]">
+        <canvas
+          ref={canvasRef}
+          role="img"
+          aria-label="A forge line and its model. Records rise from each machine, a copy of the plant lifts off it, three changes are tried on the copy, and the one that holds goes down to the real heater."
+          className="absolute inset-0 h-full w-full font-display"
+        />
+        <div className="relative mx-auto flex h-[100dvh] min-h-[600px] max-w-[1400px] flex-col justify-between md:min-h-[640px] px-5 pb-6 pt-20 sm:px-6 md:pb-12 md:pt-28 lg:px-10">
+          <RevealHeading className="max-w-[14ch] text-balance font-display text-[clamp(2.1rem,4.3vw,3.9rem)] font-medium leading-[1.01] tracking-[-0.038em]">
+            Try a change on the model first.
+          </RevealHeading>
 
-            <div className="mt-6 h-[2px] w-full overflow-hidden rounded-full bg-white/[0.14]">
-              <div
-                ref={progressBarRef}
-                className="h-full w-full origin-left bg-primary will-change-transform"
-                style={{ transform: "scaleX(0.25)" }}
-              />
-            </div>
-
-            <ol className="mt-6 divide-y divide-white/[0.10] border-b border-white/[0.10]">
-              {STAGES.map((stage, idx) => {
-                const isActive = idx === active;
-                return (
-                  <li
-                    key={stage.id}
-                    className={cn(
-                      "py-3.5 transition-opacity duration-300 md:py-4",
-                      isActive ? "opacity-100" : "opacity-38",
-                    )}
-                  >
-                    <div className="flex items-baseline justify-between gap-4">
-                      <span
-                        className={cn(
-                          "font-display text-[1.22rem] font-medium tracking-[-0.02em] md:text-[1.4rem]",
-                          isActive ? "text-white" : "text-white/78",
-                        )}
-                      >
-                        {stage.label}
-                      </span>
-                      {isActive ? (
-                        <span className="h-2 w-2 rounded-full bg-primary" aria-hidden />
-                      ) : null}
-                    </div>
-                    <p
-                      className={cn(
-                        "mt-1.5 max-w-[50ch] text-[0.86rem] leading-6 text-white/74 md:text-[0.92rem]",
-                        isActive ? "block" : "hidden md:line-clamp-1",
-                      )}
-                    >
-                      {stage.line}
-                    </p>
-                  </li>
-                );
-              })}
+          <div className="lg:max-w-[23rem]">
+            <ol className="relative grid">
+              {STAGES.map((stage, idx) => (
+                <li
+                  key={stage.id}
+                  className={cn(
+                    "col-start-1 row-start-1 self-end transition-[opacity,transform] ease-[cubic-bezier(0.19,1,0.22,1)] motion-reduce:transform-none",
+                    idx === active
+                      ? "translate-y-0 opacity-100 delay-150 duration-700"
+                      : cn("pointer-events-none opacity-0 duration-200", idx < active ? "-translate-y-5" : "translate-y-5"),
+                  )}
+                >
+                  <h3 className="font-display text-[1.7rem] font-medium leading-none tracking-[-0.03em] md:text-[2.5rem]">{stage.label}</h3>
+                  <p className="mt-3 max-w-[40ch] text-[0.98rem] leading-6 text-white/78 md:mt-4 md:text-[1.08rem] md:leading-7">{stage.line}</p>
+                </li>
+              ))}
             </ol>
-
-            <div className="mt-7 flex flex-wrap items-center gap-6">
-              <Link
-                href="/platform"
-                className="v2-cta-pill inline-flex h-11 items-center bg-white px-6 font-display text-[0.86rem] font-medium text-on-surface transition-colors hover:bg-primary hover:text-white"
-              >
+            <SceneTabs name="Steps" labels={NAMES} player={player} tone="dark" className="mt-6 md:gap-4" />
+            <div className="mt-4 flex items-center justify-between gap-4 text-[0.86rem] text-white/72">
+              <Link href="/platform" className="border-b border-white/40 pb-0.5 font-display font-medium text-white transition-colors hover:border-primary">
                 Explore the platform
               </Link>
-              <span className="font-sans text-[0.82rem] text-white/68">
-                {current.caption}
-              </span>
-            </div>
-          </div>
-
-          {/* Right: single visual frame with smooth crossfade + subtle parallax */}
-          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[22px] border border-white/[0.10] bg-black/40 md:aspect-[4/3] md:rounded-[28px]">
-            <div ref={photoInnerRef} className="relative h-full w-full will-change-transform">
-              {STAGES.map((stage, idx) => (
-                <Image
-                  key={stage.id}
-                  src={stage.image}
-                  alt={stage.alt}
-                  fill
-                  sizes="(max-width: 1024px) 96vw, 48vw"
-                  className={cn(
-                    "object-cover object-center transition-opacity duration-500 ease-out",
-                    idx === active ? "opacity-100" : "opacity-0",
-                  )}
-                />
-              ))}
-            </div>
-            <div
-              className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-secondary/92 via-secondary/46 to-transparent p-5 md:p-7"
-              aria-hidden
-            >
-              <p className="font-display text-[1.2rem] font-medium tracking-[-0.02em] text-white md:text-[1.45rem]">
-                {current.heading}
-              </p>
+              <span className="ml-auto">Example line</span>
             </div>
           </div>
         </div>
