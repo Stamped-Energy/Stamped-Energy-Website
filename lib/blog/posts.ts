@@ -1,6 +1,8 @@
 import type { BlogPost, ContentFormat, PostStatus, Prisma } from "@prisma/client";
 
-import { getCategoryLabel } from "@/lib/blog/constants";
+import { unstable_cache } from "next/cache";
+
+import { getCategoryLabel, PUBLISHED_POSTS_TAG } from "@/lib/blog/constants";
 import { prisma } from "@/lib/blog/db";
 import { listLocalPosts, localPost, NOT_FROM_DATABASE } from "@/lib/blog/local-posts";
 import {
@@ -129,6 +131,26 @@ const mayUseLocalPosts = () => !process.env.DATABASE_URL || process.env.NEXT_PHA
 const newestFirst = (posts: BlogPostListItem[]) =>
   posts.sort((a, b) => (b.publishedAt ?? b.createdAt).localeCompare(a.publishedAt ?? a.createdAt));
 
+type StoredPost = { post: BlogPostListItem; /** Lower case, for search. */ text: string };
+
+/**
+ * Published notes from the database, kept on the server so a search does not wait for the database.
+ * Saving or deleting a note in the admin clears it (revalidateBlogPages). Dates are checked by the caller, so a
+ * scheduled note still appears on time.
+ */
+const publishedFromDatabase = unstable_cache(
+  async (): Promise<StoredPost[]> => {
+    const posts = await prisma.blogPost.findMany({
+      where: { slug: { notIn: NOT_FROM_DATABASE }, status: "PUBLISHED" },
+      include: { author: { select: { name: true } } },
+      orderBy: { publishedAt: "desc" },
+    });
+    return posts.map((post) => ({ post: mapListItem(post), text: `${post.title} ${post.excerpt} ${post.content}`.toLowerCase() }));
+  },
+  ["published-posts"],
+  { revalidate: 3600, tags: [PUBLISHED_POSTS_TAG] },
+);
+
 export async function listPublishedPosts(options?: {
   page?: number;
   limit?: number;
@@ -140,39 +162,9 @@ export async function listPublishedPosts(options?: {
   const limit = Math.min(24, Math.max(1, options?.limit ?? 6));
   const skip = (page - 1) * limit;
 
-  const where: Prisma.BlogPostWhereInput = {
-    slug: { notIn: NOT_FROM_DATABASE },
-    status: "PUBLISHED",
-    publishedAt: { lte: new Date() },
-  };
-
-  if (options?.category && options.category !== "all") {
-    where.category = options.category;
-  }
-
-  if (options?.featured) {
-    where.featured = true;
-  }
-
-  if (options?.search?.trim()) {
-    where.OR = [
-      { title: { contains: options.search.trim() } },
-      { excerpt: { contains: options.search.trim() } },
-      { content: { contains: options.search.trim() } },
-    ];
-  }
-
-  let found;
+  let stored: StoredPost[];
   try {
-    found = await Promise.all([
-      prisma.blogPost.findMany({
-        where,
-        include: { author: { select: { name: true } } },
-        orderBy: { publishedAt: "desc" },
-        take: skip + limit,
-      }),
-      prisma.blogPost.count({ where }),
-    ]);
+    stored = await publishedFromDatabase();
   } catch (error) {
     if (!mayUseLocalPosts()) throw error;
     console.error("[listPublishedPosts]", error);
@@ -184,8 +176,20 @@ export async function listPublishedPosts(options?: {
     };
   }
   const local = listLocalPosts(options);
-  const posts = newestFirst([...local, ...found[0].map(mapListItem)]).slice(skip, skip + limit);
-  const total = found[1] + local.length;
+  const words = options?.search?.trim().toLowerCase();
+  const now = new Date().toISOString();
+  const matching = stored
+    .filter(
+      ({ post, text }) =>
+        post.publishedAt !== null &&
+        post.publishedAt <= now &&
+        (!options?.category || options.category === "all" || post.category === options.category) &&
+        (!options?.featured || post.featured) &&
+        (!words || text.includes(words)),
+    )
+    .map(({ post }) => post);
+  const total = matching.length + local.length;
+  const posts = newestFirst([...local, ...matching]).slice(skip, skip + limit);
 
   return {
     posts,

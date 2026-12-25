@@ -185,7 +185,7 @@ export function BlogCatalog({
         </div>
 
         {posts.length > 0 ? (
-          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div aria-busy={isLoading} className={cn("mt-10 grid gap-6 transition-opacity duration-200 md:grid-cols-2 lg:grid-cols-3", isLoading && "opacity-50")}>
             {posts.map((post, index) => (
               <BlogPostCard key={post.id} post={post} large={large(index)} className={large(index) ? "md:col-span-2 lg:col-span-3" : undefined} />
             ))}

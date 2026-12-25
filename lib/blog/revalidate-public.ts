@@ -1,6 +1,9 @@
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
+
+import { PUBLISHED_POSTS_TAG } from "@/lib/blog/constants";
 
 export function revalidateBlogPages(slug?: string) {
+  revalidateTag(PUBLISHED_POSTS_TAG);
   revalidatePath("/case-studies");
   revalidatePath("/blog");
   if (slug) {

@@ -18,3 +18,6 @@ export function getCategoryLabel(categoryId: string): string {
 
 export const SESSION_COOKIE = "stamped_blog_session";
 export const SESSION_MAX_AGE_SECONDS = 60 * 60 * 24 * 7;
+
+/** Cache tag for the published notes read from the database. */
+export const PUBLISHED_POSTS_TAG = "published-posts";
