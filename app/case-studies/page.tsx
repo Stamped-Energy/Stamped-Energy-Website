@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 
 import { BlogCatalog } from "@/components/blog/BlogCatalog";
 import { BlogFeatured } from "@/components/blog/BlogFeatured";
@@ -19,7 +18,7 @@ export const metadata: Metadata = buildPageMetadataFromConfig(PAGE_SEO.caseStudi
 
 const breadcrumbSchema = generateBreadcrumbSchema([
   breadcrumbHome(),
-  { name: "Resources", url: PAGE_SEO.caseStudies.path },
+  { name: "Field Notes", url: PAGE_SEO.caseStudies.path },
 ]);
 
 const collectionSchema = buildWebPageSchema(PAGE_SEO.caseStudies, {
@@ -58,14 +57,12 @@ export default async function CaseStudiesRoute() {
         description="What we learn on shifts and plant walks, written for the people who run the line."
       />
       <BlogFeatured posts={featuredResult.data.posts} databaseError={databaseError} />
-      <Suspense fallback={null}>
-        <BlogCatalog
-          initialPosts={catalogResult.data.posts}
-          topics={topics}
-          initialHasMore={catalogResult.data.pagination.hasMore}
-          initialPage={catalogResult.data.pagination.page}
-        />
-      </Suspense>
+      <BlogCatalog
+        initialPosts={catalogResult.data.posts}
+        topics={topics}
+        initialHasMore={catalogResult.data.pagination.hasMore}
+        initialPage={catalogResult.data.pagination.page}
+      />
     </>
   );
 }

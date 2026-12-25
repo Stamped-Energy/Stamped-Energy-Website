@@ -88,7 +88,7 @@ Hub: [What we improve](https://stamped.work/solutions)
 - [How it works on ERP, SCADA and quality data | Stamped](https://stamped.work/platform): Stamped connects to the ERP, SCADA/MES and quality records your plant already runs. No hardware retrofit. Stamped recommends and your team decides.
 - [AI agents for manufacturing plants | Stamped](https://stamped.work/solutions): Four AI agents for process, quality, planning and maintenance. Each tries its fix on a model of your plant first, inside limits your team sets.
 - [AI for auto component, steel and cement plants | Stamped](https://stamped.work/industries): AI for plant operations in auto components, steel, cement, pharma and chemicals. The process changes from plant to plant, the way we model it does not.
-- [Notes from the plant floor | Stamped](https://stamped.work/case-studies): Notes from the plant floor on rejections, restarts, heat treatment, maximum demand charges, machining and maintenance, for plant heads and line engineers.
+- [Notes from the plant floor | Stamped](https://stamped.work/case-studies): Notes from Indian plant floors on overheating scrap, reheats, defect causes, furnace holding and maximum demand charges, for plant heads and line engineers.
 - [About Stamped | Built by IIT Roorkee engineers](https://stamped.work/about): Stamped is built by IIT Roorkee engineers Vinayak Raizada and Utso Sarkar. We turn plant data into actions across process, quality and planning.
 - [Book a site survey | Stamped](https://stamped.work/contact): A few days on your floor with your plant head, quality and maintenance teams, then a written read-out of where efficiency is lost and what to change first.
 

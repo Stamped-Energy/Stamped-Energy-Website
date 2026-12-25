@@ -82,7 +82,7 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
 
   const breadcrumbSchema = generateBreadcrumbSchema([
     breadcrumbHome(),
-    { name: "Blog", url: absoluteUrl("/case-studies") },
+    { name: "Field Notes", url: absoluteUrl("/case-studies") },
     { name: post.title, url: absoluteUrl(`/blog/${post.slug}`) },
   ]);
 

@@ -73,14 +73,14 @@ export const PAGE_SEO = {
   blog: {
     absoluteTitle: "Notes from the plant floor | Stamped",
     description:
-      "Notes from the plant floor on rejections, restarts, heat treatment, maximum demand charges, machining and maintenance, for plant heads and line engineers.",
+      "Notes from Indian plant floors on overheating scrap, reheats, defect causes, furnace holding and maximum demand charges, for plant heads and line engineers.",
     path: "/case-studies",
     keywords: ["manufacturing operational efficiency India", "reduce rejection manufacturing", "plant floor notes"],
   },
   caseStudies: {
     absoluteTitle: "Notes from the plant floor | Stamped",
     description:
-      "Notes from the plant floor on rejections, restarts, heat treatment, maximum demand charges, machining and maintenance, for plant heads and line engineers.",
+      "Notes from Indian plant floors on overheating scrap, reheats, defect causes, furnace holding and maximum demand charges, for plant heads and line engineers.",
     path: "/case-studies",
     keywords: ["manufacturing operational efficiency India", "reduce rejection manufacturing", "plant floor notes"],
   },

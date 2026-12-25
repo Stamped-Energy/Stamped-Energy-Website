@@ -2,7 +2,7 @@ import Link from "next/link";
 
 import { ArticleContents } from "@/components/blog/ArticleContents";
 import { BlogRelatedArticles } from "@/components/blog/BlogRelatedArticles";
-import { RichArticleBody } from "@/components/rich-content/RichArticleBody";
+import { ArticleHtml } from "@/components/rich-content/ArticleHtml";
 import { ContentImage } from "@/components/ui/ContentImage";
 import { V2ClosingBand } from "@/components/v2/home/V2ClosingBand";
 import { RevealHeading } from "@/components/v2/shared/RevealHeading";
@@ -21,7 +21,7 @@ const WRAP = "mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10";
 
 export function BlogArticleView({ post, related }: BlogArticleViewProps) {
   const { doc } = getRenderableBody({ contentFormat: post.contentFormat, bodyJson: post.bodyJson, content: post.content });
-  const { headings } = withHeadingIds(richDocToHtml(doc).replace(/<(\/?)h1(?=[\s>])/g, "<$1h2"));
+  const { html, headings } = withHeadingIds(richDocToHtml(doc).replace(/<(\/?)h1(?=[\s>])/g, "<$1h2"));
 
   return (
     <>
@@ -66,7 +66,7 @@ export function BlogArticleView({ post, related }: BlogArticleViewProps) {
           </aside>
           <div className="min-w-0">
             <article>
-              <RichArticleBody contentFormat={post.contentFormat} bodyJson={post.bodyJson} content={post.content} className="blog-article-prose" />
+              <ArticleHtml html={html} className="rich-article-reading blog-article-prose" />
             </article>
             <footer className="mt-16 max-w-[44rem] border-t border-on-surface pt-7 md:mt-24">
               <div className="flex items-baseline justify-between gap-6">

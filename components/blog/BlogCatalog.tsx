@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 
 import { RevealHeading } from "@/components/v2/shared/RevealHeading";
@@ -42,16 +41,13 @@ export function BlogCatalog({
   initialHasMore,
   initialPage,
 }: BlogCatalogProps) {
-  const searchParams = useSearchParams();
-  const urlSearch = searchParams.get("search")?.trim() ?? "";
   const [posts, setPosts] = useState(initialPosts);
   const [activeCategory, setActiveCategory] = useState("all");
-  const [search, setSearch] = useState(urlSearch);
+  const [search, setSearch] = useState("");
   const [page, setPage] = useState(initialPage);
   const [hasMore, setHasMore] = useState(initialHasMore);
   const [isLoading, setIsLoading] = useState(false);
   const [fetchError, setFetchError] = useState<string | null>(null);
-  const [hydratedSearch, setHydratedSearch] = useState(false);
 
   const fetchPosts = useCallback(
     async (options: { page: number; category: string; search: string; append: boolean }) => {
@@ -92,14 +88,15 @@ export function BlogCatalog({
     [],
   );
 
+  // Read after load, not with useSearchParams: that would leave the notes out of the served HTML.
   useEffect(() => {
-    if (hydratedSearch || !urlSearch) {
+    const urlSearch = new URLSearchParams(window.location.search).get("search")?.trim();
+    if (!urlSearch) {
       return;
     }
-    setHydratedSearch(true);
     setSearch(urlSearch);
     void fetchPosts({ page: 1, category: "all", search: urlSearch, append: false });
-  }, [fetchPosts, hydratedSearch, urlSearch]);
+  }, [fetchPosts]);
 
   const handleCategoryChange = async (categoryId: string) => {
     setActiveCategory(categoryId);

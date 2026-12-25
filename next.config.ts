@@ -92,6 +92,12 @@ const nextConfig: NextConfig = {
         destination: "/blog/faridabad-precision-plant-floor-lessons",
         permanent: true,
       },
+      // Removed long ago, but search engines still list it.
+      {
+        source: "/blog/energy-decision-layer-large-chemical-plants-india",
+        destination: "/blog/faridabad-precision-plant-floor-lessons",
+        permanent: true,
+      },
     ];
   },
 };
