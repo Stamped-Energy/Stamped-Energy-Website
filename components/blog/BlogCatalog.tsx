@@ -139,6 +139,7 @@ export function BlogCatalog({
             </label>
             <input
               id="blog-search"
+              name="search"
               type="search"
               value={search}
               onChange={(event) => setSearch(event.target.value)}
