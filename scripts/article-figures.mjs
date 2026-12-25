@@ -1,4 +1,4 @@
-// Draws the pictures of the Faridabad note in the site's own type and colours.
+// Draws the pictures of the field notes in the site's own type and colours.
 //   node scripts/article-figures.mjs [site address]
 // The site must be running, because the pictures use its fonts.
 // Sheets are 860 wide and no lettering is under 30, so it still reads at about 12px on a phone.
@@ -10,8 +10,8 @@ import { join } from "node:path";
 
 const sharp = createRequire(import.meta.url)("sharp");
 const [, , site = "http://localhost:3001"] = process.argv;
-const OUT = "public/blog/floor-note";
-mkdirSync(OUT, { recursive: true });
+const OUT = "public/blog";
+for (const note of ["floor-note", "forging-note"]) mkdirSync(join(OUT, note), { recursive: true });
 
 const INK = "#0B0E11", HOT = "#F75440", SOFT = "#475569", PLATE = "#F6F6F7", LINE = "#D5D9DE";
 const text = (x, y, s, { size = 38, fill = INK, anchor = "start", weight = 500 } = {}) => `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" text-anchor="${anchor}" font-weight="${weight}" letter-spacing="${-size * 0.02}">${s}</text>`;
@@ -114,7 +114,80 @@ function trail() {
     ${text(70, 822, "Example trail. Each step points to a record.", { size: 32, fill: SOFT, weight: 400 })}`);
 }
 
-const FIGURES = { "empty-weekend": emptyWeekend(), "before-the-first-job": beforeTheFirstJob(), "hot-with-nothing-inside": hotIdle(), "long-stops": longStops(), "what-can-wait": whatCanWait(), "back-to-the-cause": trail() };
+// Counted squares, ten to a row unless told otherwise.
+const squares = (fills, { x = 70, y = 176, side = 40, pitch = 50, per = 10 } = {}) => fills.map((f, i) => {
+  const [cx, cy] = [x + (i % per) * pitch, y + Math.floor(i / per) * pitch];
+  return f ? rect(cx, cy, side, side, f, 5) : rect(cx + 1.5, cy + 1.5, side - 3, side - 3, "none", 5, `stroke="${SOFT}" stroke-width="2"`);
+}).join("");
+
+function hotSpell() {
+  const drift = [6, -4, 3, -2, 8, 2, 10, 18, 27, 36, 41, 46, 44, 49, 43, 45, 38, 41, 30, 17, 8, 3, -3, 4];
+  const steered = [6, -4, 3, -2, 8, 2, 10, 18, 24, 27, 22, 25, 17, 20, 12, 15, 7, 11, 4, 8, 1, 3, -3, 4];
+  const limit = 32, step = 720 / drift.length;
+  const row = (top, name, temps, turnAt) => {
+    const y = (t) => top + 190 - (t + 6) * 2.9;
+    return `${text(70, top, name, { size: 38 })}
+      ${line(70, y(limit), 790, y(limit), INK, 2, 'stroke-dasharray="3 9"')}${text(790, y(limit) - 16, "Scrap limit", { size: 32, anchor: "end" })}
+      ${temps.map((t, i) => `<circle cx="${70 + (i + 0.5) * step}" cy="${y(t)}" r="10" fill="${t > limit ? HOT : INK}"/>`).join("")}
+      ${turnAt ? line(70 + (turnAt + 0.5) * step, y(temps[turnAt]) + 24, 70 + (turnAt + 0.5) * step, top + 206, SOFT, 2) + text(70 + (turnAt + 0.5) * step + 14, top + 208, "One step down", { size: 32 }) : ""}`;
+  };
+  return sheet(860, 860, "A hot spell, caught early", `
+    ${row(196, "Left alone", drift)}
+    ${line(70, 456, 790, 456)}
+    ${row(522, "Steered", steered, 7)}
+    ${text(70, 822, "Example. One dot is one billet, in order.", { size: 32, fill: SOFT, weight: 400 })}`);
+}
+
+function threeOptions() {
+  const rows = [["Step up", 9], ["Hold", 6], ["Step down", 1]];
+  return sheet(860, 860, "What the next billets will do", `
+    ${rows.map(([name, hot], i) => {
+      const y = 196 + i * 178, best = i === 2;
+      return `${text(70, y, name, { size: 42 })}${text(790, y, best ? "Chosen, 1 too hot" : `${hot} too hot`, { size: 36, anchor: "end", fill: best ? INK : SOFT })}
+        ${squares(Array.from({ length: 12 }, (_, k) => (k >= 12 - hot ? HOT : INK)), { y: y + 26, side: 48, pitch: 61, per: 12 })}
+        ${i < 2 ? line(70, y + 112, 790, y + 112) : ""}`;
+    }).join("")}
+    ${text(70, 700, "Orange would leave over the limit.", { size: 34 })}
+    ${text(70, 822, "Example. One square is a billet in the coil.", { size: 32, fill: SOFT, weight: 400 })}`);
+}
+
+function scrapByHalf() {
+  return sheet(860, 860, "More than half of it, saved", `
+    ${squares(Array.from({ length: 100 }, (_, i) => (i < 46 ? HOT : null)), { y: 170 })}
+    ${text(612, 262, "54%", { size: 92 })}${text(612, 312, "less", { size: 40 })}
+    ${rect(612, 420, 30, 30, HOT, 5)}${text(658, 447, "Still lost", { size: 34 })}
+    ${rect(613.5, 477.5, 27, 27, "none", 5, `stroke="${SOFT}" stroke-width="2"`)}${text(658, 503, "Kept", { size: 34 })}
+    ${line(70, 714, 790, 714, INK, 2)}
+    ${text(70, 770, "Of every 100 billets once scrapped hot", { size: 36 })}
+    ${text(70, 822, "From the line\u2019s own records.", { size: 32, fill: SOFT, weight: 400 })}`);
+}
+
+function extraHeats() {
+  return sheet(860, 860, "18 extra heats for every 100", `
+    ${squares(Array.from({ length: 118 }, (_, i) => (i < 100 ? INK : HOT)), { y: 162, side: 36, pitch: 45 })}
+    ${text(560, 196, "100 planned", { size: 38 })}
+    ${text(560, 646, "18 extra", { size: 38 })}
+    ${line(70, 730, 790, 730, INK, 2)}
+    ${text(70, 822, "Heats run against the plan, for the same good parts.", { size: 30, fill: SOFT, weight: 400 })}`);
+}
+
+function fourConditions() {
+  const rows = [["Force outside the normal blow", 6.6], ["Billet at the cold edge", 3.7], ["Slow from heater to die", 3.1], ["First parts after a stop", 2.9]];
+  return sheet(860, 860, "Four conditions behind defects", `
+    ${rows.map(([name, v], i) => {
+      const y = 206 + i * 136;
+      return `${text(70, y, name, { size: 38 })}${text(790, y, `${v}%`, { size: 38, anchor: "end" })}${rect(70, y + 22, 720, 40, LINE)}${rect(70, y + 22, (v / 8) * 720, 40, i ? INK : HOT)}`;
+    }).join("")}
+    ${text(70, 772, "At least one of them: about 1 part in 7", { size: 36 })}
+    ${text(70, 822, "Share of parts forged. Some parts have two.", { size: 32, fill: SOFT, weight: 400 })}`);
+}
+
+const FIGURES = {
+  "floor-note/empty-weekend": emptyWeekend(), "floor-note/before-the-first-job": beforeTheFirstJob(), "floor-note/hot-with-nothing-inside": hotIdle(),
+  "floor-note/long-stops": longStops(), "floor-note/what-can-wait": whatCanWait(), "floor-note/back-to-the-cause": trail(),
+  "forging-note/hot-spell": hotSpell(), "forging-note/three-options": threeOptions(), "forging-note/scrap-by-half": scrapByHalf(),
+  "forging-note/extra-heats": extraHeats(), "forging-note/four-conditions": fourConditions(),
+};
 
 const port = 20000 + (process.pid % 20000);
 const profile = mkdtempSync(join(tmpdir(), "cdp-"));

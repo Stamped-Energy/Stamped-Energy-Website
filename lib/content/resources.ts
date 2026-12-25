@@ -8,6 +8,17 @@ export const resourcesContent = {
     "Field notes and write-ups from Indian plant floors, on process, quality, planning, maintenance and energy.",
   items: [
     {
+      id: "forging-line-blog",
+      type: "blog",
+      title: "How a forging line cut overheating scrap by 54%",
+      description: "Hot billets caught early, fewer reheats, and each defect traced back to its cause.",
+      href: "/blog/forging-line-overheating-scrap",
+      tag: "Blog",
+      imageSrc: "/blog/forging-note/cover.webp",
+      imageAlt: "A glowing bar in a dark forging machine",
+      readMoreLabel: "Read the note →",
+    },
+    {
       id: "precision-floor-blog",
       type: "blog",
       title: "The expensive hours look like a normal shift",

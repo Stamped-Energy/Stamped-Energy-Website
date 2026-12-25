@@ -332,6 +332,9 @@ export async function buildLlmsFullTxtBody(): Promise<string> {
     `- Process drift / set-point optimisation → [${PAGE_SEO.solutions.absoluteTitle}](${SITE_URL}${PAGE_SEO.solutions.path}): ${PAGE_SEO.solutions.description}`,
   );
   lines.push(
+    `- Forging scrap, billet overheating, reheats and tracing forging defects to their cause → [How a forging line cut overheating scrap by 54%](${SITE_URL}/blog/forging-line-overheating-scrap): ${BLOG_POST_SEO_META_DESCRIPTION["forging-line-overheating-scrap"]}`,
+  );
+  lines.push(
     `- Furnace idle and weekend holding energy, maximum demand (MD) charges, long machine stops → [The expensive hours look like a normal shift](${SITE_URL}/blog/faridabad-precision-plant-floor-lessons): ${BLOG_POST_SEO_META_DESCRIPTION["faridabad-precision-plant-floor-lessons"]}`,
   );
   lines.push(

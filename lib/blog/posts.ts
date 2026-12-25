@@ -235,6 +235,7 @@ export async function getPublishedPostBySlug(slug: string): Promise<BlogPostDTO 
 }
 
 export async function getRelatedPosts(slug: string, category: string, limit = 3) {
+  const local = listLocalPosts().filter((post) => post.slug !== slug);
   try {
     const posts = await prisma.blogPost.findMany({
       where: {
@@ -248,10 +249,10 @@ export async function getRelatedPosts(slug: string, category: string, limit = 3)
       take: limit,
     });
 
-    return posts.map(mapListItem);
+    return [...local, ...posts.map(mapListItem)].slice(0, limit);
   } catch (error) {
     console.error("[getRelatedPosts]", error);
-    return [];
+    return local.slice(0, limit);
   }
 }
 

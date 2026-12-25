@@ -1,15 +1,41 @@
 import type { BlogPostDTO, BlogPostListItem } from "@/lib/blog/posts";
 import { getCategoryLabel } from "@/lib/blog/constants";
 import { getAuthorProfile } from "@/lib/content/author-profiles";
+import forging from "@/lib/content/articles/forging-line-overheating-scrap.json";
 import faridabad from "@/lib/content/articles/faridabad-precision-plant-floor-lessons.json";
 import { richDocToPlainText, type JSONContent } from "@/lib/rich-content/document";
 
 /**
- * The one field note, kept with the code with its own pictures (scripts/article-figures.mjs). It is always served
- * from here, in place of the longer copy in the database, so edit it here and not in the admin.
+ * The field notes kept with the code, newest first, with their own pictures (scripts/article-figures.mjs). They are
+ * always served from here, ahead of any copy in the database, so edit them here and not in the admin.
  */
 const author = getAuthorProfile("vinayak");
 export const LOCAL_POSTS: readonly BlogPostDTO[] = [
+  {
+    id: "local-forging-line-overheating-scrap",
+    title: "How a forging line cut overheating scrap by 54%",
+    slug: "forging-line-overheating-scrap",
+    excerpt:
+      "One heater, one press, and the records both already kept. How hot billets were caught early, reheats came down, and each defect was traced back to its cause.",
+    content: richDocToPlainText(forging as JSONContent),
+    contentFormat: "RICH",
+    bodyJson: JSON.stringify(forging),
+    coverImage: "/blog/forging-note/cover.webp",
+    category: "scrap-quality",
+    categoryLabel: getCategoryLabel("scrap-quality"),
+    tags: ["forging", "billet heater", "overheating scrap", "reheats", "model predictive control", "forging defects", "quality"],
+    status: "PUBLISHED",
+    featured: false,
+    homepageFeatured: true,
+    homepageOrder: 0,
+    readTimeMin: 6,
+    authorName: author.name,
+    authorProfile: author.id,
+    author,
+    publishedAt: "2026-12-25T09:00:00.000Z",
+    createdAt: "2026-12-25T09:00:00.000Z",
+    updatedAt: "2026-12-25T09:00:00.000Z",
+  },
   {
     id: "local-faridabad-precision-plant-floor-lessons",
     title: "The expensive hours look like a normal shift",
@@ -20,8 +46,8 @@ export const LOCAL_POSTS: readonly BlogPostDTO[] = [
     contentFormat: "RICH",
     bodyJson: JSON.stringify(faridabad),
     coverImage: "/blog/floor-note/machine-hall.webp",
-    category: "plant-intelligence",
-    categoryLabel: getCategoryLabel("plant-intelligence"),
+    category: "energy-strategy",
+    categoryLabel: getCategoryLabel("energy-strategy"),
     tags: ["heat treatment", "furnace holding", "maximum demand", "precision manufacturing", "faridabad", "energy efficiency"],
     status: "PUBLISHED",
     featured: false,
@@ -38,7 +64,7 @@ export const LOCAL_POSTS: readonly BlogPostDTO[] = [
 ];
 
 /**
- * Older notes folded into the one above. They stay in the database but are no longer listed or opened, and
+ * Older notes folded into the Faridabad one. They stay in the database but are no longer listed or opened, and
  * next.config.ts sends their addresses to it. Take a slug out of both places to bring a note back.
  */
 export const RETIRED_SLUGS: readonly string[] = [
