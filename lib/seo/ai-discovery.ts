@@ -35,7 +35,7 @@ export function buildAiSummary() {
     category: "AI for industrial plants",
     areaServed: "India",
     sameAs: [COMPANY_LINKEDIN_URL, SHOWCASE_URL],
-    pages: [PAGE_SEO.platform, PAGE_SEO.solutions, PAGE_SEO.about, PAGE_SEO.contact].map((page) => ({
+    pages: [PAGE_SEO.platform, PAGE_SEO.solutions, PAGE_SEO.industries, PAGE_SEO.caseStudies, PAGE_SEO.about, PAGE_SEO.contact].map((page) => ({
       description: page.description,
       url: `${SITE_URL}${page.path}`,
     })),

@@ -337,10 +337,16 @@ export const solutionsContent = {
         "AI agents for manufacturing are software that watches a plant for one kind of loss, finds the likely cause and proposes a change. Stamped has four: process, quality, planning and maintenance. All four work on the same model of your plant, so a fix in one place is checked against the rest.",
     },
     {
+      id: "problems",
+      question: "Which plant problems can Stamped solve?",
+      answer:
+        "Scrap and rejections, reheats and rework, settings that drift, slow restarts, breakdowns, plans that fall apart mid-shift, and high energy bills. Stamped works from the records your plant already keeps, and starts with the one line where the loss costs you the most.",
+    },
+    {
       id: "scrap",
       question: "How can AI reduce scrap in a factory?",
       answer:
-        "The Quality agent links process readings, material and lab results to every lot. When a lot starts to look like the ones that failed before, it warns the quality engineer while the lot can still be saved, with the likely causes ranked.",
+        "The Quality agent links process readings, material and lab results to every lot. When a lot starts to look like the ones that failed before, it warns the quality engineer while the lot can still be saved, with the likely causes ranked. The Process agent keeps the settings on target. On one forging line, overheating scrap fell by about 54%.",
     },
     {
       id: "breakdown",
@@ -365,6 +371,18 @@ export const solutionsContent = {
       question: "Is there a separate agent for energy?",
       answer:
         "No. Energy is counted inside all four. Every option shows its energy per good part beside output and quality, so a saving never comes at the cost of good parts.",
+    },
+    {
+      id: "energy-bill",
+      question: "How can a plant cut its energy bill without new machines?",
+      answer:
+        "Look first at energy that never reaches a good part: furnaces held hot with no batch, metal heated twice, and machines all starting together at the top of a shift. Stamped finds these in your own records and tests a better plan. Plants using Stamped have seen up to 20% lower energy costs.",
+    },
+    {
+      id: "dashboard",
+      question: "How is Stamped different from a dashboard?",
+      answer:
+        "A dashboard shows you what happened. Stamped names the likely cause, tries the fix on a model of your plant, and brings your engineer a change to approve. Afterwards it checks the result against your own baseline.",
     },
   ] satisfies IndustryFaqItem[],
 

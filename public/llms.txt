@@ -58,6 +58,16 @@ Most plants already record far more than they use. The machines, control systems
 
 Stamped then turns that understanding into specific actions and sends each one to the person who can act on it, whether it is a setting that has drifted over a few weeks, a batch that looks like last month's scrap, or a plan that needs to change because a machine went down mid-shift. Stamped recommends and your team decides. Once a change is made, we check whether it worked, and if a gain starts slipping later, it goes back to the person who owns it.
 
+## Plant problems Stamped solves
+
+- Scrap, rejections and rework: Quality and Process agents (https://stamped.work/solutions#quality)
+- Drifting settings, reheats and slow restarts: Process agent (https://stamped.work/solutions#process)
+- Breakdowns and unplanned downtime: Maintenance agent (https://stamped.work/solutions#maintenance)
+- Plans that break mid-shift and late orders: Planning agent (https://stamped.work/solutions#planning)
+- Energy bills, furnace holding and maximum demand charges: counted by all four agents (https://stamped.work/blog/faridabad-precision-plant-floor-lessons)
+
+Evidence: on one forging line in India, overheating scrap fell by about 54% (https://stamped.work/blog/forging-line-overheating-scrap).
+
 ## Navigation
 
 Platform · Agents · Industries · Field Notes · About · Contact
@@ -95,8 +105,8 @@ Hub: [What we improve](https://stamped.work/solutions)
 ## Homepage snapshot
 
 - Badge: Industrial AI
-- H1: From monitoring your plant to improving it.
-- Supporting: Stamped models your processes and equipment from the data you already log, then its AI agents learn from that model to watch every run, find where output, quality and energy are being lost, and recommend the change that fixes it, inside limits set beforehand.
+- H1: Find and test better ways to run your plant.
+- Supporting: Stamped finds what could run better in your plant, recommends improvements and tests them before the line changes.
 - FAQ section: visible on homepage with FAQPage JSON-LD
 
 ## Homepage FAQ
@@ -142,8 +152,10 @@ Hub: [What we improve](https://stamped.work/solutions)
 
 - Q: What are AI agents for manufacturing?
   A: AI agents for manufacturing are software that watches a plant for one kind of loss, finds the likely cause and proposes a change. Stamped has four: process, quality, planning and maintenance. All four work on the same model of your plant, so a fix in one place is checked against the rest.
+- Q: Which plant problems can Stamped solve?
+  A: Scrap and rejections, reheats and rework, settings that drift, slow restarts, breakdowns, plans that fall apart mid-shift, and high energy bills. Stamped works from the records your plant already keeps, and starts with the one line where the loss costs you the most.
 - Q: How can AI reduce scrap in a factory?
-  A: The Quality agent links process readings, material and lab results to every lot. When a lot starts to look like the ones that failed before, it warns the quality engineer while the lot can still be saved, with the likely causes ranked.
+  A: The Quality agent links process readings, material and lab results to every lot. When a lot starts to look like the ones that failed before, it warns the quality engineer while the lot can still be saved, with the likely causes ranked. The Process agent keeps the settings on target. On one forging line, overheating scrap fell by about 54%.
 - Q: What happens when a machine breaks down mid-shift?
   A: The Planning agent tries the workable orders of work on the model and shows what each does to output, energy and delivery dates. Your planner picks one. Promise dates and customer priority stay with the planner.
 - Q: Can Stamped warn us before a machine fails?
@@ -152,6 +164,10 @@ Hub: [What we improve](https://stamped.work/solutions)
   A: Not without your approval. Your plant head sets the limits, an engineer approves each change, and every change is logged. Holding and releasing lots stays with your quality team.
 - Q: Is there a separate agent for energy?
   A: No. Energy is counted inside all four. Every option shows its energy per good part beside output and quality, so a saving never comes at the cost of good parts.
+- Q: How can a plant cut its energy bill without new machines?
+  A: Look first at energy that never reaches a good part: furnaces held hot with no batch, metal heated twice, and machines all starting together at the top of a shift. Stamped finds these in your own records and tests a better plan. Plants using Stamped have seen up to 20% lower energy costs.
+- Q: How is Stamped different from a dashboard?
+  A: A dashboard shows you what happened. Stamped names the likely cause, tries the fix on a model of your plant, and brings your engineer a change to approve. Afterwards it checks the result against your own baseline.
 
 ## Solution area FAQs
 

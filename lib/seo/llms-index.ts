@@ -4,6 +4,7 @@ import { icp } from "@/lib/content/icp";
 import { platformContent } from "@/lib/content/platform";
 import { navLinks } from "@/lib/content/site";
 import { solutionsContent } from "@/lib/content/solutions";
+import { v2HomeContent } from "@/lib/content/v2-home";
 import { VERTICAL_SLUGS, getVerticalPage } from "@/lib/content/vertical-pages";
 import { formatLlmsProductsSection, STAMPED_SUITE_NAME } from "@/lib/seo/brand";
 import { COMPANY_LINKEDIN_URL, SEO_KEYWORDS, SHOWCASE_URL } from "@/lib/seo/constants";
@@ -71,6 +72,20 @@ function pushAboutTheNameSection(lines: string[], siteUrl: string): void {
     `- Suite: ${STAMPED_SUITE_NAME} — product lines cover process, quality, production and planning, maintenance, control and energy.`,
   );
   lines.push("- Agent pages under /solutions/ and industry pages under /industries/ now redirect (308) to sections of /solutions and /industries.");
+  pushBlank(lines);
+}
+
+/** What a plant asks for, the agent that answers it, and where the evidence is. Facts only. */
+function pushProblemsSection(lines: string[], siteUrl: string) {
+  lines.push("## Plant problems Stamped solves");
+  pushBlank(lines);
+  lines.push(`- Scrap, rejections and rework: Quality and Process agents (${siteUrl}/solutions#quality)`);
+  lines.push(`- Drifting settings, reheats and slow restarts: Process agent (${siteUrl}/solutions#process)`);
+  lines.push(`- Breakdowns and unplanned downtime: Maintenance agent (${siteUrl}/solutions#maintenance)`);
+  lines.push(`- Plans that break mid-shift and late orders: Planning agent (${siteUrl}/solutions#planning)`);
+  lines.push(`- Energy bills, furnace holding and maximum demand charges: counted by all four agents (${siteUrl}/blog/faridabad-precision-plant-floor-lessons)`);
+  pushBlank(lines);
+  lines.push(`Evidence: on one forging line in India, overheating scrap fell by about 54% (${siteUrl}/blog/forging-line-overheating-scrap).`);
   pushBlank(lines);
 }
 
@@ -147,6 +162,7 @@ export function buildLlmsTxtBody(): string {
     pushBlank(lines);
   }
 
+  pushProblemsSection(lines, SITE_URL);
   lines.push("## Navigation");
   pushBlank(lines);
   lines.push(navLinks.map((item) => item.label).join(" · "));
@@ -182,8 +198,8 @@ export function buildLlmsTxtBody(): string {
   lines.push("## Homepage snapshot");
   pushBlank(lines);
   lines.push(`- Badge: ${landingContent.hero.badge}`);
-  lines.push(`- H1: ${landingContent.hero.headline}`);
-  lines.push(`- Supporting: ${landingContent.hero.supportingLine}`);
+  lines.push(`- H1: ${v2HomeContent.hero.headline}`);
+  lines.push(`- Supporting: ${v2HomeContent.hero.valueProposition}`);
   lines.push("- FAQ section: visible on homepage with FAQPage JSON-LD");
   pushBlank(lines);
 
