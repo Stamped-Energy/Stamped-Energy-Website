@@ -40,6 +40,8 @@ export default async function CaseStudiesRoute() {
   ]);
 
   const databaseError = featuredResult.databaseError || catalogResult.databaseError;
+  // Only topics that have a note, so no filter leads to an empty page.
+  const topics = [...new Set(sitemapPostsResult.data.map((post) => post.category))];
   const itemListSchema = buildBlogPostItemListSchema(sitemapPostsResult.data, PAGE_SEO.caseStudies.path);
 
   return (
@@ -59,6 +61,7 @@ export default async function CaseStudiesRoute() {
       <Suspense fallback={null}>
         <BlogCatalog
           initialPosts={catalogResult.data.posts}
+          topics={topics}
           initialHasMore={catalogResult.data.pagination.hasMore}
           initialPage={catalogResult.data.pagination.page}
         />

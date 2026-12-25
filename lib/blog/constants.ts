@@ -1,4 +1,5 @@
 export const BLOG_CATEGORIES = [
+  { id: "scrap-quality", label: "Scrap and quality" },
   { id: "ai-manufacturing", label: "AI in plants" },
   { id: "cost-optimization", label: "Cost and margins" },
   { id: "energy-strategy", label: "Energy" },
