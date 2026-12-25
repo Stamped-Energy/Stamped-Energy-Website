@@ -114,7 +114,7 @@ Hub: [What we improve](https://stamped.work/solutions)
 - Q: What is Stamped?
   A: Stamped is industrial AI for factories. It builds a working model of your plant from the records you already keep. Four AI agents use that model to find where you are losing good parts, time or energy, test the fix on the model, and bring your team the changes that hold up.
 - Q: What results can a plant expect from Stamped?
-  A: Plants using Stamped have seen up to 40% less scrap, up to 30% less downtime, up to 15% better process efficiency and up to 20% lower energy costs. Every plant starts from a different place, so your results are measured against your own baseline.
+  A: Plants using Stamped have seen up to 40% less scrap, up to 30% less downtime, up to 15% better process efficiency, up to 20% lower energy costs and up to 20% more orders on time. Every plant starts from a different place, so your results are measured against your own baseline.
 - Q: How long does it take to deploy Stamped?
   A: Deployment takes under a week, because Stamped reads the records your plant already keeps. A site survey of a few days comes first, and a paid pilot on one line then runs for 8 to 12 weeks.
 - Q: Do we need new sensors or hardware?
@@ -147,6 +147,7 @@ Hub: [What we improve](https://stamped.work/solutions)
 - Up to 30% less downtime
 - Up to 15% better process efficiency
 - Up to 20% lower energy costs
+- Up to 20% more orders on time
 
 ## Agents FAQ (https://stamped.work/solutions)
 

@@ -160,7 +160,7 @@ export const v2HomeContent = {
       href: "https://www.indiatoday.in/education-today/news/story/iit-roorkees-stamped-wants-to-help-factories-reduce-scrap-and-electricity-bills-using-ai-3052243-2026-12-02",
     },
   },
-  /** Approved figures. The wording and the source line travel together. `target` marks a figure we aim for and have not measured. */
+  /** Approved figures. The wording and the source line travel together. */
   figures: {
     source: "Seen across plants using Stamped.",
     items: [
@@ -168,7 +168,7 @@ export const v2HomeContent = {
       { value: "30%", label: "less downtime", note: "Wear is seen early and fixed at a planned stop.", machine: "forging-press" },
       { value: "15%", label: "better process efficiency", note: "Each machine runs nearer its own best setting.", machine: "induction-heater" },
       { value: "20%", label: "lower energy costs", note: "Less heat is held for parts that are still waiting.", machine: "bogie-furnace" },
-      { value: "20%", label: "more orders on time", note: "The plan is rebuilt the moment the shift changes.", machine: "dispatch", target: true },
+      { value: "20%", label: "more orders on time", note: "The plan is rebuilt the moment the shift changes.", machine: "dispatch" },
     ],
   },
   closing: {

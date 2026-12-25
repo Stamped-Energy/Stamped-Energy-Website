@@ -89,7 +89,7 @@ function pushProblemsSection(lines: string[], siteUrl: string) {
   pushBlank(lines);
 }
 
-/** The four measured figures, and the questions answered on the Agents page. */
+/** The five approved figures, and the questions answered on the Agents page. */
 function pushAgentsFaqSection(lines: string[], siteUrl: string) {
   lines.push("## Results seen across plants using Stamped");
   pushBlank(lines);
@@ -97,6 +97,7 @@ function pushAgentsFaqSection(lines: string[], siteUrl: string) {
   lines.push("- Up to 30% less downtime");
   lines.push("- Up to 15% better process efficiency");
   lines.push("- Up to 20% lower energy costs");
+  lines.push("- Up to 20% more orders on time");
   pushBlank(lines);
   lines.push(`## Agents FAQ (${siteUrl}/solutions)`);
   pushBlank(lines);

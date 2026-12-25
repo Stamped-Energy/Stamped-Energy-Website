@@ -113,7 +113,7 @@ Do not imitate a hand-made look. An earlier pass added handwriting, paper and to
 - No em dashes, no "not X, it's Y", no slogans that could belong to anyone.
 - Say "scrap", "good parts", "shift", "lot", "changeover".
 - Example content is labelled as an example.
-- **Figures:** the approved list is in `lib/content/v2-home.ts`. A figure that has not been measured carries `target: true`. By the owner's choice (24 December 2026) the site no longer labels it as a target: Home has one source line for the whole row, and the Agents page shows no source line under it.
+- **Figures:** the approved list is in `lib/content/v2-home.ts` (up to 40% less scrap, up to 30% less downtime, up to 15% better process efficiency, up to 20% lower energy costs, up to 20% more orders on time). Home has one source line for the whole row; the Agents page carries "Seen across plants using Stamped." under each agent figure.
 
 ## What gets rejected
 

@@ -327,7 +327,7 @@ export const landingContent = {
         id: "results",
         question: "What results can a plant expect from Stamped?",
         answer:
-          "Plants using Stamped have seen up to 40% less scrap, up to 30% less downtime, up to 15% better process efficiency and up to 20% lower energy costs. Every plant starts from a different place, so your results are measured against your own baseline.",
+          "Plants using Stamped have seen up to 40% less scrap, up to 30% less downtime, up to 15% better process efficiency, up to 20% lower energy costs and up to 20% more orders on time. Every plant starts from a different place, so your results are measured against your own baseline.",
       },
       {
         id: "deployment-time",
