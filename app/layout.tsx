@@ -33,6 +33,8 @@ const azeretMono = Azeret_Mono({
   subsets: ["latin"],
   variable: "--font-azeret-mono",
   weight: ["400", "500", "600"],
+  // Small labels on a few pages only, so it is fetched where it is used.
+  preload: false,
   display: "swap",
 });
 

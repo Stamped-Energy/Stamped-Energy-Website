@@ -2,6 +2,10 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  experimental: {
+    // The styles travel inside the page: on a slow phone the opening no longer waits for a second file.
+    inlineCss: true,
+  },
   images: {
     remotePatterns: [
       {

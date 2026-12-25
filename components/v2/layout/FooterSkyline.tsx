@@ -50,6 +50,7 @@ export function FooterSkyline() {
         <picture>
           <source media="(max-width: 639px)" srcSet="/brand/v2/footer-print-phone.webp" />
           <img
+            loading="lazy"
             src="/brand/v2/footer-print.webp"
             srcSet="/brand/v2/footer-print-1600.webp 1600w, /brand/v2/footer-print.webp 3180w"
             sizes="100vw"
