@@ -432,11 +432,81 @@ for (const entry of IN_PLACE_FILES) {
   });
 }
 
+// Superseded boards and brand book files (26 Dec 2026).
+// These still use retired Inter Tight / IBM Plex Mono, or banned uppercase eyebrows and numbered stamps.
+const SUPERSEDED_NOTE =
+  "Superseded 26 Dec 2026: uses retired Inter Tight / IBM Plex Mono or banned uppercase eyebrows and numbered stamps. Use the locked system instead: Hanken Grotesk, DM Sans, Azeret Mono (DESIGN.md, docs/design/brand-tokens.md).";
+const SUPERSEDED_BOARDS = new Set([
+  ...["01-brand-cover-and-pov", "02-colour-system-swatches", "03-typography-and-mono-system", "04-agency-visual-devices", "05-visual-restraint-and-twin-rules", "06-minimal-hero-and-motion", "07-applications-kit", "08-technical-drawing-library", "09-diagrams-and-line-walkthrough", "10-homepage-section-system", "11-editorial-web-components", "ui-01-primitives-and-states", "ui-02-telemetry-and-kpi-cards", "ui-03-ai-proposal-approval-card", "ui-04-workbench-screen-frame"].map((n) => "components/figma-elements/" + n + ".svg"),
+  "components/figma-elements/ASSET-KIT-BRIEF.md",
+  ...["index", "volume-01-foundation-colour-type", "volume-02-photography-motifs-restraint", "volume-03-web-hero-and-product-bridge", "volume-04-video-print-decks-social", "volume-05-visual-devices-and-ui-components"].map((n) => "brand/brand-book/" + n + ".html"),
+  "brand/brand-book/README.md",
+  "brand/brand-book/DESIGN.md",
+  "brand/brand-book/editorial-core-design-note.md",
+  "brand/brand-directions-v3/board-a-the-stamp.svg",
+  "brand/brand-directions-v3/board-b-engineering-record.svg",
+  "brand/brand-directions-v3/BRIEF.md",
+  "tokens/design-system.md",
+]);
+
+// Superseded website docs indexed in place (26 Dec 2026).
+const SUPERSEDED_SITE_DOCS = new Map([
+  ["docs/design/how-it-works-page.md", "Superseded 26 Dec 2026: retired page design from the first version of the site. Use docs/design/QUALITY_BAR.md, docs/design/SCENE_GUIDE.md and DESIGN.md."],
+  ["docs/design/v2-handoff/svg/v2-03-vernier-datum-ruler.svg", "Superseded 26 Dec 2026: Vernier rulers are retired from page design (DESIGN.md). Uses retired IBM Plex Mono. Reference only."],
+  ["docs/design/v2-handoff/svg/v2-04-signal-path-world-model.svg", "Superseded 26 Dec 2026: signal-path routing is retired from page design (DESIGN.md). Uses retired Inter Tight and IBM Plex Mono. Reference only."],
+  ["docs/design/v2-handoff/motion-prototype.html", "Superseded 26 Dec 2026: first-handoff motion prototype using retired Inter Tight and IBM Plex Mono and retired Vernier, signal-path and Beethoven motifs. Reference only."],
+]);
+const SUPERSEDED_EXTRA_NOTES = new Map([
+  ["design-library/tokens/design-system.md", "Superseded 26 Dec 2026: 7 Dec workbench doc that names Spline Sans Mono, warm-stone neutrals and uppercase labels. Use DESIGN.md and docs/design/brand-tokens.md."],
+  ["design-library/brand/brand-directions-v3/BRIEF.md", "Superseded 26 Dec 2026: shared brief for brand directions v3; boards A, B and C are all superseded. Use DESIGN.md and kit/reference/."],
+]);
+
+// Status overrides for retired motifs, first-handoff previews and legacy frames (26 Dec 2026).
+const VERNIER_PUBLIC_NOTE = SUPERSEDED_SITE_DOCS.get("docs/design/v2-handoff/svg/v2-03-vernier-datum-ruler.svg");
+const SIGNAL_PUBLIC_NOTE = SUPERSEDED_SITE_DOCS.get("docs/design/v2-handoff/svg/v2-04-signal-path-world-model.svg");
+const BEETHOVEN_NOTE =
+  "Reference only, 26 Dec 2026: the 16-band Beethoven motif is retired from page design (DESIGN.md). Kept as a historical record. Do not copy it into new pages.";
+const PREVIEW_NOTE =
+  "Reference only, 26 Dec 2026: first-handoff preview board from 22 Dec 2026 showing retired motifs or retired type choices. Use DESIGN.md and design-library/kit/reference/ for new work.";
+const LEGACY_LIMITS_NOTE =
+  "Legacy frame from before 26 Dec 2026 that shows #F75440 orange on an #0B0E11 obsidian chapter. Pending Vinayak's call. Must NOT be copied for new work; use white on black.";
+const STALE_RESULTS_NOTE =
+  'Reference only, 26 Dec 2026: copy the layout only. This capture predates 25 Dec 2026 and shows outdated figures ("Up to 10% lower energy costs" and "Our target for the planning agent"). Take confirmed figures from lib/content/v2-home.ts: up to 20% lower energy costs, up to 20% more orders on time, all five actual results with "Seen across plants using Stamped."';
+const CLAPBOARD_NOTE =
+  'Superseded 26 Dec 2026: clapboard video brand pack that still holds retired copy ("Turn plant data into action", "upwards of 10% lower energy costs"). Do not take copy from it. Use Stamped-Energy/stamped-external copy/STAMPED_COPY_GUIDE.md and lib/content/v2-home.ts.';
+const CLAPBOARD_ITEMS = [
+  "ASSETS.md", "FRAME.md", "README.md", "brand.json", "fixtures/bad-copy.txt", "fixtures/good-copy.txt",
+  "assets/logo/stamped-mark-on-dark.svg", "assets/logo/stamped-mark.svg",
+].map((f) => "design-library/brand/clapboard-brand/" + f);
+const STATUS_OVERRIDES = new Map([
+  ["public/brand/v2/v2-03-vernier-datum-ruler.svg", ["superseded", VERNIER_PUBLIC_NOTE]],
+  ["public/brand/v2/v2-04-signal-path-world-model.svg", ["superseded", SIGNAL_PUBLIC_NOTE]],
+  ...["public/brand/v2/v2-01-beethoven-16band-dark.svg", "public/brand/v2/v2-02-beethoven-16band-light.svg", "docs/design/v2-handoff/svg/v2-01-beethoven-16band-dark.svg", "docs/design/v2-handoff/svg/v2-02-beethoven-16band-light.svg"].map((f) => [f, ["reference", BEETHOVEN_NOTE]]),
+  ...["01-brand-elements-and-beethoven.png", "02-crop-hero.png", "02-crop-plates.png", "02-crop-proof-closing.png", "02-crop-world-model.png", "04-instrument-mono-showdown.png"].map((f) => ["docs/design/v2-handoff/previews/" + f, ["reference", PREVIEW_NOTE]]),
+  ["design-library/kit/reference/home-limits-desktop.jpg", ["reference", LEGACY_LIMITS_NOTE]],
+  ["design-library/kit/reference/home-limits-phone.jpg", ["reference", LEGACY_LIMITS_NOTE]],
+  ...["home-result-scrap-desktop.jpg", "home-result-scrap-phone.jpg", "home-result-energy-desktop.jpg", "home-result-energy-phone.jpg"].map((f) => ["design-library/kit/reference/" + f, ["reference", STALE_RESULTS_NOTE]]),
+  ...CLAPBOARD_ITEMS.map((f) => [f, ["superseded", CLAPBOARD_NOTE]]),
+]);
+
 // Compute summary counts
 const byType = {};
 const byStatus = {};
 let unsafeCount = 0;
 for (const it of items) {
+  if (SUPERSEDED_BOARDS.has(it.path.replace(/^design-library\//, ""))) {
+    it.status = "superseded";
+    it.notes = SUPERSEDED_EXTRA_NOTES.get(it.path) || SUPERSEDED_NOTE;
+  }
+  if (SUPERSEDED_SITE_DOCS.has(it.path)) {
+    it.status = "superseded";
+    it.notes = SUPERSEDED_SITE_DOCS.get(it.path);
+  }
+  if (STATUS_OVERRIDES.has(it.path)) {
+    const [st, note] = STATUS_OVERRIDES.get(it.path);
+    it.status = st;
+    it.notes = note;
+  }
   byType[it.type] = (byType[it.type] || 0) + 1;
   byStatus[it.status] = (byStatus[it.status] || 0) + 1;
   if (!it.publicSafe) unsafeCount++;

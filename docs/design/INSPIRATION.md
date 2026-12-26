@@ -1,6 +1,6 @@
 # Stamped Design Inspiration & Reference Ledger
 
-**Last updated:** 23 Dec 2026 (IST)  
+**Last updated:** 26 Dec 2026 (IST)  
 **Visibility:** Internal (this repository is **private** as of 23 Dec 2026, 1:10 PM IST). Keep credentials and temporary share links out of this file. Never place external reference screenshots in `public/` or serve them on the live site.  
 **Rule:** Read this file before starting design work on `stamped.work`. When a new external or internal reference informs a design decision, add an entry with its exact URL, what we took, where it lives, what must not be copied, and its status (`in use`, `explored only`, or `retired`).
 
@@ -38,7 +38,7 @@ Companion docs:
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Forgis plant scenes** (product, Hyperion) | https://www.forgis.com | Ground with no hard edge; soft contact shadows; material moving in the open and never under a machine; colour only on the machine that matters; pieces that move at slightly different times | `lib/plant/ground.ts`, `lib/plant/assembly.ts` | Their machines, layout, dark fog, copy | **in use** |
 | **Forgis rotating brand emblem** | https://www.forgis.com | Scroll-linked continuous rotation on the brand mark (we rotate the Stamped octagon pinwheel gently ~23°+ across scroll rather than a full dizzy spin) | `EditorialNavbar` (`StampedMarkSvg`), `V2ClosingBand` quiet mark | Full 360°+ distracting spin or Forgis floating position | **in use** |
-| **Retracting capsule navbar pattern** | *(requested directly by Vinayak, 23 Dec 2026)* | Full frosted bar at top; retracts on scroll down past 96px into a centered 48×48px frosted capsule showing **only** the rotating vector mark; expands on scroll up, hover, focus, or tap | `components/v2/layout/EditorialNavbar.tsx` | Scroll progress hairline (removed per feedback), oversized pills that block headings | **in use** |
+| **Retracting capsule navbar pattern** | *(requested directly by Vinayak, 23 Dec 2026)* | Full frosted bar at top; retracts on scroll down past 96px into a centred 48x48px mark showing **only** the rotating vector mark; expands on scroll up, hover, focus, or tap. Per `DESIGN.md` section 5a, the collapsed mark needs a solid opaque backing and a top safe zone (mark height plus 16px) on desktop, or docks to a top corner with a 16px inset on phones, keeping a 48x48px tap target, so it never overlaps text or charts | `components/v2/layout/EditorialNavbar.tsx` | Scroll progress hairline (removed per feedback), oversized pills that block headings | **in use** |
 | **Stamped Wordmark Option C** | Internal (`app/layout.tsx`, `public/brand/v2/stamped-mark.svg`) | Loaded genuine **Hanken Grotesk 600** (`font-semibold`, `tracking-[-0.035em]`, `18px`, `22px` vector mark, `7px` gap) after discovering weight 600 was missing and faux-bolded by the browser | `EditorialNavbar`, `EditorialFooter` (scaled proportionally) | Faux-bold CSS weights or rasterized PNG logo marks | **in use** |
 | **Parley-style engraved footer** | *(referenced in commit `ce7bdad`; external source URL not recorded in repo — marked unverified below)* | Calm editorial footer layout with engraved/technical grounding | `components/v2/layout/EditorialFooter.tsx` | Any external brand assets or copy | **in use** (adapted) |
 
@@ -48,7 +48,7 @@ Companion docs:
 
 | Reference | URL / Location | What we take | Where it appears | Must not copy | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Stamped Copy SSOT & Positioning** | `lib/content/`, `docs/website-copy.md`, `docs/openmontage-brand/context/STAMPED_CONTEXT.md` | H1 `Turn plant data into action.`, category `AI for plant operations`, **rupee-scored** / **rupee-ranked**, concrete plant-floor stories, never `ML` alone | All pages & components | Meta UI instructions ("Scroll to separate…", "Switch machines…", "Click to explore…"), invented KPIs, literal `[N]` placeholders | **in use** |
+| **Stamped Copy SSOT & Positioning** | `lib/content/v2-home.ts`, `Stamped-Energy/stamped-external` `copy/STAMPED_COPY_GUIDE.md` | H1 `Turn plant data into action.` is retired. Live site hero: `Find and test better ways to run your plant.` Locked short headline in the copy guide: `AI that finds and tests better ways to run your plant.` Locked tagline: `AI for plant operations.` Main public line: `Stamped finds what could run better in your plant, recommends improvements and tests them before the line changes.` Also take concrete plant-floor stories, and never say `ML` alone | All pages & components | Meta UI instructions ("Scroll to separate…", "Switch machines…", "Click to explore…"), invented KPIs, literal `[N]` placeholders | **in use** |
 | **Vinayak's editorial copy rules** | Internal skill `write-like-vinayak` & 22 Dec 2026 feedback | Pure product/brand copy; zero tracked-out mono eyebrows above every heading; zero decorative `01/02/03` on non-sequential sections; zero redundant subheads repeating the headline | Homepage & inner pages | Generic B2B SaaS hype ("unlock", "supercharge", "revolutionize") | **in use** |
 
 ---
@@ -57,7 +57,7 @@ Companion docs:
 
 | Reference | URL | What we take | Where it appears | Must not copy | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Josef Müller-Brockmann — *Beethoven* (1955)** | https://commons.wikimedia.org/wiki/File:Josef_M%C3%BCller-Brockmann._beethoven_poster(1955).jpg | Mathematical 16-band nested concentric circular arcs (rare brand moment only) | `V2VerificationBand` (max 1 per page, gentle scroll turn) | Never paste arcs on the hero, UI cards, closing orange CTA, or repeated layouts | **in use** (rare) |
+| **Josef Müller-Brockmann — *Beethoven* (1955)** | https://commons.wikimedia.org/wiki/File:Josef_M%C3%BCller-Brockmann._beethoven_poster(1955).jpg | Mathematical 16-band nested concentric circular arcs (rare brand moment only) | `V2VerificationBand` (max 1 per page, gentle scroll turn) | Never paste arcs on the hero, UI cards, closing orange CTA, or repeated layouts | **retired** from page design (reference only) |
 | **Josef Müller-Brockmann — 1957 orange grid poster** | https://commons.wikimedia.org/wiki/File:Josef_M%C3%BCller-Brockmann_1957.jpg | Disciplined column grid and assertive flat orange blocks | Section proportions & Signal Orange discipline | Literal poster layouts | **explored only** |
 | **Müller-Brockmann — *Raster Systeme* & *Musica Viva*** | https://commons.wikimedia.org/wiki/File:Raster-Systeme-Cover.jpg · https://commons.wikimedia.org/wiki/File:Musica_Viva._M%C3%BCller-Brockmann.jpg | Ruled Swiss grid discipline | Layout spacing & hairline structure | Diagonal poster rotations in UI chrome | **explored only** |
 | **Armin Hofmann — *Form & Farbe* (1951)** | https://commons.wikimedia.org/wiki/File:Form_Farbe_Gewerbemuseum_Winterthur_1951.jpg | Giant display words on black against whisper-small technical facts | Obsidian section scale contrast | — | **explored only** |
@@ -235,7 +235,7 @@ Generated from `Stamped-Energy/stamped-external` `design/brand-moodboard/REFEREN
 - **Black text on orange fills** — rejected 21 Dec 2026 ("white works better than black on orange").
 - **Light `300` hero headlines** — retired in Brand Book v1.1 in favour of Medium `500` / Semibold `600`.
 - **Faux-bold `600` wordmark** — fixed 23 Dec 2026 by actually loading `Hanken Grotesk` weight `600`.
-- **`Spline Sans Mono`** — rejected in favour of `IBM Plex Mono` (brand book) / `Azeret Mono` (website v2 tokens).
+- **`Spline Sans Mono`** and **`IBM Plex Mono`**: both retired. `Azeret Mono` is the sole locked monospace font, for product telemetry and data, and optional on marketing pages.
 - **CVector chrome & IA (ADR-016 to ADR-021)** — retired in Editorial v2 rebuild.
 - **Industry card matrices on `/` and `/industries`** — removed 23 Dec 2026 (`V2IndustriesMatrix`, `IndustriesHubMatrix`). Industry routes remain linked in nav/footer/sitemap.
 - **Meta UI instructions & buttons inside scroll scenes** — rejected 22–23 Dec 2026 (no "Scroll to separate…", no Explode buttons, no tab pills in homepage World Model / Machine Anatomy / Ask AI).

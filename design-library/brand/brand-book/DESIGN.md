@@ -1,3 +1,5 @@
+> **Superseded (26 Dec 2026).** This document describes the earlier Brand Book v1.1 system with Inter Tight and IBM Plex Mono. Do not build from it. The locked system is Hanken Grotesk, DM Sans and Azeret Mono: see [`DESIGN.md`](../../../DESIGN.md) and [`docs/design/brand-tokens.md`](../../../docs/design/brand-tokens.md).
+
 # Stamped Brand & Design System (DESIGN.md)
 
 Canonical brand, visual, and motion specification for **Stamped** (`stamped.work`, AI for plant operations).

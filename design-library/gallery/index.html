@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex, nofollow" />
 <title>Stamped Design Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;500;600&family=DM+Sans:wght@400;500&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23F75440%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%278%27 fill=%27%23ffffff%27/%3E%3C/svg%3E" />
 <style>
   :root {
@@ -35,7 +38,7 @@
     background: var(--ground);
     color: var(--ink);
     font-family: var(--font-sans);
-    font-size: 15px;
+    font-size: 16px;
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
   }
@@ -54,7 +57,7 @@
   .topbar-inner {
     max-width: 1440px;
     margin: 0 auto;
-    padding: 14px 28px;
+    padding: 16px 32px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -64,8 +67,8 @@
   .brand {
     display: flex;
     align-items: center;
-    gap: 10px;
-    font-family: var(--font-display);
+    gap: 12px;
+    font-family: var(--font-sans);
     font-weight: 500;
     font-size: 18px;
     letter-spacing: -0.02em;
@@ -79,12 +82,12 @@
   .brand:hover .brand-mark { transform: rotate(45deg); }
   .brand-tag {
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 12px;
     color: var(--ink-muted);
     background: var(--plate);
     border: 1px solid var(--hairline);
-    padding: 2px 8px;
-    border-radius: 999px;
+    padding: 4px 8px;
+    border-radius: 9999px;
   }
 
   nav.tabs {
@@ -96,7 +99,7 @@
     border: 1px solid transparent;
     background: transparent;
     color: var(--ink-muted);
-    padding: 7px 13px;
+    padding: 8px 12px;
     border-radius: var(--radius-md);
     font-size: 14px;
     font-weight: 500;
@@ -111,7 +114,7 @@
   main {
     max-width: 1440px;
     margin: 0 auto;
-    padding: 36px 28px 88px;
+    padding: 32px 32px 96px;
   }
   section.panel { display: none; }
   section.panel.active { display: block; }
@@ -122,32 +125,32 @@
     font-weight: 400;
     margin: 0;
   }
-  h1 { font-size: clamp(32px, 4vw, 48px); line-height: 1.06; font-weight: 300; }
+  h1 { font-size: clamp(32px, 4vw, 48px); line-height: 1.06; font-weight: 500; }
   h2 { font-size: 28px; line-height: 1.12; margin-bottom: 12px; }
-  h3 { font-size: 20px; line-height: 1.2; font-weight: 500; }
+  h3 { font-family: var(--font-sans); font-size: 20px; line-height: 1.3; font-weight: 500; letter-spacing: 0; }
   .lead {
     color: var(--ink-muted);
     max-width: 680px;
     font-size: 16px;
-    margin: 12px 0 28px;
+    margin: 12px 0 32px;
   }
 
   .kpi-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 12px;
-    margin: 28px 0 36px;
+    margin: 32px 0 32px;
   }
   .kpi {
     border: 1px solid var(--hairline);
     background: var(--ground);
     border-radius: var(--radius-md);
-    padding: 18px 20px;
+    padding: 16px 24px;
   }
   .kpi-val {
     font-family: var(--font-display);
-    font-weight: 300;
-    font-size: 36px;
+    font-weight: 500;
+    font-size: 40px;
     line-height: 1;
     letter-spacing: -0.03em;
     font-variant-numeric: tabular-nums;
@@ -155,24 +158,24 @@
   .kpi-val.accent { color: var(--orange); }
   .kpi-label {
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 12px;
     color: var(--ink-muted);
     margin-top: 8px;
   }
 
-  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 20px; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 24px; }
   .pill {
     border: 1px solid var(--hairline);
     background: var(--ground);
     color: var(--ink);
-    padding: 6px 12px;
-    border-radius: 999px;
-    font-size: 13px;
+    padding: 8px 12px;
+    border-radius: 9999px;
+    font-size: 14px;
     font-weight: 500;
     transition: all 150ms ease;
   }
   .pill:hover { border-color: var(--ink); }
-  .pill.active { background: var(--orange); border-color: var(--orange); color: #FFFFFF; }
+  .pill.active { background: var(--ink); border-color: var(--ink); color: #FFFFFF; }
   .pill.state-constraint.active { background: var(--constraint); border-color: var(--constraint); }
   .pill.state-bottleneck.active { background: var(--fault); border-color: var(--fault); }
   .pill.state-selected.active { background: var(--ink); border-color: var(--ink); }
@@ -181,13 +184,16 @@
   .badge {
     display: inline-block;
     font-family: var(--font-mono);
-    font-size: 10px;
-    padding: 2px 7px;
+    font-size: 12px;
+    padding: 4px 8px;
     border-radius: 4px;
     border: 1px solid var(--hairline);
     color: var(--ink-muted);
     background: var(--plate);
     white-space: nowrap;
+  }
+  @media (max-width: 480px) {
+    .badge { white-space: normal; }
   }
   .badge.canonical { color: var(--verified); border-color: #BBF7D0; background: #F0FDF4; }
   .badge.reference { color: var(--constraint); border-color: #BFDBFE; background: #EFF6FF; }
@@ -223,15 +229,15 @@
   }
   .machine-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
   .machine-meta {
-    padding: 12px 14px;
+    padding: 12px 16px;
     border-top: 1px solid var(--hairline);
     display: flex;
     justify-content: space-between;
     align-items: baseline;
     gap: 8px;
   }
-  .machine-name { font-family: var(--font-display); font-weight: 500; font-size: 16px; }
-  .machine-parts-count { font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted); }
+  .machine-name { font-family: var(--font-sans); font-weight: 500; font-size: 16px; }
+  .machine-parts-count { font-family: var(--font-mono); font-size: 12px; color: var(--ink-muted); }
 
   /* Inspector */
   .inspector {
@@ -249,7 +255,7 @@
     flex-wrap: wrap;
     padding-bottom: 16px;
     border-bottom: 1px solid var(--hairline);
-    margin-bottom: 20px;
+    margin-bottom: 24px;
   }
   .inspector-stage-grid {
     display: grid;
@@ -276,7 +282,7 @@
     padding: 8px 12px;
     border-bottom: 1px solid var(--hairline);
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 12px;
     color: var(--ink-muted);
     background: var(--ground);
   }
@@ -305,14 +311,14 @@
     padding: 12px 16px;
     background: var(--plate);
     border-radius: var(--radius-md);
-    font-size: 13px;
+    font-size: 14px;
   }
   .explode-controls input[type="range"] { width: 220px; accent-color: var(--orange); }
 
   .parts-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-    gap: 10px;
+    gap: 12px;
     margin-top: 16px;
   }
   .part-card {
@@ -336,10 +342,10 @@
   }
   .part-thumb img { width: 100%; height: 100%; object-fit: contain; }
   .part-label {
-    padding: 7px 10px;
+    padding: 8px 12px;
     border-top: 1px solid var(--hairline);
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 12px;
     display: flex;
     justify-content: space-between;
     gap: 4px;
@@ -367,10 +373,10 @@
   }
   .twin-thumb img { width: 100%; height: 100%; object-fit: contain; }
   .twin-name {
-    padding: 8px 10px;
+    padding: 8px 12px;
     border-top: 1px solid var(--hairline);
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 12px;
   }
 
   /* Mascot grid */
@@ -381,7 +387,7 @@
     align-items: center;
     border: 1px solid var(--hairline);
     border-radius: var(--radius-lg);
-    padding: 28px;
+    padding: 32px;
     background: var(--plate);
     margin-bottom: 24px;
   }
@@ -401,23 +407,23 @@
   .mascot-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(122px, 1fr));
-    gap: 10px;
+    gap: 12px;
   }
   .mascot-tile {
     border: 1px solid var(--hairline);
     border-radius: var(--radius-md);
     background: var(--ground);
-    padding: 10px 8px;
+    padding: 12px 8px;
     text-align: center;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
     transition: border-color 150ms ease;
   }
   .mascot-tile:hover { border-color: var(--ink); }
   .mascot-tile.active { border-color: var(--orange); box-shadow: 0 0 0 1px var(--orange); }
-  .mascot-tile-label { font-family: var(--font-mono); font-size: 11px; color: var(--ink-steel); }
+  .mascot-tile-label { font-family: var(--font-mono); font-size: 12px; color: var(--ink-steel); }
 
   /* Motion demos */
   .motion-demo-grid {
@@ -430,14 +436,14 @@
     border: 1px solid var(--hairline);
     border-radius: var(--radius-md);
     background: var(--ground);
-    padding: 20px;
+    padding: 24px;
   }
   .motion-stage {
     height: 120px;
     background: var(--plate);
     border: 1px solid var(--hairline);
     border-radius: var(--radius-sm);
-    margin: 14px 0 10px;
+    margin: 16px 0 12px;
     position: relative;
     overflow: hidden;
     display: flex;
@@ -509,21 +515,21 @@
   .board-thumb img { width: 100%; height: 100%; object-fit: contain; }
   .board-thumb.dark-plate { background: var(--plate-dark); }
   .board-meta {
-    padding: 10px 14px;
+    padding: 12px 16px;
     border-top: 1px solid var(--hairline);
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 8px;
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 12px;
   }
 
   /* Tables & search */
   input.search {
     width: 100%;
     max-width: 520px;
-    padding: 9px 14px;
+    padding: 8px 16px;
     border: 1px solid var(--hairline);
     border-radius: var(--radius-md);
     font-family: inherit;
@@ -536,31 +542,31 @@
   table.data {
     width: 100%;
     border-collapse: collapse;
-    font-size: 13px;
+    font-size: 14px;
     margin-top: 16px;
   }
   table.data th {
     text-align: left;
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 500;
     color: var(--ink-muted);
-    padding: 10px 12px;
+    padding: 12px 12px;
     border-bottom: 1px solid var(--ink);
   }
   table.data td {
-    padding: 10px 12px;
+    padding: 12px 12px;
     border-bottom: 1px solid var(--hairline);
     vertical-align: top;
   }
-  table.data code { font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-steel); }
+  table.data code { font-family: var(--font-mono); font-size: 12px; color: var(--ink-steel); }
 
   /* Tokens */
   .swatch-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
     gap: 12px;
-    margin: 20px 0 36px;
+    margin: 24px 0 32px;
   }
   .swatch {
     border: 1px solid var(--hairline);
@@ -568,27 +574,27 @@
     overflow: hidden;
   }
   .swatch-color { height: 76px; }
-  .swatch-info { padding: 10px 12px; font-family: var(--font-mono); font-size: 11px; }
-  .swatch-name { font-family: var(--font-sans); font-size: 13px; font-weight: 500; margin-bottom: 3px; }
+  .swatch-info { padding: 12px 12px; font-family: var(--font-mono); font-size: 12px; }
+  .swatch-name { font-family: var(--font-sans); font-size: 14px; font-weight: 500; margin-bottom: 4px; }
 
   .rule-list {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 14px;
+    gap: 16px;
   }
   .rule-card {
     border: 1px solid var(--hairline);
     border-radius: var(--radius-md);
-    padding: 18px 20px;
+    padding: 16px 24px;
   }
-  .rule-card h3 { font-size: 16px; margin-bottom: 6px; }
+  .rule-card h3 { font-size: 16px; margin-bottom: 8px; }
   .rule-card p { margin: 0; color: var(--ink-muted); font-size: 14px; }
 
   .error-banner {
     border: 1px solid var(--fault);
     background: #FEF2F2;
     color: #991B1B;
-    padding: 14px 18px;
+    padding: 16px 16px;
     border-radius: var(--radius-md);
     margin-bottom: 24px;
     display: none;
@@ -597,13 +603,60 @@
     border: 1px solid var(--hairline);
     background: var(--ground);
     color: var(--ink);
-    padding: 7px 14px;
+    padding: 8px 16px;
     border-radius: var(--radius-md);
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 500;
   }
   .btn:hover { border-color: var(--ink); }
-  .btn.primary { background: var(--orange); border-color: var(--orange); color: #FFFFFF; }
+  .btn.primary { background: var(--orange); border-color: var(--orange); color: #FFFFFF; font-size: 14px; font-weight: 600; }
+  /* Active system overview (26 Dec 2026) */
+  h1 { font-weight: 500; }
+  .ov-section { margin-top: 64px; }
+  .ov-section > h2 { margin-bottom: 8px; }
+  .ov-note { color: var(--ink-muted); font-size: 16px; max-width: 680px; margin: 0 0 24px; }
+  .frame-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .frame-card { margin: 0; border: 1px solid var(--hairline); border-radius: var(--radius-md); overflow: hidden; background: var(--ground); }
+  .frame-card img { display: block; width: 100%; aspect-ratio: 16/10; object-fit: cover; object-position: top; }
+  .frame-card figcaption { padding: 12px 16px; border-top: 1px solid var(--hairline); font-size: 14px; font-weight: 500; }
+  .pair-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .pair { border: 1px solid var(--hairline); border-radius: var(--radius-md); overflow: hidden; }
+  .pair-sample { height: 120px; display: flex; align-items: center; justify-content: center; gap: 12px; font-family: var(--font-display); font-weight: 500; font-size: 28px; letter-spacing: -0.02em; }
+  .pair-sample .dot { width: 28px; height: 28px; border-radius: 50%; display: inline-block; }
+  .pair-cap { padding: 12px 16px; border-top: 1px solid var(--hairline); font-size: 14px; }
+  .pair-cap strong { display: block; font-weight: 500; margin-bottom: 4px; }
+  .pair-cap span { color: var(--ink-muted); }
+  .pair.avoid .pair-cap strong { color: var(--fault); }
+  .type-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .type-card { border: 1px solid var(--hairline); border-radius: var(--radius-md); padding: 24px; }
+  .type-card .role { font-size: 14px; color: var(--ink-muted); margin-bottom: 12px; }
+  .type-card .spec { font-size: 14px; color: var(--ink-muted); margin-top: 12px; line-height: 1.5; }
+  .rules-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
+  .rules-grid .rule-card,
+  .rule-list .rule-card { border: 0; border-top: 1px solid var(--hairline); border-radius: 0; padding: 16px 0 0; }
+  .rule-list { gap: 32px; }
+  .legacy-badge { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 4px; background: var(--ink); color: #FFFFFF; font-family: var(--font-sans); font-size: 12px; font-weight: 500; line-height: 1.5; vertical-align: middle; }
+  .frame-legacy { display: block; margin-top: 8px; font-weight: 400; font-size: 12px; line-height: 1.5; color: var(--ink-muted); }
+  .retired-note { margin: 16px 0 24px; padding-top: 16px; border-top: 1px solid var(--hairline); color: var(--ink-muted); font-size: 14px; max-width: 720px; }
+  .index-details { margin-top: 64px; border-top: 1px solid var(--hairline); padding-top: 24px; }
+  .index-details > summary { cursor: pointer; font-family: var(--font-sans); font-weight: 500; font-size: 20px; }
+  .index-details[open] > summary { margin-bottom: 16px; }
+  .board-card.is-superseded .board-thumb { opacity: 0.55; filter: grayscale(0.6); }
+  .board-card.is-superseded .board-meta { background: var(--plate); }
+  .board-group-note { color: var(--ink-muted); font-size: 16px; max-width: 720px; margin: 0 0 24px; }
+  @media (max-width: 900px) {
+    .frame-grid, .type-grid { grid-template-columns: 1fr; }
+    .pair-grid { grid-template-columns: repeat(2, 1fr); }
+    .rules-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .pair-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 480px) {
+    .brand-tag { display: none; }
+    .topbar-inner { padding: 12px 16px; }
+    main { padding: 32px 16px 64px; }
+  }
 </style>
 </head>
 <body>
@@ -634,39 +687,64 @@
 
   <!-- OVERVIEW -->
   <section id="panel-overview" class="panel active">
-    <h1>One self-contained library.</h1>
-    <p class="lead">Every detailed machine with its split parts, twin-kit icons, mascot states, Remotion and web motion references, Figma element boards, brand provenance, and locked tokens. Indexed in <code>design-library/index.json</code> and kept strictly outside the public website bundle.</p>
+    <h1>The active Stamped system.</h1>
+    <p class="lead">Locked Editorial v2: pure white ground, obsidian chapters, one signal orange, Hanken Grotesk, DM Sans and Azeret Mono. Start from the approved frames and the rules below. Where an older board disagrees, <a href="../../DESIGN.md">DESIGN.md</a> and <a href="../../docs/design/brand-tokens.md">brand-tokens.md</a> win.</p>
 
-    <div class="kpi-grid" id="kpiGrid"></div>
+    <h2>Approved frames</h2>
+    <p class="ov-note">Frames from the approved site, kept in <code>kit/reference/</code>. Put new work beside these before calling it finished.</p>
+    <div class="frame-grid">
+      <figure class="frame-card"><img src="../kit/reference/home-hero-desktop.jpg" alt="Hero: plant film, one headline, one action" loading="lazy" /><figcaption>Hero: plant film, one headline, one action</figcaption></figure>
+      <figure class="frame-card"><img src="../kit/reference/home-records-desktop.jpg" alt="Records: real plant documents on white" loading="lazy" /><figcaption>Records: real plant documents on white</figcaption></figure>
+      <figure class="frame-card"><img src="../kit/reference/home-world-model-desktop.jpg" alt="World model: the whole plant, used sparingly" loading="lazy" /><figcaption>World model: the whole plant, used sparingly</figcaption></figure>
+      <figure class="frame-card"><img src="../kit/reference/home-agent-process-desktop.jpg" alt="Agents: one idea per screen" loading="lazy" /><figcaption>Agents: one idea per screen</figcaption></figure>
+      <figure class="frame-card"><img src="../kit/reference/home-result-scrap-desktop.jpg" alt="Results: counted marks, orange for the point" loading="lazy" /><figcaption>Results: counted marks, orange for the point</figcaption></figure>
+      <figure class="frame-card"><img src="../kit/reference/home-limits-desktop.jpg" alt="Proposal: obsidian chapter, the team approves" loading="lazy" /><figcaption>Proposal: obsidian chapter, the team approves <span class="legacy-badge">Legacy</span><span class="frame-legacy">Legacy frame from before 26 Dec 2026: it shows orange on obsidian. Pending Vinayak's call. Do not copy orange on black for new work; use white on black.</span></figcaption></figure>
+    </div>
 
-    <div class="rule-list">
-      <div class="rule-card">
-        <h3>Public-site isolation</h3>
-        <p>Nothing in <code>design-library/</code> enters <code>public/</code>, <code>app/</code>, or <code>.next/</code>. Items carrying internal or client names are flagged <code>publicSafe: false</code>.</p>
-      </div>
-      <div class="rule-card">
-        <h3>Lossless machine parts</h3>
-        <p>All 18 anatomy machines are split into 156 named SVG files keeping exact <code>viewBox</code>, <code>&lt;defs&gt;</code>, and <code>&lt;g id&gt;</code> attributes. Every manifest verifies byte-exact z-order reassembly.</p>
-      </div>
-      <div class="rule-card">
-        <h3>Mascot version note</h3>
-        <p>The product UI mascot engine in <code>mascot/product-ui/lib/engine.ts</code> includes a newer <code>calm</code> reduced-motion mode not yet ported to the website copy.</p>
-      </div>
-      <div class="rule-card">
-        <h3>Hairline &amp; third-party licences</h3>
-        <p>Anatomy kit (MIT), bloub mascot base (MIT), Hairline notes (MIT). Hairline stock brand marks must never ship in Stamped work.</p>
+    <div class="ov-section">
+      <h2>Colour pairings</h2>
+      <p class="ov-note">Do not put #F75440 orange on top of #0B0E11 black or obsidian. It passes WCAG at 5.80:1, but the brand pairing rule disallows it. On #F75440 orange fills, white text only: primary buttons 14px weight 600 or larger (brand exception), full orange bands and the footer 24px or larger (3.33:1). No dark or obsidian text or buttons on orange.</p>
+      <div class="pair-grid">
+        <div class="pair"><div class="pair-sample" style="background:#FFFFFF;color:#F75440;"><span class="dot" style="background:#F75440;"></span>Aa</div><div class="pair-cap"><strong>Orange on white</strong><span>Preferred. Marks and large text; small orange text uses #C2361F.</span></div></div>
+        <div class="pair"><div class="pair-sample" style="background:#F75440;color:#FFFFFF;">Aa</div><div class="pair-cap"><strong>White on orange</strong><span>Buttons, or bands with text 24px or larger.</span></div></div>
+        <div class="pair"><div class="pair-sample" style="background:#0B0E11;color:#FFFFFF;">Aa</div><div class="pair-cap"><strong>White on black</strong><span>Obsidian chapters and dark bands.</span></div></div>
+        <div class="pair avoid"><div class="pair-sample" style="background:#0B0E11;color:#F75440;"><span class="dot" style="background:#F75440;"></span>Aa</div><div class="pair-cap"><strong>Do not: orange on black</strong><span>Brand pairing rule (5.80:1 WCAG, still disallowed). Use white on black instead.</span></div></div>
       </div>
     </div>
 
-    <h2 style="margin-top:40px;">Search the full index</h2>
-    <input class="search" id="globalSearch" type="search" placeholder="Filter 980+ entries by name, path, type, status, or client flag..." />
-    <div id="searchMeta" style="font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);margin-top:8px;"></div>
-    <table class="data" id="searchTable">
-      <thead>
-        <tr><th>Name</th><th>Type</th><th>Status</th><th>Path</th><th>Safety</th></tr>
-      </thead>
-      <tbody></tbody>
-    </table>
+    <div class="ov-section">
+      <h2>Typography</h2>
+      <div class="type-grid">
+        <div class="type-card"><div class="role">Display and headlines</div><div style="font-family:var(--font-display);font-weight:500;font-size:40px;line-height:1.06;letter-spacing:-0.03em;">Find and test better ways to run your plant.</div><div class="spec">Hanken Grotesk 500. Steps 24, 28, 32, 40, 48, 56, 64, 80px.</div></div>
+        <div class="type-card"><div class="role">Body and UI</div><div style="font-family:var(--font-sans);font-size:18px;line-height:1.6;">Stamped finds what could run better in your plant, recommends improvements and tests them before the line changes.</div><div class="spec">DM Sans 400/500. Steps 12, 14, 16, 18, 20px. Avoid near-identical fluid sizes.</div></div>
+        <div class="type-card"><div class="role">Telemetry and data</div><div style="font-family:var(--font-mono);font-size:16px;line-height:1.6;font-variant-numeric:tabular-nums;">PRESS-02&nbsp;&nbsp;1,420 kW<br />14:00 IST&nbsp;&nbsp;+4.2%</div><div class="spec">Azeret Mono. Product telemetry and data; optional on marketing pages.</div></div>
+      </div>
+    </div>
+
+    <div class="ov-section">
+      <h2>Rules to design by</h2>
+      <div class="rules-grid">
+        <div class="rule-card"><h3>Contrast on orange</h3><p>White on #F75440 is 3.33:1. Fine on primary buttons as a brand exception; on orange bands and the footer only for text 24px or larger. Small orange text on light surfaces uses #C2361F.</p></div>
+        <div class="rule-card"><h3>Spacing and proximity</h3><p>Use 4, 8, 12, 16, 24, 32, 48, 64, 96px. Keep gaps inside a group about half the gap to the next group, and section gaps larger again. Whitespace before borders.</p></div>
+        <div class="rule-card"><h3>Fixed nav mark</h3><p>A collapsed nav mark needs a solid backing and a top safe zone, or docks to a corner on phones. It must never cover headlines, charts or tables.</p></div>
+        <div class="rule-card"><h3>Hierarchy and restraint</h3><p>One focal point per screen, one orange, colour on machines for state only, at most one mascot per view, and the isometric twin only where the whole plant matters.</p></div>
+        <div class="rule-card"><h3>Public-site isolation</h3><p>Nothing in <code>design-library/</code> enters <code>public/</code>, <code>app/</code>, or <code>.next/</code>. Items with internal or client names are flagged <code>publicSafe: false</code>.</p></div>
+        <div class="rule-card"><h3>Superseded boards</h3><p>Older Figma boards and the Brand Book v1.1 use retired Inter Tight and IBM Plex Mono. They are marked superseded under Boards &amp; Brand and kept only as history.</p></div>
+      </div>
+    </div>
+
+    <details class="index-details">
+      <summary>Search the full file index</summary>
+      <input class="search" id="globalSearch" type="search" placeholder="Filter entries by name, path, type, status, or client flag..." />
+      <div id="searchMeta" style="font-size:14px;color:var(--ink-muted);margin-top:8px;"></div>
+      <table class="data" id="searchTable">
+        <thead>
+          <tr><th>Name</th><th>Type</th><th>Status</th><th>Path</th><th>Safety</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div class="kpi-grid" id="kpiGrid"></div>
+    </details>
   </section>
 
   <!-- MACHINES -->
@@ -707,7 +785,7 @@
     <div class="twin-grid" id="twinGrid"></div>
 
     <h2 style="margin-top:48px;">Plant line specs (flagged internal / client-named)</h2>
-    <p class="lead" style="margin-bottom:12px;">Stored for agent reference in this private repo. Every line flagged <code>publicSafe: false</code> must stay off public pages.</p>
+    <p class="lead" style="margin-bottom:12px;">Stored for agent reference in this public repo. Every line flagged <code>publicSafe: false</code> must stay off public pages.</p>
     <table class="data" id="plantLinesTable">
       <thead>
         <tr><th>Line spec</th><th>Client / safety flag</th><th>Status</th><th>Path</th></tr>
@@ -724,13 +802,13 @@
     <div class="mascot-hero">
       <div class="mascot-stage" id="mascotStage"></div>
       <div>
-        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px;">
           <h2 id="mascotActiveTitle" style="margin:0;">idle</h2>
           <span class="badge canonical">live engine</span>
           <span class="badge" id="mascotMotionBadge">motion: full</span>
         </div>
         <p style="margin:0 0 16px;color:var(--ink-muted);max-width:520px;">Select any of the 23 engine states below. Toggle calm mode to preview the product UI reduced-motion behaviour (keeps soft breathing while jumping cleanly without morph/spin/slide).</p>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
           <button class="btn primary" id="toggleCalmBtn">Toggle calm / reduced motion</button>
           <button class="btn" id="replayMascotBtn">Replay state</button>
         </div>
@@ -750,6 +828,7 @@
       <span class="badge" id="motionStateLabel">active</span>
     </div>
 
+    <p class="retired-note">The Vernier datum sweep and the signal-path stroke draw below show motifs from the first handoff. Vernier rulers, the Beethoven motif and signal-path routing are retired from page design (see <code>DESIGN.md</code>). They stay here only as easing references. Do not reuse these motifs in new page design.</p>
     <div class="motion-demo-grid">
       <div class="motion-card">
         <h3>Vernier datum sweep</h3>
@@ -766,7 +845,7 @@
           </svg>
           <div class="vernier-sweep"></div>
         </div>
-        <span class="badge canonical">web CSS / expo-out</span>
+        <span class="badge superseded">retired motif, easing reference only</span>
       </div>
 
       <div class="motion-card">
@@ -781,7 +860,7 @@
             <rect x="292" y="52" width="8" height="8" fill="#25774F"/>
           </svg>
         </div>
-        <span class="badge canonical">stroke-dashoffset</span>
+        <span class="badge superseded">retired motif, easing reference only</span>
       </div>
 
       <div class="motion-card">
@@ -801,7 +880,7 @@
       <tbody></tbody>
     </table>
 
-    <h2 style="margin-top:40px;">Clapboard Remotion scenes (reference)</h2>
+    <h2 style="margin-top:48px;">Clapboard Remotion scenes (reference)</h2>
     <p class="lead" style="margin-bottom:12px;">Frame-based Remotion sources (<code>remotion</code>, <code>@remotion/fonts</code>). Cannot run directly in Next.js; kept as reference and web-port candidates.</p>
     <table class="data" id="remotionTable">
       <thead><tr><th>Scene / File</th><th>Dependencies</th><th>Web equivalent / Note</th><th>Path</th></tr></thead>
@@ -811,9 +890,17 @@
 
   <!-- BOARDS & BRAND -->
   <section id="panel-boards" class="panel">
-    <h1>Figma element boards &amp; brand</h1>
-    <p class="lead">Canonical vector boards from <code>stamped-external/design/figma-elements/</code> and <code>brand-directions-v3/</code>. Direction C is explicitly marked superseded.</p>
+    <h1>Boards &amp; brand</h1>
+    <p class="lead">The active look lives in the approved frames under <code>kit/reference/</code> and the rules in <code>DESIGN.md</code>. The boards below are kept as history.</p>
+    <h2>Active boards</h2>
+    <div class="board-grid" id="boardGridActive"></div>
+    <h2 style="margin-top:48px;">Superseded boards</h2>
+    <p class="board-group-note">Superseded 26 Dec 2026. These use retired Inter Tight or IBM Plex Mono, or banned uppercase eyebrows and numbered stamps. Do not build from them; use Hanken Grotesk, DM Sans and Azeret Mono.</p>
     <div class="board-grid" id="boardGrid"></div>
+    <table class="data" id="supersededDocsTable" style="margin-top:24px;">
+      <thead><tr><th>Superseded document</th><th>Status</th><th>Note</th></tr></thead>
+      <tbody></tbody>
+    </table>
   </section>
 
   <!-- TOKENS & RULES -->
@@ -823,7 +910,8 @@
 
     <h2>Colour palette</h2>
     <div class="swatch-grid">
-      <div class="swatch"><div class="swatch-color" style="background:#F75440;"></div><div class="swatch-info"><div class="swatch-name">Primary Orange</div>#F75440 · white text only</div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#F75440;"></div><div class="swatch-info"><div class="swatch-name">Primary Orange</div>#F75440 · white text only, see the orange rule below</div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#C2361F;"></div><div class="swatch-info"><div class="swatch-name">Accent text</div>#C2361F · small orange text on light surfaces, 5.47:1</div></div>
       <div class="swatch"><div class="swatch-color" style="background:#0B0E11;"></div><div class="swatch-info"><div class="swatch-name">Ink / Secondary</div>#0B0E11 · dark band &amp; body</div></div>
       <div class="swatch"><div class="swatch-color" style="background:#FFFFFF;border-bottom:1px solid #E5E7EB;"></div><div class="swatch-info"><div class="swatch-name">Ground</div>#FFFFFF · zero beige</div></div>
       <div class="swatch"><div class="swatch-color" style="background:#F6F6F7;border-bottom:1px solid #E5E7EB;"></div><div class="swatch-info"><div class="swatch-name">Surface Plate</div>#F6F6F7</div></div>
@@ -835,10 +923,10 @@
     </div>
 
     <h2>Typography</h2>
-    <div style="border:1px solid var(--hairline);border-radius:var(--radius-md);padding:24px;display:grid;gap:18px;margin-bottom:36px;">
+    <div style="border:1px solid var(--hairline);border-radius:var(--radius-md);padding:24px;display:grid;gap:16px;margin-bottom:32px;">
       <div>
-        <div class="badge canonical">Display · Hanken Grotesk (300/400/500, >=28px)</div>
-        <div style="font-family:var(--font-display);font-weight:300;font-size:40px;letter-spacing:-0.03em;margin-top:8px;">Editorial clarity for plant operations.</div>
+        <div class="badge canonical">Display · Hanken Grotesk (400/500, >= 24px)</div>
+        <div style="font-family:var(--font-display);font-weight:500;font-size:40px;letter-spacing:-0.03em;margin-top:8px;">Editorial clarity for plant operations.</div>
       </div>
       <div>
         <div class="badge canonical">Body / UI · DM Sans (400/500, <=20px)</div>
@@ -846,16 +934,22 @@
       </div>
       <div>
         <div class="badge canonical">Data / Mono · Azeret Mono (400/500/600)</div>
-        <div style="font-family:var(--font-mono);font-size:13px;margin-top:8px;font-variant-numeric:tabular-nums;">LINE-A  |  PRESS-02  |  1,420 kW  |  DELTA +4.2%</div>
+        <div style="font-family:var(--font-mono);font-size:14px;margin-top:8px;font-variant-numeric:tabular-nums;">LINE-A  |  PRESS-02  |  1,420 kW  |  DELTA +4.2%</div>
       </div>
     </div>
 
     <h2>Non-negotiable rules</h2>
     <div class="rule-list">
       <div class="rule-card"><h3>Colour on machines = state only</h3><p>Anatomy machines stay ink and clay grey with one orange sensor accent. Twin icons use colour strictly for state.</p></div>
-      <div class="rule-card"><h3>Isometric twin restraint</h3><p>Use the connected plant line only where seeing the whole line adds clarity. Never as background filler.</p></div>
+      <div class="rule-card"><h3>Isometric twin restraint</h3><p>Use the connected plant line only where seeing the whole plant adds clarity. Never as background filler.</p></div>
       <div class="rule-card"><h3>One mascot per view</h3><p>Never place the mascot over data, charts, KPIs, or use it to replace state colours.</p></div>
       <div class="rule-card"><h3>Hairline stock marks excluded</h3><p>Use Hairline (MIT) SVG animation patterns only; never ship its stock brand-mark figures.</p></div>
+      <div class="rule-card"><h3>Contrast on orange</h3><p>On #F75440 orange fills, white text only: primary buttons 14px weight 600 or larger (brand exception), full orange bands and the footer 24px or larger (3.33:1 WCAG large text). No small white text on orange, and no dark or obsidian text or buttons on orange. Small orange text on light surfaces uses #C2361F (5.47:1).</p></div>
+      <div class="rule-card"><h3>No orange on black</h3><p>Do not put #F75440 orange on top of #0B0E11 black or obsidian. It passes WCAG at 5.80:1, but the brand pairing rule still disallows it. Use orange on white, white on orange, or white on black.</p></div>
+      <div class="rule-card"><h3>Spacing scale</h3><p>Use 4, 8, 12, 16, 24, 32, 48, 64, 96px. Inner gaps are at most half the gap between groups: inner 16px or less, groups 32px or more, sections 64px or more. Whitespace before borders.</p></div>
+      <div class="rule-card"><h3>Discrete type steps</h3><p>Body and UI: 12, 14, 16, 18, 20px. Display: 24, 28, 32, 40, 48, 56, 64, 80px. No sibling roles within 2px of each other. Hanken Grotesk weight 300 is retired.</p></div>
+      <div class="rule-card"><h3>Azeret Mono scope</h3><p>Product telemetry and data: readings, timestamps, units, ids and tabular figures. Optional on marketing pages, where chart labels may use Hanken Grotesk or DM Sans with tabular-nums. Never for uppercase eyebrows.</p></div>
+      <div class="rule-card"><h3>Fixed nav mark</h3><p>Opaque backing and a top safe zone of the mark height plus 16px. On phones, dock to a top corner with a 16px inset. Tap target at least 48x48px. Check at 0, 25, 50, 75 and 100% scroll at 1440px and 390px.</p></div>
     </div>
   </section>
 </main>
@@ -1039,7 +1133,7 @@ if (INDEX) {
         <div class="inspector-head">
           <div>
             <h2 style="margin:0;">${slug}</h2>
-            <div style="font-family:var(--font-mono);font-size:11.5px;color:var(--ink-muted);margin-top:4px;">
+            <div style="font-family:var(--font-mono);font-size:12px;color:var(--ink-muted);margin-top:4px;">
               ${mf.partCount} split parts · ${mf.totalTopLevelElements} top-level elements · viewBox ${mf.viewBox} · byte-exact reassembly: <strong style="color:var(--verified);">${mf.reassemblyExactMatch}</strong>
             </div>
           </div>
@@ -1062,10 +1156,10 @@ if (INDEX) {
         <div class="explode-controls">
           <label for="explodeSlider"><strong>Separate parts</strong></label>
           <input type="range" id="explodeSlider" min="0" max="1" step="0.02" value="${explodeVal}" />
-          <span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);">${Math.round(explodeVal * 100)}%</span>
+          <span style="font-family:var(--font-mono);font-size:12px;color:var(--ink-muted);">${Math.round(explodeVal * 100)}%</span>
           <button class="btn" id="btnResetParts">Reset view</button>
         </div>
-        <div style="font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);margin-bottom:6px;">Click a part card to hide / show it in the reassembled view:</div>
+        <div style="font-family:var(--font-mono);font-size:12px;color:var(--ink-muted);margin-bottom:8px;">Click a part card to hide / show it in the reassembled view:</div>
         <div class="parts-grid">
           ${mf.sections.map((sec) => `
             <button class="part-card${hiddenSet.has(sec.name) ? " hidden-layer" : ""}" data-part="${sec.name}">
@@ -1157,12 +1251,19 @@ if (INDEX) {
 
   // BOARDS & BRAND
   const boards = INDEX.items.filter((i) => (i.type === "component-board" || i.type === "brand") && i.format === "svg");
-  document.getElementById("boardGrid").innerHTML = boards.map((i) => `
-    <div class="board-card">
+  const card = (i) => `
+    <div class="board-card${i.status === "superseded" ? " is-superseded" : ""}">
       <div class="board-thumb${i.name.includes("on-dark") ? " dark-plate" : ""}"><img src="../${i.path.replace("design-library/", "")}" alt="${i.name}" loading="lazy" /></div>
       <div class="board-meta"><span>${i.name}</span><span class="badge ${i.status}">${i.status}</span></div>
-    </div>`).join("");
-}
+    </div>`;
+  const activeBoards = boards.filter((i) => i.status !== "superseded");
+  document.getElementById("boardGridActive").innerHTML = activeBoards.length
+    ? activeBoards.map(card).join("")
+    : `<p class="board-group-note">No active boards. Use the approved frames in <code>kit/reference/</code>.</p>`;
+  document.getElementById("boardGrid").innerHTML = boards.filter((i) => i.status === "superseded").map(card).join("");
+  const supDocs = INDEX.items.filter((i) => i.status === "superseded" && i.format !== "svg" && (i.path.startsWith("design-library/") || i.path.startsWith("docs/design/")) && !i.path.includes("/motion/"));
+  document.querySelector("#supersededDocsTable tbody").innerHTML = supDocs.map((i) => `
+    <tr><td><a href="${i.path.startsWith("design-library/") ? "../" + i.path.replace("design-library/", "") : "../../" + i.path}">${i.path.replace("design-library/", "")}</a></td><td><span class="badge ${i.status}">${i.status}</span></td><td>${i.notes || ""}</td></tr>`).join("");}
 
 // MASCOT LIVE ENGINE (works even without index.json)
 let calmMode = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
