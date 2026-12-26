@@ -1,3 +1,4 @@
+import { buyerPageFaqs } from "@/lib/content/buyer-pages";
 import { industriesFaq } from "@/lib/content/industry-rows";
 import { landingContent } from "@/lib/content/landing";
 import { platformContent } from "@/lib/content/platform";
@@ -35,7 +36,18 @@ export function buildAiSummary() {
     category: "AI for industrial plants",
     areaServed: "India",
     sameAs: [COMPANY_LINKEDIN_URL, SHOWCASE_URL],
-    pages: [PAGE_SEO.platform, PAGE_SEO.solutions, PAGE_SEO.industries, PAGE_SEO.caseStudies, PAGE_SEO.about, PAGE_SEO.contact].map((page) => ({
+    pages: [
+      PAGE_SEO.platform,
+      PAGE_SEO.solutions,
+      PAGE_SEO.solutionsScrapAndDowntime,
+      PAGE_SEO.solutionsEnergyOptimization,
+      PAGE_SEO.solutionsPredictiveMaintenance,
+      PAGE_SEO.compareIndustrialAi,
+      PAGE_SEO.industries,
+      PAGE_SEO.caseStudies,
+      PAGE_SEO.about,
+      PAGE_SEO.contact,
+    ].map((page) => ({
       description: page.description,
       url: `${SITE_URL}${page.path}`,
     })),
@@ -44,7 +56,14 @@ export function buildAiSummary() {
 }
 
 export function buildAiFaq() {
-  const items = [...landingContent.faq.items, ...platformContent.faq, ...solutionsContent.hubFaq, ...solutionsContent.areas.flatMap((area) => area.faq), ...industriesFaq];
+  const items = [
+    ...landingContent.faq.items,
+    ...platformContent.faq,
+    ...solutionsContent.hubFaq,
+    ...solutionsContent.areas.flatMap((area) => area.faq),
+    ...buyerPageFaqs,
+    ...industriesFaq,
+  ];
   return {
     faqs: items.map(({ question, answer }) => ({ question, answer })),
     dateModified: CONTENT_UPDATED,

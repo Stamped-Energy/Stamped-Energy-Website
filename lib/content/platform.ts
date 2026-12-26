@@ -12,9 +12,9 @@ import type {
 export const platformContent = {
   hero: {
     eyebrow: "How it works",
-    title: "From plant data to operator actions.",
+    title: "AI for plant operations that works alongside existing SCADA, MES and ERP.",
     description:
-      "Stamped builds models of your plant from the data it already records, finds where efficiency is lost across process, quality, planning and maintenance, and improves it with actions your team can take.",
+      "Stamped builds models of your plant from the data it already records in SCADA, MES, ERP, meters and quality registers, without new sensors or a hardware retrofit. It finds where efficiency is lost across process, quality, planning and maintenance, and recommends actions your team can take. Stamped recommends and your team decides.",
     primaryCta: { label: "Book a site survey", href: "/contact" } satisfies CtaLink,
     secondaryCta: { label: "What we improve", href: "/solutions" } satisfies CtaLink,
   },
@@ -240,6 +240,30 @@ export const platformContent = {
   /** Answer-first questions for the page FAQ and FAQPage JSON-LD. Built from approved copy only. */
   faq: [
     {
+      id: "alongside-scada",
+      question: "Does Stamped work alongside existing SCADA, MES and ERP?",
+      answer:
+        "Yes. Stamped works alongside existing SCADA, MES and ERP rather than replacing them. It reads what those systems already record, lines up their clocks, units and names, and puts machines, lots, shifts and plans on one timeline. Your SCADA, MES and ERP keep running the plant, and Stamped recommends changes for your team to decide on.",
+    },
+    {
+      id: "no-sensors",
+      question: "Can Stamped optimize factory processes without new sensors?",
+      answer:
+        "Yes. Stamped models your plant from the data it already records: controller and SCADA exports, MES and ERP records, meters, quality registers, and Excel or paper registers. There is no new sensor and no hardware retrofit to start. Where a machine has no signal that would show a problem, Stamped says so plainly, and the site survey tells you whether what you record today is enough for one line.",
+    },
+    {
+      id: "vs-dashboard",
+      question: "How is Stamped different from a dashboard?",
+      answer:
+        "A dashboard shows you what happened. Stamped names the likely cause, tries the fix on a model of your plant, and brings your engineer a change to approve, with what to do, by when and why. Afterwards it checks the result against your own baseline.",
+    },
+    {
+      id: "team-decides",
+      question: "Does the AI change anything on the line by itself?",
+      answer:
+        "No. Stamped recommends and your team decides. Your plant head sets the limits, an engineer approves each change with the records behind it, and every change is logged. Once a change is made, Stamped checks the result against matched batches from the same line.",
+    },
+    {
       id: "data",
       question: "What data does Stamped need to start?",
       answer:
@@ -262,12 +286,6 @@ export const platformContent = {
       question: "How do you prove that a change worked?",
       answer:
         "The result is compared with matched batches from the same line, in the units your team already tracks. What it shows goes back into the model.",
-    },
-    {
-      id: "replace",
-      question: "Does Stamped replace our MES, ERP or SCADA?",
-      answer:
-        "No. MES, ERP and SCADA record and run the plant. Stamped reads what they record, tests changes on a model and recommends the ones that hold up. Your tools stay where they are.",
     },
   ] satisfies IndustryFaqItem[],
 } as const;
