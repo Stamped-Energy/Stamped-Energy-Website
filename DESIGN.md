@@ -144,7 +144,7 @@ Runtime chrome: `styles/theme.css` only. Do not introduce competing corals or se
 - **Cool plate** `#F6F6F7`: Inset surfaces (`surface-container-low`, etc.).
 - **Hairline** `#E5E7EB`: `outline-variant`, rules.
 - **On-surface** `#0B0E11`; **variant** `#475569`.
-- **Brushed steel** `#334155`: Stronger outlines, modelled semantic. *(Chart bar note: `#334155` and `#475569` sit on Tailwind's cool blue-slate ramp and clash visually when painted as wide baseline bars beside obsidian and orange. For filled baseline bars on charts and slides, use `#0B0E11` obsidian or `#E5E7EB` plate with `#0B0E11` label; see [`STATIC_CANVAS_AND_VISUAL_WEIGHT.md`](docs/design/STATIC_CANVAS_AND_VISUAL_WEIGHT.md) section 5.)*
+- **Brushed steel** `#334155`: Stronger outlines, modelled semantic. *(Chart bar note: `#334155` and `#475569` sit on Tailwind's cool blue-slate ramp and clash visually when painted as wide baseline bars beside obsidian and orange. For filled baseline bars on charts and slides, use `#0B0E11` obsidian or `#E5E7EB` plate with `#0B0E11` label; see [`STATIC_CANVAS_AND_VISUAL_WEIGHT.md`](docs/design/STATIC_CANVAS_AND_VISUAL_WEIGHT.md) section 7.)*
 
 ### Product UI semantics (panels only)
 
@@ -249,7 +249,7 @@ The navigation bar retracts to a centred mark on scroll (`EditorialNavbar.tsx`).
 
 These rules apply to every new Stamped screen, page, board, deck and graphic. They are written as DO / DO NOT so an agent can check them without judgement calls. Where an older document, board or frame disagrees, this section wins. A short version is in [`docs/design/brand-tokens.md`](docs/design/brand-tokens.md).
 
-Positive visual-weight primitives (`#F6F6F7` architectural plates, real machine anatomy drawings capped at 1 to 2 per deck/page, 10x10 counted-mark grids, to-scale bars, straight-mark diagnostics, sign-off readouts, and dark/orange bookends), static-canvas layout archetypes (7/5, 5/7, 2-row bento, 4-plate row), and medium-translation rules live in [`docs/design/STATIC_CANVAS_AND_VISUAL_WEIGHT.md`](docs/design/STATIC_CANVAS_AND_VISUAL_WEIGHT.md).
+The **Law of Earned Ink** (every mark must trace to a real number, a real physical artifact, or typographic hierarchy), five falsifiable pre-ship tests, the **Hard SVG Rule for Agents**, the cold-start "What to do instead" decision table, positive visual-weight primitives (`#F6F6F7` plates, real machine anatomy drawings capped at 1 to 2 per deck/page, 10x10 counted-mark grids, to-scale bars, straight-mark diagnostics, plain typographic engineering specification ledgers, and dark/orange bookends), static-canvas layout archetypes, and medium-translation rules live in [`docs/design/STATIC_CANVAS_AND_VISUAL_WEIGHT.md`](docs/design/STATIC_CANVAS_AND_VISUAL_WEIGHT.md).
 
 ### 1. Visual hierarchy
 
@@ -273,6 +273,7 @@ Positive visual-weight primitives (`#F6F6F7` architectural plates, real machine 
 
 - DO anchor layouts to one consistent column grid and consistent outer margins.
 - DO share horizontal baselines across sibling columns and across footer columns.
+- DO verify even horizontal spacing rhythm across every footer, header, and metadata row (never bunch items on one side with an orphaned label on the other, especially after copy edits remove an item).
 - DO prefer optical alignment over mathematical alignment for curves, circles, icons and hanging punctuation, so edges and centres look aligned.
 - DO left-align prose. DO NOT justify body copy.
 - DO cap centred text at 2 to 3 short display lines.
@@ -340,7 +341,7 @@ Run every item before calling design work done. Record any failure and fix it be
 7. **Nav mark overlap:** capture 0, 25, 50, 75 and 100% scroll at 1440px and 390px; the collapsed mark never covers content, keeps its 48x48px tap target and its 16px phone corner inset.
 8. **Orphans, gutters, clipping, radii and margins:** no orphan words in headings, even column gutters, shared baselines, no text or labels clipped by `overflow: hidden`, no mismatched corner radii between components with the same role, and no cramped margins.
 9. **Font loading:** Hanken Grotesk, DM Sans and Azeret Mono actually load (check computed `font-family`), with no fallback or retired face rendering.
-10. **Medium translation, neutral bars and full-size QA:** motion-dependent web visuals (such as the 30-trace verification band) are translated into static-native equivalents before going into decks or PDFs; wide baseline bars use `#0B0E11` or `#E5E7EB` (never `#334155` or invented Tailwind slates); and every individual slide, page or section has been inspected at full reading size, not only on a miniature contact sheet.
+10. **Earned Ink, Hard SVG rule, medium translation, footer rhythm and full-size QA:** every visual passes the 5 falsifiable tests in [`STATIC_CANVAS_AND_VISUAL_WEIGHT.md`](docs/design/STATIC_CANVAS_AND_VISUAL_WEIGHT.md) section 1 (no boxed-icon flowcharts, no symbolic clipart, no fake UI cards with sliders/buttons/pills in SVG or CSS); motion-dependent web visuals (such as the 30-trace verification band) are translated into static-native plain typographic ledgers before going into decks or PDFs; wide baseline bars use `#0B0E11` or `#E5E7EB` (never `#334155` or invented Tailwind slates); footer and metadata rows hold even horizontal spacing rhythm after any copy edit; and every individual slide, page or section has been inspected at full reading size, not only on a miniature contact sheet.
 
 ## 6. Do's and don'ts
 
@@ -360,6 +361,7 @@ Run every item before calling design work done. Record any failure and fix it be
 - Don't use the isometric machines as wallpaper, or the same picture on two pages.
 - Don't add amber/yellow semantic colours.
 - Don't invent unapproved Tailwind slates (`#1E293B`, `#0F172A`, `#64748B`, `#94A3B8`, `#CBD5E1`) or paint `#334155` as a wide filled baseline bar beside obsidian and orange.
+- Don't hand-code bespoke illustrative SVGs, boxed-icon flowcharts, symbolic clipart, or fake schematic UI cards (synthetic sliders, `Pass` pills, mock `Approve`/`Override` buttons in SVG or CSS). Only use SVG for exact mathematical charts, verified `design-library/kit/vectors/` marks, or `design-library/machines/anatomy/` CAD drawings.
 - Don't copy motion-dependent website visuals (like the 30-trace verification band) verbatim into static slides; translate them into static-native visuals.
 - Don't change `lib/content/` public copy in design-system-only PRs.
 

@@ -1,6 +1,6 @@
 # Stamped quality bar
 
-Read this before you design, write or build anything for Stamped. It describes the look the owner approved on 24 December 2026 and how to reach it again. `DESIGN.md` holds the tokens. This file holds the judgement. [`STATIC_CANVAS_AND_VISUAL_WEIGHT.md`](STATIC_CANVAS_AND_VISUAL_WEIGHT.md) holds the positive visual-weight kit, static deck and one-pager composition rules, and medium translation guidance. [`design-library/kit/`](../../design-library/kit/README.md) holds approved frames, starter files and preview tools.
+Read this before you design, write or build anything for Stamped. It describes the look the owner approved on 24 December 2026 and how to reach it again. `DESIGN.md` holds the tokens. This file holds the judgement. [`STATIC_CANVAS_AND_VISUAL_WEIGHT.md`](STATIC_CANVAS_AND_VISUAL_WEIGHT.md) holds the Law of Earned Ink, the 5 falsifiable anti-slop tests, the Hard SVG Rule for Agents, the cold-start "What to do instead" decision table, the positive visual-weight kit, static deck and one-pager composition rules, and medium translation guidance. [`design-library/kit/`](../../design-library/kit/README.md) holds approved frames, starter files and preview tools.
 
 ## The feeling
 
@@ -39,7 +39,7 @@ Start with the document or object people already argue over, then draw that.
 
 Use a different kind of picture for each section. The isometric machines are one tool among many: at most two scenes on a page (and at most 1 to 2 anatomy drawings per static deck), and never as wallpaper. Do not reuse a picture on another page.
 
-**Static canvases (decks, one-pagers, PDFs):** not every row above translates verbatim when frozen. Counted-mark grids and straight-mark diagnostics translate directly; motion-dependent pieces such as the 30-trace verification band (`V2VerificationBand.tsx`), scroll-scrubbed exploded assemblies, stacked record sheets, and hero video MUST be translated into static-native equivalents (for verification, use an engineer sign-off readout with 4 explicit limit rows). See [`STATIC_CANVAS_AND_VISUAL_WEIGHT.md`](STATIC_CANVAS_AND_VISUAL_WEIGHT.md) section 4.
+**Static canvases (decks, one-pagers, PDFs):** not every row above translates verbatim when frozen. Counted-mark grids and straight-mark diagnostics translate directly; motion-dependent pieces such as the 30-trace verification band (`V2VerificationBand.tsx`), scroll-scrubbed exploded assemblies, stacked record sheets, and hero video MUST be translated into static-native equivalents (for verification, use a plain typographic engineering specification ledger with zero fake sliders, pills, or buttons). See [`STATIC_CANVAS_AND_VISUAL_WEIGHT.md`](STATIC_CANVAS_AND_VISUAL_WEIGHT.md) sections 3 and 6.
 
 ## Motion
 
@@ -119,13 +119,13 @@ Do not imitate a hand-made look. An earlier pass added handwriting, paper and to
 
 ## What gets rejected
 
-Uppercase mono labels above headings, numbered sections used as decoration, grids of equal cards, fade-up on everything, fake live data, glows and gradients, thin childish line drawings, grids of identical icons, squiggles in place of words, handwriting faces, tilted paper, contour maps, rounded boxes standing in for machines, bar pairs beside every option, and any picture that appears twice.
+Uppercase mono labels above headings, numbered sections used as decoration, grids of equal cards, fade-up on everything, fake live data, glows and gradients, thin childish line drawings, grids of identical icons, squiggles in place of words, handwriting faces, tilted paper, contour maps, rounded boxes standing in for machines, boxed-icon flowcharts (`Furnace -> Press -> Lab -> Orders`), fake schematic UI cards (synthetic sliders, `Pass` pills, mock `Approve`/`Override` buttons in SVG or CSS), symbolic clipart, bar pairs beside every option, and any picture that appears twice.
 
 ## Before you say it is done
 
 1. Look at each scene at five or more scroll positions, at 1440 and 820 pixels wide, and on phones at 360 by 640, 360 by 704 and 393 by 745 (what is left of a real screen after the browser bars), with `design-library/kit/tools/walk.mjs`. Most faults are in the middle of a movement. Check the first screen at 1366 by 768 too.
 2. Check with reduced motion on.
-3. Inspect every rendered page, slide or section at full reading size. Never approve static work from a miniature contact sheet alone.
+3. Run the 5 falsifiable Earned Ink tests and Hard SVG check in [`STATIC_CANVAS_AND_VISUAL_WEIGHT.md`](STATIC_CANVAS_AND_VISUAL_WEIGHT.md) section 1, verify balanced horizontal spacing rhythm across every footer and metadata row (especially after copy edits remove an item), and inspect every rendered page, slide or section at full reading size. Never approve static work from a miniature contact sheet alone.
 4. Compare it with the approved frames in `design-library/kit/reference/`. The limits frames there, `home-limits-desktop.jpg` and `home-limits-phone.jpg`, are legacy frames from before 26 Dec 2026 that show orange on obsidian. Do not copy them for new work.
 5. Check that no label touches a line, leaves the drawing or falls below 11 pixels.
 6. Run the build, the type check and `node design-library/scripts/check-bundle-isolation.mjs`.
