@@ -1,6 +1,6 @@
 # Stamped quality bar
 
-Read this before you design, write or build anything for Stamped. It describes the look the owner approved on 24 December 2026 and how to reach it again. `DESIGN.md` holds the tokens. This file holds the judgement. [`design-library/kit/`](../../design-library/kit/README.md) holds approved frames, starter files and preview tools.
+Read this before you design, write or build anything for Stamped. It describes the look the owner approved on 24 December 2026 and how to reach it again. `DESIGN.md` holds the tokens. This file holds the judgement. [`STATIC_CANVAS_AND_VISUAL_WEIGHT.md`](STATIC_CANVAS_AND_VISUAL_WEIGHT.md) holds the positive visual-weight kit, static deck and one-pager composition rules, and medium translation guidance. [`design-library/kit/`](../../design-library/kit/README.md) holds approved frames, starter files and preview tools.
 
 ## The feeling
 
@@ -37,7 +37,9 @@ Start with the document or object people already argue over, then draw that.
 | Proposals against limits | Thirty traces meeting four sets of limits, one left to sign | `components/v2/home/V2VerificationBand.tsx` |
 | A result | A hundred counted marks that rearrange, with the share that changes in orange | `components/v2/home/FloorFigures.tsx` |
 
-Use a different kind of picture for each section. The isometric machines are one tool among many: at most two scenes on a page, and never as wallpaper. Do not reuse a picture on another page.
+Use a different kind of picture for each section. The isometric machines are one tool among many: at most two scenes on a page (and at most 1 to 2 anatomy drawings per static deck), and never as wallpaper. Do not reuse a picture on another page.
+
+**Static canvases (decks, one-pagers, PDFs):** not every row above translates verbatim when frozen. Counted-mark grids and straight-mark diagnostics translate directly; motion-dependent pieces such as the 30-trace verification band (`V2VerificationBand.tsx`), scroll-scrubbed exploded assemblies, stacked record sheets, and hero video MUST be translated into static-native equivalents (for verification, use an engineer sign-off readout with 4 explicit limit rows). See [`STATIC_CANVAS_AND_VISUAL_WEIGHT.md`](STATIC_CANVAS_AND_VISUAL_WEIGHT.md) section 4.
 
 ## Motion
 
@@ -123,7 +125,8 @@ Uppercase mono labels above headings, numbered sections used as decoration, grid
 
 1. Look at each scene at five or more scroll positions, at 1440 and 820 pixels wide, and on phones at 360 by 640, 360 by 704 and 393 by 745 (what is left of a real screen after the browser bars), with `design-library/kit/tools/walk.mjs`. Most faults are in the middle of a movement. Check the first screen at 1366 by 768 too.
 2. Check with reduced motion on.
-3. Compare it with the approved frames in `design-library/kit/reference/`. The limits frames there, `home-limits-desktop.jpg` and `home-limits-phone.jpg`, are legacy frames from before 26 Dec 2026 that show orange on obsidian. Do not copy them for new work.
-4. Check that no label touches a line, leaves the drawing or falls below 11 pixels.
-5. Run the build, the type check and `node design-library/scripts/check-bundle-isolation.mjs`.
-6. Record new decisions in `DECISIONS.md` and new sources in `docs/media-licenses.md`.
+3. Inspect every rendered page, slide or section at full reading size. Never approve static work from a miniature contact sheet alone.
+4. Compare it with the approved frames in `design-library/kit/reference/`. The limits frames there, `home-limits-desktop.jpg` and `home-limits-phone.jpg`, are legacy frames from before 26 Dec 2026 that show orange on obsidian. Do not copy them for new work.
+5. Check that no label touches a line, leaves the drawing or falls below 11 pixels.
+6. Run the build, the type check and `node design-library/scripts/check-bundle-isolation.mjs`.
+7. Record new decisions in `DECISIONS.md` and new sources in `docs/media-licenses.md`.

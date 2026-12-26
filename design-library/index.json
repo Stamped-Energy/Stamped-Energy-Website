@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T14:27:53.527Z",
+  "generatedAt": "2026-12-26T21:22:29.770Z",
   "repository": "Stamped-Energy/Stamped-Energy-Website",
   "baseBranch": "cursor/v2-editorial-website-9a31",
   "sources": {
@@ -11,7 +11,7 @@
     "hairline": "034f4bf (v0.5.1)"
   },
   "summary": {
-    "totalEntries": 1260,
+    "totalEntries": 1261,
     "anatomyMachines": 18,
     "anatomySplitParts": 156,
     "twinMachineArchetypeIcons": 245,
@@ -51,14 +51,14 @@
       "website-component": 45,
       "website-motion-legacy": 14,
       "website-mascot": 9,
-      "website-docs": 18,
+      "website-docs": 19,
       "website-brand-asset": 216,
       "machine-exploded-live": 3,
       "website-data": 1,
       "tokens-canonical": 2
     },
     "byStatus": {
-      "canonical": 912,
+      "canonical": 913,
       "superseded": 49,
       "reference": 299
     }
@@ -21599,7 +21599,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 11409
+      "bytes": 12346
     },
     {
       "id": "site:docs/design/scene_guide.md",
@@ -21621,6 +21621,25 @@
       "bytes": 4835
     },
     {
+      "id": "site:docs/design/static_canvas_and_visual_weight.md",
+      "name": "STATIC_CANVAS_AND_VISUAL_WEIGHT.md",
+      "type": "website-docs",
+      "path": "docs/design/STATIC_CANVAS_AND_VISUAL_WEIGHT.md",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "md",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (docs/design/STATIC_CANVAS_AND_VISUAL_WEIGHT.md)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 23237
+    },
+    {
       "id": "site:docs/design/brand-tokens.md",
       "name": "brand-tokens.md",
       "type": "website-docs",
@@ -21637,7 +21656,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 12260
+      "bytes": 13736
     },
     {
       "id": "site:docs/design/how-it-works-page.md",

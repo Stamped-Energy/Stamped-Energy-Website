@@ -1059,3 +1059,18 @@ The owner's likes and dislikes are listed in `docs/design/QUALITY_BAR.md` under 
 - **`public/llms.txt`** is written by `npm run seo:llms`. Run it after any change to the copy.
 
 **Consequences:** Google stopped showing FAQ results in May 2026, so the questions earn their place as readable answers, with the markup as a help to other readers. No figure, customer or capability may appear in an answer that is not already agreed.
+
+## ADR-066: Positive visual-weight kit, static canvas composition, and medium translation (27 Dec 2026)
+
+**Context:** After locking Editorial v2 and adding core fundamentals (PR #50), static deck work exposed a structural gap: the design system listed many bans ("what not to do") but too little positive guidance on what carries visual weight. That led to bare slides, dead mid-canvas voids from `justify-content: space-between`, the scroll-driven 30-trace verification band squeezed verbatim onto a static slide, `#334155` blue-slate used as a wide filled baseline bar beside obsidian and orange, and real machine anatomy SVGs left under-used.
+
+**Decision:**
+- Add [`docs/design/STATIC_CANVAS_AND_VISUAL_WEIGHT.md`](docs/design/STATIC_CANVAS_AND_VISUAL_WEIGHT.md) as the canonical positive companion to `DESIGN.md`, `QUALITY_BAR.md`, and `brand-tokens.md`.
+- Define 7 ranked visual-weight primitives (structural grounds/bookends, `#F6F6F7` architectural plates, real machine anatomy SVGs capped at 1 to 2 per deck, 10x10 counted-mark grids, true-zero to-scale bars, straight-mark diagnostic diagrams, and structured sign-off/telemetry readouts).
+- Define 4 static-canvas layout archetypes (7/5 split, 5/7 visual-first split, 2-row bento, 4-plate row + bottom strip), ban `justify-content: space-between` as vertical filler on tall static frames, and define ground cadence across multi-page decks.
+- Set a medium-translation rule: motion/scroll-dependent visuals (`V2VerificationBand.tsx`, scroll-scrubbed exploded assemblies, stacked record sheets, hero video) must be translated into static-native equivalents rather than copied verbatim.
+- Record the neutral bar-fill discipline honestly: `#334155` and `#475569` remain runtime tokens in `styles/theme.css`, but because they are cool Tailwind blue-slates, static charts must use `#0B0E11` obsidian or `#E5E7EB` plate for baseline bars until a future runtime decision confirms whether to swap them to pure neutral greys. Never invent unapproved slates.
+- Require full-size visual inspection of every rendered slide, page, or section (never contact sheets alone).
+- Document inline colour/stroke adaptation for anatomy SVGs (`0.6px` to `1.4px` to `2.2px` on light; inline `#f75440` recoloured to `#FFFFFF` on obsidian).
+
+**Open item for Vinayak:** Decide whether to replace `#334155` and `#475569` in `styles/theme.css` with pure neutral greys in a separate runtime PR, and confirm whether `V2VerificationBand.tsx` (which still draws `#F75440` on obsidian) should be switched to white or moved onto a light ground.

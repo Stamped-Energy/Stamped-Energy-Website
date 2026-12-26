@@ -74,7 +74,7 @@ spacing:
   container-inline-lg: 2.5rem
 ---
 
-> How these tokens are used on a page is set by [`QUALITY_BAR.md`](QUALITY_BAR.md). Uppercase mono labels are retired from page design.
+> How these tokens are used on a page is set by [`QUALITY_BAR.md`](QUALITY_BAR.md). Positive visual-weight primitives, static-canvas layout archetypes, neutral bar-fill rules, and medium translation are in [`STATIC_CANVAS_AND_VISUAL_WEIGHT.md`](STATIC_CANVAS_AND_VISUAL_WEIGHT.md). Uppercase mono labels are retired from page design.
 
 # Brand tokens — Editorial v2 (22 Dec 2026)
 
@@ -98,13 +98,15 @@ Swiss editorial industrial: pure white editorial chapters, obsidian dark bands, 
 | Signal orange | `#F75440` | CTAs, accent, primary brand |
 | On orange | `#FFFFFF` only | **Never** black/dark text on orange fills |
 | Accent text | `#C2361F` | Small orange text (under 24px) on white or `#F6F6F7`. 5.47:1 on white, 5.06:1 on the plate. Pending runtime wire-up in `styles/theme.css`. |
-| Brushed steel | `#334155` / `#475569` | Secondary ink, modelled state |
+| Brushed steel | `#334155` / `#475569` | Secondary ink, thin outlines, modelled state. Not for wide filled chart baseline bars on slides (see note below). |
 | Constraint | `#1D4ED8` | Product UI semantic |
 | Verified improved | `#25774F` | Product UI semantic |
 | Fault / stop | `#D0312D` | Product UI semantic |
 | Modelled | `#334155` | Product UI semantic |
 
 **Contrast on orange (26 Dec 2026):** On `#F75440` orange fills, white text only: primary buttons >= 14px weight 600 (brand exception), full orange bands/footer >= 24px (3.33:1 WCAG large text). No small white text on orange, and no dark/obsidian text or buttons on orange. Small orange text on light surfaces uses `#C2361F`.
+
+**Neutral bar-fill and blue-slate note (27 Dec 2026):** `#334155` and `#475569` are current runtime tokens in `styles/theme.css`, but they belong to Tailwind's cool blue-slate ramp and read off-brand when used as large filled baseline bars next to `#0B0E11` obsidian and `#F75440` orange. Until any future `styles/theme.css` update moves them to pure neutral greys, use `#0B0E11` obsidian (or `#E5E7EB` plate with `#0B0E11` label) for baseline chart bars, reserve `#334155`/`#475569` for ink, thin outlines and `semantic-modelled`, and never invent unapproved slates (`#1E293B`, `#0F172A`, `#64748B`, `#94A3B8`, `#CBD5E1`). Full details: [`STATIC_CANVAS_AND_VISUAL_WEIGHT.md`](STATIC_CANVAS_AND_VISUAL_WEIGHT.md) section 5.
 
 **Brand colour pairing (Vinayak, 26 Dec 2026):** **DO NOT put `#F75440` orange on top of `#0B0E11` black/obsidian.** Even though `#F75440` on `#0B0E11` passes WCAG at 5.80:1, it is disallowed by Stamped's brand pairing rule. Use orange on white, white on orange (buttons >= 14px weight 600, or bands >= 24px), or white on black. `design-library/kit/reference/home-limits-desktop.jpg` and `design-library/kit/reference/home-limits-phone.jpg` are legacy frames from before 26 Dec 2026 that show orange on an obsidian chapter. They are pending Vinayak's call and must NOT be copied for new work.
 
@@ -162,9 +164,9 @@ Use for reveals, wipes, and SVG stroke draws. Always honour `prefers-reduced-mot
 | Vernier datum ruler | `v2-03-vernier-datum-ruler.svg` (retired from page design, superseded) |
 | Signal-path world model | `v2-04-signal-path-world-model.svg` (retired from page design, superseded) |
 | Motion prototype | `docs/design/v2-handoff/motion-prototype.html` (superseded: Inter Tight and IBM Plex Mono, retired motifs) |
-| Machine anatomy isometrics | `Stamped-Energy/stamped-external` `design/machine-anatomy/` |
+| Machine anatomy isometrics | 18 machines in `design-library/machines/anatomy/` (including `forging-press`, `rotary-kiln`, `heat-exchanger`, `control-cabinet`); web-ready light + exploded SVGs in `public/brand/v2/machines/` |
 
-On web, bump anatomy highlight stroke from ~0.6px to ~1.4px for legibility on white.
+On web and static light grounds, bump anatomy highlight stroke from `0.6px` to `1.4px` to `2.2px` for legibility (`public/brand/v2/machines/rotary-kiln-light.svg` uses `2.2`). On `#0B0E11` obsidian, recolour the inline `#f75440` stroke in `assembled-dark.svg` to `#FFFFFF` (do not leave orange on obsidian). Cap static decks at 1 to 2 anatomy drawings per deck; never import `design-library/` into the live site bundle.
 
 ## Layout & spacing
 
