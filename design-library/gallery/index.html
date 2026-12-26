@@ -604,6 +604,38 @@
   }
   .btn:hover { border-color: var(--ink); }
   .btn.primary { background: var(--orange); border-color: var(--orange); color: #FFFFFF; }
+  /* Active system overview (26 Dec 2026) */
+  h1 { font-weight: 500; }
+  .ov-section { margin-top: 64px; }
+  .ov-section > h2 { margin-bottom: 8px; }
+  .ov-note { color: var(--ink-muted); font-size: 15px; max-width: 680px; margin: 0 0 24px; }
+  .frame-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .frame-card { margin: 0; border: 1px solid var(--hairline); border-radius: var(--radius-md); overflow: hidden; background: var(--ground); }
+  .frame-card img { display: block; width: 100%; aspect-ratio: 16/10; object-fit: cover; object-position: top; }
+  .frame-card figcaption { padding: 12px 16px; border-top: 1px solid var(--hairline); font-size: 14px; font-weight: 500; }
+  .pair-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .pair { border: 1px solid var(--hairline); border-radius: var(--radius-md); overflow: hidden; }
+  .pair-sample { height: 120px; display: flex; align-items: center; justify-content: center; gap: 12px; font-family: var(--font-display); font-weight: 500; font-size: 28px; letter-spacing: -0.02em; }
+  .pair-sample .dot { width: 28px; height: 28px; border-radius: 50%; display: inline-block; }
+  .pair-cap { padding: 12px 16px; border-top: 1px solid var(--hairline); font-size: 14px; }
+  .pair-cap strong { display: block; font-weight: 500; margin-bottom: 2px; }
+  .pair-cap span { color: var(--ink-muted); }
+  .pair.avoid .pair-cap strong { color: var(--fault); }
+  .type-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .type-card { border: 1px solid var(--hairline); border-radius: var(--radius-md); padding: 24px; }
+  .type-card .role { font-size: 13px; color: var(--ink-muted); margin-bottom: 12px; }
+  .type-card .spec { font-size: 14px; color: var(--ink-muted); margin-top: 12px; line-height: 1.5; }
+  .rules-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .index-details { margin-top: 64px; border-top: 1px solid var(--hairline); padding-top: 24px; }
+  .index-details > summary { cursor: pointer; font-family: var(--font-display); font-weight: 500; font-size: 20px; letter-spacing: -0.02em; }
+  .index-details[open] > summary { margin-bottom: 16px; }
+  .board-card.is-superseded .board-thumb { opacity: 0.55; filter: grayscale(0.6); }
+  .board-card.is-superseded .board-meta { background: var(--plate); }
+  .board-group-note { color: var(--ink-muted); font-size: 15px; max-width: 720px; margin: 0 0 20px; }
+  @media (max-width: 900px) {
+    .frame-grid, .type-grid { grid-template-columns: 1fr; }
+    .pair-grid, .rules-grid { grid-template-columns: repeat(2, 1fr); }
+  }
 </style>
 </head>
 <body>
@@ -634,39 +666,64 @@
 
   <!-- OVERVIEW -->
   <section id="panel-overview" class="panel active">
-    <h1>One self-contained library.</h1>
-    <p class="lead">Every detailed machine with its split parts, twin-kit icons, mascot states, Remotion and web motion references, Figma element boards, brand provenance, and locked tokens. Indexed in <code>design-library/index.json</code> and kept strictly outside the public website bundle.</p>
+    <h1>The active Stamped system.</h1>
+    <p class="lead">Locked Editorial v2: pure white ground, obsidian chapters, one signal orange, Hanken Grotesk, DM Sans and Azeret Mono. Start from the approved frames and the rules below. Where an older board disagrees, <a href="../../DESIGN.md">DESIGN.md</a> and <a href="../../docs/design/brand-tokens.md">brand-tokens.md</a> win.</p>
 
-    <div class="kpi-grid" id="kpiGrid"></div>
+    <h2>Approved frames</h2>
+    <p class="ov-note">Frames from the approved site, kept in <code>kit/reference/</code>. Put new work beside these before calling it finished.</p>
+    <div class="frame-grid">
+      <figure class="frame-card"><img src="../kit/reference/home-hero-desktop.jpg" alt="Hero: plant film, one headline, one action" loading="lazy" /><figcaption>Hero: plant film, one headline, one action</figcaption></figure>
+      <figure class="frame-card"><img src="../kit/reference/home-records-desktop.jpg" alt="Records: real plant documents on white" loading="lazy" /><figcaption>Records: real plant documents on white</figcaption></figure>
+      <figure class="frame-card"><img src="../kit/reference/home-world-model-desktop.jpg" alt="World model: the whole line, used sparingly" loading="lazy" /><figcaption>World model: the whole line, used sparingly</figcaption></figure>
+      <figure class="frame-card"><img src="../kit/reference/home-agent-process-desktop.jpg" alt="Agents: one idea per screen" loading="lazy" /><figcaption>Agents: one idea per screen</figcaption></figure>
+      <figure class="frame-card"><img src="../kit/reference/home-result-scrap-desktop.jpg" alt="Results: counted marks, orange for the point" loading="lazy" /><figcaption>Results: counted marks, orange for the point</figcaption></figure>
+      <figure class="frame-card"><img src="../kit/reference/home-limits-desktop.jpg" alt="Proposal: obsidian chapter, the team approves" loading="lazy" /><figcaption>Proposal: obsidian chapter, the team approves</figcaption></figure>
+    </div>
 
-    <div class="rule-list">
-      <div class="rule-card">
-        <h3>Public-site isolation</h3>
-        <p>Nothing in <code>design-library/</code> enters <code>public/</code>, <code>app/</code>, or <code>.next/</code>. Items carrying internal or client names are flagged <code>publicSafe: false</code>.</p>
-      </div>
-      <div class="rule-card">
-        <h3>Lossless machine parts</h3>
-        <p>All 18 anatomy machines are split into 156 named SVG files keeping exact <code>viewBox</code>, <code>&lt;defs&gt;</code>, and <code>&lt;g id&gt;</code> attributes. Every manifest verifies byte-exact z-order reassembly.</p>
-      </div>
-      <div class="rule-card">
-        <h3>Mascot version note</h3>
-        <p>The product UI mascot engine in <code>mascot/product-ui/lib/engine.ts</code> includes a newer <code>calm</code> reduced-motion mode not yet ported to the website copy.</p>
-      </div>
-      <div class="rule-card">
-        <h3>Hairline &amp; third-party licences</h3>
-        <p>Anatomy kit (MIT), bloub mascot base (MIT), Hairline notes (MIT). Hairline stock brand marks must never ship in Stamped work.</p>
+    <div class="ov-section">
+      <h2>Colour pairings</h2>
+      <p class="ov-note">Generally do not put orange on top of black or obsidian. White on orange is 3.33:1, so on orange bands it is only for text 24px or larger; primary buttons keep it as a brand exception.</p>
+      <div class="pair-grid">
+        <div class="pair"><div class="pair-sample" style="background:#FFFFFF;color:#F75440;"><span class="dot" style="background:#F75440;"></span>Aa</div><div class="pair-cap"><strong>Orange on white</strong><span>Preferred. Marks and large text; small orange text uses #C2361F.</span></div></div>
+        <div class="pair"><div class="pair-sample" style="background:#F75440;color:#FFFFFF;">Aa</div><div class="pair-cap"><strong>White on orange</strong><span>Buttons, or bands with text 24px or larger.</span></div></div>
+        <div class="pair"><div class="pair-sample" style="background:#0B0E11;color:#FFFFFF;">Aa</div><div class="pair-cap"><strong>White on black</strong><span>Obsidian chapters and dark bands.</span></div></div>
+        <div class="pair avoid"><div class="pair-sample" style="background:#0B0E11;color:#F75440;"><span class="dot" style="background:#F75440;"></span>Aa</div><div class="pair-cap"><strong>Avoid: orange on black</strong><span>Brand pairing rule, 26 Dec 2026.</span></div></div>
       </div>
     </div>
 
-    <h2 style="margin-top:40px;">Search the full index</h2>
-    <input class="search" id="globalSearch" type="search" placeholder="Filter 980+ entries by name, path, type, status, or client flag..." />
-    <div id="searchMeta" style="font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);margin-top:8px;"></div>
-    <table class="data" id="searchTable">
-      <thead>
-        <tr><th>Name</th><th>Type</th><th>Status</th><th>Path</th><th>Safety</th></tr>
-      </thead>
-      <tbody></tbody>
-    </table>
+    <div class="ov-section">
+      <h2>Typography</h2>
+      <div class="type-grid">
+        <div class="type-card"><div class="role">Display and headlines</div><div style="font-family:var(--font-display);font-weight:500;font-size:40px;line-height:1.06;letter-spacing:-0.03em;">Turn plant data into action.</div><div class="spec">Hanken Grotesk 500. Steps 24, 28, 32, 40, 48, 56, 64, 80px.</div></div>
+        <div class="type-card"><div class="role">Body and UI</div><div style="font-family:var(--font-sans);font-size:17px;line-height:1.6;">Stamped finds what could run better in your plant, recommends improvements and tests them before the line changes.</div><div class="spec">DM Sans 400/500. Steps 12, 14, 16, 18, 20px. Avoid near-identical fluid sizes.</div></div>
+        <div class="type-card"><div class="role">Telemetry and data</div><div style="font-family:var(--font-mono);font-size:15px;line-height:1.6;font-variant-numeric:tabular-nums;">PRESS-02&nbsp;&nbsp;1,420 kW<br />14:00 IST&nbsp;&nbsp;+4.2%</div><div class="spec">Azeret Mono. Product telemetry and data; optional on marketing pages.</div></div>
+      </div>
+    </div>
+
+    <div class="ov-section">
+      <h2>Rules to design by</h2>
+      <div class="rules-grid">
+        <div class="rule-card"><h3>Contrast on orange</h3><p>White on #F75440 is 3.33:1. Fine on primary buttons as a brand exception; on orange bands and the footer only for text 24px or larger. Small orange text on light surfaces uses #C2361F.</p></div>
+        <div class="rule-card"><h3>Spacing and proximity</h3><p>Use 4, 8, 12, 16, 24, 32, 48, 64, 96px. Keep gaps inside a group about half the gap to the next group, and section gaps larger again. Whitespace before borders.</p></div>
+        <div class="rule-card"><h3>Fixed nav mark</h3><p>A collapsed nav mark needs a solid backing and a top safe zone, or docks to a corner on phones. It must never cover headlines, charts or tables.</p></div>
+        <div class="rule-card"><h3>Hierarchy and restraint</h3><p>One focal point per screen, one orange, colour on machines for state only, at most one mascot per view, and the isometric twin only where the whole line matters.</p></div>
+        <div class="rule-card"><h3>Public-site isolation</h3><p>Nothing in <code>design-library/</code> enters <code>public/</code>, <code>app/</code>, or <code>.next/</code>. Items with internal or client names are flagged <code>publicSafe: false</code>.</p></div>
+        <div class="rule-card"><h3>Superseded boards</h3><p>Older Figma boards and the Brand Book v1.1 use retired Inter Tight and IBM Plex Mono. They are marked superseded under Boards &amp; Brand and kept only as history.</p></div>
+      </div>
+    </div>
+
+    <details class="index-details">
+      <summary>Search the full file index</summary>
+      <input class="search" id="globalSearch" type="search" placeholder="Filter entries by name, path, type, status, or client flag..." />
+      <div id="searchMeta" style="font-size:13px;color:var(--ink-muted);margin-top:8px;"></div>
+      <table class="data" id="searchTable">
+        <thead>
+          <tr><th>Name</th><th>Type</th><th>Status</th><th>Path</th><th>Safety</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div class="kpi-grid" id="kpiGrid"></div>
+    </details>
   </section>
 
   <!-- MACHINES -->
@@ -811,9 +868,17 @@
 
   <!-- BOARDS & BRAND -->
   <section id="panel-boards" class="panel">
-    <h1>Figma element boards &amp; brand</h1>
-    <p class="lead">Canonical vector boards from <code>stamped-external/design/figma-elements/</code> and <code>brand-directions-v3/</code>. Direction C is explicitly marked superseded.</p>
+    <h1>Boards &amp; brand</h1>
+    <p class="lead">The active look lives in the approved frames under <code>kit/reference/</code> and the rules in <code>DESIGN.md</code>. The boards below are kept as history.</p>
+    <h2>Active boards</h2>
+    <div class="board-grid" id="boardGridActive"></div>
+    <h2 style="margin-top:48px;">Superseded boards</h2>
+    <p class="board-group-note">Superseded 26 Dec 2026. These use retired Inter Tight or IBM Plex Mono, or banned uppercase eyebrows and numbered stamps. Do not build from them; use Hanken Grotesk, DM Sans and Azeret Mono.</p>
     <div class="board-grid" id="boardGrid"></div>
+    <table class="data" id="supersededDocsTable" style="margin-top:24px;">
+      <thead><tr><th>Superseded document</th><th>Status</th><th>Note</th></tr></thead>
+      <tbody></tbody>
+    </table>
   </section>
 
   <!-- TOKENS & RULES -->
@@ -1157,12 +1222,19 @@ if (INDEX) {
 
   // BOARDS & BRAND
   const boards = INDEX.items.filter((i) => (i.type === "component-board" || i.type === "brand") && i.format === "svg");
-  document.getElementById("boardGrid").innerHTML = boards.map((i) => `
-    <div class="board-card">
+  const card = (i) => `
+    <div class="board-card${i.status === "superseded" ? " is-superseded" : ""}">
       <div class="board-thumb${i.name.includes("on-dark") ? " dark-plate" : ""}"><img src="../${i.path.replace("design-library/", "")}" alt="${i.name}" loading="lazy" /></div>
       <div class="board-meta"><span>${i.name}</span><span class="badge ${i.status}">${i.status}</span></div>
-    </div>`).join("");
-}
+    </div>`;
+  const activeBoards = boards.filter((i) => i.status !== "superseded");
+  document.getElementById("boardGridActive").innerHTML = activeBoards.length
+    ? activeBoards.map(card).join("")
+    : `<p class="board-group-note">No active boards. Use the approved frames in <code>kit/reference/</code>.</p>`;
+  document.getElementById("boardGrid").innerHTML = boards.filter((i) => i.status === "superseded").map(card).join("");
+  const supDocs = INDEX.items.filter((i) => i.status === "superseded" && i.format !== "svg" && i.path.startsWith("design-library/") && !i.path.includes("/motion/"));
+  document.querySelector("#supersededDocsTable tbody").innerHTML = supDocs.map((i) => `
+    <tr><td><a href="../${i.path.replace("design-library/", "")}">${i.path.replace("design-library/", "")}</a></td><td><span class="badge ${i.status}">${i.status}</span></td><td>${i.notes || ""}</td></tr>`).join("");}
 
 // MASCOT LIVE ENGINE (works even without index.json)
 let calmMode = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;

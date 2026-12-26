@@ -1,3 +1,5 @@
+> **Superseded (26 Dec 2026).** This document describes the earlier Brand Book v1.1 system with Inter Tight and IBM Plex Mono. Do not build from it. The locked system is Hanken Grotesk, DM Sans and Azeret Mono: see [`DESIGN.md`](../../../DESIGN.md) and [`docs/design/brand-tokens.md`](../../../docs/design/brand-tokens.md).
+
 # Asset kit boards 08 to 11: shared brief
 
 Date: 21 Dec 2026. These boards extend the existing editorial system (Brand Book v1.1, boards 01 to 07 in this folder). They do **not** start a new direction. Vinayak judged the 21 Dec v3 directions (`../brand-directions-v3/`) weaker than the existing editorial boards, but liked the engineering-drawing assets from board B. This kit takes that drawing language into the editorial system and adds the website and component assets a full site needs.

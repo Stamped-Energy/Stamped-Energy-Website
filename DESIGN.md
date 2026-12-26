@@ -9,6 +9,7 @@ handoff: docs/design/v2-handoff/STAMPED_WEBSITE_DESIGN_SYSTEM.md
 colors:
   primary: "#F75440"
   on-primary: "#ffffff"
+  accent-text: "#C2361F"
   secondary: "#0B0E11"
   on-secondary: "#ffffff"
   surface: "#FFFFFF"
@@ -58,6 +59,15 @@ spacing:
   section-y-sm: "4rem"
   section-y-md: "5.5rem"
   section-y-lg: "7.5rem"
+  space-1: "4px"
+  space-2: "8px"
+  space-3: "12px"
+  space-4: "16px"
+  space-5: "24px"
+  space-6: "32px"
+  space-7: "48px"
+  space-8: "64px"
+  space-9: "96px"
 ---
 
 # Design System: Stamped Energy (Editorial v2)
@@ -143,6 +153,9 @@ Runtime chrome: `styles/theme.css` only. Do not introduce competing corals or se
 - **One orange rule:** Orange means action/accent; large fills are obsidian or editorial white, except short CTA bands and legacy motion scene modes (§8).
 - **White ground rule:** No warm green-grey or cream page backgrounds on new editorial pages.
 - **Contrast on orange:** White text/graphics only on `#F75440`.
+- **Orange contrast ratio (26 Dec 2026):** White on `#F75440` is **3.33:1**. It is allowed on primary buttons as a brand exception (keep labels 14px weight 600 or larger). On full orange bands and the orange footer it is allowed **only when the text is 24px or larger** (WCAG AA large text, 3:1). Never put small white text (under 24px) on `#F75440`; use a larger size, or move that text onto white or obsidian.
+- **Small orange text:** Use `--accent-text` `#C2361F` for orange text under 24px on light surfaces. It is 5.47:1 on `#FFFFFF` and 5.06:1 on `#F6F6F7`, so it passes WCAG AA. Keep `#F75440` for fills, marks, and large text (24px or larger).
+- **Brand colour pairing (Vinayak, 26 Dec 2026):** Generally do **not** put orange on top of black or obsidian. Use orange on white, white on orange (buttons, or bands with 24px+ text), or white on black/obsidian. Orange marks, icons, or text sitting on an obsidian chapter should be recoloured white, or the chapter kept for white-on-black only.
 
 ## 3. Typography
 
@@ -166,6 +179,12 @@ Loaded in `app/layout.tsx`; wired in `app/globals.css`.
 - **Section display:** Hanken 400–500, tracking ~-0.03em, leading ~1.06.
 - **Body:** DM Sans 400, 1rem, max ~65–75ch.
 - **Labels on drawings:** Hanken 500 in sentence case, 14 to 15px on desktop and 11px or more on phones. Uppercase mono labels are retired.
+
+### Type steps and data type (26 Dec 2026)
+
+- **Discrete steps:** Pick sizes from a fixed set instead of near-identical fluid values. Body and UI steps: 12, 14, 16, 18, 20px. Display steps: 24, 28, 32, 40, 48, 56, 64, 80px, plus larger monumental sizes chosen per page. Do not let neighbouring roles land on values such as 14.08, 15.2, 16.32 and 17.92px. When a size is fluid, clamp it between two steps of this set and keep at least one clear step between hierarchy levels.
+- **Leading:** Display 1.05 to 1.25 for multi-line headlines (monumental single lines may sit near 1.0). Body 1.45 to 1.65.
+- **Azeret Mono role:** Azeret Mono is for product telemetry and data: readings, timestamps, units, ids and tabular figures, with `tabular-nums`. On marketing pages it is optional; chart labels, times and captions may use Hanken Grotesk or DM Sans in sentence case. Never use it for uppercase eyebrows above headings.
 
 **Legacy note:** Shipped v1 MotionSlot SVGs may still embed older family names in `fontFamily` attributes until those compositions are rebuilt; new work must use the stack above.
 
@@ -197,6 +216,27 @@ Flat / tonal. Depth from white vs `#F6F6F7` plates and 1px `#E5E7EB` borders —
 - **Rhythm:** `.section-y` and `.container-page` in `globals.css`.
 
 
+## 5a. Spacing, proximity and fixed chrome
+
+### Spacing scale
+
+Use the 4/8px scale shared with the product repo (`stamped/docs/product-shape/DESIGN.md`): 4, 8, 12, 16, 24, 32, 48, 64, 96px. Avoid one-off nudges between these steps.
+
+### Proximity
+
+- Keep space inside a group tighter than space between groups. The gap from a heading to its own paragraph, or a label to its value, should be clearly smaller than the gap to the next group, about half or less (for example 8 to 16px inside a group, 32 to 48px between groups).
+- Section gaps are larger again, about twice the gap between groups inside a section, using the `.section-y` rhythm.
+- Separate groups with whitespace before adding borders. Keep hairlines for rows and cards; reserve strong breaks for true section changes.
+
+### Fixed nav mark
+
+The navigation bar retracts to a centred mark on scroll (`EditorialNavbar.tsx`). A collapsed or fixed nav mark must never overlap headlines, body text, charts, tables or drawings.
+
+- Give the mark a solid backing, not a transparent or see-through capsule: opaque white with the orange mark on light sections, and opaque obsidian with a white mark on dark sections (no orange on black).
+- Keep a top safe zone at least as tall as the mark plus 16px, and lay out sticky scenes so their content starts below it.
+- On phones, if content runs edge to edge under the centre, dock the collapsed mark to a top corner instead.
+- Check this while scrolling, not only on settled frames: capture the page mid-scroll at 1440px and 390px.
+
 ## 6. Do's and don'ts
 
 ### Do
@@ -210,6 +250,8 @@ Flat / tonal. Depth from white vs `#F6F6F7` plates and 1px `#E5E7EB` borders —
 
 - Don't use beige/cream grounds (`#f7faf5`, `#FAFAF9`, `#F3F2EE`, …).
 - Don't put dark text on orange fills.
+- Don't put small white text (under 24px) on orange bands or the orange footer.
+- Don't put orange on top of black or obsidian; use white there.
 - Don't use the isometric machines as wallpaper, or the same picture on two pages.
 - Don't add amber/yellow semantic colours.
 - Don't change `lib/content/` public copy in design-system-only PRs.

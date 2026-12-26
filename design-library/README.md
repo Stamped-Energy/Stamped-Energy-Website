@@ -57,3 +57,17 @@ One self-contained library for agents and designers working on `Stamped-Energy/S
 - **Duplicate folders:** `/workspace/design/stamped/twin-kit` (stale copy of `stamped/ui/twin-prototype/kit`, missing `coverage/`), `/workspace/design/stamped/figma-elements` (stale copy missing `render-win.mjs`), `stamped-external/design/living-digital-twin/components/svg` (byte-identical to `twin-kit/prototype-kit/parts/machines/`).
 - **Credentials & unrelated backend code:** excluded.
 - **Website-native files:** `components/v2/**`, `components/motion-slots/**`, `lib/mascot/**`, `lib/content/exploded-machines.ts`, `styles/theme.css`, `styles/v2-editorial.css`, `docs/design/**`, and `public/brand/v2/**` are indexed **in place** in `index.json` rather than duplicated.
+
+## Active system and superseded boards (26 Dec 2026)
+
+The locked system is Hanken Grotesk, DM Sans and Azeret Mono, set out in [`../DESIGN.md`](../DESIGN.md) and [`../docs/design/brand-tokens.md`](../docs/design/brand-tokens.md). The gallery overview shows the approved frames and the current rules.
+
+These older boards and documents are marked `superseded` in `index.json` and shown greyed with a superseded badge in the gallery. They still use retired Inter Tight or IBM Plex Mono, or banned uppercase eyebrows and numbered stamps. Keep them as history only and do not build from them:
+
+- `components/figma-elements/01` to `11` and `ui-01` to `ui-04` SVG boards, plus `ASSET-KIT-BRIEF.md`
+- `brand/brand-book/` cover `index.html`, volumes 01 to 05, `README.md`, `DESIGN.md`, `editorial-core-design-note.md`
+- `brand/brand-directions-v3/board-a-the-stamp.svg` and `board-b-engineering-record.svg` (board C was already superseded)
+
+`scripts/build-index.mjs` keeps these statuses when the index is rebuilt.
+
+Rules added on 26 Dec 2026: white on `#F75440` is 3.33:1 (buttons as a brand exception, orange bands only for text 24px or larger); `#C2361F` for small orange text on light surfaces; generally no orange on top of black or obsidian; 4/8px spacing scale; discrete type steps; Azeret Mono for product telemetry and data; solid backing and top safe zone for the collapsed nav mark.

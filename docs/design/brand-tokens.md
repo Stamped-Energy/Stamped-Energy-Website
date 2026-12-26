@@ -9,6 +9,7 @@ colors:
   obsidian: '#0b0e11'
   primary: '#f75440'
   on-primary: '#ffffff'
+  accent-text: '#C2361F'
   steel: '#334155'
   steel-muted: '#475569'
   on-surface: '#0b0e11'
@@ -60,6 +61,15 @@ spacing:
   section-y-sm: 4rem
   section-y-md: 5.5rem
   section-y-lg: 7.5rem
+  space-1: 4px
+  space-2: 8px
+  space-3: 12px
+  space-4: 16px
+  space-5: 24px
+  space-6: 32px
+  space-7: 48px
+  space-8: 64px
+  space-9: 96px
   container-inline-sm: 1.25rem
   container-inline-lg: 2.5rem
 ---
@@ -87,11 +97,16 @@ Swiss editorial industrial: pure white editorial chapters, obsidian dark bands, 
 | Obsidian | `#0B0E11` | Dark chapters, footer, hero scrim ground |
 | Signal orange | `#F75440` | CTAs, accent, primary brand |
 | On orange | `#FFFFFF` only | **Never** black/dark text on orange fills |
+| Accent text | `#C2361F` | Small orange text (under 24px) on white or `#F6F6F7`. 5.47:1 on white, 5.06:1 on the plate |
 | Brushed steel | `#334155` / `#475569` | Secondary ink, modelled state |
 | Constraint | `#1D4ED8` | Product UI semantic |
 | Verified improved | `#25774F` | Product UI semantic |
 | Fault / stop | `#D0312D` | Product UI semantic |
 | Modelled | `#334155` | Product UI semantic |
+
+**Contrast on orange (26 Dec 2026):** white on `#F75440` is 3.33:1. Allowed on primary buttons as a brand exception (labels 14px weight 600 or larger), and on full orange bands or the orange footer only when the text is 24px or larger (WCAG AA large text, 3:1). Never put small white text on `#F75440`. Small orange text on light surfaces uses `#C2361F`.
+
+**Brand colour pairing (Vinayak, 26 Dec 2026):** generally do not put orange on top of black or obsidian. Use orange on white, white on orange (buttons, or bands with 24px+ text), or white on black/obsidian.
 
 No amber/yellow UI accents. Do not print literal hex codes in public-facing copy.
 
@@ -104,6 +119,10 @@ CSS variables: `--brand-*` in `theme.css`; semantic extras `--brand-semantic-*`;
 | Display | **Hanken Grotesk** | 300, 400, 500 | Headlines and display **≥ 28px**; Light 300 at hero/monumental scale |
 | Body & UI | **DM Sans** | 400, 500 | Body and product UI **≤ 20px** (continuity with 7 Dec workbench) |
 | Instrument / plate | **Azeret Mono** | 400, 500, 600 | Telemetry, plate metadata; `tabular-nums` |
+
+**Azeret Mono role:** product telemetry and data (readings, timestamps, units, ids, tabular figures). Optional on marketing pages, where chart labels, times and captions may use Hanken Grotesk or DM Sans in sentence case. Never for uppercase eyebrows.
+
+**Discrete type steps:** body and UI 12, 14, 16, 18, 20px; display 24, 28, 32, 40, 48, 56, 64, 80px and larger monumental sizes chosen per page. Avoid near-identical fluid sizes such as 14.08, 15.2, 16.32 and 17.92px; keep a clear step between hierarchy levels.
 
 **Banned on site chrome:** Spline Sans Mono, IBM Plex Mono, Instrument Serif, Space Grotesk, Geist.
 
@@ -133,6 +152,10 @@ On web, bump anatomy highlight stroke from ~0.6px to ~1.4px for legibility on wh
 ## Layout & spacing
 
 Fixed-fluid hybrid grid: max-width 1440px, `.container-page` and `.section-y` rhythm in `app/globals.css` (4rem / 5.5rem / 7.5rem vertical padding).
+
+**Spacing scale:** 4, 8, 12, 16, 24, 32, 48, 64, 96px, shared with the product repo. Keep gaps inside a group (heading to its paragraph, label to its value) about half the gap to the next group or less, and section gaps about twice the gap between groups. Use whitespace before borders.
+
+**Fixed nav mark:** a collapsed or fixed nav mark needs a solid backing and a top safe zone (mark height plus 16px), or docks to a top corner on phones, so it never overlaps headlines, charts or tables. Backing is white with the orange mark on light sections, obsidian with a white mark on dark sections.
 
 ## Elevation
 

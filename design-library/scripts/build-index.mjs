@@ -432,11 +432,30 @@ for (const entry of IN_PLACE_FILES) {
   });
 }
 
+// Superseded boards and brand book files (26 Dec 2026).
+// These still use retired Inter Tight / IBM Plex Mono, or banned uppercase eyebrows and numbered stamps.
+const SUPERSEDED_NOTE =
+  "Superseded 26 Dec 2026: uses retired Inter Tight / IBM Plex Mono or banned uppercase eyebrows and numbered stamps. Use the locked system instead: Hanken Grotesk, DM Sans, Azeret Mono (DESIGN.md, docs/design/brand-tokens.md).";
+const SUPERSEDED_BOARDS = new Set([
+  ...["01-brand-cover-and-pov", "02-colour-system-swatches", "03-typography-and-mono-system", "04-agency-visual-devices", "05-visual-restraint-and-twin-rules", "06-minimal-hero-and-motion", "07-applications-kit", "08-technical-drawing-library", "09-diagrams-and-line-walkthrough", "10-homepage-section-system", "11-editorial-web-components", "ui-01-primitives-and-states", "ui-02-telemetry-and-kpi-cards", "ui-03-ai-proposal-approval-card", "ui-04-workbench-screen-frame"].map((n) => "components/figma-elements/" + n + ".svg"),
+  "components/figma-elements/ASSET-KIT-BRIEF.md",
+  ...["index", "volume-01-foundation-colour-type", "volume-02-photography-motifs-restraint", "volume-03-web-hero-and-product-bridge", "volume-04-video-print-decks-social", "volume-05-visual-devices-and-ui-components"].map((n) => "brand/brand-book/" + n + ".html"),
+  "brand/brand-book/README.md",
+  "brand/brand-book/DESIGN.md",
+  "brand/brand-book/editorial-core-design-note.md",
+  "brand/brand-directions-v3/board-a-the-stamp.svg",
+  "brand/brand-directions-v3/board-b-engineering-record.svg",
+]);
+
 // Compute summary counts
 const byType = {};
 const byStatus = {};
 let unsafeCount = 0;
 for (const it of items) {
+  if (SUPERSEDED_BOARDS.has(it.path.replace(/^design-library\//, ""))) {
+    it.status = "superseded";
+    it.notes = SUPERSEDED_NOTE;
+  }
   byType[it.type] = (byType[it.type] || 0) + 1;
   byStatus[it.status] = (byStatus[it.status] || 0) + 1;
   if (!it.publicSafe) unsafeCount++;
