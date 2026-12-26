@@ -3,9 +3,11 @@ name: "Stamped Industrial Workbench"
 description: "Calm, dense, precise industrial workbench design system for Stamped, built on warm stone and gunmetal-slate neutrals with three active hues: Orange (#F75440), Cobalt Blue (#1D4ED8), and Green (#25774F)."
 ---
 
+> **Superseded 26 Dec 2026.** This 7 Dec 2026 workbench document is history only. It names Spline Sans Mono, warm-stone neutrals and uppercase labels, which are retired for website work. Do not build from it. Use [`../../DESIGN.md`](../../DESIGN.md) and [`../../docs/design/brand-tokens.md`](../../docs/design/brand-tokens.md): Hanken Grotesk, DM Sans, Azeret Mono, white ground.
+
 # Stamped Visual Design System
 
-**Canonical as of 7 Dec 2026.** This file is the design system for new work in this repo. `operational-ui-design.md` and `stamped-design-system.md` stay so older references still resolve. Machine-readable tokens: [`stamped-tokens.yaml`](stamped-tokens.yaml). The architecture site implements the colours and fonts in `site/src/styles/tokens.css`.
+**Historical text, superseded 26 Dec 2026 (it said: Canonical as of 7 Dec 2026).** This file was the design system for new work in this repo at that date. `operational-ui-design.md` and `stamped-design-system.md` stay so older references still resolve. Machine-readable tokens: [`stamped-tokens.yaml`](stamped-tokens.yaml). The architecture site implements the colours and fonts in `site/src/styles/tokens.css`.
 
 **Scope:** Stamped product UI and marketing pages on `stamped.work`  
 **Personality:** Calm, dense, engineering-grade industrial workbench. Normal operation is neutral ink and grey; colour is reserved strictly for model output, proposed actions, constraints, proved outcomes, and hard stops.

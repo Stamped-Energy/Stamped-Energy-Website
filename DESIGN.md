@@ -2,14 +2,14 @@
 name: Stamped Editorial v2
 description: Swiss editorial industrial marketing — verified with evidence.
 locked: 2026-12-22
-updated: 2026-12-24
+updated: 2026-12-26
 quality-bar: docs/design/QUALITY_BAR.md
 scene-guide: docs/design/SCENE_GUIDE.md
 handoff: docs/design/v2-handoff/STAMPED_WEBSITE_DESIGN_SYSTEM.md
 colors:
   primary: "#F75440"
   on-primary: "#ffffff"
-  accent-text: "#C2361F"
+  accent-text: "#C2361F"  # Pending runtime wire-up in styles/theme.css.
   secondary: "#0B0E11"
   on-secondary: "#ffffff"
   surface: "#FFFFFF"
@@ -35,8 +35,8 @@ typography:
     fontWeight: 500
     letterSpacing: "-0.03em"
     lineHeight: 1.06
-    weightsLoaded: "300 400 500 600"
-    minSizePx: 28
+    weightsLoaded: "400 500 600"
+    minSizePx: 24
   body:
     fontFamily: "DM Sans, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1rem"
@@ -46,15 +46,20 @@ typography:
     maxSizePx: 20
   label:
     fontFamily: "Azeret Mono, ui-monospace, monospace"
-    fontSize: "0.68rem"
+    fontSize: "0.75rem"
     fontWeight: 500
-    letterSpacing: "0.12em"
+    letterSpacing: "0"
+    textTransform: "none"
+    use: "telemetry and data only"
     fontVariantNumeric: tabular-nums
     weightsLoaded: "400 500 600"
 rounded:
-  sm: "2px"
-  md: "6px"
-  lg: "8px"
+  sm: "4px"
+  md: "8px"
+  lg: "12px"
+  pill: "9999px"
+  media-frame: "28px"
+  media-frame-lg: "36px"
 spacing:
   section-y-sm: "4rem"
   section-y-md: "5.5rem"
@@ -115,7 +120,7 @@ Vernier rulers, the Beethoven motif and signal-path routing from the first hando
 
 - Pure `#FFFFFF` light canvas; obsidian `#0B0E11` for deliberate dark bands
 - Hanken Grotesk 500 for headlines, short labels and names; DM Sans for reading text
-- Signal orange `#F75440` with **white-only** on-orange text
+- Signal orange `#F75440` with **white text only** on orange fills (see the orange rule in section 2)
 - Hairline `#E5E7EB` borders; brushed steel ink `#334155` / `#475569`
 - Forgis easing: `--ease-expo-out`, `--ease-quart-inout`; respect reduced motion
 
@@ -152,10 +157,10 @@ Runtime chrome: `styles/theme.css` only. Do not introduce competing corals or se
 
 - **One orange rule:** Orange means action/accent; large fills are obsidian or editorial white, except short CTA bands and legacy motion scene modes (§8).
 - **White ground rule:** No warm green-grey or cream page backgrounds on new editorial pages.
-- **Contrast on orange:** White text/graphics only on `#F75440`.
+- **Contrast on orange:** On `#F75440` orange fills, white text only: primary buttons >= 14px weight 600 (brand exception), full orange bands/footer >= 24px (3.33:1 WCAG large text). No small white text on orange, and no dark/obsidian text or buttons on orange.
 - **Orange contrast ratio (26 Dec 2026):** White on `#F75440` is **3.33:1**. It is allowed on primary buttons as a brand exception (keep labels 14px weight 600 or larger). On full orange bands and the orange footer it is allowed **only when the text is 24px or larger** (WCAG AA large text, 3:1). Never put small white text (under 24px) on `#F75440`; use a larger size, or move that text onto white or obsidian.
-- **Small orange text:** Use `--accent-text` `#C2361F` for orange text under 24px on light surfaces. It is 5.47:1 on `#FFFFFF` and 5.06:1 on `#F6F6F7`, so it passes WCAG AA. Keep `#F75440` for fills, marks, and large text (24px or larger).
-- **Brand colour pairing (Vinayak, 26 Dec 2026):** Generally do **not** put orange on top of black or obsidian. Use orange on white, white on orange (buttons, or bands with 24px+ text), or white on black/obsidian. Orange marks, icons, or text sitting on an obsidian chapter should be recoloured white, or the chapter kept for white-on-black only.
+- **Small orange text:** Use `--accent-text` `#C2361F` (Pending runtime wire-up in `styles/theme.css`.) for orange text under 24px on light surfaces. It is 5.47:1 on `#FFFFFF` and 5.06:1 on `#F6F6F7`, so it passes WCAG AA. Keep `#F75440` for fills, marks, and large text (24px or larger).
+- **Brand colour pairing (Vinayak, 26 Dec 2026):** **DO NOT put `#F75440` orange on top of `#0B0E11` black/obsidian.** Even though `#F75440` on `#0B0E11` passes WCAG at 5.80:1, it is disallowed by Stamped's brand pairing rule. Use orange on white, white on orange (buttons >= 14px weight 600, or bands >= 24px), or white on black. Orange marks, icons, curves or text on an obsidian chapter are recoloured white. `design-library/kit/reference/home-limits-desktop.jpg` is a legacy frame from before 26 Dec 2026 that shows orange on an obsidian chapter. It is pending Vinayak's call and must NOT be copied for new work.
 
 ## 3. Typography
 
@@ -163,11 +168,11 @@ Loaded in `app/layout.tsx`; wired in `app/globals.css`.
 
 | Role | Family | CSS | Weights | Use |
 |------|--------|-----|---------|-----|
-| Display | **Hanken Grotesk** | `--font-hanken-grotesk` → `--font-display` | 300, 400, 500, 600 | H1–H4, wordmark (`600`), display ≥28px |
+| Display | **Hanken Grotesk** | `--font-hanken-grotesk` → `--font-display` | 400, 500, 600 | H1 to H4, wordmark (`600`), display >= 24px |
 | Body / UI | **DM Sans** | `--font-dm-sans` → `--font-sans` | 400, 500 | Body, buttons, forms, UI ≤20px |
 | Plate / telemetry | **Azeret Mono** | `--font-azeret-mono` → `--font-mono` | 400, 500, 600 | Badges, LIVE chips, instrument data; `tabular-nums` |
 
-**Scale:** Hanken Grotesk for headlines and for short names and labels at any size; DM Sans for sentences.
+**Scale:** Hanken Grotesk for headlines and display at 24px and larger; DM Sans for sentences, body and UI at 20px and under.
 
 **Banned:** Space Grotesk, Inter, IBM Plex Mono, Spline Sans Mono, Instrument Serif, Geist, Plus Jakarta Sans on marketing chrome.
 
@@ -175,15 +180,15 @@ Loaded in `app/layout.tsx`; wired in `app/globals.css`.
 
 ### Hierarchy (new editorial pages)
 
-- **Monumental display:** Hanken 500 (Light 300 retired per Brand Book v1.1), 40–80px responsive hero scale, tracking ~-0.038em, leading ~1.01.
+- **Monumental display:** Hanken 500 (Light 300 retired per Brand Book v1.1), 40 to 80px responsive hero scale, tracking ~-0.038em, leading 1.05 to 1.15.
 - **Section display:** Hanken 400–500, tracking ~-0.03em, leading ~1.06.
-- **Body:** DM Sans 400, 1rem, max ~65–75ch.
-- **Labels on drawings:** Hanken 500 in sentence case, 14 to 15px on desktop and 11px or more on phones. Uppercase mono labels are retired.
+- **Body:** DM Sans 400, 1rem, 45 to 75ch on desktop and 30 to 50ch on phones.
+- **Labels on drawings:** Hanken 500 in sentence case, 14px on desktop and 12px on phones. Uppercase mono labels are retired.
 
 ### Type steps and data type (26 Dec 2026)
 
 - **Discrete steps:** Pick sizes from a fixed set instead of near-identical fluid values. Body and UI steps: 12, 14, 16, 18, 20px. Display steps: 24, 28, 32, 40, 48, 56, 64, 80px, plus larger monumental sizes chosen per page. Do not let neighbouring roles land on values such as 14.08, 15.2, 16.32 and 17.92px. When a size is fluid, clamp it between two steps of this set and keep at least one clear step between hierarchy levels.
-- **Leading:** Display 1.05 to 1.25 for multi-line headlines (monumental single lines may sit near 1.0). Body 1.45 to 1.65.
+- **Leading:** Display 1.05 to 1.15 for multi-line headlines. Body 1.45 to 1.6.
 - **Azeret Mono role:** Azeret Mono is for product telemetry and data: readings, timestamps, units, ids and tabular figures, with `tabular-nums`. On marketing pages it is optional; chart labels, times and captions may use Hanken Grotesk or DM Sans in sentence case. Never use it for uppercase eyebrows above headings.
 
 **Legacy note:** Shipped v1 MotionSlot SVGs may still embed older family names in `fontFamily` attributes until those compositions are rebuilt; new work must use the stack above.
@@ -234,8 +239,99 @@ The navigation bar retracts to a centred mark on scroll (`EditorialNavbar.tsx`).
 
 - Give the mark a solid backing, not a transparent or see-through capsule: opaque white with the orange mark on light sections, and opaque obsidian with a white mark on dark sections (no orange on black).
 - Keep a top safe zone at least as tall as the mark plus 16px, and lay out sticky scenes so their content starts below it.
-- On phones, if content runs edge to edge under the centre, dock the collapsed mark to a top corner instead.
-- Check this while scrolling, not only on settled frames: capture the page mid-scroll at 1440px and 390px.
+- On phones, if content runs edge to edge under the centre, dock the collapsed mark to a top corner with a 16px inset from the top and side edges.
+- Keep the collapsed mark's tap target at least 48x48px.
+- Check this while scrolling, not only on settled frames: capture 0, 25, 50, 75 and 100% of scroll progress at 1440px and 390px.
+
+## 5b. Core Fundamentals (Enforceable Rules)
+
+These rules apply to every new Stamped screen, page, board, deck and graphic. They are written as DO / DO NOT so an agent can check them without judgement calls. Where an older document, board or frame disagrees, this section wins. A short version is in [`docs/design/brand-tokens.md`](docs/design/brand-tokens.md).
+
+### 1. Visual hierarchy
+
+- DO give each screen or section exactly **1 primary focal point**. Decide what the reader sees first, second and third before placing anything.
+- DO build **3 to 4 distinct levels** (primary, secondary, supporting, meta) using size **plus** weight **plus** value or colour contrast. DO NOT separate levels by size alone.
+- DO pass the **25% squint test**: zoom the render to 25% or blur it. The main subject, the primary heading and the section boundaries must still read at once.
+- DO NOT place two competing primary CTAs in one viewport. One filled primary action; any second action is a text link or an outline button.
+
+### 2. Gestalt proximity and spacing
+
+- DO use only the 4/8px scale: **4, 8, 12, 16, 24, 32, 48, 64, 96px**. DO NOT use in-between values such as 6, 10, 14, 18, 20 or 28px for gaps, padding or margins.
+- DO keep inner gaps at most **0.5x** the gap between groups: inner gap **<= 16px**, gap between groups **>= 32px**, gap between sections **>= 64px**.
+- DO use whitespace before borders. Separate groups with distance first; add a hairline or container only where proximity alone fails.
+- DO reserve heavy dividers strictly for major section breaks. DO NOT repeat a strong divider on every row inside a section.
+- DO NOT refill freed whitespace. When copy or clutter is cut, bank the recovered space into margins and section gaps; do not scale the remaining type up to fill it.
+
+### 3. Grid and optical alignment
+
+- DO anchor layouts to one consistent column grid and consistent outer margins.
+- DO share horizontal baselines across sibling columns and across footer columns.
+- DO prefer optical alignment over mathematical alignment for curves, circles, icons and hanging punctuation, so edges and centres look aligned.
+- DO left-align prose. DO NOT justify body copy.
+- DO cap centred text at 2 to 3 short display lines.
+- DO keep matching frame margins and footer clearances across pages and screens.
+
+### 4. Typography
+
+- DO keep body measure at **45 to 75ch** on desktop and **30 to 50ch** on phones.
+- DO set display leading to **1.05 to 1.15** and body leading to **1.45 to 1.6**.
+- DO use a scale ratio of **1.2 to 1.25** for UI and **1.25 to 1.333 or more** for editorial and marketing.
+- DO pick sizes from the discrete steps: body and UI 12, 14, 16, 18, 20px; display 24, 28, 32, 40, 48, 56, 64, 80px. DO NOT put sibling roles within **2px** of each other.
+- Hanken Grotesk is the display face at **24px and larger**. DM Sans is body and UI at 20px and under. Weight 300 is retired; use 400, 500 or 600.
+- DO use `tabular-nums` on chart figures, times and tables when Azeret Mono is omitted on marketing charts.
+- DO NOT clip silently. Never truncate or hide dynamic copy, math or narrow-viewport labels with `overflow: hidden` or a fixed height. Let text wrap, or give an explicit scroll cue.
+
+### 5. WCAG 2.2 AA contrast and figure-ground
+
+- DO keep normal text at **>= 4.5:1**.
+- DO keep large text (**>= 24px** regular, or **>= 18.66px** bold) at **>= 3:1**.
+- DO keep non-text UI components, icons, meaningful borders and focus rings at **>= 3:1**. The `#F75440` focus ring is 3.33:1 and passes 3:1. The `#E5E7EB` hairline is 1.24:1 and is decorative only; it must never be the only cue for a control boundary or state.
+- DO protect figure-ground separation over busy or bright photography or video: use a scrim, an opaque plate, or a cased stroke so text and marks never wash out.
+- On `#F75440` orange fills, white text only: primary buttons **>= 14px weight 600** (brand exception), full orange bands and the footer **>= 24px** (3.33:1, WCAG large text). No small white text on orange, and no dark or obsidian text or buttons on orange.
+- Small orange text under 24px on light surfaces uses `#C2361F` (5.47:1 on white).
+
+| Foreground | Background | Ratio | Use |
+|---|---|---|---|
+| `#0B0E11` | `#FFFFFF` | 19.35:1 | Body and headings |
+| `#475569` | `#FFFFFF` | 7.58:1 (7.02:1 on `#F6F6F7`) | Secondary text |
+| `#334155` | `#FFFFFF` | 10.35:1 | Steel text |
+| `#1D4ED8` | `#FFFFFF` | 6.70:1 | Constraint state |
+| `#25774F` | `#FFFFFF` | 5.48:1 | Verified state |
+| `#D0312D` | `#FFFFFF` | 5.05:1 (4.62:1 on `#FEF2F2`) | Fault state |
+| `#C2361F` | `#FFFFFF` | 5.47:1 (5.06:1 on `#F6F6F7`) | Small orange text on light surfaces |
+| `#F75440` | `#FFFFFF` | 3.33:1 | Large text, marks, button labels only as above |
+| `#F75440` | `#0B0E11` | 5.80:1 | Passes WCAG, **disallowed by the brand pairing rule** |
+| `#E5E7EB` | `#FFFFFF` | 1.24:1 | Decorative hairline only |
+
+### 6. Brand colour pairing (hard rule)
+
+- **DO NOT put `#F75440` orange on top of `#0B0E11` black or obsidian.** This covers orange text, marks, icons, curves, chart lines and buttons on an obsidian ground.
+- Even though `#F75440` on `#0B0E11` passes WCAG at **5.80:1**, it is disallowed by Stamped's brand pairing rule. Passing contrast is not a reason to use it.
+- DO use orange on white, white on orange (buttons >= 14px weight 600, or bands >= 24px), or white on black.
+- `design-library/kit/reference/home-limits-desktop.jpg` is a legacy frame from before 26 Dec 2026 that shows orange on an obsidian chapter. It is pending Vinayak's call and **must NOT be copied** for new work.
+
+### 7. Fixed nav mark
+
+- A collapsed or fixed nav mark must never overlap headlines, body text, charts, tables or drawings.
+- DO give it an opaque backing: white with the orange mark on light sections, obsidian with a white mark on dark sections.
+- DO keep a top safe zone at least as tall as the mark plus 16px.
+- On phones, dock the collapsed mark to a top corner with a **16px** inset from the top and side edges when content runs under the centre.
+- DO keep the collapsed mark's tap target at least **48x48px**.
+- DO check at **0, 25, 50, 75 and 100%** of scroll progress, at **1440px** and at **390px** wide.
+
+## 5c. Pre-Ship Verification Checklist
+
+Run every item before calling design work done. Record any failure and fix it before handoff.
+
+1. **Squint test:** at 25% zoom, one focal point per screen or section, 3 to 4 clear levels, and no two competing primary CTAs in one viewport.
+2. **Contrast ratios:** normal text >= 4.5:1, large text and UI marks or focus rings >= 3:1, no small white text on orange, small orange text on light surfaces in `#C2361F`.
+3. **No orange on black:** no `#F75440` text, mark, icon, curve or line on `#0B0E11`, even though that pair is 5.80:1.
+4. **Line measure:** body copy 45 to 75ch on desktop and 30 to 50ch on phones.
+5. **Spacing ratio:** inner gaps <= 0.5x the gap between groups (inner <= 16px, groups >= 32px, sections >= 64px), all values on the 4/8px scale, whitespace before borders.
+6. **Discrete type steps:** every size is on the step list, and no sibling roles are within 2px of each other.
+7. **Nav mark overlap:** capture 0, 25, 50, 75 and 100% scroll at 1440px and 390px; the collapsed mark never covers content, keeps its 48x48px tap target and its 16px phone corner inset.
+8. **Orphans, gutters and clipping:** no orphan words in headings, even column gutters, shared baselines, and no text or labels clipped by `overflow: hidden`.
+9. **Font loading:** Hanken Grotesk, DM Sans and Azeret Mono actually load (check computed `font-family`), with no fallback or retired face rendering.
 
 ## 6. Do's and don'ts
 
@@ -251,7 +347,7 @@ The navigation bar retracts to a centred mark on scroll (`EditorialNavbar.tsx`).
 - Don't use beige/cream grounds (`#f7faf5`, `#FAFAF9`, `#F3F2EE`, …).
 - Don't put dark text on orange fills.
 - Don't put small white text (under 24px) on orange bands or the orange footer.
-- Don't put orange on top of black or obsidian; use white there.
+- Don't put `#F75440` orange on top of `#0B0E11` black or obsidian; use white there. Passing 5.80:1 contrast does not allow it.
 - Don't use the isometric machines as wallpaper, or the same picture on two pages.
 - Don't add amber/yellow semantic colours.
 - Don't change `lib/content/` public copy in design-system-only PRs.

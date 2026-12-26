@@ -36,11 +36,11 @@ One self-contained library for agents and designers working on `Stamped-Energy/S
 1. **Colour tokens (locked 22 Dec 2026):**
    - Ground: `#FFFFFF` (no beige `#FAFAF9` / `#F3F2EE`)
    - Ink / secondary: `#0B0E11`
-   - Primary accent: `#F75440` with **white text only**
+   - Primary accent: `#F75440`. On `#F75440` orange fills, white text only: primary buttons >= 14px weight 600 (brand exception), full orange bands/footer >= 24px (3.33:1 WCAG large text). No small white text on orange, and no dark/obsidian text or buttons on orange.
    - Surface plate: `#F6F6F7`, hairline: `#E5E7EB`, muted ink: `#475569` / `#334155`
    - Semantics (state only): constraint `#1D4ED8`, verified `#25774F`, fault `#D0312D`, modelled `#334155`
 2. **Typography (locked 22 Dec 2026):**
-   - Display: `Hanken Grotesk` (300/400/500, >= 28px)
+   - Display: `Hanken Grotesk` (400/500, >= 24px; weight 300 is retired)
    - Body / UI: `DM Sans` (400/500, <= 20px)
    - Data / mono: `Azeret Mono` (400/500/600). `Spline Sans Mono` and `IBM Plex Mono` are dropped for new website work.
 3. **Colour on machines shows state only.** Anatomy figures stay ink and clay grey with a single `#F75440` coral accent on the sensor or component the twin reads. Twin archetype SVGs use colour strictly for state (`normal`, `constraint`, `bottleneck`, `selected`, `dimmed`).
@@ -66,8 +66,11 @@ These older boards and documents are marked `superseded` in `index.json` and sho
 
 - `components/figma-elements/01` to `11` and `ui-01` to `ui-04` SVG boards, plus `ASSET-KIT-BRIEF.md`
 - `brand/brand-book/` cover `index.html`, volumes 01 to 05, `README.md`, `DESIGN.md`, `editorial-core-design-note.md`
-- `brand/brand-directions-v3/board-a-the-stamp.svg` and `board-b-engineering-record.svg` (board C was already superseded)
+- `brand/brand-directions-v3/board-a-the-stamp.svg` and `board-b-engineering-record.svg` (board C was already superseded), plus `brand/brand-directions-v3/BRIEF.md`
+- `tokens/design-system.md` (7 Dec workbench doc: Spline Sans Mono, warm-stone neutrals)
+- `docs/design/how-it-works-page.md` (retired first-version page)
+- `docs/design/v2-handoff/svg/v2-03-vernier-datum-ruler.svg`, `docs/design/v2-handoff/svg/v2-04-signal-path-world-model.svg` and `docs/design/v2-handoff/motion-prototype.html` (retired motifs; Inter Tight and IBM Plex Mono)
 
 `scripts/build-index.mjs` keeps these statuses when the index is rebuilt.
 
-Rules added on 26 Dec 2026: white on `#F75440` is 3.33:1 (buttons as a brand exception, orange bands only for text 24px or larger); `#C2361F` for small orange text on light surfaces; generally no orange on top of black or obsidian; 4/8px spacing scale; discrete type steps; Azeret Mono for product telemetry and data; solid backing and top safe zone for the collapsed nav mark.
+Rules added on 26 Dec 2026: white on `#F75440` is 3.33:1 (buttons as a brand exception, orange bands only for text 24px or larger); `#C2361F` for small orange text on light surfaces; **DO NOT put `#F75440` orange on top of `#0B0E11` black/obsidian.** Even though `#F75440` on `#0B0E11` passes WCAG at 5.80:1, it is disallowed by Stamped's brand pairing rule. Use orange on white, white on orange (buttons >= 14px weight 600, or bands >= 24px), or white on black. 4/8px spacing scale; discrete type steps; Azeret Mono for product telemetry and data; solid backing and top safe zone for the collapsed nav mark.

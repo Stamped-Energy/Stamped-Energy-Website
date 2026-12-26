@@ -1,4 +1,4 @@
-> **First handoff, 22 Dec 2026.** Colours and typefaces still hold. The look has moved on: follow [`../QUALITY_BAR.md`](../QUALITY_BAR.md) where the two differ.
+> **First handoff, 22 Dec 2026.** Colours and typefaces still hold. The look has moved on: follow [`../QUALITY_BAR.md`](../QUALITY_BAR.md) and [`../../DESIGN.md`](../../DESIGN.md) where they differ. Updated 26 Dec 2026: weight 300 is retired, Hanken Grotesk starts at 24px, and Vernier rulers, the Beethoven motif and signal-path routing are retired from page design.
 
 # Stamped Website Editorial Design System (Handoff — 22 Dec 2026)
 
@@ -8,8 +8,8 @@
 ---
 
 ## 1. Locked Typography Stack (Google Fonts + Figma Native)
-- **Display (28px and up):** `Hanken Grotesk` — Light `300`, Regular `400`, Medium `500`. Tight tracking (`-0.03em` to `-0.038em`), tight leading (`0.94` to `1.06`). Use Light `300` at monumental hero/chapter scale (72px–112px) for Forgis-grade Swiss editorial poise.
-- **Body & Product UI (20px and under):** `DM Sans` — Regular `400`, Medium `500`. Keeps 100% visual continuity with the 7 Dec Stamped Industrial Workbench product UI. Keep a strict scale boundary (`Hanken Grotesk` >= 28px, `DM Sans` <= 20px).
+- **Display (24px and up):** `Hanken Grotesk`, Regular `400`, Medium `500`. Weight `300` is retired. Tight tracking (`-0.03em` to `-0.038em`), tight leading (`1.05` to `1.15`).
+- **Body & Product UI (20px and under):** `DM Sans`: Regular `400`, Medium `500`. Keeps 100% visual continuity with the 7 Dec Stamped Industrial Workbench product UI. Keep a strict scale boundary (`Hanken Grotesk` >= 24px, `DM Sans` <= 20px).
 - **Instrument Data, Telemetry & Plate Metadata:** `Azeret Mono` — Regular `400`, Medium `500`, SemiBold `600`, `font-variant-numeric: tabular-nums`. Chosen for authentic CNC / industrial hardware readout character.
 - **Explicitly Banned / Dropped:** `Spline Sans Mono`, `IBM Plex Mono`, `Instrument Serif`, `Space Grotesk`, `Geist`.
 
@@ -21,7 +21,8 @@
 - **Hairline Border:** `#E5E7EB`
 - **Obsidian (Dark chapters, hero ground, footer):** `#0B0E11`
 - **Stamped Signal Orange (Single brand accent & primary CTA):** `#F75440`
-  - **Hard contrast rule:** Pure `#FFFFFF` text/graphics ONLY on `#F75440`, or an `#0B0E11` obsidian button with `#FFFFFF` text on an `#F75440` closing band. **ZERO black text directly on orange.**
+  - **Hard contrast rule:** On `#F75440` orange fills, white text only: primary buttons >= 14px weight 600 (brand exception), full orange bands/footer >= 24px (3.33:1 WCAG large text). No small white text on orange, and no dark/obsidian text or buttons on orange.
+  - **Brand pairing rule:** **DO NOT put `#F75440` orange on top of `#0B0E11` black/obsidian.** Even though `#F75440` on `#0B0E11` passes WCAG at 5.80:1, it is disallowed by Stamped's brand pairing rule. Use orange on white, white on orange (buttons >= 14px weight 600, or bands >= 24px), or white on black.
 - **Brushed Steel / Secondary ink:** `#334155` / `#475569`
 - **7 Dec Product UI Semantic Colours (verification/UI panels only, ZERO amber/yellow, ZERO literal hex codes printed in public UI):**
   - Constraint: `#1D4ED8` (Cobalt)
@@ -35,18 +36,18 @@
 Every visual device has one clear job. Do NOT repeat motifs across every section:
 
 1. **Full-Bleed Ambient Plant Video Hero (Hero only):**
-   - Full-bleed dark-graded looping industrial plant footage (molten steel / press hall / real plant floor), directional bottom-left dark scrim for >= 9:1 contrast, floating translucent dark top nav, monumental Light `300` `Hanken Grotesk` headline overlaid cleanly on top, concise 2-line subline, quiet `SCROLL TO EXPLORE` cue.
+   - Full-bleed dark-graded looping industrial plant footage (molten steel / press hall / real plant floor), directional bottom-left dark scrim for >= 9:1 contrast, floating translucent dark top nav, monumental `500` `Hanken Grotesk` headline overlaid cleanly on top, concise 2-line subline, quiet `SCROLL TO EXPLORE` cue.
    - **Zero circular arcs in the hero.**
-2. **Vernier & Calibration Scales (White editorial chapters & monograph plates):**
+2. **Vernier & Calibration Scales (retired from page design, reference only):**
    - 12-column datum ruler (`svg/v2-03-vernier-datum-ruler.svg`), fine 1px hairline grids, L-bracket corner registration marks, and subtle stepped ticks.
-3. **Signal-Path Plant Routing (World Model & architecture diagrams):**
+3. **Signal-Path Plant Routing (retired from page design, reference only):**
    - Orthogonal + 45-degree precision traces with square `#F75440` node markers (`svg/v2-04-signal-path-world-model.svg`), built specifically for scroll-triggered SVG `stroke-dashoffset` draw animation.
 4. **30° Isometric Equipment Monograph Plates (`anatomy` standard):**
    - Pure-vector light SVGs from `Stamped-Energy/stamped-external` (`design/machine-anatomy/`, PR #325 — 12 Twin Line A machines, PR #326 — 6 plant-wide machines: `rotary-kiln`, `steam-boiler`, `heat-exchanger`, `injection-moulding`, `cooling-tower`, `control-cabinet`).
    - Note: bump `#f75440` highlight stroke weight visually on web display (from `0.6px` to ~`1.4px`) for crisp legibility on `#FFFFFF`.
-5. **Restored 16-Band Beethoven Harmonic System (RARE signature only — MAX 1 per page):**
+5. **Restored 16-Band Beethoven Harmonic System (retired from page design, reference only):**
    - Faithful Josef Muller-Brockmann (1955) density: 16 nested concentric bands (`1.1px` hairlines to `52px` chords), flat radial butt caps, shared angular steps (`58° · 90° · 128° · 162°`), single `#F75440` focal chord (`svg/v2-01-beethoven-16band-dark.svg`, `svg/v2-02-beethoven-16band-light.svg`).
-   - **Hard cap:** Maximum ONE instance per page (e.g., Obsidian Verification/Proof section). Never in the hero, never repeated on every section, never in the closing orange CTA band.
+   - Retired from page design on 24 Dec 2026 (see `DESIGN.md`). Do not add it to new pages.
 
 ---
 

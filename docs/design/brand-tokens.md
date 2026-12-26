@@ -9,7 +9,7 @@ colors:
   obsidian: '#0b0e11'
   primary: '#f75440'
   on-primary: '#ffffff'
-  accent-text: '#C2361F'
+  accent-text: '#C2361F'  # Pending runtime wire-up in styles/theme.css.
   steel: '#334155'
   steel-muted: '#475569'
   on-surface: '#0b0e11'
@@ -41,8 +41,8 @@ motion-easing:
 typography:
   display:
     fontFamily: Hanken Grotesk
-    weights: '300 400 500'
-    minSizePx: 28
+    weights: '400 500'
+    minSizePx: 24
     letterSpacing: '-0.03em to -0.038em'
     lineHeight: '0.94 to 1.06'
   body-ui:
@@ -85,7 +85,7 @@ spacing:
 
 ## Brand & style
 
-Swiss editorial industrial: pure white editorial chapters, obsidian dark bands, signal orange as the single brand accent, Vernier calibration grids, signal-path routing diagrams, and rare 16-band Beethoven harmonic motifs (max one per page). Full-bleed ambient plant video heroes with no circular arcs. Restraint over decoration.
+Swiss editorial industrial: pure white editorial chapters, obsidian dark bands, and signal orange as the single brand accent. Vernier rulers, the Beethoven motif and signal-path routing from the first handoff are retired from page design (see `DESIGN.md`). Full-bleed ambient plant video heroes with no circular arcs. Restraint over decoration.
 
 ## Colours
 
@@ -97,16 +97,32 @@ Swiss editorial industrial: pure white editorial chapters, obsidian dark bands, 
 | Obsidian | `#0B0E11` | Dark chapters, footer, hero scrim ground |
 | Signal orange | `#F75440` | CTAs, accent, primary brand |
 | On orange | `#FFFFFF` only | **Never** black/dark text on orange fills |
-| Accent text | `#C2361F` | Small orange text (under 24px) on white or `#F6F6F7`. 5.47:1 on white, 5.06:1 on the plate |
+| Accent text | `#C2361F` | Small orange text (under 24px) on white or `#F6F6F7`. 5.47:1 on white, 5.06:1 on the plate. Pending runtime wire-up in `styles/theme.css`. |
 | Brushed steel | `#334155` / `#475569` | Secondary ink, modelled state |
 | Constraint | `#1D4ED8` | Product UI semantic |
 | Verified improved | `#25774F` | Product UI semantic |
 | Fault / stop | `#D0312D` | Product UI semantic |
 | Modelled | `#334155` | Product UI semantic |
 
-**Contrast on orange (26 Dec 2026):** white on `#F75440` is 3.33:1. Allowed on primary buttons as a brand exception (labels 14px weight 600 or larger), and on full orange bands or the orange footer only when the text is 24px or larger (WCAG AA large text, 3:1). Never put small white text on `#F75440`. Small orange text on light surfaces uses `#C2361F`.
+**Contrast on orange (26 Dec 2026):** On `#F75440` orange fills, white text only: primary buttons >= 14px weight 600 (brand exception), full orange bands/footer >= 24px (3.33:1 WCAG large text). No small white text on orange, and no dark/obsidian text or buttons on orange. Small orange text on light surfaces uses `#C2361F`.
 
-**Brand colour pairing (Vinayak, 26 Dec 2026):** generally do not put orange on top of black or obsidian. Use orange on white, white on orange (buttons, or bands with 24px+ text), or white on black/obsidian.
+**Brand colour pairing (Vinayak, 26 Dec 2026):** **DO NOT put `#F75440` orange on top of `#0B0E11` black/obsidian.** Even though `#F75440` on `#0B0E11` passes WCAG at 5.80:1, it is disallowed by Stamped's brand pairing rule. Use orange on white, white on orange (buttons >= 14px weight 600, or bands >= 24px), or white on black. `design-library/kit/reference/home-limits-desktop.jpg` is a legacy frame from before 26 Dec 2026 that shows orange on an obsidian chapter. It is pending Vinayak's call and must NOT be copied for new work.
+
+**WCAG 2.2 AA contrast table (verified 26 Dec 2026):** normal text >= 4.5:1; large text (>= 24px regular or >= 18.66px bold) and non-text UI components, icons, meaningful borders and focus rings >= 3:1. The `#F75440` focus ring is 3.33:1 and passes 3:1. The `#E5E7EB` hairline is 1.24:1 and is decorative only.
+
+| Foreground | Background | Ratio | Use |
+|---|---|---|---|
+| `#0B0E11` | `#FFFFFF` | 19.35:1 | Body and headings |
+| `#475569` | `#FFFFFF` | 7.58:1 (7.02:1 on `#F6F6F7`) | Secondary text |
+| `#334155` | `#FFFFFF` | 10.35:1 | Steel text |
+| `#1D4ED8` | `#FFFFFF` | 6.70:1 | Constraint state |
+| `#25774F` | `#FFFFFF` | 5.48:1 | Verified state |
+| `#D0312D` | `#FFFFFF` | 5.05:1 (4.62:1 on `#FEF2F2`) | Fault state |
+| `#C2361F` | `#FFFFFF` | 5.47:1 (5.06:1 on `#F6F6F7`) | Small orange text on light surfaces |
+| `#F75440` | `#FFFFFF` | 3.33:1 | Large text, marks, button labels only as above |
+| `#F75440` | `#0B0E11` | 5.80:1 | Passes WCAG, **disallowed by the brand pairing rule** |
+| `#E5E7EB` | `#FFFFFF` | 1.24:1 | Decorative hairline only |
+
 
 No amber/yellow UI accents. Do not print literal hex codes in public-facing copy.
 
@@ -116,7 +132,7 @@ CSS variables: `--brand-*` in `theme.css`; semantic extras `--brand-semantic-*`;
 
 | Role | Family | Weights | Use |
 |------|--------|---------|-----|
-| Display | **Hanken Grotesk** | 300, 400, 500 | Headlines and display **≥ 28px**; Light 300 at hero/monumental scale |
+| Display | **Hanken Grotesk** | 400, 500 | Headlines and display **>= 24px**; weight 300 is retired |
 | Body & UI | **DM Sans** | 400, 500 | Body and product UI **≤ 20px** (continuity with 7 Dec workbench) |
 | Instrument / plate | **Azeret Mono** | 400, 500, 600 | Telemetry, plate metadata; `tabular-nums` |
 
@@ -141,10 +157,10 @@ Use for reveals, wipes, and SVG stroke draws. Always honour `prefers-reduced-mot
 
 | Asset | Path |
 |-------|------|
-| 16-band Beethoven (dark/light) | `docs/design/v2-handoff/svg/`, `public/brand/v2/` |
-| Vernier datum ruler | `v2-03-vernier-datum-ruler.svg` |
-| Signal-path world model | `v2-04-signal-path-world-model.svg` |
-| Motion prototype | `docs/design/v2-handoff/motion-prototype.html` |
+| 16-band Beethoven (dark/light) | `docs/design/v2-handoff/svg/`, `public/brand/v2/` (retired from page design, reference only) |
+| Vernier datum ruler | `v2-03-vernier-datum-ruler.svg` (retired from page design, superseded) |
+| Signal-path world model | `v2-04-signal-path-world-model.svg` (retired from page design, superseded) |
+| Motion prototype | `docs/design/v2-handoff/motion-prototype.html` (superseded: Inter Tight and IBM Plex Mono, retired motifs) |
 | Machine anatomy isometrics | `Stamped-Energy/stamped-external` `design/machine-anatomy/` |
 
 On web, bump anatomy highlight stroke from ~0.6px to ~1.4px for legibility on white.
@@ -155,7 +171,19 @@ Fixed-fluid hybrid grid: max-width 1440px, `.container-page` and `.section-y` rh
 
 **Spacing scale:** 4, 8, 12, 16, 24, 32, 48, 64, 96px, shared with the product repo. Keep gaps inside a group (heading to its paragraph, label to its value) about half the gap to the next group or less, and section gaps about twice the gap between groups. Use whitespace before borders.
 
-**Fixed nav mark:** a collapsed or fixed nav mark needs a solid backing and a top safe zone (mark height plus 16px), or docks to a top corner on phones, so it never overlaps headlines, charts or tables. Backing is white with the orange mark on light sections, obsidian with a white mark on dark sections.
+**Fixed nav mark:** a collapsed or fixed nav mark needs a solid backing and a top safe zone (mark height plus 16px), or docks to a top corner on phones, so it never overlaps headlines, charts or tables. Backing is white with the orange mark on light sections, obsidian with a white mark on dark sections. On phones, dock it to a top corner with a 16px inset from the top and side edges. Keep its tap target at least 48x48px. Check at 0, 25, 50, 75 and 100% of scroll progress at 1440px and 390px.
+
+## Core Fundamentals (Enforceable Rules), summary
+
+The full DO / DO NOT rules and the numbered Pre-Ship Verification Checklist are in [`../../DESIGN.md`](../../DESIGN.md), sections 5b and 5c. Summary:
+
+- **Hierarchy:** 1 primary focal point per screen or section; 3 to 4 levels using size plus weight plus value or colour; pass the 25% squint test; never two competing primary CTAs in one viewport.
+- **Proximity:** 4/8px scale (4, 8, 12, 16, 24, 32, 48, 64, 96px); inner gaps <= 0.5x the gap between groups (inner <= 16px, groups >= 32px, sections >= 64px); whitespace before borders; heavy dividers only at major section breaks; bank freed whitespace into margins.
+- **Grid:** one column grid and consistent outer margins; shared baselines across sibling and footer columns; optical alignment for curves, circles, icons and hanging punctuation; left-aligned prose, never justified; centred text at most 2 to 3 short display lines; matching frame margins across pages.
+- **Type:** 45 to 75ch on desktop, 30 to 50ch on phones; display leading 1.05 to 1.15, body 1.45 to 1.6; scale ratio 1.2 to 1.25 UI, 1.25 to 1.333+ editorial; discrete steps, no sibling roles within 2px; `tabular-nums` when Azeret Mono is omitted on marketing charts; no silent clipping with `overflow: hidden`.
+- **Contrast:** >= 4.5:1 normal text, >= 3:1 large text and UI marks or focus rings; protect figure-ground over busy photography or video.
+- **Pairing:** DO NOT put `#F75440` orange on `#0B0E11` black or obsidian.
+- **Fixed nav mark:** opaque backing, top safe zone, 16px phone corner inset, 48x48px tap target, checked at 0, 25, 50, 75 and 100% scroll at 1440px and 390px.
 
 ## Elevation
 

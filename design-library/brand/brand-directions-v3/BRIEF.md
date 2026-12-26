@@ -1,3 +1,5 @@
+> **Superseded 26 Dec 2026.** Boards A, B and C are all superseded, so this shared brief is history only. Do not build from it. Use [`../../../DESIGN.md`](../../../DESIGN.md) and the approved frames in `design-library/kit/reference/`.
+
 # Brand directions v3: shared brief for the three boards
 
 Date: 21 Dec 2026. Owner: Vinayak. These boards replace nothing yet; they are three candidate directions to paste into Figma page 02 and compare.

@@ -445,6 +445,20 @@ const SUPERSEDED_BOARDS = new Set([
   "brand/brand-book/editorial-core-design-note.md",
   "brand/brand-directions-v3/board-a-the-stamp.svg",
   "brand/brand-directions-v3/board-b-engineering-record.svg",
+  "brand/brand-directions-v3/BRIEF.md",
+  "tokens/design-system.md",
+]);
+
+// Superseded website docs indexed in place (26 Dec 2026).
+const SUPERSEDED_SITE_DOCS = new Map([
+  ["docs/design/how-it-works-page.md", "Superseded 26 Dec 2026: retired page design from the first version of the site. Use docs/design/QUALITY_BAR.md, docs/design/SCENE_GUIDE.md and DESIGN.md."],
+  ["docs/design/v2-handoff/svg/v2-03-vernier-datum-ruler.svg", "Superseded 26 Dec 2026: Vernier rulers are retired from page design (DESIGN.md). Uses retired IBM Plex Mono. Reference only."],
+  ["docs/design/v2-handoff/svg/v2-04-signal-path-world-model.svg", "Superseded 26 Dec 2026: signal-path routing is retired from page design (DESIGN.md). Uses retired Inter Tight and IBM Plex Mono. Reference only."],
+  ["docs/design/v2-handoff/motion-prototype.html", "Superseded 26 Dec 2026: first-handoff motion prototype using retired Inter Tight and IBM Plex Mono and retired Vernier, signal-path and Beethoven motifs. Reference only."],
+]);
+const SUPERSEDED_EXTRA_NOTES = new Map([
+  ["design-library/tokens/design-system.md", "Superseded 26 Dec 2026: 7 Dec workbench doc that names Spline Sans Mono, warm-stone neutrals and uppercase labels. Use DESIGN.md and docs/design/brand-tokens.md."],
+  ["design-library/brand/brand-directions-v3/BRIEF.md", "Superseded 26 Dec 2026: shared brief for brand directions v3; boards A, B and C are all superseded. Use DESIGN.md and kit/reference/."],
 ]);
 
 // Compute summary counts
@@ -454,7 +468,11 @@ let unsafeCount = 0;
 for (const it of items) {
   if (SUPERSEDED_BOARDS.has(it.path.replace(/^design-library\//, ""))) {
     it.status = "superseded";
-    it.notes = SUPERSEDED_NOTE;
+    it.notes = SUPERSEDED_EXTRA_NOTES.get(it.path) || SUPERSEDED_NOTE;
+  }
+  if (SUPERSEDED_SITE_DOCS.has(it.path)) {
+    it.status = "superseded";
+    it.notes = SUPERSEDED_SITE_DOCS.get(it.path);
   }
   byType[it.type] = (byType[it.type] || 0) + 1;
   byStatus[it.status] = (byStatus[it.status] || 0) + 1;

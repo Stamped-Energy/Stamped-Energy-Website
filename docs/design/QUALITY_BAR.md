@@ -95,7 +95,7 @@ Do not imitate a hand-made look. An earlier pass added handwriting, paper and to
 
 ## Layout and type
 
-- White ground, `#F6F6F7` plates, obsidian for one or two dark chapters. Orange fills carry white text only.
+- White ground, `#F6F6F7` plates, obsidian for one or two dark chapters. On `#F75440` orange fills, white text only: primary buttons >= 14px weight 600 (brand exception), full orange bands/footer >= 24px (3.33:1 WCAG large text). No small white text on orange, and no dark/obsidian text or buttons on orange.
 - Headlines in Hanken Grotesk 500, tight, broken by hand into good lines. Body in DM Sans, about 45 characters wide.
 - **Scroll-led scenes are for what nobody should miss.** On Home that is the records, the world model, the four agents and the results. Every other scene on Home is one screen tall and plays by itself with `usePlayer`, quickly: about five seconds a part, or four for a scene that plays once.
 - A reader can choose a part in either kind. A timed scene keeps the part they chose, a scroll-led one scrolls to it. No pause buttons. Reduced motion shows finished pictures and keeps the choice.

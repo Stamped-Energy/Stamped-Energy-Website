@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T13:56:15.329Z",
+  "generatedAt": "2026-12-26T14:06:33.383Z",
   "repository": "Stamped-Energy/Stamped-Energy-Website",
   "baseBranch": "cursor/v2-editorial-website-9a31",
   "sources": {
@@ -58,9 +58,9 @@
       "tokens-canonical": 2
     },
     "byStatus": {
-      "canonical": 934,
-      "superseded": 33,
-      "reference": 293
+      "canonical": 930,
+      "superseded": 39,
+      "reference": 291
     }
   },
   "items": [
@@ -79,7 +79,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 8108
+      "bytes": 8992
     },
     {
       "id": "lib:brand/brand-book/design.md",
@@ -269,13 +269,14 @@
       "sourceRepo": "Stamped-Energy/stamped-external",
       "sourceCommit": "eafa12fd438481b01cb7466b58fa36fcee7a7011",
       "format": "md",
-      "status": "reference",
+      "status": "superseded",
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 6962
+      "bytes": 7198,
+      "notes": "Superseded 26 Dec 2026: shared brief for brand directions v3; boards A, B and C are all superseded. Use DESIGN.md and kit/reference/."
     },
     {
       "id": "lib:brand/brand-directions-v3/board-a-the-stamp.svg",
@@ -2047,7 +2048,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 59424
+      "bytes": 63239
     },
     {
       "id": "lib:gallery/mascot-engine.js",
@@ -12391,7 +12392,7 @@
         "Tata Chemicals",
         "Uno Minda"
       ],
-      "bytes": 20408
+      "bytes": 22026
     },
     {
       "id": "lib:scripts/check-bundle-isolation.mjs",
@@ -12499,7 +12500,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 1797
+      "bytes": 2338
     },
     {
       "id": "lib:tokens/design-system.md",
@@ -12510,13 +12511,14 @@
       "sourceRepo": "Stamped-Energy/stamped-external",
       "sourceCommit": "eafa12fd438481b01cb7466b58fa36fcee7a7011",
       "format": "md",
-      "status": "reference",
+      "status": "superseded",
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 18863
+      "bytes": 19309,
+      "notes": "Superseded 26 Dec 2026: 7 Dec workbench doc that names Spline Sans Mono, warm-stone neutrals and uppercase labels. Use DESIGN.md and docs/design/brand-tokens.md."
     },
     {
       "id": "lib:tokens/operational-ui-design.md",
@@ -21583,7 +21585,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 10791
+      "bytes": 10991
     },
     {
       "id": "site:docs/design/scene_guide.md",
@@ -21621,7 +21623,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 7604
+      "bytes": 11081
     },
     {
       "id": "site:docs/design/how-it-works-page.md",
@@ -21632,7 +21634,7 @@
       "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
       "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
       "format": "md",
-      "status": "canonical",
+      "status": "superseded",
       "dependencies": [],
       "licence": "Stamped Energy",
       "whereUsedOnSite": [
@@ -21640,7 +21642,8 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 16174
+      "bytes": 16174,
+      "notes": "Superseded 26 Dec 2026: retired page design from the first version of the site. Use docs/design/QUALITY_BAR.md, docs/design/SCENE_GUIDE.md and DESIGN.md."
     },
     {
       "id": "site:docs/design/v2-handoff/forgis_motion_study.md",
@@ -21678,7 +21681,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 7597
+      "bytes": 7986
     },
     {
       "id": "site:docs/design/v2-handoff/motion-prototype.html",
@@ -21689,7 +21692,7 @@
       "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
       "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
       "format": "html",
-      "status": "canonical",
+      "status": "superseded",
       "dependencies": [],
       "licence": "Stamped Energy",
       "whereUsedOnSite": [
@@ -21697,7 +21700,8 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 1143016
+      "bytes": 1143016,
+      "notes": "Superseded 26 Dec 2026: first-handoff motion prototype using retired Inter Tight and IBM Plex Mono and retired Vernier, signal-path and Beethoven motifs. Reference only."
     },
     {
       "id": "site:docs/design/v2-handoff/previews/01-brand-elements-and-beethoven.png",
@@ -21860,7 +21864,7 @@
       "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
       "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
       "format": "svg",
-      "status": "canonical",
+      "status": "superseded",
       "dependencies": [],
       "licence": "Stamped Energy",
       "whereUsedOnSite": [
@@ -21868,7 +21872,8 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 5137
+      "bytes": 5137,
+      "notes": "Superseded 26 Dec 2026: Vernier rulers are retired from page design (DESIGN.md). Uses retired IBM Plex Mono. Reference only."
     },
     {
       "id": "site:docs/design/v2-handoff/svg/v2-04-signal-path-world-model.svg",
@@ -21879,7 +21884,7 @@
       "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
       "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
       "format": "svg",
-      "status": "canonical",
+      "status": "superseded",
       "dependencies": [],
       "licence": "Stamped Energy",
       "whereUsedOnSite": [
@@ -21887,7 +21892,8 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 2605
+      "bytes": 2605,
+      "notes": "Superseded 26 Dec 2026: signal-path routing is retired from page design (DESIGN.md). Uses retired Inter Tight and IBM Plex Mono. Reference only."
     },
     {
       "id": "site:public/brand/v2/about-film-1440.mp4",
