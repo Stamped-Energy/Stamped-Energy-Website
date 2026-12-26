@@ -67,9 +67,9 @@ Full live DOM/CSS/GSAP audit of `https://www.forgis.com` is included in `./FORGI
 
 ## 5. Copy & Positioning Grounding
 - Retire `"Turn plant data into action."` (marked previous on 14 Oct 2026 in `stamped-external/copy/POSITIONING_PREFERENCES.md`).
-- Coordinate final page copy with `Stamped Positioning & Marketing` (21 Dec Machyniq + Forgis positioning blend + `stamped-external/copy/STAMPED_COPY_GUIDE.md` & `STAMPED.md`).
+- Coordinate final page copy with `Stamped Positioning & Marketing` (21 Dec Machyniq + Forgis positioning blend + `stamped-external/copy/STAMPED_COPY_GUIDE.md` & `STAMPED.md`). The 21 Dec Machyniq + Forgis blend is history, not a copy source; take current copy from `lib/content/v2-home.ts` and `stamped-external/copy/STAMPED_COPY_GUIDE.md`.
 - Standing copy rules: no em dashes, no `"ML"` alone, no `"grey box"`, no `"AI models"`, `"scrap"` (not `"rejections"`), `"the whole plant"` (not `"the whole line"`), no client names or unapproved ROI claims without Vinayak's sign-off.
-- Hero direction currently mocked: *"Find and test better ways to run your plant"* + *"AI for plant operations. Stamped recommends improvements and tests them on your plant's physics before the line changes."* (Runner-up: *"Every change tested before your plant runs it"*).
+- Hero direction currently mocked: *"Find and test better ways to run your plant"* + *"AI for plant operations. Stamped recommends improvements and tests them on your plant's physics before the line changes."* (Runner-up: *"Every change tested before your plant runs it"*). **Superseded subline:** the mocked subline above is retired. The live hero is *"Find and test better ways to run your plant."* and the locked main public line is *"Stamped finds what could run better in your plant, recommends improvements and tests them before the line changes."*
 
 ---
 

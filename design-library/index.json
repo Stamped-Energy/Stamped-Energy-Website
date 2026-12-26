@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T14:18:25.441Z",
+  "generatedAt": "2026-12-26T14:27:53.527Z",
   "repository": "Stamped-Energy/Stamped-Energy-Website",
   "baseBranch": "cursor/v2-editorial-website-9a31",
   "sources": {
@@ -58,9 +58,9 @@
       "tokens-canonical": 2
     },
     "byStatus": {
-      "canonical": 916,
-      "superseded": 41,
-      "reference": 303
+      "canonical": 912,
+      "superseded": 49,
+      "reference": 299
     }
   },
   "items": [
@@ -79,7 +79,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 9624
+      "bytes": 10140
     },
     {
       "id": "lib:brand/brand-book/design.md",
@@ -548,13 +548,14 @@
       "sourceRepo": "Vinayak-RZ/clapboard",
       "sourceCommit": "c29c6cd322818a504916cb40f78542127ca8e9c3",
       "format": "md",
-      "status": "reference",
+      "status": "superseded",
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 5885
+      "bytes": 5885,
+      "notes": "Superseded 26 Dec 2026: clapboard video brand pack that still holds retired copy (\"Turn plant data into action\", \"upwards of 10% lower energy costs\"). Do not take copy from it. Use Stamped-Energy/stamped-external copy/STAMPED_COPY_GUIDE.md and lib/content/v2-home.ts."
     },
     {
       "id": "lib:brand/clapboard-brand/frame.md",
@@ -565,13 +566,14 @@
       "sourceRepo": "Vinayak-RZ/clapboard",
       "sourceCommit": "c29c6cd322818a504916cb40f78542127ca8e9c3",
       "format": "md",
-      "status": "reference",
+      "status": "superseded",
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 5178
+      "bytes": 5591,
+      "notes": "Superseded 26 Dec 2026: clapboard video brand pack that still holds retired copy (\"Turn plant data into action\", \"upwards of 10% lower energy costs\"). Do not take copy from it. Use Stamped-Energy/stamped-external copy/STAMPED_COPY_GUIDE.md and lib/content/v2-home.ts."
     },
     {
       "id": "lib:brand/clapboard-brand/readme.md",
@@ -582,13 +584,14 @@
       "sourceRepo": "Vinayak-RZ/clapboard",
       "sourceCommit": "c29c6cd322818a504916cb40f78542127ca8e9c3",
       "format": "md",
-      "status": "reference",
+      "status": "superseded",
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 303
+      "bytes": 303,
+      "notes": "Superseded 26 Dec 2026: clapboard video brand pack that still holds retired copy (\"Turn plant data into action\", \"upwards of 10% lower energy costs\"). Do not take copy from it. Use Stamped-Energy/stamped-external copy/STAMPED_COPY_GUIDE.md and lib/content/v2-home.ts."
     },
     {
       "id": "lib:brand/clapboard-brand/assets/logo/stamped-mark-on-dark.svg",
@@ -599,13 +602,14 @@
       "sourceRepo": "Vinayak-RZ/clapboard",
       "sourceCommit": "c29c6cd322818a504916cb40f78542127ca8e9c3",
       "format": "svg",
-      "status": "reference",
+      "status": "superseded",
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 838
+      "bytes": 838,
+      "notes": "Superseded 26 Dec 2026: clapboard video brand pack that still holds retired copy (\"Turn plant data into action\", \"upwards of 10% lower energy costs\"). Do not take copy from it. Use Stamped-Energy/stamped-external copy/STAMPED_COPY_GUIDE.md and lib/content/v2-home.ts."
     },
     {
       "id": "lib:brand/clapboard-brand/assets/logo/stamped-mark.svg",
@@ -616,13 +620,14 @@
       "sourceRepo": "Vinayak-RZ/clapboard",
       "sourceCommit": "c29c6cd322818a504916cb40f78542127ca8e9c3",
       "format": "svg",
-      "status": "reference",
+      "status": "superseded",
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 838
+      "bytes": 838,
+      "notes": "Superseded 26 Dec 2026: clapboard video brand pack that still holds retired copy (\"Turn plant data into action\", \"upwards of 10% lower energy costs\"). Do not take copy from it. Use Stamped-Energy/stamped-external copy/STAMPED_COPY_GUIDE.md and lib/content/v2-home.ts."
     },
     {
       "id": "lib:brand/clapboard-brand/brand.json",
@@ -633,13 +638,14 @@
       "sourceRepo": "Vinayak-RZ/clapboard",
       "sourceCommit": "c29c6cd322818a504916cb40f78542127ca8e9c3",
       "format": "json",
-      "status": "reference",
+      "status": "superseded",
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 13630
+      "bytes": 13960,
+      "notes": "Superseded 26 Dec 2026: clapboard video brand pack that still holds retired copy (\"Turn plant data into action\", \"upwards of 10% lower energy costs\"). Do not take copy from it. Use Stamped-Energy/stamped-external copy/STAMPED_COPY_GUIDE.md and lib/content/v2-home.ts."
     },
     {
       "id": "lib:brand/clapboard-brand/fixtures/bad-copy.txt",
@@ -650,13 +656,14 @@
       "sourceRepo": "Vinayak-RZ/clapboard",
       "sourceCommit": "c29c6cd322818a504916cb40f78542127ca8e9c3",
       "format": "txt",
-      "status": "reference",
+      "status": "superseded",
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 47
+      "bytes": 47,
+      "notes": "Superseded 26 Dec 2026: clapboard video brand pack that still holds retired copy (\"Turn plant data into action\", \"upwards of 10% lower energy costs\"). Do not take copy from it. Use Stamped-Energy/stamped-external copy/STAMPED_COPY_GUIDE.md and lib/content/v2-home.ts."
     },
     {
       "id": "lib:brand/clapboard-brand/fixtures/good-copy.txt",
@@ -667,13 +674,14 @@
       "sourceRepo": "Vinayak-RZ/clapboard",
       "sourceCommit": "c29c6cd322818a504916cb40f78542127ca8e9c3",
       "format": "txt",
-      "status": "reference",
+      "status": "superseded",
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 178
+      "bytes": 178,
+      "notes": "Superseded 26 Dec 2026: clapboard video brand pack that still holds retired copy (\"Turn plant data into action\", \"upwards of 10% lower energy costs\"). Do not take copy from it. Use Stamped-Energy/stamped-external copy/STAMPED_COPY_GUIDE.md and lib/content/v2-home.ts."
     },
     {
       "id": "lib:brand/footer-refs/readme.md",
@@ -2048,7 +2056,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 63309
+      "bytes": 63669
     },
     {
       "id": "lib:gallery/mascot-engine.js",
@@ -2435,13 +2443,14 @@
       "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
       "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
       "format": "jpg",
-      "status": "canonical",
+      "status": "reference",
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 67195
+      "bytes": 67195,
+      "notes": "Reference only, 26 Dec 2026: copy the layout only. This capture predates 25 Dec 2026 and shows outdated figures (\"Up to 10% lower energy costs\" and \"Our target for the planning agent\"). Take confirmed figures from lib/content/v2-home.ts: up to 20% lower energy costs, up to 20% more orders on time, all five actual results with \"Seen across plants using Stamped.\""
     },
     {
       "id": "lib:kit/reference/home-result-energy-phone.jpg",
@@ -2452,13 +2461,14 @@
       "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
       "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
       "format": "jpg",
-      "status": "canonical",
+      "status": "reference",
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 30121
+      "bytes": 30121,
+      "notes": "Reference only, 26 Dec 2026: copy the layout only. This capture predates 25 Dec 2026 and shows outdated figures (\"Up to 10% lower energy costs\" and \"Our target for the planning agent\"). Take confirmed figures from lib/content/v2-home.ts: up to 20% lower energy costs, up to 20% more orders on time, all five actual results with \"Seen across plants using Stamped.\""
     },
     {
       "id": "lib:kit/reference/home-result-scrap-desktop.jpg",
@@ -2469,13 +2479,14 @@
       "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
       "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
       "format": "jpg",
-      "status": "canonical",
+      "status": "reference",
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 102879
+      "bytes": 102879,
+      "notes": "Reference only, 26 Dec 2026: copy the layout only. This capture predates 25 Dec 2026 and shows outdated figures (\"Up to 10% lower energy costs\" and \"Our target for the planning agent\"). Take confirmed figures from lib/content/v2-home.ts: up to 20% lower energy costs, up to 20% more orders on time, all five actual results with \"Seen across plants using Stamped.\""
     },
     {
       "id": "lib:kit/reference/home-result-scrap-phone.jpg",
@@ -2486,13 +2497,14 @@
       "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
       "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
       "format": "jpg",
-      "status": "canonical",
+      "status": "reference",
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 38543
+      "bytes": 38543,
+      "notes": "Reference only, 26 Dec 2026: copy the layout only. This capture predates 25 Dec 2026 and shows outdated figures (\"Up to 10% lower energy costs\" and \"Our target for the planning agent\"). Take confirmed figures from lib/content/v2-home.ts: up to 20% lower energy costs, up to 20% more orders on time, all five actual results with \"Seen across plants using Stamped.\""
     },
     {
       "id": "lib:kit/reference/home-shift-clock-desktop.jpg",
@@ -12394,7 +12406,7 @@
         "Tata Chemicals",
         "Uno Minda"
       ],
-      "bytes": 24045
+      "bytes": 25293
     },
     {
       "id": "lib:scripts/check-bundle-isolation.mjs",
@@ -21568,7 +21580,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 36985
+      "bytes": 37205
     },
     {
       "id": "site:docs/design/quality_bar.md",
@@ -21587,7 +21599,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 10991
+      "bytes": 11409
     },
     {
       "id": "site:docs/design/scene_guide.md",
@@ -21683,7 +21695,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 8191
+      "bytes": 8637
     },
     {
       "id": "site:docs/design/v2-handoff/motion-prototype.html",

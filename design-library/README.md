@@ -44,7 +44,7 @@ One self-contained library for agents and designers working on `Stamped-Energy/S
    - Body / UI: `DM Sans` (400/500, <= 20px)
    - Data / mono: `Azeret Mono` (400/500/600). `Spline Sans Mono` and `IBM Plex Mono` are dropped for new website work.
 3. **Colour on machines shows state only.** Anatomy figures stay ink and clay grey with a single `#F75440` coral accent on the sensor or component the twin reads. Twin archetype SVGs use colour strictly for state (`normal`, `constraint`, `bottleneck`, `selected`, `dimmed`).
-4. **Isometric twin restraint.** Use the isometric plant twin only where seeing the whole line genuinely helps. Do not paste it as wallpaper or filler behind copy.
+4. **Isometric twin restraint.** Use the isometric plant twin only where seeing the whole plant genuinely helps. Do not paste it as wallpaper or filler behind copy.
 5. **Mascot rules.** Maximum **one mascot per view**. Never overlay the mascot on data, charts, KPIs, or replace state colours.
 6. **Reduced motion.** Every interactive or scroll-driven animation must honour `prefers-reduced-motion: reduce` (hold still sensibly or use `calm` pose jumps without morphing/scaling/sliding).
 7. **SVG animation and Hairline (MIT).** Use Hairline (`@lucasmarkes/hairline`, MIT) patterns for procedural SVG animation work. **Do not ship Hairline's stock brand-mark figures** in Stamped products or website.
@@ -70,9 +70,12 @@ These older boards and documents are marked `superseded` in `index.json` and sho
 - `tokens/design-system.md` (7 Dec workbench doc: Spline Sans Mono, warm-stone neutrals)
 - `docs/design/how-it-works-page.md` (retired first-version page)
 - `docs/design/v2-handoff/svg/v2-03-vernier-datum-ruler.svg`, `docs/design/v2-handoff/svg/v2-04-signal-path-world-model.svg`, their copies `public/brand/v2/v2-03-vernier-datum-ruler.svg` and `public/brand/v2/v2-04-signal-path-world-model.svg`, and `docs/design/v2-handoff/motion-prototype.html` (retired motifs; Inter Tight and IBM Plex Mono)
+- `brand/clapboard-brand/` (clapboard video brand pack; still holds retired copy such as "Turn plant data into action" and "upwards of 10% lower energy costs"; take copy from `Stamped-Energy/stamped-external` `copy/STAMPED_COPY_GUIDE.md` and `lib/content/v2-home.ts`)
 
 Marked `reference` (not canonical) in `index.json`: the Beethoven draws `v2-01-beethoven-16band-dark.svg` and `v2-02-beethoven-16band-light.svg` in `docs/design/v2-handoff/svg/` and `public/brand/v2/` (retired motif), the `docs/design/v2-handoff/previews/` PNGs (first-handoff boards), and `kit/reference/home-limits-desktop.jpg` and `kit/reference/home-limits-phone.jpg` (legacy frames from before 26 Dec 2026 that show orange on obsidian, pending Vinayak's call, not to be copied).
 
 `scripts/build-index.mjs` keeps these statuses when the index is rebuilt.
+
+Historical sources: the generator scripts (`brand-book/build_brand_book.mjs`, `figma-elements/build_boards.py`, `gen/*.mjs`), the moodboard notes and the clapboard film sources are historical and hold retired copy, so do not take copy from them.
 
 Rules added on 26 Dec 2026: white on `#F75440` is 3.33:1 (buttons as a brand exception, orange bands only for text 24px or larger); `#C2361F` for small orange text on light surfaces; **DO NOT put `#F75440` orange on top of `#0B0E11` black/obsidian.** Even though `#F75440` on `#0B0E11` passes WCAG at 5.80:1, it is disallowed by Stamped's brand pairing rule. Use orange on white, white on orange (buttons >= 14px weight 600, or bands >= 24px), or white on black. 4/8px spacing scale; discrete type steps; Azeret Mono for product telemetry and data; solid backing and top safe zone for the collapsed nav mark.

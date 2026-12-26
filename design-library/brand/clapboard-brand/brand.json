@@ -1,4 +1,6 @@
 {
+  "_deprecated": "Superseded 26 Dec 2026. This clapboard video brand pack still holds retired copy (\"Turn plant data into action\", \"upwards of 10% lower energy costs\"). Do not take copy or figures from it. Use Stamped-Energy/stamped-external copy/STAMPED_COPY_GUIDE.md and lib/content/v2-home.ts.",
+  "status": "superseded",
   "$comment": "DRAFT. Machine-readable brand tokens for the video repo. Companion human/agent doc: FRAME.md (HyperFrames frame.md format). Every value below was read from a file listed in ASSETS.md > Sources. Nothing here is invented.",
   "schema": "video-repo-brand/0.1",
   "id": "stamped",

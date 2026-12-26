@@ -470,6 +470,14 @@ const PREVIEW_NOTE =
   "Reference only, 26 Dec 2026: first-handoff preview board from 22 Dec 2026 showing retired motifs or retired type choices. Use DESIGN.md and design-library/kit/reference/ for new work.";
 const LEGACY_LIMITS_NOTE =
   "Legacy frame from before 26 Dec 2026 that shows #F75440 orange on an #0B0E11 obsidian chapter. Pending Vinayak's call. Must NOT be copied for new work; use white on black.";
+const STALE_RESULTS_NOTE =
+  'Reference only, 26 Dec 2026: copy the layout only. This capture predates 25 Dec 2026 and shows outdated figures ("Up to 10% lower energy costs" and "Our target for the planning agent"). Take confirmed figures from lib/content/v2-home.ts: up to 20% lower energy costs, up to 20% more orders on time, all five actual results with "Seen across plants using Stamped."';
+const CLAPBOARD_NOTE =
+  'Superseded 26 Dec 2026: clapboard video brand pack that still holds retired copy ("Turn plant data into action", "upwards of 10% lower energy costs"). Do not take copy from it. Use Stamped-Energy/stamped-external copy/STAMPED_COPY_GUIDE.md and lib/content/v2-home.ts.';
+const CLAPBOARD_ITEMS = [
+  "ASSETS.md", "FRAME.md", "README.md", "brand.json", "fixtures/bad-copy.txt", "fixtures/good-copy.txt",
+  "assets/logo/stamped-mark-on-dark.svg", "assets/logo/stamped-mark.svg",
+].map((f) => "design-library/brand/clapboard-brand/" + f);
 const STATUS_OVERRIDES = new Map([
   ["public/brand/v2/v2-03-vernier-datum-ruler.svg", ["superseded", VERNIER_PUBLIC_NOTE]],
   ["public/brand/v2/v2-04-signal-path-world-model.svg", ["superseded", SIGNAL_PUBLIC_NOTE]],
@@ -477,6 +485,8 @@ const STATUS_OVERRIDES = new Map([
   ...["01-brand-elements-and-beethoven.png", "02-crop-hero.png", "02-crop-plates.png", "02-crop-proof-closing.png", "02-crop-world-model.png", "04-instrument-mono-showdown.png"].map((f) => ["docs/design/v2-handoff/previews/" + f, ["reference", PREVIEW_NOTE]]),
   ["design-library/kit/reference/home-limits-desktop.jpg", ["reference", LEGACY_LIMITS_NOTE]],
   ["design-library/kit/reference/home-limits-phone.jpg", ["reference", LEGACY_LIMITS_NOTE]],
+  ...["home-result-scrap-desktop.jpg", "home-result-scrap-phone.jpg", "home-result-energy-desktop.jpg", "home-result-energy-phone.jpg"].map((f) => ["design-library/kit/reference/" + f, ["reference", STALE_RESULTS_NOTE]]),
+  ...CLAPBOARD_ITEMS.map((f) => [f, ["superseded", CLAPBOARD_NOTE]]),
 ]);
 
 // Compute summary counts

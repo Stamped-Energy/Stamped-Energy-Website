@@ -95,7 +95,7 @@ Do not imitate a hand-made look. An earlier pass added handwriting, paper and to
 
 ## Layout and type
 
-- White ground, `#F6F6F7` plates, obsidian for one or two dark chapters. On `#F75440` orange fills, white text only: primary buttons >= 14px weight 600 (brand exception), full orange bands/footer >= 24px (3.33:1 WCAG large text). No small white text on orange, and no dark/obsidian text or buttons on orange.
+- White ground, `#F6F6F7` plates, obsidian for one or two dark chapters. On `#F75440` orange fills, white text only: primary buttons >= 14px weight 600 (brand exception), full orange bands/footer >= 24px (3.33:1 WCAG large text). No small white text on orange, and no dark/obsidian text or buttons on orange. **DO NOT put `#F75440` orange on top of `#0B0E11` black or obsidian.** Even though that pair passes WCAG at 5.80:1, the brand pairing rule disallows it. Use orange on white, white on orange, or white on black.
 - Headlines in Hanken Grotesk 500, tight, broken by hand into good lines. Body in DM Sans, about 45 characters wide.
 - **Scroll-led scenes are for what nobody should miss.** On Home that is the records, the world model, the four agents and the results. Every other scene on Home is one screen tall and plays by itself with `usePlayer`, quickly: about five seconds a part, or four for a scene that plays once.
 - A reader can choose a part in either kind. A timed scene keeps the part they chose, a scroll-led one scrolls to it. No pause buttons. Reduced motion shows finished pictures and keeps the choice.
@@ -113,7 +113,7 @@ Do not imitate a hand-made look. An earlier pass added handwriting, paper and to
 - No em dashes, no "not X, it's Y", no slogans that could belong to anyone.
 - Say "scrap", "good parts", "shift", "lot", "changeover".
 - Example content is labelled as an example.
-- **Figures:** the approved list is in `lib/content/v2-home.ts`. A figure that has not been measured carries `target: true`. By the owner's choice (24 December 2026) the site no longer labels it as a target: Home has one source line for the whole row, and the Agents page shows no source line under it.
+- **Figures:** the approved list is in `lib/content/v2-home.ts`. By Vinayak's call on 25 December 2026, all five results are actual results, shown with "Seen across plants using Stamped." None of them should be labelled as a target. Home has one source line for the whole row, and the Agents page shows no source line under it.
 
 ## What gets rejected
 
@@ -123,7 +123,7 @@ Uppercase mono labels above headings, numbered sections used as decoration, grid
 
 1. Look at each scene at five or more scroll positions, at 1440 and 820 pixels wide, and on phones at 360 by 640, 360 by 704 and 393 by 745 (what is left of a real screen after the browser bars), with `design-library/kit/tools/walk.mjs`. Most faults are in the middle of a movement. Check the first screen at 1366 by 768 too.
 2. Check with reduced motion on.
-3. Compare it with the approved frames in `design-library/kit/reference/`.
+3. Compare it with the approved frames in `design-library/kit/reference/`. The limits frames there, `home-limits-desktop.jpg` and `home-limits-phone.jpg`, are legacy frames from before 26 Dec 2026 that show orange on obsidian. Do not copy them for new work.
 4. Check that no label touches a line, leaves the drawing or falls below 11 pixels.
 5. Run the build, the type check and `node design-library/scripts/check-bundle-isolation.mjs`.
 6. Record new decisions in `DECISIONS.md` and new sources in `docs/media-licenses.md`.

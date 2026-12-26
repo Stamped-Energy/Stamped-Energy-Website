@@ -75,7 +75,7 @@ spacing:
   space-9: "96px"
 ---
 
-# Design System: Stamped Energy (Editorial v2)
+# Design System: Stamped (Editorial v2)
 
 **Start here:** [`docs/design/QUALITY_BAR.md`](docs/design/QUALITY_BAR.md) for the look and the tests, [`docs/design/SCENE_GUIDE.md`](docs/design/SCENE_GUIDE.md) for building scenes. Where an older document disagrees with this file or those two, these win.
 
@@ -217,7 +217,7 @@ No bounce, elastic, or layout-thrash animations on chrome.
 Flat / tonal. Depth from white vs `#F6F6F7` plates and 1px `#E5E7EB` borders — not stacked shadows.
 
 - **Buttons:** Primary coral + white text; secondary obsidian + white; outline transparent + 2px primary border. Focus: `ring-primary`. Focus rings and outline button borders on `#0B0E11` obsidian sections switch to `#FFFFFF`, never `#F75440`. Outline button labels under 24px on light surfaces use `#0B0E11` or `#C2361F`.
-- **Navbar:** Fixed frosted bar at top; retracts on scroll down past `96px` to a centered `48px×48px` frosted capsule showing only the rotating vector mark; expands on scroll up, hover, focus, or tap (`EditorialNavbar.tsx`).
+- **Navbar:** Fixed frosted bar at top; retracts on scroll down past `96px` to a centred mark with a solid opaque backing (see 5a), `48px×48px`, showing only the rotating vector mark; expands on scroll up, hover, focus, or tap (`EditorialNavbar.tsx`).
 - **Rhythm:** `.section-y` and `.container-page` in `globals.css`.
 
 

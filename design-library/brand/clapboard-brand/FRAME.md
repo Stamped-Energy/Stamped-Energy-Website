@@ -68,6 +68,8 @@ components:
     layout: "Same as title-frame. Optional single call to action in subline style."
 ---
 
+> **Superseded 26 Dec 2026.** This clapboard video brand pack is history only. It still holds retired copy, including "Turn plant data into action" and "upwards of 10% lower energy costs". Do not take copy, figures or type choices from it. Use `Stamped-Energy/stamped-external` `copy/STAMPED_COPY_GUIDE.md` and `lib/content/v2-home.ts` for current copy and figures, and `DESIGN.md` for the locked design system.
+
 # Stamped Frame (video / frame layer)
 
 ## Overview
