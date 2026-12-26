@@ -16,6 +16,7 @@ colors:
   surface: "#FFFFFF"
   surface-plate: "#F6F6F7"
   hairline: "#E5E7EB"
+  hairline-on-plate: "#D1D5DB"  # or rgba(11, 14, 17, 0.14) inside #F6F6F7 plates
   on-surface: "#0B0E11"
   on-surface-variant: "#475569"
   steel: "#334155"
@@ -142,7 +143,8 @@ Runtime chrome: `styles/theme.css` only. Do not introduce competing corals or se
 
 - **Primary light ground** `#FFFFFF`: Default `surface` / `background`.
 - **Cool plate** `#F6F6F7`: Inset surfaces (`surface-container-low`, etc.).
-- **Hairline** `#E5E7EB`: `outline-variant`, rules.
+- **Hairline on `#FFFFFF`** `#E5E7EB`: `outline-variant`, rules strictly on pure white grounds.
+- **Plate-interior hairline** `rgba(11, 14, 17, 0.14)` / `#D1D5DB`: 1px dividers inside `#F6F6F7` plates (where `#E5E7EB` loses contrast).
 - **On-surface** `#0B0E11`; **variant** `#475569`.
 - **Brushed steel** `#334155`: Stronger outlines, modelled semantic. *(Chart bar note: `#334155` and `#475569` sit on Tailwind's cool blue-slate ramp and clash visually when painted as wide baseline bars beside obsidian and orange. For filled baseline bars on charts and slides, use `#0B0E11` obsidian or `#E5E7EB` plate with `#0B0E11` label; see [`STATIC_CANVAS_AND_VISUAL_WEIGHT.md`](docs/design/STATIC_CANVAS_AND_VISUAL_WEIGHT.md) section 7.)*
 
@@ -168,13 +170,13 @@ Runtime chrome: `styles/theme.css` only. Do not introduce competing corals or se
 
 Loaded in `app/layout.tsx`; wired in `app/globals.css`.
 
-| Role | Family | CSS | Weights | Use |
-|------|--------|-----|---------|-----|
-| Display | **Hanken Grotesk** | `--font-hanken-grotesk` → `--font-display` | 400, 500, 600 | H1 to H4, wordmark (`600`), display >= 24px |
-| Body / UI | **DM Sans** | `--font-dm-sans` → `--font-sans` | 400, 500 | Body, buttons, forms, UI ≤20px |
-| Plate / telemetry | **Azeret Mono** | `--font-azeret-mono` → `--font-mono` | 400, 500, 600 | Badges, LIVE chips, instrument data; `tabular-nums` |
+| Role | Family | CSS | Weights | Web / UI (1440px) | 1920x1080 Static Slides |
+|------|--------|-----|---------|-------------------|-------------------------|
+| Display | **Hanken Grotesk** | `--font-hanken-grotesk` → `--font-display` | 400, 500, 600 | H1 to H4, wordmark (`600`), display `>= 24px` | Headlines and display `>= 28px` |
+| Body / UI | **DM Sans** | `--font-dm-sans` → `--font-sans` | 400, 500 | Body, buttons, forms, UI `<= 20px` | Body and standfirsts `20-28px` |
+| Plate / telemetry | **Azeret Mono** | `--font-azeret-mono` → `--font-mono` | 400, 500, 600 | Telemetry and instrument data (`tabular-nums`) | Ledger cells and tabular data `18-24px` (`tabular-nums`) |
 
-**Scale:** Hanken Grotesk for headlines and display at 24px and larger; DM Sans for sentences, body and UI at 20px and under.
+**Scale:** On Web / UI (1440px viewport), use Hanken Grotesk `>= 24px` and DM Sans `<= 20px`. On 1920x1080 static slides, use Hanken Grotesk `>= 28px`, DM Sans `20-28px` for body/standfirsts, and Azeret Mono `18-24px` for ledger cells, picking from the explicit slide step list `20, 24, 28, 32, 40, 48, 56, 64, 80px` (plus larger monumental hero figures).
 
 **Banned:** Space Grotesk, Inter, IBM Plex Mono, Spline Sans Mono, Instrument Serif, Geist, Plus Jakarta Sans on marketing chrome.
 
@@ -216,7 +218,7 @@ No bounce, elastic, or layout-thrash animations on chrome.
 
 ## 5. Elevation & components
 
-Flat / tonal. Depth from white vs `#F6F6F7` plates and 1px `#E5E7EB` borders — not stacked shadows.
+Flat / tonal. Depth from white vs `#F6F6F7` plates, 1px `#E5E7EB` borders on `#FFFFFF`, and `1px rgba(11, 14, 17, 0.14)` (`#D1D5DB`) dividers inside `#F6F6F7` plates, not stacked shadows. Never use a coloured accent stripe on one edge of a card, row, or callout (`border-left` / `border-right` > 1px), and never nest a white card inside a `#F6F6F7` plate for emphasis. Emphasise a focal row using ink weight/contrast (`#0B0E11` vs `#475569`), horizontal rules, or a single `#C2361F` / `#F75440` label or numeral.
 
 - **Buttons:** Primary coral + white text; secondary obsidian + white; outline transparent + 2px primary border. Focus: `ring-primary`. Focus rings and outline button borders on `#0B0E11` obsidian sections switch to `#FFFFFF`, never `#F75440`. Outline button labels under 24px on light surfaces use `#0B0E11` or `#C2361F`.
 - **Navbar:** Fixed frosted bar at top; retracts on scroll down past `96px` to a centred mark with a solid opaque backing (see 5a), `48px×48px`, showing only the rotating vector mark; expands on scroll up, hover, focus, or tap (`EditorialNavbar.tsx`).
@@ -362,6 +364,7 @@ Run every item before calling design work done. Record any failure and fix it be
 - Don't add amber/yellow semantic colours.
 - Don't invent unapproved Tailwind slates (`#1E293B`, `#0F172A`, `#64748B`, `#94A3B8`, `#CBD5E1`) or paint `#334155` as a wide filled baseline bar beside obsidian and orange.
 - Don't hand-code bespoke illustrative SVGs, boxed-icon flowcharts, symbolic clipart, or fake schematic UI cards (synthetic sliders, `Pass` pills, mock `Approve`/`Override` buttons in SVG or CSS). Only use SVG for exact mathematical charts, verified `design-library/kit/vectors/` marks, or `design-library/machines/anatomy/` CAD drawings.
+- Don't use a coloured accent stripe on one edge of a card, row, or callout (`border-left` / `border-right` > 1px), or nest a white card inside a `#F6F6F7` plate for emphasis.
 - Don't copy motion-dependent website visuals (like the 30-trace verification band) verbatim into static slides; translate them into static-native visuals.
 - Don't change `lib/content/` public copy in design-system-only PRs.
 
