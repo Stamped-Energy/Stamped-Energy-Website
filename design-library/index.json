@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T14:06:33.383Z",
+  "generatedAt": "2026-12-26T14:18:25.441Z",
   "repository": "Stamped-Energy/Stamped-Energy-Website",
   "baseBranch": "cursor/v2-editorial-website-9a31",
   "sources": {
@@ -58,9 +58,9 @@
       "tokens-canonical": 2
     },
     "byStatus": {
-      "canonical": 930,
-      "superseded": 39,
-      "reference": 291
+      "canonical": 916,
+      "superseded": 41,
+      "reference": 303
     }
   },
   "items": [
@@ -79,7 +79,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 8992
+      "bytes": 9624
     },
     {
       "id": "lib:brand/brand-book/design.md",
@@ -500,7 +500,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 20437
+      "bytes": 20709
     },
     {
       "id": "lib:brand/brand-moodboard/forgis-teardown.md",
@@ -2048,7 +2048,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 63239
+      "bytes": 63309
     },
     {
       "id": "lib:gallery/mascot-engine.js",
@@ -2331,13 +2331,14 @@
       "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
       "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
       "format": "jpg",
-      "status": "canonical",
+      "status": "reference",
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 63627
+      "bytes": 63627,
+      "notes": "Legacy frame from before 26 Dec 2026 that shows #F75440 orange on an #0B0E11 obsidian chapter. Pending Vinayak's call. Must NOT be copied for new work; use white on black."
     },
     {
       "id": "lib:kit/reference/home-limits-phone.jpg",
@@ -2348,13 +2349,14 @@
       "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
       "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
       "format": "jpg",
-      "status": "canonical",
+      "status": "reference",
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 35882
+      "bytes": 35882,
+      "notes": "Legacy frame from before 26 Dec 2026 that shows #F75440 orange on an #0B0E11 obsidian chapter. Pending Vinayak's call. Must NOT be copied for new work; use white on black."
     },
     {
       "id": "lib:kit/reference/home-order-schedule-desktop.jpg",
@@ -12392,7 +12394,7 @@
         "Tata Chemicals",
         "Uno Minda"
       ],
-      "bytes": 22026
+      "bytes": 24045
     },
     {
       "id": "lib:scripts/check-bundle-isolation.mjs",
@@ -12500,7 +12502,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 2338
+      "bytes": 2397
     },
     {
       "id": "lib:tokens/design-system.md",
@@ -21566,7 +21568,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 36584
+      "bytes": 36985
     },
     {
       "id": "site:docs/design/quality_bar.md",
@@ -21623,7 +21625,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 11081
+      "bytes": 12260
     },
     {
       "id": "site:docs/design/how-it-works-page.md",
@@ -21681,7 +21683,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 7986
+      "bytes": 8191
     },
     {
       "id": "site:docs/design/v2-handoff/motion-prototype.html",
@@ -21712,7 +21714,7 @@
       "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
       "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
       "format": "png",
-      "status": "canonical",
+      "status": "reference",
       "dependencies": [],
       "licence": "Stamped Energy",
       "whereUsedOnSite": [
@@ -21720,7 +21722,8 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 1073663
+      "bytes": 1073663,
+      "notes": "Reference only, 26 Dec 2026: first-handoff preview board from 22 Dec 2026 showing retired motifs or retired type choices. Use DESIGN.md and design-library/kit/reference/ for new work."
     },
     {
       "id": "site:docs/design/v2-handoff/previews/02-crop-hero.png",
@@ -21731,7 +21734,7 @@
       "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
       "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
       "format": "png",
-      "status": "canonical",
+      "status": "reference",
       "dependencies": [],
       "licence": "Stamped Energy",
       "whereUsedOnSite": [
@@ -21739,7 +21742,8 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 3268031
+      "bytes": 3268031,
+      "notes": "Reference only, 26 Dec 2026: first-handoff preview board from 22 Dec 2026 showing retired motifs or retired type choices. Use DESIGN.md and design-library/kit/reference/ for new work."
     },
     {
       "id": "site:docs/design/v2-handoff/previews/02-crop-plates.png",
@@ -21750,7 +21754,7 @@
       "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
       "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
       "format": "png",
-      "status": "canonical",
+      "status": "reference",
       "dependencies": [],
       "licence": "Stamped Energy",
       "whereUsedOnSite": [
@@ -21758,7 +21762,8 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 566187
+      "bytes": 566187,
+      "notes": "Reference only, 26 Dec 2026: first-handoff preview board from 22 Dec 2026 showing retired motifs or retired type choices. Use DESIGN.md and design-library/kit/reference/ for new work."
     },
     {
       "id": "site:docs/design/v2-handoff/previews/02-crop-proof-closing.png",
@@ -21769,7 +21774,7 @@
       "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
       "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
       "format": "png",
-      "status": "canonical",
+      "status": "reference",
       "dependencies": [],
       "licence": "Stamped Energy",
       "whereUsedOnSite": [
@@ -21777,7 +21782,8 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 418038
+      "bytes": 418038,
+      "notes": "Reference only, 26 Dec 2026: first-handoff preview board from 22 Dec 2026 showing retired motifs or retired type choices. Use DESIGN.md and design-library/kit/reference/ for new work."
     },
     {
       "id": "site:docs/design/v2-handoff/previews/02-crop-world-model.png",
@@ -21788,7 +21794,7 @@
       "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
       "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
       "format": "png",
-      "status": "canonical",
+      "status": "reference",
       "dependencies": [],
       "licence": "Stamped Energy",
       "whereUsedOnSite": [
@@ -21796,7 +21802,8 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 424620
+      "bytes": 424620,
+      "notes": "Reference only, 26 Dec 2026: first-handoff preview board from 22 Dec 2026 showing retired motifs or retired type choices. Use DESIGN.md and design-library/kit/reference/ for new work."
     },
     {
       "id": "site:docs/design/v2-handoff/previews/04-instrument-mono-showdown.png",
@@ -21807,7 +21814,7 @@
       "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
       "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
       "format": "png",
-      "status": "canonical",
+      "status": "reference",
       "dependencies": [],
       "licence": "Stamped Energy",
       "whereUsedOnSite": [
@@ -21815,7 +21822,8 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 454306
+      "bytes": 454306,
+      "notes": "Reference only, 26 Dec 2026: first-handoff preview board from 22 Dec 2026 showing retired motifs or retired type choices. Use DESIGN.md and design-library/kit/reference/ for new work."
     },
     {
       "id": "site:docs/design/v2-handoff/svg/v2-01-beethoven-16band-dark.svg",
@@ -21826,7 +21834,7 @@
       "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
       "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
       "format": "svg",
-      "status": "canonical",
+      "status": "reference",
       "dependencies": [],
       "licence": "Stamped Energy",
       "whereUsedOnSite": [
@@ -21834,7 +21842,8 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 2328
+      "bytes": 2328,
+      "notes": "Reference only, 26 Dec 2026: the 16-band Beethoven motif is retired from page design (DESIGN.md). Kept as a historical record. Do not copy it into new pages."
     },
     {
       "id": "site:docs/design/v2-handoff/svg/v2-02-beethoven-16band-light.svg",
@@ -21845,7 +21854,7 @@
       "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
       "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
       "format": "svg",
-      "status": "canonical",
+      "status": "reference",
       "dependencies": [],
       "licence": "Stamped Energy",
       "whereUsedOnSite": [
@@ -21853,7 +21862,8 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 2308
+      "bytes": 2308,
+      "notes": "Reference only, 26 Dec 2026: the 16-band Beethoven motif is retired from page design (DESIGN.md). Kept as a historical record. Do not copy it into new pages."
     },
     {
       "id": "site:docs/design/v2-handoff/svg/v2-03-vernier-datum-ruler.svg",
@@ -26017,7 +26027,7 @@
       "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
       "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
       "format": "svg",
-      "status": "canonical",
+      "status": "reference",
       "dependencies": [],
       "licence": "Stamped Energy",
       "whereUsedOnSite": [
@@ -26025,7 +26035,8 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 2292
+      "bytes": 2292,
+      "notes": "Reference only, 26 Dec 2026: the 16-band Beethoven motif is retired from page design (DESIGN.md). Kept as a historical record. Do not copy it into new pages."
     },
     {
       "id": "site:public/brand/v2/v2-02-beethoven-16band-light.svg",
@@ -26036,7 +26047,7 @@
       "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
       "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
       "format": "svg",
-      "status": "canonical",
+      "status": "reference",
       "dependencies": [],
       "licence": "Stamped Energy",
       "whereUsedOnSite": [
@@ -26044,7 +26055,8 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 2308
+      "bytes": 2308,
+      "notes": "Reference only, 26 Dec 2026: the 16-band Beethoven motif is retired from page design (DESIGN.md). Kept as a historical record. Do not copy it into new pages."
     },
     {
       "id": "site:public/brand/v2/v2-03-vernier-datum-ruler.svg",
@@ -26055,7 +26067,7 @@
       "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
       "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
       "format": "svg",
-      "status": "canonical",
+      "status": "superseded",
       "dependencies": [],
       "licence": "Stamped Energy",
       "whereUsedOnSite": [
@@ -26063,7 +26075,8 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 5137
+      "bytes": 5137,
+      "notes": "Superseded 26 Dec 2026: Vernier rulers are retired from page design (DESIGN.md). Uses retired IBM Plex Mono. Reference only."
     },
     {
       "id": "site:public/brand/v2/v2-04-signal-path-world-model.svg",
@@ -26074,7 +26087,7 @@
       "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
       "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
       "format": "svg",
-      "status": "canonical",
+      "status": "superseded",
       "dependencies": [],
       "licence": "Stamped Energy",
       "whereUsedOnSite": [
@@ -26082,7 +26095,8 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 2605
+      "bytes": 2605,
+      "notes": "Superseded 26 Dec 2026: signal-path routing is retired from page design (DESIGN.md). Uses retired Inter Tight and IBM Plex Mono. Reference only."
     },
     {
       "id": "site:lib/content/exploded-machines.ts",

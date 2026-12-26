@@ -41,10 +41,10 @@ motion-easing:
 typography:
   display:
     fontFamily: Hanken Grotesk
-    weights: '400 500'
+    weights: '400 500 600'
     minSizePx: 24
     letterSpacing: '-0.03em to -0.038em'
-    lineHeight: '0.94 to 1.06'
+    lineHeight: '1.05 to 1.15'
   body-ui:
     fontFamily: DM Sans
     weights: '400 500'
@@ -60,7 +60,7 @@ rounded:
 spacing:
   section-y-sm: 4rem
   section-y-md: 5.5rem
-  section-y-lg: 7.5rem
+  section-y-lg: 7.5rem  # 88px and 120px: allowed 8px multiples for page-band vertical rhythm
   space-1: 4px
   space-2: 8px
   space-3: 12px
@@ -106,9 +106,9 @@ Swiss editorial industrial: pure white editorial chapters, obsidian dark bands, 
 
 **Contrast on orange (26 Dec 2026):** On `#F75440` orange fills, white text only: primary buttons >= 14px weight 600 (brand exception), full orange bands/footer >= 24px (3.33:1 WCAG large text). No small white text on orange, and no dark/obsidian text or buttons on orange. Small orange text on light surfaces uses `#C2361F`.
 
-**Brand colour pairing (Vinayak, 26 Dec 2026):** **DO NOT put `#F75440` orange on top of `#0B0E11` black/obsidian.** Even though `#F75440` on `#0B0E11` passes WCAG at 5.80:1, it is disallowed by Stamped's brand pairing rule. Use orange on white, white on orange (buttons >= 14px weight 600, or bands >= 24px), or white on black. `design-library/kit/reference/home-limits-desktop.jpg` is a legacy frame from before 26 Dec 2026 that shows orange on an obsidian chapter. It is pending Vinayak's call and must NOT be copied for new work.
+**Brand colour pairing (Vinayak, 26 Dec 2026):** **DO NOT put `#F75440` orange on top of `#0B0E11` black/obsidian.** Even though `#F75440` on `#0B0E11` passes WCAG at 5.80:1, it is disallowed by Stamped's brand pairing rule. Use orange on white, white on orange (buttons >= 14px weight 600, or bands >= 24px), or white on black. `design-library/kit/reference/home-limits-desktop.jpg` and `design-library/kit/reference/home-limits-phone.jpg` are legacy frames from before 26 Dec 2026 that show orange on an obsidian chapter. They are pending Vinayak's call and must NOT be copied for new work.
 
-**WCAG 2.2 AA contrast table (verified 26 Dec 2026):** normal text >= 4.5:1; large text (>= 24px regular or >= 18.66px bold) and non-text UI components, icons, meaningful borders and focus rings >= 3:1. The `#F75440` focus ring is 3.33:1 and passes 3:1. The `#E5E7EB` hairline is 1.24:1 and is decorative only.
+**WCAG 2.2 AA contrast table (verified 26 Dec 2026):** normal text >= 4.5:1; large text (>= 24px regular or >= 18.66px bold) and non-text UI components, icons, meaningful borders and focus rings >= 3:1. The `#F75440` focus ring is 3.33:1 and passes 3:1 on light surfaces. Focus rings and outline button borders on `#0B0E11` obsidian sections switch to `#FFFFFF`, never `#F75440`. Outline button labels under 24px on light surfaces use `#0B0E11` or `#C2361F`. The `#E5E7EB` hairline is 1.24:1 and is decorative only.
 
 | Foreground | Background | Ratio | Use |
 |---|---|---|---|
@@ -119,7 +119,8 @@ Swiss editorial industrial: pure white editorial chapters, obsidian dark bands, 
 | `#25774F` | `#FFFFFF` | 5.48:1 | Verified state |
 | `#D0312D` | `#FFFFFF` | 5.05:1 (4.62:1 on `#FEF2F2`) | Fault state |
 | `#C2361F` | `#FFFFFF` | 5.47:1 (5.06:1 on `#F6F6F7`) | Small orange text on light surfaces |
-| `#F75440` | `#FFFFFF` | 3.33:1 | Large text, marks, button labels only as above |
+| `#F75440` | `#FFFFFF` | 3.33:1 | Large text (>= 24px), marks and focus rings. Small orange text on `#FFFFFF` must use `#C2361F` |
+| `#FFFFFF` | `#F75440` | 3.33:1 | Primary buttons >= 14px weight 600 (brand exception); full orange bands and the footer >= 24px only |
 | `#F75440` | `#0B0E11` | 5.80:1 | Passes WCAG, **disallowed by the brand pairing rule** |
 | `#E5E7EB` | `#FFFFFF` | 1.24:1 | Decorative hairline only |
 
@@ -169,7 +170,7 @@ On web, bump anatomy highlight stroke from ~0.6px to ~1.4px for legibility on wh
 
 Fixed-fluid hybrid grid: max-width 1440px, `.container-page` and `.section-y` rhythm in `app/globals.css` (4rem / 5.5rem / 7.5rem vertical padding).
 
-**Spacing scale:** 4, 8, 12, 16, 24, 32, 48, 64, 96px, shared with the product repo. Keep gaps inside a group (heading to its paragraph, label to its value) about half the gap to the next group or less, and section gaps about twice the gap between groups. Use whitespace before borders.
+**Spacing scale:** 4, 8, 12, 16, 24, 32, 48, 64, 96px, shared with the product repo. `section-y-md` (`5.5rem`, 88px) and `section-y-lg` (`7.5rem`, 120px) are allowed 8px multiples for page-band vertical rhythm, used alongside the 4 to 96px component spacing scale. Keep gaps inside a group (heading to its paragraph, label to its value) about half the gap to the next group or less, and section gaps about twice the gap between groups. Use whitespace before borders.
 
 **Fixed nav mark:** a collapsed or fixed nav mark needs a solid backing and a top safe zone (mark height plus 16px), or docks to a top corner on phones, so it never overlaps headlines, charts or tables. Backing is white with the orange mark on light sections, obsidian with a white mark on dark sections. On phones, dock it to a top corner with a 16px inset from the top and side edges. Keep its tap target at least 48x48px. Check at 0, 25, 50, 75 and 100% of scroll progress at 1440px and 390px.
 
@@ -178,6 +179,8 @@ Fixed-fluid hybrid grid: max-width 1440px, `.container-page` and `.section-y` rh
 The full DO / DO NOT rules and the numbered Pre-Ship Verification Checklist are in [`../../DESIGN.md`](../../DESIGN.md), sections 5b and 5c. Summary:
 
 - **Hierarchy:** 1 primary focal point per screen or section; 3 to 4 levels using size plus weight plus value or colour; pass the 25% squint test; never two competing primary CTAs in one viewport.
+- **Restraint:** keep 85 to 90% of every viewport in neutral white or obsidian ground and ink; reserve `#F75440` strictly for primary CTAs, active state and single focal points.
+- **Consistency:** same job = same look; different job = different look. Same-role components share identical styling, spacing and radii; distinct roles (primary vs secondary action, status badge vs clickable filter) must look clearly different. No mismatched corner radii and no cramped margins.
 - **Proximity:** 4/8px scale (4, 8, 12, 16, 24, 32, 48, 64, 96px); inner gaps <= 0.5x the gap between groups (inner <= 16px, groups >= 32px, sections >= 64px); whitespace before borders; heavy dividers only at major section breaks; bank freed whitespace into margins.
 - **Grid:** one column grid and consistent outer margins; shared baselines across sibling and footer columns; optical alignment for curves, circles, icons and hanging punctuation; left-aligned prose, never justified; centred text at most 2 to 3 short display lines; matching frame margins across pages.
 - **Type:** 45 to 75ch on desktop, 30 to 50ch on phones; display leading 1.05 to 1.15, body 1.45 to 1.6; scale ratio 1.2 to 1.25 UI, 1.25 to 1.333+ editorial; discrete steps, no sibling roles within 2px; `tabular-nums` when Azeret Mono is omitted on marketing charts; no silent clipping with `overflow: hidden`.

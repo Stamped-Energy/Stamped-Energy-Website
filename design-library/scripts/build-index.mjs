@@ -461,6 +461,24 @@ const SUPERSEDED_EXTRA_NOTES = new Map([
   ["design-library/brand/brand-directions-v3/BRIEF.md", "Superseded 26 Dec 2026: shared brief for brand directions v3; boards A, B and C are all superseded. Use DESIGN.md and kit/reference/."],
 ]);
 
+// Status overrides for retired motifs, first-handoff previews and legacy frames (26 Dec 2026).
+const VERNIER_PUBLIC_NOTE = SUPERSEDED_SITE_DOCS.get("docs/design/v2-handoff/svg/v2-03-vernier-datum-ruler.svg");
+const SIGNAL_PUBLIC_NOTE = SUPERSEDED_SITE_DOCS.get("docs/design/v2-handoff/svg/v2-04-signal-path-world-model.svg");
+const BEETHOVEN_NOTE =
+  "Reference only, 26 Dec 2026: the 16-band Beethoven motif is retired from page design (DESIGN.md). Kept as a historical record. Do not copy it into new pages.";
+const PREVIEW_NOTE =
+  "Reference only, 26 Dec 2026: first-handoff preview board from 22 Dec 2026 showing retired motifs or retired type choices. Use DESIGN.md and design-library/kit/reference/ for new work.";
+const LEGACY_LIMITS_NOTE =
+  "Legacy frame from before 26 Dec 2026 that shows #F75440 orange on an #0B0E11 obsidian chapter. Pending Vinayak's call. Must NOT be copied for new work; use white on black.";
+const STATUS_OVERRIDES = new Map([
+  ["public/brand/v2/v2-03-vernier-datum-ruler.svg", ["superseded", VERNIER_PUBLIC_NOTE]],
+  ["public/brand/v2/v2-04-signal-path-world-model.svg", ["superseded", SIGNAL_PUBLIC_NOTE]],
+  ...["public/brand/v2/v2-01-beethoven-16band-dark.svg", "public/brand/v2/v2-02-beethoven-16band-light.svg", "docs/design/v2-handoff/svg/v2-01-beethoven-16band-dark.svg", "docs/design/v2-handoff/svg/v2-02-beethoven-16band-light.svg"].map((f) => [f, ["reference", BEETHOVEN_NOTE]]),
+  ...["01-brand-elements-and-beethoven.png", "02-crop-hero.png", "02-crop-plates.png", "02-crop-proof-closing.png", "02-crop-world-model.png", "04-instrument-mono-showdown.png"].map((f) => ["docs/design/v2-handoff/previews/" + f, ["reference", PREVIEW_NOTE]]),
+  ["design-library/kit/reference/home-limits-desktop.jpg", ["reference", LEGACY_LIMITS_NOTE]],
+  ["design-library/kit/reference/home-limits-phone.jpg", ["reference", LEGACY_LIMITS_NOTE]],
+]);
+
 // Compute summary counts
 const byType = {};
 const byStatus = {};
@@ -473,6 +491,11 @@ for (const it of items) {
   if (SUPERSEDED_SITE_DOCS.has(it.path)) {
     it.status = "superseded";
     it.notes = SUPERSEDED_SITE_DOCS.get(it.path);
+  }
+  if (STATUS_OVERRIDES.has(it.path)) {
+    const [st, note] = STATUS_OVERRIDES.get(it.path);
+    it.status = st;
+    it.notes = note;
   }
   byType[it.type] = (byType[it.type] || 0) + 1;
   byStatus[it.status] = (byStatus[it.status] || 0) + 1;

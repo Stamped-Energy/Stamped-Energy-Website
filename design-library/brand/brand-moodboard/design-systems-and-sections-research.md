@@ -1,5 +1,7 @@
 # Stamped Brand & Foundations: Design Systems, Full-Page Sections & Motion Research Dossier
 
+> **Historical research.** This dossier dates from 21 Dec 2026, before the 26 Dec 2026 lock. It records earlier directions (Inter Tight, warm-stone grounds, light display weights) that are now retired. For current rules use `DESIGN.md` and `docs/design/brand-tokens.md`.
+
 **Date:** 21 Dec 2026
 **Prepared by:** Design
 **Locked Base Direction:** **B1+ Architectural Industrial** (B1 obsidian-to-warm-stone architectural gravity + B2 bold flat Stamped orange `#F75440` signal/poster/chapter power only)

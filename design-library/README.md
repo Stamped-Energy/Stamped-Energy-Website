@@ -26,8 +26,8 @@ One self-contained library for agents and designers working on `Stamped-Energy/S
 | `mascot/` | Product UI mascot engine & React components (MIT bloub base, includes newer `calm` reduced-motion mode). Website copy in `components/v2/mascot/StampedMascot.tsx` is indexed in place | `stamped` (`ab0f7657`) |
 | `motion/` | Clapboard Remotion film sources (`stamped-film`, `-v2`, `-agents`, `-day`, `-rewind`, `motion-design-SKILL.md`) as reference + Hairline (MIT) reference notes. Website motion components in `components/v2/` and `components/motion-slots/` are indexed in place | `clapboard` (`c29c6cd`), Hairline |
 | `components/` | Figma element boards (`01–11`, `ui-01–04`), product UI CSS styles (30 files) and React effect hooks (8 files), product UI spec & 11 Mermaid diagrams | `stamped-external` (`eafa12f`), `stamped` (`ab0f7657`) |
-| `tokens/` | `stamped-tokens.yaml`, `stamped-design-system.md`, `design-system.md`, `operational-ui-design.md`. Locked website tokens live in `styles/theme.css` and `docs/design/brand-tokens.md` | `stamped-external` (`eafa12f`) |
-| `brand/` | Brand book (HTML volumes 01–05), brand directions v3 (boards A/B/C; C is superseded), moodboard provenance & teardowns, clapboard brand pack, footer reference pointer | `stamped-external` (`eafa12f`), `clapboard` (`c29c6cd`) |
+| `tokens/` | `stamped-tokens.yaml`, `stamped-design-system.md`, `design-system.md` (superseded), `operational-ui-design.md`. Locked website tokens live in `styles/theme.css` and `docs/design/brand-tokens.md` | `stamped-external` (`eafa12f`) |
+| `brand/` | Brand book (HTML volumes 01–05), brand directions v3 (boards A/B/C and BRIEF.md are all superseded), moodboard provenance & teardowns, clapboard brand pack, footer reference pointer | `stamped-external` (`eafa12f`), `clapboard` (`c29c6cd`) |
 | `gallery/` | Static local HTML gallery (never a site route or sitemap entry) | generated/maintained here |
 | `scripts/` | Splitter, index builder, verifier, and bundle-isolation checker | maintained here |
 
@@ -69,7 +69,9 @@ These older boards and documents are marked `superseded` in `index.json` and sho
 - `brand/brand-directions-v3/board-a-the-stamp.svg` and `board-b-engineering-record.svg` (board C was already superseded), plus `brand/brand-directions-v3/BRIEF.md`
 - `tokens/design-system.md` (7 Dec workbench doc: Spline Sans Mono, warm-stone neutrals)
 - `docs/design/how-it-works-page.md` (retired first-version page)
-- `docs/design/v2-handoff/svg/v2-03-vernier-datum-ruler.svg`, `docs/design/v2-handoff/svg/v2-04-signal-path-world-model.svg` and `docs/design/v2-handoff/motion-prototype.html` (retired motifs; Inter Tight and IBM Plex Mono)
+- `docs/design/v2-handoff/svg/v2-03-vernier-datum-ruler.svg`, `docs/design/v2-handoff/svg/v2-04-signal-path-world-model.svg`, their copies `public/brand/v2/v2-03-vernier-datum-ruler.svg` and `public/brand/v2/v2-04-signal-path-world-model.svg`, and `docs/design/v2-handoff/motion-prototype.html` (retired motifs; Inter Tight and IBM Plex Mono)
+
+Marked `reference` (not canonical) in `index.json`: the Beethoven draws `v2-01-beethoven-16band-dark.svg` and `v2-02-beethoven-16band-light.svg` in `docs/design/v2-handoff/svg/` and `public/brand/v2/` (retired motif), the `docs/design/v2-handoff/previews/` PNGs (first-handoff boards), and `kit/reference/home-limits-desktop.jpg` and `kit/reference/home-limits-phone.jpg` (legacy frames from before 26 Dec 2026 that show orange on obsidian, pending Vinayak's call, not to be copied).
 
 `scripts/build-index.mjs` keeps these statuses when the index is rebuilt.
 

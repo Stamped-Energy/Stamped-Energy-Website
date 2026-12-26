@@ -41,7 +41,7 @@ typography:
     fontFamily: "DM Sans, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
-    lineHeight: 1.65
+    lineHeight: 1.5
     weightsLoaded: "400 500"
     maxSizePx: 20
   label:
@@ -63,7 +63,7 @@ rounded:
 spacing:
   section-y-sm: "4rem"
   section-y-md: "5.5rem"
-  section-y-lg: "7.5rem"
+  section-y-lg: "7.5rem"  # 88px and 120px: allowed 8px multiples for page-band vertical rhythm
   space-1: "4px"
   space-2: "8px"
   space-3: "12px"
@@ -160,7 +160,7 @@ Runtime chrome: `styles/theme.css` only. Do not introduce competing corals or se
 - **Contrast on orange:** On `#F75440` orange fills, white text only: primary buttons >= 14px weight 600 (brand exception), full orange bands/footer >= 24px (3.33:1 WCAG large text). No small white text on orange, and no dark/obsidian text or buttons on orange.
 - **Orange contrast ratio (26 Dec 2026):** White on `#F75440` is **3.33:1**. It is allowed on primary buttons as a brand exception (keep labels 14px weight 600 or larger). On full orange bands and the orange footer it is allowed **only when the text is 24px or larger** (WCAG AA large text, 3:1). Never put small white text (under 24px) on `#F75440`; use a larger size, or move that text onto white or obsidian.
 - **Small orange text:** Use `--accent-text` `#C2361F` (Pending runtime wire-up in `styles/theme.css`.) for orange text under 24px on light surfaces. It is 5.47:1 on `#FFFFFF` and 5.06:1 on `#F6F6F7`, so it passes WCAG AA. Keep `#F75440` for fills, marks, and large text (24px or larger).
-- **Brand colour pairing (Vinayak, 26 Dec 2026):** **DO NOT put `#F75440` orange on top of `#0B0E11` black/obsidian.** Even though `#F75440` on `#0B0E11` passes WCAG at 5.80:1, it is disallowed by Stamped's brand pairing rule. Use orange on white, white on orange (buttons >= 14px weight 600, or bands >= 24px), or white on black. Orange marks, icons, curves or text on an obsidian chapter are recoloured white. `design-library/kit/reference/home-limits-desktop.jpg` is a legacy frame from before 26 Dec 2026 that shows orange on an obsidian chapter. It is pending Vinayak's call and must NOT be copied for new work.
+- **Brand colour pairing (Vinayak, 26 Dec 2026):** **DO NOT put `#F75440` orange on top of `#0B0E11` black/obsidian.** Even though `#F75440` on `#0B0E11` passes WCAG at 5.80:1, it is disallowed by Stamped's brand pairing rule. Use orange on white, white on orange (buttons >= 14px weight 600, or bands >= 24px), or white on black. Orange marks, icons, curves or text on an obsidian chapter are recoloured white. `design-library/kit/reference/home-limits-desktop.jpg` and `design-library/kit/reference/home-limits-phone.jpg` are legacy frames from before 26 Dec 2026 that show orange on an obsidian chapter. They are pending Vinayak's call and must NOT be copied for new work.
 
 ## 3. Typography
 
@@ -183,7 +183,7 @@ Loaded in `app/layout.tsx`; wired in `app/globals.css`.
 - **Monumental display:** Hanken 500 (Light 300 retired per Brand Book v1.1), 40 to 80px responsive hero scale, tracking ~-0.038em, leading 1.05 to 1.15.
 - **Section display:** Hanken 400–500, tracking ~-0.03em, leading ~1.06.
 - **Body:** DM Sans 400, 1rem, 45 to 75ch on desktop and 30 to 50ch on phones.
-- **Labels on drawings:** Hanken 500 in sentence case, 14px on desktop and 12px on phones. Uppercase mono labels are retired.
+- **Labels on drawings:** Hanken 500 in sentence case, 14px on desktop and 12px on phones. Uppercase mono labels are retired. This is the sole documented exception to the rule that Hanken Grotesk is used at 24px and larger; do not extend it to any other text under 24px.
 
 ### Type steps and data type (26 Dec 2026)
 
@@ -195,7 +195,7 @@ Loaded in `app/layout.tsx`; wired in `app/globals.css`.
 
 ## 4. Motion & easing
 
-Spec: [`docs/design/v2-handoff/FORGIS_MOTION_STUDY.md`](v2-handoff/FORGIS_MOTION_STUDY.md). Prototype: [`motion-prototype.html`](v2-handoff/motion-prototype.html).
+Spec: [`docs/design/v2-handoff/FORGIS_MOTION_STUDY.md`](v2-handoff/FORGIS_MOTION_STUDY.md). Prototype: [`motion-prototype.html`](v2-handoff/motion-prototype.html) (superseded).
 
 ```css
 --ease-expo-out: cubic-bezier(0.19, 1, 0.22, 1);
@@ -216,7 +216,7 @@ No bounce, elastic, or layout-thrash animations on chrome.
 
 Flat / tonal. Depth from white vs `#F6F6F7` plates and 1px `#E5E7EB` borders — not stacked shadows.
 
-- **Buttons:** Primary coral + white text; secondary obsidian + white; outline transparent + 2px primary border. Focus: `ring-primary`.
+- **Buttons:** Primary coral + white text; secondary obsidian + white; outline transparent + 2px primary border. Focus: `ring-primary`. Focus rings and outline button borders on `#0B0E11` obsidian sections switch to `#FFFFFF`, never `#F75440`. Outline button labels under 24px on light surfaces use `#0B0E11` or `#C2361F`.
 - **Navbar:** Fixed frosted bar at top; retracts on scroll down past `96px` to a centered `48px×48px` frosted capsule showing only the rotating vector mark; expands on scroll up, hover, focus, or tap (`EditorialNavbar.tsx`).
 - **Rhythm:** `.section-y` and `.container-page` in `globals.css`.
 
@@ -225,7 +225,7 @@ Flat / tonal. Depth from white vs `#F6F6F7` plates and 1px `#E5E7EB` borders —
 
 ### Spacing scale
 
-Use the 4/8px scale shared with the product repo (`stamped/docs/product-shape/DESIGN.md`): 4, 8, 12, 16, 24, 32, 48, 64, 96px. Avoid one-off nudges between these steps.
+Use the 4/8px scale shared with the product repo (`stamped/docs/product-shape/DESIGN.md`): 4, 8, 12, 16, 24, 32, 48, 64, 96px. Avoid one-off nudges between these steps. `section-y-md` (`5.5rem`, 88px) and `section-y-lg` (`7.5rem`, 120px) are allowed 8px multiples for page-band vertical rhythm, used alongside the 4 to 96px component spacing scale.
 
 ### Proximity
 
@@ -253,6 +253,8 @@ These rules apply to every new Stamped screen, page, board, deck and graphic. Th
 - DO build **3 to 4 distinct levels** (primary, secondary, supporting, meta) using size **plus** weight **plus** value or colour contrast. DO NOT separate levels by size alone.
 - DO pass the **25% squint test**: zoom the render to 25% or blur it. The main subject, the primary heading and the section boundaries must still read at once.
 - DO NOT place two competing primary CTAs in one viewport. One filled primary action; any second action is a text link or an outline button.
+- DO keep **85 to 90%** of every viewport in neutral white or obsidian ground and ink. Reserve `#F75440` strictly for primary CTAs, active state and single focal points.
+- DO follow **same job = same look; different job = different look**. Components that serve the same role share identical styling, spacing and radii. Distinct roles (for example a primary versus a secondary action, or a status badge versus a clickable filter) must look clearly different.
 
 ### 2. Gestalt proximity and spacing
 
@@ -285,7 +287,7 @@ These rules apply to every new Stamped screen, page, board, deck and graphic. Th
 
 - DO keep normal text at **>= 4.5:1**.
 - DO keep large text (**>= 24px** regular, or **>= 18.66px** bold) at **>= 3:1**.
-- DO keep non-text UI components, icons, meaningful borders and focus rings at **>= 3:1**. The `#F75440` focus ring is 3.33:1 and passes 3:1. The `#E5E7EB` hairline is 1.24:1 and is decorative only; it must never be the only cue for a control boundary or state.
+- DO keep non-text UI components, icons, meaningful borders and focus rings at **>= 3:1**. The `#F75440` focus ring is 3.33:1 and passes 3:1 on light surfaces. Focus rings and outline button borders on `#0B0E11` obsidian sections switch to `#FFFFFF`, never `#F75440`. Outline button labels under 24px on light surfaces use `#0B0E11` or `#C2361F`. The `#E5E7EB` hairline is 1.24:1 and is decorative only; it must never be the only cue for a control boundary or state.
 - DO protect figure-ground separation over busy or bright photography or video: use a scrim, an opaque plate, or a cased stroke so text and marks never wash out.
 - On `#F75440` orange fills, white text only: primary buttons **>= 14px weight 600** (brand exception), full orange bands and the footer **>= 24px** (3.33:1, WCAG large text). No small white text on orange, and no dark or obsidian text or buttons on orange.
 - Small orange text under 24px on light surfaces uses `#C2361F` (5.47:1 on white).
@@ -299,7 +301,8 @@ These rules apply to every new Stamped screen, page, board, deck and graphic. Th
 | `#25774F` | `#FFFFFF` | 5.48:1 | Verified state |
 | `#D0312D` | `#FFFFFF` | 5.05:1 (4.62:1 on `#FEF2F2`) | Fault state |
 | `#C2361F` | `#FFFFFF` | 5.47:1 (5.06:1 on `#F6F6F7`) | Small orange text on light surfaces |
-| `#F75440` | `#FFFFFF` | 3.33:1 | Large text, marks, button labels only as above |
+| `#F75440` | `#FFFFFF` | 3.33:1 | Large text (>= 24px), marks and focus rings. Small orange text on `#FFFFFF` must use `#C2361F` |
+| `#FFFFFF` | `#F75440` | 3.33:1 | Primary buttons >= 14px weight 600 (brand exception); full orange bands and the footer >= 24px only |
 | `#F75440` | `#0B0E11` | 5.80:1 | Passes WCAG, **disallowed by the brand pairing rule** |
 | `#E5E7EB` | `#FFFFFF` | 1.24:1 | Decorative hairline only |
 
@@ -308,7 +311,7 @@ These rules apply to every new Stamped screen, page, board, deck and graphic. Th
 - **DO NOT put `#F75440` orange on top of `#0B0E11` black or obsidian.** This covers orange text, marks, icons, curves, chart lines and buttons on an obsidian ground.
 - Even though `#F75440` on `#0B0E11` passes WCAG at **5.80:1**, it is disallowed by Stamped's brand pairing rule. Passing contrast is not a reason to use it.
 - DO use orange on white, white on orange (buttons >= 14px weight 600, or bands >= 24px), or white on black.
-- `design-library/kit/reference/home-limits-desktop.jpg` is a legacy frame from before 26 Dec 2026 that shows orange on an obsidian chapter. It is pending Vinayak's call and **must NOT be copied** for new work.
+- `design-library/kit/reference/home-limits-desktop.jpg` and `design-library/kit/reference/home-limits-phone.jpg` are legacy frames from before 26 Dec 2026 that show orange on an obsidian chapter. They are pending Vinayak's call and **must NOT be copied** for new work.
 
 ### 7. Fixed nav mark
 
@@ -330,7 +333,7 @@ Run every item before calling design work done. Record any failure and fix it be
 5. **Spacing ratio:** inner gaps <= 0.5x the gap between groups (inner <= 16px, groups >= 32px, sections >= 64px), all values on the 4/8px scale, whitespace before borders.
 6. **Discrete type steps:** every size is on the step list, and no sibling roles are within 2px of each other.
 7. **Nav mark overlap:** capture 0, 25, 50, 75 and 100% scroll at 1440px and 390px; the collapsed mark never covers content, keeps its 48x48px tap target and its 16px phone corner inset.
-8. **Orphans, gutters and clipping:** no orphan words in headings, even column gutters, shared baselines, and no text or labels clipped by `overflow: hidden`.
+8. **Orphans, gutters, clipping, radii and margins:** no orphan words in headings, even column gutters, shared baselines, no text or labels clipped by `overflow: hidden`, no mismatched corner radii between components with the same role, and no cramped margins.
 9. **Font loading:** Hanken Grotesk, DM Sans and Azeret Mono actually load (check computed `font-family`), with no fallback or retired face rendering.
 
 ## 6. Do's and don'ts

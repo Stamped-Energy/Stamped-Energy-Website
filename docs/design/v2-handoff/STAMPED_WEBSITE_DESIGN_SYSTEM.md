@@ -22,6 +22,7 @@
 - **Obsidian (Dark chapters, hero ground, footer):** `#0B0E11`
 - **Stamped Signal Orange (Single brand accent & primary CTA):** `#F75440`
   - **Hard contrast rule:** On `#F75440` orange fills, white text only: primary buttons >= 14px weight 600 (brand exception), full orange bands/footer >= 24px (3.33:1 WCAG large text). No small white text on orange, and no dark/obsidian text or buttons on orange.
+  - **Small orange text:** orange text under 24px on light surfaces uses `--accent-text: #C2361F` (5.47:1 on `#FFFFFF`, 5.06:1 on `#F6F6F7`). Pending runtime wire-up in `styles/theme.css`.
   - **Brand pairing rule:** **DO NOT put `#F75440` orange on top of `#0B0E11` black/obsidian.** Even though `#F75440` on `#0B0E11` passes WCAG at 5.80:1, it is disallowed by Stamped's brand pairing rule. Use orange on white, white on orange (buttons >= 14px weight 600, or bands >= 24px), or white on black.
 - **Brushed Steel / Secondary ink:** `#334155` / `#475569`
 - **7 Dec Product UI Semantic Colours (verification/UI panels only, ZERO amber/yellow, ZERO literal hex codes printed in public UI):**
@@ -36,7 +37,7 @@
 Every visual device has one clear job. Do NOT repeat motifs across every section:
 
 1. **Full-Bleed Ambient Plant Video Hero (Hero only):**
-   - Full-bleed dark-graded looping industrial plant footage (molten steel / press hall / real plant floor), directional bottom-left dark scrim for >= 9:1 contrast, floating translucent dark top nav, monumental `500` `Hanken Grotesk` headline overlaid cleanly on top, concise 2-line subline, quiet `SCROLL TO EXPLORE` cue.
+   - Full-bleed dark-graded looping industrial plant footage (molten steel / press hall / real plant floor), directional bottom-left dark scrim for >= 9:1 contrast, floating translucent dark top nav, monumental `500` `Hanken Grotesk` headline overlaid cleanly on top, concise 2-line subline.
    - **Zero circular arcs in the hero.**
 2. **Vernier & Calibration Scales (retired from page design, reference only):**
    - 12-column datum ruler (`svg/v2-03-vernier-datum-ruler.svg`), fine 1px hairline grids, L-bracket corner registration marks, and subtle stepped ticks.
@@ -52,13 +53,13 @@ Every visual device has one clear job. Do NOT repeat motifs across every section
 ---
 
 ## 4. Forgis-Inspired Motion & Animation System
-Full live DOM/CSS/GSAP audit of `https://www.forgis.com` is included in `./FORGIS_MOTION_STUDY.md`, and a working interactive reference prototype is at `./motion-prototype.html`.
+Full live DOM/CSS/GSAP audit of `https://www.forgis.com` is included in `./FORGIS_MOTION_STUDY.md`, and a working interactive reference prototype is at `./motion-prototype.html` (superseded).
 - **Primary easing:** `--ease-expo-out: cubic-bezier(0.19, 1, 0.22, 1)` (instant takeoff, zero bounce, calm mechanical settle).
 - **Wipe / band easing:** `--ease-quart-inout: cubic-bezier(0.77, 0, 0.175, 1)`.
 - **Hero video scroll parallax:** `translate3d(0, scrollY * 0.35, 0)` inside overflow-clipped hero container.
 - **Masked headline reveal:** Line-by-line `translateY(108%) -> 0` inside `overflow: hidden` masks (`0.95s`, `0.09s` stagger, `--ease-expo-out`).
-- **Scroll-triggered SVG draws:** `stroke-dashoffset` draw on Signal-Path topology lines (`1.1s`) and monograph plate callouts (`0.55s`).
-- **Rare Beethoven settle:** Single `18deg -> 0deg` angular settle on viewport entry / scroll scrub (`1.4s`, `--ease-expo-out`).
+- **Scroll-triggered SVG draws:** `stroke-dashoffset` draw on Signal-Path topology lines (`1.1s`, retired from page design) and monograph plate callouts (`0.55s`).
+- **Rare Beethoven settle (retired from page design):** Single `18deg -> 0deg` angular settle on viewport entry / scroll scrub (`1.4s`, `--ease-expo-out`).
 - **Respect `prefers-reduced-motion: reduce`.**
 - **Reject from Forgis:** yellow/orange glow gradients, floating spinning asterisk badge, fake live footer telemetry ticker, rounded grey pill cards.
 
@@ -78,7 +79,7 @@ Full live DOM/CSS/GSAP audit of `https://www.forgis.com` is included in `./FORGI
 - **This Handoff Folder (shared box):** `/workspace/design/stamped/website-handoff-2026-12-22/`
   - `STAMPED_WEBSITE_DESIGN_SYSTEM.md` (this spec)
   - `FORGIS_MOTION_STUDY.md` (live Forgis layout & animation audit)
-  - `motion-prototype.html` (working interactive reference)
+  - `motion-prototype.html` (superseded)
   - `svg/` (`v2-01-beethoven-16band-dark.svg`, `v2-02-beethoven-16band-light.svg`, `v2-03-vernier-datum-ruler.svg`, `v2-04-signal-path-world-model.svg`)
   - `previews/` (6 high-res PNG reference boards & spreads)
 - **PR #325 & #326 Machine Anatomy SVGs:** `Stamped-Energy/stamped-external` (`origin/main`, `design/machine-anatomy/`) and local box copies at `/workspace/design/stamped/pr-325/` and `/workspace/design/stamped/pr-326/`.
