@@ -50,13 +50,14 @@ All search and answer copy comes from `lib/content/`, mainly `icp.ts`, `landing.
 | Every marketing page | WebPage (or AboutPage, ContactPage, CollectionPage) with `dateModified`, BreadcrumbList |
 | `/` | SoftwareApplication, FAQPage, Speakable |
 | `/platform` | HowTo, FAQPage |
-| `/solutions/{process,quality,planning,maintenance}` | Service, FAQPage |
+| `/solutions/scrap-and-downtime`, `/solutions/energy-optimization`, `/solutions/predictive-maintenance`, `/compare/industrial-ai-vs-mes-scada-dashboards` | FAQPage |
+| `/solutions/{process,quality,planning,maintenance}` | Service, FAQPage (legacy agent URLs redirect to `/solutions#…`) |
 | `/industries/*` | FAQPage |
 | `/blog/*`, `/case-studies/*` | Article with Person authors |
 
 ### FAQs
 
-Visible FAQs and FAQPage schema come from the same arrays, so they cannot drift: `landingContent.faq`, `platformContent.faq`, each `solutionsContent.areas[].faq`, and each vertical page `faq`. Answers are written answer-first and use approved copy only. `/ai/faq.json` and `llms.txt` read the same arrays.
+Visible FAQs and FAQPage schema come from the same arrays, so they cannot drift: `landingContent.faq`, `platformContent.faq`, each `solutionsContent.areas[].faq`, buyer guide pages in `lib/content/buyer-pages.ts`, and each vertical page `faq`. Answers are written answer-first and use approved copy only. `/ai/faq.json` and `llms.txt` read the same arrays.
 
 ---
 
@@ -109,10 +110,10 @@ What still costs GEO points:
 | LinkedIn Company Page (`linkedin.com/company/stamped-ai`) | Done, in Organization `sameAs` |
 | Product showcase (`https://showcase.stamped.work`, replaces `demo.stamped.work`) | Done, in Organization `sameAs` and `llms.txt` |
 | Google Search Console: submit `sitemap.xml`, inspect key URLs after deploy | Registered; resubmit after deploy |
-| Bing Webmaster Tools (also feeds ChatGPT search and Copilot): import from Search Console | Not done |
+| Bing Webmaster Tools (also feeds ChatGPT search and Copilot): import from Search Console | Done (2026-12-26: verified via GSC import, sitemap active, IndexNow pinged for live sitemap URLs) |
 | Wikidata item for Stamped (then add its URL to `sameAs`) | Not done |
 | Crunchbase profile (then add to `sameAs`) | Not done |
-| Google Business Profile | Not done |
+| Google Business Profile | Live (`https://www.google.com/maps?cid=9317262778568897779`); pending founder pin fix from South Carolina, USA to India before adding to `sameAs` |
 | Rich Results Test on `/`, one solution page, one blog post | After deploy |
 
 When a new profile exists, add its URL to `sameAs` in `organizationSchema` (`lib/seo/schemas.ts`) and to `buildAiSummary` (`lib/seo/ai-discovery.ts`). The live product showcase is already listed as `SHOWCASE_URL` in `lib/seo/constants.ts`.
@@ -138,5 +139,6 @@ When a new profile exists, add its URL to `sameAs` in `organizationSchema` (`lib
 - ADR-040 (2026-10-03): audit-driven pass described here.
 - ADR-045 (2026-10-08): target terms (planning and scheduling, utilisation, throughput and bottlenecks, predictive maintenance, industrial intelligence, AI agents, energy and load, power quality, MES/ERP/SCADA convergence, decarbonisation, plant-floor decisions) placed in visible copy, browser titles and two new FAQs. Check Search Console impressions for them from mid-November.
 - 2026-12-14: consolidated metadata from open PRs #37, #39, #40 and #41 (process title, case-studies description, mechanism-first entity, quality root-cause description, build marker, furnace and maximum-demand post metadata, industries/contact/about descriptions, press mention). No visible page copy. Sitemap fallbacks for those routes set to 2026-12-14.
+- 2026-12-26: four indexable buyer-guide routes for AI search (`/solutions/scrap-and-downtime`, `/solutions/energy-optimization`, `/solutions/predictive-maintenance`, `/compare/industrial-ai-vs-mes-scada-dashboards`); `/platform` SCADA/MES/ERP sharpening; Bing Webmaster Tools marked done; GBP note updated.
 
 Related: `PROGRESS.md`, `DECISIONS.md`, `docs/copy/stamped-copy-v3.md`.

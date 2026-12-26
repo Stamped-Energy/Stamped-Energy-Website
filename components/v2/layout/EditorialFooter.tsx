@@ -9,9 +9,17 @@ type FooterLink = { label: string; href: string };
 
 const EXPLORE: readonly FooterLink[] = [
   { label: "Platform", href: "/platform" },
+  { label: "Agents", href: "/solutions" },
   { label: "Industries", href: "/industries" },
   { label: "Field Notes", href: "/case-studies" },
   { label: "About", href: "/about" },
+];
+
+const GUIDES: readonly FooterLink[] = [
+  { label: "Scrap and downtime", href: "/solutions/scrap-and-downtime" },
+  { label: "Energy optimization", href: "/solutions/energy-optimization" },
+  { label: "Predictive maintenance", href: "/solutions/predictive-maintenance" },
+  { label: "AI vs MES and SCADA", href: "/compare/industrial-ai-vs-mes-scada-dashboards" },
 ];
 
 const AGENTS: readonly FooterLink[] = [
@@ -68,9 +76,10 @@ export function EditorialFooter() {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-[1fr_1fr_1.5fr] lg:col-span-7 lg:gap-x-8">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-2 lg:col-span-7 lg:grid-cols-4 lg:gap-x-8">
             <LinkList title="Explore" links={EXPLORE} />
             <LinkList title="Agents" titleHref="/solutions" links={AGENTS} />
+            <LinkList title="Guides" links={GUIDES} />
             <div className="col-span-2 sm:col-span-1">
               <p className={TITLE}>Contact</p>
               <ul className="mt-3 md:mt-4">

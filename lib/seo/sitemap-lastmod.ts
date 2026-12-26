@@ -3,8 +3,12 @@ import { execSync } from "node:child_process";
 /** ISO date fallback when git file history is unavailable at build (e.g. shallow Vercel clone). */
 export const STATIC_PAGE_LAST_MODIFIED_FALLBACK: Record<string, string> = {
   "/": "2026-12-25",
-  "/platform": "2026-12-25",
+  "/platform": "2026-12-26",
   "/solutions": "2026-12-25",
+  "/solutions/scrap-and-downtime": "2026-12-26",
+  "/solutions/energy-optimization": "2026-12-26",
+  "/solutions/predictive-maintenance": "2026-12-26",
+  "/compare/industrial-ai-vs-mes-scada-dashboards": "2026-12-26",
   "/about": "2026-12-25",
   "/case-studies": "2026-12-23",
   "/contact": "2026-12-23",
@@ -22,6 +26,14 @@ const STATIC_PAGE_SOURCES: Record<string, string[]> = {
   "/case-studies": ["app/case-studies/page.tsx", "lib/content/caseStudies.ts", PAGE_SEO_SOURCE],
   "/contact": ["app/contact/page.tsx", PAGE_SEO_SOURCE],
   "/industries": ["app/industries/page.tsx", "lib/content/industries.ts", PAGE_SEO_SOURCE],
+  "/solutions/scrap-and-downtime": ["app/solutions/scrap-and-downtime/page.tsx", "lib/content/buyer-pages.ts", PAGE_SEO_SOURCE],
+  "/solutions/energy-optimization": ["app/solutions/energy-optimization/page.tsx", "lib/content/buyer-pages.ts", PAGE_SEO_SOURCE],
+  "/solutions/predictive-maintenance": ["app/solutions/predictive-maintenance/page.tsx", "lib/content/buyer-pages.ts", PAGE_SEO_SOURCE],
+  "/compare/industrial-ai-vs-mes-scada-dashboards": [
+    "app/compare/industrial-ai-vs-mes-scada-dashboards/page.tsx",
+    "lib/content/buyer-pages.ts",
+    PAGE_SEO_SOURCE,
+  ],
 };
 
 function gitLastModifiedForPath(filePath: string): Date | null {

@@ -5,6 +5,7 @@ import { useRef } from "react";
 
 import { usePlantCanvas } from "@/components/v2/plant/usePlantCanvas";
 import { RevealHeading } from "@/components/v2/shared/RevealHeading";
+import { platformContent } from "@/lib/content/platform";
 import { clamp, lerp, sampleWindow, smootherstep } from "@/lib/motion/scroll-curve";
 import { useTrack } from "@/lib/motion/useTrack";
 import { useOpeningClock, usePlantSprites } from "@/components/v2/plant/usePlantSprites";
@@ -227,12 +228,12 @@ export function PlatformPlantStage() {
             <RevealHeading
               as="h1"
               immediate
-              className="max-w-[17ch] text-balance font-display text-[clamp(2.6rem,6.4vw,6rem)] font-medium leading-[0.98] tracking-[-0.045em] text-on-surface"
+              className="max-w-[22ch] text-balance font-display text-[clamp(2.2rem,5.4vw,4.8rem)] font-medium leading-[1.02] tracking-[-0.042em] text-on-surface"
             >
-              A working model of your whole plant.
+              {platformContent.hero.title}
             </RevealHeading>
-            <p style={{ ["--enter-delay" as string]: "0.5s" }} className="v2-enter mt-5 max-w-[38ch] text-[1.05rem] leading-7 text-on-surface-variant md:text-[1.15rem]">
-              Built from your own records and the physics of each machine. Every change is tried here first.
+            <p style={{ ["--enter-delay" as string]: "0.5s" }} className="v2-enter mt-5 max-w-[42ch] text-[1.02rem] leading-7 text-on-surface-variant md:text-[1.08rem] md:leading-8">
+              {platformContent.hero.description}
             </p>
           </div>
 

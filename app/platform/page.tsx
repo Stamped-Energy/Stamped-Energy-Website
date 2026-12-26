@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { V2ClosingBand } from "@/components/v2/home/V2ClosingBand";
+import { BuyerGuidesStrip } from "@/components/v2/pages/BuyerGuidesStrip";
 import { DriftScene } from "@/components/v2/platform/DriftScene";
 import { PlugInScene } from "@/components/v2/platform/PlugInScene";
 import { PlatformPlantStage } from "@/components/v2/platform/PlatformPlantStage";
@@ -67,6 +68,8 @@ export default function PlatformPage() {
         items={platformContent.faq}
         title="How it fits your plant"
       />
+
+      <BuyerGuidesStrip />
 
       <V2ClosingBand />
     </>
