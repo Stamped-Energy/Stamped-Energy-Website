@@ -112,7 +112,7 @@ spacing:
 1. A full-screen plant film in the hero, with a navigation bar that shrinks to the mark.
 2. Counted marks, straight schedules, grids of runs and steel samples in ink on white, with orange for the point being made.
 3. Detailed isometric machines for scenes about a whole plant. At most two such scenes on a page.
-4. Real plant photographs, wide and sharp.
+4. Real plant photographs, wide and sharp (for `stamped.work` web hero and editorial bands; in minimal static presentation decks, anchor visual weight with verified Stamped CAD anatomy drawings, programmatically computed data graphics, or Swiss typographic architecture instead of raw plant photos).
 5. One or two obsidian chapters on a page for contrast.
 
 Vernier rulers, the Beethoven motif and signal-path routing from the first handoff are retired from page design. Their files remain for reference.
@@ -343,7 +343,7 @@ Run every item before calling design work done. Record any failure and fix it be
 7. **Nav mark overlap:** capture 0, 25, 50, 75 and 100% scroll at 1440px and 390px; the collapsed mark never covers content, keeps its 48x48px tap target and its 16px phone corner inset.
 8. **Orphans, gutters, clipping, radii and margins:** no orphan words in headings, even column gutters, shared baselines, no text or labels clipped by `overflow: hidden`, no mismatched corner radii between components with the same role, and no cramped margins.
 9. **Font loading:** Hanken Grotesk, DM Sans and Azeret Mono actually load (check computed `font-family`), with no fallback or retired face rendering.
-10. **Earned Ink, Hard SVG rule, medium translation, footer rhythm and full-size QA:** every visual passes the 5 falsifiable tests in [`STATIC_CANVAS_AND_VISUAL_WEIGHT.md`](docs/design/STATIC_CANVAS_AND_VISUAL_WEIGHT.md) section 1 (no boxed-icon flowcharts, no symbolic clipart, no fake UI cards with sliders/buttons/pills in SVG or CSS); motion-dependent web visuals (such as the 30-trace verification band) are translated into static-native plain typographic ledgers before going into decks or PDFs; wide baseline bars use `#0B0E11` or `#E5E7EB` (never `#334155` or invented Tailwind slates); footer and metadata rows hold even horizontal spacing rhythm after any copy edit; and every individual slide, page or section has been inspected at full reading size, not only on a miniature contact sheet.
+10. **Earned Ink, Hard SVG rule, medium split, anti-stretched-table and Portfolio Craft Gate:** every visual passes the 5 falsifiable tests in [`STATIC_CANVAS_AND_VISUAL_WEIGHT.md`](docs/design/STATIC_CANVAS_AND_VISUAL_WEIGHT.md) section 1 (no boxed-icon flowcharts, no symbolic clipart, no fake UI cards with sliders/buttons/pills in SVG or CSS); raw plant photographs stay on `stamped.work` and are not dropped into minimal CAD/data-mark presentation decks; sparse 3-to-5-row tables are never stretched across giant `#F6F6F7` boxes (translate mechanism visuals like the 30-trace verification band into programmatically computed static-native plots); wide baseline bars use `#0B0E11` or `#E5E7EB` (never `#334155` or invented Tailwind slates); footer and metadata rows hold even horizontal spacing rhythm after any copy edit; and every individual slide, page or section has been inspected at full reading size and passes the Pentagram/Linear Aesthetic Craft Gate.
 
 ## 6. Do's and don'ts
 
