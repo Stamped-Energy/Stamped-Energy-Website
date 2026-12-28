@@ -16,3 +16,8 @@ Two versions live in this repo:
 ## Usage rules
 - **One mascot per view.**
 - Never place the mascot over data, charts, KPIs, or use it to replace semantic state colours.
+
+## Decks and static collateral (Vinayak, 28 Dec 2026)
+- Use the official mascot as crisp inline SVG on agent-capability or product-story slides (for example "Agents at work"), anchored cleanly in the header or a band with clear space around it.
+- Style it strictly in Stamped `#F75440` orange, `#0B0E11` ink and white. No blue or green.
+- The approved placement is the finalized JBM engineering deck v5 (`cd1ed255`), Slide 4: one mascot, `112px` square, top right of the header. See `docs/design/STATIC_CANVAS_AND_VISUAL_WEIGHT.md` section 9e.

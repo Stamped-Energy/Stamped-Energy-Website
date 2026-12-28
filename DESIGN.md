@@ -157,6 +157,8 @@ Runtime chrome: `styles/theme.css` only. Do not introduce competing corals or se
 | Fault / stop | `#D0312D` | `--brand-semantic-fault` |
 | Modelled | `#334155` | `--brand-semantic-modelled` |
 
+**Decks and static collateral (Vinayak, 28 Dec 2026):** these product semantics stay inside the product UI. Decks, one-pagers and PDFs use zero blue or green: constraint marks become `#0B0E11` ink on `#EEEFF1`, verified or preferred marks become `#C2361F` on `#FFF2F0`, and blue-slate greys become true neutral greys (`#3F4246`, `#575B60`, `#5C6168`, `#D6D8DC`, `#E6E8EB`, `#EEEFF1`). See [`STATIC_CANVAS_AND_VISUAL_WEIGHT.md`](docs/design/STATIC_CANVAS_AND_VISUAL_WEIGHT.md) section 9c.
+
 ### Rules
 
 - **One orange rule:** Orange means action/accent; large fills are obsidian or editorial white, except short CTA bands and legacy motion scene modes (§8).
@@ -360,6 +362,10 @@ Run every item before calling design work done. Record any failure and fix it be
 - Don't put dark text on orange fills.
 - Don't put small white text (under 24px) on orange bands or the orange footer.
 - Don't put `#F75440` orange on top of `#0B0E11` black or obsidian; use white there. Passing 5.80:1 contrast does not allow it.
+- Don't put a white-out Stamped logo on an obsidian or black deck cover. Leave the logo off dark covers; light covers use the orange mark.
+- Don't carry product UI blue or green (constraint blue, verified green, blue-slate greys) into decks or static collateral.
+- Don't paste raster screenshots of the product UI into decks; rebuild the product surface natively in HTML/CSS/SVG from the real component.
+- Don't leave agent or feature columns as bare text in large empty plates; give each one a large, real operational visual.
 - Don't use the isometric machines as wallpaper, or the same picture on two pages.
 - Don't add amber/yellow semantic colours.
 - Don't invent unapproved Tailwind slates (`#1E293B`, `#0F172A`, `#64748B`, `#94A3B8`, `#CBD5E1`) or paint `#334155` as a wide filled baseline bar beside obsidian and orange.
