@@ -1,6 +1,6 @@
 # Static Canvas, Visual Weight, and Anti-Slop Quality Bar
 
-**Status:** Canonical guidance (27 Dec 2026). Complements [`DESIGN.md`](../../DESIGN.md) (tokens and core fundamentals), [`QUALITY_BAR.md`](QUALITY_BAR.md) (judgement and web scenes), and [`brand-tokens.md`](brand-tokens.md) (palette, contrast, and type).
+**Status:** Canonical guidance (27 Dec 2026, owner review lessons from the JBM engineering deck added 28 Dec 2026 in section 9). Complements [`DESIGN.md`](../../DESIGN.md) (tokens and core fundamentals), [`QUALITY_BAR.md`](QUALITY_BAR.md) (judgement and web scenes), and [`brand-tokens.md`](brand-tokens.md) (palette, contrast, and type).
 
 The rest of this design system grew up around scroll-driven web pages and lists of things to ban. Bans alone do not tell a designer or a cold-start agent how to carry a static frame. When agents worked from bans only on 16:9 decks, one-pagers, PDFs, and posters, two waves of failure showed up:
 
@@ -22,7 +22,7 @@ Game design escaped vague taste arguments by defining fun operationally: Raph Ko
 Every mark on a Stamped page, slide, or graphic must trace directly to **exactly one** of three external sources:
 
 1. **A real number or ratio:** measured data, a counted lot, a to-scale delta from true zero, or a timestamped sequence plotted on a real axis.
-2. **A real physical artifact:** a CAD-grade machine anatomy drawing from `design-library/machines/anatomy/`, a licensed real plant photograph from `public/` (checked against `docs/media-licenses.md`, **`stamped.work` web pages only**; never paste raw plant photos into minimal Stamped slide decks), or a real, unmodified screenshot of the live Stamped app.
+2. **A real physical artifact:** a CAD-grade machine anatomy drawing from `design-library/machines/anatomy/`, a licensed real plant photograph from `public/` (checked against `docs/media-licenses.md`, **`stamped.work` web pages only**; never paste raw plant photos into minimal Stamped slide decks), or a real, unmodified screenshot of the live Stamped app (on decks and static collateral, rebuild the product surface natively in HTML/CSS/SVG instead of pasting a screenshot; see section 9b).
 3. **Typographic hierarchy:** proportion, weight, contrast, column grid, negative space, and crisp horizontal hairline rules carrying real language directly.
 
 **If a mark comes from none of those three (it was invented in code to "look like" a process, a machine, a chart, or a software screen), it is a proxy symbol. Proxy symbols are the primary structural cause of AI slop.**
@@ -52,6 +52,7 @@ Agents may **only** write or embed SVG for these three things:
 - **NEVER** hand-code bespoke illustrative SVGs, icons, plant silhouettes, or symbolic cartoons from scratch.
 - **NEVER** hand-code box-and-arrow flowcharts (`[Furnace] -> [Press] -> [Lab] -> [Orders]`).
 - **NEVER** hand-code fake schematic UI mockups in SVG **or** HTML/CSS (synthetic sliders `[ o---● ]`, fake `Pass` pills, fake `Approve` / `Override` buttons, fake checkboxes, mock window frames, fake cursors, or fake terminals).
+  - *Clarification (28 Dec 2026):* this bans UI an agent invents. A faithful native HTML/CSS/SVG rebuild of a real Stamped product component (same structure, labels, proportions and hairlines, recoloured to the deck palette) is allowed and preferred over a pasted screenshot on decks. See section 9b.
 - **NEVER** draw decorative node-and-wire diagrams, glowing connectors, or unquantified wavy paths.
 - **NEVER** use a coloured accent stripe on one edge of a card, row, or callout (`border-left` / `border-right` > 1px), and **NEVER** nest a white card inside a `#F6F6F7` plate for emphasis. Emphasise a focal row using ink weight/contrast (`#0B0E11` vs `#475569`), horizontal rules, or a single `#C2361F` / `#F75440` label or numeral.
 
@@ -104,7 +105,7 @@ When you are building a slide, one-pager, or section and need visual weight, **f
 | **C. Single-line proof / Case study**<br>*Example: "Overheating scrap cut by about 54% on one forging line."* | Stylized trend curves, fake sparklines, or `#334155` blue-slate baseline bars. | **Monumental display figure + true-zero to-scale bar chart.** Display figure >= 80px in one column, to-scale horizontal bars in a `#F6F6F7` plate starting strictly at zero (`#0B0E11` obsidian baseline vs `#F75440` orange focal bar on light grounds), direct value labels, and a plain provenance strip underneath. |
 | **D. Multi-metric results**<br>*Example: "40% less scrap, 30% less downtime, 15% efficiency, 20% energy, 20% delivery."* | Row of icon cards, pie charts, gauges, or animated count-ups. | **10x10 counted-mark grids + true-zero proportional bars** in a 2-row bento grid (Archetype C in section 5). 100 marks = 100%. State plain plant language (never chart jargon like "marks cut"). Include exact required source line: `Seen across plants using Stamped.` |
 | **E. Cover / Hero / Closing** | Glowing orbs, gradient washes, generic 3D blobs, or small centred title with pills. | **Pure monumental typography** on `#0B0E11` obsidian (white text only, zero orange) or `#F75440` signal orange (white text >= 24px only), optionally paired with **one** authentic machine anatomy SVG recoloured white (cover) or (**`stamped.work` web pages only**) **one** real full-bleed plant photograph with solid/scrimmed figure-ground separation. |
-| **F. Four-agent / capability overview** | Four custom icons drawn from `<rect>` and `<circle>` primitives, or generic Lucide icons in rounded squares. | **Four full-height `#F6F6F7` architectural plates** using the verified straight-mark SVG exports copied verbatim from `design-library/kit/vectors/` (`agent-process.svg`, `agent-quality.svg`, `agent-planning.svg`, `agent-maintenance.svg`) plus a full-width bottom anchor strip (Archetype D in section 5). |
+| **F. Four-agent / capability overview** | Four custom icons drawn from `<rect>` and `<circle>` primitives, or generic Lucide icons in rounded squares. | **Four full-height `#F6F6F7` architectural plates** using the verified straight-mark SVG exports copied verbatim from `design-library/kit/vectors/` (`agent-process.svg`, `agent-quality.svg`, `agent-planning.svg`, `agent-maintenance.svg`) plus a full-width bottom anchor strip (Archetype D in section 5). When the columns would otherwise look hollow, give each agent plate a large labelled operational diagnostic (response curve with signed band, spec-limit drift strip, constraint Gantt, watch-limit wear bars), as on the finalized JBM deck v5 Slide 2 (section 9a). |
 
 **Note on live product screenshots:** This website repository stores brand photography and vector assets in `public/`, not live PNG screenshots of the operational product app. When a brief asks for a workflow or approval screen without attaching a real app capture, use **Option 1 (programmatically computed static-native verification plot)** or a tightly proportioned **Option 3 (engineering specification ledger)**. Never fake a software screen and never stretch 3 to 5 sparse rows across a giant grey box.
 
@@ -169,7 +170,7 @@ Rotate archetypes across consecutive slides so no two adjacent slides share the 
 | **C. 2-Row Bento Plate Grid** | Row 1: two wide equal or 6/6 hero plates. Row 2: three narrower 4/4/4 plates (or 8/4) | Portfolio of results across plants (for example 2 counted-mark hero results + 3 proportional bar results) | Equal outer height, consistent `16px` or `24px` gutters, matching radii across every plate, shared text baseline across each row. |
 | **D. 4-Plate Row + Bottom Anchor Strip** | 4 equal vertical `#F6F6F7` plates in one row + full-width bottom rule/strip | Four agents or four verified diagnostic views | Every plate runs the full height of the row with one verified diagnostic mark each (`design-library/kit/vectors/`). The bottom strip anchors cross-cutting context (for example energy or provenance). |
 
-Bookends sit outside the four content archetypes: Cover on obsidian `#0B0E11` with pure white type and optional structural anatomy linework; Close on signal orange `#F75440` with pure white type >= 24px and minimal next-step strip.
+Bookends sit outside the four content archetypes: Cover on obsidian `#0B0E11` with pure white type and optional structural anatomy linework, and no white-out Stamped logo (section 9d); Close on signal orange `#F75440` with pure white type >= 24px and minimal next-step strip.
 
 ### Active negative space vs dead void test
 
@@ -270,11 +271,106 @@ Contact sheets and automated DOM/lint checks catch broken files, not broken desi
    - **Clipping, baselines, hairlines, and 4/8px spacing:** Any clipped labels, `overflow: hidden` truncation, orphan words in headlines, misaligned sibling baselines, cramped edges, `#E5E7EB` hairlines vanishing inside `#F6F6F7` plates (must use `rgba(11, 14, 17, 0.14)` / `#D1D5DB`), or one-edge accent stripes / nested white cards? Verify margins, padding, and gaps sit on the 4/8px spacing scale (plus explicit slide steps `40px` or `72px` when used).
    - **Type and eyebrow discipline:** Match the medium table in section 7 (Web: Hanken Grotesk >= 24px, DM Sans <= 20px; 1920x1080 Slides: Hanken Grotesk >= 28px, DM Sans 20-28px, Azeret Mono 18-24px ledger cells, explicit slide step list `20, 24, 28, 32, 40, 48, 56, 64, 80px`), no sibling roles within 2px, body measure 45 to 75ch, and zero generic `#F75440` eyebrows when the headline already states the point.
    - **Truth and provenance:** Do counted marks match the stated number? Are example data labelled as examples? Do approved plant figures keep the exact wording and source line ("Seen across plants using Stamped.") from `lib/content/v2-home.ts`?
+   - **Deck richness, palette, cover and mascot (section 9):** Any hollow column or plate holding only text or one small icon? Any pasted product screenshot, internal mode name (`Ask`, `Live actions`, `Simulate`) or demo plant name? Any blue or green mark or blue-slate grey on a deck? Any white-out Stamped logo on a dark cover? More than one mascot, or a mascot over text or data? Customer shop names repeated on whole-plant overview slides?
    - **Aesthetic Craft Gate (Portfolio Bar):** Passing structural checks is necessary but not sufficient. Ask honestly: *"Would a senior designer at Pentagram or Linear put this exact slide in their portfolio?"* Never ship a slide that stretches 3 to 5 sparse text rows across a giant `#F6F6F7` container like an unstyled spreadsheet, leaves a large unanchored half-column void, or pastes a raw plant photograph onto a minimal CAD/data-mark deck. If a frame fails this bar, redesign it before delivery.
 
 ---
 
-## 9. Research sources
+## 9. Owner review lessons from the JBM engineering deck (v2 to v5, 28 Dec 2026)
+
+**Approved reference:** the finalized JBM IT and engineering walkthrough deck, `Stamped-Energy/stamped-external` PR #332, branch `decks/jbm-engineering-2026-12`, folder `customer-decks/jbm-engineering-2026-12/`, v5 `cd1ed255`. Vinayak reviewed it across four rounds. Treat v5 as the concrete example of the visual richness, native product-UI rebuilds, strict orange, ink and neutral palette, cover treatment, and mascot placement he expects on Stamped decks.
+
+| Version | Commit | What Vinayak's review changed |
+|---|---|---|
+| v1 / v2 | `5f699edf` / `b1f54578` | First build, then a small polish. Vinayak found v2 too sparse and too basic, with too much empty space, especially in the agent columns. |
+| v3 | `d905e6e4` | White Stamped logo removed from the cover. Old "Good enough stays" slide removed. "One world model" agent cards made much bigger and fuller. "Inside the twin" given more visual depth. New "Agents at work" slide added. Finding card rebuilt from the real product card. Product surfaces rebuilt natively in HTML/CSS/SVG instead of screenshots. |
+| v4 | `8e9a9ddd`, `c3eaca7a` | All blue and green taken from the product UI replaced with Stamped orange, ink and neutral greys. Slide 2 made whole-plant (shop trio strip removed, `Line A / Line B / Line C`, `Active line`, `Critical asset`). Official mascot added to the "Agents at work" header. Planning Gantt bars moved clear of the line labels. |
+| v5 | `cd1ed255` | One copy fix on "Fits your systems" after independent review. Slides 1 to 8 and 10 are pixel-identical to v4. |
+
+### 9a. Visual richness: minimal does not mean sparse
+
+Vinayak's words on v2: the design felt "very empty, as if nothing is going on", and the agent columns were "pretty empty". He asked for visuals that are "much bigger" so the page does not feel empty, and for the design to "feel like something is going on".
+
+**Do:**
+- Give every agent, feature or capability column a real operational visual that fills its plate, drawn large enough to read from the back of a room. On v5 Slide 2 ("One world model") each of the four agent plates carries its own labelled diagnostic: a Process response curve with the signed band and `Now` vs `Proposed (signed)` markers, a Quality drift strip across lots with `Passing lots` and `Drift flagged` marks against the spec limit, a Planning constraint Gantt across `Line A`, `Line B` and `Line C` with `Constraint` and `Resequenced` jobs, and a Maintenance wear bar trend rising from `Healthy run` toward the watch limit and the `Planned fix` window.
+- Tie the columns together with one shared band above them. v5 Slide 2 runs one continuous modelled signal across the whole plant, with crisp dotted signal-tap connectors dropping into each agent plate.
+- Give each plate a header row (agent name plus a small state chip) and a footer row (scope label plus state label) so the plate reads as a working instrument, not a caption box.
+- Add depth to architecture slides with product-style detail: source-format chips (`OPC`, `ERP`, `LAB`, `kWh`, `CSV`), a small shared-core dynamics trace, and modelled read-out bars (v5 Slide 3, "Inside the twin").
+- Keep every added element informational. Fuller does not mean cluttered, and generous margins stay.
+
+**Do not:**
+- Leave bare text paragraphs or one small icon inside a large bordered or grey plate.
+- Fill space with invented decoration. Richness comes from Earned Ink (section 1): real data graphics, verified anatomy drawings, faithful product-surface rebuilds (9b), and typographic structure.
+- Read this as a licence to pack every slide. Slides Vinayak called good in v2 ("Across your plants", "Five benefits", "Fits your systems") stayed close to their v2 form. Match the density to the slide's job, and never let a column or plate look hollow.
+
+### 9b. Product surfaces are rebuilt natively, never pasted as screenshots
+
+When a deck or static artifact shows a Stamped product surface, **rebuild it natively in HTML/CSS/SVG from the live product UI's own component structure and tokens** (`Stamped-Energy/stamped`, for example the structured finding card, the approval view, the Q&A and agent blocks, and the scenario and twin views). Do not paste raster screenshots or photos of the product: they go soft in PDF export and clash with crisp vector type.
+
+Faithful rebuilds in v5:
+- **Finding card** (Slide 5, "Checked before approval"): status chip `Needs a decision`, agent and shop line, `Prescribed change` against the `Signed limits band`, `Expected result · Modelled`, the `Driven by` and `Evidence` lines, the `Noticed / Proposed / Waiting / Measuring / Verdict` lifecycle strip, and the `Approve / Comment / Override` actions, captioned `Illustrative finding card`.
+- **Root cause across shops** (Slide 4): the cause chain as ranked record chips (`1 Lubrication pressure log`, `2 Coil batch sheet`) ending on the flagged cause.
+- **Plain questions, answered from your records** (Slide 4): the question in plain words, the answer, and an evidence chip naming the records behind it.
+- **Big calls, tried on the twin first** (Slide 4): `Option A · Keep plan` beside `Option B · Swap order` with scrap and energy bars, and the preferred option marked.
+- **Recommendations that learn** (Slide 4): the five-stage lifecycle strip with the current stage in orange.
+- **Miniature finding card** (Slide 9, "Fits your systems"): stage 04 of the systems diagram is a small native finding card.
+
+**Keep off customer-facing slides:** internal product mode names (`Ask`, `Live actions`, `Simulate`), the product's app chrome and navigation, and the fictional demo plant's names and numbers. Label rebuilt surfaces in plain words and caption example data as illustrative.
+
+**How this fits the Hard SVG rule (section 1):** the ban on fake schematic UI cards still stands for UI that an agent invents to fill space (synthetic sliders, made-up `Pass` pills, mock controls with no real component behind them). A faithful rebuild of a real product component, keeping its structure, labels, proportions and hairlines, and recoloured to the deck palette in 9c, is a real artifact reference, not a proxy symbol. If you cannot point to the product component you rebuilt, it is invented UI and stays banned.
+
+### 9c. Deck and static collateral palette: zero blue or green
+
+The live product UI uses blue for constraint (`#1D4ED8`) and green for verified (`#25774F`), plus blue-slate greys. Vinayak does not want those accents in decks. When you rebuild product surfaces for a deck, one-pager or PDF, translate every state into Stamped's own palette.
+
+| Product UI source (v3 deck) | Deck translation (v4 / v5) | Used for |
+|---|---|---|
+| Constraint blue `#1D4ED8`, tint `#EFF6FF`, border `#93C5FD` | `#0B0E11` ink, tint `#EEEFF1`, border `#9BA0A6` | `Constraint` badge, constraint labels, Gantt constraint fills |
+| Verified green `#25774F`, tint `#E8F5EE`, border `#86EFAC` | `#C2361F` deep orange text, tint `#FFF2F0`, border `#FBB4AB` | `Preferred` badge, verified marks |
+| Blue-slate `#334155`, `#475569`, `#5B6676` | `#3F4246`, `#575B60`, `#5C6168` | Secondary text, muted labels |
+| Blue-slate borders and tints `#CBD5E1`, `#CDD2D9`, `#F1F5F9`, `#F8FAFC`, rule `#E5E7EB` | `#D6D8DC`, `#EEEFF1`, `#F6F6F7`, rule `#E6E8EB` | Chip borders, inset tints, hairlines |
+
+Full deck palette: `#F75440` signal orange, `#C2361F` for small orange text, soft orange tints `#FFF2F0` and `#FBB4AB`, `#0B0E11` obsidian ink, true neutral greys `#3F4246`, `#575B60`, `#5C6168`, `#727272`, `#9BA0A6`, `#D6D8DC`, `#E6E8EB`, `#EEEFF1`, `#F6F6F7`, and `#FFFFFF`.
+
+**Do not** leave blue or green strokes, fills, badges, chips, chart bars or text anywhere in a deck, including blue-tinted darks inside CAD drawings. The pairing rule stays: never put `#F75440` orange on `#0B0E11` obsidian. The v5 cover uses monochrome white and grey linework and a white and grey signed-limits telemetry strip. This rule covers decks and static collateral. It does not change the product UI's own semantic colours.
+
+### 9d. Cover logo: no white-out Stamped logo on dark covers
+
+Vinayak asked for the white Stamped logo on the v2 cover to go. The dark cover could stay, or become light if that worked better. v5 keeps the obsidian cover, anchored by the white and grey CAD forging press, the display headline, a hairline top bar and the monochrome telemetry strip, with no logo at all.
+
+- **Dark obsidian cover:** no Stamped logo. Do not place a white-out logo there.
+- **Light cover:** the authentic `#F75440` orange Stamped mark is fine.
+- **Orange closing slide:** the white mark on `#F75440` is fine (v5 Slide 10).
+- **Content slides:** the small orange mark in the bottom-left footer stays (v5 Slides 2 to 9).
+
+### 9e. The Stamped mascot on agent and product-story slides
+
+v5 places the official Stamped mascot once, at the top right of the "Agents at work" header, as crisp inline SVG at `112px` by `112px`. Its fills are `#F75440` orange, `#0B0E11` ink and white only.
+
+- Use the official mascot geometry (`StampedMascot.tsx`, or `design-library/mascot/`), inline as SVG, never a raster export and never a redraw.
+- Style it strictly in `#F75440`, `#0B0E11` and white. No blue or green.
+- One mascot per slide or view, anchored cleanly in the header or a band, with clear space around it. Never overlap text, charts or data (see `design-library/mascot/README.md`).
+- Use it where the slide is about the agents or the product story. Do not repeat it as decoration across the deck.
+
+### 9f. Whole-plant restraint on shop names
+
+Vinayak asked to cut repeated `Press / Weld cell / Furnace` mentions across slides. Name the customer's shops where the slide is concrete about them (the cover, "Inside the twin", and the "Across your plants" matrix), and do not repeat the trio on every slide.
+
+- On whole-plant overview slides, use general labels: `Line A / Line B / Line C`, `Active line`, `Critical asset`. v5 Slide 2 dropped the `Press -> Weld cell -> Furnace -> Meters` strip and the `Press line` and `Press & die` chips.
+- When you relabel a chart, recheck that bars and labels do not collide. v4 needed a follow-up commit (`c3eaca7a`) to move the Planning Gantt bars clear of the new `Line A / B / C` labels.
+
+### 9g. Quick check for decks
+
+1. Does every column or plate carry a real, large operational visual, with no hollow text boxes?
+2. Is every product surface a native rebuild of a real component, with no screenshots, no internal mode names and no demo plant names?
+3. Are there zero blue or green marks, and zero blue-slate greys, across all slides?
+4. Is the dark cover free of any logo, and is orange never on obsidian?
+5. Is there at most one mascot, in orange, ink and white, clear of text and data?
+6. Are customer shop names kept to the concrete slides, with overview slides at whole-plant level?
+
+---
+
+## 10. Research sources
 
 - **LLM SVG and blind spatial generation:** Siva Teja, *Why AI agents can't draw SVG (and what to do instead)* (https://dev.to/msteja/why-ai-agents-cant-draw-svg-and-what-to-do-instead-1ci); David Mack, *Why Graphic Design Is Hard for Large Language Models* and Presto Design SVG benchmark (https://davidmack.medium.com/why-graphic-design-is-hard-for-large-language-models-64ee67c4309c, https://github.com/Presto-design/svg-benchmark); Vectosolve, *Can Claude Vectorize Images?* (https://vectosolve.com/blog/can-claude-vectorize-images).
 - **AI UI slop and distributional convergence:** Andrian / StrictThemes, *AI slop in UI: the tells, and how to check for them* (https://strictthemes.com/guides/ai-slop-ui-tells/); Anthropic, *Improving frontend design through Skills* (https://claude.com/resources/articles/improving-frontend-design-through-skills).
