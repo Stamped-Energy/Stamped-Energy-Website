@@ -28,7 +28,6 @@ const CLIENT_TERMS = [
   ["ashok leyland", "Ashok Leyland"],
   ["bharat gears", "Bharat Gears"],
   ["bharat-gears", "Bharat Gears"],
-  ["jbm", "JBM"],
   ["lloyds", "Lloyds Engineering"],
   ["lnm auto", "LNM Auto"],
   ["lnm-auto", "LNM Auto"],

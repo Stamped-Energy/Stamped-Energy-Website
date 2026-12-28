@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T14:57:03.795Z",
+  "generatedAt": "2026-12-28T15:00:41.738Z",
   "repository": "Stamped-Energy/Stamped-Energy-Website",
   "baseBranch": "cursor/v2-editorial-website-9a31",
   "sources": {
@@ -18,7 +18,7 @@
     "twinMachineArchetypes": 49,
     "remotionFiles": 70,
     "mascotEntries": 20,
-    "publicUnsafeFlagged": 19,
+    "publicUnsafeFlagged": 18,
     "byType": {
       "docs": 52,
       "brand": 23,
@@ -534,10 +534,9 @@
       "whereUsedOnSite": [],
       "publicSafe": false,
       "clientNamesFlag": [
-        "JBM",
         "Tata Chemicals"
       ],
-      "bytes": 31876
+      "bytes": 31878
     },
     {
       "id": "lib:brand/clapboard-brand/assets.md",
@@ -10450,11 +10449,9 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "publicSafe": false,
-      "clientNamesFlag": [
-        "JBM"
-      ],
-      "bytes": 1646
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 1651
     },
     {
       "id": "lib:mascot/product-ui/components/mascotlab.tsx",
@@ -12391,7 +12388,6 @@
         "Endurance",
         "Hero MotoCorp",
         "Hindalco",
-        "JBM",
         "JSW",
         "Kalyani",
         "LNM Auto",
@@ -12408,7 +12404,7 @@
         "Tata Chemicals",
         "Uno Minda"
       ],
-      "bytes": 25293
+      "bytes": 25275
     },
     {
       "id": "lib:scripts/check-bundle-isolation.mjs",
@@ -12759,46 +12755,6 @@
       "notes": "Internal/client plant line spec; never copy name or layout to public website."
     },
     {
-      "id": "lib:twin-kit/living-twin-ref/lines/jbm/readme.md",
-      "name": "README.md",
-      "type": "twin-plant-line",
-      "path": "design-library/twin-kit/living-twin-ref/lines/jbm/README.md",
-      "parts": [],
-      "sourceRepo": "Stamped-Energy/stamped-external",
-      "sourceCommit": "eafa12fd438481b01cb7466b58fa36fcee7a7011",
-      "format": "md",
-      "status": "reference",
-      "dependencies": [],
-      "licence": "Stamped Energy (internal)",
-      "whereUsedOnSite": [],
-      "publicSafe": false,
-      "clientNamesFlag": [
-        "JBM"
-      ],
-      "bytes": 761,
-      "notes": "Internal/client plant line spec; never copy name or layout to public website."
-    },
-    {
-      "id": "lib:twin-kit/living-twin-ref/lines/jbm/spec.json",
-      "name": "spec.json",
-      "type": "twin-plant-line",
-      "path": "design-library/twin-kit/living-twin-ref/lines/jbm/spec.json",
-      "parts": [],
-      "sourceRepo": "Stamped-Energy/stamped-external",
-      "sourceCommit": "eafa12fd438481b01cb7466b58fa36fcee7a7011",
-      "format": "json",
-      "status": "reference",
-      "dependencies": [],
-      "licence": "Stamped Energy (internal)",
-      "whereUsedOnSite": [],
-      "publicSafe": false,
-      "clientNamesFlag": [
-        "JBM"
-      ],
-      "bytes": 2772,
-      "notes": "Internal/client plant line spec; never copy name or layout to public website."
-    },
-    {
       "id": "lib:twin-kit/living-twin-ref/lines/lloyds-engineering/readme.md",
       "name": "README.md",
       "type": "twin-plant-line",
@@ -12876,6 +12832,42 @@
         "LNM Auto"
       ],
       "bytes": 5469,
+      "notes": "Internal/client plant line spec; never copy name or layout to public website."
+    },
+    {
+      "id": "lib:twin-kit/living-twin-ref/lines/press-furnace-line/readme.md",
+      "name": "README.md",
+      "type": "twin-plant-line",
+      "path": "design-library/twin-kit/living-twin-ref/lines/press-furnace-line/README.md",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/stamped-external",
+      "sourceCommit": "eafa12fd438481b01cb7466b58fa36fcee7a7011",
+      "format": "md",
+      "status": "reference",
+      "dependencies": [],
+      "licence": "Stamped Energy (internal)",
+      "whereUsedOnSite": [],
+      "publicSafe": false,
+      "clientNamesFlag": [],
+      "bytes": 795,
+      "notes": "Internal/client plant line spec; never copy name or layout to public website."
+    },
+    {
+      "id": "lib:twin-kit/living-twin-ref/lines/press-furnace-line/spec.json",
+      "name": "spec.json",
+      "type": "twin-plant-line",
+      "path": "design-library/twin-kit/living-twin-ref/lines/press-furnace-line/spec.json",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/stamped-external",
+      "sourceCommit": "eafa12fd438481b01cb7466b58fa36fcee7a7011",
+      "format": "json",
+      "status": "reference",
+      "dependencies": [],
+      "licence": "Stamped Energy (internal)",
+      "whereUsedOnSite": [],
+      "publicSafe": false,
+      "clientNamesFlag": [],
+      "bytes": 2806,
       "notes": "Internal/client plant line spec; never copy name or layout to public website."
     },
     {
@@ -21601,7 +21593,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 15169
+      "bytes": 15174
     },
     {
       "id": "site:docs/design/scene_guide.md",
@@ -21639,7 +21631,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 58736
+      "bytes": 58676
     },
     {
       "id": "site:docs/design/brand-tokens.md",

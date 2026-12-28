@@ -1,6 +1,6 @@
 # Static Canvas, Visual Weight, and Anti-Slop Quality Bar
 
-**Status:** Canonical guidance (27 Dec 2026, owner review lessons from the JBM engineering deck added 28 Dec 2026 in section 9). Complements [`DESIGN.md`](../../DESIGN.md) (tokens and core fundamentals), [`QUALITY_BAR.md`](QUALITY_BAR.md) (judgement and web scenes), and [`brand-tokens.md`](brand-tokens.md) (palette, contrast, and type).
+**Status:** Canonical guidance (27 Dec 2026, owner review lessons from the Dec 2026 engineering deck added 28 Dec 2026 in section 9). Complements [`DESIGN.md`](../../DESIGN.md) (tokens and core fundamentals), [`QUALITY_BAR.md`](QUALITY_BAR.md) (judgement and web scenes), and [`brand-tokens.md`](brand-tokens.md) (palette, contrast, and type).
 
 The rest of this design system grew up around scroll-driven web pages and lists of things to ban. Bans alone do not tell a designer or a cold-start agent how to carry a static frame. When agents worked from bans only on 16:9 decks, one-pagers, PDFs, and posters, two waves of failure showed up:
 
@@ -105,7 +105,7 @@ When you are building a slide, one-pager, or section and need visual weight, **f
 | **C. Single-line proof / Case study**<br>*Example: "Overheating scrap cut by about 54% on one forging line."* | Stylized trend curves, fake sparklines, or `#334155` blue-slate baseline bars. | **Monumental display figure + true-zero to-scale bar chart.** Display figure >= 80px in one column, to-scale horizontal bars in a `#F6F6F7` plate starting strictly at zero (`#0B0E11` obsidian baseline vs `#F75440` orange focal bar on light grounds), direct value labels, and a plain provenance strip underneath. |
 | **D. Multi-metric results**<br>*Example: "40% less scrap, 30% less downtime, 15% efficiency, 20% energy, 20% delivery."* | Row of icon cards, pie charts, gauges, or animated count-ups. | **10x10 counted-mark grids + true-zero proportional bars** in a 2-row bento grid (Archetype C in section 5). 100 marks = 100%. State plain plant language (never chart jargon like "marks cut"). Include exact required source line: `Seen across plants using Stamped.` |
 | **E. Cover / Hero / Closing** | Glowing orbs, gradient washes, generic 3D blobs, or small centred title with pills. | **Pure monumental typography** on `#0B0E11` obsidian (white text only, zero orange) or `#F75440` signal orange (white text >= 24px only), optionally paired with **one** authentic machine anatomy SVG recoloured white (cover) or (**`stamped.work` web pages only**) **one** real full-bleed plant photograph with solid/scrimmed figure-ground separation. |
-| **F. Four-agent / capability overview** | Four custom icons drawn from `<rect>` and `<circle>` primitives, or generic Lucide icons in rounded squares. | **Four full-height `#F6F6F7` architectural plates** using the verified straight-mark SVG exports copied verbatim from `design-library/kit/vectors/` (`agent-process.svg`, `agent-quality.svg`, `agent-planning.svg`, `agent-maintenance.svg`) plus a full-width bottom anchor strip (Archetype D in section 5). When the columns would otherwise look hollow, give each agent plate a large labelled operational diagnostic (response curve with signed band, spec-limit drift strip, constraint Gantt, watch-limit wear bars), as on the finalized JBM deck v5 Slide 2 (section 9a). |
+| **F. Four-agent / capability overview** | Four custom icons drawn from `<rect>` and `<circle>` primitives, or generic Lucide icons in rounded squares. | **Four full-height `#F6F6F7` architectural plates** using the verified straight-mark SVG exports copied verbatim from `design-library/kit/vectors/` (`agent-process.svg`, `agent-quality.svg`, `agent-planning.svg`, `agent-maintenance.svg`) plus a full-width bottom anchor strip (Archetype D in section 5). When the columns would otherwise look hollow, give each agent plate a large labelled operational diagnostic (response curve with signed band, spec-limit drift strip, constraint Gantt, watch-limit wear bars), as on the finalized Dec 2026 engineering deck v5 Slide 2 (section 9a). |
 
 **Note on live product screenshots:** This website repository stores brand photography and vector assets in `public/`, not live PNG screenshots of the operational product app. When a brief asks for a workflow or approval screen without attaching a real app capture, use **Option 1 (programmatically computed static-native verification plot)** or a tightly proportioned **Option 3 (engineering specification ledger)**. Never fake a software screen and never stretch 3 to 5 sparse rows across a giant grey box.
 
@@ -276,9 +276,9 @@ Contact sheets and automated DOM/lint checks catch broken files, not broken desi
 
 ---
 
-## 9. Owner review lessons from the JBM engineering deck (v2 to v5, 28 Dec 2026)
+## 9. Owner review lessons from the Dec 2026 engineering deck (v2 to v5, 28 Dec 2026)
 
-**Approved reference:** the finalized JBM IT and engineering walkthrough deck, `Stamped-Energy/stamped-external` PR #332, branch `decks/jbm-engineering-2026-12`, folder `customer-decks/jbm-engineering-2026-12/`, v5 `cd1ed255`. Vinayak reviewed it across four rounds. Treat v5 as the concrete example of the visual richness, native product-UI rebuilds, strict orange, ink and neutral palette, cover treatment, and mascot placement he expects on Stamped decks.
+**Approved reference:** the finalized Dec 2026 automotive engineering walkthrough deck (private `stamped-external` PR #332, v5 `cd1ed255`). Vinayak reviewed it across four rounds. Treat v5 as the concrete example of the visual richness, native product-UI rebuilds, strict orange, ink and neutral palette, cover treatment, and mascot placement he expects on Stamped decks.
 
 | Version | Commit | What Vinayak's review changed |
 |---|---|---|

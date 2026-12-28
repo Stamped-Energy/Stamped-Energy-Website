@@ -13,8 +13,8 @@
     "fitMachines": true
   },
   "line": {
-    "id": "jbm",
-    "title": "JBM",
+    "id": "press-furnace-line",
+    "title": "Press and furnace line",
     "subtitle": "One press and one fastener heat-treatment furnace",
     "note": [
       "Illustrative twin of the client's trial scope, not a live deployment",
