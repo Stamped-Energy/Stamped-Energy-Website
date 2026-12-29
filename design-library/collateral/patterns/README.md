@@ -10,7 +10,6 @@ Ways to show something, grouped by what you want to say. Made by `stamped.mjs ga
 | [`two-voices`](../previews/patterns/two-voices.jpg) | What people assume, then what is true | You are correcting a common belief | The first line would insult the reader |
 | [`question`](../previews/patterns/question.jpg) | A doubt the client has already voiced | Objections, FAQ, the slide after a hard question. Put the evidence beside the answer | Nobody has asked it |
 | [`definition`](../previews/patterns/definition.jpg) | What a word means here | A term the room may not share, such as world model | The word can simply be avoided |
-| [`quote`](../previews/patterns/quote.jpg) | What someone at the plant said | You have their written consent and exact words | You would have to tidy or invent it |
 
 ## Make a number felt
 
@@ -81,18 +80,15 @@ Ways to show something, grouped by what you want to say. Made by `stamped.mjs ga
 | [`shift-brief`](../previews/patterns/shift-brief.jpg) | Three things, in order of worth | Plant heads: what they read at 06:00 | You want to show depth; use finding |
 | [`phone-alert`](../previews/patterns/phone-alert.jpg) | It reaches the person at the machine | Shift leads and operators | The screen would be too small to read |
 | [`lot-passport`](../previews/patterns/lot-passport.jpg) | Every part has a history | Traceability, audits, customer complaints | They do not track lots |
-| [`mascot-moment`](../previews/patterns/mascot-moment.jpg) | A friendly helper, for a light moment | Onboarding, empty screens, stickers, a thank-you | Near data, results, faults or money |
 
 ## Time, money, people and next steps
 
 | Pattern | Says | Use it for | Not when |
 |---|---|---|---|
 | [`weeks`](../previews/patterns/weeks.jpg) | When things happen, who does them and when you decide | Pilots, rollouts and what was agreed. Put the owner in the row name | The dates are not agreed; say so |
-| [`agenda`](../previews/patterns/agenda.jpg) | What we will cover, and what we want from you | Meetings over 30 minutes | A short pitch; just begin |
 | [`loss-bridge`](../previews/patterns/loss-bridge.jpg) | How a good number shrinks | Yield, margin or hours lost by cause | The steps do not add up |
 | [`payback`](../previews/patterns/payback.jpg) | Money out, then money in | The client gave you the saving | You are assuming the saving yourself |
 | [`price-lines`](../previews/patterns/price-lines.jpg) | What it costs and what is in it | Proposals and quotations | They have not asked yet |
 | [`team`](../previews/patterns/team.jpg) | Who you will work with, and for what | Proposals and first meetings. Add photographs only when they are real | The people are not confirmed |
 | [`stays-yours`](../previews/patterns/stays-yours.jpg) | The line we do not cross | Works managers, safety, unions | A sales opener |
-| [`one-ask`](../previews/patterns/one-ask.jpg) | Do this next | The end of almost anything | You have two asks; pick one |
-| [`when-where`](../previews/patterns/when-where.jpg) | Come here, on this day | Invitations, event pages, stall posters, the last shot of a film | The place is not booked |
+| [`one-ask`](../previews/patterns/one-ask.jpg) | Do this next | The end of almost anything. For an event, put the day, the hall and the stall in the bottom row | You have two asks; pick one |

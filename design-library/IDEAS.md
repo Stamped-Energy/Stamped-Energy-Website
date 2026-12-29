@@ -25,11 +25,11 @@ Every name is a pattern with a picture in [`collateral/previews/patterns/`](coll
 | "I can picture my team using it" | `finding` `phone-alert` | `shift-brief` `ask-thread` `then-now` |
 | "They know our kind of plant" | `machine-notes` `line-map` | `machine-large` `defect-map` |
 | "It keeps my promises to customers" | `order-route` `family-tree` | `lot-passport` `queue` |
-| "It worked" | `pairs` `two-bars` | `slope` `trend-event` `score-list` `number-row` `quote` |
+| "It worked" | `pairs` `two-bars` | `slope` `trend-event` `score-list` `number-row` |
 | "The numbers make sense" | `price-lines` `payback` | `options` `queue` |
 | "How is this different?" | `us-table` | `two-voices` |
-| "I know what happens next" | `weeks` `one-ask` | `agenda` `team` `when-where` |
-| Nothing: they need to breathe | `big-line` | `machine-large`, `mascot-moment` |
+| "I know what happens next" | `weeks` `one-ask` | `team` |
+| Nothing: they need to breathe | `big-line` | `machine-large` |
 
 ## Recipes
 
@@ -47,7 +47,7 @@ Orders that work. Leave out what you have nothing true to say about.
 | Monthly review | `score-list`, `trend-event`, `pairs`, `finding` that worked, one that did not, `weeks` |
 | Investors | cover, `big-line`, `made-found`, `one-clock`, `loop`, `two-bars` with the measured result, `team`, ask |
 | Conference talk | `big-line` on black, `one-number`, `two-voices`, one long story told with `trend-event`, `gap`, `big-line`. Few words, no agenda |
-| Training for operators | `shift-brief`, `phone-alert`, `branch`, `stays-yours`, `mascot-moment` |
+| Training for operators | `shift-brief`, `phone-alert`, `branch`, `stays-yours` |
 | Hiring | `big-line`, `machine-large`, a real problem as `scatter`, `team`, `one-ask` |
 
 ### Documents
@@ -58,7 +58,7 @@ Orders that work. Leave out what you have nothing true to say about.
 | Quotation | `new quotation` | |
 | Survey report, technical note | `new note` | `chain`, `heat`, `pareto` |
 | Weekly or monthly review | `new review` | `slope`, `finding` |
-| Case study | `new case-study` | `trend-event`, `quote` |
+| Case study | `new case-study` | `trend-event`, |
 | One-pager | `new one-pager` | |
 | Datasheet for engineers or IT | `new datasheet` | `branch` for failure cases |
 | Letter, consent request | `new letter` | |
@@ -69,7 +69,7 @@ Orders that work. Leave out what you have nothing true to say about.
 
 | Making | Start from | What makes it work |
 |---|---|---|
-| Campaign or event page | `new landing` | Add `when-where` for an event. If the hall is not known yet, leave the placeholder and build with `--draft`: never invent one. One audience and one action. Five to eight sections, no two alike in a row |
+| Campaign or event page | `new landing` | For an event, give the day, hall and stall. If the hall is not known yet, leave the placeholder and build with `--draft`: never invent one. One audience and one action. Five to eight sections, no two alike in a row |
 | A page on stamped.work | [`WEB_SECTIONS.md`](WEB_SECTIONS.md) | Use the live section before you build one |
 | Product screen or demo | [`components/product-ui-spec/`](components/product-ui-spec/) | `finding`, `ask-thread`, `shift-brief` and `lot-passport` show the shapes; the product repository has the real parts |
 | Newsletter, announcement | `new email` | One story, one link. It must make sense with pictures off |
