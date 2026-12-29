@@ -47,8 +47,6 @@ Ways to show something, grouped by what you want to say. Made by `stamped.mjs ga
 | [`made-found`](../previews/patterns/made-found.jpg) | The distance between cause and discovery | Any late-found defect. The best way in to Stamped's story | The defect is caught at the machine |
 | [`then-now`](../previews/patterns/then-now.jpg) | How a normal day changes | Showing the product to people who will use it | You have a measured result; show that |
 | [`limits`](../previews/patterns/limits.jpg) | Unsafe ideas are stopped | Trust and safety questions | It has already appeared in this piece |
-| [`loop`](../previews/patterns/loop.jpg) | It learns from each result | Improvement over weeks. For steps that happen once, drop the return line | The parts are not in order |
-| [`branch`](../previews/patterns/branch.jpg) | What happens in each case | Decision rules, stop conditions, support levels | There are more than five cases |
 | [`family-tree`](../previews/patterns/family-tree.jpg) | Hold these, release the rest | Traceability, recalls, customer complaints, audits | They do not track lots |
 | [`queue`](../previews/patterns/queue.jpg) | Fixing one machine moves the queue | Investment, scheduling and bottleneck decisions | You have not modelled the second case |
 
@@ -58,7 +56,7 @@ Ways to show something, grouped by what you want to say. Made by `stamped.mjs ga
 |---|---|---|---|
 | [`machine-large`](../previews/patterns/machine-large.jpg) | This is about your floor | Covers, chapter openers, the slide that names the machine. On black, use /dark and white words only | It is not a machine they own |
 | [`machine-notes`](../previews/patterns/machine-notes.jpg) | What we read, and where | Engineers. Two to four notes. Move the line ends when you change the drawing | You cannot name the real sensor |
-| [`defect-map`](../previews/patterns/defect-map.jpg) | The pattern on the part points to the cause | Quality and tooling people. Mark real reject positions | Positions are not recorded |
+| [`hour-by-hour`](../previews/patterns/hour-by-hour.jpg) | The bad parts were made together, at one time | You have a count for each hour and the rejects gather. Each square is one part, so it is evidence and not an illustration | The rejects are spread evenly |
 | [`plant-shops`](../previews/patterns/plant-shops.jpg) | Where in the whole plant parts are lost | Showing reach across four to eight shops, in the order parts travel | The piece is about a single line |
 
 ## Show the evidence
@@ -78,7 +76,6 @@ Ways to show something, grouped by what you want to say. Made by `stamped.mjs ga
 | [`finding`](../previews/patterns/finding.jpg) | What lands on the engineer's screen | Any piece where they ask what it looks like | You would show it as real client data |
 | [`ask-thread`](../previews/patterns/ask-thread.jpg) | Ask in your own words | Showing ease of use | The answer has no source |
 | [`shift-brief`](../previews/patterns/shift-brief.jpg) | Three things, in order of worth | Plant heads: what they read at 06:00 | You want to show depth; use finding |
-| [`phone-alert`](../previews/patterns/phone-alert.jpg) | It reaches the person at the machine | Shift leads and operators | The screen would be too small to read |
 | [`lot-passport`](../previews/patterns/lot-passport.jpg) | Every part has a history | Traceability, audits, customer complaints | They do not track lots |
 
 ## Time, money, people and next steps
