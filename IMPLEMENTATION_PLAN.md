@@ -178,5 +178,5 @@ _Status: built on `design/deck-document-kits`, 30 Dec 2026._
 2. Starters for posts, print, stalls, film, email, landing page and six more documents: done
 3. Ideas guide, recipes and a map of the live site's sections: done
 4. Independent reviews, then cut, redraw and correct: done
-5. Remove old library folders that nothing uses: waiting for the owner's decision
+5. Remove old library folders that nothing uses, and state that the library is for design, not copy (ADR-070): done
 6. A plant engineer checks the example chemistry and settings: to do

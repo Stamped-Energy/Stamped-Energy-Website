@@ -2,6 +2,8 @@
 
 Read [`IDEAS.md`](IDEAS.md) to choose what to show, then [`collateral/README.md`](collateral/README.md) for how to build it. Those two and one starter are all you need. Copy the nearest example, put real words and numbers in it, then check the result by eye. There are 51 ways to show something, each with a picture: open [`collateral/previews/index.html`](collateral/previews/index.html).
 
+**This library is for design, not for copy.** It settles how things look and how to show an idea. The words in patterns and starters are there to show length, tone and layout. Before you use a line, take it from, or check it against, the copy sources: `copy/STAMPED_COPY_GUIDE.md` in the private `stamped-external` repository, and [`lib/content/`](../lib/content/) for what the live site says. If the two disagree with something here, they win.
+
 | You are making | Read | Start from | Check with |
 |---|---|---|---|
 | A client deck, talk or walkthrough | [`collateral/README.md`](collateral/README.md) | `stamped.mjs new deck` | `stamped.mjs build` |
@@ -12,7 +14,7 @@ Read [`IDEAS.md`](IDEAS.md) to choose what to show, then [`collateral/README.md`
 | A newsletter or announcement | [`IDEAS.md`](IDEAS.md) | `stamped.mjs new email` | `stamped.mjs build` |
 | A campaign or event page that stands alone | [`IDEAS.md`](IDEAS.md) | `stamped.mjs new landing` | `stamped.mjs build` |
 | A page or section of stamped.work | [`docs/design/QUALITY_BAR.md`](../docs/design/QUALITY_BAR.md), then [`DESIGN.md`](../DESIGN.md) | [`WEB_SECTIONS.md`](WEB_SECTIONS.md): which live section says what | `kit/tools/` and the site's own build |
-| A product screen | [`components/product-ui-spec/PRODUCT_UI_SPEC.md`](components/product-ui-spec/PRODUCT_UI_SPEC.md) | The real components in the `stamped` repository | That repository's checks |
+| A product screen | The product patterns in [`IDEAS.md`](IDEAS.md): `finding`, `ask-thread`, `shift-brief`, `lot-passport` | The real components in the `stamped` repository | That repository's checks |
 | A machine drawing | [`machines/anatomy/`](machines/) | 18 detailed machines and 49 small ones: `stamped.mjs art` | Never redraw one by hand |
 
 ## The rules that hold everywhere
@@ -37,4 +39,4 @@ Read [`IDEAS.md`](IDEAS.md) to choose what to show, then [`collateral/README.md`
 
 ## When two files disagree
 
-For anything made with the kit, `collateral/` wins. For the website, `styles/theme.css` wins for values and `QUALITY_BAR.md` for looks. For words, the copy guide in the private `stamped-external` repository wins. Anything marked `superseded` in `index.json` is history.
+For anything made with the kit, `collateral/` wins. For the website, `styles/theme.css` wins for values and `QUALITY_BAR.md` for looks. For words, the copy guide always wins over anything in this library.

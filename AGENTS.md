@@ -2,7 +2,7 @@
 
 ## Project
 
-**Decks, documents, films, posts, print, email and stand-alone pages: read [`design-library/START_HERE.md`](design-library/START_HERE.md) only. It names the two or three files you need.** The rest of this section is for the website.
+**Decks, documents, films, posts, print, email and stand-alone pages: read [`design-library/START_HERE.md`](design-library/START_HERE.md) only. It names the two or three files you need.** The library is for design; words come from the copy sources below. The rest of this section is for the website.
 
 **Anything a visitor to the website will see is held to [`docs/design/QUALITY_BAR.md`](docs/design/QUALITY_BAR.md).** Read it first, then [`docs/design/STATIC_CANVAS_AND_VISUAL_WEIGHT.md`](docs/design/STATIC_CANVAS_AND_VISUAL_WEIGHT.md) for visual-weight primitives, static decks/one-pagers, neutral bar rules, and medium translation, and [`docs/design/SCENE_GUIDE.md`](docs/design/SCENE_GUIDE.md) if the work moves. The current site is the reference for look and finish. Start new scenes from [`design-library/kit/`](design-library/kit/README.md), which has approved frames, starter files, editable drawings and preview tools.
 

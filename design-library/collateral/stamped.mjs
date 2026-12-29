@@ -109,7 +109,7 @@ if (cmd === "new") {
   const [kind, to, ...only] = args, src = path.join(KIT, "starters", `${kind}.html`); if (!kind || !to || !fs.existsSync(src)) fail(`Usage: stamped.mjs new <${fs.readdirSync(path.join(KIT, "starters")).filter(f => f.endsWith(".html")).map(f => f.slice(0, -5)).join("|")}> <folder>/<name>.html`);
   if (fs.existsSync(to)) fail(`${to} already exists`); fs.mkdirSync(path.dirname(path.resolve(to)), { recursive: true }); let t = fs.readFileSync(src, "utf8").replace(" data-gallery", "");
   if (only.length) { const has = new Set([...t.matchAll(/data-format="([^"]+)"/g)].map(m => m[1])), odd = only.find(f => !has.has(f)); if (odd) fail(`${kind} has no "${odd}". It has: ${[...has].join(", ")}`); t = t.replace(/(?:<!--(?:(?!-->)[\s\S])*-->\n)?<section class="canvas[^>]*data-format="([^"]+)"[\s\S]*?<\/section>\n/g, (m, f) => only.includes(f) ? m : ""); }
-  fs.writeFileSync(to, t); console.log(`Made ${to}. Edit it, then: node "${path.relative(process.cwd(), path.join(KIT, "stamped.mjs"))}" build "${to}"`);
+  fs.writeFileSync(to, t); console.log(`Made ${to}. The words in it are examples: take yours from the copy guide. Edit it, then: node "${path.relative(process.cwd(), path.join(KIT, "stamped.mjs"))}" build "${to}"`);
 } else if ((cmd === "build" || cmd === "film") && args.length) {
   const b = await open(); let bad = 0; try { for (const f of args) bad += await build(b, f, cmd === "film"); } catch (e) { bad = 1; console.error(e.message); } finally { await b.close(); } process.exit(bad && !draft ? 1 : 0);
 } else if (cmd === "gallery") { const b = await open(); let bad = 1; try { bad = await gallery(b); } finally { await b.close(); } process.exit(bad ? 1 : 0);

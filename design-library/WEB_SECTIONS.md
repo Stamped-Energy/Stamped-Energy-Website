@@ -14,7 +14,7 @@ Looks are judged by [`QUALITY_BAR.md`](../docs/design/QUALITY_BAR.md). Values co
 | The model sits above the plant | `home/V2WorldModelScroll` | [world model](kit/reference/home-world-model-desktop.jpg) | Explaining the world model | Once on the site |
 | Four agents, four kinds of work | `home/V2AgentsScene` | [quality](kit/reference/home-agent-quality-desktop.jpg), [maintenance](kit/reference/home-agent-maintenance-desktop.jpg), [process](kit/reference/home-agent-process-desktop.jpg), [planning](kit/reference/home-agent-planning-desktop.jpg) | Agents | Each has its own drawing; do not swap them |
 | One agent and its machine | `agents/AgentsHeroScene`, `agents/AgentMachine` | | Agent pages | |
-| Every fix is tried against your limits | `home/V2VerificationBand` | [limits](kit/reference/home-limits-desktop.jpg) | Trust | The picture is an old one: do not copy its orange on black |
+| Every fix is tried against your limits | `home/V2VerificationBand` | | Trust | Look at it on the live site. White on black, never orange on black |
 | Bigger decisions, tried first | `home/V2PlanScene` | [furnace runs](kit/reference/home-furnace-runs-desktop.jpg), [investment](kit/reference/home-investment-stacks-desktop.jpg), [orders](kit/reference/home-order-schedule-desktop.jpg) | Planning, investment | |
 | What plants gained | `home/FloorFigures` | [scrap](kit/reference/home-result-scrap-desktop.jpg) | Results | Check figures with the copy guide; the energy picture shows a retired number |
 | Ask it anything | `shared/AskAiShowcase`, `platform/TryList` | | Product | Real questions only |

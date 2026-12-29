@@ -176,7 +176,7 @@ It cannot tell whether the story is right, whether a number you typed in a sente
 
 ## Words
 
-Copy comes from `copy/STAMPED_COPY_GUIDE.md` in the private `stamped-external` repository. The lines in the starters were approved there on 25 December 2026, so check it for changes. The plant, prices and terms in the starters are made up. For an unknown value write `[PLACEHOLDER: monthly scrap, tonnes]`; the build will not pass until it is filled.
+The kit is for design, not for copy. Copy comes from `copy/STAMPED_COPY_GUIDE.md` in the private `stamped-external` repository. The lines in the starters were approved there on 25 December 2026, so check it for changes. The plant, prices and terms in the starters are made up. For an unknown value write `[PLACEHOLDER: monthly scrap, tonnes]`; the build will not pass until it is filled.
 
 ## Changing the kit
 

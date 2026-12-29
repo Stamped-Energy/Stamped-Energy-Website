@@ -8,6 +8,8 @@ Read this before you design anything. It is a place to choose from, so that you 
 
 Browse everything with pictures and a search box: open [`collateral/previews/index.html`](collateral/previews/index.html). In the terminal: `stamped.mjs ideas "late defect"`.
 
+The example titles show how long and how plain a line should be. This library is for design: take the actual words from the copy guide (see [`START_HERE.md`](START_HERE.md)).
+
 ## Ways to say it
 
 Every name is a pattern with a picture in [`collateral/previews/patterns/`](collateral/previews/patterns/). The [full list](collateral/patterns/README.md) says when each one is wrong.
@@ -71,7 +73,7 @@ Orders that work. Leave out what you have nothing true to say about.
 |---|---|---|
 | Campaign or event page | `new landing` | For an event, give the day, hall and stall. If the hall is not known yet, leave the placeholder and build with `--draft`: never invent one. One audience and one action. Five to eight sections, no two alike in a row |
 | A page on stamped.work | [`WEB_SECTIONS.md`](WEB_SECTIONS.md) | Use the live section before you build one |
-| Product screen or demo | [`components/product-ui-spec/`](components/product-ui-spec/) | `finding`, `ask-thread`, `shift-brief` and `lot-passport` show the shapes; the product repository has the real parts |
+| Product screen or demo | The `stamped` repository | `finding`, `ask-thread`, `shift-brief` and `lot-passport` show the shapes; that repository has the real parts |
 | Newsletter, announcement | `new email` | One story, one link. It must make sense with pictures off |
 | LinkedIn post, carousel, story, cover | `new posts` | One idea, read at a third of its size. Hook, thing, proof, use, ask |
 | Film: launch, explainer, field story | `new film` | See Films, below |

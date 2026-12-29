@@ -1128,3 +1128,16 @@ The owner's likes and dislikes are listed in `docs/design/QUALITY_BAR.md` under 
 **How it was checked:** four independent reviewers: a design critic, a usefulness audit, and two people-like tests where an agent with no background made a cement deck, a carousel, an event page, a stall film, a roll-up and a review. The design critic then looked again (7.5 for patterns and 7 for starters, up from 6.5) and found ten titles or numbers that contradicted their picture. Those were corrected and four more patterns cut.
 
 **Trade-offs:** The check cannot tell whether a number in a sentence is true or a design is good. Process plants have few small machine drawings: no raw mill, preheater or silo. Without ffmpeg installed, video comes out as `.webm`.
+
+## ADR-070: The library keeps only what is in use, and it is for design, not copy (30 Dec 2026)
+
+**Context:** About half the library was older rounds of design and copies of other repositories: a brand book and boards in retired typefaces, film sources, product styles, superseded tokens, research notes, and drawings a command can make again. Agents had to read past it, and it contradicted the current rules. One folder and one script held real company names in a public repository.
+
+**Decision:**
+- Remove `brand/`, `components/`, `motion/`, `tokens/`, `gallery/`, `machines/exploded/`, the split machine parts, the product copy of the mascot, and the unused parts of `twin-kit/`. Also remove the two old "limits" pictures that showed orange on black.
+- Keep what is used: `collateral/`, `kit/`, `machines/anatomy/`, `twin-kit/prototype-kit/`, `mascot/`, `share-image/`, `scripts/`.
+- Move the mascot engine and its licence to `mascot/`. `split-machines.mjs` still makes the machine parts when someone needs them; git ignores the result.
+- The library is for design. Words come from the copy guide in `stamped-external` and from `lib/content/`. Example words here are not approved copy.
+- One version of each thing: whoever adds a better one removes the old one in the same change.
+
+**Trade-offs:** The removed files remain in git history before this commit, which also means the company names do. Removing them from history would need a rewrite of a shared public branch. The index no longer scans for company names, because the list of names was itself the leak, so people must check for them.
