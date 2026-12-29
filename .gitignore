@@ -44,3 +44,5 @@ next-env.d.ts
 
 # Built decks and documents
 /design-library/collateral/**/dist/
+/design-library/machines/anatomy/*/parts/
+/design-library/twin-kit/prototype-kit/renders/

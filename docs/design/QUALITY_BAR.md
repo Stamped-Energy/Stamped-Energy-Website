@@ -130,7 +130,7 @@ Uppercase mono labels above headings, generic `#F75440` eyebrows when the headli
 1. Look at each scene at five or more scroll positions, at 1440 and 820 pixels wide, and on phones at 360 by 640, 360 by 704 and 393 by 745 (what is left of a real screen after the browser bars), with `design-library/kit/tools/walk.mjs`. Most faults are in the middle of a movement. Check the first screen at 1366 by 768 too.
 2. Check with reduced motion on.
 3. Run the 5 falsifiable Earned Ink tests and Hard SVG check in [`STATIC_CANVAS_AND_VISUAL_WEIGHT.md`](STATIC_CANVAS_AND_VISUAL_WEIGHT.md) section 1, verify balanced horizontal spacing rhythm across every footer and metadata row (especially after copy edits remove an item), and inspect every rendered page, slide or section at full reading size. Never approve static work from a miniature contact sheet alone.
-4. Compare it with the approved frames in `design-library/kit/reference/`. The limits frames there, `home-limits-desktop.jpg` and `home-limits-phone.jpg`, are legacy frames from before 26 Dec 2026 that show orange on obsidian. Do not copy them for new work.
+4. Compare it with the approved frames in `design-library/kit/reference/`.
 5. Check that no label touches a line, leaves the drawing or falls below 11 pixels.
 6. Run the build, the type check and `node design-library/scripts/check-bundle-isolation.mjs`.
 7. Record new decisions in `DECISIONS.md` and new sources in `docs/media-licenses.md`.
