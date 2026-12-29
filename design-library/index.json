@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T19:33:06.820Z",
+  "generatedAt": "2026-12-29T19:36:18.811Z",
   "repository": "Stamped-Energy/Stamped-Energy-Website",
   "baseBranch": "cursor/v2-editorial-website-9a31",
   "sources": {
@@ -11,7 +11,7 @@
     "hairline": "034f4bf (v0.5.1)"
   },
   "summary": {
-    "totalEntries": 1389,
+    "totalEntries": 1386,
     "anatomyMachines": 18,
     "anatomySplitParts": 156,
     "twinMachineArchetypeIcons": 245,
@@ -23,7 +23,7 @@
       "docs": 57,
       "brand": 23,
       "brand-provenance": 11,
-      "collateral-kit": 31,
+      "collateral-kit": 28,
       "font": 10,
       "collateral-preview": 72,
       "collateral-starter": 15,
@@ -61,7 +61,7 @@
       "tokens-canonical": 2
     },
     "byStatus": {
-      "canonical": 1041,
+      "canonical": 1038,
       "superseded": 50,
       "reference": 298
     }
@@ -1039,60 +1039,6 @@
       "publicSafe": true,
       "clientNamesFlag": [],
       "bytes": 2298,
-      "notes": "Deck and document kit. Start at design-library/collateral/README.md."
-    },
-    {
-      "id": "lib:collateral/o1",
-      "name": "o1",
-      "type": "collateral-kit",
-      "path": "design-library/collateral/o1",
-      "parts": [],
-      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
-      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
-      "format": "other",
-      "status": "canonical",
-      "dependencies": [],
-      "licence": "Stamped Energy (internal)",
-      "whereUsedOnSite": [],
-      "publicSafe": true,
-      "clientNamesFlag": [],
-      "bytes": 1528,
-      "notes": "Deck and document kit. Start at design-library/collateral/README.md."
-    },
-    {
-      "id": "lib:collateral/o2",
-      "name": "o2",
-      "type": "collateral-kit",
-      "path": "design-library/collateral/o2",
-      "parts": [],
-      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
-      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
-      "format": "other",
-      "status": "canonical",
-      "dependencies": [],
-      "licence": "Stamped Energy (internal)",
-      "whereUsedOnSite": [],
-      "publicSafe": true,
-      "clientNamesFlag": [],
-      "bytes": 1652,
-      "notes": "Deck and document kit. Start at design-library/collateral/README.md."
-    },
-    {
-      "id": "lib:collateral/o3",
-      "name": "o3",
-      "type": "collateral-kit",
-      "path": "design-library/collateral/o3",
-      "parts": [],
-      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
-      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
-      "format": "other",
-      "status": "canonical",
-      "dependencies": [],
-      "licence": "Stamped Energy (internal)",
-      "whereUsedOnSite": [],
-      "publicSafe": true,
-      "clientNamesFlag": [],
-      "bytes": 1295,
       "notes": "Deck and document kit. Start at design-library/collateral/README.md."
     },
     {
@@ -5146,7 +5092,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 2117
+      "bytes": 2116
     },
     {
       "id": "lib:machines/anatomy/readme.md",
@@ -12963,7 +12909,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 2254
+      "bytes": 2117
     },
     {
       "id": "lib:motion/clapboard/motion-design-skill.md",
@@ -14867,7 +14813,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 5284
+      "bytes": 5240
     },
     {
       "id": "lib:tokens/stamped-tokens.yaml",
