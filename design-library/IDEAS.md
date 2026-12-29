@@ -10,6 +10,20 @@ Browse everything with pictures and a search box: open [`collateral/previews/ind
 
 The example titles show how long and how plain a line should be. This library is for design: take the actual words from the copy guide (see [`START_HERE.md`](START_HERE.md)).
 
+## Pictures that never go in
+
+The owner's words for these are "generic, sloppy AI". Anyone could put them in any deck, because they show nothing real.
+
+| Never | Use instead |
+|---|---|
+| A part, machine, factory or person drawn from boxes and circles | One of the 78 drawings (`stamped.mjs art`), or the client's own drawing or photograph, used with their consent |
+| A drawn phone or laptop with a small chart inside | The product screen itself, large: `finding`, `ask-thread` |
+| Steps in a circle, a flywheel, arrows from box to box | A real case moving through time: `one-clock`, `then-now`, `lot-passport` |
+| Icons over three short lines | One number, or one chart |
+| A smooth curve with no readings on it | The readings: `scatter`, `hour-by-hour`, `trend-event` |
+
+**The test:** cover the title. If the picture could belong to any company, take it out. If you can count something in it, name the machine or read a real record, it can stay. No picture is better than a generic one.
+
 ## Ways to say it
 
 Every name is a pattern with a picture in [`collateral/previews/patterns/`](collateral/previews/patterns/). The [full list](collateral/patterns/README.md) says when each one is wrong.
@@ -18,14 +32,14 @@ Every name is a pattern with a picture in [`collateral/previews/patterns/`](coll
 |---|---|---|
 | "That is exactly our problem" | `made-found` `one-number` `big-line` | `counted` `two-voices` |
 | "It costs more than I thought" | `part-cost` `in-other-units` `loss-bridge` | `stack` `fill-in` |
-| "The cause was there all along" | `one-clock` `defect-map` | `trend-event` `sheets` `chain` |
+| "The cause was there all along" | `hour-by-hour` `one-clock` | `trend-event` `sheets` `chain` |
 | "We can already do better" | `gap` `scatter` | `spread` `heat` |
 | "I see where to begin" | `pareto` `line-map` | `heat` `plant-shops` |
-| "I understand how it works" | `one-clock` `loop` | `definition` |
-| "It is safe, and it stays ours" | `limits` `stays-yours` | `branch` |
+| "I understand how it works" | `one-clock` `made-found` | `definition` |
+| "It is safe, and it stays ours" | `limits` `stays-yours` | `question` |
 | "I believe the model" | `question` `pairs` | `chain` `definition` |
-| "I can picture my team using it" | `finding` `phone-alert` | `shift-brief` `ask-thread` `then-now` |
-| "They know our kind of plant" | `machine-notes` `line-map` | `machine-large` `defect-map` |
+| "I can picture my team using it" | `finding` `ask-thread` | `shift-brief` `then-now` |
+| "They know our kind of plant" | `machine-notes` `line-map` | `machine-large` `hour-by-hour` |
 | "It keeps my promises to customers" | `order-route` `family-tree` | `lot-passport` `queue` |
 | "It worked" | `pairs` `two-bars` | `slope` `trend-event` `score-list` `number-row` |
 | "The numbers make sense" | `price-lines` `payback` | `options` `queue` |
@@ -42,14 +56,14 @@ Orders that work. Leave out what you have nothing true to say about.
 | Deck | Order |
 |---|---|
 | First meeting, 20 minutes | cover, `made-found`, `one-clock`, `fill-in` (do the sum together), `finding`, `stays-yours` if they ask who is in charge, `one-ask` |
-| Engineers, one hour | cover, `line-map`, `machine-notes`, `one-clock`, `scatter`, `question`, `limits`, `finding`, `branch`, `weeks` |
+| Engineers, one hour | cover, `line-map`, `machine-notes`, `one-clock`, `scatter`, `question`, `limits`, `finding`, `weeks` |
 | Plant head or owner, 10 minutes | cover, `one-number`, `loss-bridge`, `then-now`, `payback`, `options`, `one-ask` |
 | Planning and dispatch | cover, `order-route`, `queue`, `family-tree`, `finding`, `one-ask` |
 | Survey findings | cover, `score-list`, `heat`, `pareto`, `chain`, `gap`, `options`, `weeks` |
 | Monthly review | `score-list`, `trend-event`, `pairs`, `finding` that worked, one that did not, `weeks` |
-| Investors | cover, `big-line`, `made-found`, `one-clock`, `loop`, `two-bars` with the measured result, `team`, ask |
+| Investors | cover, `big-line`, `made-found`, `one-clock`, `two-bars` with the measured result, `team`, ask |
 | Conference talk | `big-line` on black, `one-number`, `two-voices`, one long story told with `trend-event`, `gap`, `big-line`. Few words, no agenda |
-| Training for operators | `shift-brief`, `phone-alert`, `branch`, `stays-yours` |
+| Training for operators | `shift-brief`, `finding`, `stays-yours` |
 | Hiring | `big-line`, `machine-large`, a real problem as `scatter`, `team`, `one-ask` |
 
 ### Documents
@@ -62,10 +76,10 @@ Orders that work. Leave out what you have nothing true to say about.
 | Weekly or monthly review | `new review` | `slope`, `finding` |
 | Case study | `new case-study` | `trend-event`, |
 | One-pager | `new one-pager` | |
-| Datasheet for engineers or IT | `new datasheet` | `branch` for failure cases |
+| Datasheet for engineers or IT | `new datasheet` | a ruled table for failure cases |
 | Letter, consent request | `new letter` | |
 | Brochure | `new brochure` | `plant-shops`, `machine-large` |
-| Policy, checklist, operating steps | `new note` | `branch`, a ruled list with one action on each line |
+| Policy, checklist, operating steps | `new note` | A ruled list with one action on each line |
 
 ### Everything else
 

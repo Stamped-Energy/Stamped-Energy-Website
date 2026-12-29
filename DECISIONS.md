@@ -1117,9 +1117,9 @@ The owner's likes and dislikes are listed in `docs/design/QUALITY_BAR.md` under 
 **Context:** The owner asked for a library that covers sites, decks, documents, videos and anything else a company makes, with many things to refer to, so that agents choose from good examples instead of inventing. They also asked for independent reviews and for nothing useless in it.
 
 **Decision:**
-- Add 51 patterns in `design-library/collateral/patterns/`. Each says one thing, shows a real claim as its title, and states when to use it and when not. They work at any size: slide, page, post, print, film or web page.
+- Add 48 patterns in `design-library/collateral/patterns/`. Each says one thing, shows a real claim as its title, and states when to use it and when not. They work at any size: slide, page, post, print, film or web page.
 - Grow the starters from 4 documents and a deck to 15, adding posts, print and stall pieces, film, email, landing page, quotation, review, datasheet, letter and brochure.
-- Add 15 chart types, 26 in all. New ones include the model against measurements, matched pairs of lots, defects on the part, where a bad lot went, and what waits at each machine.
+- Add 15 chart types, 26 in all. New ones include the model against measurements, matched pairs of lots, every part hour by hour, where a bad lot went, and what waits at each machine.
 - Make 78 existing drawings callable by name, with the crop for each large machine and what its orange part is.
 - Export video from a web page, frame by frame, with the frames written to disk before encoding.
 - Add `IDEAS.md` (what to show and in what order) and `WEB_SECTIONS.md` (which live section says what). Search with `stamped.mjs ideas`, look up a chart with `stamped.mjs chart`.
@@ -1141,3 +1141,16 @@ The owner's likes and dislikes are listed in `docs/design/QUALITY_BAR.md` under 
 - One version of each thing: whoever adds a better one removes the old one in the same change.
 
 **Trade-offs:** The removed files remain in git history before this commit, which also means the company names do. Removing them from history would need a rewrite of a shared public branch. The index no longer scans for company names, because the list of names was itself the leak, so people must check for them.
+
+## ADR-071: No generic pictures (30 Dec 2026)
+
+**Context:** The owner rejected the landing page's opening picture, a casting drawn from a rounded box and circles, as "very generic AI stuff", and found the words too long.
+
+**Decision:**
+- Remove that drawing and its chart type, and three patterns with the same fault: a drawn phone, a four-step cycle and a flowchart of boxes.
+- A picture must be a counted number, a real reading, one of our machine drawings, a real product screen, or the client's own drawing or photograph. The list of what never goes in is in `design-library/IDEAS.md`.
+- The build stops on pictures drawn on the page from basic shapes.
+- Add the `hours` chart and the `hour-by-hour` pattern: every part made, one square each, so the bad hour shows itself.
+- Headlines of about six words, with one short sentence under them.
+
+**Trade-offs:** The check catches shapes drawn on the page. It cannot catch a generic picture brought in as an image file, so a person still has to look.

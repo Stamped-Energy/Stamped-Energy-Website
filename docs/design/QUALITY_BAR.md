@@ -4,6 +4,8 @@
 
 Read this before you design, write or build anything for Stamped. It describes the look the owner approved on 24 December 2026 and how to reach it again. `DESIGN.md` holds the tokens. This file holds the judgement. [`STATIC_CANVAS_AND_VISUAL_WEIGHT.md`](STATIC_CANVAS_AND_VISUAL_WEIGHT.md) holds the Law of Earned Ink, the 5 falsifiable anti-slop tests, the Hard SVG Rule for Agents, the cold-start "What to do instead" decision table, the positive visual-weight kit, static deck and one-pager composition rules, and medium translation guidance. [`design-library/kit/`](../../design-library/kit/README.md) holds approved frames, starter files and preview tools.
 
+**No generic pictures (owner, 30 Dec 2026).** Never invent a part, machine, phone, cycle or flowchart from boxes and circles. Cover the title: if the picture could belong to any company, take it out. The list is in [`IDEAS.md`](../../design-library/IDEAS.md#pictures-that-never-go-in).
+
 ## The feeling
 
 A plant head should feel that people who know factories made this. The page is calm and white, the type is large, and there is one orange. Each screen carries one idea, drawn with marks that can be counted. It should look like the work of a good studio, and never like a template.
