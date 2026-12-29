@@ -48,7 +48,7 @@ export function drawing(name) {
 }
 // The official mascot, still, in any of its poses.
 export async function mascot(state) {
-  const m = await import("../../gallery/mascot-engine.js"); pick("mascot pose", state, POSES);
+  const m = await import("../../mascot/engine.mjs"); pick("mascot pose", state, POSES);
   const f = m.render(m.sample(state, .85, .85, undefined, true, undefined, undefined, true), { eyeBoost: 1 });
   const cut = `<path d="${f.body}" fill="#fff"/><g opacity="${f.spoke}">${f.spokes.map(d => `<path d="${d}" fill="#000"/>`).join("")}</g>${f.hub > .5 ? `<circle r="${f.hub}" fill="#fff"/>` : ""}<g opacity="${f.eyeAlpha}">${f.eyes.map(e => `<path d="${e.d}" transform="${e.transform || ""}" fill="#000"/>`).join("")}</g>${f.notif ? `<circle cx="${f.notif.x}" cy="${f.notif.y}" r="${f.notif.notch}" fill="#000"/>` : ""}`;
   const extra = [...f.dots.map(d => d.d ? `<path d="${d.d}" transform="${d.transform || ""}" opacity="${d.o}" fill="#F75440"/>` : `<circle cx="${d.x}" cy="${d.y}" r="${d.r}" opacity="${d.o}" fill="#F75440"/>`), ...f.particles.map(p => `<circle cx="${p.x}" cy="${p.y}" r="${p.r}" opacity="${p.o}" fill="#F75440"/>`)].join("");
