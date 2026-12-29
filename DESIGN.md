@@ -201,7 +201,7 @@ Loaded in `app/layout.tsx`; wired in `app/globals.css`.
 
 ## 4. Motion & easing
 
-Spec: [`docs/design/v2-handoff/FORGIS_MOTION_STUDY.md`](v2-handoff/FORGIS_MOTION_STUDY.md). Prototype: [`motion-prototype.html`](v2-handoff/motion-prototype.html) (superseded).
+Spec: [`docs/design/v2-handoff/FORGIS_MOTION_STUDY.md`](docs/design/v2-handoff/FORGIS_MOTION_STUDY.md). Prototype: [`motion-prototype.html`](docs/design/v2-handoff/motion-prototype.html) (superseded).
 
 ```css
 --ease-expo-out: cubic-bezier(0.19, 1, 0.22, 1);
@@ -251,7 +251,7 @@ The navigation bar retracts to a centred mark on scroll (`EditorialNavbar.tsx`).
 
 ## 5b. Core Fundamentals (Enforceable Rules)
 
-These rules apply to every new Stamped screen, page, board, deck and graphic. They are written as DO / DO NOT so an agent can check them without judgement calls. Where an older document, board or frame disagrees, this section wins. A short version is in [`docs/design/brand-tokens.md`](docs/design/brand-tokens.md).
+These rules apply to every new Stamped screen, page, board, deck and graphic. They are written as DO / DO NOT so an agent can check them without judgement calls. Where an older document, board or frame disagrees, this section wins, except for anything made with [`design-library/collateral/`](design-library/collateral/README.md), where the kit wins. A short version is in [`docs/design/brand-tokens.md`](docs/design/brand-tokens.md).
 
 The **Law of Earned Ink** (every mark must trace to a real number, a real physical artifact, or typographic hierarchy), five falsifiable pre-ship tests, the **Hard SVG Rule for Agents**, the cold-start "What to do instead" decision table, positive visual-weight primitives (`#F6F6F7` plates, real machine anatomy drawings capped at 1 to 2 per deck/page, 10x10 counted-mark grids, to-scale bars, straight-mark diagnostics, plain typographic engineering specification ledgers, and dark/orange bookends), static-canvas layout archetypes, and medium-translation rules live in [`docs/design/STATIC_CANVAS_AND_VISUAL_WEIGHT.md`](docs/design/STATIC_CANVAS_AND_VISUAL_WEIGHT.md).
 
