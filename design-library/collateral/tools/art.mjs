@@ -16,7 +16,7 @@ export function machine(name, ground) {
         if (/^#f75440$/i.test(h)) return `${k}="${dark ? "#FFFFFF" : "#F75440"}"`;
         const v = lum(h); return `${k}="${grey(!dark ? (k === "stroke" ? v * .62 : v) : k === "stroke" ? Math.max(150, v) : v > 128 ? v : Math.max(16, v * .8))}"`;
       });
-      return hot ? tag.replace(/stroke-width="[\d.]+"/, 'stroke-width="2"') : dark ? tag.replace('stroke-width="0.6"', 'stroke-width="0.9"') : tag.replace('stroke-width="0.6"', 'stroke-width="0.75"');
+      return hot ? tag.replace('fill="none"', `fill="${dark ? "#FFFFFF" : "#F75440"}" fill-opacity="${dark ? ".35" : ".5"}"`).replace(/stroke-width="[\d.]+"/, 'stroke-width="1.6"') : dark ? tag.replace('stroke-width="0.6"', 'stroke-width="0.9"') : tag.replace('stroke-width="0.6"', 'stroke-width="0.75"');
     });
 }
 
