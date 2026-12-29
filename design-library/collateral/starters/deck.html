@@ -70,7 +70,7 @@
       <st-chart class="fill" style="margin:32px 0" type="response" source="illustrative" alt="Good parts against billet temperature, with a proposed setting inside the signed band" data='{"unit":"°C","band":[1160,1230],"now":1178,"proposed":1204,"points":[[1130,52],[1150,61],[1178,76],[1204,88],[1225,82],[1250,64]]}'></st-chart>
       <p>Finds the setting each part runs best at.</p></div>
     <div class="plate"><div class="row"><span class="name" style="font-size:32px">Quality</span><span class="chip hot">Drift flagged</span></div>
-      <st-chart class="fill" style="margin:32px 0" type="drift" source="illustrative" alt="Lot readings climbing past the hardness limit" data='{"limit":42,"limitLabel":"Hardness limit","min":30,"flagged":3,"values":[34,35,33.6,34.8,34.2,35.5,35,36.6,38.2,40.1,42.4,43.6,45.2]}'></st-chart>
+      <st-chart class="fill" style="margin:32px 0" type="drift" source="illustrative" alt="Lot readings climbing towards the hardness limit, flagged three lots before they reach it" data='{"limit":44,"limitLabel":"Hardness limit","min":30,"flagged":3,"values":[34,35,33.6,34.8,34.2,35.5,35,34.9,35.8,36.4,38,39.6,41.3]}'></st-chart>
       <p>Catches a drift while the batch can still be saved.</p></div>
     <div class="plate"><div class="row"><span class="name" style="font-size:32px">Planning</span><span class="chip hot">Order changed</span></div>
       <st-chart class="fill" style="margin:32px 0" type="gantt" source="illustrative" alt="Three lines across a shift, with jobs moved after a stop on line A" data='{"from":6,"to":14,"ticks":[[6,"06:00"],[10,"10:00"],[14,"14:00"]],"lines":[{"name":"A","jobs":[{"from":6,"to":8.5},{"from":8.5,"to":10,"kind":"stop"},{"from":10,"to":14}]},{"name":"B","jobs":[{"from":6,"to":9},{"from":9,"to":12,"kind":"moved","label":"Moved"},{"from":12,"to":14}]},{"name":"C","jobs":[{"from":6,"to":10.5},{"from":10.5,"to":14}]}]}'></st-chart>
@@ -126,7 +126,6 @@
 
 <section class="slide" data-layout="surfaces">
   <div class="head"><h2>What your team sees</h2><p>Plain questions, compared options and a record of what worked.</p></div>
-  <img class="mascot" src="stamped:art/mascot.svg" alt="">
   <div class="stage c2">
     <div class="panel ask" style="gap:24px">
       <div class="name" style="font-size:32px">Ask the plant anything</div>
@@ -138,10 +137,9 @@
     <div class="stack" style="gap:32px">
       <div class="panel" style="gap:24px;flex:1.35">
         <div class="row"><span class="name" style="font-size:32px">Try a rush order on the model</span><span class="chip hot">Option B holds the date</span></div>
-        <table class="table tall"><thead><tr><th></th><th>Keep the plan</th><th class="us">Swap two jobs</th></tr></thead><tbody>
+        <table class="table tall"><thead><tr><th></th><th>A: keep the plan</th><th class="us">B: swap two jobs</th></tr></thead><tbody>
           <tr><td>Rush order ready</td><td>Friday 18:00</td><td class="us">Thursday 14:00</td></tr>
-          <tr><td>Other orders late</td><td>1</td><td class="us">0</td></tr>
-          <tr><td>Energy for each good part</td><td class="num">1.42 kWh</td><td class="us num">1.36 kWh</td></tr></tbody></table>
+          <tr><td>Other orders late</td><td>1</td><td class="us">0</td></tr></tbody></table>
       </div>
       <div class="panel" style="gap:24px;flex:1">
         <div class="row"><span class="name" style="font-size:32px">Keep what worked</span><span class="label">Heater setpoint, press line 1</span></div>

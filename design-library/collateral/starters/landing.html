@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Find where your castings are lost | Stamped</title>
+<meta name="description" content="Stamped reads the records your foundry already keeps and shows which setting made the rejects.">
+<link rel="stylesheet" href="stamped:tokens.css"><link rel="stylesheet" href="stamped:parts.css"><link rel="stylesheet" href="stamped:site.css">
+<script src="stamped:charts.js"></script>
+</head>
+<body data-gallery>
+<!-- A page for one audience and one action. Each section is a different kind; keep five to eight and delete the rest. Agree the offer with a founder. Links: replace every href. -->
+<main class="site">
+  <nav class="nav"><span class="brand"><img src="stamped:art/mark.svg" alt="">Stamped</span><div><a class="far" href="#how">How it works</a><a class="far" href="#questions">Questions</a><a class="go" style="padding:12px 20px;font-size:16px" href="#visit">Book a visit</a></div></nav>
+  <!-- Hero: says who it is for and what they get. One picture of their machine. -->
+  <section class="two" style="padding-top:48px"><div><h1>Find the hour the bad castings were made</h1><p class="lead" style="margin:32px 0">You see porosity at X-ray, a day later. Stamped traces it to the shot, the die and the setting, from records your foundry already keeps.</p><a class="go" href="#visit">Book a visit</a></div><div><st-chart style="height:min(420px,70vw)" type="part" source="illustrative" alt="Outline of a housing with reject positions gathered at the gate" data='{"shape":"casting","points":[[0.42,0.84,1],[0.45,0.8,1],[0.48,0.83,1],[0.5,0.79,1],[0.4,0.8,1],[0.44,0.86,1],[0.47,0.76,1],[0.52,0.85,1],[0.38,0.84,1],[0.43,0.75,1],[0.53,0.76,1],[0.46,0.72,1],[0.2,0.3],[0.72,0.38],[0.86,0.62],[0.3,0.55]]}'></st-chart><p class="note" style="margin-top:12px">Each cross is one porous spot found at X-ray in one hour. Illustrative.</p></div></section>
+  <!-- Problem: shown, not told. -->
+  <section><h2>One hour of cold metal, a day of machining</h2><st-chart style="height:min(420px,90vw)" type="response" source="illustrative" alt="Porosity against metal temperature" data='{"unit":"°C","points":[[630,11.2],[640,6.8],[650,3.6],[660,2.2],[670,1.9],[680,2.1],[690,3.4],[700,5.6]],"band":[662,682],"bandLabel":"Best range","now":641,"proposed":670}'></st-chart><p class="soft" style="margin-top:16px">Porosity rejects at each metal temperature. Illustrative foundry.</p></section>
+  <!-- How: three plain steps. -->
+  <section id="how" class="tint"><h2>How it works</h2><div class="three"><div class="topline"><p class="f3">Join</p><p>Shot logs, X-ray sheets, melt records and stop registers go on one clock. Paper is fine.</p></div><div class="topline"><p class="f3">Model</p><p>We build a copy of how your cells behave and measure how far wrong it is, before anyone relies on it.</p></div><div class="topline" style="border-color:var(--orange)"><p class="f3 hot">Change</p><p>Agents test fixes on that copy. Your engineer approves the ones worth trying, and we measure the result.</p></div></div></section>
+  <!-- Product: one real screen, not a collage. -->
+  <section class="two"><div><h2>One screen, one decision</h2><p class="lead">What was found, what to change, and the records behind it. Your engineer says yes or no.</p></div><div class="panel finding"><div class="row"><p class="f2">Raise metal temperature on cell 3, nights</p><span class="chip hot">Needs a decision</span></div><st-chart style="height:170px" type="band" source="illustrative" alt="Metal temperature from 641 to 670" data='{"min":620,"max":720,"lo":635,"hi":705,"now":641,"proposed":670,"unit":"°C"}'></st-chart><dl class="facts"><dt>Why</dt><dd>38 of 51 porous parts were cast under 645 °C</dd><dt>Records</dt><dd>Melt log, shot log, X-ray sheet</dd></dl><div class="actions"><span class="go" style="padding:8px 16px;font-size:16px">Approve</span><span>Comment</span><span>Override</span></div></div></section>
+  <!-- Proof on black: white figures only, never orange. -->
+  <section class="dark"><h2>What plants have seen</h2><div class="four"><div><p class="soft">Up to</p><p class="f4">40%</p><p>less scrap</p></div><div><p class="soft">Up to</p><p class="f4">30%</p><p>less downtime</p></div><div><p class="soft">Up to</p><p class="f4">20%</p><p>lower energy costs</p></div><div><p class="soft">Up to</p><p class="f4">20%</p><p>more orders on time</p></div></div><p class="soft" style="margin-top:40px">Seen across plants using Stamped.</p></section>
+  <!-- Reach: the shops this works in. -->
+  <section><h2>From melt to dispatch</h2><div class="four"><div><img class="icon" style="height:180px" src="stamped:icon/melt-furnace" alt=""><p class="topline"><b>Melt</b></p></div><div><img class="icon" style="height:180px" src="stamped:icon/injection-moulder-diecast/focus" alt=""><p class="topline hot" style="border-color:var(--orange)">Cast</p></div><div><img class="icon" style="height:180px" src="stamped:icon/trim-press" alt=""><p class="topline"><b>Trim</b></p></div><div><img class="icon" style="height:180px" src="stamped:icon/inspection" alt=""><p class="topline"><b>Inspect</b></p></div></div></section>
+  <!-- Questions they will ask. Real ones only. -->
+  <section id="questions" class="two" style="align-items:start"><h2>Before you ask</h2><div><details open><summary>Do we need new sensors?</summary><p>Usually not to begin. The survey says which readings you have and whether one is missing.</p></details><details><summary>Can it change a machine setting by itself?</summary><p>No. Every change waits for the person you name.</p></details><details><summary>Where does our data stay?</summary><p>[PLACEHOLDER: hosting and retention, as agreed for this audience]</p></details></div></section>
+  <section id="visit" class="orange"><h2>Show us your worst die</h2><p class="f3" style="margin:32px 0;color:var(--white)">Two days on your floor. You keep the findings either way.</p><a class="go" href="mailto:[PLACEHOLDER]">Book a visit</a></section>
+  <footer class="foot"><span>Stamped, [PLACEHOLDER: registered address]</span><span>stamped.work</span></footer>
+</main>
+</body>
+</html>

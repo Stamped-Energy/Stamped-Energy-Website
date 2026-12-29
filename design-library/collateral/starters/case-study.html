@@ -7,7 +7,7 @@
 <script src="stamped:charts.js"></script>
 </head>
 <body data-gallery>
-<!-- 2.8% to 1.3% is an approved result. The story and readings on page 2 are an example, because the real cause is not on record. Label every number: measured, modelled or example.
+<!-- 2.8% to 1.3% is an approved result. Page 2 is left to fill in, because the cause and the story are not on record. Never invent them. Label every number: measured, modelled or example.
      Do not name a plant without its written consent. -->
 <section class="page" data-layout="cover">
   <div class="row" style="align-items:center"><span class="brand"><img src="stamped:art/mark.svg" alt="">Stamped</span><span class="label">Case study</span></div>
@@ -15,16 +15,16 @@
   <p class="lead" style="margin-top:6mm">On one forging line, overheating scrap fell from 2.8% to 1.3% of parts forged. Every change was tested on the model before the line saw it.</p>
   <div class="c57 fill"><div class="stack" style="justify-content:space-between"><div><div class="big" style="font-size:64pt;color:var(--orange)">54%</div><p style="font-size:12pt;margin-top:3mm">less overheating scrap on the line</p></div>
     <table class="facts-table"><tr><td style="width:24mm">Process</td><td>Forging</td></tr><tr><td>Line</td><td>One line, not named</td></tr><tr><td>Measure</td><td>Share of parts scrapped for overheating</td></tr></table></div>
-    <div class="plate"><b>Overheating scrap, share of parts forged</b><st-chart class="fill" style="font-size:12pt;margin-top:4mm" type="bars" source="measured" alt="Overheating scrap fell from 2.8% to 1.3%" data='{"unit":"%","rows":[{"label":"Before Stamped","value":2.8},{"label":"With Stamped","value":1.3,"focus":true}]}'></st-chart><p class="note">Measured on one line. The plant is not named.</p></div></div>
+    <div class="plate"><b>Overheating scrap, share of parts forged</b><st-chart style="height:88mm;font-size:12pt;margin-top:4mm" type="bars" source="measured" alt="Overheating scrap fell from 2.8% to 1.3%" data='{"unit":"%","rows":[{"label":"Before Stamped","value":2.8},{"label":"With Stamped","value":1.3,"focus":true}]}'></st-chart><div style="flex:1"></div><table class="facts-table"><tr><td style="width:24mm">Before</td><td>[PLACEHOLDER: dates and parts forged]</td></tr><tr><td>With Stamped</td><td>[PLACEHOLDER: dates and parts forged]</td></tr></table><p class="note" style="margin-top:4mm">Measured on one line. The plant is not named.</p></div></div>
   <footer class="foot"><span>stamped.work</span><span>Page 1 of 2</span></footer>
 </section>
 <section class="page" data-layout="story">
   <div class="top"><span class="brand"><img src="stamped:art/mark.svg" alt="">Stamped</span><span>Overheating scrap on a forging line</span></div>
   <h2>What was happening</h2>
-  <p class="measure">[Example story. Replace this page with the plant's own account.] Parts passed at the press and failed at inspection. The heater log, the press log and the inspection sheet each held part of the answer, but nobody had put the three side by side for the same forging.</p>
-  <figure class="plate figure" style="height:92mm;margin:6mm 0"><b>Billets overheated after a stop</b><st-chart class="fill" type="trend" source="illustrative" alt="Billet temperature rising past the limit during a stop" data='{"unit":"°C","from":1140,"x":["08:00","08:20","08:40","09:00","09:20","09:40","10:00"],"limit":{"value":1230,"label":"Signed limit"},"event":{"at":2,"label":"Press stops"},"series":[{"name":"Exit","focus":true,"values":[1202,1204,1206,1226,1241,1246,1210]}]}'></st-chart><figcaption>Example trace of the pattern found. Illustrative readings.</figcaption></figure>
+  <p class="measure">[PLACEHOLDER: what the plant saw, and what they had already tried. Two or three sentences, checked with them.]</p>
+  <figure class="plate figure" style="height:88mm;margin:6mm 0"><b>[PLACEHOLDER: a title that states what the chart shows]</b><div class="fill" style="display:flex;align-items:center;justify-content:center;border:1px dashed var(--mark);margin:4mm 0"><span>[PLACEHOLDER: the one chart that showed the cause. Try the patterns one-clock, trend-event or scatter]</span></div><figcaption>[PLACEHOLDER: what was measured, where and when]</figcaption></figure>
   <h2>What changed</h2>
-  <div class="rows wide"><div><div class="name">One record for each forging</div><p>Heater, press and inspection records were matched by lot and time.</p></div><div><div class="name">The cause, with proof</div><p>Overheated parts followed stops, when billets waited in the heater at full heat.</p></div><div><div class="name">A fix tried on the model first</div><p>New hold settings were tested on the model, and the team approved the ones that stayed inside the signed limits.</p></div><div><div class="name">A result that was checked</div><p>Overheating scrap went from 2.8% to 1.3% of parts forged.</p></div></div>
+  <div class="rows wide"><div><div class="name">What the records showed</div><p>[PLACEHOLDER: the cause, and how sure you are]</p></div><div><div class="name">What was tried on the model</div><p>[PLACEHOLDER: the settings, and which were turned down]</p></div><div><div class="name">What the team approved</div><p>[PLACEHOLDER: the change, who approved it and when]</p></div><div><div class="name">What happened</div><p>Overheating scrap went from 2.8% to 1.3% of parts forged.</p></div></div>
   <div class="key row" style="margin-top:auto;align-items:center"><span><b style="font-size:12pt">See Stamped on your own plant data.</b><br>Start with a site survey on the line that costs you most.</span><span class="name" style="font-size:14pt">stamped.work</span></div>
   <footer class="foot"><span>stamped.work</span><span>Page 2 of 2</span></footer>
 </section>

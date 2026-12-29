@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Datasheet</title>
+<link rel="stylesheet" href="stamped:tokens.css"><link rel="stylesheet" href="stamped:parts.css"><link rel="stylesheet" href="stamped:document.css">
+<script src="stamped:charts.js"></script>
+</head>
+<body data-gallery>
+<!-- Datasheet: for the engineer or IT head who asks for details after the meeting. Facts only. Check every row with the product team. -->
+<section class="page" data-layout="datasheet">
+  <div class="top"><span class="brand"><img src="stamped:art/mark.svg" alt="">Stamped</span><span>Datasheet, Quality agent</span></div>
+  <div class="c75" style="align-items:center;height:62mm;margin-bottom:6mm"><div><h1>Quality agent</h1><p class="lead" style="margin:5mm 0 0">Traces a reject to the lot, the machine and the setting that made it.</p></div><img class="machine" src="stamped:machine/cmm/light" alt="Coordinate measuring machine"></div>
+  <table class="facts-table"><tr><td>Reads</td><td>Inspection sheets, CMM files, lab reports, process logs, stop registers</td></tr><tr><td>Accepts</td><td>Excel, CSV, database tables, PLC tags, photographs of paper sheets</td></tr><tr><td>Gives you</td><td>Likely causes in order, each with the records behind it, and lots to hold</td></tr><tr><td>Changes settings</td><td>Never by itself. A named person approves every change</td></tr><tr><td>History needed</td><td>[PLACEHOLDER: months, confirmed by the product team]</td></tr><tr><td>Installed</td><td>[PLACEHOLDER: hosting options, confirmed by the product team]</td></tr></table>
+  <h3>What a finding looks like</h3>
+  <div class="panel finding" style="flex:1;min-height:0"><div class="row"><p class="f3">Two heads out of tolerance after a cold start</p><span class="chip hot">Hold 2 parts</span></div><st-chart style="flex:1;min-height:0" type="drift" source="illustrative" alt="Bore position drifting past its limit over eleven parts" data='{"limit":30,"limitLabel":"Limit, 30 µm","min":0,"values":[4,5,6,9,12,16,21,25,28,32,35],"flagged":2,"footer":["First part","Last part"]}'></st-chart><dl class="facts"><dt>Likely cause</dt><dd>Spindle 2 started cold at 06:10</dd><dt>Records</dt><dd>CMM file, machine log</dd></dl></div>
+  <footer class="foot"><span>Illustrative finding</span><span>stamped.work</span></footer>
+</section>
+</body>
+</html>

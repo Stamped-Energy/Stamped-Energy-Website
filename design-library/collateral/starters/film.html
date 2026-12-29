@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>The hour before the reject, 27 seconds</title>
+<link rel="stylesheet" href="stamped:tokens.css"><link rel="stylesheet" href="stamped:parts.css"><link rel="stylesheet" href="stamped:film.css">
+<script src="stamped:charts.js"></script><script src="stamped:film.js"></script>
+</head>
+<body data-gallery>
+<!-- Open in a browser to watch. `stamped.mjs build` checks it and makes a storyboard (sheet.jpg). `stamped.mjs film` makes the video.
+     Rules: one thought a shot; words stay up long enough to read twice (about 3 words a second, plus a second); shots cut; it must make sense with the sound off. -->
+<!-- 1. Hook: a fact they recognise. No logo yet. -->
+<section class="scene dark" data-seconds="4"><div class="fill"></div><p class="f5" style="font-size:200px" data-words="0.2">Forty bad parts by lunch.</p></section>
+<!-- 2. The machine: slow push, short label -->
+<section class="scene" data-seconds="4.5"><div class="fill" data-in="0"><img class="machine" data-push src="stamped:machine/cnc-lathe/light" alt="CNC lathe"></div><div class="lower" data-in="0.8"><b>Turning cell 4</b>Tool changed at 07:10</div></section>
+<!-- 3. The number -->
+<section class="scene" data-seconds="4"><p class="f5" style="font-size:320px" data-count="0.2">0.03 mm</p><div class="fill"></div><p class="f3" data-in="1">is all it moved. Too little to see, enough to scrap a shaft.</p></section>
+<!-- 4. The evidence: a chart drawn left to right -->
+<section class="scene" data-seconds="5.5"><p class="f3" data-words="0.1" style="margin-bottom:56px">The gauge log showed it an hour earlier.</p><st-chart class="fill" data-wipe="0.6" type="drift" source="illustrative" alt="Shaft diameters drifting past the limit" data='{"limit":30,"limitLabel":"Limit your team set","min":0,"values":[4,3,5,6,9,13,17,22,27,33,37],"flagged":2,"footer":["07:10, tool changed","09:40, first reject"]}'></st-chart><p class="fs soft" style="margin-top:24px">Illustrative</p></section>
+<!-- 5. The product: a question typed, an answer with its source -->
+<section class="scene" data-seconds="6.5" style="background:var(--plate)"><div class="ask fill" style="justify-content:center;gap:48px"><div class="q f3" style="padding:32px 48px"><span data-type="0.3">Why are the shafts big today?</span></div><div class="a f3" data-in="2.4" style="line-height:1.3;color:var(--ink)">Tool 6 has worn 0.03 mm since 07:10. Correct it now and check the last 40 parts.</div><div class="from fs" data-in="3.4">From <span class="chip">Tool list</span><span class="chip">Gauge log</span></div></div></section>
+<!-- 6. End card: name, one line, where to go -->
+<section class="scene orange" data-seconds="3.5"><p class="f4" data-words="0.1" style="max-width:10em">See the bad hour while you can still stop it.</p><div class="fill"></div><div class="row f2" data-in="0.9"><span>Stamped</span><span>stamped.work</span></div></section>
+</body>
+</html>

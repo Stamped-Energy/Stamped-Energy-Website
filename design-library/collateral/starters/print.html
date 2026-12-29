@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Print and stall</title>
+<link rel="stylesheet" href="stamped:tokens.css"><link rel="stylesheet" href="stamped:parts.css"><link rel="stylesheet" href="stamped:canvas.css">
+<script src="stamped:charts.js"></script>
+</head>
+<body data-gallery>
+<!-- Print and events. The PDFs come out at full size with bleed added; tell the printer the bleed from `stamped.mjs formats` and ask for no crop marks.
+     Colour: ask the printer for a proof of #F75440 (close to Pantone Warm Red); it prints duller than it looks here. -->
+<!-- Business card, front and back -->
+<section class="canvas" data-format="card"><span class="brand" style="font-size:80px"><img src="stamped:art/mark.svg" alt="">Stamped</span><div class="fill"></div><p class="f2">The world model for manufacturing</p></section>
+<section class="canvas" data-format="card"><p class="f3">[PLACEHOLDER: name]</p><p class="soft">[PLACEHOLDER: role]</p><div class="fill"></div><p>[PLACEHOLDER: phone]<br>[PLACEHOLDER: email]</p><p>stamped.work</p></section>
+<!-- Handout: a question, a picture of their kind of machine, three facts, one way to reply -->
+<section class="canvas" data-format="flyer"><p class="f4">Where did the last bad lot begin?</p><div class="fill" style="margin:24px 0"><img class="machine" src="stamped:machine/induction-heater/light" alt="Induction heater"></div><div class="rows f2" style="margin-bottom:48px"><div>Reads heater, press and lab records together</div><div>Shows the hour and the setting that made the scrap</div><div>Your engineer approves every change</div></div><div class="foot"><span class="brand" style="color:var(--ink)"><img src="stamped:art/mark.svg" alt="">Stamped</span><span class="f2 hot">stamped.work</span></div></section>
+<!-- Poster for a plant wall or office: one sentence, huge -->
+<section class="canvas" data-format="poster"><p class="f5" style="font-size:200px">Write down the time.</p><div class="fill" style="display:flex;align-items:center"><st-chart style="height:440px;font-size:28px" type="clock" source="illustrative" alt="Oven, stops and rejects on one clock; only timed records can be joined" data='{"from":6,"to":14,"mark":[10,11],"ticks":[[6,"06:00"],[10,"10:00"],[14,"14:00"]],"rows":[{"label":"Oven","line":[180,181,180,181,182,181,182,181,190,196,184,181,180,181,180,182,181]},{"label":"Stops","bars":[[6.8,7.3],[10.1,10.7,true],[12.6,12.8]]},{"label":"Rejects","values":[[7.4,"1"],[10.5,"9"],[12.9,"0"]]}]}'></st-chart></div><p class="f3">A reject with a time can be traced. A reject without one is just scrap.</p><p class="fs soft" style="margin-top:32px">Example shift</p></section>
+<!-- Poster, dark: a machine and a line -->
+<section class="canvas dark" data-format="poster"><div class="fill"><img class="machine" src="stamped:machine/forging-press/dark" alt="Forging press"></div><p class="f4" style="font-size:160px">Every stroke leaves a record.</p></section>
+<!-- Machine tag or laptop sticker -->
+<section class="canvas" data-format="sticker" style="padding:120px;align-items:center;justify-content:center;gap:40px"><img style="width:640px" src="stamped:mascot/wink" alt="The Stamped mascot winking"><p class="f3">Ask me about batch 12</p></section>
+<!-- Stall: roll-up. Message at eye height, nothing in the bottom strip -->
+<section class="canvas" data-format="standee"><span class="brand" style="font-size:80px"><img src="stamped:art/mark.svg" alt="">Stamped</span><p class="f5" style="font-size:160px;margin-top:120px">Which setting made the scrap?</p><p class="f3 soft" style="margin-top:60px">We find it in the records your plant already keeps.</p><div class="fill" style="margin:40px -60px"><img class="machine" style="object-view-box:inset(6% 12% 10% 12%)" src="stamped:machine/quench-tank/light" alt="Quench tank"></div><div class="row f2" style="align-items:center"><span>[PLACEHOLDER: stall number]<br>stamped.work</span><span style="width:300px;height:300px;border:2px dashed var(--mark);display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.2" class="ft">[PLACEHOLDER:<br>QR code]</span></div><div style="height:120px"></div></section>
+<!-- Stall: back wall. People stand in front of the lower half -->
+<section class="canvas" data-format="backdrop"><div class="row"><p class="f5" style="font-size:160px">See the bad hour first.</p><span class="brand" style="font-size:64px"><img src="stamped:art/mark.svg" alt="">Stamped</span></div><div class="grid" style="margin-top:80px;--c:repeat(7,1fr);--g:3;height:300px;grid-template-rows:minmax(0,1fr)"><img class="icon" src="stamped:icon/melt-furnace" alt=""><img class="icon" src="stamped:icon/hammer" alt=""><img class="icon" src="stamped:icon/furnace/focus" alt=""><img class="icon" src="stamped:icon/quench" alt=""><img class="icon" src="stamped:icon/vmc" alt=""><img class="icon" src="stamped:icon/inspection" alt=""><img class="icon" src="stamped:icon/pallets" alt=""></div><div class="fill"></div></section>
+<!-- Name badge -->
+<section class="canvas" data-format="badge"><span class="brand"><img src="stamped:art/mark.svg" alt="">Stamped</span><div class="fill"></div><p class="f3">[PLACEHOLDER: first name]</p><p class="f2 soft" style="margin-top:24px">[PLACEHOLDER: what to ask me about]</p></section>
+</body>
+</html>

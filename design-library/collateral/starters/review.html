@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Weekly review</title>
+<link rel="stylesheet" href="stamped:tokens.css"><link rel="stylesheet" href="stamped:parts.css"><link rel="stylesheet" href="stamped:document.css">
+<script src="stamped:charts.js"></script>
+</head>
+<body data-gallery>
+<!-- Weekly or monthly review. The first line says how the week went. Then numbers, then what needs a person. -->
+<section class="page" data-layout="report">
+  <div class="top"><span class="brand"><img src="stamped:art/mark.svg" alt="">Stamped</span><span>Paint shop, week 6 of 10</span></div>
+  <h1 style="font-size:32pt;line-height:1.05;max-width:17ch">Runs fell again. Dust did not.</h1>
+  <p class="lead" style="margin:5mm 0 6mm">The new viscosity setting held for a third week. Dust rejects rose on two days when the filter was overdue.</p>
+  <div class="c4" style="margin-bottom:7mm"><div class="topline"><p class="f4">4.1%</p><p class="label">Paint rejects. Was 5.0%</p></div><div class="topline"><p class="f4">1.2%</p><p class="label">Runs. Was 2.3%</p></div><div class="topline" style="border-color:var(--orange)"><p class="f4 or">2.4%</p><p class="label">Dust. Was 2.1%</p></div><div class="topline"><p class="f4">5 of 6</p><p class="label">Changes approved this week</p></div></div>
+  <figure class="figure" style="height:62mm;margin:0 0 4mm"><b style="color:var(--ink)">Rejects each week, by type</b><st-chart class="fill" type="trend" source="illustrative" alt="Runs fall from 3.4 to 1.2 percent over six weeks while dust stays near 2.2" data='{"unit":"%","from":0,"x":["Week 1","Week 2","Week 3","Week 4","Week 5","Week 6"],"event":{"at":2,"label":"New viscosity setting"},"series":[{"name":"Runs","values":[3.4,3.3,3.1,2.6,2.3,1.2]},{"name":"Dust","focus":true,"values":[2.2,2.0,2.3,2.1,2.1,2.4]}]}'></st-chart><figcaption>Example data for a made-up plant.</figcaption></figure>
+  <h3 style="margin-top:2mm">Needs you this week</h3>
+  <table class="table"><thead><tr><th style="width:48%">Decision</th><th>Who</th><th class="r">By</th></tr></thead><tbody><tr><td>Change booth 2 filters every five days, not seven</td><td>Maintenance head</td><td class="r">Wed 17 Feb</td></tr><tr><td>Keep the viscosity setting for good</td><td>Process engineer</td><td class="r">Fri 19 Feb</td></tr></tbody></table>
+  <h3>Not settled</h3><p class="measure">Whether the evening shift logs filter changes late. Four entries share the same minute, so the times may have been filled in afterwards.</p>
+  <footer class="foot"><span>Confidential. Prepared for Northline Forgings.</span><span>Page 1 of 1</span></footer>
+</section>
+</body>
+</html>
