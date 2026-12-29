@@ -1,6 +1,6 @@
 # Stamped quality bar
 
-Read this before you design, write or build anything for Stamped. It describes the look the owner approved on 24 December 2026 and how to reach it again. `DESIGN.md` holds the tokens. This file holds the judgement. [`design-library/kit/`](../../design-library/kit/README.md) holds approved frames, starter files and preview tools.
+Read this before you design, write or build anything for Stamped. It describes the look the owner approved on 24 December 2026 and how to reach it again. `DESIGN.md` holds the tokens. This file holds the judgement. [`STATIC_CANVAS_AND_VISUAL_WEIGHT.md`](STATIC_CANVAS_AND_VISUAL_WEIGHT.md) holds the Law of Earned Ink, the 5 falsifiable anti-slop tests, the Hard SVG Rule for Agents, the cold-start "What to do instead" decision table, the positive visual-weight kit, static deck and one-pager composition rules, and medium translation guidance. [`design-library/kit/`](../../design-library/kit/README.md) holds approved frames, starter files and preview tools.
 
 ## The feeling
 
@@ -37,7 +37,11 @@ Start with the document or object people already argue over, then draw that.
 | Proposals against limits | Thirty traces meeting four sets of limits, one left to sign | `components/v2/home/V2VerificationBand.tsx` |
 | A result | A hundred counted marks that rearrange, with the share that changes in orange | `components/v2/home/FloorFigures.tsx` |
 
-Use a different kind of picture for each section. The isometric machines are one tool among many: at most two scenes on a page, and never as wallpaper. Do not reuse a picture on another page.
+Use a different kind of picture for each section. The isometric machines are one tool among many: at most two scenes on a page (and at most 1 to 2 anatomy drawings per static deck), and never as wallpaper. Do not reuse a picture on another page.
+
+**Static canvases (decks, one-pagers, PDFs):** not every row above translates verbatim when frozen. Counted-mark grids and straight-mark diagnostics translate directly; motion-dependent pieces such as the 30-trace verification band (`V2VerificationBand.tsx`), scroll-scrubbed exploded assemblies, stacked record sheets, and hero video MUST be translated into static-native equivalents. For physical verification mechanisms, build a programmatically computed static-native data graphic (such as a calibrated 30-track verification and ranking plot with zero fake UI controls showing unsafe candidates stopped at signed limits, multiple safe candidates clearing every limit such as `11 passed all limits`, and `1` best safe option selected for human sign-off; never frame the AI as having 29 of 30 proposals rejected by limits) rather than stretching 3 to 5 sparse text rows across a tall `#F6F6F7` box. Keep raw real-plant photographs on `stamped.work`, not dropped into minimal CAD/data-mark presentation decks. See [`STATIC_CANVAS_AND_VISUAL_WEIGHT.md`](STATIC_CANVAS_AND_VISUAL_WEIGHT.md) sections 3, 6, and 8.
+
+**Deck richness and palette (Vinayak, 28 Dec 2026):** minimal does not mean sparse. Every agent or feature column carries a large, real operational visual, never bare text in an empty plate. Product surfaces are rebuilt natively in HTML/CSS/SVG from the real product components, not pasted as screenshots. Decks use only orange, ink, neutral greys and white, with zero blue or green. Dark covers carry no white-out Stamped logo. The official mascot appears at most once on an agent or product-story slide, in orange, ink and white. Whole-plant overview slides use general line labels instead of repeating the customer's shop names. The approved reference is the finalized Dec 2026 engineering deck (v5 `cd1ed255`); see [`STATIC_CANVAS_AND_VISUAL_WEIGHT.md`](STATIC_CANVAS_AND_VISUAL_WEIGHT.md) section 9.
 
 ## Motion
 
@@ -95,7 +99,7 @@ Do not imitate a hand-made look. An earlier pass added handwriting, paper and to
 
 ## Layout and type
 
-- White ground, `#F6F6F7` plates, obsidian for one or two dark chapters. On `#F75440` orange fills, white text only: primary buttons >= 14px weight 600 (brand exception), full orange bands/footer >= 24px (3.33:1 WCAG large text). No small white text on orange, and no dark/obsidian text or buttons on orange. **DO NOT put `#F75440` orange on top of `#0B0E11` black or obsidian.** Even though that pair passes WCAG at 5.80:1, the brand pairing rule disallows it. Use orange on white, white on orange, or white on black.
+- White ground, `#F6F6F7` plates (using `rgba(11, 14, 17, 0.14)` / `#D1D5DB` for hairlines inside `#F6F6F7` and reserving `#E5E7EB` strictly for `#FFFFFF` grounds), obsidian for one or two dark chapters. Never use a coloured accent stripe on one edge of a card, row, or callout (`border-left` / `border-right` > 1px), and never nest a white card inside a `#F6F6F7` plate for emphasis. Emphasise a focal row using ink weight/contrast (`#0B0E11` vs `#475569`), horizontal rules, or a single `#C2361F` / `#F75440` label or numeral. Omit generic eyebrows (`The problem`, `How it runs`) when the headline already states the point; if a running section kicker is needed, set it quietly in `#475569` inside a consistent top chrome strip, never `#F75440`. On `#F75440` orange fills, white text only: primary buttons >= 14px weight 600 (brand exception), full orange bands/footer >= 24px (3.33:1 WCAG large text). No small white text on orange, and no dark/obsidian text or buttons on orange. **DO NOT put `#F75440` orange on top of `#0B0E11` black or obsidian.** Even though that pair passes WCAG at 5.80:1, the brand pairing rule disallows it. Use orange on white, white on orange, or white on black.
 - Headlines in Hanken Grotesk 500, tight, broken by hand into good lines. Body in DM Sans, about 45 characters wide.
 - **Scroll-led scenes are for what nobody should miss.** On Home that is the records, the world model, the four agents and the results. Every other scene on Home is one screen tall and plays by itself with `usePlayer`, quickly: about five seconds a part, or four for a scene that plays once.
 - A reader can choose a part in either kind. A timed scene keeps the part they chose, a scroll-led one scrolls to it. No pause buttons. Reduced motion shows finished pictures and keeps the choice.
@@ -117,13 +121,14 @@ Do not imitate a hand-made look. An earlier pass added handwriting, paper and to
 
 ## What gets rejected
 
-Uppercase mono labels above headings, numbered sections used as decoration, grids of equal cards, fade-up on everything, fake live data, glows and gradients, thin childish line drawings, grids of identical icons, squiggles in place of words, handwriting faces, tilted paper, contour maps, rounded boxes standing in for machines, bar pairs beside every option, and any picture that appears twice.
+Uppercase mono labels above headings, generic `#F75440` eyebrows when the headline already states the point, numbered sections used as decoration, grids of equal cards, one-edge coloured accent stripes (`border-left` / `border-right` > 1px), white cards nested inside `#F6F6F7` plates, fade-up on everything, fake live data, glows and gradients, thin childish line drawings, grids of identical icons, squiggles in place of words, handwriting faces, tilted paper, contour maps, rounded boxes standing in for machines, boxed-icon flowcharts (`Furnace -> Press -> Lab -> Orders`), fake schematic UI cards (synthetic sliders, `Pass` pills, mock `Approve`/`Override` buttons in SVG or CSS), symbolic clipart, bar pairs beside every option, and any picture that appears twice.
 
 ## Before you say it is done
 
 1. Look at each scene at five or more scroll positions, at 1440 and 820 pixels wide, and on phones at 360 by 640, 360 by 704 and 393 by 745 (what is left of a real screen after the browser bars), with `design-library/kit/tools/walk.mjs`. Most faults are in the middle of a movement. Check the first screen at 1366 by 768 too.
 2. Check with reduced motion on.
-3. Compare it with the approved frames in `design-library/kit/reference/`. The limits frames there, `home-limits-desktop.jpg` and `home-limits-phone.jpg`, are legacy frames from before 26 Dec 2026 that show orange on obsidian. Do not copy them for new work.
-4. Check that no label touches a line, leaves the drawing or falls below 11 pixels.
-5. Run the build, the type check and `node design-library/scripts/check-bundle-isolation.mjs`.
-6. Record new decisions in `DECISIONS.md` and new sources in `docs/media-licenses.md`.
+3. Run the 5 falsifiable Earned Ink tests and Hard SVG check in [`STATIC_CANVAS_AND_VISUAL_WEIGHT.md`](STATIC_CANVAS_AND_VISUAL_WEIGHT.md) section 1, verify balanced horizontal spacing rhythm across every footer and metadata row (especially after copy edits remove an item), and inspect every rendered page, slide or section at full reading size. Never approve static work from a miniature contact sheet alone.
+4. Compare it with the approved frames in `design-library/kit/reference/`. The limits frames there, `home-limits-desktop.jpg` and `home-limits-phone.jpg`, are legacy frames from before 26 Dec 2026 that show orange on obsidian. Do not copy them for new work.
+5. Check that no label touches a line, leaves the drawing or falls below 11 pixels.
+6. Run the build, the type check and `node design-library/scripts/check-bundle-isolation.mjs`.
+7. Record new decisions in `DECISIONS.md` and new sources in `docs/media-licenses.md`.

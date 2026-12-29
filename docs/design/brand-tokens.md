@@ -6,6 +6,7 @@ colors:
   surface: '#ffffff'
   surface-plate: '#f6f6f7'
   hairline-border: '#e5e7eb'
+  hairline-on-plate: '#d1d5db'  # or rgba(11, 14, 17, 0.14) inside #F6F6F7 plates
   obsidian: '#0b0e11'
   primary: '#f75440'
   on-primary: '#ffffff'
@@ -74,7 +75,7 @@ spacing:
   container-inline-lg: 2.5rem
 ---
 
-> How these tokens are used on a page is set by [`QUALITY_BAR.md`](QUALITY_BAR.md). Uppercase mono labels are retired from page design.
+> How these tokens are used on a page is set by [`QUALITY_BAR.md`](QUALITY_BAR.md). Positive visual-weight primitives, static-canvas layout archetypes, neutral bar-fill rules, and medium translation are in [`STATIC_CANVAS_AND_VISUAL_WEIGHT.md`](STATIC_CANVAS_AND_VISUAL_WEIGHT.md). Uppercase mono labels are retired from page design.
 
 # Brand tokens — Editorial v2 (22 Dec 2026)
 
@@ -93,18 +94,23 @@ Swiss editorial industrial: pure white editorial chapters, obsidian dark bands, 
 |------|-----|--------|
 | Primary light ground | `#FFFFFF` | Default page canvas. **No** beige/cream (`#FAFAF9`, `#F3F2EE`, `#F4F1EA`). |
 | Cool surface / plate | `#F6F6F7` | Inset panels, subtle elevation |
-| Hairline border | `#E5E7EB` | 1px rules, card edges |
+| Hairline border (on `#FFFFFF`) | `#E5E7EB` | 1px rules and outer card edges strictly on `#FFFFFF` grounds |
+| Plate-interior hairline | `rgba(11, 14, 17, 0.14)` / `#D1D5DB` | 1px dividers and table rules inside `#F6F6F7` plates |
 | Obsidian | `#0B0E11` | Dark chapters, footer, hero scrim ground |
 | Signal orange | `#F75440` | CTAs, accent, primary brand |
 | On orange | `#FFFFFF` only | **Never** black/dark text on orange fills |
 | Accent text | `#C2361F` | Small orange text (under 24px) on white or `#F6F6F7`. 5.47:1 on white, 5.06:1 on the plate. Pending runtime wire-up in `styles/theme.css`. |
-| Brushed steel | `#334155` / `#475569` | Secondary ink, modelled state |
+| Brushed steel | `#334155` / `#475569` | Secondary ink, thin outlines, modelled state. Not for wide filled chart baseline bars on slides (see note below). |
 | Constraint | `#1D4ED8` | Product UI semantic |
 | Verified improved | `#25774F` | Product UI semantic |
 | Fault / stop | `#D0312D` | Product UI semantic |
 | Modelled | `#334155` | Product UI semantic |
 
 **Contrast on orange (26 Dec 2026):** On `#F75440` orange fills, white text only: primary buttons >= 14px weight 600 (brand exception), full orange bands/footer >= 24px (3.33:1 WCAG large text). No small white text on orange, and no dark/obsidian text or buttons on orange. Small orange text on light surfaces uses `#C2361F`.
+
+**Deck and static collateral palette (Vinayak, 28 Dec 2026):** decks, one-pagers and PDFs carry zero blue or green, even when they rebuild product UI surfaces. Product constraint blue (`#1D4ED8`) becomes `#0B0E11` ink with `#EEEFF1` tint and `#9BA0A6` border; product verified green (`#25774F`) becomes `#C2361F` with `#FFF2F0` tint and `#FBB4AB` border; blue-slate greys become true neutrals (`#3F4246`, `#575B60`, `#5C6168`, `#727272`, `#9BA0A6`, `#D6D8DC`, `#E6E8EB`, `#EEEFF1`, `#F6F6F7`). Never put a white-out Stamped logo on an obsidian cover. Mapping and reference: [`STATIC_CANVAS_AND_VISUAL_WEIGHT.md`](STATIC_CANVAS_AND_VISUAL_WEIGHT.md) sections 9c and 9d.
+
+**Neutral bar-fill and blue-slate note (27 Dec 2026):** `#334155` and `#475569` are current runtime tokens in `styles/theme.css`, but they belong to Tailwind's cool blue-slate ramp and read off-brand when used as large filled baseline bars next to `#0B0E11` obsidian and `#F75440` orange. Until any future `styles/theme.css` update moves them to pure neutral greys, use `#0B0E11` obsidian (or `#E5E7EB` plate with `#0B0E11` label) for baseline chart bars, reserve `#334155`/`#475569` for ink, thin outlines and `semantic-modelled`, and never invent unapproved slates (`#1E293B`, `#0F172A`, `#64748B`, `#94A3B8`, `#CBD5E1`). Full details: [`STATIC_CANVAS_AND_VISUAL_WEIGHT.md`](STATIC_CANVAS_AND_VISUAL_WEIGHT.md) section 7.
 
 **Brand colour pairing (Vinayak, 26 Dec 2026):** **DO NOT put `#F75440` orange on top of `#0B0E11` black/obsidian.** Even though `#F75440` on `#0B0E11` passes WCAG at 5.80:1, it is disallowed by Stamped's brand pairing rule. Use orange on white, white on orange (buttons >= 14px weight 600, or bands >= 24px), or white on black. `design-library/kit/reference/home-limits-desktop.jpg` and `design-library/kit/reference/home-limits-phone.jpg` are legacy frames from before 26 Dec 2026 that show orange on an obsidian chapter. They are pending Vinayak's call and must NOT be copied for new work.
 
@@ -122,7 +128,8 @@ Swiss editorial industrial: pure white editorial chapters, obsidian dark bands, 
 | `#F75440` | `#FFFFFF` | 3.33:1 | Large text (>= 24px), marks and focus rings. Small orange text on `#FFFFFF` must use `#C2361F` |
 | `#FFFFFF` | `#F75440` | 3.33:1 | Primary buttons >= 14px weight 600 (brand exception); full orange bands and the footer >= 24px only |
 | `#F75440` | `#0B0E11` | 5.80:1 | Passes WCAG, **disallowed by the brand pairing rule** |
-| `#E5E7EB` | `#FFFFFF` | 1.24:1 | Decorative hairline only |
+| `#E5E7EB` | `#FFFFFF` | 1.24:1 | Decorative hairline strictly on `#FFFFFF` |
+| `#D1D5DB` / `rgba(11, 14, 17, 0.14)` | `#F6F6F7` | 1.38:1 | Plate-interior hairline inside `#F6F6F7` plates |
 
 
 No amber/yellow UI accents. Do not print literal hex codes in public-facing copy.
@@ -131,15 +138,15 @@ CSS variables: `--brand-*` in `theme.css`; semantic extras `--brand-semantic-*`;
 
 ## Typography
 
-| Role | Family | Weights | Use |
-|------|--------|---------|-----|
-| Display | **Hanken Grotesk** | 400, 500 | Headlines and display **>= 24px**; weight 300 is retired |
-| Body & UI | **DM Sans** | 400, 500 | Body and product UI **≤ 20px** (continuity with 7 Dec workbench) |
-| Instrument / plate | **Azeret Mono** | 400, 500, 600 | Telemetry, plate metadata; `tabular-nums` |
+| Role | Family | Weights | Web / UI (1440px viewport) | 1920x1080 Static Slides |
+|------|--------|---------|----------------------------|-------------------------|
+| Display | **Hanken Grotesk** | 400, 500, 600 | Headlines and display **>= 24px**; weight 300 is retired | Display and headings **>= 28px** |
+| Body & UI | **DM Sans** | 400, 500 | Body and product UI **<= 20px** (continuity with 7 Dec workbench) | Body and standfirsts **20-28px** |
+| Instrument / plate | **Azeret Mono** | 400, 500, 600 | Telemetry, plate metadata; `tabular-nums` | Ledger cells **18-24px**; `tabular-nums` |
 
 **Azeret Mono role:** product telemetry and data (readings, timestamps, units, ids, tabular figures). Optional on marketing pages, where chart labels, times and captions may use Hanken Grotesk or DM Sans in sentence case. Never for uppercase eyebrows.
 
-**Discrete type steps:** body and UI 12, 14, 16, 18, 20px; display 24, 28, 32, 40, 48, 56, 64, 80px and larger monumental sizes chosen per page. Avoid near-identical fluid sizes such as 14.08, 15.2, 16.32 and 17.92px; keep a clear step between hierarchy levels.
+**Discrete type steps:** Web / UI body 12, 14, 16, 18, 20px and display 24, 28, 32, 40, 48, 56, 64, 80px (plus larger monumental sizes per page). 1920x1080 static slides: `20, 24, 28, 32, 40, 48, 56, 64, 80px` (plus `18px` for dense mono ledger cells and monumental hero figures). Avoid near-identical fluid sizes such as 14.08, 15.2, 16.32 and 17.92px; keep a clear step between hierarchy levels.
 
 **Banned on site chrome:** Spline Sans Mono, IBM Plex Mono, Instrument Serif, Space Grotesk, Geist.
 
@@ -162,9 +169,9 @@ Use for reveals, wipes, and SVG stroke draws. Always honour `prefers-reduced-mot
 | Vernier datum ruler | `v2-03-vernier-datum-ruler.svg` (retired from page design, superseded) |
 | Signal-path world model | `v2-04-signal-path-world-model.svg` (retired from page design, superseded) |
 | Motion prototype | `docs/design/v2-handoff/motion-prototype.html` (superseded: Inter Tight and IBM Plex Mono, retired motifs) |
-| Machine anatomy isometrics | `Stamped-Energy/stamped-external` `design/machine-anatomy/` |
+| Machine anatomy isometrics | 18 machines in `design-library/machines/anatomy/` (including `forging-press`, `rotary-kiln`, `heat-exchanger`, `control-cabinet`); web-ready light + exploded SVGs in `public/brand/v2/machines/` |
 
-On web, bump anatomy highlight stroke from ~0.6px to ~1.4px for legibility on white.
+On web and static light grounds, bump anatomy highlight stroke from `0.6px` to `1.4px` to `2.2px` for legibility (`public/brand/v2/machines/rotary-kiln-light.svg` uses `2.2`). On `#0B0E11` obsidian, lift structural strokes in `assembled-dark.svg` to `0.9-1.2px` (`#6B7280` or `rgba(255,255,255,0.35)`), recolour inline `#f75440` highlight strokes to `1.6-2.0px` `#FFFFFF`, and strip warm-red sensor fills (`#1c1517`, `#211a1c`) so zero orange remains on obsidian. Cap static decks at 1 to 2 anatomy drawings per deck; never import `design-library/` into the live site bundle.
 
 ## Layout & spacing
 
@@ -190,7 +197,7 @@ The full DO / DO NOT rules and the numbered Pre-Ship Verification Checklist are 
 
 ## Elevation
 
-Tonal layering + 1px hairlines (`#E5E7EB`). No glassmorphism default. Primary button may use a soft coral-tinted shadow; do not generalize shadows to cards.
+Tonal layering + 1px hairlines (`#E5E7EB` on `#FFFFFF`, `rgba(11, 14, 17, 0.14)` / `#D1D5DB` inside `#F6F6F7` plates). No one-edge accent stripes (`border-left` / `border-right` > 1px), no white cards nested inside `#F6F6F7` plates, no glassmorphism default. Primary button may use a soft coral-tinted shadow; do not generalize shadows to cards.
 
 ## Legacy v1 motion slots
 

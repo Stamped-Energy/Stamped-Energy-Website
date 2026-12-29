@@ -2,9 +2,10 @@
 name: Stamped Editorial v2
 description: Swiss editorial industrial marketing — verified with evidence.
 locked: 2026-12-22
-updated: 2026-12-26
+updated: 2026-12-27
 quality-bar: docs/design/QUALITY_BAR.md
 scene-guide: docs/design/SCENE_GUIDE.md
+static-canvas: docs/design/STATIC_CANVAS_AND_VISUAL_WEIGHT.md
 handoff: docs/design/v2-handoff/STAMPED_WEBSITE_DESIGN_SYSTEM.md
 colors:
   primary: "#F75440"
@@ -15,6 +16,7 @@ colors:
   surface: "#FFFFFF"
   surface-plate: "#F6F6F7"
   hairline: "#E5E7EB"
+  hairline-on-plate: "#D1D5DB"  # or rgba(11, 14, 17, 0.14) inside #F6F6F7 plates
   on-surface: "#0B0E11"
   on-surface-variant: "#475569"
   steel: "#334155"
@@ -77,7 +79,7 @@ spacing:
 
 # Design System: Stamped (Editorial v2)
 
-**Start here:** [`docs/design/QUALITY_BAR.md`](docs/design/QUALITY_BAR.md) for the look and the tests, [`docs/design/SCENE_GUIDE.md`](docs/design/SCENE_GUIDE.md) for building scenes. Where an older document disagrees with this file or those two, these win.
+**Start here:** [`docs/design/QUALITY_BAR.md`](docs/design/QUALITY_BAR.md) for the look and the tests, [`docs/design/STATIC_CANVAS_AND_VISUAL_WEIGHT.md`](docs/design/STATIC_CANVAS_AND_VISUAL_WEIGHT.md) for positive visual-weight primitives, static canvas layouts, and medium translation, and [`docs/design/SCENE_GUIDE.md`](docs/design/SCENE_GUIDE.md) for building scenes. Where an older document disagrees with this file or those three, these win.
 
 **Tokens locked:** 22 Dec 2026 (Vinayak Raizada). **Look approved:** 24 Dec 2026  
 **Handoff:** [`docs/design/v2-handoff/`](docs/design/v2-handoff/) — spec, Forgis motion study, SVG motifs, motion prototype, preview boards  
@@ -92,6 +94,7 @@ spacing:
 | Font loading | `app/layout.tsx` | Hanken Grotesk, DM Sans, Azeret Mono via `next/font/google` |
 | CSS font aliases | `app/globals.css` | `--font-display`, `--font-sans`, `--font-mono` |
 | Token doc (human + agents) | `docs/design/brand-tokens.md` | Locked palette, type roles, motion tokens |
+| Visual weight & static canvas | `docs/design/STATIC_CANVAS_AND_VISUAL_WEIGHT.md` | Positive visual-weight kit, deck/one-pager archetypes, medium translation, neutral bar rule, full-size QA gate |
 | Motion scene colors (legacy slots) | `components/motion-slots/*.css` | v1 chapter fills until page rebuilds — §8 |
 | Video / OpenMontage | `docs/openmontage-brand/DESIGN_VIDEO.md` | Timed video; sync type/colour when producing new assets |
 
@@ -109,7 +112,7 @@ spacing:
 1. A full-screen plant film in the hero, with a navigation bar that shrinks to the mark.
 2. Counted marks, straight schedules, grids of runs and steel samples in ink on white, with orange for the point being made.
 3. Detailed isometric machines for scenes about a whole plant. At most two such scenes on a page.
-4. Real plant photographs, wide and sharp.
+4. Real plant photographs, wide and sharp (for `stamped.work` web hero and editorial bands; in minimal static presentation decks, anchor visual weight with verified Stamped CAD anatomy drawings, programmatically computed data graphics, or Swiss typographic architecture instead of raw plant photos).
 5. One or two obsidian chapters on a page for contrast.
 
 Vernier rulers, the Beethoven motif and signal-path routing from the first handoff are retired from page design. Their files remain for reference.
@@ -140,9 +143,10 @@ Runtime chrome: `styles/theme.css` only. Do not introduce competing corals or se
 
 - **Primary light ground** `#FFFFFF`: Default `surface` / `background`.
 - **Cool plate** `#F6F6F7`: Inset surfaces (`surface-container-low`, etc.).
-- **Hairline** `#E5E7EB`: `outline-variant`, rules.
+- **Hairline on `#FFFFFF`** `#E5E7EB`: `outline-variant`, rules strictly on pure white grounds.
+- **Plate-interior hairline** `rgba(11, 14, 17, 0.14)` / `#D1D5DB`: 1px dividers inside `#F6F6F7` plates (where `#E5E7EB` loses contrast).
 - **On-surface** `#0B0E11`; **variant** `#475569`.
-- **Brushed steel** `#334155`: Stronger outlines, modelled semantic.
+- **Brushed steel** `#334155`: Stronger outlines, modelled semantic. *(Chart bar note: `#334155` and `#475569` sit on Tailwind's cool blue-slate ramp and clash visually when painted as wide baseline bars beside obsidian and orange. For filled baseline bars on charts and slides, use `#0B0E11` obsidian or `#E5E7EB` plate with `#0B0E11` label; see [`STATIC_CANVAS_AND_VISUAL_WEIGHT.md`](docs/design/STATIC_CANVAS_AND_VISUAL_WEIGHT.md) section 7.)*
 
 ### Product UI semantics (panels only)
 
@@ -152,6 +156,8 @@ Runtime chrome: `styles/theme.css` only. Do not introduce competing corals or se
 | Verified improved | `#25774F` | `--brand-semantic-verified` |
 | Fault / stop | `#D0312D` | `--brand-semantic-fault` |
 | Modelled | `#334155` | `--brand-semantic-modelled` |
+
+**Decks and static collateral (Vinayak, 28 Dec 2026):** these product semantics stay inside the product UI. Decks, one-pagers and PDFs use zero blue or green: constraint marks become `#0B0E11` ink on `#EEEFF1`, verified or preferred marks become `#C2361F` on `#FFF2F0`, and blue-slate greys become true neutral greys (`#3F4246`, `#575B60`, `#5C6168`, `#D6D8DC`, `#E6E8EB`, `#EEEFF1`). See [`STATIC_CANVAS_AND_VISUAL_WEIGHT.md`](docs/design/STATIC_CANVAS_AND_VISUAL_WEIGHT.md) section 9c.
 
 ### Rules
 
@@ -166,13 +172,13 @@ Runtime chrome: `styles/theme.css` only. Do not introduce competing corals or se
 
 Loaded in `app/layout.tsx`; wired in `app/globals.css`.
 
-| Role | Family | CSS | Weights | Use |
-|------|--------|-----|---------|-----|
-| Display | **Hanken Grotesk** | `--font-hanken-grotesk` → `--font-display` | 400, 500, 600 | H1 to H4, wordmark (`600`), display >= 24px |
-| Body / UI | **DM Sans** | `--font-dm-sans` → `--font-sans` | 400, 500 | Body, buttons, forms, UI ≤20px |
-| Plate / telemetry | **Azeret Mono** | `--font-azeret-mono` → `--font-mono` | 400, 500, 600 | Badges, LIVE chips, instrument data; `tabular-nums` |
+| Role | Family | CSS | Weights | Web / UI (1440px) | 1920x1080 Static Slides |
+|------|--------|-----|---------|-------------------|-------------------------|
+| Display | **Hanken Grotesk** | `--font-hanken-grotesk` → `--font-display` | 400, 500, 600 | H1 to H4, wordmark (`600`), display `>= 24px` | Headlines and display `>= 28px` |
+| Body / UI | **DM Sans** | `--font-dm-sans` → `--font-sans` | 400, 500 | Body, buttons, forms, UI `<= 20px` | Body and standfirsts `20-28px` |
+| Plate / telemetry | **Azeret Mono** | `--font-azeret-mono` → `--font-mono` | 400, 500, 600 | Telemetry and instrument data (`tabular-nums`) | Ledger cells and tabular data `18-24px` (`tabular-nums`) |
 
-**Scale:** Hanken Grotesk for headlines and display at 24px and larger; DM Sans for sentences, body and UI at 20px and under.
+**Scale:** On Web / UI (1440px viewport), use Hanken Grotesk `>= 24px` and DM Sans `<= 20px`. On 1920x1080 static slides, use Hanken Grotesk `>= 28px`, DM Sans `20-28px` for body/standfirsts, and Azeret Mono `18-24px` for ledger cells, picking from the explicit slide step list `20, 24, 28, 32, 40, 48, 56, 64, 80px` (plus larger monumental hero figures).
 
 **Banned:** Space Grotesk, Inter, IBM Plex Mono, Spline Sans Mono, Instrument Serif, Geist, Plus Jakarta Sans on marketing chrome.
 
@@ -214,7 +220,7 @@ No bounce, elastic, or layout-thrash animations on chrome.
 
 ## 5. Elevation & components
 
-Flat / tonal. Depth from white vs `#F6F6F7` plates and 1px `#E5E7EB` borders — not stacked shadows.
+Flat / tonal. Depth from white vs `#F6F6F7` plates, 1px `#E5E7EB` borders on `#FFFFFF`, and `1px rgba(11, 14, 17, 0.14)` (`#D1D5DB`) dividers inside `#F6F6F7` plates, not stacked shadows. Never use a coloured accent stripe on one edge of a card, row, or callout (`border-left` / `border-right` > 1px), and never nest a white card inside a `#F6F6F7` plate for emphasis. Emphasise a focal row using ink weight/contrast (`#0B0E11` vs `#475569`), horizontal rules, or a single `#C2361F` / `#F75440` label or numeral.
 
 - **Buttons:** Primary coral + white text; secondary obsidian + white; outline transparent + 2px primary border. Focus: `ring-primary`. Focus rings and outline button borders on `#0B0E11` obsidian sections switch to `#FFFFFF`, never `#F75440`. Outline button labels under 24px on light surfaces use `#0B0E11` or `#C2361F`.
 - **Navbar:** Fixed frosted bar at top; retracts on scroll down past `96px` to a centred mark with a solid opaque backing (see 5a), `48px×48px`, showing only the rotating vector mark; expands on scroll up, hover, focus, or tap (`EditorialNavbar.tsx`).
@@ -247,6 +253,8 @@ The navigation bar retracts to a centred mark on scroll (`EditorialNavbar.tsx`).
 
 These rules apply to every new Stamped screen, page, board, deck and graphic. They are written as DO / DO NOT so an agent can check them without judgement calls. Where an older document, board or frame disagrees, this section wins. A short version is in [`docs/design/brand-tokens.md`](docs/design/brand-tokens.md).
 
+The **Law of Earned Ink** (every mark must trace to a real number, a real physical artifact, or typographic hierarchy), five falsifiable pre-ship tests, the **Hard SVG Rule for Agents**, the cold-start "What to do instead" decision table, positive visual-weight primitives (`#F6F6F7` plates, real machine anatomy drawings capped at 1 to 2 per deck/page, 10x10 counted-mark grids, to-scale bars, straight-mark diagnostics, plain typographic engineering specification ledgers, and dark/orange bookends), static-canvas layout archetypes, and medium-translation rules live in [`docs/design/STATIC_CANVAS_AND_VISUAL_WEIGHT.md`](docs/design/STATIC_CANVAS_AND_VISUAL_WEIGHT.md).
+
 ### 1. Visual hierarchy
 
 - DO give each screen or section exactly **1 primary focal point**. Decide what the reader sees first, second and third before placing anything.
@@ -261,6 +269,7 @@ These rules apply to every new Stamped screen, page, board, deck and graphic. Th
 - DO use only the 4/8px scale: **4, 8, 12, 16, 24, 32, 48, 64, 96px**. DO NOT use in-between values such as 6, 10, 14, 18, 20 or 28px for gaps, padding or margins.
 - DO keep inner gaps at most **0.5x** the gap between groups: inner gap **<= 16px**, gap between groups **>= 32px**, gap between sections **>= 64px**.
 - DO use whitespace before borders. Separate groups with distance first; add a hairline or container only where proximity alone fails.
+- DO NOT use `justify-content: space-between` as vertical filler on tall static frames (slides, posters, one-pagers); it forces dead mid-canvas voids. Give the main visual anchor `flex: 1` with explicit vertical gaps.
 - DO reserve heavy dividers strictly for major section breaks. DO NOT repeat a strong divider on every row inside a section.
 - DO NOT refill freed whitespace. When copy or clutter is cut, bank the recovered space into margins and section gaps; do not scale the remaining type up to fill it.
 
@@ -268,6 +277,7 @@ These rules apply to every new Stamped screen, page, board, deck and graphic. Th
 
 - DO anchor layouts to one consistent column grid and consistent outer margins.
 - DO share horizontal baselines across sibling columns and across footer columns.
+- DO verify even horizontal spacing rhythm across every footer, header, and metadata row (never bunch items on one side with an orphaned label on the other, especially after copy edits remove an item).
 - DO prefer optical alignment over mathematical alignment for curves, circles, icons and hanging punctuation, so edges and centres look aligned.
 - DO left-align prose. DO NOT justify body copy.
 - DO cap centred text at 2 to 3 short display lines.
@@ -335,6 +345,7 @@ Run every item before calling design work done. Record any failure and fix it be
 7. **Nav mark overlap:** capture 0, 25, 50, 75 and 100% scroll at 1440px and 390px; the collapsed mark never covers content, keeps its 48x48px tap target and its 16px phone corner inset.
 8. **Orphans, gutters, clipping, radii and margins:** no orphan words in headings, even column gutters, shared baselines, no text or labels clipped by `overflow: hidden`, no mismatched corner radii between components with the same role, and no cramped margins.
 9. **Font loading:** Hanken Grotesk, DM Sans and Azeret Mono actually load (check computed `font-family`), with no fallback or retired face rendering.
+10. **Earned Ink, Hard SVG rule, medium split, anti-stretched-table and Portfolio Craft Gate:** every visual passes the 5 falsifiable tests in [`STATIC_CANVAS_AND_VISUAL_WEIGHT.md`](docs/design/STATIC_CANVAS_AND_VISUAL_WEIGHT.md) section 1 (no boxed-icon flowcharts, no symbolic clipart, no fake UI cards with sliders/buttons/pills in SVG or CSS); raw plant photographs stay on `stamped.work` and are not dropped into minimal CAD/data-mark presentation decks; sparse 3-to-5-row tables are never stretched across giant `#F6F6F7` boxes (translate mechanism visuals like the 30-trace verification band into programmatically computed static-native plots showing multiple safe candidates clearing every signed limit and the single best safe option selected for sign-off, never framing 29 of 30 proposals as rejected by limits); wide baseline bars use `#0B0E11` or `#E5E7EB` (never `#334155` or invented Tailwind slates); footer and metadata rows hold even horizontal spacing rhythm after any copy edit; and every individual slide, page or section has been inspected at full reading size and passes the Pentagram/Linear Aesthetic Craft Gate.
 
 ## 6. Do's and don'ts
 
@@ -351,8 +362,16 @@ Run every item before calling design work done. Record any failure and fix it be
 - Don't put dark text on orange fills.
 - Don't put small white text (under 24px) on orange bands or the orange footer.
 - Don't put `#F75440` orange on top of `#0B0E11` black or obsidian; use white there. Passing 5.80:1 contrast does not allow it.
+- Don't put a white-out Stamped logo on an obsidian or black deck cover. Leave the logo off dark covers; light covers use the orange mark.
+- Don't carry product UI blue or green (constraint blue, verified green, blue-slate greys) into decks or static collateral.
+- Don't paste raster screenshots of the product UI into decks; rebuild the product surface natively in HTML/CSS/SVG from the real component.
+- Don't leave agent or feature columns as bare text in large empty plates; give each one a large, real operational visual.
 - Don't use the isometric machines as wallpaper, or the same picture on two pages.
 - Don't add amber/yellow semantic colours.
+- Don't invent unapproved Tailwind slates (`#1E293B`, `#0F172A`, `#64748B`, `#94A3B8`, `#CBD5E1`) or paint `#334155` as a wide filled baseline bar beside obsidian and orange.
+- Don't hand-code bespoke illustrative SVGs, boxed-icon flowcharts, symbolic clipart, or fake schematic UI cards (synthetic sliders, `Pass` pills, mock `Approve`/`Override` buttons in SVG or CSS). Only use SVG for exact mathematical charts, verified `design-library/kit/vectors/` marks, or `design-library/machines/anatomy/` CAD drawings.
+- Don't use a coloured accent stripe on one edge of a card, row, or callout (`border-left` / `border-right` > 1px), or nest a white card inside a `#F6F6F7` plate for emphasis.
+- Don't copy motion-dependent website visuals (like the 30-trace verification band) verbatim into static slides; translate them into static-native visuals.
 - Don't change `lib/content/` public copy in design-system-only PRs.
 
 ## 7. Video and OpenMontage

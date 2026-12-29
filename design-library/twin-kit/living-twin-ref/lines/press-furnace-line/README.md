@@ -1,4 +1,4 @@
-# JBM twin
+# Press and furnace line twin
 
 Illustrative twin of the line, not a live Stamped deployment. Internal: keep this name off public pages.
 
@@ -6,7 +6,7 @@ Illustrative twin of the line, not a live Stamped deployment. Internal: keep thi
 - `stills/normal@2x.png`, `stills/normal-1x.png`
 - `stills/furnace-zones@2x.png`, `stills/furnace-zones-1x.png`
 
-Re-render with `node render.mjs --spec lines/jbm/spec.json` from the twin root.
+Re-render with `node render.mjs --spec lines/press-furnace-line/spec.json` from the twin root.
 
 ## Assumed equipment
 Drawn with a dashed footprint (and an "assumed" tag unless the whole twin is assumed).

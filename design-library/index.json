@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T14:27:53.527Z",
+  "generatedAt": "2026-12-28T15:00:41.738Z",
   "repository": "Stamped-Energy/Stamped-Energy-Website",
   "baseBranch": "cursor/v2-editorial-website-9a31",
   "sources": {
@@ -11,7 +11,7 @@
     "hairline": "034f4bf (v0.5.1)"
   },
   "summary": {
-    "totalEntries": 1260,
+    "totalEntries": 1261,
     "anatomyMachines": 18,
     "anatomySplitParts": 156,
     "twinMachineArchetypeIcons": 245,
@@ -51,14 +51,14 @@
       "website-component": 45,
       "website-motion-legacy": 14,
       "website-mascot": 9,
-      "website-docs": 18,
+      "website-docs": 19,
       "website-brand-asset": 216,
       "machine-exploded-live": 3,
       "website-data": 1,
       "tokens-canonical": 2
     },
     "byStatus": {
-      "canonical": 912,
+      "canonical": 913,
       "superseded": 49,
       "reference": 299
     }
@@ -534,10 +534,9 @@
       "whereUsedOnSite": [],
       "publicSafe": false,
       "clientNamesFlag": [
-        "JBM",
         "Tata Chemicals"
       ],
-      "bytes": 31876
+      "bytes": 31878
     },
     {
       "id": "lib:brand/clapboard-brand/assets.md",
@@ -10452,7 +10451,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 1101
+      "bytes": 1651
     },
     {
       "id": "lib:mascot/product-ui/components/mascotlab.tsx",
@@ -12389,7 +12388,6 @@
         "Endurance",
         "Hero MotoCorp",
         "Hindalco",
-        "JBM",
         "JSW",
         "Kalyani",
         "LNM Auto",
@@ -12406,7 +12404,7 @@
         "Tata Chemicals",
         "Uno Minda"
       ],
-      "bytes": 25293
+      "bytes": 25275
     },
     {
       "id": "lib:scripts/check-bundle-isolation.mjs",
@@ -12757,46 +12755,6 @@
       "notes": "Internal/client plant line spec; never copy name or layout to public website."
     },
     {
-      "id": "lib:twin-kit/living-twin-ref/lines/jbm/readme.md",
-      "name": "README.md",
-      "type": "twin-plant-line",
-      "path": "design-library/twin-kit/living-twin-ref/lines/jbm/README.md",
-      "parts": [],
-      "sourceRepo": "Stamped-Energy/stamped-external",
-      "sourceCommit": "eafa12fd438481b01cb7466b58fa36fcee7a7011",
-      "format": "md",
-      "status": "reference",
-      "dependencies": [],
-      "licence": "Stamped Energy (internal)",
-      "whereUsedOnSite": [],
-      "publicSafe": false,
-      "clientNamesFlag": [
-        "JBM"
-      ],
-      "bytes": 761,
-      "notes": "Internal/client plant line spec; never copy name or layout to public website."
-    },
-    {
-      "id": "lib:twin-kit/living-twin-ref/lines/jbm/spec.json",
-      "name": "spec.json",
-      "type": "twin-plant-line",
-      "path": "design-library/twin-kit/living-twin-ref/lines/jbm/spec.json",
-      "parts": [],
-      "sourceRepo": "Stamped-Energy/stamped-external",
-      "sourceCommit": "eafa12fd438481b01cb7466b58fa36fcee7a7011",
-      "format": "json",
-      "status": "reference",
-      "dependencies": [],
-      "licence": "Stamped Energy (internal)",
-      "whereUsedOnSite": [],
-      "publicSafe": false,
-      "clientNamesFlag": [
-        "JBM"
-      ],
-      "bytes": 2772,
-      "notes": "Internal/client plant line spec; never copy name or layout to public website."
-    },
-    {
       "id": "lib:twin-kit/living-twin-ref/lines/lloyds-engineering/readme.md",
       "name": "README.md",
       "type": "twin-plant-line",
@@ -12874,6 +12832,42 @@
         "LNM Auto"
       ],
       "bytes": 5469,
+      "notes": "Internal/client plant line spec; never copy name or layout to public website."
+    },
+    {
+      "id": "lib:twin-kit/living-twin-ref/lines/press-furnace-line/readme.md",
+      "name": "README.md",
+      "type": "twin-plant-line",
+      "path": "design-library/twin-kit/living-twin-ref/lines/press-furnace-line/README.md",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/stamped-external",
+      "sourceCommit": "eafa12fd438481b01cb7466b58fa36fcee7a7011",
+      "format": "md",
+      "status": "reference",
+      "dependencies": [],
+      "licence": "Stamped Energy (internal)",
+      "whereUsedOnSite": [],
+      "publicSafe": false,
+      "clientNamesFlag": [],
+      "bytes": 795,
+      "notes": "Internal/client plant line spec; never copy name or layout to public website."
+    },
+    {
+      "id": "lib:twin-kit/living-twin-ref/lines/press-furnace-line/spec.json",
+      "name": "spec.json",
+      "type": "twin-plant-line",
+      "path": "design-library/twin-kit/living-twin-ref/lines/press-furnace-line/spec.json",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/stamped-external",
+      "sourceCommit": "eafa12fd438481b01cb7466b58fa36fcee7a7011",
+      "format": "json",
+      "status": "reference",
+      "dependencies": [],
+      "licence": "Stamped Energy (internal)",
+      "whereUsedOnSite": [],
+      "publicSafe": false,
+      "clientNamesFlag": [],
+      "bytes": 2806,
       "notes": "Internal/client plant line spec; never copy name or layout to public website."
     },
     {
@@ -21599,7 +21593,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 11409
+      "bytes": 15174
     },
     {
       "id": "site:docs/design/scene_guide.md",
@@ -21621,6 +21615,25 @@
       "bytes": 4835
     },
     {
+      "id": "site:docs/design/static_canvas_and_visual_weight.md",
+      "name": "STATIC_CANVAS_AND_VISUAL_WEIGHT.md",
+      "type": "website-docs",
+      "path": "docs/design/STATIC_CANVAS_AND_VISUAL_WEIGHT.md",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "md",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy",
+      "whereUsedOnSite": [
+        "in-place (docs/design/STATIC_CANVAS_AND_VISUAL_WEIGHT.md)"
+      ],
+      "publicSafe": true,
+      "clientNamesFlag": [],
+      "bytes": 58676
+    },
+    {
       "id": "site:docs/design/brand-tokens.md",
       "name": "brand-tokens.md",
       "type": "website-docs",
@@ -21637,7 +21650,7 @@
       ],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 12260
+      "bytes": 15489
     },
     {
       "id": "site:docs/design/how-it-works-page.md",
