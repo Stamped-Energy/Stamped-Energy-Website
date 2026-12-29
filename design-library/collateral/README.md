@@ -6,7 +6,7 @@ One command starts, checks and exports everything Stamped makes outside the live
 
 | Command | Does |
 |---|---|
-| `ideas "late defect"` | Lists ways to show something. With no words, lists all 51. It understands plain words such as "money" or "late order" |
+| `ideas "late defect"` | Lists ways to show something. With no words, lists all 48. It understands plain words such as "money" or "late order" |
 | `chart scatter` | Shows the options of a chart, with an example to copy. With no name, lists all 26 |
 | `show one-clock` | Prints a pattern to paste into your file |
 | `new <starter> <file>` | Copies a starter. Add format names to keep only those: `new posts a.html carousel` |
@@ -170,7 +170,7 @@ Every chart is drawn from its numbers, so never draw one by hand. Give it a heig
 
 ## What the check looks for
 
-Fonts, text sizes, colours, any blue or green, contrast, orange on black, shadows, gradients, edge stripes, capitals, text that is cut off, overlapping or running into the footer, blank areas, missing alt text, ₹ totals that do not add up, charts with example data and no label, results without their source line, banned words, em dashes, placeholders, and words left over from the starter.
+Pictures drawn by hand from boxes and circles, fonts, text sizes, colours, any blue or green, contrast, orange on black, shadows, gradients, edge stripes, capitals, text that is cut off, overlapping or running into the footer, blank areas, missing alt text, ₹ totals that do not add up, charts with example data and no label, results without their source line, banned words, em dashes, placeholders, and words left over from the starter.
 
 It cannot tell whether the story is right, whether a number you typed in a sentence is real, whether a date falls on that weekday, a picture is cropped badly or a page looks good. In testing, a first draft passed with several weak pages. That part is yours.
 

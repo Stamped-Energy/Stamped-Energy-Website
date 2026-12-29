@@ -15,13 +15,14 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offse
 .site .dark{background:var(--ink);color:var(--white);padding-top:120px;padding-bottom:120px}.site .dark h2,.site .dark .f3,.site .dark .f2,.site .dark .f4{color:var(--white)}.site .dark .soft{color:#D6D8DC}
 .site .orange{background:var(--orange);color:var(--white);padding-top:120px;padding-bottom:120px;margin-bottom:0}.site .orange h2{color:var(--white);font-size:var(--f5);line-height:.95;max-width:9em}.site .orange .go{background:var(--white);color:var(--ink)}
 .tint{background:var(--plate);padding-top:96px!important;padding-bottom:96px!important}
+.open{display:grid;grid-template-columns:7fr 5fr;gap:64px;align-items:end;margin-bottom:56px}.open .go{margin-top:28px}
 .two{display:grid;grid-template-columns:5fr 7fr;gap:64px;align-items:center}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}.four{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
 details{border-top:1px solid var(--rule-strong);padding:28px 0}details:first-of-type{border-color:var(--ink)}summary{cursor:pointer;font-family:var(--display);font-weight:500;font-size:var(--f2);color:var(--ink);list-style-position:inside}details p{margin-top:16px;max-width:44em}
 .site .foot{display:flex;justify-content:space-between;gap:24px;padding:32px var(--pad);font-size:var(--s);color:var(--ink-3)}
 st-chart{font-size:var(--s);width:100%}.machine{width:100%;height:100%;object-fit:contain}
 @media (max-width:760px){
   :root{--t:16px;--s:14px;--h:20px;--f5:64px;--f4:40px;--f3:28px;--f2:20px;--pad:20px;--gap:88px}
-  .site h1{font-size:48px}.nav .far{display:none}.two,.three,.site .grid{grid-template-columns:1fr;gap:28px}.four{grid-template-columns:1fr 1fr;gap:24px}
+  .site h1{font-size:48px}.nav .far{display:none}.two,.open,.three,.site .grid{grid-template-columns:1fr;gap:28px}.four{grid-template-columns:1fr 1fr;gap:24px}
   .site .steps{grid-auto-flow:row;gap:20px}.site .dark,.site .orange{padding-top:72px;padding-bottom:72px}.site .foot{flex-direction:column}.finding .core{grid-template-columns:1fr}.life{font-size:12px}.actions{flex-wrap:wrap}
 }
 /* Email: 600 wide, plain blocks, no pictures needed to understand it */
