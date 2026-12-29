@@ -181,3 +181,7 @@ The kit is for design, not for copy. Copy comes from `copy/STAMPED_COPY_GUIDE.md
 ## Changing the kit
 
 If two pieces of work need the same new idea, add it here instead of copying it: a pattern in `patterns/`, a whole slide in `starters/deck.html`, a chart in `charts.js`. Give a pattern what it says, when to use it and when not. Run `gallery`, look at every picture that changed, then rebuild the index. Fonts are under the SIL Open Font Licence, in [`fonts/OFL.txt`](fonts/OFL.txt).
+
+## Action cards
+
+[`starters/action-cards.html`](starters/action-cards.html) holds ten finished cards in three formats: `act wide`, `act tall` and `act line` (picture: [`previews/action-cards.jpg`](previews/action-cards.jpg)). Copy one `<article class="act ...">` and swap its picture. The pictures are the charts `window`, `futures`, `options`, `runs`, `spectrum`, `heat`, `day`, `order` and `lots`, or a `stamped:machine` drawing. `options` takes five rows in a wide card and three in the others. Every card says what to do, why, what happens either way, the cost or risk, how to undo it where that applies, and who decides or by when.

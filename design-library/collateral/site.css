@@ -33,3 +33,4 @@ st-chart{font-size:var(--s);width:100%}.machine{width:100%;height:100%;object-fi
 
 .site .two>*,.site .three>*,.site .four>*{min-width:0}st-chart{overflow:hidden}
 .site .or{color:var(--orange)}
+@media (max-width:760px){.act.wide,.act.line{grid-template-columns:minmax(0,1fr)}.act.wide .see,.act.line .see{height:300px}.act.line .get{border-left:0;border-right:0;grid-template-columns:1fr 1fr}.act.line .actions{flex-direction:row}.act .life{grid-auto-flow:row;gap:12px;font-size:14px}.act .see,.act .say,.act.line>*{padding:20px}}
