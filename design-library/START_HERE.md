@@ -1,14 +1,19 @@
 # Making something for Stamped? Start here
 
-Find your row, read that one file, copy the nearest approved example, then check the result by eye.
+Read [`IDEAS.md`](IDEAS.md) to choose what to show, then [`collateral/README.md`](collateral/README.md) for how to build it. Those two and one starter are all you need. Copy the nearest example, put real words and numbers in it, then check the result by eye. There are 55 ways to show something, each with a picture: open [`collateral/previews/index.html`](collateral/previews/index.html).
 
 | You are making | Read | Start from | Check with |
 |---|---|---|---|
 | A client deck, talk or walkthrough | [`collateral/README.md`](collateral/README.md) | `stamped.mjs new deck` | `stamped.mjs build` |
-| A proposal, one-pager, case study, report or note | [`collateral/README.md`](collateral/README.md) | `stamped.mjs new proposal` (or `one-pager`, `case-study`, `note`) | `stamped.mjs build` |
-| A page or section of stamped.work | [`docs/design/QUALITY_BAR.md`](../docs/design/QUALITY_BAR.md), then [`DESIGN.md`](../DESIGN.md) | [`kit/`](kit/README.md) and the live components in `components/v2/` | `kit/tools/` and the site's own build |
+| A document | [`collateral/README.md`](collateral/README.md) | `stamped.mjs new proposal` (or `quotation`, `one-pager`, `case-study`, `note`, `review`, `datasheet`, `letter`, `brochure`) | `stamped.mjs build` |
+| A film, animation or stall loop | [`IDEAS.md`](IDEAS.md#films) | `stamped.mjs new film` | `stamped.mjs film` |
+| A post, carousel, story or cover picture | [`IDEAS.md`](IDEAS.md) | `stamped.mjs new posts` | `stamped.mjs build` |
+| A card, flyer, poster, sticker, roll-up, stall wall or badge | [`IDEAS.md`](IDEAS.md) | `stamped.mjs new print` | `stamped.mjs build` |
+| A newsletter or announcement | [`IDEAS.md`](IDEAS.md) | `stamped.mjs new email` | `stamped.mjs build` |
+| A campaign or event page that stands alone | [`IDEAS.md`](IDEAS.md) | `stamped.mjs new landing` | `stamped.mjs build` |
+| A page or section of stamped.work | [`docs/design/QUALITY_BAR.md`](../docs/design/QUALITY_BAR.md), then [`DESIGN.md`](../DESIGN.md) | [`WEB_SECTIONS.md`](WEB_SECTIONS.md): which live section says what | `kit/tools/` and the site's own build |
 | A product screen | [`components/product-ui-spec/PRODUCT_UI_SPEC.md`](components/product-ui-spec/PRODUCT_UI_SPEC.md) | The real components in the `stamped` repository | That repository's checks |
-| A machine drawing | [`machines/anatomy/`](machines/) | One of the 18 machines there | Never redraw one by hand |
+| A machine drawing | [`machines/anatomy/`](machines/) | 18 detailed machines and 49 small ones: `stamped.mjs art` | Never redraw one by hand |
 
 ## The rules that hold everywhere
 
@@ -23,13 +28,13 @@ Find your row, read that one file, copy the nearest approved example, then check
 
 ## What differs between surfaces
 
-| | Website | Product | Decks and documents |
+| | Website | Product | Everything made with the kit |
 |---|---|---|---|
 | Blue and green | Only for a constraint or a verified result | Same | None |
 | Plant photographs | Yes | No | No |
 | Product screens | Real components | The product itself | Rebuilt with the kit's parts, never a screenshot |
-| Movement | Yes, with a still version | Small | None |
+| Movement | Yes, with a still version | Small | Films only |
 
 ## When two files disagree
 
-For decks and documents, `collateral/` wins. For the website, `styles/theme.css` wins for values and `QUALITY_BAR.md` for looks. For words, the copy guide in the private `stamped-external` repository wins. Anything marked `superseded` in `index.json` is history.
+For anything made with the kit, `collateral/` wins. For the website, `styles/theme.css` wins for values and `QUALITY_BAR.md` for looks. For words, the copy guide in the private `stamped-external` repository wins. Anything marked `superseded` in `index.json` is history.

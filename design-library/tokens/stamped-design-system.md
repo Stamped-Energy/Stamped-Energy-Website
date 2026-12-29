@@ -1,6 +1,6 @@
 # Design system — Stamped
 
-**Superseded 7 Dec 2026.** New work uses [`design-system.md`](design-system.md) and [`stamped-tokens.yaml`](stamped-tokens.yaml). This file is the September 2026 website and deck record (Space Grotesk, Inter, green-tinted paper). Shipped brochures and client decks that were built from it are unchanged.
+**Superseded 7 Dec 2026.** New work starts at [`../START_HERE.md`](../START_HERE.md). This file is the September 2026 website and deck record (Space Grotesk, Inter, green-tinted paper). Shipped brochures and client decks that were built from it are unchanged.
 
 **Synced:** 2026-09-24  
 **Sources:** Main website (`Main_Website/DESIGN.md` + `styles/theme.css`) · [Bhatia Alloy × Stamped pilot deck](https://bhatia-stamped-pilot.vercel.app/#s6) · tokens [`stamped-tokens.yaml`](stamped-tokens.yaml)

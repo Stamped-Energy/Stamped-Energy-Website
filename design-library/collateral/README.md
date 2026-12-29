@@ -1,6 +1,21 @@
-# Decks and documents
+# The kit
 
-One command makes a finished Stamped deck or document, checks it and exports it. You edit words, numbers and which layouts to use. You should rarely need new CSS.
+One command starts, checks and exports everything Stamped makes outside the live website and the product: decks, documents, films, posts, print, stalls, emails and stand-alone pages. You choose ideas and edit words and numbers. You should rarely need new CSS.
+
+**Not sure what to make or how to show it? Read [`../IDEAS.md`](../IDEAS.md) first.**
+
+| Command | Does |
+|---|---|
+| `ideas "late defect"` | Lists ways to show something. With no words, lists all 55. It understands plain words such as "money" or "late order" |
+| `chart scatter` | Shows the options of a chart, with an example to copy. With no name, lists all 26 |
+| `show one-clock` | Prints a pattern to paste into your file |
+| `new <starter> <file>` | Copies a starter. Add format names to keep only those: `new posts a.html carousel` |
+| `build <file>` | Checks it, then writes HTML, PDF, pictures and a report |
+| `film <file>` | The same, then makes the video |
+| `art`, `formats` | Names of every drawing, the crop for each machine and what its orange part is; sizes of every post, print and stall format |
+| `gallery` | Rebuilds all previews after a change to the kit |
+
+Starters: `deck`, `proposal`, `quotation`, `one-pager`, `case-study`, `note`, `review`, `datasheet`, `letter`, `brochure`, `landing`, `email`, `posts`, `print`, `film`. Pictures of each are in [`previews/`](previews/).
 
 ```
 node design-library/collateral/stamped.mjs new deck work/acme/walkthrough.html
@@ -19,7 +34,35 @@ node design-library/collateral/stamped.mjs build work/acme/walkthrough.html
 4. **Build, then fix every error.** `look` lines are for you to judge.
 5. **Open every page picture at full size.** Ask: what do I see first? Is anything cramped, stranded or thin? Would I be glad to send this?
 
-Previews: [deck](previews/deck.jpg), [proposal](previews/proposal.jpg), [one-pager](previews/one-pager.jpg), [case study](previews/case-study.jpg), [note](previews/note.jpg).
+## Patterns work everywhere
+
+**A deck layout is a finished slide. A pattern is the middle of one.** Start from the deck starter for the slides every client deck needs (cover, agents, plan, price, close) and use patterns for the ones that make this deck theirs. Where both exist, such as `plan` and `weeks`, use one. To make a slide from a pattern:
+
+```html
+<section class="slide">
+  <div class="head"><h2>A title that states the finding</h2></div>
+  <div class="stage"> <!-- paste the pattern here --> </div>
+  <footer class="foot"><img src="stamped:art/mark.svg" alt=""><b>Stamped</b><span>Illustrative</span></footer>
+</section>
+```
+
+A pattern uses size names, not pixels, so the same markup fits a slide, a page, a post or a film. Put it in a box with a height: a slide's `stage`, or an element with the class `fill`.
+
+| Class | Slide | Document | Meaning |
+|---|---|---|---|
+| `f5` | 160 px | 64 pt | The one huge thing |
+| `f4` | 96 px | 32 pt | A large line |
+| `f3` | 48 px | 18 pt | A heading |
+| `f2` | 32 px | 12 pt | A lead |
+| `ft`, `fs` | 24, 20 px | 10, 9 pt | Text, label |
+
+`grid` with `style="--c:5fr 7fr;--g:4"` sets columns and gap. `col`, `between`, `mid` and `full` stack and place things. `topline` and `hair` are rules. `soft` is quiet text, `hot` is small orange text, `or` is large orange text. Patterns for wide views need fewer columns on a tall one: halve them.
+
+## Films, posts, print and pages
+
+- **Posts, print and stalls:** `<section class="canvas" data-format="carousel">`. One file can hold several formats, and each gets its own PDF. Print PDFs come out at full size with bleed.
+- **Films:** `<section class="scene" data-seconds="4">`. The movement marks are listed at the top of [`film.js`](film.js). With ffmpeg installed you get `.mp4`; otherwise `.webm`, which LinkedIn does not take. A 30-second film takes about a minute to export. Keep videos out of this repository.
+- **Pages and emails:** `<main class="site">` and `<main class="site email" data-width="600">`. The build checks a desktop and a phone width.
 
 ## Deck layouts (`starters/deck.html`)
 
@@ -49,8 +92,13 @@ A usual order is cover, `route` or `statement`, `agents`, `check`, `proof` or `r
 |---|---|---|
 | `proposal` | 5 | Page 1: what, how long, how much, valid until when. Then scope, method, plan, cost and sign-off |
 | `one-pager` | 1 | What Stamped does, what it is worth, how to start |
-| `case-study` | 2 | The result first, then the story |
+| `case-study` | 2 | The result first, then the story. Page 2 is blank on purpose: only the plant can fill it |
 | `note` | 1 or more | The answer, the evidence, what is still unknown, who does what next |
+| `quotation` | 1 | What they get, what it costs, what is not included, when they pay |
+| `review` | 1 | How the week went, in one line. Then figures, decisions and what is not settled |
+| `datasheet` | 1 | Facts for the engineer or IT head who asks for details |
+| `letter` | 1 | What you want, in the first paragraph |
+| `brochure` | 4, landscape | What we do, how it works, what plants saw, how to start. For someone who was not in the meeting |
 
 If the client also gets a deck, do not repeat its slides in the proposal: replace the method page with something new. Fees and terms need a founder's agreement.
 
@@ -71,7 +119,7 @@ One `<section class="page">` is one printed page. Text does not flow to the next
 | `big`, `name`, `label`, `note`, `src` | Large figure, small heading, quiet label, caption, code or file type |
 | `key` | Documents only: the one thing not to miss |
 
-Text sizes for slides are 20 24 28 32 40 48 64 80 96 128 160 240 px. For documents they are 8 9 10 12 14 18 24 32 44 64 pt.
+Text sizes for slides, posts, print and films are 20 24 28 32 40 48 64 80 96 128 160 200 240 320 px. Each post and print format also has a smallest size, in `formats`. For documents they are 8 9 10 12 14 18 24 32 44 64 pt.
 
 ## Charts
 
@@ -87,7 +135,6 @@ Every chart is drawn from its numbers, so never draw one by hand. Give it a heig
 | `bars` | Amounts compared, always from zero |
 | `trend` | A reading over time, with a limit or an event |
 | `grid` | A share as counted squares |
-| `share` | Parts of a whole |
 | `response` | The best setting inside its limits (Process) |
 | `drift` | Lots climbing past a limit (Quality) |
 | `gantt` | Jobs on lines across a shift (Planning) |
@@ -95,21 +142,37 @@ Every chart is drawn from its numbers, so never draw one by hand. Give it a heig
 | `verify` | Many tried fixes, the safe ones and the best |
 | `band` | One setting: its limits, now and proposed |
 | `plan` | Weeks, work and decision points |
+| `slope` | Several things at two moments |
+| `gap` | Now against the best run, line by line |
+| `heat` | Machine by shift: where a loss gathers |
+| `pareto` | The few causes that make most of it |
+| `scatter` | Every run as a dot, and where good ones sit |
+| `spread` | How readings spread between limits |
+| `bridge` | How one total becomes another. The steps must add up |
+| `payback` | Money out, then back |
+| `clock` | Different records on one time axis |
+| `stack` | One or several wholes, split the same way |
+| `predicted` | What the model said against what was measured, and how many it missed |
+| `pairs` | Matched lots before and after a change |
+| `part` | Where on the part the defects sit (`gear` or `casting`) |
+| `tree` | Where one lot went, or what one change can lead to |
+| `ladder` | What one part has cost by each step |
+| `queue` | What waits at each machine, in each case |
 
-The options for each type are in the comment above it in [`charts.js`](charts.js). A wrong option stops the build and names the right ones.
+`stamped.mjs chart <type>` shows the options and an example. A wrong option stops the build and names the right ones.
 
 ## Machines, mark and mascot
 
-- `<img class="machine" src="stamped:machine/<name>/light">`, or `/dark` on black. `stamped.mjs machines` lists all 18. Use at most two in a deck, and pick a machine the client owns. If theirs is not there, use the nearest honest one (`injection-moulding` for die casting) or lead with a chart of their own number. Do not call it by the wrong name. To enlarge a drawing, trim its margin with `style="object-view-box:inset(12% 8%)"` and check that nothing is cut off.
+- `<img class="machine" src="stamped:machine/<name>/light">`, or `/dark` on black. `stamped.mjs art` lists all 18, with the 49 small machines, 5 drawings and 6 mascot poses. Use at most two in a deck, and pick a machine the client owns. If theirs is not there, use the nearest honest one or lead with a chart of their own number. Do not call it by the wrong name. To enlarge a drawing, trim its margin with the crop that `art` prints: `style="object-view-box:inset(...)"`. `injection-moulding` is a plastics machine; for die casting use the icon `injection-moulder-diecast`.
 - `stamped:art/mark.svg` in the footer. `stamped:art/mark-white.svg` on the orange close only.
-- `stamped:art/mascot.svg` at most once in a deck, away from data.
+- `stamped:mascot/<pose>` at most once in a deck, away from data.
 - Your own pictures: save them beside your file and use a normal path. No raw plant photographs, no screenshots of the product.
 
 ## What the check looks for
 
-Fonts, text sizes, colours, any blue or green, contrast, orange on black, shadows, gradients, edge stripes, capitals, text that is cut off, overlapping or running into the footer, blank areas, missing alt text, ₹ totals that do not add up, unlabelled example data, results without their source line, banned words, em dashes, placeholders, and words left over from the starter.
+Fonts, text sizes, colours, any blue or green, contrast, orange on black, shadows, gradients, edge stripes, capitals, text that is cut off, overlapping or running into the footer, blank areas, missing alt text, ₹ totals that do not add up, charts with example data and no label, results without their source line, banned words, em dashes, placeholders, and words left over from the starter.
 
-It cannot tell whether the story is right, a date or number is true, a picture is cropped badly or a page looks good. In testing, a first draft passed with several weak pages. That part is yours.
+It cannot tell whether the story is right, whether a number you typed in a sentence is real, whether a date falls on that weekday, a picture is cropped badly or a page looks good. In testing, a first draft passed with several weak pages. That part is yours.
 
 ## Words
 
@@ -117,4 +180,4 @@ Copy comes from `copy/STAMPED_COPY_GUIDE.md` in the private `stamped-external` r
 
 ## Changing the kit
 
-If two clients need the same new layout, add it to `starters/deck.html` here instead of copying it. Then run `build` on all starters with `--draft`, copy each `sheet.jpg` to `previews/`, and rebuild the index. Fonts are under the SIL Open Font Licence, in [`fonts/OFL.txt`](fonts/OFL.txt).
+If two pieces of work need the same new idea, add it here instead of copying it: a pattern in `patterns/`, a whole slide in `starters/deck.html`, a chart in `charts.js`. Give a pattern what it says, when to use it and when not. Run `gallery`, look at every picture that changed, then rebuild the index. Fonts are under the SIL Open Font Licence, in [`fonts/OFL.txt`](fonts/OFL.txt).

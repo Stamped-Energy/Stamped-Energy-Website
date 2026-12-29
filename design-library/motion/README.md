@@ -1,11 +1,11 @@
 # Motion & Animations
 
+**Making a new film?** Use the kit: [`../IDEAS.md`](../IDEAS.md#films) and `stamped.mjs new film`. This folder is history and website notes.
+
 ## Website web animations (canonical, indexed in place)
 All active web animations live in `components/v2/` and `components/motion-slots/` and are indexed in `index.json`:
-- `ExplodedMachineStage.tsx` — scroll & interactive 30° isometric explosion driven by `data-layer` groups
-- `PlatformLineAgentsStage.tsx` + `MachineLiveOverlays.tsx` — sticky connected isometric floor with zoom stages
 - `AskAiShowcase.tsx` — mascot + prompt showcase (check PR #45 for scroll-driven updates)
-- `SolutionMachineScrollStage.tsx`, `SolutionsAgentsOrbitStage.tsx`, `V2WorldModelScroll.tsx`, `IndustriesScrollShowcase.tsx`, `IndustryScrollRail.tsx`, `ScrollMotion.tsx`, `VernierRuler.tsx`
+- `V2WorldModelScroll.tsx`, `ScrollMotion.tsx`, `VernierRuler.tsx`. The full live list is in [`../WEB_SECTIONS.md`](../WEB_SECTIONS.md)
 - `components/motion-slots/*` — A00–A12 & B01 legacy v1 slot visuals
 
 ## Clapboard Remotion sources (`clapboard/`, reference)

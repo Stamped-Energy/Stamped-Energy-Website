@@ -19,4 +19,4 @@ Each machine folder contains:
 
 ## 3. Exploded views (`exploded/`)
 - `exploded/v2-11-exploded-machine-components.svg` — editorial exploded components board from Figma/disk (single SVG, 59 root shapes, no named `id` per part: flagged as a gap).
-- Website exploded SVGs (`public/brand/v2/machines/exploded/{control-cabinet,heat-exchanger,rotary-kiln}.svg`) are indexed **in place** in `index.json`; each uses `data-layer` attributes driven by `components/v2/shared/ExplodedMachineStage.tsx`.
+- Website exploded SVGs (`public/brand/v2/machines/exploded/{control-cabinet,heat-exchanger,rotary-kiln}.svg`) are indexed **in place** in `index.json`; each has `data-layer` groups. The component that moved them has been removed from the site.
