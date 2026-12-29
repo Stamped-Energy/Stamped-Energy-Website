@@ -14,6 +14,8 @@ When writing customer-facing copy: use that voice (or close paraphrases). Do not
 
 ## Before you build
 
+Designing anything (a page, a screen, a deck or a client document)? Start at [design-library/START_HERE.md](design-library/START_HERE.md). It says which one file to read and what to copy.
+
 Non-trivial work: read [docs/THINKING_SKILLS_INSTALL.md](docs/THINKING_SKILLS_INSTALL.md). Skills in `.cursor/skills/`: **`think-before-ship`** (size + design note), **`briefing-and-planning`** (cloud/subagent brief), **`product-architecture-context`** (`PRODUCT.md`, `DESIGN.md`, copy SSOT). Formal verification is optional and rare here.
 
 ## Workflow Orchestration

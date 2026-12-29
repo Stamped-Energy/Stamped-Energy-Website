@@ -1,5 +1,7 @@
 # Stamped quality bar
 
+> Making a deck or a client document? Use [`design-library/collateral/`](../../design-library/collateral/README.md) instead; it already carries the parts of this file that apply.
+
 Read this before you design, write or build anything for Stamped. It describes the look the owner approved on 24 December 2026 and how to reach it again. `DESIGN.md` holds the tokens. This file holds the judgement. [`STATIC_CANVAS_AND_VISUAL_WEIGHT.md`](STATIC_CANVAS_AND_VISUAL_WEIGHT.md) holds the Law of Earned Ink, the 5 falsifiable anti-slop tests, the Hard SVG Rule for Agents, the cold-start "What to do instead" decision table, the positive visual-weight kit, static deck and one-pager composition rules, and medium translation guidance. [`design-library/kit/`](../../design-library/kit/README.md) holds approved frames, starter files and preview tools.
 
 ## The feeling

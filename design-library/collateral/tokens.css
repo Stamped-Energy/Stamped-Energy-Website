@@ -1,0 +1,29 @@
+/* Stamped collateral tokens: the only source of colour, type and spacing for decks and documents.
+   Values follow DESIGN.md and STATIC_CANVAS_AND_VISUAL_WEIGHT.md section 9c. No blue, no green, no blue-slate. */
+@font-face{font-family:"Hanken Grotesk";src:url("stamped:fonts/HankenGrotesk.woff") format("woff");font-weight:100 900}
+@font-face{font-family:"DM Sans";src:url("stamped:fonts/DMSans.woff") format("woff");font-weight:100 1000}
+@font-face{font-family:"DM Sans";src:url("stamped:fonts/DMSans-Italic.woff") format("woff");font-weight:100 1000;font-style:italic}
+@font-face{font-family:"Azeret Mono";src:url("stamped:fonts/AzeretMono.woff") format("woff");font-weight:100 900}
+:root{
+  --white:#FFFFFF; --plate:#F6F6F7; --sunken:#EEEFF1;
+  --ink:#0B0E11; --ink-2:#3F4246; --ink-3:#5C6168;
+  --mark:#9BA0A6; --mark-soft:#D6D8DC;            /* quiet chart marks, never text */
+  --rule:#E6E8EB; --rule-strong:#D6D8DC;
+  --orange:#F75440;                               /* fills, marks, text 24px and up on white */
+  --orange-text:#C2361F;                          /* orange text under 24px */
+  --orange-tint:#FFF2F0; --orange-line:#FBB4AB;
+  --display:"Hanken Grotesk", "DM Sans",system-ui,sans-serif;
+  --body:"DM Sans",system-ui,sans-serif;
+  --mono:"Azeret Mono", "DM Sans",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--body);color:var(--ink);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1,h2,h3{font-family:var(--display);font-weight:500;letter-spacing:-.025em;line-height:1.08;text-wrap:balance}
+p,li,td{text-wrap:pretty}
+b,strong{font-weight:500;color:var(--ink)}
+ul,ol{list-style:none}
+table{border-collapse:collapse;width:100%}
+img,svg,st-chart{display:block}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.num{font-variant-numeric:tabular-nums lining-nums}
+.hot{color:var(--orange-text)}

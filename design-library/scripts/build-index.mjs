@@ -55,11 +55,15 @@ const CLIENT_TERMS = [
 
 const TEXT_EXT = new Set([".svg", ".json", ".md", ".txt", ".ts", ".tsx", ".js", ".mjs", ".css", ".html", ".yaml", ".yml", ".mmd"]);
 
+// Text is counted with LF line endings, so Windows and Linux checkouts give the same index.
+const sizeOf = (f) => TEXT_EXT.has(path.extname(f).toLowerCase()) ? Buffer.byteLength(fs.readFileSync(f, "latin1").replace(/\r\n/g, "\n"), "latin1") : fs.statSync(f).size;
+
 function walkFiles(dir) {
   const out = [];
   if (!fs.existsSync(dir)) return out;
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, entry.name);
+    if (entry.isDirectory() && entry.name === "dist" && full.includes("collateral")) continue; // build output, not library
     if (entry.isDirectory()) out.push(...walkFiles(full));
     else if (entry.isFile()) out.push(full);
   }
@@ -132,7 +136,7 @@ for (const full of libFiles) {
   const relFromLib = path.relative(LIB_DIR, full).replace(/\\/g, "/");
   if (relFromLib === "index.json") continue;
   const rel = "design-library/" + relFromLib;
-  const bytes = fs.statSync(full).size;
+  const bytes = sizeOf(full);
   const format = detectFormat(relFromLib);
   const clientNamesFlag = detectClientNames(full, relFromLib);
   let publicSafe = clientNamesFlag.length === 0;
@@ -236,6 +240,10 @@ for (const full of libFiles) {
     type = "motion-reference";
     status = "reference";
     notes = "Zoom-motion proof/capture scripts from twin-zoom-motion prototype.";
+  } else if (relFromLib.startsWith("collateral/")) {
+    type = relFromLib.endsWith(".woff") ? "font" : relFromLib.endsWith(".md") ? "docs" : relFromLib.includes("/starters/") ? "collateral-starter" : relFromLib.includes("/previews/") ? "collateral-preview" : "collateral-kit";
+    if (type === "font") licence = "SIL Open Font License (OFL)";
+    notes = "Deck and document kit. Start at design-library/collateral/README.md.";
   } else if (relFromLib.startsWith("mascot/product-ui/")) {
     sourceRepo = "Stamped-Energy/stamped";
     sourceCommit = COMMITS.stamped;
@@ -304,7 +312,7 @@ for (const full of libFiles) {
     sourceRepo = relFromLib === "tokens/README.md" ? "Stamped-Energy/Stamped-Energy-Website" : "Stamped-Energy/stamped-external";
     sourceCommit = relFromLib === "tokens/README.md" ? COMMITS.website : COMMITS.external;
     type = "tokens";
-    status = relFromLib.includes("stamped-tokens.yaml") || relFromLib.includes("README.md") ? "reference" : "superseded";
+    status = relFromLib.includes("README.md") ? "reference" : "superseded";
     if (relFromLib.includes("design-system.md") && !relFromLib.includes("stamped-design-system")) {
       status = "reference";
     }
@@ -381,7 +389,7 @@ const IN_PLACE_FILES = [
 for (const group of IN_PLACE_ROOTS) {
   for (const full of walkFiles(path.join(REPO_ROOT, group.dir))) {
     const rel = path.relative(REPO_ROOT, full).replace(/\\/g, "/");
-    const bytes = fs.statSync(full).size;
+    const bytes = sizeOf(full);
     let licence = "Stamped Energy";
     if (rel.includes("/bloub/")) licence = "MIT (Jérémy Perret)";
     const explodedMatch = rel.match(/machines\/exploded\/([^/]+)\.svg$/);
@@ -427,7 +435,7 @@ for (const entry of IN_PLACE_FILES) {
     whereUsedOnSite: ["in-place (" + entry.file + ")"],
     publicSafe: true,
     clientNamesFlag: [],
-    bytes: fs.statSync(full).size,
+    bytes: sizeOf(full),
   });
 }
 

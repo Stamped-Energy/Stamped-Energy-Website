@@ -1095,3 +1095,19 @@ The owner's likes and dislikes are listed in `docs/design/QUALITY_BAR.md` under 
 - Sync short pointers into `DESIGN.md`, `docs/design/brand-tokens.md`, `docs/design/QUALITY_BAR.md` and `design-library/mascot/README.md`.
 
 **Scope note:** the zero blue and green rule applies to decks and static collateral. It does not change the product UI's own semantic colours.
+
+## ADR-068: One kit for decks and client documents (29 Dec 2026)
+
+**Context:** The library had 953 files and a lot of written rules, but nothing to start a deck or document from. Each client deck and proposal copied an earlier one and drifted. The two December proposals each carried about 23 text sizes, some under 8pt, on a retired cream ground. The rules for slides also disagreed with the approved engineering deck in a few places.
+
+**Decision:**
+- Add `design-library/collateral/`: one token file, one set of parts, 15 slide layouts, four A4 starters (proposal, one-pager, case study, note), 11 charts drawn from their data, and one command that builds a self-contained HTML file, a PDF and page pictures.
+- The same command checks the result and stops on broken rules: fonts, sizes, colours, contrast, overlaps, cut-off text, blank areas, unlabelled example data, retired words, placeholders and leftover starter text.
+- Client files refer to the kit and never copy its CSS. The build puts everything inside the finished file.
+- Add `design-library/START_HERE.md` as the single entry point for web, product, deck and document work.
+- Keep from the approved deck: large working charts for each agent, native product screens, the verification plot. Do not keep: the coloured stripe down one edge of its finding card, white cards inside grey plates, and text sizes off the scale. Sequences are ruled steps, not boxes with arrows.
+- Mark `tokens/stamped-tokens.yaml` as superseded.
+
+**Trade-offs:** Pages have a fixed size, so long text must be split by hand. The kit exports PDF and HTML, not PowerPoint. The check finds faults, not weak design, so every page still needs a look at full size.
+
+**Public repository:** the starters use a made-up plant. Client work is made in the private `stamped-external` repository.

@@ -1,5 +1,7 @@
 # Tokens
 
+Decks and documents take their colours, fonts and sizes from [`../collateral/tokens.css`](../collateral/tokens.css). The website takes them from `styles/theme.css`.
+
 ## Website (locked 22 Dec 2026 — indexed in place)
 - `styles/theme.css` — CSS variables (`--brand-*`, semantic tokens, motion easing)
 - `styles/v2-editorial.css` — editorial layout styles
@@ -13,7 +15,7 @@ Spacing scale: 4, 8, 12, 16, 24, 32, 48, 64, 96px.
 Locked type: `Hanken Grotesk` (400/500, >= 24px; weight 300 is retired), `DM Sans` (400/500, <=20px), `Azeret Mono` (400/500/600).
 
 ## Product & external references (stored here)
-- `stamped-tokens.yaml` — multi-theme token export from `stamped-external`
+- `stamped-tokens.yaml` — 7 Dec token export from `stamped-external` (superseded 29 Dec 2026)
 - `stamped-design-system.md` — cross-surface token specification
 - `design-system.md`: earlier brand system doc (superseded 26 Dec 2026; Spline Sans Mono and warm-stone neutrals)
 - `operational-ui-design.md` — product workbench UI specification (reference)

@@ -8,7 +8,9 @@ One self-contained library for agents and designers working on `Stamped-Energy/S
 
 ## Quick start
 
-- **Building something new? Start with [`kit/`](kit/README.md):** approved frames, starter files, editable drawings and preview tools
+- **Not sure where to begin? Read [`START_HERE.md`](START_HERE.md).**
+- **Making a deck, proposal, one-pager, case study or note?** Use [`collateral/`](collateral/README.md)
+- **Building a web page? Start with [`kit/`](kit/README.md):** approved frames, starter files, editable drawings and preview tools
 - **Search assets programmatically:** read `design-library/index.json`
 - **Open the local visual gallery:** run `npx serve design-library` or `python3 -m http.server 4173 --directory design-library` and open `http://localhost:4173/gallery/`
 - **Re-split machine SVGs into parts (lossless):** `node design-library/scripts/split-machines.mjs`
@@ -21,6 +23,7 @@ One self-contained library for agents and designers working on `Stamped-Energy/S
 | Folder | Contents | Primary source |
 |---|---|---|
 | `kit/` | Starter files, approved reference frames, nine plant drawings as SVG, and two preview tools | maintained here |
+| `collateral/` | Deck and document kit: 15 slide layouts, four document starters, computed charts, and one command that builds, checks and exports to PDF | maintained here |
 | `machines/` | 18 detailed isometric anatomy machines (assembled light + dark SVGs, 156 split named part SVGs, `build.mjs`, `manifest.json`, vendored MIT anatomy kit) + exploded Figma SVG board | `stamped-external` (`eafa12f`), disk |
 | `twin-kit/` | Canonical living digital twin prototype kit (49 machine archetypes × 5 states = 245 SVGs, composer, layouts, zones, flows, building, coverage, tools), product UI twin components/lib/SVGs, living-twin reference specs (8 plant lines), zoom-motion scripts | `stamped` (`ab0f7657`), `stamped-external` (`eafa12f`) |
 | `mascot/` | Product UI mascot engine & React components (MIT bloub base, includes newer `calm` reduced-motion mode). Website copy in `components/v2/mascot/StampedMascot.tsx` is indexed in place | `stamped` (`ab0f7657`) |

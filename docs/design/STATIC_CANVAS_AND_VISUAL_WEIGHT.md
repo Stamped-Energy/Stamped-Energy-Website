@@ -2,6 +2,8 @@
 
 **Status:** Canonical guidance (27 Dec 2026, owner review lessons from the Dec 2026 engineering deck added 28 Dec 2026 in section 9). Complements [`DESIGN.md`](../../DESIGN.md) (tokens and core fundamentals), [`QUALITY_BAR.md`](QUALITY_BAR.md) (judgement and web scenes), and [`brand-tokens.md`](brand-tokens.md) (palette, contrast, and type).
 
+> **For decks and documents, use the kit first.** [`design-library/collateral/`](../../design-library/collateral/README.md) already applies this file (28 Dec 2026). Where the two differ, the kit wins. This file explains the reasons behind it.
+
 The rest of this design system grew up around scroll-driven web pages and lists of things to ban. Bans alone do not tell a designer or a cold-start agent how to carry a static frame. When agents worked from bans only on 16:9 decks, one-pagers, PDFs, and posters, two waves of failure showed up:
 
 1. **Under-weighted and mis-translated frames:** bare slides, dead mid-canvas voids from `justify-content: space-between`, motion-dependent web visuals squeezed into static cards, cool blue-slate fills drifting in as chart baselines, and real machine anatomy drawings left unused.
@@ -246,11 +248,11 @@ Web viewports (1440px) and 1920x1080 static slides sit at different viewing dist
 
 | Role | Family | Web / UI (1440px viewport) | 1920x1080 Static Slides |
 |---|---|---|---|
-| Display / headings | **Hanken Grotesk** (400, 500, 600) | `>= 24px` (steps: `24, 28, 32, 40, 48, 56, 64, 80px`+) | `>= 28px` (steps: `28, 32, 40, 48, 56, 64, 80px`+, plus monumental hero figures) |
+| Display / headings | **Hanken Grotesk** (400, 500, 600) | `>= 24px` (steps: `24, 28, 32, 40, 48, 56, 64, 80px`+) | `>= 24px` (steps: `24, 28, 32, 40, 48, 64, 80, 96, 128, 160, 240px`) |
 | Body / standfirsts / UI | **DM Sans** (400, 500) | `<= 20px` (steps: `12, 14, 16, 18, 20px`) | `20-28px` (steps: `20, 24, 28px`) |
-| Telemetry / ledger cells | **Azeret Mono** (400, 500, 600; `tabular-nums`) | `12-16px` product telemetry & data | `18-24px` engineering ledger cells & tabular data |
+| Telemetry / ledger cells | **Azeret Mono** (400, 500, 600; `tabular-nums`) | `12-16px` product telemetry & data | `20-24px` engineering ledger cells & tabular data |
 
-Explicit 1920x1080 slide step list: `20, 24, 28, 32, 40, 48, 56, 64, 80px` (plus `18px` when needed for dense `Azeret Mono` ledger cells, and monumental hero figures chosen per slide). Never let sibling roles sit within 2px of each other.
+Explicit 1920x1080 slide step list: `20, 24, 28, 32, 40, 48, 64, 80, 96, 128, 160, 240px`. Nothing on a slide is smaller than `20px`. Never let sibling roles sit within 2px of each other.
 
 ---
 
