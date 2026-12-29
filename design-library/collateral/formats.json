@@ -1,0 +1,17 @@
+{
+  "linkedin-image":  { "for": "social", "w": 1200, "h": 627,  "min": 28, "note": "Link preview and single-image post. One idea, read on a phone." },
+  "share-image":     { "for": "social", "w": 1200, "h": 630,  "min": 28, "note": "The picture shown when a page link is shared (og:image)." },
+  "square":          { "for": "social", "w": 1080, "h": 1080, "min": 28, "note": "Single post." },
+  "carousel":        { "for": "social", "w": 1080, "h": 1350, "min": 28, "note": "One section per card. The PDF is what LinkedIn takes for a document post." },
+  "story":           { "for": "social", "w": 1080, "h": 1920, "min": 32, "note": "Keep the top 250 and bottom 340 px free of words; the app covers them.", "top": 250, "bottom": 340 },
+  "linkedin-cover":  { "for": "social", "w": 2256, "h": 382,  "min": 28, "note": "Company page cover at twice its size. The logo covers the lower left; keep words right of 700 px." },
+  "video-thumbnail": { "for": "social", "w": 1280, "h": 720,  "min": 40, "note": "Six words or fewer." },
+  "card":            { "for": "print",  "w": 1080, "h": 660,  "min": 28, "mm": [90, 55], "bleed": 3, "note": "Business card. Front and back are two sections." },
+  "flyer":           { "for": "print",  "w": 1080, "h": 1532, "min": 24, "mm": [148, 210], "bleed": 3, "note": "A5 handout." },
+  "brochure":        { "for": "print",  "w": 1684, "h": 1191, "min": 20, "mm": [297, 210], "bleed": 3, "note": "A4 landscape pages, or the panels of a fold." },
+  "poster":          { "for": "print",  "w": 1080, "h": 1527, "min": 20, "mm": [420, 594], "bleed": 3, "note": "A2 wall poster. Read from two metres." },
+  "standee":         { "for": "event",  "w": 1080, "h": 2541, "min": 32, "mm": [850, 2000], "bleed": 5, "note": "Roll-up. The message sits in the top half; the lowest 300 mm is hidden by legs and bags.", "bottom": 260 },
+  "backdrop":        { "for": "event",  "w": 1800, "h": 1200, "min": 32, "mm": [3000, 2000], "bleed": 20, "note": "Stall wall. People stand in front of the lower half." },
+  "badge":           { "for": "event",  "w": 860,  "h": 1240, "min": 32, "mm": [86, 124], "bleed": 3, "note": "Name badge." },
+  "sticker":         { "for": "print",  "w": 1080, "h": 1080, "min": 40, "mm": [75, 75], "bleed": 3, "note": "Machine tag or laptop sticker." }
+}

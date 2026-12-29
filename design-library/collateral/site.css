@@ -1,0 +1,34 @@
+/* Stand-alone web pages and emails: campaign pages, event pages, one-off microsites. <main class="site"> holds the page.
+   The live website is React; for that, start from ../WEB_SECTIONS.md. Checked at 1440 and at 390 wide. */
+:root{--t:18px;--s:16px;--h:24px;--u:8px;--f5:128px;--f4:64px;--f3:40px;--f2:24px;--pad:96px;--gap:160px}
+html{scroll-behavior:smooth}
+.site{background:var(--white);font-size:var(--t);line-height:1.5;color:var(--ink-2);overflow:hidden}
+.site h1,.site h2,.site h3,.site .f5,.site .f4,.site .f3,.site .f2{color:var(--ink)}.site .soft{color:var(--ink-3)}.site .hot{color:var(--orange-text)}
+.site section{padding:0 var(--pad);margin-bottom:var(--gap)}
+.site h1{font-size:96px;line-height:1;letter-spacing:-.04em;max-width:13em}.site h2{font-size:var(--f4);line-height:1.04;letter-spacing:-.035em;max-width:15em;margin-bottom:.6em}
+.site .lead{font-size:var(--f2);line-height:1.4;max-width:34em}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:28px var(--pad);color:var(--ink)}.nav div{display:flex;gap:32px;align-items:center;font-size:var(--s)}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:500;font-size:24px;letter-spacing:-.02em;color:var(--ink)}.brand img{width:28px;height:28px}
+a{color:inherit}.nav a{text-decoration:none}
+.go{display:inline-block;padding:16px 28px;font-weight:600;font-size:var(--t);line-height:1.2;text-decoration:none}.go{background:var(--orange);color:var(--white)}.go:hover{background:var(--orange-text)}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.site .dark{background:var(--ink);color:var(--white);padding-top:120px;padding-bottom:120px}.site .dark h2,.site .dark .f3,.site .dark .f2,.site .dark .f4{color:var(--white)}.site .dark .soft{color:#D6D8DC}
+.site .orange{background:var(--orange);color:var(--white);padding-top:120px;padding-bottom:120px;margin-bottom:0}.site .orange h2{color:var(--white);font-size:var(--f5);line-height:.95;max-width:9em}.site .orange .go{background:var(--white);color:var(--ink)}
+.tint{background:var(--plate);padding-top:96px!important;padding-bottom:96px!important}
+.two{display:grid;grid-template-columns:5fr 7fr;gap:64px;align-items:center}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}.four{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+details{border-top:1px solid var(--rule-strong);padding:28px 0}details:first-of-type{border-color:var(--ink)}summary{cursor:pointer;font-family:var(--display);font-weight:500;font-size:var(--f2);color:var(--ink);list-style-position:inside}details p{margin-top:16px;max-width:44em}
+.site .foot{display:flex;justify-content:space-between;gap:24px;padding:32px var(--pad);font-size:var(--s);color:var(--ink-3)}
+st-chart{font-size:var(--s);width:100%}.machine{width:100%;height:100%;object-fit:contain}
+@media (max-width:760px){
+  :root{--t:16px;--s:14px;--h:20px;--f5:64px;--f4:40px;--f3:28px;--f2:20px;--pad:20px;--gap:88px}
+  .site h1{font-size:48px}.nav .far{display:none}.two,.three,.site .grid{grid-template-columns:1fr;gap:28px}.four{grid-template-columns:1fr 1fr;gap:24px}
+  .site .steps{grid-auto-flow:row;gap:20px}.site .dark,.site .orange{padding-top:72px;padding-bottom:72px}.site .foot{flex-direction:column}.finding .core{grid-template-columns:1fr}.life{font-size:12px}.actions{flex-wrap:wrap}
+}
+/* Email: 600 wide, plain blocks, no pictures needed to understand it */
+.site.email{max-width:600px;margin:0 auto;--t:16px;--s:14px;--f3:32px;--f2:20px;--pad:32px;padding:32px var(--pad)}
+.site.email section{padding:0;margin-bottom:32px}.site.email h1{font-size:40px;margin-bottom:.5em}
+@media (max-width:480px){.site.email{--pad:20px}.site.email h1{font-size:32px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.site .two>*,.site .three>*,.site .four>*{min-width:0}st-chart{overflow:hidden}
+.site .or{color:var(--orange)}

@@ -8,7 +8,6 @@
 .note{font-size:var(--s);line-height:1.4;color:var(--ink-3)}
 .chip{font-size:var(--s);line-height:1;font-weight:500;padding:calc(var(--u)*.75) var(--u);background:var(--sunken);color:var(--ink-2);white-space:nowrap}
 .chip.hot{background:var(--orange-tint);color:var(--orange-text)}
-.chip.ink{background:var(--ink);color:var(--white)}
 .src{font-family:var(--mono);font-size:var(--s);color:var(--ink-2)}
 
 /* Ruled list: the default way to set points. Never bullets in a grey box. */
@@ -56,3 +55,25 @@
 .ask .q{align-self:flex-end;background:var(--ink);color:var(--white);padding:calc(var(--u)*1.25) calc(var(--u)*2);max-width:82%}
 .ask .a{line-height:1.4;color:var(--ink-2);max-width:94%}
 .ask .from{display:flex;flex-wrap:wrap;gap:var(--u);align-items:center;font-size:var(--s);color:var(--ink-3)}
+
+/* Type steps that change with the format: f5 is the one huge thing, f4 a large line, f3 a heading, f2 a lead, ft text, fs label. */
+.f5,.f4,.f3,.f2{font-family:var(--display);font-weight:500}
+.steps .f2,.steps .f3{font-size:var(--f2);color:var(--ink-3)}.steps .name.f2,.steps .name.f3{font-size:var(--f3);color:var(--ink);margin-bottom:.3em}.steps .now .name{color:var(--orange-text)}
+.f5,.f4,.f3{text-wrap:balance}.f5{font-size:var(--f5);line-height:.95;letter-spacing:-.035em}.f4{font-size:var(--f4);line-height:1;letter-spacing:-.04em}
+.f3{font-size:var(--f3);line-height:1.08;letter-spacing:-.03em}.f2{font-size:var(--f2);line-height:1.25;letter-spacing:-.015em}
+.ft{font-size:var(--t);line-height:1.4}.fs{font-size:var(--s);line-height:1.35}
+.topline>.f3+p,.topline>.f4+p{margin-top:calc(var(--u)*1)}
+.soft{color:var(--ink-3)}.or{color:var(--orange)}
+/* Layout for patterns: g is a gap in units, cols set by --c */
+.grid{display:grid;grid-template-columns:var(--c,1fr);gap:calc(var(--u)*var(--g,4));min-height:0;min-width:0}
+.col{display:flex;flex-direction:column;gap:calc(var(--u)*var(--g,2));min-height:0;min-width:0}
+.between{justify-content:space-between}.mid{align-items:center}.end{align-items:end}.full{height:100%}
+.topline{border-top:1px solid var(--ink);padding-top:calc(var(--u)*2)}.hair{border-top:1px solid var(--rule-strong);padding-top:calc(var(--u)*2)}
+.sheet{background:var(--white);border:1px solid var(--rule-strong);border-top:3px solid var(--ink);padding:calc(var(--u)*3);font-size:var(--t);line-height:1.5;color:var(--ink-2)}
+.sheet td,.sheet th{padding:calc(var(--u)*.75) .4em calc(var(--u)*.75) 0;border-bottom:1px solid var(--rule);text-align:left;font-weight:400}.sheet td:last-child,.sheet th:last-child{text-align:right;padding-right:0}
+.icon{width:100%;height:100%;object-fit:contain;object-position:center bottom}
+.person{aspect-ratio:1;background:var(--sunken);display:grid;place-items:center;font-family:var(--display);font-size:var(--f3);color:var(--ink-3)}
+.draw{min-height:0;min-width:0}.draw svg{width:100%;height:100%}
+.phone{border:10px solid var(--ink);border-radius:44px;background:var(--white);padding:calc(var(--u)*3.5) calc(var(--u)*2.5);display:flex;flex-direction:column;gap:calc(var(--u)*2);height:100%;aspect-ratio:9/18.5;overflow:hidden}
+.steps>.later{border-color:var(--rule-strong)}.steps>.later .name{color:var(--ink-3)!important}
+.blank{display:block;height:calc(var(--u)*17);border:3px solid var(--ink);background:var(--white)}

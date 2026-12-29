@@ -1,6 +1,6 @@
 /* Stamped documents: A4. One .page is one printed page. Sizes allowed: 8 9 10 12 14 18 24 32 44 64 pt. */
 @page{size:210mm 297mm;margin:0}
-:root{--t:10pt;--s:9pt;--h:12pt;--u:4pt}
+:root{--t:10pt;--s:9pt;--h:12pt;--u:4pt;--f5:64pt;--f4:32pt;--f3:18pt;--f2:12pt}
 html{background:#9BA0A6}
 .page{position:relative;width:210mm;height:297mm;margin:24px auto;overflow:hidden;background:var(--white);padding:16mm 18mm 22mm;display:flex;flex-direction:column;font-size:10pt;line-height:1.5;color:var(--ink-2);break-after:page}
 .page:last-of-type{break-after:auto}
@@ -10,7 +10,7 @@ html{background:#9BA0A6}
 .brand{display:flex;align-items:center;gap:6pt;font-family:var(--display);font-weight:500;font-size:14pt;letter-spacing:-.02em;color:var(--ink)}.brand img{width:18pt;height:18pt}
 .top .brand{font-size:10pt}.top .brand img{width:12pt;height:12pt}
 .foot{position:absolute;left:18mm;right:18mm;bottom:10mm;display:flex;justify-content:space-between;font-size:8pt;color:var(--ink-3)}
-.page h1,.page h2,.page h3,.page .name{color:var(--ink)}.page .steps .now .name{color:var(--orange-text)}
+.page h1,.page h2,.page h3,.page .name,.page .f5,.page .f4,.page .f3{color:var(--ink)}.page .or{color:var(--orange)}.page .hot{color:var(--orange-text)}.page .steps .now .name{color:var(--orange-text)}
 .page h1{font-size:44pt;line-height:1;letter-spacing:-.04em}
 .page h2{font-size:24pt;line-height:1.08;letter-spacing:-.03em;margin-bottom:3mm}
 .page h3{font-size:14pt;line-height:1.2;margin:7mm 0 2.5mm}
@@ -30,3 +30,5 @@ st-chart{font-size:9pt;width:100%}
 .key{background:var(--orange-tint);padding:5mm 6mm;color:var(--ink)}
 .terms{counter-reset:t;display:grid;grid-template-columns:1fr 1fr;gap:0 8mm}.terms li{counter-increment:t;border-top:1px solid var(--rule-strong);padding:3mm 0;display:grid;grid-template-columns:7mm 1fr}.terms li:before{content:counter(t);color:var(--ink-3)}.terms b{display:block}
 .sign{display:grid;grid-template-columns:1fr 1fr;gap:10mm}.sign .line{border-bottom:1px solid var(--ink);height:13mm;margin-bottom:1.5mm}.sign .label{margin-bottom:1mm}
+
+.page>.panel:not(.fill),.page>.finding:not(.fill){flex-shrink:0}.page .actions .go{font-size:var(--s)}

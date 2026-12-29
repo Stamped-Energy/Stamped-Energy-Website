@@ -1,0 +1,13 @@
+/* Films: each .scene is one shot, 1920 by 1080 (or data-format="story" / "square" for phones). film.js moves things; this only places them. */
+:root{--t:40px;--s:32px;--h:48px;--u:10px;--f5:240px;--f4:128px;--f3:64px;--f2:48px}
+[data-format=story],[data-format=square]{--f5:200px;--f4:96px}
+html{background:#0B0E11}body{overflow:hidden}
+.scene{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--white);color:var(--ink);padding:120px;display:flex;flex-direction:column;font-size:var(--t);line-height:1.35}
+.scene[data-format=story]{padding:280px 80px 380px}.scene[data-format=square]{padding:80px}
+.scene.dark{background:var(--ink);color:var(--white)}.scene.dark .soft{color:#D6D8DC}.scene.orange{background:var(--orange);color:var(--white)}
+.fill{flex:1;min-height:0}.stack{display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:.35em;font-family:var(--display);font-weight:500;letter-spacing:-.03em;line-height:1}.brand img{width:1em;height:1em}
+.lower{position:absolute;left:120px;bottom:100px;background:var(--white);color:var(--ink);padding:28px 40px;font-size:40px;line-height:1.25}.lower b{display:block;font-family:var(--display);font-size:48px}
+.machine{width:100%;height:100%;object-fit:contain}st-chart{width:100%;font-size:32px}.table{font-size:40px}
+.w{display:inline-block;white-space:pre}
+.playbar{position:fixed;left:0;bottom:0;height:6px;background:var(--orange);z-index:9}.capture .playbar{display:none}

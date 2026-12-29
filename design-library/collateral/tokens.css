@@ -7,11 +7,11 @@
 :root{
   --white:#FFFFFF; --plate:#F6F6F7; --sunken:#EEEFF1;
   --ink:#0B0E11; --ink-2:#3F4246; --ink-3:#5C6168;
-  --mark:#9BA0A6; --mark-soft:#D6D8DC;            /* quiet chart marks, never text */
+  --mark:#9BA0A6;            /* quiet chart marks, never text */
   --rule:#E6E8EB; --rule-strong:#D6D8DC;
   --orange:#F75440;                               /* fills, marks, text 24px and up on white */
   --orange-text:#C2361F;                          /* orange text under 24px */
-  --orange-tint:#FFF2F0; --orange-line:#FBB4AB;
+  --orange-tint:#FFF2F0;
   --display:"Hanken Grotesk", "DM Sans",system-ui,sans-serif;
   --body:"DM Sans",system-ui,sans-serif;
   --mono:"Azeret Mono", "DM Sans",ui-monospace,monospace;
@@ -24,6 +24,5 @@ b,strong{font-weight:500;color:var(--ink)}
 ul,ol{list-style:none}
 table{border-collapse:collapse;width:100%}
 img,svg,st-chart{display:block}
-.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
 .num{font-variant-numeric:tabular-nums lining-nums}
 .hot{color:var(--orange-text)}
