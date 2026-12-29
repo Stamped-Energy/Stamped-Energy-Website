@@ -1117,7 +1117,7 @@ The owner's likes and dislikes are listed in `docs/design/QUALITY_BAR.md` under 
 **Context:** The owner asked for a library that covers sites, decks, documents, videos and anything else a company makes, with many things to refer to, so that agents choose from good examples instead of inventing. They also asked for independent reviews and for nothing useless in it.
 
 **Decision:**
-- Add 55 patterns in `design-library/collateral/patterns/`. Each says one thing, shows a real claim as its title, and states when to use it and when not. They work at any size: slide, page, post, print, film or web page.
+- Add 51 patterns in `design-library/collateral/patterns/`. Each says one thing, shows a real claim as its title, and states when to use it and when not. They work at any size: slide, page, post, print, film or web page.
 - Grow the starters from 4 documents and a deck to 15, adding posts, print and stall pieces, film, email, landing page, quotation, review, datasheet, letter and brochure.
 - Add 15 chart types, 26 in all. New ones include the model against measurements, matched pairs of lots, defects on the part, where a bad lot went, and what waits at each machine.
 - Make 78 existing drawings callable by name, with the crop for each large machine and what its orange part is.
@@ -1125,6 +1125,6 @@ The owner's likes and dislikes are listed in `docs/design/QUALITY_BAR.md` under 
 - Add `IDEAS.md` (what to show and in what order) and `WEB_SECTIONS.md` (which live section says what). Search with `stamped.mjs ideas`, look up a chart with `stamped.mjs chart`.
 - One orange item in a view. If two things are orange, neither leads.
 
-**How it was checked:** four independent reviewers: a design critic, a usefulness audit, and two people-like tests where an agent with no background made a cement deck, a carousel, an event page, a stall film, a roll-up and a review. Twelve patterns were cut, about twenty redrawn, and most starters corrected.
+**How it was checked:** four independent reviewers: a design critic, a usefulness audit, and two people-like tests where an agent with no background made a cement deck, a carousel, an event page, a stall film, a roll-up and a review. The design critic then looked again (7.5 for patterns and 7 for starters, up from 6.5) and found ten titles or numbers that contradicted their picture. Those were corrected and four more patterns cut.
 
 **Trade-offs:** The check cannot tell whether a number in a sentence is true or a design is good. Process plants have few small machine drawings: no raw mill, preheater or silo. Without ffmpeg installed, video comes out as `.webm`.

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T19:36:18.811Z",
+  "generatedAt": "2026-12-29T19:40:48.270Z",
   "repository": "Stamped-Energy/Stamped-Energy-Website",
   "baseBranch": "cursor/v2-editorial-website-9a31",
   "sources": {
@@ -82,7 +82,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 10383
+      "bytes": 10324
     },
     {
       "id": "lib:readme.md",
@@ -840,7 +840,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 44931,
+      "bytes": 45186,
       "notes": "Deck and document kit. Start at design-library/collateral/README.md."
     },
     {
@@ -1056,7 +1056,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 7249,
+      "bytes": 7284,
       "notes": "Deck and document kit. Start at design-library/collateral/README.md."
     },
     {
@@ -1074,7 +1074,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 3683,
+      "bytes": 3175,
       "notes": "Deck and document kit. Start at design-library/collateral/README.md."
     },
     {
@@ -1092,7 +1092,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 5874,
+      "bytes": 5962,
       "notes": "Deck and document kit. Start at design-library/collateral/README.md."
     },
     {
@@ -1110,7 +1110,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 8418,
+      "bytes": 8477,
       "notes": "Deck and document kit. Start at design-library/collateral/README.md."
     },
     {
@@ -1128,7 +1128,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 8076,
+      "bytes": 8036,
       "notes": "Deck and document kit. Start at design-library/collateral/README.md."
     },
     {
@@ -1146,7 +1146,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 5153,
+      "bytes": 5152,
       "notes": "Deck and document kit. Start at design-library/collateral/README.md."
     },
     {
@@ -1164,7 +1164,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 5495,
+      "bytes": 5425,
       "notes": "Deck and document kit. Start at design-library/collateral/README.md."
     },
     {
@@ -1182,7 +1182,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 6775,
+      "bytes": 6197,
       "notes": "Deck and document kit. Start at design-library/collateral/README.md."
     },
     {
@@ -1200,7 +1200,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 7172,
+      "bytes": 5677,
       "notes": "Deck and document kit. Start at design-library/collateral/README.md."
     },
     {
@@ -1218,7 +1218,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 10594,
+      "bytes": 9981,
       "notes": "Deck and document kit. Start at design-library/collateral/README.md."
     },
     {
@@ -1236,7 +1236,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 459298,
+      "bytes": 459486,
       "notes": "Deck and document kit. Start at design-library/collateral/README.md."
     },
     {
@@ -1254,7 +1254,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 132551,
+      "bytes": 132718,
       "notes": "Deck and document kit. Start at design-library/collateral/README.md."
     },
     {
@@ -1272,7 +1272,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 62778,
+      "bytes": 62880,
       "notes": "Deck and document kit. Start at design-library/collateral/README.md."
     },
     {
@@ -1290,7 +1290,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 36829,
+      "bytes": 36813,
       "notes": "Deck and document kit. Start at design-library/collateral/README.md."
     },
     {
@@ -1308,7 +1308,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 522169,
+      "bytes": 515998,
       "notes": "Deck and document kit. Start at design-library/collateral/README.md."
     },
     {
@@ -1344,7 +1344,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 116562,
+      "bytes": 119371,
       "notes": "Deck and document kit. Start at design-library/collateral/README.md."
     },
     {
@@ -1362,7 +1362,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 95809,
+      "bytes": 90865,
       "notes": "Deck and document kit. Start at design-library/collateral/README.md."
     },
     {
@@ -1380,7 +1380,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 440834,
+      "bytes": 442015,
       "notes": "Deck and document kit. Start at design-library/collateral/README.md."
     },
     {
@@ -1416,7 +1416,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 37318,
+      "bytes": 37303,
       "notes": "Deck and document kit. Start at design-library/collateral/README.md."
     },
     {
@@ -1434,7 +1434,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 42706,
+      "bytes": 43660,
       "notes": "Deck and document kit. Start at design-library/collateral/README.md."
     },
     {
@@ -1524,7 +1524,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 35063,
+      "bytes": 34519,
       "notes": "Deck and document kit. Start at design-library/collateral/README.md."
     },
     {
@@ -1560,7 +1560,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 34312,
+      "bytes": 34866,
       "notes": "Deck and document kit. Start at design-library/collateral/README.md."
     },
     {
@@ -1578,7 +1578,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 42666,
+      "bytes": 42410,
       "notes": "Deck and document kit. Start at design-library/collateral/README.md."
     },
     {
@@ -1596,7 +1596,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 37845,
+      "bytes": 38578,
       "notes": "Deck and document kit. Start at design-library/collateral/README.md."
     },
     {
@@ -1614,7 +1614,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 24709,
+      "bytes": 26185,
       "notes": "Deck and document kit. Start at design-library/collateral/README.md."
     },
     {
@@ -1632,7 +1632,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 54550,
+      "bytes": 53397,
       "notes": "Deck and document kit. Start at design-library/collateral/README.md."
     },
     {
@@ -1686,7 +1686,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 39925,
+      "bytes": 39255,
       "notes": "Deck and document kit. Start at design-library/collateral/README.md."
     },
     {
@@ -1758,7 +1758,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 26342,
+      "bytes": 26760,
       "notes": "Deck and document kit. Start at design-library/collateral/README.md."
     },
     {
@@ -1794,7 +1794,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 58828,
+      "bytes": 58821,
       "notes": "Deck and document kit. Start at design-library/collateral/README.md."
     },
     {
@@ -1812,7 +1812,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 80067,
+      "bytes": 73567,
       "notes": "Deck and document kit. Start at design-library/collateral/README.md."
     },
     {
@@ -1830,7 +1830,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 40775,
+      "bytes": 40454,
       "notes": "Deck and document kit. Start at design-library/collateral/README.md."
     },
     {
@@ -1866,7 +1866,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 41258,
+      "bytes": 43101,
       "notes": "Deck and document kit. Start at design-library/collateral/README.md."
     },
     {
@@ -1902,7 +1902,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 40031,
+      "bytes": 39991,
       "notes": "Deck and document kit. Start at design-library/collateral/README.md."
     },
     {
@@ -1920,7 +1920,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 28736,
+      "bytes": 28989,
       "notes": "Deck and document kit. Start at design-library/collateral/README.md."
     },
     {
@@ -1938,7 +1938,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 41250,
+      "bytes": 39827,
       "notes": "Deck and document kit. Start at design-library/collateral/README.md."
     },
     {
@@ -1974,7 +1974,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 45971,
+      "bytes": 46509,
       "notes": "Deck and document kit. Start at design-library/collateral/README.md."
     },
     {
@@ -2010,7 +2010,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 28815,
+      "bytes": 28895,
       "notes": "Deck and document kit. Start at design-library/collateral/README.md."
     },
     {
@@ -2046,7 +2046,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 47021,
+      "bytes": 46793,
       "notes": "Deck and document kit. Start at design-library/collateral/README.md."
     },
     {
@@ -2100,7 +2100,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 45225,
+      "bytes": 43351,
       "notes": "Deck and document kit. Start at design-library/collateral/README.md."
     },
     {
@@ -2154,7 +2154,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 32387,
+      "bytes": 32645,
       "notes": "Deck and document kit. Start at design-library/collateral/README.md."
     },
     {
@@ -2190,7 +2190,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 50969,
+      "bytes": 50692,
       "notes": "Deck and document kit. Start at design-library/collateral/README.md."
     },
     {
@@ -2208,7 +2208,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 42758,
+      "bytes": 42604,
       "notes": "Deck and document kit. Start at design-library/collateral/README.md."
     },
     {
@@ -2226,7 +2226,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 29783,
+      "bytes": 31934,
       "notes": "Deck and document kit. Start at design-library/collateral/README.md."
     },
     {
@@ -2262,7 +2262,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 36868,
+      "bytes": 36777,
       "notes": "Deck and document kit. Start at design-library/collateral/README.md."
     },
     {
@@ -2316,7 +2316,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 41107,
+      "bytes": 40623,
       "notes": "Deck and document kit. Start at design-library/collateral/README.md."
     },
     {
@@ -2352,7 +2352,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 24923,
+      "bytes": 25425,
       "notes": "Deck and document kit. Start at design-library/collateral/README.md."
     },
     {
@@ -2388,7 +2388,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 42644,
+      "bytes": 42203,
       "notes": "Deck and document kit. Start at design-library/collateral/README.md."
     },
     {
@@ -2406,7 +2406,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 37696,
+      "bytes": 40269,
       "notes": "Deck and document kit. Start at design-library/collateral/README.md."
     },
     {
@@ -2442,7 +2442,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 276386,
+      "bytes": 276401,
       "notes": "Deck and document kit. Start at design-library/collateral/README.md."
     },
     {
@@ -2460,7 +2460,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 189590,
+      "bytes": 189707,
       "notes": "Deck and document kit. Start at design-library/collateral/README.md."
     },
     {
@@ -2478,7 +2478,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 187062,
+      "bytes": 186739,
       "notes": "Deck and document kit. Start at design-library/collateral/README.md."
     },
     {
@@ -2568,7 +2568,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 4726,
+      "bytes": 4810,
       "notes": "Deck and document kit. Start at design-library/collateral/README.md."
     },
     {
@@ -2586,7 +2586,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 3998,
+      "bytes": 4013,
       "notes": "Deck and document kit. Start at design-library/collateral/README.md."
     },
     {
@@ -2622,7 +2622,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 23437,
+      "bytes": 22922,
       "notes": "Deck and document kit. Start at design-library/collateral/README.md."
     },
     {
@@ -2658,7 +2658,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 2962,
+      "bytes": 3106,
       "notes": "Deck and document kit. Start at design-library/collateral/README.md."
     },
     {
@@ -2676,7 +2676,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 6208,
+      "bytes": 6276,
       "notes": "Deck and document kit. Start at design-library/collateral/README.md."
     },
     {
@@ -2712,7 +2712,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 2606,
+      "bytes": 2608,
       "notes": "Deck and document kit. Start at design-library/collateral/README.md."
     },
     {
@@ -2730,7 +2730,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 3413,
+      "bytes": 3434,
       "notes": "Deck and document kit. Start at design-library/collateral/README.md."
     },
     {
@@ -2766,7 +2766,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 5318,
+      "bytes": 5331,
       "notes": "Deck and document kit. Start at design-library/collateral/README.md."
     },
     {
@@ -2784,7 +2784,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 10452,
+      "bytes": 10436,
       "notes": "Deck and document kit. Start at design-library/collateral/README.md."
     },
     {
@@ -2856,7 +2856,7 @@
       "whereUsedOnSite": [],
       "publicSafe": true,
       "clientNamesFlag": [],
-      "bytes": 8203,
+      "bytes": 8308,
       "notes": "Deck and document kit. Start at design-library/collateral/README.md."
     },
     {

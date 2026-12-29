@@ -24,7 +24,7 @@ One self-contained library for agents and designers working on `Stamped-Energy/S
 | Folder | Contents | Primary source |
 |---|---|---|
 | `kit/` | Starter files, approved reference frames, nine plant drawings as SVG, and two preview tools | maintained here |
-| `collateral/` | The kit: 55 patterns, 15 starters, 26 charts, 78 drawings, and one command that builds, checks and exports to PDF, pictures and video | maintained here |
+| `collateral/` | The kit: 51 patterns, 15 starters, 26 charts, 78 drawings, and one command that builds, checks and exports to PDF, pictures and video | maintained here |
 | `machines/` | 18 detailed isometric anatomy machines (assembled light + dark SVGs, 156 split named part SVGs, `build.mjs`, `manifest.json`, vendored MIT anatomy kit) + exploded Figma SVG board | `stamped-external` (`eafa12f`), disk |
 | `twin-kit/` | Canonical living digital twin prototype kit (49 machine archetypes × 5 states = 245 SVGs, composer, layouts, zones, flows, building, coverage, tools), product UI twin components/lib/SVGs, living-twin reference specs (8 plant lines), zoom-motion scripts | `stamped` (`ab0f7657`), `stamped-external` (`eafa12f`) |
 | `mascot/` | Product UI mascot engine & React components (MIT bloub base, includes newer `calm` reduced-motion mode). Website copy in `components/v2/mascot/StampedMascot.tsx` is indexed in place | `stamped` (`ab0f7657`) |

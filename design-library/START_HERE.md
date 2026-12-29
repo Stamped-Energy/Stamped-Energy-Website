@@ -1,6 +1,6 @@
 # Making something for Stamped? Start here
 
-Read [`IDEAS.md`](IDEAS.md) to choose what to show, then [`collateral/README.md`](collateral/README.md) for how to build it. Those two and one starter are all you need. Copy the nearest example, put real words and numbers in it, then check the result by eye. There are 55 ways to show something, each with a picture: open [`collateral/previews/index.html`](collateral/previews/index.html).
+Read [`IDEAS.md`](IDEAS.md) to choose what to show, then [`collateral/README.md`](collateral/README.md) for how to build it. Those two and one starter are all you need. Copy the nearest example, put real words and numbers in it, then check the result by eye. There are 51 ways to show something, each with a picture: open [`collateral/previews/index.html`](collateral/previews/index.html).
 
 | You are making | Read | Start from | Check with |
 |---|---|---|---|
