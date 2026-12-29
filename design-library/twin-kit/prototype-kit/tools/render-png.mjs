@@ -1,8 +1,9 @@
 // Render composer SVGs to PNG with the Stamped fonts (for checks and the parts sheet).
 //   node tools/render-png.mjs in.svg out.png [width height]
+import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
 import path from 'node:path';
-const K = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const K = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const [inp, outp, w = 1400, h = 900] = process.argv.slice(2);
 const fonts = process.env.STAMPED_FONTS ?? path.join(K, '..', 'fonts');
 const css = `<style>@font-face{font-family:'Space Grotesk';src:url('file://${fonts}/SpaceGrotesk-VariableFont_wght.ttf')}@font-face{font-family:'Geist';src:url('file://${fonts}/Geist-VariableFont_wght.ttf')}@font-face{font-family:'Geist Mono';src:url('file://${fonts}/GeistMono-VariableFont_wght.ttf')}body{margin:0;background:#FAFAF9}</style>`;

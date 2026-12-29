@@ -305,7 +305,7 @@ export function render(sc, o = {}) {
 }
 
 // CLI
-if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) {
+if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url))) {
   const a = process.argv.slice(2);
   if (!a.length || a.includes('--help')) { console.log('usage: compose.mjs <layout.json> [--view view.json] [--w 1400] [--h 900] [--out file.svg]'); process.exit(0); }
   const opt = (k, d) => { const i = a.indexOf(k); return i < 0 ? d : a[i + 1]; };
