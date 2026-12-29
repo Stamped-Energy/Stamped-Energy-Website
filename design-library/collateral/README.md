@@ -6,7 +6,7 @@ One command starts, checks and exports everything Stamped makes outside the live
 
 | Command | Does |
 |---|---|
-| `ideas "late defect"` | Lists ways to show something. With no words, lists all 55. It understands plain words such as "money" or "late order" |
+| `ideas "late defect"` | Lists ways to show something. With no words, lists all 51. It understands plain words such as "money" or "late order" |
 | `chart scatter` | Shows the options of a chart, with an example to copy. With no name, lists all 26 |
 | `show one-clock` | Prints a pattern to paste into your file |
 | `new <starter> <file>` | Copies a starter. Add format names to keep only those: `new posts a.html carousel` |
