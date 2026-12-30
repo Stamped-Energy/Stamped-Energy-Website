@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { IndustryScrollScene } from "@/components/industries/IndustryScrollScene";
+import { FaqSection } from "@/components/ui/FaqSection";
 import { ScrollDriftCard } from "@/components/v2/shared/ScrollMotion";
 import { AgentMiniChart } from "@/components/industries/AgentMiniChart";
 import { ProcessStringsVisual } from "@/components/industries/ProcessStringsVisual";
@@ -57,10 +58,7 @@ export function IndustryLossStages({ page }: { page: IndustryPageData }) {
 
             return (
               <ScrollDriftCard key={stage.id} className="flex flex-col" yFrom={36}>
-              <article
-                key={stage.id}
-                className="flex flex-col overflow-hidden rounded-2xl border border-[#E6E8EB] bg-[#F5F5F6]"
-              >
+              <article className="flex flex-col overflow-hidden rounded-2xl border border-[#E6E8EB] bg-[#F5F5F6]">
                 {stage.visualSrc ? (
                   <div className="relative flex h-[250px] items-center justify-center border-b border-[#E6E8EB] bg-white px-6 py-5 sm:h-[280px] md:h-[300px]">
                     <div className="relative h-full w-full max-w-[460px]">
@@ -183,15 +181,14 @@ export function IndustryAgentsGrid({ page }: { page: IndustryPageData }) {
 export function IndustryResultsSection({ page }: { page: IndustryPageData }) {
   if (!page.results.showFloorFigures) return null;
 
-  const [leadFigure, ...rawOtherFigures] = v2HomeContent.figures.items;
-  const otherFigures = [...rawOtherFigures].sort((a, b) => parseInt(b.value, 10) - parseInt(a.value, 10));
+  const [leadFigure, ...otherFigures] = v2HomeContent.figures.items;
 
   return (
     <section data-nav-theme="light" className="bg-white py-20 md:py-24">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <h2 className="max-w-[18ch] font-display text-[clamp(2rem,4.4vw,3.9rem)] font-medium leading-[1.03] tracking-[-0.04em] text-[#0B0E11]">
-            Results from plants like yours
+            {page.results.heading}
           </h2>
           <p className="text-[0.95rem] text-[#5C6168]">{v2HomeContent.figures.source}</p>
         </div>
@@ -325,39 +322,13 @@ export function IndustryFaqSection({
   items: readonly IndustryFaqItem[];
   currentSlug: string;
 }) {
-  if (items.length === 0) return null;
-
   return (
-    <section data-nav-theme="light" className="bg-white py-20 md:py-24">
-      <div className="mx-auto grid max-w-[1400px] gap-12 px-5 sm:px-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16 lg:px-10">
-        <h2 className="h-fit max-w-[14ch] text-balance font-display text-[clamp(2rem,4.4vw,3.9rem)] font-medium leading-[1.03] tracking-[-0.04em] text-[#0B0E11] lg:sticky lg:top-32">
-          Common questions
-        </h2>
-        <div>
-          <ul className="group/faq divide-y divide-[#E6E8EB] border-y border-[#E6E8EB]">
-            {items.map((item) => (
-              <li key={item.id}>
-                <details name="faq" className="group">
-                  <summary className="cursor-pointer list-none py-6 font-display text-[1.1rem] font-medium text-[#0B0E11] transition-[color,opacity] duration-300 marker:content-none hover:text-[#F75440] hover:!opacity-100 focus-visible:!opacity-100 group-open:!opacity-100 group-has-[details[open]]/faq:opacity-60 [&::-webkit-details-marker]:hidden">
-                    <span className="flex items-start justify-between gap-6">
-                      <h3 className="min-w-0 flex-1">{item.question}</h3>
-                      <span
-                        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-black/[0.045] font-mono text-base leading-none text-[#0B0E11] transition-all duration-300 group-open:rotate-45 group-open:bg-[#F75440] group-open:text-white motion-reduce:transition-none"
-                        aria-hidden
-                      >
-                        +
-                      </span>
-                    </span>
-                  </summary>
-                  <p className="-mt-3 max-w-2xl pb-6 text-[1rem] leading-7 text-[#5C6168]">{item.answer}</p>
-                </details>
-              </li>
-            ))}
-          </ul>
-          <OtherIndustriesStrip currentSlug={currentSlug} />
-        </div>
-      </div>
-    </section>
+    <FaqSection
+      items={items}
+      title="Common questions"
+      className="bg-white"
+      footer={<OtherIndustriesStrip currentSlug={currentSlug} />}
+    />
   );
 }
 
