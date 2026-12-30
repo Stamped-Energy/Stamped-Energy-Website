@@ -119,28 +119,28 @@
       p.line(0, bot, p.w, bot, C.ink, 1); p.line(0, Y(d.limit), p.w, Y(d.limit), C.ink, 1.5, "6 5"); p.text(d.limitLabel || "Watch limit", 0, Y(d.limit) - t * .5, { fill: C.ink2 });
       const [a, b] = d.footer || ["Healthy run", "Planned fix"]; p.text(a, 0, p.h - t * .3); p.text(b, p.w, p.h - t * .3, { anchor: "end", fill: C.hotText, weight: 500 });
     },
-    // {limits:[{name, stops}], safe:11, bestLabel?}  one straight line for each fix tried, grouped by the limit that stops it. Safe ones reach the end; the best goes on to be signed
+    // {limits:[{name, stops}], safe:11, bestLabel?}  one straight line for each fix tried, grouped by the limit that stops it. Safe ones reach the end; the best of them is the one put forward to be signed
     cuts(p, d) {
       need(d.limits?.length && d.safe > 1, "needs limits, and more than one safe fix"); const t = p.t, L = d.limits.length, total = d.limits.reduce((o, l) => o + l.stops, 0) + d.safe, cols = L + 2, top = t * 2.1, bot = p.h - t * 2.1, X = i => p.w * (i + 1) / cols, gap = (bot - top) / (total + L * 1.1 + .6), sw = Math.max(1.2, Math.min(2.5, gap * .15)), r = Math.max(1.8, Math.min(t * .22, gap * .26));
-      need(gap >= 4, "box too short for this many fixes"); const roomy = p.w / cols > p.width("1 to sign", t, 500) + p.width(`${d.safe} safe`, t, 500) / 2 + t * .5; let y = top + gap * .5;
+      need(gap >= 4, "box too short for this many fixes"); const roomy = p.w / cols > p.width(`Best of ${d.safe} safe`, t, 500) + p.width(`${d.safe} safe`, t, 500) / 2 + t * .5; let y = top + gap * .5;
       const head = (i, name, n, word, o) => { p.text(name, X(i), t, { anchor: "middle", weight: 500, ...o }); p.text(roomy ? `${n} ${word}` : n, X(i), p.h - t * .3, { anchor: "middle", weight: 500, ...o }); };
       d.limits.forEach((l, i) => { p.line(X(i), top - t * .4, X(i), bot + t * .4, C.soft, 1.5); head(i, l.name, l.stops, "stop", { fill: C.ink2 }); }); p.line(X(L), top - t * .4, X(L), bot + t * .4, C.mark, 1.5); head(L, "Safe", d.safe, "safe", { fill: C.ink });
       const end = (x, y, c) => p.rect(x - r, y - r, r * 2, r * 2, c);
       d.limits.forEach((l, i) => { for (let k = 0; k < l.stops; k++, y += gap) { p.line(0, y, X(i), y, C.mark, sw); end(X(i), y, C.ink3); } y += gap * 1.1; });
       for (let k = 0; k < d.safe - 1; k++, y += gap) { p.line(0, y, X(L), y, C.ink, sw); end(X(L), y, C.ink); }
       y += gap * .3; p.line(0, y, p.w - r * 1.6, y, C.hot, sw * 2.2); p.rect(p.w - r * 3.2, y - r * 1.6, r * 3.2, r * 3.2, C.hot);
-      p.text(d.bestLabel || "Best", p.w, t, { anchor: "end", weight: 500, fill: C.hotText }); p.text(roomy ? "1 to sign" : 1, p.w, p.h - t * .3, { anchor: "end", weight: 500, fill: C.hotText });
+      p.text(d.bestLabel || "Best", p.w, t, { anchor: "end", weight: 500, fill: C.hotText }); p.text(roomy ? `Best of ${d.safe} safe` : d.safe, p.w, p.h - t * .3, { anchor: "end", weight: 500, fill: C.hotText });
     },
-    // {limits:[{name, stops, why?}], safe:11, bestLabel?}  the same fixes counted at each limit: black ones go on, open ones stop there, and one is left to sign
+    // {limits:[{name, stops, why?}], safe:11, bestLabel?}  the same fixes counted at each limit: black ones go on, open ones stop there; in the last column the safe ones stay black and the best of them is orange, ready for a person to sign
     verify(p, d) {
       need(d.limits?.length && d.safe > 1, "needs limits, and more than one safe fix"); const t = p.t, total = d.limits.reduce((o, l) => o + l.stops, 0) + d.safe, scale = document.querySelector(".page") ? [12, 14, 18, 24, 32].map(v => v * 4 / 3) : [24, 28, 32, 40, 48, 64, 80, 96], big = scale.reduce((a, b) => Math.abs(b - t * 2) < Math.abs(a - t * 2) ? b : a); let left = total;
-      const steps = [{ n: total, name: "tried", from: 0, to: 0 }, ...d.limits.map(l => { const from = total - left; left -= l.stops; return { n: left, name: "pass " + l.name.toLowerCase(), from, to: total - left, stops: l.stops, why: l.why }; }), { n: 1, name: d.bestLabel || "to sign", from: total - d.safe, to: total, best: true }];
+      const steps = [{ n: total, name: "tried", from: 0, to: 0 }, ...d.limits.map(l => { const from = total - left; left -= l.stops; return { n: left, name: "pass " + l.name.toLowerCase(), from, to: total - left, stops: l.stops, why: l.why }; }), { n: d.safe, name: d.bestLabel || `Best of ${d.safe} safe`, short: `Best of ${d.safe}`, from: total - d.safe, to: total, best: true }];
       const cols = steps.length, gut = t * 1.5, cw = (p.w - gut * (cols - 1)) / cols, top = big + t * 2.6, bot = p.h - t * 1.7; let cell = 0, per = 3; for (let k = 2; k <= 6; k++) { const c = Math.min(cw / k, (bot - top) / Math.ceil(total / k)); if (c > cell) { cell = c; per = k; } } need(cell >= 6, "box too small for this many fixes");
       const rows = Math.ceil(total / per), D = cell * .74, px = Math.min((cw - D) / (per - 1), cell * 1.3), py = Math.min((bot - top - D) / (rows - 1), cell * 1.3), c = (x, y, r, fill, stroke, sw) => p.out.push(`<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="${fill}"${stroke ? ` stroke="${stroke}" stroke-width="${sw}"` : ""}/>`);
-      steps.forEach((q, g) => { const x0 = g * (cw + gut), tone = q.best ? C.hotText : C.ink; p.line(x0, 1, x0 + cw, 1, q.best ? C.hot : C.ink, 2); need(p.width(q.name, t, 500) <= cw + gut * .6, `"${q.name}" is too long for its column`);
+      steps.forEach((q, g) => { const x0 = g * (cw + gut), tone = q.best ? C.hotText : C.ink; p.line(x0, 1, x0 + cw, 1, q.best ? C.hot : C.ink, 2); if (q.short && p.width(q.name, t, 500) > cw + gut * .6) q.name = q.short; need(p.width(q.name, t, 500) <= cw + gut * .6, `"${q.name}" is too long for its column`);
         p.text(String(q.n), x0, big * .85 + t * .5, { size: big, weight: 500, fill: tone }); p.text(q.name, x0, big + t * 1.6, { weight: 500, fill: tone });
-        for (let i = 0; i < total; i++) { const at = i + rows * per - total, x = x0 + D / 2 + at % per * px, y = top + D / 2 + Math.floor(at / per) * py; if (q.best && at === (rows - 1) * per) c(x, y, D / 2, C.hot); else if (i >= q.to && !q.best) { c(x, y, D / 2, C.ink); if (D > 12) c(x, y, D * .17, C.white); } else if (i >= q.from) q.best ? c(x, y, D / 2, C.soft) : c(x, y, D / 2 - .75, "none", C.ink3, 1.5); }
-        if (q.stops || q.best) p.text(q.best ? `Best of ${d.safe}` : `${q.stops} ${q.why || "stopped"}`, x0, top + D + (rows - 1) * py + t * 1.35, { fill: q.best ? C.hotText : C.ink3 }); });
+        for (let i = 0; i < total; i++) { const at = i + rows * per - total, x = x0 + D / 2 + at % per * px, y = top + D / 2 + Math.floor(at / per) * py; if (q.best && at === (rows - 1) * per) c(x, y, D / 2, C.hot); else if (i >= q.to || (q.best && i >= q.from)) { c(x, y, D / 2, C.ink); if (D > 12) c(x, y, D * .17, C.white); } else if (i >= q.from || q.best) c(x, y, D / 2 - .75, "none", C.ink3, 1.5); }
+        if (q.stops) p.text(`${q.stops} ${q.why || "stopped"}`, x0, top + D + (rows - 1) * py + t * 1.35, { fill: q.best ? C.hotText : C.ink3 }); });
     },
     // {steps:["Press", ...], spread:[.2, ...], count?, limitLabel?, notes?:[...], countLabel?}  one string for each part in a lot, spreading or staying together down the line. spread is a share of the limit: 1 touches it. Real readings: {steps, lo, hi, parts:[[one value a step], ...]}
     strands(p, d) {

@@ -140,7 +140,7 @@ Every chart is drawn from its numbers, so never draw one by hand. Give it a heig
 | `drift` | Lots climbing past a limit (Quality) |
 | `gantt` | Jobs on lines across a shift (Planning) |
 | `wear` | Wear rising towards a limit (Maintenance) |
-| `verify` | The same fixes counted at each limit: black go on, open ones stop, one is left to sign |
+| `verify` | The same fixes counted at each limit: black go on, open ones stop; the safe ones stay black and the best of them is orange, for a person to sign |
 | `cuts` | The same tried fixes as straight lines, each stopping at the limit it breaks |
 | `strands` | Every part in a lot, as a string: they spread when something goes wrong, or stay together |
 | `rings` | A share as a hundred round parts, as on the website |
@@ -181,7 +181,7 @@ It cannot tell whether the story is right, whether a number you typed in a sente
 
 ## Words
 
-The kit is for design, not for copy. Copy comes from `copy/STAMPED_COPY_GUIDE.md` in the private `stamped-external` repository. The lines in the starters were approved there on 25 December 2026, so check it for changes. The plant, prices and terms in the starters are made up. For an unknown value write `[PLACEHOLDER: monthly scrap, tonnes]`; the build will not pass until it is filled.
+The kit is for design, not for copy. Copy comes from [`docs/copy/stamped-copy-v3.md`](../../docs/copy/stamped-copy-v3.md). The lines in the starters were approved there on 25 December 2026, so check it for changes. The plant, prices and terms in the starters are made up. For an unknown value write `[PLACEHOLDER: monthly scrap, tonnes]`; the build will not pass until it is filled.
 
 ## Changing the kit
 
