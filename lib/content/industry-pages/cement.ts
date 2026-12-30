@@ -63,7 +63,7 @@ export const cementIndustryPage: IndustryPageData = {
       {
         id: "kiln",
         title: "Rotary kiln burning zone and clinker cooler",
-        visualSrc: "/brand/v2/plant/platform/rotary-kiln-run-ink.webp",
+        visualSrc: "/brand/v2/plant/platform/rotary-kiln-ink.webp",
         visualAlt: "Isometric drawing of a rotary kiln in operation",
         variables:
           "Burning zone temp, Kiln main-drive torque, Back-end O2 / NOx, Clinker free lime, Cooler grate speed and secondary air temp",
