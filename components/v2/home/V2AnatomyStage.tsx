@@ -36,10 +36,7 @@ export function V2AnatomyStage() {
       <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] lg:gap-16">
           <div>
-            <p className="font-mono text-[0.7rem] uppercase tracking-[0.2em] text-on-surface-variant">
-              {anatomy.index}
-            </p>
-            <h2 className="mt-4 font-display text-3xl font-medium leading-[1.08] tracking-[-0.03em] md:text-4xl">
+            <h2 className="font-display text-3xl font-medium leading-[1.08] tracking-[-0.03em] md:text-4xl">
               {anatomy.title}
             </h2>
             <p className="mt-4 max-w-lg text-sm leading-7 text-on-surface-variant md:text-base">{anatomy.body}</p>
