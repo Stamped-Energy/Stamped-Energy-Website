@@ -145,6 +145,10 @@ for (const full of libFiles) {
       type = "twin-kit";
       status = "canonical";
     }
+  } else if (relFromLib.startsWith("reference/")) {
+    type = relFromLib.endsWith(".md") ? "docs" : "visual-reference";
+    status = "canonical";
+    notes = "Visual reference gallery. Start at design-library/reference/GALLERY.md.";
   } else if (relFromLib.startsWith("collateral/")) {
     type = relFromLib.endsWith(".woff") ? "font" : relFromLib.endsWith(".md") ? "docs" : relFromLib.includes("/starters/") ? "collateral-starter" : relFromLib.includes("/previews/") ? "collateral-preview" : "collateral-kit";
     if (type === "font") licence = "SIL Open Font License (OFL)";

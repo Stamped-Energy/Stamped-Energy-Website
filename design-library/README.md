@@ -11,6 +11,7 @@ Everything an agent or designer needs to make something for Stamped that looks r
 | Path | What it is | Use it for |
 |---|---|---|
 | [`START_HERE.md`](START_HERE.md) | Where to begin, and the rules that hold everywhere | Everything |
+| [`reference/GALLERY.md`](reference/GALLERY.md) | Approved pictures grouped by what you are making, plus four marked counter-examples | Seeing what good looks like before you design |
 | [`IDEAS.md`](IDEAS.md) | What to show, how to show it, and an order that works for each kind of piece | Choosing before you design |
 | [`WEB_SECTIONS.md`](WEB_SECTIONS.md) | Which live section of stamped.work says what | Website pages |
 | [`collateral/`](collateral/README.md) | The kit: 52 patterns, 18 starters, 38 charts, 78 drawings, and one command that builds, checks and exports | Decks, documents, films, posts, print, email, stand-alone pages |
