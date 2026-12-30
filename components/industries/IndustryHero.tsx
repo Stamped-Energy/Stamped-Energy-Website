@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { ScrollParallax } from "@/components/v2/shared/ScrollMotion";
+
 type IndustryHeroProps = {
   breadcrumbLabel: string;
   title: string;
@@ -37,7 +39,13 @@ export function IndustryHero({ breadcrumbLabel, title, lead, imageSrc, imageAlt 
       </div>
 
       <div className="mx-auto max-w-[1400px] px-5 pb-4 sm:px-6 md:pb-8 lg:px-10">
-        <div className="relative aspect-[16/9] max-h-[640px] w-full overflow-hidden rounded-[22px] bg-[#0B0E11] md:rounded-[28px]">
+        <ScrollParallax
+          className="relative aspect-[16/9] max-h-[640px] w-full rounded-[22px] bg-[#0B0E11] md:rounded-[28px]"
+          yFrom={-4}
+          yTo={4}
+          scaleFrom={1.06}
+          scaleTo={1.1}
+        >
           <Image
             src={imageSrc}
             alt={imageAlt}
@@ -47,7 +55,7 @@ export function IndustryHero({ breadcrumbLabel, title, lead, imageSrc, imageAlt 
             sizes="(min-width: 1480px) 1320px, calc(100vw - 48px)"
             className="object-cover"
           />
-        </div>
+        </ScrollParallax>
       </div>
     </header>
   );

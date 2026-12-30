@@ -1,4 +1,7 @@
+import { IndustryScrollScene } from "@/components/industries/IndustryScrollScene";
 import type { IndustryWorkedDecision as WorkedData } from "@/lib/content/industry-page-types";
+
+import type { CSSProperties } from "react";
 
 type IndustryWorkedDecisionProps = {
   worked: WorkedData;
@@ -104,7 +107,7 @@ function CountedVerifyChart({ worked }: { worked: WorkedData }) {
           const groupRows = Math.ceil(shown / per);
 
           return (
-            <g key={q.label}>
+            <g key={q.label} className="ivc-col" style={{ ["--i" as string]: g } as CSSProperties}>
               <line x1={x0} y1={2} x2={x0 + cw} y2={2} stroke={q.best ? "#F75440" : "#0B0E11"} strokeWidth={2} />
               <text
                 x={x0}
@@ -164,7 +167,7 @@ function CountedVerifyChart({ worked }: { worked: WorkedData }) {
           const groupRows = Math.ceil(shown / per);
 
           return (
-            <g key={q.label}>
+            <g key={q.label} className="ivc-col" style={{ ["--i" as string]: g } as CSSProperties}>
               <line x1={x0} y1={2} x2={x0 + mcw} y2={2} stroke={q.best ? "#F75440" : "#0B0E11"} strokeWidth={2} />
               <text
                 x={x0}
@@ -253,9 +256,9 @@ export function IndustryWorkedDecision({ worked }: IndustryWorkedDecisionProps) 
                   <span className="font-mono tabular-nums">{worked.tested}</span> fixes tried on the model,{" "}
                   <span className="font-mono tabular-nums">{worked.passed}</span> cleared every limit
                 </p>
-                <div className="mt-6">
+                <IndustryScrollScene className="mt-6" start="top 90%" end="bottom 60%">
                   <CountedVerifyChart worked={worked} />
-                </div>
+                </IndustryScrollScene>
               </div>
               <p className="text-[0.85rem] leading-5 text-[#5C6168]">
                 Solid marks clear the limit. Open circles stop at that limit. The orange mark is the best of the{" "}

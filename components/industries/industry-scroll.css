@@ -36,3 +36,13 @@
 .irc-model {
   clip-path: inset(0 0 calc((1 - clamp(0, calc((var(--sp, 1) - 0.66) / 0.3), 1)) * 100%) 0);
 }
+
+/* Counted check: the columns of marks come in one after another, as the section scrolls. */
+.ivc-col {
+  opacity: clamp(0, calc((var(--sp, 1) - var(--i, 0) * 0.12) / 0.4), 1);
+}
+
+/* Results: the 100-part grid draws in from the top, row by row, with scroll. */
+.irs-grid {
+  clip-path: inset(0 0 calc((1 - var(--sp, 1)) * 100%) 0);
+}

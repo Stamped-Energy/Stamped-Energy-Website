@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { IndustryScrollScene } from "@/components/industries/IndustryScrollScene";
+import { ScrollDriftCard } from "@/components/v2/shared/ScrollMotion";
 import { AgentMiniChart } from "@/components/industries/AgentMiniChart";
 import { ProcessStringsVisual } from "@/components/industries/ProcessStringsVisual";
 import { RecordsClockVisual } from "@/components/industries/RecordsClockVisual";
@@ -54,6 +56,7 @@ export function IndustryLossStages({ page }: { page: IndustryPageData }) {
             const action = stage.captureShort ?? stage.howWeCapture;
 
             return (
+              <ScrollDriftCard key={stage.id} className="flex flex-col" yFrom={36}>
               <article
                 key={stage.id}
                 className="flex flex-col overflow-hidden rounded-2xl border border-[#E6E8EB] bg-[#F5F5F6]"
@@ -90,6 +93,7 @@ export function IndustryLossStages({ page }: { page: IndustryPageData }) {
                   </p>
                 </div>
               </article>
+              </ScrollDriftCard>
             );
           })}
         </div>
@@ -159,9 +163,9 @@ export function IndustryAgentsGrid({ page }: { page: IndustryPageData }) {
                   )}
                 </div>
 
-                <div className={chartFirst ? "lg:order-1" : "lg:order-2"}>
+                <ScrollDriftCard className={chartFirst ? "lg:order-1" : "lg:order-2"} yFrom={40}>
                   <AgentMiniChart agentId={cell.id} chartConfig={cell.chartConfig} />
-                </div>
+                </ScrollDriftCard>
               </article>
             );
           })}
@@ -208,9 +212,10 @@ export function IndustryResultsSection({ page }: { page: IndustryPageData }) {
               </div>
             </div>
 
+            <IndustryScrollScene start="top 88%" end="bottom 62%">
             <svg
               viewBox="0 0 260 260"
-              className="mt-7 block h-auto w-full"
+              className="irs-grid mt-7 block h-auto w-full"
               role="img"
               aria-label="100 parts grid: 60 black squares and 40 orange squares showing up to 40 percent less scrap"
             >
@@ -231,6 +236,7 @@ export function IndustryResultsSection({ page }: { page: IndustryPageData }) {
                 );
               })}
             </svg>
+            </IndustryScrollScene>
 
             <p className="mt-5 text-[0.9rem] leading-6 text-[#5C6168]">
               100 parts that used to be scrapped. The orange ones are now good.
