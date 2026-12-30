@@ -60,7 +60,7 @@ export function EditorialFooter() {
     >
       <div className="relative z-10 mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
         <div className="grid gap-12 border-t border-white/50 pb-12 pt-10 md:pb-16 md:pt-14 lg:grid-cols-12 lg:gap-x-8">
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-4">
             <Link
               href="/"
               aria-label="Stamped home"
@@ -76,7 +76,7 @@ export function EditorialFooter() {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-2 lg:col-span-7 lg:grid-cols-4 lg:gap-x-8">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-2 lg:col-span-8 lg:grid-cols-[0.75fr_0.8fr_1.35fr_1.1fr] lg:gap-x-6">
             <LinkList title="Explore" links={EXPLORE} />
             <LinkList title="Agents" titleHref="/solutions" links={AGENTS} />
             <LinkList title="Guides" links={GUIDES} />
