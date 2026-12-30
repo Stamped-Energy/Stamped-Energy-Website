@@ -7,7 +7,7 @@ One command starts, checks and exports everything Stamped makes outside the live
 | Command | Does |
 |---|---|
 | `ideas "late defect"` | Lists ways to show something. With no words, lists all 48. It understands plain words such as "money" or "late order" |
-| `chart scatter` | Shows the options of a chart, with an example to copy. With no name, lists all 26 |
+| `chart scatter` | Shows the options of a chart, with an example to copy. With no name, lists all 34 |
 | `show one-clock` | Prints a pattern to paste into your file |
 | `new <starter> <file>` | Copies a starter. Add format names to keep only those: `new posts a.html carousel` |
 | `build <file>` | Checks it, then writes HTML, PDF, pictures and a report |
@@ -74,7 +74,7 @@ A pattern uses size names, not pixels, so the same markup fits a slide, a page, 
 | `route` | Where a loss starts and where it is found | One figure, 1,000 counted squares and the process steps. The best second slide when you know their number |
 | `agents` | What the four agents do | Four large working charts |
 | `machine` | What we read, and from where | One machine and a ruled list |
-| `check` | Why a change is safe | 30 tried fixes against limits, and one finding |
+| `check` | Why a change is safe | 30 tried fixes against limits, and the card that asks for a decision |
 | `surfaces` | What the team will use | Three product screens |
 | `matrix` | What each agent does in each shop | A full table |
 | `results` | What plants have seen | 100 counted squares and four figures |
@@ -114,7 +114,7 @@ One `<section class="page">` is one printed page. Text does not flow to the next
 | `rows`, `rows wide` | Ruled list. The normal way to set points |
 | `steps` | Sequence with a rule above each step. Use this instead of boxes and arrows |
 | `table`, with `us`, `r`, `total` | Table, with a highlighted column, right-aligned figures and a total row. The build adds up ₹ rows; give a line that repeats a sum the class `subtotal`. Add `tall` to fill a slide |
-| `finding`, `ask`, `life`, `actions` | Product screens, as they look in the real product. Change the words, keep the structure |
+| `act`, `ask`, `life`, `actions` | Product screens. Action cards are `act wide`, `act tall` and `act line`; see [Action cards](#action-cards). Change the words and the picture, keep the structure |
 | `chip`, `chip hot` | Short status |
 | `big`, `name`, `label`, `note`, `src` | Large figure, small heading, quiet label, caption, code or file type |
 | `key` | Documents only: the one thing not to miss |

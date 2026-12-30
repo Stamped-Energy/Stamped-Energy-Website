@@ -73,7 +73,9 @@ Ways to show something, grouped by what you want to say. Made by `stamped.mjs ga
 
 | Pattern | Says | Use it for | Not when |
 |---|---|---|---|
-| [`finding`](../previews/patterns/finding.jpg) | What lands on the engineer's screen | Any piece where they ask what it looks like | You would show it as real client data |
+| [`action-card`](../previews/patterns/action-card.jpg) | What to do, why, and what happens either way | One decision with the whole slide, page or screen | You would show it as real client data |
+| [`action-cards-tall`](../previews/patterns/action-cards-tall.jpg) | Each kind of problem brings its own evidence | Side by side, or one alone in a column, side panel or phone | Only one decision matters; use action-card |
+| [`decision-queue`](../previews/patterns/decision-queue.jpg) | Several decisions, each settled in one row | The day's decisions, and what an earlier one achieved | The decision needs its side effects explained; use action-card |
 | [`ask-thread`](../previews/patterns/ask-thread.jpg) | Ask in your own words | Showing ease of use | The answer has no source |
 | [`shift-brief`](../previews/patterns/shift-brief.jpg) | Three things, in order of worth | Plant heads: what they read at 06:00 | You want to show depth; use finding |
 | [`lot-passport`](../previews/patterns/lot-passport.jpg) | Every part has a history | Traceability, audits, customer complaints | They do not track lots |

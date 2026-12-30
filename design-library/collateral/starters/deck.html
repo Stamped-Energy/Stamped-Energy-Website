@@ -100,27 +100,7 @@
 
 <section class="slide" data-layout="check">
   <div class="head"><h2>Tested on the model, then approved by your team</h2></div>
-  <ol class="steps" style="margin-bottom:32px">
-    <li><span class="name">Notice</span>A run leaves its normal pattern</li>
-    <li><span class="name">Trace</span>Likely causes, ranked, with records</li>
-    <li class="now"><span class="name">Test</span>Each fix tried against signed limits</li>
-    <li><span class="name">Approve</span>A named engineer decides</li>
-    <li><span class="name">Measure</span>Checked against matched batches</li>
-  </ol>
-  <div class="stage c57">
-    <div class="plate"><div class="row" style="margin-bottom:24px"><span class="name" style="font-size:28px">30 fixes tried, 11 cleared every limit</span></div>
-      <st-chart class="fill" type="verify" source="illustrative" alt="30 proposals: 7 stop at temperature, 7 at load, 5 at cycle time, 11 are safe and one is best" data='{"limits":[{"name":"Heat","stops":7},{"name":"Load","stops":7},{"name":"Cycle","stops":5}],"safe":11}'></st-chart></div>
-    <div class="panel finding">
-      <div class="row"><div><div class="name" style="font-size:32px">Billets are reaching the press too cold</div><div class="label" style="margin-top:4px">Process agent · Press line 1</div></div><span class="chip hot">Needs a decision</span></div>
-      <div class="core">
-        <div><span class="label">Heater setpoint</span><st-chart style="height:176px" type="band" source="illustrative" alt="Heater setpoint moving from 1,178 to 1,204 inside its signed limits" data='{"min":1130,"max":1260,"lo":1160,"hi":1230,"now":1178,"proposed":1204,"unit":"°C"}'></st-chart></div>
-        <div><span class="label">Expected on the next lot</span><span class="name" style="font-size:40px">3.4% to 2.3%</span><span class="label">cold-billet scrap, modelled</span><span class="label">Checked on the next six lots</span></div>
-      </div>
-      <dl class="facts"><dt>Why</dt><dd>Exit temperature fell 26 °C after the 09:40 stop</dd><dt>Records</dt><dd>Heater log, press force, lot 2214 inspection sheet</dd><dt>Limits</dt><dd>Inside the signed band, 1,160 to 1,230 °C</dd><dt>If left</dt><dd>The heater keeps its current setting</dd></dl>
-      <ol class="life" style="margin-top:auto"><li class="done">Noticed</li><li class="done">Proposed</li><li class="now">Waiting</li><li>Measuring</li><li>Verdict</li></ol>
-      <div class="actions"><span class="go">Approve</span><span>Comment</span><span>Override</span></div>
-    </div>
-  </div>
+  <div class="stage"><article class="act wide" style="--s:24px"><div class="see"><p>30 fixes tried on the model, 11 cleared every limit</p><st-chart type="verify" source="illustrative" alt="30 proposals: 7 stop at temperature, 7 at load, 5 at cycle time, 11 are safe and one is best" data='{"limits":[{"name":"Heat","stops":7},{"name":"Load","stops":7},{"name":"Cycle","stops":5}],"safe":11}'></st-chart></div><div class="say"><div class="who"><span><b>Process agent</b>, press line 1</span><span class="chip hot">Needs a decision</span></div><h3 class="do">Raise the heater from 1,178 to 1,204 °C</h3><p>Billets are reaching the press too cold. Exit temperature fell 26 °C after the 09:40 stop.</p><div class="get"><p>Scrap if left<b>3.4%</b></p><p class="new">With the change<b>2.3%</b></p></div><dl><dt>Limits</dt><dd>1,160 to 1,230 °C, signed by the process head</dd><dt>Records</dt><dd>Heater log, press force, lot 2214 inspection sheet</dd><dt>Undo</dt><dd>Back to 1,178 °C from the next billet</dd></dl><div class="actions"><span class="go">Approve 1,204 °C</span><span>Change the value</span><span>Decline</span></div></div><ol class="life"><li class="done"><b>Noticed</b>09:52, exit pyrometer</li><li class="done"><b>Tested on the model</b>10:05, 30 fixes</li><li class="now"><b>Waiting for you</b>The process head signs</li><li><b>Measured</b>Next six lots</li></ol></article></div>
   <footer class="foot"><img src="stamped:art/mark.svg" alt=""><b>Stamped</b><span>Illustrative run and finding</span></footer>
 </section>
 

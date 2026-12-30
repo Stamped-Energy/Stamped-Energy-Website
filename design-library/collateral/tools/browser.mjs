@@ -29,5 +29,5 @@ export async function open() {
     async go(url) { await send("Page.navigate", { url }); for (let i = 0; i < 200; i++) { await wait(50); if (await run("document.readyState==='complete' && location.href!=='about:blank'").catch(() => false)) return; } throw new Error("Page did not load: " + url); },
     async shot(clip, type = "png") { return Buffer.from((await send("Page.captureScreenshot", { format: type, ...(type === "jpeg" ? { quality: 88, optimizeForSpeed: true } : {}), clip: { ...clip, scale: 1 } })).data, "base64"); },
     async pdf(o) { return Buffer.from((await send("Page.printToPDF", { printBackground: true, preferCSSPageSize: true, ...o })).data, "base64"); },
-    async close() { try { await send("Browser.close"); } catch {} ws.close(); kid.kill(); await wait(200); try { fs.rmSync(dir, { recursive: true, force: true }); } catch {} } };
+    async close() { await Promise.race([send("Browser.close").catch(() => {}), wait(1000)]); ws.close(); kid.kill(); await wait(200); try { fs.rmSync(dir, { recursive: true, force: true }); } catch {} } };
 }

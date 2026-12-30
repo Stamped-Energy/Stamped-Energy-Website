@@ -1154,3 +1154,16 @@ The owner's likes and dislikes are listed in `docs/design/QUALITY_BAR.md` under 
 - Headlines of about six words, with one short sentence under them.
 
 **Trade-offs:** The check catches shapes drawn on the page. It cannot catch a generic picture brought in as an image file, so a person still has to look.
+
+## ADR-072: Action cards carry the whole decision, with a picture that proves it (30 Dec 2026)
+
+**Context:** The owner found the approval cards too thin: a title, one band chart, two facts and three buttons.
+
+**Decision:**
+- One content order: who and by when, the action, why, what happens if left and if changed, then limits, cost or risk, records and undo where they apply, and the buttons.
+- Three formats: `act wide` (with progress steps), `act tall` and `act line`. One replaces the `finding` card everywhere; its styles are removed.
+- Eight new chart types (`runs`, `futures`, `window`, `lots`, `options`, `order`, `spectrum`, `day`), the existing `heat` and the machine drawings give the pictures.
+- `starters/action-cards.html` holds ten finished examples.
+
+**Trade-offs:** A full card needs room. In a small box use `line`, which drops detail, and give `options` three rows. All figures are illustrative and need an engineer's check.
+

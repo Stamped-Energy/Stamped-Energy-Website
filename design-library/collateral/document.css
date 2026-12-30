@@ -31,4 +31,4 @@ st-chart{font-size:9pt;width:100%}
 .terms{counter-reset:t;display:grid;grid-template-columns:1fr 1fr;gap:0 8mm}.terms li{counter-increment:t;border-top:1px solid var(--rule-strong);padding:3mm 0;display:grid;grid-template-columns:7mm 1fr}.terms li:before{content:counter(t);color:var(--ink-3)}.terms b{display:block}
 .sign{display:grid;grid-template-columns:1fr 1fr;gap:10mm}.sign .line{border-bottom:1px solid var(--ink);height:13mm;margin-bottom:1.5mm}.sign .label{margin-bottom:1mm}
 
-.page>.panel:not(.fill),.page>.finding:not(.fill){flex-shrink:0}.page .actions .go{font-size:var(--s)}
+.page>.panel:not(.fill){flex-shrink:0}.page .actions .go{font-size:var(--s)}

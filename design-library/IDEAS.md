@@ -17,7 +17,7 @@ The owner's words for these are "generic, sloppy AI". Anyone could put them in a
 | Never | Use instead |
 |---|---|
 | A part, machine, factory or person drawn from boxes and circles | One of the 78 drawings (`stamped.mjs art`), or the client's own drawing or photograph, used with their consent |
-| A drawn phone or laptop with a small chart inside | The product screen itself, large: `finding`, `ask-thread` |
+| A drawn phone or laptop with a small chart inside | The product screen itself, large: `action-card`, `ask-thread` |
 | Steps in a circle, a flywheel, arrows from box to box | A real case moving through time: `one-clock`, `then-now`, `lot-passport` |
 | Icons over three short lines | One number, or one chart |
 | A smooth curve with no readings on it | The readings: `scatter`, `hour-by-hour`, `trend-event` |
@@ -38,7 +38,7 @@ Every name is a pattern with a picture in [`collateral/previews/patterns/`](coll
 | "I understand how it works" | `one-clock` `made-found` | `definition` |
 | "It is safe, and it stays ours" | `limits` `stays-yours` | `question` |
 | "I believe the model" | `question` `pairs` | `chain` `definition` |
-| "I can picture my team using it" | `finding` `ask-thread` | `shift-brief` `then-now` |
+| "I can picture my team using it" | `action-card` `ask-thread` | `decision-queue` `shift-brief` `then-now` |
 | "They know our kind of plant" | `machine-notes` `line-map` | `machine-large` `hour-by-hour` |
 | "It keeps my promises to customers" | `order-route` `family-tree` | `lot-passport` `queue` |
 | "It worked" | `pairs` `two-bars` | `slope` `trend-event` `score-list` `number-row` |
@@ -55,15 +55,15 @@ Orders that work. Leave out what you have nothing true to say about.
 
 | Deck | Order |
 |---|---|
-| First meeting, 20 minutes | cover, `made-found`, `one-clock`, `fill-in` (do the sum together), `finding`, `stays-yours` if they ask who is in charge, `one-ask` |
-| Engineers, one hour | cover, `line-map`, `machine-notes`, `one-clock`, `scatter`, `question`, `limits`, `finding`, `weeks` |
+| First meeting, 20 minutes | cover, `made-found`, `one-clock`, `fill-in` (do the sum together), `action-card`, `stays-yours` if they ask who is in charge, `one-ask` |
+| Engineers, one hour | cover, `line-map`, `machine-notes`, `one-clock`, `scatter`, `question`, `limits`, `action-card`, `weeks` |
 | Plant head or owner, 10 minutes | cover, `one-number`, `loss-bridge`, `then-now`, `payback`, `options`, `one-ask` |
-| Planning and dispatch | cover, `order-route`, `queue`, `family-tree`, `finding`, `one-ask` |
+| Planning and dispatch | cover, `order-route`, `queue`, `family-tree`, `action-card`, `one-ask` |
 | Survey findings | cover, `score-list`, `heat`, `pareto`, `chain`, `gap`, `options`, `weeks` |
-| Monthly review | `score-list`, `trend-event`, `pairs`, `finding` that worked, one that did not, `weeks` |
+| Monthly review | `score-list`, `trend-event`, `pairs`, `action-card` that worked, one that did not, `weeks` |
 | Investors | cover, `big-line`, `made-found`, `one-clock`, `two-bars` with the measured result, `team`, ask |
 | Conference talk | `big-line` on black, `one-number`, `two-voices`, one long story told with `trend-event`, `gap`, `big-line`. Few words, no agenda |
-| Training for operators | `shift-brief`, `finding`, `stays-yours` |
+| Training for operators | `shift-brief`, `action-card`, `stays-yours` |
 | Hiring | `big-line`, `machine-large`, a real problem as `scatter`, `team`, `one-ask` |
 
 ### Documents
@@ -73,7 +73,7 @@ Orders that work. Leave out what you have nothing true to say about.
 | Proposal | `new proposal` | `line-map` for scope, `options`, `payback` if they gave you the saving |
 | Quotation | `new quotation` | |
 | Survey report, technical note | `new note` | `chain`, `heat`, `pareto` |
-| Weekly or monthly review | `new review` | `slope`, `finding` |
+| Weekly or monthly review | `new review` | `slope`, `action-card` |
 | Case study | `new case-study` | `trend-event`, |
 | One-pager | `new one-pager` | |
 | Datasheet for engineers or IT | `new datasheet` | a ruled table for failure cases |
@@ -87,7 +87,7 @@ Orders that work. Leave out what you have nothing true to say about.
 |---|---|---|
 | Campaign or event page | `new landing` | For an event, give the day, hall and stall. If the hall is not known yet, leave the placeholder and build with `--draft`: never invent one. One audience and one action. Five to eight sections, no two alike in a row |
 | A page on stamped.work | [`WEB_SECTIONS.md`](WEB_SECTIONS.md) | Use the live section before you build one |
-| Product screen or demo | The `stamped` repository | `finding`, `ask-thread`, `shift-brief` and `lot-passport` show the shapes; that repository has the real parts |
+| Product screen or demo | The `stamped` repository | `action-card`, `ask-thread`, `shift-brief` and `lot-passport` show the shapes; that repository has the real parts |
 | Newsletter, announcement | `new email` | One story, one link. It must make sense with pictures off |
 | LinkedIn post, carousel, story, cover | `new posts` | One idea, read at a third of its size. Hook, thing, proof, use, ask |
 | Film: launch, explainer, field story | `new film` | See Films, below |

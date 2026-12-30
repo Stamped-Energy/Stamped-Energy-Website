@@ -14,7 +14,7 @@ Read [`IDEAS.md`](IDEAS.md) to choose what to show, then [`collateral/README.md`
 | A newsletter or announcement | [`IDEAS.md`](IDEAS.md) | `stamped.mjs new email` | `stamped.mjs build` |
 | A campaign or event page that stands alone | [`IDEAS.md`](IDEAS.md) | `stamped.mjs new landing` | `stamped.mjs build` |
 | A page or section of stamped.work | [`docs/design/QUALITY_BAR.md`](../docs/design/QUALITY_BAR.md), then [`DESIGN.md`](../DESIGN.md) | [`WEB_SECTIONS.md`](WEB_SECTIONS.md): which live section says what | `kit/tools/` and the site's own build |
-| A product screen | The product patterns in [`IDEAS.md`](IDEAS.md): `finding`, `ask-thread`, `shift-brief`, `lot-passport` | The real components in the `stamped` repository | That repository's checks |
+| A product screen | The product patterns in [`IDEAS.md`](IDEAS.md): `action-card`, `action-cards-tall`, `decision-queue` (all ten cards are in `collateral/starters/action-cards.html`), `ask-thread`, `shift-brief`, `lot-passport` | The real components in the `stamped` repository | That repository's checks |
 | A machine drawing | [`machines/anatomy/`](machines/) | 18 detailed machines and 49 small ones: `stamped.mjs art` | Never redraw one by hand |
 
 ## The rules that hold everywhere

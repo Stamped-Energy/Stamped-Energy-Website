@@ -42,12 +42,6 @@
 .table .us{background:var(--orange-tint);color:var(--ink);padding-left:calc(var(--u)*2)} .table .us:last-child{padding-right:calc(var(--u)*2)}.table th.us{color:var(--orange-text)}
 
 /* Product surfaces, rebuilt from the live product. Keep the structure; change only the words and values. */
-.finding{gap:calc(var(--u)*2)}
-.finding .core{display:grid;grid-template-columns:1.4fr 1fr;border:1px solid var(--rule-strong)}
-.finding .core>*{padding:calc(var(--u)*2);display:flex;flex-direction:column;gap:var(--u);min-width:0}
-.finding .core>*+*{background:var(--plate)}
-.finding .facts{font-size:var(--s);line-height:1.5;color:var(--ink-2);display:grid;grid-template-columns:auto 1fr;gap:calc(var(--u)*.5) calc(var(--u)*2)}
-.finding .facts dt{color:var(--ink-3)}
 .actions{display:flex;gap:var(--u);align-items:center;font-size:var(--s);font-weight:500}
 .actions>*{padding:var(--u) calc(var(--u)*2);border:1px solid var(--rule-strong);line-height:1.2}
 .actions .go{background:var(--orange);border-color:var(--orange);color:var(--white);font-weight:600;font-size:max(var(--s),14px)}
@@ -85,6 +79,7 @@
 .act .see st-chart{flex:1;min-height:0;font-size:var(--s)}.act .see>p{font-weight:500;color:var(--ink)}
 .act .see .machine{flex:1;min-height:0;height:0}
 .act .say{padding:calc(var(--u)*3);display:flex;flex-direction:column;gap:calc(var(--u)*2);min-width:0}
+.act .say>*,.act .get>*,.act .see>*{margin:0}
 .act .who{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--u)}
 .act .do{font-family:var(--display);font-weight:500;font-size:var(--f2);line-height:1.12;letter-spacing:-.025em;color:var(--ink);text-wrap:balance}
 .act .get{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule-strong)}
@@ -93,7 +88,7 @@
 .act dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:calc(var(--u)*.75) calc(var(--u)*2)}.act dt{color:var(--ink-3)}.act dd{color:var(--ink)}
 .act .actions{margin-top:auto;flex-wrap:wrap}.act .actions .go{font-size:max(var(--s),14px);padding:var(--u) calc(var(--u)*2)}
 .act .life{padding:calc(var(--u)*2) calc(var(--u)*3) calc(var(--u)*2.5);border-top:1px solid var(--rule-strong);gap:calc(var(--u)*1.5)}.act .life b{display:block;color:inherit}
-.act.wide{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.act.wide .life{grid-column:1/-1}.act.wide .do{font-size:var(--f3)}
+.act.wide{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}.act.wide .get b{font-size:var(--f3)}.act.wide .life{grid-column:1/-1}.act.wide .do{font-size:var(--f3)}
 .act.tall{grid-template-rows:auto 1fr}.act.tall .actions{display:grid;grid-template-columns:1fr 1fr;text-align:center}.act.tall .actions .go{grid-column:1/-1}.act.tall .see{height:calc(var(--u)*36)}
 .act.line{grid-template-columns:minmax(0,3.6fr) minmax(0,4.6fr) minmax(0,1.7fr) minmax(0,2.1fr)}.act.line .see{padding:calc(var(--u)*2);height:calc(var(--u)*28)}.act.line>*{padding:calc(var(--u)*2.5)}
 .act.line .get{grid-template-columns:1fr;border:0;align-content:center;border-left:1px solid var(--rule-strong);border-right:1px solid var(--rule-strong)}.act.line .get>*{padding:var(--u) 0}
