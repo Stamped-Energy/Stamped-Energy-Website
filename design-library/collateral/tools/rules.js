@@ -4,6 +4,7 @@
   const gallery = document.body.hasAttribute("data-gallery");
   const SIZES = doc ? [8, 9, 10, 12, 14, 18, 24, 32, 44, 64].map(p => p * 4 / 3) : site ? [12, 14, 16, 18, 20, 24, 28, 32, 40, 48, 56, 64, 80, 96, 128, 160] : [20, 24, 28, 32, 40, 48, 64, 80, 96, 128, 160, 200, 240, 320];
   const PALETTE = "FFFFFF F6F6F7 EEEFF1 0B0E11 3F4246 5C6168 9BA0A6 D6D8DC E6E8EB F75440 C2361F FFF2F0 FBB4AB".split(" ");
+  const web = document.body.dataset.surface === "website"; if (web) PALETTE.push("475569", "334155", "E5E7EB", "D1D5DB");   // a still of stamped.work keeps the live site's own values
   const FONTS = ["Hanken Grotesk", "DM Sans", "Azeret Mono"];
   const rgb = s => { const m = s?.match(/rgba?\(([^)]+)\)/); if (!m) return null; const [r, g, b, a = 1] = m[1].split(/[ ,/]+/).map(Number); return { r, g, b, a }; };
   const hex = c => [c.r, c.g, c.b].map(v => Math.round(v).toString(16).padStart(2, "0")).join("").toUpperCase();
@@ -36,7 +37,7 @@
       for (const n of el.childNodes) {
         if (n.nodeType !== 3 || !n.data.trim()) continue;
         const drawn = svg && el.closest("[data-drawing]"), size = drawn ? parseFloat(cs.fontSize) * drawn.getScreenCTM().a : parseFloat(cs.fontSize), c = rgb(svg ? cs.fill : cs.color), bg = ground(svg ? el.closest("st-chart") || el : el), s = short(n.data);
-        if (drawn) { if (size < (doc ? 8 : 13)) add("error", "type size", `"${s}" inside the drawing comes out at ${size.toFixed(0)}px; make the drawing bigger`); } else if (!SIZES.some(x => Math.abs(x - size) < .3)) add("error", "type size", `"${s}" is ${!doc ? size + "px" : (size * .75).toFixed(1) + "pt"}, off the scale`);
+        if (drawn) { if (size < (doc ? 8 : 13)) add("error", "type size", `"${s}" inside the drawing comes out at ${size.toFixed(0)}px; make the drawing bigger`); } else if (web ? size < 13 : !SIZES.some(x => Math.abs(x - size) < .3)) add("error", "type size", `"${s}" is ${!doc ? size + "px" : (size * .75).toFixed(1) + "pt"}, off the scale`);
         if (!FONTS.includes(cs.fontFamily.split(",")[0].replace(/["']/g, "").trim())) add("error", "font", `"${s}" is set in ${cs.fontFamily.split(",")[0]}`);
         if (cs.textTransform === "uppercase" || (/^[A-Z][A-Z .·&-]{9,}$/.test(n.data.trim()))) add("error", "capitals", `"${s}" is in capitals; use sentence case`);
         if (!svg) colour(c, `"${s}"`);

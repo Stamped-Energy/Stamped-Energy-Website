@@ -63,6 +63,12 @@
   <footer class="foot"><img src="stamped:art/mark.svg" alt=""><b>Stamped</b><span>Illustrative figures</span></footer>
 </section>
 
+<section class="slide" data-layout="strings">
+  <div class="head"><h2>A six-minute stop becomes a scrapped lot</h2></div>
+  <div class="stage"><st-chart style="height:100%" type="strands" source="illustrative" alt="46 parts stay together at the press, then spread at each step until many leave the limits by inspection" data='{"steps":["Press","Heater","Die","Quench","Inspection"],"spread":[0.22,0.5,1,1.6,2.1],"notes":["Stops for six minutes","Keeps heating","Fills differently","Hardness drifts","Lot is scrapped"]}'></st-chart></div>
+  <footer class="foot"><img src="stamped:art/mark.svg" alt=""><b>Stamped</b><span>One string is one part in a lot of 46. Illustrative</span></footer>
+</section>
+
 <section class="slide" data-layout="agents">
   <div class="head"><h2>Four agents on one world model</h2><p>Every shift they look for lost parts, time and energy, and test each fix on the model first.</p></div>
   <div class="stage c4">
@@ -100,7 +106,7 @@
 
 <section class="slide" data-layout="check">
   <div class="head"><h2>Tested on the model, then approved by your team</h2></div>
-  <div class="stage"><article class="act wide" style="--s:24px"><div class="see"><p>30 fixes tried on the model, 11 cleared every limit</p><st-chart type="verify" source="illustrative" alt="30 proposals: 7 stop at temperature, 7 at load, 5 at cycle time, 11 are safe and one is best" data='{"limits":[{"name":"Heat","stops":7},{"name":"Load","stops":7},{"name":"Cycle","stops":5}],"safe":11}'></st-chart></div><div class="say"><div class="who"><span><b>Process agent</b>, press line 1</span><span class="chip hot">Needs a decision</span></div><h3 class="do">Raise the heater from 1,178 to 1,204 °C</h3><p>Billets are reaching the press too cold. Exit temperature fell 26 °C after the 09:40 stop.</p><div class="get"><p>Scrap if left<b>3.4%</b></p><p class="new">With the change<b>2.3%</b></p></div><dl><dt>Limits</dt><dd>1,160 to 1,230 °C, signed by the process head</dd><dt>Records</dt><dd>Heater log, press force, lot 2214 inspection sheet</dd><dt>Undo</dt><dd>Back to 1,178 °C from the next billet</dd></dl><div class="actions"><span class="go">Approve 1,204 °C</span><span>Change the value</span><span>Decline</span></div></div><ol class="life"><li class="done"><b>Noticed</b>09:52, exit pyrometer</li><li class="done"><b>Tested on the model</b>10:05, 30 fixes</li><li class="now"><b>Waiting for you</b>The process head signs</li><li><b>Measured</b>Next six lots</li></ol></article></div>
+  <div class="stage"><article class="act wide" style="--s:24px"><div class="see"><p>30 fixes tried on the model, 11 cleared every limit</p><st-chart type="verify" source="illustrative" alt="30 fixes tried: 7 stop at heat, 7 at load, 5 at cycle time. 11 are safe, and the best of those goes to be signed" data='{"limits":[{"name":"Heat","stops":7,"why":"too hot"},{"name":"Load","stops":7,"why":"overload"},{"name":"Cycle","stops":5,"why":"too slow"}],"safe":11}'></st-chart></div><div class="say"><div class="who"><span><b>Process agent</b>, press line 1</span><span class="chip hot">Needs a decision</span></div><h3 class="do">Raise the heater from 1,178 to 1,204 °C</h3><p>Billets are reaching the press too cold. Exit temperature fell 26 °C after the 09:40 stop.</p><div class="get"><p>Scrap if left<b>3.4%</b></p><p class="new">With the change<b>2.3%</b></p></div><dl><dt>Limits</dt><dd>1,160 to 1,230 °C, signed by the process head</dd><dt>Records</dt><dd>Heater log, press force, lot 2214 inspection sheet</dd><dt>Undo</dt><dd>Back to 1,178 °C from the next billet</dd></dl><div class="actions"><span class="go">Approve 1,204 °C</span><span>Change the value</span><span>Decline</span></div></div><ol class="life"><li class="done"><b>Noticed</b>09:52, exit pyrometer</li><li class="done"><b>Tested on the model</b>10:05, 30 fixes</li><li class="now"><b>Waiting for you</b>The process head signs</li><li><b>Measured</b>Next six lots</li></ol></article></div>
   <footer class="foot"><img src="stamped:art/mark.svg" alt=""><b>Stamped</b><span>Illustrative run and finding</span></footer>
 </section>
 

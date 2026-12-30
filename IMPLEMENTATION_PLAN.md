@@ -180,3 +180,11 @@ _Status: built on `design/deck-document-kits`, 30 Dec 2026._
 4. Independent reviews, then cut, redraw and correct: done
 5. Remove old library folders that nothing uses, and state that the library is for design, not copy (ADR-070): done
 6. A plant engineer checks the example chemistry and settings: to do
+
+## Library fixes after the cold test (30 Dec 2026)
+
+- [x] Strings chart, slide, pattern, post and film
+- [x] Tried fixes as counted marks
+- [x] Still website section starter and size table
+- [x] Results pictures, limits wording, slide sizes and counts corrected
+- [ ] Owner to decide on one set of greys

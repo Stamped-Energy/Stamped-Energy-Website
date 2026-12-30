@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T08:34:16.620Z",
+  "generatedAt": "2026-12-30T10:22:05.030Z",
   "repository": "Stamped-Energy/Stamped-Energy-Website",
   "baseBranch": "cursor/v2-editorial-website-9a31",
   "sources": {
@@ -9,7 +9,7 @@
     "website": "804f3829f186d4aba2ed9336e9e4eb065f069728"
   },
   "summary": {
-    "totalEntries": 907,
+    "totalEntries": 913,
     "anatomyMachines": 18,
     "twinMachineArchetypeIcons": 245,
     "twinMachineArchetypes": 49,
@@ -18,8 +18,8 @@
       "docs": 52,
       "collateral-kit": 28,
       "font": 4,
-      "collateral-preview": 68,
-      "collateral-starter": 16,
+      "collateral-preview": 72,
+      "collateral-starter": 18,
       "machine-tool": 9,
       "machine-anatomy": 36,
       "machine-metadata": 64,
@@ -40,7 +40,7 @@
       "tokens-canonical": 2
     },
     "byStatus": {
-      "canonical": 866,
+      "canonical": 872,
       "reference": 35,
       "superseded": 6
     }
@@ -59,7 +59,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 11792
+      "bytes": 11827
     },
     {
       "id": "lib:readme.md",
@@ -89,7 +89,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 4801
+      "bytes": 4962
     },
     {
       "id": "lib:web_sections.md",
@@ -104,7 +104,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 3498
+      "bytes": 5113
     },
     {
       "id": "lib:collateral/readme.md",
@@ -119,7 +119,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 14033,
+      "bytes": 14521,
       "notes": "The kit for everything Stamped makes. Start at design-library/collateral/README.md."
     },
     {
@@ -183,7 +183,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 61829,
+      "bytes": 68791,
       "notes": "The kit for everything Stamped makes. Start at design-library/collateral/README.md."
     },
     {
@@ -199,7 +199,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 3791,
+      "bytes": 3820,
       "notes": "The kit for everything Stamped makes. Start at design-library/collateral/README.md."
     },
     {
@@ -439,7 +439,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 6111,
+      "bytes": 8408,
       "notes": "The kit for everything Stamped makes. Start at design-library/collateral/README.md."
     },
     {
@@ -519,7 +519,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 10033,
+      "bytes": 10547,
       "notes": "The kit for everything Stamped makes. Start at design-library/collateral/README.md."
     },
     {
@@ -615,7 +615,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 518073,
+      "bytes": 571553,
       "notes": "The kit for everything Stamped makes. Start at design-library/collateral/README.md."
     },
     {
@@ -632,6 +632,22 @@
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
       "bytes": 45999,
+      "notes": "The kit for everything Stamped makes. Start at design-library/collateral/README.md."
+    },
+    {
+      "id": "lib:collateral/previews/film-strings.jpg",
+      "name": "film-strings.jpg",
+      "type": "collateral-preview",
+      "path": "design-library/collateral/previews/film-strings.jpg",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "jpg",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy (internal)",
+      "whereUsedOnSite": [],
+      "bytes": 110096,
       "notes": "The kit for everything Stamped makes. Start at design-library/collateral/README.md."
     },
     {
@@ -663,7 +679,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 100374,
+      "bytes": 104862,
       "notes": "The kit for everything Stamped makes. Start at design-library/collateral/README.md."
     },
     {
@@ -727,7 +743,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 43660,
+      "bytes": 47032,
       "notes": "The kit for everything Stamped makes. Start at design-library/collateral/README.md."
     },
     {
@@ -955,6 +971,22 @@
       "notes": "The kit for everything Stamped makes. Start at design-library/collateral/README.md."
     },
     {
+      "id": "lib:collateral/previews/patterns/limits-lines.jpg",
+      "name": "limits-lines.jpg",
+      "type": "collateral-preview",
+      "path": "design-library/collateral/previews/patterns/limits-lines.jpg",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "jpg",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy (internal)",
+      "whereUsedOnSite": [],
+      "bytes": 43458,
+      "notes": "The kit for everything Stamped makes. Start at design-library/collateral/README.md."
+    },
+    {
       "id": "lib:collateral/previews/patterns/limits.jpg",
       "name": "limits.jpg",
       "type": "collateral-preview",
@@ -967,7 +999,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 46889,
+      "bytes": 81450,
       "notes": "The kit for everything Stamped makes. Start at design-library/collateral/README.md."
     },
     {
@@ -1419,6 +1451,22 @@
       "notes": "The kit for everything Stamped makes. Start at design-library/collateral/README.md."
     },
     {
+      "id": "lib:collateral/previews/patterns/strings.jpg",
+      "name": "strings.jpg",
+      "type": "collateral-preview",
+      "path": "design-library/collateral/previews/patterns/strings.jpg",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "jpg",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy (internal)",
+      "whereUsedOnSite": [],
+      "bytes": 69914,
+      "notes": "The kit for everything Stamped makes. Start at design-library/collateral/README.md."
+    },
+    {
       "id": "lib:collateral/previews/patterns/team.jpg",
       "name": "team.jpg",
       "type": "collateral-preview",
@@ -1543,7 +1591,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 284629,
+      "bytes": 313699,
       "notes": "The kit for everything Stamped makes. Start at design-library/collateral/README.md."
     },
     {
@@ -1575,7 +1623,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 187973,
+      "bytes": 196692,
       "notes": "The kit for everything Stamped makes. Start at design-library/collateral/README.md."
     },
     {
@@ -1608,6 +1656,22 @@
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
       "bytes": 33668,
+      "notes": "The kit for everything Stamped makes. Start at design-library/collateral/README.md."
+    },
+    {
+      "id": "lib:collateral/previews/web-section.jpg",
+      "name": "web-section.jpg",
+      "type": "collateral-preview",
+      "path": "design-library/collateral/previews/web-section.jpg",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "jpg",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy (internal)",
+      "whereUsedOnSite": [],
+      "bytes": 253837,
       "notes": "The kit for everything Stamped makes. Start at design-library/collateral/README.md."
     },
     {
@@ -1719,7 +1783,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 21927,
+      "bytes": 22697,
       "notes": "The kit for everything Stamped makes. Start at design-library/collateral/README.md."
     },
     {
@@ -1736,6 +1800,22 @@
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
       "bytes": 1905,
+      "notes": "The kit for everything Stamped makes. Start at design-library/collateral/README.md."
+    },
+    {
+      "id": "lib:collateral/starters/film-strings.html",
+      "name": "film-strings.html",
+      "type": "collateral-starter",
+      "path": "design-library/collateral/starters/film-strings.html",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "html",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy (internal)",
+      "whereUsedOnSite": [],
+      "bytes": 2203,
       "notes": "The kit for everything Stamped makes. Start at design-library/collateral/README.md."
     },
     {
@@ -1815,7 +1895,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 3434,
+      "bytes": 3563,
       "notes": "The kit for everything Stamped makes. Start at design-library/collateral/README.md."
     },
     {
@@ -1831,7 +1911,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 5313,
+      "bytes": 6018,
       "notes": "The kit for everything Stamped makes. Start at design-library/collateral/README.md."
     },
     {
@@ -1863,7 +1943,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 10143,
+      "bytes": 10213,
       "notes": "The kit for everything Stamped makes. Start at design-library/collateral/README.md."
     },
     {
@@ -1896,6 +1976,22 @@
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
       "bytes": 2654,
+      "notes": "The kit for everything Stamped makes. Start at design-library/collateral/README.md."
+    },
+    {
+      "id": "lib:collateral/starters/web-section.html",
+      "name": "web-section.html",
+      "type": "collateral-starter",
+      "path": "design-library/collateral/starters/web-section.html",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "html",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy (internal)",
+      "whereUsedOnSite": [],
+      "bytes": 6107,
       "notes": "The kit for everything Stamped makes. Start at design-library/collateral/README.md."
     },
     {
@@ -1991,7 +2087,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 12294,
+      "bytes": 12496,
       "notes": "The kit for everything Stamped makes. Start at design-library/collateral/README.md."
     },
     {
@@ -2292,7 +2388,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 67195,
+      "bytes": 105180,
       "notes": "Reference only, 26 Dec 2026: copy the layout only. This capture predates 25 Dec 2026 and shows outdated figures (\"Up to 10% lower energy costs\" and \"Our target for the planning agent\"). Take confirmed figures from lib/content/v2-home.ts: up to 20% lower energy costs, up to 20% more orders on time, all five actual results with \"Seen across plants using Stamped.\""
     },
     {
@@ -2308,7 +2404,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 30121,
+      "bytes": 45006,
       "notes": "Reference only, 26 Dec 2026: copy the layout only. This capture predates 25 Dec 2026 and shows outdated figures (\"Up to 10% lower energy costs\" and \"Our target for the planning agent\"). Take confirmed figures from lib/content/v2-home.ts: up to 20% lower energy costs, up to 20% more orders on time, all five actual results with \"Seen across plants using Stamped.\""
     },
     {
@@ -2324,7 +2420,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 102879,
+      "bytes": 168163,
       "notes": "Reference only, 26 Dec 2026: copy the layout only. This capture predates 25 Dec 2026 and shows outdated figures (\"Up to 10% lower energy costs\" and \"Our target for the planning agent\"). Take confirmed figures from lib/content/v2-home.ts: up to 20% lower energy costs, up to 20% more orders on time, all five actual results with \"Seen across plants using Stamped.\""
     },
     {
@@ -2340,7 +2436,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 38543,
+      "bytes": 75409,
       "notes": "Reference only, 26 Dec 2026: copy the layout only. This capture predates 25 Dec 2026 and shows outdated figures (\"Up to 10% lower energy costs\" and \"Our target for the planning agent\"). Take confirmed figures from lib/content/v2-home.ts: up to 20% lower energy costs, up to 20% more orders on time, all five actual results with \"Seen across plants using Stamped.\""
     },
     {
@@ -9998,7 +10094,7 @@
       "whereUsedOnSite": [
         "in-place (components/v2/home/V2AnatomyStage.tsx)"
       ],
-      "bytes": 4797
+      "bytes": 4642
     },
     {
       "id": "site:components/v2/home/v2closingband.tsx",
@@ -11288,7 +11384,7 @@
       "whereUsedOnSite": [
         "in-place (docs/design/QUALITY_BAR.md)"
       ],
-      "bytes": 15458
+      "bytes": 15511
     },
     {
       "id": "site:docs/design/scene_guide.md",
@@ -11322,7 +11418,7 @@
       "whereUsedOnSite": [
         "in-place (docs/design/STATIC_CANVAS_AND_VISUAL_WEIGHT.md)"
       ],
-      "bytes": 58857
+      "bytes": 58904
     },
     {
       "id": "site:docs/design/brand-tokens.md",

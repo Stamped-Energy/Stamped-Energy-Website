@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Website sections, still | Stamped</title>
+<link rel="stylesheet" href="stamped:tokens.css"><link rel="stylesheet" href="stamped:parts.css"><link rel="stylesheet" href="stamped:site.css">
+<script src="stamped:charts.js"></script>
+<!-- How stamped.work looks when it stands still, in plain HTML and CSS. For mock-ups, pictures and new sections.
+     Sizes and colours are the live site's own (V2 components and styles/theme.css), so they differ from the rest of the kit.
+     Take words and figures from lib/content/. Moving scenes: draw the finished moment, as here. Full table: ../WEB_SECTIONS.md -->
+<style>
+.site{--ink:#0B0E11;--web-text:#475569;--web-line:#E5E7EB;--pad:20px;font-size:16px;line-height:1.75;color:var(--web-text)}
+.site section{padding:0;margin:0}.wrap{max-width:1400px;margin:0 auto;padding:0 var(--pad)}
+.bar{position:relative;display:flex;align-items:center;justify-content:center;height:56px;max-width:1216px;margin:12px auto 0;border:1px solid rgba(11,14,17,.11);border-radius:999px;background:var(--white);font:500 13.76px/1 var(--display);letter-spacing:-.01em;color:var(--ink)}
+.bar a{text-decoration:none}.bar .side{display:none}.bar .mark{display:flex;align-items:center;gap:7px;font-size:18.4px;letter-spacing:-.03em}.bar .mark img{width:28px;height:28px}
+.bar .side a{padding:6px 12px}.bar .side a.cta{padding:13px 20px;border-radius:999px;background:var(--ink);color:var(--white)}
+.site .sec{padding:80px 0 24px}
+.site .title{font:500 clamp(33.6px,5vw,73.6px)/1 var(--display);letter-spacing:-.04em;max-width:17ch;color:var(--ink);margin:0}
+.fig{display:flex;flex-direction:column;gap:12px}.fig .say{padding-bottom:4px;font:500 23.2px/1 var(--display);letter-spacing:-.035em;color:var(--ink)}
+.fig .say small{display:block;font-size:20.8px;letter-spacing:-.02em}.fig .say b{display:block;font-weight:500;font-size:clamp(89.6px,14vw,192px);line-height:1;letter-spacing:-.065em;color:var(--orange);margin:0 0 4px -.01em}
+.fig .why{font-size:16px;line-height:24px}.fig .why b{display:block;font-weight:400;color:var(--ink)}.fig .why span{display:none}
+.marks{height:350px;margin:28px 0}.keys{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;list-style:none;margin:0;padding:0}
+.keys li{position:relative;border-top:1px solid var(--web-line);padding-top:12px;font:500 15.2px/1.375 var(--display);letter-spacing:-.018em;color:#5C6168}.keys li.on{color:var(--ink)}.keys li.on::before{content:"";position:absolute;left:0;top:-1px;width:66%;height:2px;background:var(--orange)}.keys .long{display:none}
+.end{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:16px;font-size:15.2px;line-height:1.6}.end a{font:500 15.2px/1.6 var(--display);color:var(--ink);white-space:nowrap;text-decoration:none;border-bottom:1px solid #9BA0A6}
+.strings{height:360px;margin-top:32px;font-size:14px}
+@media (min-width:768px){.site{--pad:40px}.bar{height:62px;margin-top:16px}.bar .side{display:flex;align-items:center;gap:8px;position:absolute;left:20px}.bar .side.right{left:auto;right:10px}.site .sec{padding:112px 0 56px}
+.fig{flex-direction:row;align-items:flex-end;justify-content:space-between;gap:48px}.fig .say{font-size:clamp(23.2px,3.2vw,48px)}.fig .say,.fig .why{padding-bottom:26px}.fig .say small{font-size:28.8px}.fig .say b{display:inline-block;margin:0 24px 0 -.01em}.fig .why{max-width:304px;font-size:17.28px;line-height:28px}.fig .why span{display:block;margin-top:4px}
+.marks{height:340px;margin:16px 0 36px}.keys{gap:24px}.keys li{font-size:16.8px}.keys .long{display:inline}.keys .short{display:none}.strings{height:480px;font-size:16px}}
+</style>
+</head>
+<body data-gallery data-surface="website">
+<main class="site">
+  <!-- Menu bar: 76rem wide at most, 62px tall (56px on a phone), mark in the middle. After 120px of scroll it shrinks to a 64px disc with the mark alone. -->
+  <div class="wrap"><nav class="bar" aria-label="Main"><div class="side"><a href="#">Platform</a><a href="#">Agents</a><a href="#">Industries</a></div><span class="mark"><img src="stamped:art/mark.svg" alt="">Stamped</span><div class="side right"><a href="#">About</a><a href="#">Field Notes</a><a class="cta" href="#">Book a site survey</a></div></nav></div>
+  <!-- Results, still: one figure, a hundred counted marks, five keys. 20 by 5 on a desktop, 10 by 10 on a phone; the saved share is always on the right. -->
+  <section class="sec"><div class="wrap">
+    <div class="fig"><p class="say"><small>Up to</small><b>40%</b>less scrap</p><p class="why"><b>Drifting lots are caught while they can still be saved.</b><span>Each mark is one per cent of today's scrap.</span></p></div>
+    <st-chart class="marks" type="rings" source="published" alt="A hundred marks, one for each per cent of today's scrap; 40 of them are saved" data='{"total":100,"saved":40}'></st-chart>
+    <ul class="keys"><li class="on"><span class="short">40%</span><span class="long">Up to 40% less scrap</span></li><li><span class="short">30%</span><span class="long">Up to 30% less downtime</span></li><li><span class="short">15%</span><span class="long">Up to 15% better process efficiency</span></li><li><span class="short">20%</span><span class="long">Up to 20% lower energy costs</span></li><li><span class="short">20%</span><span class="long">Up to 20% more orders on time</span></li></ul>
+    <div class="end"><span>Seen across plants using Stamped.</span><a href="#">Book a site survey</a></div>
+  </div></section>
+  <!-- One small stop, still: headline, then the drawing across the full width. -->
+  <section class="sec"><div class="wrap"><h2 class="title">A six-minute stop becomes a scrapped lot.</h2>
+    <st-chart class="strings" type="strands" source="illustrative" alt="46 parts stay together at the press, then spread until many leave the limits" data='{"steps":["Press","Heater","Die","Quench"],"spread":[0.2,0.5,1.15,2]}'></st-chart>
+    <div class="end"><span>Example data.</span></div></div></section>
+</main>
+</body>
+</html>
