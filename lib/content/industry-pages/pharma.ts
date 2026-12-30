@@ -14,14 +14,14 @@ export const pharmaIndustryPage: IndustryPageData = {
   hero: {
     title: "Batches made right the first time, with QA keeping every release decision.",
     lead:
-      "Stamped finds what could run better in your plant, recommends improvements and tests them before the line changes. Our first deployments are in auto components; in pharmaceutical plants we start with a site survey on your floor and a written read-out of where we would begin.",
+      "Stamped finds what could run better across granulation, drying and compression. First deployments are in auto components; in pharma we start with a site survey and a written read-out.",
     imageSrc: "/industries/plant/pharma/cleanroom.jpg",
     imageAlt: "Pharmaceutical manufacturing cleanroom",
   },
   loss: {
-    heading: "Where batch-to-batch drift, deviations and utility waste begin",
+    heading: "Where batch-to-batch drift, rejections and utility waste begin",
     intro:
-      "In pharmaceutical manufacturing, a small shift in raw-material moisture or upstream granulation behaviour rarely trips an alarm on its own. It travels through drying and compression, showing up as tablet hardness or dissolution drift, an out-of-trend investigation, or a batch held in QA review while production waits. Meanwhile, cleanroom HVAC, chillers and purified-water systems run hard around the clock to protect compliance margins.",
+      "A small shift in granule moisture rarely trips an alarm alone. It shows up as hardness drift, a held batch, or HVAC running hard around the clock.",
     tracks: [
       {
         label: "If nobody acts",
@@ -46,25 +46,62 @@ export const pharmaIndustryPage: IndustryPageData = {
       {
         id: "granulation",
         title: "Granulation and fluid-bed drying",
-        variables: "Impeller speed and torque · Binder addition rate · Inlet air temp and airflow · Exhaust air temp · Loss on drying (LOD) / moisture",
+        visualSrc: "/brand/v2/plant/platform/heat-exchanger-ink.webp",
+        visualAlt: "Isometric drawing of a thermal process skid for drying",
+        variables: "Impeller torque, Binder addition rate, Inlet air temp, Exhaust air temp, Loss on drying",
+        chips: ["Impeller torque", "Inlet air", "Exhaust temp", "LOD"],
+        summary:
+          "Fixed granulation and drying times across vendor lots leave some batches over-dried and others under-dried.",
+        captureShort:
+          "Flags CPP drift against golden batches and tests adjustments inside the validated range.",
         whatGoesWrong:
-          "Excipient moisture and API bulk density vary between vendor lots. Running fixed granulation and drying times across every lot leaves some batches over-dried (causing poor compressibility and capping) and others under-dried (causing sticking and flow issues).",
+          "Excipient moisture and API bulk density vary between vendor lots. Running fixed granulation and drying times across every lot leaves some batches over-dried and others under-dried, causing capping, sticking or flow issues.",
         howWeCapture:
-          "Stamped compares live critical process parameters (CPPs) against past passing (\"golden\") batches on the world model, flagging drift early and recommending adjustments inside the validated operating range.",
+          "Stamped compares live critical process parameters against past passing batches on the world model, flagging drift early and recommending adjustments inside the validated operating range.",
       },
       {
         id: "compression",
         title: "Blending, compression and coating",
-        variables: "Blend uniformity · Main compression force · Turret speed · Tablet weight, thickness, hardness and friability · Spray rate and bed temp",
+        visualSrc: "/brand/v2/plant/agents/injection-moulding-ink.webp",
+        visualAlt: "Isometric drawing of a compression and forming press",
+        variables: "Blend uniformity, Main compression force, Turret speed, Tablet hardness and friability, Coating bed temp",
+        chips: ["Blend CU", "Press force", "Hardness", "Bed temp"],
+        summary:
+          "Upstream granule-size shifts force higher compression force, risking dissolution drift and press wear.",
+        captureShort:
+          "Correlates granulation trends with in-process QC so engineers see what shifted without rebuilding logs by hand.",
         whatGoesWrong:
-          "Upstream granule-size shifts force operators to raise compression force to hold hardness, which can slow dissolution or increase press wear. Deviations are investigated manually across paper or disconnected eBMR, SCADA and LIMS logs.",
+          "Upstream granule-size shifts force operators to raise compression force to hold hardness, which can slow dissolution or increase press wear. Deviations are investigated manually across disconnected eBMR, SCADA and LIMS logs.",
         howWeCapture:
-          "Stamped correlates upstream granulation and drying trends with compression and in-process QC checks, and assembles the evidence trail so engineers and QA can see what shifted without rebuilding it by hand across separate logs.",
+          "Stamped correlates upstream granulation and drying trends with compression and in-process QC checks, and assembles the evidence trail so engineers and QA can see what shifted.",
+      },
+      {
+        id: "cleaning",
+        title: "Cleaning validation and changeover",
+        visualSrc: "/brand/v2/plant/platform/pump-skid-ink.webp",
+        visualAlt: "Isometric drawing of a wash and utility skid",
+        variables: "Wash cycles, Rinse conductivity, Swab recoveries, Changeover time, Suite release status",
+        chips: ["Wash cycles", "Conductivity", "Swab", "Changeover"],
+        summary:
+          "Conservative wash recipes and missing rinse endpoints stretch changeovers between products.",
+        captureShort:
+          "Tests wash and rinse endpoints inside validated cleaning limits to cut idle suite time.",
+        whatGoesWrong:
+          "Product changeovers often run the longest validated wash recipe even when rinse conductivity cleared earlier, tying up suites while the next campaign waits.",
+        howWeCapture:
+          "Stamped models cleaning cycle behaviour against past validated clearances, recommending tested rinse endpoints inside signed cleaning limits so suites release sooner without risking residue.",
       },
       {
         id: "utilities",
         title: "Cleanroom HVAC, chillers and plant utilities",
-        variables: "Room differential pressure · Temp and relative humidity (RH) · AHU fan power · Chiller kW/TR · Steam and compressed-air load",
+        visualSrc: "/brand/v2/plant/platform/cooling-tower-ink.webp",
+        visualAlt: "Isometric drawing of a cooling tower and HVAC plant",
+        variables: "Room differential pressure, Temp and RH, AHU fan power, Chiller kW/TR, Steam and compressed-air load",
+        chips: ["Room dP", "Temp / RH", "AHU kW", "Chiller kW/TR"],
+        summary:
+          "HVAC and chillers carry wide buffers during idle windows, burning power while still risking RH excursions.",
+        captureShort:
+          "Tests chiller and AHU staging that holds every GMP room spec at lower energy cost.",
         whatGoesWrong:
           "HVAC and chiller systems carry wide safety buffers even during idle or changeover windows, consuming a large share of plant electricity while still risking RH excursions during monsoon or peak ambient swings.",
         howWeCapture:
@@ -76,25 +113,47 @@ export const pharmaIndustryPage: IndustryPageData = {
     heading: "One world model built from the records on the floor",
     intro: WORLD_MODEL_RECORDS_INTRO,
     sheetLabels: ["Batch SCADA", "eBMR steps", "LIMS results", "Deviation log", "BMS trends", "ERP schedule"],
+    eventTime: "11:40",
+    modelStates: [
+      { label: "Thermal balance", value: "Exhaust climb early", fillPct: 0.83, alert: true },
+      { label: "Quality margin", value: "LOD near lower limit", fillPct: 0.79, alert: true },
+      { label: "Energy load", value: "AHU hold 186 kW", isNumeric: true, fillPct: 0.66 },
+      { label: "Schedule slack", value: "Batch 17B held", isNumeric: true, fillPct: 0.47 },
+    ],
     rows: [
       {
         record: "Batch SCADA / historian and eBMR / MES",
-        tellsModel: "Step-by-step CPPs: impeller torque, inlet/exhaust air temps, compression force, coating bed temp and batch timing",
+        shortRecord: "Batch SCADA",
+        clockStamp: "11:40:07",
+        signalReadout: "Torque, inlet/exhaust, force",
+        tellsModel: "Step-by-step CPPs: impeller torque, inlet and exhaust air temps, compression force, coating bed temp and batch timing",
       },
       {
         record: "LIMS and in-process QC records",
+        shortRecord: "LIMS & IPC",
+        clockStamp: "Sample 09",
+        signalReadout: "LOD, hardness, friability",
         tellsModel: "CQAs: LOD moisture, granule size, blend uniformity, tablet weight, hardness, friability and dissolution",
       },
       {
         record: "QMS deviation and CAPA logs",
+        shortRecord: "QMS / CAPA",
+        clockStamp: "11:52",
+        signalReadout: "Out-of-trend patterns",
         tellsModel: "Recurring out-of-trend patterns, vendor-lot sensitivity and root causes across past investigations",
       },
       {
         record: "BMS and utility meters",
-        tellsModel: "Cleanroom differential pressure, temp/RH compliance, chiller kW/TR, AHU loads and steam demand",
+        shortRecord: "BMS meters",
+        clockStamp: "11:30 to 12:00",
+        signalReadout: "Room dP, RH, chiller kW",
+        tellsModel: "Cleanroom differential pressure, temp and RH compliance, chiller kW/TR, AHU loads and steam demand",
       },
       {
         record: "ERP campaign schedule and CMMS",
+        shortRecord: "ERP & CMMS",
+        clockStamp: "Batch 17B",
+        signalReadout: "Changeovers, calibration windows",
         tellsModel: "Product changeover sequences, cleaning windows, equipment qualification and calibration schedules",
       },
     ],
@@ -102,23 +161,55 @@ export const pharmaIndustryPage: IndustryPageData = {
   agents: {
     heading: "Four agents working on the same model",
     intro:
-      "Every recommendation respects validated operating ranges and QA authority, with utility energy counted alongside batch yield and schedule adherence.",
+      "Every recommendation respects validated operating ranges and QA authority, with utility energy counted alongside batch yield.",
     cells: [
       {
         id: "process",
         title: "Process",
-        job: "Keeps batches tracking the plant's best validated runs and cuts utility waste without risking compliance.",
+        job: "Keeps batches tracking the plant's best validated runs and cuts utility waste.",
+        shortAction: "Compares live CPPs to golden batches and tests chiller staging inside GMP bands.",
+        chartConfig: {
+          kind: "process",
+          data: {
+            headerLeft: "Setting space, fluid-bed dryer",
+            headerRight: "Illustrative, kWh/batch contours",
+            xLabel: "Exhaust endpoint (°C)",
+            yLabel: "Inlet air (°C)",
+            xTicks: ["38", "42", "46", "50"],
+            yTicks: ["70", "60", "50"],
+            limitLabel: "Validated limits",
+            nowLabel: "Current",
+            chosenLabel: "Chosen",
+            contourLabel: "kWh per good batch",
+            annotation: "Chosen setting, lowest energy inside validated limits",
+          },
+        },
         bullets: [
           "Compares live granulation, drying and coating CPPs against past golden batches to recommend tested adjustments inside validated limits.",
-          "Finds chiller, AHU and steam staging improvements across cleanrooms and utility plants while holding temperature, RH and differential pressure inside GMP bands.",
+          "Finds chiller, AHU and steam staging improvements across cleanrooms while holding temperature, RH and differential pressure inside GMP bands.",
         ],
       },
       {
         id: "quality",
         title: "Quality",
-        job: "Improves right-first-time batch performance and cuts deviation-investigation time while QA keeps every release decision.",
+        job: "Improves right-first-time batches and cuts deviation-investigation time while QA keeps release.",
+        shortAction: "Flags out-of-trend CPP and CQA drift early and assembles the evidence trail.",
+        chartConfig: {
+          kind: "quality",
+          data: {
+            headerLeft: "SPC trend, tablet hardness",
+            headerRight: "Illustrative, 18 lots",
+            unit: "N",
+            uslLabel: "USL 90",
+            clLabel: "CL 75",
+            lslLabel: "LSL 60",
+            flagLabel: "Drift flagged",
+            histLabel: "Lot spread",
+            annotation: "Four lots fall in a row, flagged before LSL",
+          },
+        },
         bullets: [
-          "Flags out-of-trend CPP/CQA drift early in the batch before a formal deviation occurs.",
+          "Flags out-of-trend CPP and CQA drift early in the batch before a formal deviation occurs.",
           "Pulls together the aligned historian, eBMR and lab evidence trail for faster review by QA and technical services.",
         ],
       },
@@ -126,6 +217,22 @@ export const pharmaIndustryPage: IndustryPageData = {
         id: "planning",
         title: "Planning",
         job: "Improves campaign sequencing, changeover timing and equipment utilisation across suites.",
+        shortAction: "Tests campaign order and rebuilds suite plans after a batch hold.",
+        chartConfig: {
+          kind: "planning",
+          data: {
+            headerLeft: "Shift schedule, four suites",
+            headerRight: "Illustrative, 06:00 to 18:00",
+            lines: ["Gran-1", "FBD-2", "Press-A", "Coat-1"],
+            peakLabel: "Peak tariff",
+            stopLabel: "Hold",
+            stopTime: "09:20",
+            movedJob: "B-17B",
+            otherJobs: ["B-16A", "B-16B", "B-18A", "B-17A", "B-19A"],
+            peakRange: "14:00 to 17:00",
+            annotation: "B-17B moves to sister press and clears before the peak tariff",
+          },
+        },
         bullets: [
           "Tests campaign order and product-family grouping on the world model to cut changeover and cleaning downtime between batches.",
           "Re-plans suite schedules cleanly when a batch hold, raw-material delay or equipment maintenance window shifts the week.",
@@ -135,6 +242,20 @@ export const pharmaIndustryPage: IndustryPageData = {
         id: "maintenance",
         title: "Maintenance",
         job: "Protects validated equipment uptime and utility reliability before a fault stops a batch.",
+        shortAction: "Tracks press force variation, blower vibration and chiller approach into campaign gaps.",
+        chartConfig: {
+          kind: "maintenance",
+          data: {
+            headerLeft: "Wear trend, press force CV",
+            headerRight: "Illustrative, 20-day window",
+            unit: "%",
+            limitLabel: "Watch limit 4.5 %",
+            yTicks: ["6.0", "4.0", "2.0"],
+            windowLabel: "Planned window",
+            windowSub: "Sun 04:00",
+            annotation: "Planned window, Sun 04:00, before the forecast reaches the limit",
+          },
+        },
         bullets: [
           "Monitors tablet-press force variation, fluid-bed blower vibration, chiller approach temperatures and AHU filter pressure drop.",
           "Recommends maintenance inside planned campaign gaps so batches are not interrupted mid-run.",
@@ -145,9 +266,9 @@ export const pharmaIndustryPage: IndustryPageData = {
   worked: {
     sectionHeading: "Tested on the model before the line changes",
     sectionIntro:
-      "Every candidate recommendation is tested on the world model against signed validated ranges and GMP limits. Multiple safe options pass every limit, and Stamped selects the best safe one for the plant team to review and approve.",
+      "Every candidate recommendation is tested on the world model against signed validated ranges and GMP limits. Several safe options pass every limit, and Stamped selects the best safe one for review.",
     headline: "This lot is drying faster than the golden batches. The fluid-bed dryer is still on the fixed timer from the last vendor lot.",
-    tag: "Fluid-bed drying · Over-dried granules and compression risk",
+    tag: "Fluid-bed drying, Over-dried granules and compression risk",
     found:
       "Exhaust air temperature is climbing earlier than in passing batches of the same product, matching the lower initial moisture of this excipient lot.",
     opportunity:
@@ -165,13 +286,13 @@ export const pharmaIndustryPage: IndustryPageData = {
     bestLabel: "Best of 9 safe",
   },
   results: {
-    heading: "Start with a site survey on your floor",
-    showFloorFigures: false,
+    heading: "Seen across plants using Stamped",
+    showFloorFigures: true,
     howWeStart:
-      "Stamped's first deployments are in auto component plants. In pharmaceutical plants we start with a site survey on your floor, a written read-out using your existing batch and utility records, and an 8 to 12 week paid pilot scoped with production, engineering and QA.",
+      "Every engagement starts with a site survey and a written read-out from existing batch and utility records. Paid pilots run 8 to 12 weeks, scoped with production, engineering and QA.",
     startSteps: [
       { title: "Site survey on your floor", body: "Production, engineering and QA map batch and utility records with Stamped." },
-      { title: "Written read-out", body: "Where CPP drift and utility waste show up in your historian, eBMR and LIMS data." },
+      { title: "World model on your records", body: "We connect historian, eBMR and LIMS logs and check the model against how the suite actually runs." },
       { title: "8 to 12 week paid pilot", body: "One suite or train, scoped with QA before plant-wide rollout." },
     ],
   },
@@ -180,7 +301,7 @@ export const pharmaIndustryPage: IndustryPageData = {
       id: "gmp",
       question: "Does Stamped make release or GMP decisions in pharma?",
       answer:
-        "No. Release, disposition and any change outside validated ranges stay with your QA team. Stamped gathers the records, flags unusual CPP/CQA drift early and tests recommendations inside signed limits so your team can decide faster.",
+        "No. Release, disposition and any change outside validated ranges stay with your QA team. Stamped gathers the records, flags unusual CPP and CQA drift early and tests recommendations inside signed limits so your team can decide faster.",
     },
     {
       id: "validated",
@@ -199,6 +320,12 @@ export const pharmaIndustryPage: IndustryPageData = {
       question: "Can Stamped help with cleanroom HVAC and utilities as well as batch manufacturing?",
       answer:
         "Yes. Energy is counted inside all four agents, so Stamped models cleanroom HVAC, chillers and steam alongside batch suites, keeping every room inside its temperature, RH and pressure limits while reducing energy waste.",
+    },
+    {
+      id: "other",
+      question: "Which other industries does Stamped cover?",
+      answer:
+        "Besides pharma, Stamped pages cover auto components, steel, cement and chemicals. Each starts the same way: a site survey on your floor and a written read-out from records you already keep.",
     },
   ],
   closing: {
