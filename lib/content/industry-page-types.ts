@@ -11,11 +11,26 @@ export type IndustryLossStage = {
   variables: string;
   whatGoesWrong: string;
   howWeCapture: string;
+  /** High-resolution isometric machine drawing or process photograph for the stage plate. */
+  visualSrc?: string;
+  visualAlt?: string;
+  /** Concise one-sentence summary (~12-16 words) for the visual-led stage plate. */
+  summary?: string;
+  /** Concise one-line action (~10-14 words) showing how Stamped catches this stage. */
+  captureShort?: string;
+  /** 3-4 quiet data chips for the watched variables. */
+  chips?: readonly string[];
 };
 
 export type IndustryRecordRow = {
   record: string;
   tellsModel: string;
+  /** Compact source label for the shift-clock visual. */
+  shortRecord?: string;
+  /** Example native clock format on the floor (e.g. "11:40:07", "Sample 14"). */
+  clockStamp?: string;
+  /** Short readout (~4-6 words) shown beside the aligned signal strip. */
+  signalReadout?: string;
 };
 
 export type IndustryAgentCell = {
@@ -23,6 +38,8 @@ export type IndustryAgentCell = {
   title: string;
   job: string;
   bullets: readonly string[];
+  /** Concise single-line action replacing multi-bullet walls on the card. */
+  shortAction?: string;
 };
 
 export type IndustryWorkedDecision = {

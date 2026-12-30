@@ -1,7 +1,9 @@
+import Image from "next/image";
 import Link from "next/link";
 
 import { AgentMiniChart } from "@/components/industries/AgentMiniChart";
 import { ProcessStringsVisual } from "@/components/industries/ProcessStringsVisual";
+import { RecordsClockVisual } from "@/components/industries/RecordsClockVisual";
 import type { IndustryPageData } from "@/lib/content/industry-page-types";
 import { INDUSTRY_SLUGS, getIndustryPage } from "@/lib/content/industry-pages";
 import type { IndustryFaqItem } from "@/lib/content/types";
@@ -34,39 +36,72 @@ export function IndustryLossStages({ page }: { page: IndustryPageData }) {
     <section data-nav-theme="light" className="bg-white py-20 md:py-28">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
         <div className="border-t border-on-surface/80 pt-10 md:pt-14">
-          <h2 className="max-w-[20ch] font-display text-[clamp(2rem,4.5vw,3.9rem)] font-medium leading-[1.03] tracking-[-0.04em] text-on-surface">
-            {page.loss.heading}
-          </h2>
-          <p className="mt-5 max-w-[58ch] text-[1.05rem] leading-7 text-on-surface-variant">{page.loss.intro}</p>
+          <div className="grid gap-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,26rem)] lg:items-end lg:gap-12">
+            <h2 className="max-w-[20ch] font-display text-[clamp(2rem,4.5vw,3.9rem)] font-medium leading-[1.03] tracking-[-0.04em] text-on-surface">
+              {page.loss.heading}
+            </h2>
+            <p className="max-w-[40ch] text-[1.04rem] leading-7 text-on-surface-variant lg:pb-1">
+              {page.loss.intro}
+            </p>
+          </div>
         </div>
 
         <ProcessStringsVisual tracks={page.loss.tracks} />
 
-        <ol className="mt-16 divide-y divide-outline-variant border-y border-outline-variant">
+        <div className="mt-14 grid gap-6 md:grid-cols-2 lg:mt-16 lg:gap-8">
           {page.loss.stages.map((stage) => {
-            const cleanVars = stage.variables.replace(/\s*·\s*/g, ", ");
+            const chips =
+              stage.chips ??
+              stage.variables
+                .split(/,|·/)
+                .map((s) => s.trim())
+                .filter(Boolean)
+                .slice(0, 4);
+            const summary = stage.summary ?? stage.whatGoesWrong;
+            const action = stage.captureShort ?? stage.howWeCapture;
+
             return (
-              <li
+              <article
                 key={stage.id}
-                className="grid gap-4 py-8 md:grid-cols-[minmax(0,0.95fr)_minmax(0,1.45fr)] md:gap-14 md:py-10"
+                className="flex flex-col overflow-hidden rounded-2xl border border-outline-variant/80 bg-[#F6F6F7]"
               >
-                <div>
-                  <h3 className="font-display text-[1.4rem] font-medium leading-snug tracking-[-0.025em] text-on-surface md:text-[1.65rem]">
+                {stage.visualSrc ? (
+                  <div className="relative flex h-[250px] items-center justify-center bg-white px-6 py-5 sm:h-[290px] md:h-[310px]">
+                    <div className="relative h-full w-full max-w-[460px]">
+                      <Image
+                        src={stage.visualSrc}
+                        alt={stage.visualAlt ?? stage.title}
+                        fill
+                        quality={95}
+                        sizes="(min-width: 1024px) 520px, (min-width: 768px) 44vw, 90vw"
+                        className="object-contain"
+                      />
+                    </div>
+                  </div>
+                ) : null}
+
+                <div className="flex flex-1 flex-col p-6 md:p-8">
+                  <h3 className="font-display text-[1.4rem] font-medium leading-snug tracking-[-0.025em] text-on-surface md:text-[1.55rem]">
                     {stage.title}
                   </h3>
-                  <p className="mt-3 font-mono text-[0.78rem] leading-6 text-[#5C6168]">{cleanVars}</p>
+                  <p className="mt-2.5 max-w-[46ch] text-[0.98rem] leading-6 text-on-surface-variant">{summary}</p>
+                  <p className="mt-3 max-w-[46ch] text-[0.95rem] font-medium leading-6 text-on-surface">{action}</p>
+
+                  <div className="mt-auto flex flex-wrap gap-1.5 pt-5">
+                    {chips.map((chip) => (
+                      <span
+                        key={chip}
+                        className="rounded-md border border-outline-variant bg-white px-2.5 py-1 font-mono text-[0.74rem] text-[#5C6168]"
+                      >
+                        {chip}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-                <div className="space-y-4">
-                  <p className="text-[1rem] leading-7 text-on-surface-variant">{stage.whatGoesWrong}</p>
-                  <p className="text-[1rem] leading-7 text-on-surface">
-                    <span className="font-display font-medium">How we capture this: </span>
-                    {stage.howWeCapture}
-                  </p>
-                </div>
-              </li>
+              </article>
             );
           })}
-        </ol>
+        </div>
       </div>
     </section>
   );
@@ -76,24 +111,14 @@ export function IndustryRecordsSection({ page }: { page: IndustryPageData }) {
   return (
     <section data-nav-theme="light" className="bg-[#F6F6F7] py-20 md:py-28">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
+        <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] lg:gap-14">
           <div>
-            <h2 className="max-w-[18ch] font-display text-[clamp(1.95rem,4.2vw,3.6rem)] font-medium leading-[1.04] tracking-[-0.038em] text-on-surface">
+            <h2 className="max-w-[16ch] font-display text-[clamp(1.95rem,4.2vw,3.5rem)] font-medium leading-[1.04] tracking-[-0.038em] text-on-surface">
               {page.records.heading}
             </h2>
-            <p className="mt-5 max-w-[50ch] text-[1.05rem] leading-7 text-on-surface-variant">{page.records.intro}</p>
-            <div className="mt-8 flex flex-wrap gap-2">
-              {page.records.sheetLabels.map((label) => (
-                <span
-                  key={label}
-                  className="rounded-md border border-outline-variant bg-white px-3 py-1.5 font-mono text-[0.78rem] text-on-surface"
-                >
-                  {label}
-                </span>
-              ))}
-            </div>
-            <p className="mt-5 max-w-[48ch] text-[0.92rem] leading-6 text-on-surface-variant">
-              Aligned on one shift clock. Read more on{" "}
+            <p className="mt-5 max-w-[44ch] text-[1.02rem] leading-7 text-on-surface-variant">{page.records.intro}</p>
+            <p className="mt-6 text-[0.94rem] leading-6 text-on-surface-variant">
+              Read more on{" "}
               <Link
                 href="/platform"
                 className="border-b border-on-surface/30 font-medium text-on-surface transition-colors hover:border-primary hover:text-primary"
@@ -111,28 +136,7 @@ export function IndustryRecordsSection({ page }: { page: IndustryPageData }) {
             </p>
           </div>
 
-          <div className="overflow-hidden rounded-2xl border border-outline-variant bg-white">
-            <table className="w-full text-left text-[0.95rem] leading-6">
-              <thead>
-                <tr className="border-b border-outline-variant bg-white">
-                  <th scope="col" className="px-5 py-4 font-display font-medium text-on-surface md:px-6">
-                    Record your plant already keeps
-                  </th>
-                  <th scope="col" className="px-5 py-4 font-display font-medium text-on-surface md:px-6">
-                    What it tells the world model
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {page.records.rows.map((row) => (
-                  <tr key={row.record} className="border-b border-outline-variant last:border-0">
-                    <td className="px-5 py-4 align-top font-medium text-on-surface md:px-6">{row.record}</td>
-                    <td className="px-5 py-4 align-top text-on-surface-variant md:px-6">{row.tellsModel}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <RecordsClockVisual rows={page.records.rows} />
         </div>
       </div>
     </section>
@@ -143,14 +147,18 @@ export function IndustryAgentsGrid({ page }: { page: IndustryPageData }) {
   return (
     <section data-nav-theme="light" className="bg-white py-20 md:py-28">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
-        <h2 className="max-w-[20ch] font-display text-[clamp(2rem,4.5vw,3.9rem)] font-medium leading-[1.03] tracking-[-0.04em] text-on-surface">
-          {page.agents.heading}
-        </h2>
-        <p className="mt-5 max-w-[56ch] text-[1.05rem] leading-7 text-on-surface-variant">{page.agents.intro}</p>
+        <div className="grid gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,26rem)] lg:items-end lg:gap-12">
+          <h2 className="max-w-[18ch] font-display text-[clamp(2rem,4.5vw,3.9rem)] font-medium leading-[1.03] tracking-[-0.04em] text-on-surface">
+            {page.agents.heading}
+          </h2>
+          <p className="max-w-[42ch] text-[1.04rem] leading-7 text-on-surface-variant lg:pb-1">
+            {page.agents.intro}
+          </p>
+        </div>
 
         <div className="mt-12 grid gap-6 md:grid-cols-2">
           {page.agents.cells.map((cell) => (
-            <article key={cell.id} className="flex flex-col rounded-2xl bg-[#F6F6F7] p-6 md:p-8">
+            <article key={cell.id} className="flex flex-col rounded-2xl bg-[#F6F6F7] p-6 md:p-7">
               <div className="flex items-baseline justify-between gap-4">
                 <h3 className="font-display text-[1.45rem] font-medium tracking-[-0.025em] text-on-surface">
                   {cell.title}
@@ -160,16 +168,14 @@ export function IndustryAgentsGrid({ page }: { page: IndustryPageData }) {
                 </span>
               </div>
 
-              <div className="mt-5 rounded-xl border border-outline-variant bg-white p-4">
+              <div className="mt-4 rounded-xl border border-outline-variant bg-white p-4">
                 <AgentMiniChart agentId={cell.id} />
               </div>
 
-              <p className="mt-5 font-display text-[1.05rem] font-medium leading-6 text-on-surface">{cell.job}</p>
-              <ul className="mt-3 list-disc space-y-2 pl-5 text-[0.95rem] leading-6 text-on-surface-variant">
-                {cell.bullets.map((bullet) => (
-                  <li key={bullet}>{bullet}</li>
-                ))}
-              </ul>
+              <p className="mt-5 font-display text-[1.06rem] font-medium leading-6 text-on-surface">{cell.job}</p>
+              <p className="mt-2 text-[0.95rem] leading-6 text-on-surface-variant">
+                {cell.shortAction ?? cell.bullets[0]}
+              </p>
             </article>
           ))}
         </div>

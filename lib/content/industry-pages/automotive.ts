@@ -19,30 +19,30 @@ export const automotiveIndustryPage: IndustryPageData = {
   hero: {
     title: "Forging, heat treatment, casting and machining, run as one plant.",
     lead:
-      "Stamped finds what could run better in your plant, recommends improvements and tests them before the line changes. Built first for auto component makers supplying OEMs, where a short press stop or furnace drift can turn into a rejected lot two days later.",
-    imageSrc: "/industries/forging.jpg",
-    imageAlt: "Forging press line in an auto component plant",
+      "Stamped finds what could run better on your line and tests each change first. Built for forging, heat treatment, casting and machining.",
+    imageSrc: "/images/stock/hot-metal-worker.jpg",
+    imageAlt: "Glowing forged steel billet clamped inside a closed-die forging press",
   },
   loss: {
     heading: "Where scrap, press stops and energy waste begin",
     intro:
-      "In an auto component plant, a defect rarely starts where it is found. A billet heated too hot during a press stoppage, a die wearing past its window, or a quench delay that stretches by seconds shows up only after heat treatment or final inspection, when the metal, fuel and machine hours are already spent.",
+      "A defect rarely starts where it is found. Heat, wear and timing drift upstream long before inspection.",
     tracks: [
       {
         label: "If nobody acts",
         stages: [
-          "Billet heating (press stop holds billets hot)",
+          "Billet heating (stops hold billets hot)",
           "Closed-die forging (scale and flash climb)",
-          "Heat treatment & quench (grain growth and uneven hardness)",
-          "Final inspection (lot rejected, OEM PPM climbs)",
+          "Heat treatment (hardness drifts out)",
+          "Final inspection (lot rejected, PPM climbs)",
         ],
       },
       {
         label: "Caught at the heater",
         stages: [
-          "Billet heating (burner setback tested and approved for the stop)",
-          "Closed-die forging (billet temp back in window on restart)",
-          "Heat treatment & quench (hardness and case depth hold)",
+          "Billet heating (setback approved)",
+          "Closed-die forging (temp back in window)",
+          "Heat treatment (hardness holds)",
           "Final inspection (lot clears)",
         ],
       },
@@ -51,7 +51,14 @@ export const automotiveIndustryPage: IndustryPageData = {
       {
         id: "forging",
         title: "Billet heating and closed-die forging",
-        variables: "Billet exit temp · Induction / furnace soak time · Die temp · Press tonnage · Flash weight",
+        visualSrc: "/brand/v2/plant/home/forging-press-ink.webp",
+        visualAlt: "Isometric architectural drawing of a closed-die forging press",
+        variables: "Billet exit temp, Induction soak time, Die temp, Press tonnage, Flash weight",
+        chips: ["Billet temp", "Soak time", "Press tonnage", "Flash"],
+        summary:
+          "Press stops overheat billets in the heater, driving scale, die wear and tonnage spikes on restart.",
+        captureShort:
+          "Tests a safe holding setback on the model and sends the operator the setting to approve.",
         whatGoesWrong:
           "When a forging press pauses for a die check or trim-press jam, billets left in the heater soak past their window. Overheated billets build heavy scale, speed up die wear and enter forging with coarse grain. Cold billets spike press tonnage and cause underfill.",
         howWeCapture:
@@ -60,8 +67,15 @@ export const automotiveIndustryPage: IndustryPageData = {
       {
         id: "heat-treatment",
         title: "Heat treatment, carburising and quenching",
+        visualSrc: "/brand/v2/plant/home/bogie-furnace-ink.webp",
+        visualAlt: "Isometric architectural drawing of a heat-treatment bogie furnace",
         variables:
-          "Austenitising zone temps · Furnace atmosphere / carbon potential · Transfer and quench delay · Quench oil temp and agitation · Tempering soak",
+          "Austenitising zone temps, Carbon potential, Quench delay, Quench oil temp, Tempering soak",
+        chips: ["Zone temp", "Carbon potential", "Quench delay", "Case depth"],
+        summary:
+          "Zone drift and quench delay push case depth and hardness out of spec hours before lab tests return.",
+        captureShort:
+          "Flags drifting batches in process and recommends zone or soak adjustments inside signed limits.",
         whatGoesWrong:
           "Furnace zones drift between part families, and a burner left set for a heavier load overheats the next batch. Small shifts in transfer time or quench oil temperature push surface hardness, core hardness or effective case depth outside OEM specification, often caught only when destructive lab tests return hours later.",
         howWeCapture:
@@ -70,7 +84,14 @@ export const automotiveIndustryPage: IndustryPageData = {
       {
         id: "casting",
         title: "Die casting and rubber moulding",
-        variables: "Melt / holding furnace temp · Die thermal map · Shot velocity and intensification pressure · Compound batch and cure profile",
+        visualSrc: "/brand/v2/plant/agents/injection-moulding-ink.webp",
+        visualAlt: "Isometric architectural drawing of a die casting and moulding press",
+        variables: "Melt furnace temp, Die thermal map, Shot velocity, Intensification pressure, Cure profile",
+        chips: ["Die thermal map", "Shot velocity", "Intensification", "Cure profile"],
+        summary:
+          "Die temperature swings drive cold shuts and soldering, while trapped air causes porosity and cure rejects.",
+        captureShort:
+          "Models die thermal response and cure profiles to catch shift-start scrap before it builds.",
         whatGoesWrong:
           "In high-pressure die casting, die temperature swings after shift starts or short pauses drive cold shuts and soldering, while gas trapped during the shot shows up as porosity. In rubber moulding, compound viscosity varies by batch while press cure time stays fixed, producing under-cured rejects or wasted press time.",
         howWeCapture:
@@ -79,7 +100,14 @@ export const automotiveIndustryPage: IndustryPageData = {
       {
         id: "machining",
         title: "CNC machining and final inspection",
-        variables: "Spindle load · Tool wear / insert count · Cycle time · Coolant temp · CMM and gauge rejection codes (PPM)",
+        visualSrc: "/brand/v2/plant/agents/cnc-lathe-ink.webp",
+        visualAlt: "Isometric architectural drawing of a CNC turning and machining centre",
+        variables: "Spindle load, Tool wear, Cycle time, Coolant temp, CMM rejection codes (PPM)",
+        chips: ["Spindle load", "Tool wear", "Cycle time", "CMM PPM"],
+        summary:
+          "Upstream hardness variation and worn dies arrive as broken inserts, chatter and bore rejections.",
+        captureShort:
+          "Traces CMM rejection codes and spindle spikes back to the upstream die or furnace load.",
         whatGoesWrong:
           "Hardness variation from heat treatment and dimensional drift from worn forging dies arrive at CNC cells as broken inserts, chatter and bore or concentricity rejects. Because machining and forging logs sit in separate sheets, teams adjust tool offsets while the upstream cause keeps running.",
         howWeCapture:
@@ -90,27 +118,42 @@ export const automotiveIndustryPage: IndustryPageData = {
   records: {
     heading: "One world model built from the records on the floor",
     intro:
-      `Auto component plants already log almost everything needed to catch drift early, spread across PLC historians, furnace charts, lab sheets, MES terminals and energy meters. Stamped joins those records onto one shift clock and builds a world model of the whole plant from the physics of each process and the plant's own runs.${WORLD_MODEL_DIGITAL_TWIN_GLOSS}`,
+      `Stamped joins the logs already on your floor onto one shift clock to build a world model.${WORLD_MODEL_DIGITAL_TWIN_GLOSS}`,
     sheetLabels: ["PLC trace", "Furnace chart", "Lab sheet", "MES log", "Energy meter", "ERP orders"],
     rows: [
       {
         record: "PLC / SCADA and pyrometer logs",
+        shortRecord: "PLC & pyrometers",
+        clockStamp: "11:40:07",
+        signalReadout: "Billet exit temp, tonnage, quench oil",
         tellsModel: "Billet exit temperature, induction kW, press tonnage, furnace zone profiles, quench oil temperature and cycle timing",
       },
       {
         record: "Metallurgical lab and CMM / QMS sheets",
+        shortRecord: "Lab & CMM sheets",
+        clockStamp: "Sample 14",
+        signalReadout: "Hardness, case depth, OEM PPM codes",
         tellsModel: "Surface and core hardness, case depth, microstructure pass/fail, dimensional drift and OEM rejection codes (PPM)",
       },
       {
         record: "MES, shift logs and downtime codes",
+        shortRecord: "MES & stop logs",
+        clockStamp: "11:52",
+        signalReadout: "Die changes, jams, scrap by cavity",
         tellsModel: "Die changes, trim-press jams, unscheduled stops, operator notes and scrap counts by part number and cavity",
       },
       {
         record: "Sub-meters and utility logs",
+        shortRecord: "Sub-meters",
+        clockStamp: "11:30 to 12:00",
+        signalReadout: "kWh per tonne across heaters and tariffs",
         tellsModel: "kWh per tonne across induction heaters, holding furnaces, compressors and cooling towers, aligned to tariff windows",
       },
       {
         record: "ERP orders and CMMS maintenance logs",
+        shortRecord: "ERP & CMMS",
+        clockStamp: "Order 3307",
+        signalReadout: "Dispatch dates, heat numbers, shot counts",
         tellsModel: "Dispatch due dates, steel heat numbers, die shot counts, preventive maintenance windows and bearing or hydraulic alerts",
       },
     ],
@@ -118,12 +161,13 @@ export const automotiveIndustryPage: IndustryPageData = {
   agents: {
     heading: "Four agents working on the same model",
     intro:
-      "Energy is counted inside every recommendation across all four agents, so a change that saves fuel never pushes hardness out of spec or delays an OEM dispatch.",
+      "Energy is counted inside every recommendation, so a fuel saving never pushes hardness or dispatch off plan.",
     cells: [
       {
         id: "process",
         title: "Process",
-        job: "Keeps heating, forging, heat treatment and casting runs inside their best operating window.",
+        job: "Keeps heating, forging, heat treatment and casting inside their best window.",
+        shortAction: "Tests billet, zone and changeover ramps to cut fuel and kWh per good part.",
         bullets: [
           "Watches billet temperature, furnace zone profiles and press cycle time against steel grade and part weight, recommending tested settings that cut fuel and kWh per good part.",
           "Flags furnaces still held at the previous part family's temperature during changeovers and recommends the exact ramp down inside thermal limits.",
@@ -133,6 +177,7 @@ export const automotiveIndustryPage: IndustryPageData = {
         id: "quality",
         title: "Quality",
         job: "Catches lots drifting toward scrap or OEM PPM rejections before parts leave the line.",
+        shortAction: "Flags hardness or die drift in process and traces CMM rejects to their source.",
         bullets: [
           "Tracks die-wear trends, quench cooling rates and post-heat-treat hardness against historical passing lots to flag drift while the load is still in the furnace or quench tank.",
           "Traces final-inspection and machining rejection spikes back to the upstream billet heat, die cavity or furnace zone that caused them.",
@@ -141,7 +186,8 @@ export const automotiveIndustryPage: IndustryPageData = {
       {
         id: "planning",
         title: "Planning",
-        job: "Balances OEM schedules, die changeovers, furnace loads and power tariffs across the whole plant.",
+        job: "Balances OEM schedules, die changes, furnace loads and power tariffs together.",
+        shortAction: "Groups shared furnace heats and rebuilds shift plans cleanly after a press trip.",
         bullets: [
           "Tests schedule changes on the world model before committing: moving a job to another press, grouping parts that share a furnace temperature, or shifting heavy induction loads into off-peak tariff hours.",
           "Rebuilds the shift plan quickly after an unscheduled press or furnace trip so urgent OEM dispatches stay on time.",
@@ -150,7 +196,8 @@ export const automotiveIndustryPage: IndustryPageData = {
       {
         id: "maintenance",
         title: "Maintenance",
-        job: "Spots wear and utility losses early so stops happen in planned windows, not mid-shift.",
+        job: "Spots wear and utility losses early so stops land in planned windows.",
+        shortAction: "Tracks tonnage, spindle load and coil Delta-T to stage work before breakdown.",
         bullets: [
           "Tracks rising press tonnage, spindle load, hydraulic pressure drift and induction coil cooling Delta-T to flag developing faults ahead of breakdown.",
           "Stages maintenance findings with the supporting sensor record and recommends the lowest-cost window to take the machine down.",
