@@ -1,6 +1,6 @@
 # Design kit
 
-Working material for building new Stamped scenes to the approved standard. Read [`QUALITY_BAR.md`](../../docs/design/QUALITY_BAR.md) for the judgement and [`SCENE_GUIDE.md`](../../docs/design/SCENE_GUIDE.md) for how a scroll scene works. This folder gives you something to start from.
+Working material for building new Stamped scenes to the approved standard. It is for design: take words from [`lib/content/`](../../lib/content/), not from the pictures here, because some show older figures. Read [`QUALITY_BAR.md`](../../docs/design/QUALITY_BAR.md) for the judgement and [`SCENE_GUIDE.md`](../../docs/design/SCENE_GUIDE.md) for how a scroll scene works. This folder gives you something to start from.
 
 | Folder | What is in it |
 |---|---|

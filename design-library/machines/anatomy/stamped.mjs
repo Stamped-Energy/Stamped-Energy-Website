@@ -1,6 +1,6 @@
 // Stamped theme for the anatomy kit (kit/ is vendored from github.com/wheresryan22/anatomy, MIT).
 // The kit paints with --anatomy-* variables. This file maps them to Stamped tokens
-// (design/stamped-tokens.yaml): ink and clay grey for the machine, one coral accent
+// : ink and clay grey for the machine, one coral accent
 // (#F75440) for the single part the reader should watch, usually the sensor or
 // component the twin models. No other colour unless colour is the subject.
 
@@ -47,7 +47,7 @@ body.iso.stamped{font-family:"Inter Tight","DM Sans",ui-sans-serif,system-ui,"Se
 // data-tint plus style="--tint:#hex" for any colour. The kit paints every fill and
 // line from --anatomy-* tones, so the state rebuilds those tones from one tint
 // inside that section only: the section keeps its shading and line hierarchy, in
-// the new colour. States follow the 7 Dec colour grammar (design/stamped-tokens.yaml).
+// the new colour. States follow the 7 Dec colour grammar.
 // ---------------------------------------------------------------------------
 
 /** Standard section names. Every figure uses these where the part exists, so the twin UI can

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Posts</title>
+<link rel="stylesheet" href="stamped:tokens.css"><link rel="stylesheet" href="stamped:parts.css"><link rel="stylesheet" href="stamped:canvas.css">
+<script src="stamped:charts.js"></script>
+</head>
+<body data-gallery>
+<!-- Posts. Keep the formats you need, delete the rest. One idea a picture; it is read on a phone at a third of this size.
+     The logo goes on the last card or a corner, small. Write the post text so the picture does not repeat it. -->
+<!-- LinkedIn picture: one number and what it is -->
+<section class="canvas" data-format="linkedin-image"><div class="row" style="align-items:flex-start"><p class="f5" style="font-size:200px">620 kWh</p><span class="brand"><img src="stamped:art/mark.svg" alt="">Stamped</span></div><div class="fill"></div><p class="f3" style="max-width:17em">every Sunday, to keep metal hot that nobody will cast.</p><p class="fs soft" style="margin-top:16px">Illustrative foundry</p></section>
+<!-- Link preview for a page: title and one drawing -->
+<section class="canvas" data-format="share-image" style="padding-right:0"><div class="grid fill mid" style="--c:7fr 6fr;--g:2;grid-template-rows:minmax(0,1fr)"><div class="col between full"><span class="brand"><img src="stamped:art/mark.svg" alt="">Stamped</span><p class="f4" style="font-size:80px">What a quench tank remembers</p><p class="ft soft">Field note, 6 min read</p></div><img class="machine" style="object-view-box:inset(6% 6%)" src="stamped:machine/quench-tank/light" alt="Quench tank"></div></section>
+<!-- Square: a chart that makes one point -->
+<section class="canvas" data-format="square"><p class="f4" style="font-size:80px;margin-bottom:48px">Two causes make most of the paint rejects.</p><st-chart class="fill" type="pareto" source="illustrative" alt="Paint defects by cause" data='{"top":2,"rows":[{"label":"Dust","value":212},{"label":"Runs","value":141},{"label":"Thin","value":58},{"label":"Peel","value":37},{"label":"Other","value":22}]}'></st-chart><div class="foot" style="margin-top:40px"><span>Example data</span><span class="brand" style="font-size:32px;color:var(--ink)"><img src="stamped:art/mark.svg" alt="">Stamped</span></div></section>
+<!-- Carousel: hook, the thing itself, proof, what to do, ask. Five to eight cards; every card must make sense alone. -->
+<section class="canvas dark" data-format="carousel"><div class="fill"></div><p class="f4" style="font-size:160px">Your best shift already knows how.</p></section>
+<section class="canvas" data-format="carousel"><p class="f3" style="margin-bottom:56px">Four machines, one shaft. Look at the gap between this month and each one's best run.</p><st-chart class="fill" type="gap" source="illustrative" alt="Cycle time today against the best run" data='{"unit":"s","from":30,"aName":"This month","bName":"Best run","rows":[{"label":"Lathe 1","a":71,"b":64},{"label":"Lathe 2","a":84,"b":63,"focus":true},{"label":"Mill","a":52,"b":48},{"label":"Grinder","a":96,"b":88}]}'></st-chart><p class="fs soft" style="margin-top:32px">Example data</p></section>
+<section class="canvas" data-format="carousel"><p class="f4" style="margin-bottom:64px">What was different that day?</p><div class="rows f3 fill" style="display:grid"><div>A new insert, 40 parts old</div><div>Coolant topped up at 06:00</div><div>One operator all shift</div><div class="hot">Feed set 6% higher, by hand</div></div></section>
+<section class="canvas" data-format="carousel"><div class="fill" style="margin:0 -40px"><img class="machine" style="object-view-box:inset(10% 9% 8% 9%);" src="stamped:machine/cnc-lathe/light" alt="Lathe, with the vibration sensor on the headstock in orange"></div><p class="f4">Three of the four are on record. The fourth is in a notebook.</p></section>
+<section class="canvas orange" data-format="carousel"><p class="f4" style="font-size:160px">Find your best shift. Then repeat it.</p><div class="fill"></div><div class="row f2"><span>stamped.work</span><span>Stamped</span></div></section>
+<!-- Story: words stay between the covered top and bottom -->
+<section class="canvas" data-format="story" style="padding:280px 80px 380px"><p class="f4">Would you open this furnace?</p><div class="fill" style="margin:48px 0"><img class="machine" src="stamped:machine/bogie-furnace/light" alt="Bogie furnace"></div><p class="f3">Load 5 is 40 minutes short. The chart says ready. The thermocouple in the middle says no.</p></section>
+<!-- Company page cover -->
+<section class="canvas" data-format="linkedin-cover" style="padding:28px 60px 28px 760px"><div class="grid fill mid" style="--c:7fr 8fr;--g:4;grid-template-rows:minmax(0,1fr)"><p class="f3">The world model<br>for manufacturing</p><img class="machine" style="object-view-box:inset(9% 5% 7% 5%);" src="stamped:machine/induction-heater/light" alt="Induction heater"></div></section>
+<!-- Video thumbnail: six words -->
+<section class="canvas dark" data-format="video-thumbnail" style="padding:64px 0 64px 64px"><div class="grid fill mid" style="--c:6fr 7fr;--g:0;grid-template-rows:minmax(0,1fr)"><p class="f4" style="font-size:128px">Forty bad parts by lunch</p><img class="machine" style="object-view-box:inset(5% 8%)" src="stamped:machine/cnc-lathe/dark" alt="Lathe"></div></section>
+</body>
+</html>

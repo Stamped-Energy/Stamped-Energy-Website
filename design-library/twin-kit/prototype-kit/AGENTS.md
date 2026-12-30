@@ -14,9 +14,7 @@ This kit draws a plant floor for the Stamped plant twin from a layout JSON. Ever
 | `layouts/` | The three notional plants, the company and Line A. |
 | `examples/plant-4-press-shop.json` | The worked example below. |
 | `composer/compose.mjs` | The deterministic composer. Same JSON in, same SVG out. |
-| `tools/` | `validate.mjs`, `render-png.mjs`, `line-to-layout.mjs`, `make-sprites.mjs`, `build-index.mjs`, `make-parts.mjs`, `parts-sheet.mjs`. |
-| `renders/`, `proof/` | Composed output, and side-by-side checks against the screens. |
-| `index.html` | Parts sheet. Open it to see every part. |
+| `tools/` | `validate.mjs`, `render-png.mjs`, `line-to-layout.mjs`, `make-sprites.mjs`, `build-index.mjs`, `make-parts.mjs`. |
 
 ## Coordinates
 
@@ -67,7 +65,7 @@ Markers for bottlenecks:
 
 ## Worked example: Plant 4, a press shop
 
-`examples/plant-4-press-shop.json`, rendered at `renders/plant-4-press-shop.png`.
+`examples/plant-4-press-shop.json`. Composed files go in `renders/`, which git ignores.
 
 1. Building 48 x 28 with columns every 12 units along `x` and at 0, 14, 28 across.
 2. Six departments: Coil store (buffer) and Blanking at the back left, Press line at the back right, Dispatch (buffer), Weld cells and Inspection along the front. A main aisle at `y` 12.8 to 15.2 and a cross aisle at `x` 10.3 to 11.7.
@@ -84,7 +82,7 @@ If you only know the order of machines on a line, write a line spec (see `exampl
 
 1. Add an archetype to `composer/lib/archetypes-plant.mjs`: `footprint(params)`, `height(params)` and `draw(ctx, params)` using the helpers in `composer/lib/iso.mjs`. Keep the clay style: flat faces from the palette, 1 px edges, no gradients, no text.
 2. `node tools/make-sprites.mjs <type>` draws its five state sprites into `parts/machines/` and updates `tools/machine-manifest.json`.
-3. `node tools/build-index.mjs` rebuilds `index.json`. `node tools/parts-sheet.mjs` rebuilds the sheet.
+3. `node tools/build-index.mjs` rebuilds `index.json`.
 
 ## Rules that do not bend
 

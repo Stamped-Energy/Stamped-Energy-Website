@@ -1,10 +1,11 @@
 // Builds kit/index.json: every part with id, file, category, kind, anchor, ports, footprint,
 // allowed states and colour tokens. Machines come from the sprite manifest; parametric parts
 // from tools/parts.generated.json (written by make-parts.mjs).
+import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
 import path from 'node:path';
 import { C30 } from '../composer/lib/iso.mjs';
-const K = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const K = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const man = JSON.parse(fs.readFileSync(path.join(K, 'tools', 'machine-manifest.json'), 'utf8'));
 const tpl = JSON.parse(fs.readFileSync(path.join(K, 'tools', 'parts.generated.json'), 'utf8'));
 const U = man.unit; // pixels per grid unit in the sprite files

@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Stamped × Northline Forgings</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="stamped:tokens.css">
+<link rel="stylesheet" href="stamped:parts.css">
+<link rel="stylesheet" href="stamped:deck.css">
+<script src="stamped:charts.js"></script>
+</head>
+<body data-gallery>
+<!-- Every slide layout in the kit, filled in for a made-up plant. Keep the slides you need, delete the rest,
+     and change words and numbers. README.md says which layout suits which message. -->
+
+<section class="slide dark" data-layout="cover-dark">
+  <div class="stage">
+    <div>
+      <h1>Stamped × Northline</h1>
+      <p class="sub quiet">AI for plant operations, from the billet heater to dispatch.</p>
+    </div>
+    <img class="machine" src="stamped:machine/forging-press/dark" alt="Four-column hydraulic forging press">
+  </div>
+  <div class="base quiet"><span>Engineering walkthrough</span><span>January 2027</span></div>
+</section>
+
+<section class="slide" data-layout="cover-light">
+  <div class="brand"><img src="stamped:art/mark.svg" alt="">Stamped</div>
+  <div class="stage">
+    <div>
+      <h1>More good parts from every line</h1>
+      <p class="sub">Stamped finds what could run better in your plant, recommends improvements and tests them before the line changes.</p>
+    </div>
+    <img class="machine" src="stamped:machine/bogie-furnace/light" alt="Bogie hearth furnace">
+  </div>
+  <div class="base"><span>Prepared for Northline Forgings</span><span>January 2027</span></div>
+</section>
+
+<section class="slide" data-layout="statement">
+  <div class="stage">
+    <h2>Losses are found late. A good fix does not stay good.</h2>
+    <div class="stage c3">
+      <div class="rows"><div><div class="name">Found at inspection</div><p >The batch leaves the line looking fine. By the time the lab sees it, the steel, the energy and the shift are gone.</p></div></div>
+      <div class="rows"><div><div class="name">Studied on a few machines</div><p >Even well-run plants study only a handful of machines. Whatever meets the standard is left as it is.</p></div></div>
+      <div class="rows"><div><div class="name">Fixed once, then drifts</div><p >New parts, new material and worn tools move the line. Nobody has the hours to tune it again.</p></div></div>
+    </div>
+  </div>
+  <footer class="foot"><img src="stamped:art/mark.svg" alt=""><b>Stamped</b></footer>
+</section>
+
+<section class="slide" data-layout="route">
+  <div class="head"><h2>The defect starts at the heater. You see it at inspection.</h2></div>
+  <div class="stage" style="grid-template-rows:minmax(0,1fr) auto;gap:48px">
+    <div class="stage" style="grid-template-columns:1fr 2fr">
+      <div class="stack" style="justify-content:space-between"><div><div class="big" style="font-size:240px;margin-left:-8px">3.4%</div><p style="font-size:32px;line-height:1.3;margin-top:16px;max-width:22ch">of forgings scrapped at inspection, October to December</p></div></div>
+      <div class="stack"><st-chart class="fill" type="grid" source="illustrative" alt="1,000 forgings, 34 of them scrapped" data='{"total":1000,"cols":50,"marked":34}'></st-chart><p class="note" style="margin-top:16px">Each square is one forging in 1,000. The 34 orange ones are scrapped.</p></div>
+    </div>
+    <div class="route" style="grid-template-columns:repeat(5,minmax(0,1fr))">
+      <ol class="steps"><li class="now"><span class="name" style="font-size:32px">Heat</span>Temperature decides the defect</li><li><span class="name" style="font-size:32px">Forge</span>Looks like any good part</li><li><span class="name" style="font-size:32px">Trim</span>Press hours are spent</li><li><span class="name" style="font-size:32px">Treat</span>Furnace energy is spent</li><li class="now"><span class="name" style="font-size:32px">Inspect</span>The first time anyone knows</li></ol>
+      <div class="span" style="grid-column:2/5">Work spent on parts that are already lost</div>
+    </div>
+  </div>
+  <footer class="foot"><img src="stamped:art/mark.svg" alt=""><b>Stamped</b><span>Illustrative figures</span></footer>
+</section>
+
+<section class="slide" data-layout="agents">
+  <div class="head"><h2>Four agents on one world model</h2><p>Every shift they look for lost parts, time and energy, and test each fix on the model first.</p></div>
+  <div class="stage c4">
+    <div class="plate"><div class="row"><span class="name" style="font-size:32px">Process</span><span class="chip hot">New setting</span></div>
+      <st-chart class="fill" style="margin:32px 0" type="response" source="illustrative" alt="Good parts against billet temperature, with a proposed setting inside the signed band" data='{"unit":"°C","band":[1160,1230],"now":1178,"proposed":1204,"points":[[1130,52],[1150,61],[1178,76],[1204,88],[1225,82],[1250,64]]}'></st-chart>
+      <p>Finds the setting each part runs best at.</p></div>
+    <div class="plate"><div class="row"><span class="name" style="font-size:32px">Quality</span><span class="chip hot">Drift flagged</span></div>
+      <st-chart class="fill" style="margin:32px 0" type="drift" source="illustrative" alt="Lot readings climbing towards the hardness limit, flagged three lots before they reach it" data='{"limit":44,"limitLabel":"Hardness limit","min":30,"flagged":3,"values":[34,35,33.6,34.8,34.2,35.5,35,34.9,35.8,36.4,38,39.6,41.3]}'></st-chart>
+      <p>Catches a drift while the batch can still be saved.</p></div>
+    <div class="plate"><div class="row"><span class="name" style="font-size:32px">Planning</span><span class="chip hot">Order changed</span></div>
+      <st-chart class="fill" style="margin:32px 0" type="gantt" source="illustrative" alt="Three lines across a shift, with jobs moved after a stop on line A" data='{"from":6,"to":14,"ticks":[[6,"06:00"],[10,"10:00"],[14,"14:00"]],"lines":[{"name":"A","jobs":[{"from":6,"to":8.5},{"from":8.5,"to":10,"kind":"stop"},{"from":10,"to":14}]},{"name":"B","jobs":[{"from":6,"to":9},{"from":9,"to":12,"kind":"moved","label":"Moved"},{"from":12,"to":14}]},{"name":"C","jobs":[{"from":6,"to":10.5},{"from":10.5,"to":14}]}]}'></st-chart>
+      <p>Works out what to run next when a machine stops.</p></div>
+    <div class="plate"><div class="row"><span class="name" style="font-size:32px">Maintenance</span><span class="chip">Wear watch</span></div>
+      <st-chart class="fill" style="margin:32px 0" type="wear" source="illustrative" alt="Vibration rising towards the watch limit, with the fix planned before it" data='{"limit":8,"values":[2.1,2.2,2.1,2.4,2.5,2.6,3.1,3.7,4.4,5.2,6.1,7],"watch":3,"planned":2}'></st-chart>
+      <p>Names the part wearing out and the cheapest time to fix it.</p></div>
+  </div>
+  <footer class="foot"><img src="stamped:art/mark.svg" alt=""><b>Stamped</b><span>Illustrative data. Energy is counted inside all four agents.</span></footer>
+</section>
+
+<section class="slide" data-layout="machine">
+  <div class="head"><h2>The model starts from your records</h2><p>Nothing new goes on the press. Stamped reads what the plant already keeps.</p></div>
+  <div class="stage c75">
+    <div class="plate" style="padding:24px"><img class="machine fill" src="stamped:machine/forging-press/light" alt="Forging press with the pressure transducer marked in orange">
+      <p class="note">1,600 t forging press. The orange part is the pressure transducer the model reads every stroke.</p></div>
+    <div class="rows stack" style="justify-content:space-between">
+      <div><div class="row"><span class="name">Press and heater logs</span><span class="src">OPC</span></div><p style="font-size:28px">Force, stroke and billet temperature for every forging</p></div>
+      <div><div class="row"><span class="name">Orders and routings</span><span class="src">ERP</span></div><p style="font-size:28px">Part, grade, quantity and promised date</p></div>
+      <div><div class="row"><span class="name">Lab and inspection sheets</span><span class="src">XLSX</span></div><p style="font-size:28px">Hardness, defects and which lot they came from</p></div>
+      <div><div class="row"><span class="name">Power meters</span><span class="src">kWh</span></div><p style="font-size:28px">Energy for each line, set against good parts</p></div>
+      <div><div class="row"><span class="name">Paper registers</span><span class="src">Scan</span></div><p style="font-size:28px">Die changes, stops and shift notes</p></div>
+    </div>
+  </div>
+  <footer class="foot"><img src="stamped:art/mark.svg" alt=""><b>Stamped</b></footer>
+</section>
+
+<section class="slide" data-layout="check">
+  <div class="head"><h2>Tested on the model, then approved by your team</h2></div>
+  <div class="stage"><article class="act wide" style="--s:24px"><div class="see"><p>30 fixes tried on the model, 11 cleared every limit</p><st-chart type="verify" source="illustrative" alt="30 proposals: 7 stop at temperature, 7 at load, 5 at cycle time, 11 are safe and one is best" data='{"limits":[{"name":"Heat","stops":7},{"name":"Load","stops":7},{"name":"Cycle","stops":5}],"safe":11}'></st-chart></div><div class="say"><div class="who"><span><b>Process agent</b>, press line 1</span><span class="chip hot">Needs a decision</span></div><h3 class="do">Raise the heater from 1,178 to 1,204 °C</h3><p>Billets are reaching the press too cold. Exit temperature fell 26 °C after the 09:40 stop.</p><div class="get"><p>Scrap if left<b>3.4%</b></p><p class="new">With the change<b>2.3%</b></p></div><dl><dt>Limits</dt><dd>1,160 to 1,230 °C, signed by the process head</dd><dt>Records</dt><dd>Heater log, press force, lot 2214 inspection sheet</dd><dt>Undo</dt><dd>Back to 1,178 °C from the next billet</dd></dl><div class="actions"><span class="go">Approve 1,204 °C</span><span>Change the value</span><span>Decline</span></div></div><ol class="life"><li class="done"><b>Noticed</b>09:52, exit pyrometer</li><li class="done"><b>Tested on the model</b>10:05, 30 fixes</li><li class="now"><b>Waiting for you</b>The process head signs</li><li><b>Measured</b>Next six lots</li></ol></article></div>
+  <footer class="foot"><img src="stamped:art/mark.svg" alt=""><b>Stamped</b><span>Illustrative run and finding</span></footer>
+</section>
+
+<section class="slide" data-layout="surfaces">
+  <div class="head"><h2>What your team sees</h2><p>Plain questions, and choices compared before anything moves.</p></div>
+  <div class="stage c2">
+    <div class="panel ask" style="gap:24px">
+      <div class="name" style="font-size:32px">Ask the plant anything</div>
+      <div class="q">Why did scrap jump on Tuesday night?</div>
+      <div class="a"><b>Lot 2214 ran cold for 40 minutes.</b> The heater was held at 1,178 °C after the 21:10 stop, and 31 of the 38 rejected parts came from that window. Press force rose 9% over the same time, which fits cold billets.</div>
+      <div class="from">From <span class="chip">Heater log</span><span class="chip">Press force</span><span class="chip">Inspection sheet</span></div>
+      <st-chart class="fill" type="trend" source="illustrative" alt="Billet exit temperature falling after the 21:10 stop" data='{"unit":"°C","from":1140,"x":["20:30","20:50","21:10","21:30","21:50","22:10","22:30"],"series":[{"name":"Exit","focus":true,"values":[1206,1204,1205,1172,1176,1181,1203]}],"event":{"at":2,"label":"Line stop"}}'></st-chart>
+    </div>
+    <div class="stack" style="gap:32px">
+      <div class="panel" style="gap:24px;flex:1.35">
+        <div class="row"><span class="name" style="font-size:32px">Try a rush order on the model</span><span class="chip hot">Option B holds the date</span></div>
+        <table class="table tall"><thead><tr><th></th><th>A: keep the plan</th><th class="us">B: swap two jobs</th></tr></thead><tbody>
+          <tr><td>Rush order ready</td><td>Friday 18:00</td><td class="us">Thursday 14:00</td></tr>
+          <tr><td>Other orders late</td><td>1</td><td class="us">0</td></tr></tbody></table>
+      </div>
+    </div>
+  </div>
+  <footer class="foot"><img src="stamped:art/mark.svg" alt=""><b>Stamped</b><span>Illustrative screens</span></footer>
+</section>
+
+<section class="slide" data-layout="matrix">
+  <div class="head"><h2>One model, four shops</h2><p>A gain in one bay is counted against what it does to the next.</p></div>
+  <div class="stage">
+    <table class="table tall"><thead><tr><th style="width:17%">Agent</th><th>Forge shop</th><th>Heat treatment</th><th>Machining</th><th>Whole plant</th></tr></thead><tbody>
+      <tr><td><span class="name" style="font-size:32px">Process</span></td><td>Heater and press settings each part runs best at</td><td>Furnace zones held where good batches ran</td><td>Coolant and cycle settings for each part family</td><td>Settings balanced across upstream and downstream</td></tr>
+      <tr><td><span class="name" style="font-size:32px">Quality</span></td><td>A lot heading for scrap while strokes can still be saved</td><td>A load likely to fail its hardness check</td><td>Size drift before the gauge catches it</td><td>A defect traced from dispatch back to the billet</td></tr>
+      <tr><td><span class="name" style="font-size:32px">Planning</span></td><td>Die changes grouped to cut heater idling</td><td>Loads matched to furnace capacity</td><td>Queues cleared in order of promised date</td><td>A new job order when a press stops or a rush order lands</td></tr>
+      <tr><td><span class="name" style="font-size:32px">Maintenance</span></td><td>Die and press wear from force and stop history</td><td>Burner and fan wear before a breakdown</td><td>Spindle vibration against its healthy run</td><td>The cheapest planned window for each fix</td></tr>
+    </tbody></table>
+  </div>
+  <footer class="foot"><img src="stamped:art/mark.svg" alt=""><b>Stamped</b></footer>
+</section>
+
+<section class="slide" data-layout="results">
+  <div class="head"><h2>Results from plants like yours</h2></div>
+  <div class="stage" style="grid-template-columns:600px 1fr;gap:64px">
+    <div class="plate" style="padding:32px 40px"><div class="row" style="align-items:flex-end;min-height:136px"><span class="big" style="font-size:128px;color:var(--orange)">40%</span><span style="text-align:right"><b>Less scrap, up to</b><br>Quality agent</span></div>
+      <st-chart class="fill" style="margin-top:40px" type="grid" source="published" alt="100 scrapped parts, 40 of them no longer scrapped" data='{"total":100,"cols":10,"marked":40}'></st-chart>
+      <p class="note" style="margin-top:24px">100 parts that used to be scrapped. The orange ones are now good.</p></div>
+    <div class="rows stack" style="justify-content:space-between">
+      <div style="grid-template-columns:280px 1fr;align-items:center"><span class="big" style="font-size:96px">30%</span><div><div class="name">Less downtime, up to</div><p>Maintenance agent, by fixing the part before it stops the line</p></div></div>
+      <div style="grid-template-columns:280px 1fr;align-items:center"><span class="big" style="font-size:96px">20%</span><div><div class="name">More orders on time, up to</div><p>Planning agent, by changing the job order as the shift changes</p></div></div>
+      <div style="grid-template-columns:280px 1fr;align-items:center"><span class="big" style="font-size:96px">20%</span><div><div class="name">Lower energy costs, up to</div><p>Counted across all four agents</p></div></div>
+      <div style="grid-template-columns:280px 1fr;align-items:center"><span class="big" style="font-size:96px">15%</span><div><div class="name">Better process efficiency, up to</div><p>Process agent, by holding each part at its best setting</p></div></div>
+    </div>
+  </div>
+  <footer class="foot"><img src="stamped:art/mark.svg" alt=""><b>Stamped</b><span>Seen across plants using Stamped.</span></footer>
+</section>
+
+<section class="slide" data-layout="proof">
+  <div class="head"><h2>Overheating scrap, cut by more than half</h2></div>
+  <div class="stage c57">
+    <div class="stack" style="justify-content:space-between">
+      <div><div class="big" style="font-size:240px;color:var(--orange);margin-left:-12px">54%</div><p style="font-size:40px;line-height:1.25;margin-top:32px;max-width:20ch">less overheating scrap on one forging line</p></div>
+      <div class="rows"><div><p style="font-size:28px">Every change is tested on the model before the line sees it.</p></div><div><p style="font-size:28px">Your team approves each change, and can switch it off.</p></div></div>
+    </div>
+    <div class="plate" style="padding:48px"><span class="label" style="font-size:24px">Overheating scrap, share of parts forged</span>
+      <st-chart class="fill" style="margin-top:32px;font-size:32px" type="bars" source="measured" alt="Overheating scrap fell from 2.8% to 1.3%" data='{"unit":"%","rows":[{"label":"Before Stamped","value":2.8},{"label":"With Stamped","value":1.3,"focus":true}]}'></st-chart></div>
+  </div>
+  <footer class="foot"><img src="stamped:art/mark.svg" alt=""><b>Stamped</b><span>One forging line. The plant is not named.</span></footer>
+</section>
+
+<section class="slide" data-layout="compare">
+  <div class="head"><h2>It works on top of what you have</h2><p>ERP, SCADA and SPC record the run. None of them was built to improve the next one.</p></div>
+  <div class="stage">
+    <table class="table tall"><thead><tr><th style="width:24%">On the floor</th><th style="width:36%">Today</th><th class="us">With Stamped</th></tr></thead><tbody>
+      <tr><td>When scrap is caught</td><td>At inspection, once the batch is finished</td><td class="us">During the run, while the batch can still be saved</td></tr>
+      <tr><td>How a change is tried</td><td>On the live line, with real steel</td><td class="us">On the model first, then on the line once approved</td></tr>
+      <tr><td>Who finds the cause</td><td>An engineer, one lot at a time</td><td class="us">The agents, for every lot, with the records beside it</td></tr>
+      <tr><td>What happens to a good setting</td><td>It lives with the best shift</td><td class="us">It is kept, checked and carried to every shift</td></tr>
+      <tr><td>What stays the same</td><td>Your ERP, MES, SCADA and scheduling tools</td><td class="us">All of them. Stamped reads their records</td></tr>
+    </tbody></table>
+  </div>
+  <footer class="foot"><img src="stamped:art/mark.svg" alt=""><b>Stamped</b></footer>
+</section>
+
+<section class="slide" data-layout="plan">
+  <div class="head"><h2>A 12-week pilot on one line</h2><p>One press line, your own records and a result you can check.</p></div>
+  <div class="stage" style="grid-template-rows:1fr auto">
+    <st-chart type="plan" source="planned" style="font-size:24px" alt="Twelve week pilot plan with three decision points" data='{"unit":"Week","count":12,"rows":[{"label":"Site survey","from":1,"to":1},{"label":"Connect the records","from":2,"to":3},{"label":"Fit and check the model","from":3,"to":5},{"label":"Agents on every shift","from":6,"to":12,"focus":true},{"label":"Measure against matched lots","from":8,"to":12}],"gates":[{"at":1,"label":"Line agreed"},{"at":5,"label":"Model accepted"},{"at":12,"label":"Result review"}]}'></st-chart>
+    <div class="stage c3"><div class="rows"><div><div class="name">From your side</div><p>Exports, one named engineer and an hour a week</p></div></div><div class="rows"><div><div class="name">From Stamped</div><p>Survey, model, agents and a weekly review on site</p></div></div><div class="rows"><div><div class="name">At the end</div><p>Scrap and energy against matched lots, in your numbers</p></div></div></div>
+  </div>
+  <footer class="foot"><img src="stamped:art/mark.svg" alt=""><b>Stamped</b><span>Example plan</span></footer>
+</section>
+
+<section class="slide" data-layout="price">
+  <div class="head"><h2>What the pilot costs</h2></div>
+  <div class="stage c57">
+    <div class="stack" style="justify-content:space-between"><div><div class="big" style="font-size:128px">₹5,90,000</div><p style="font-size:28px;margin-top:24px">for 12 weeks on one press line, including 18% GST</p></div>
+      <div class="rows"><div><div class="name">60% to start</div><p>₹3,54,000, before the site survey</p></div><div><div class="name">40% at the result review</div><p>₹2,36,000, in week 12</p></div><div><div class="name">No new hardware</div><p>The pilot runs on records the plant already keeps</p></div></div></div>
+    <div class="stack"><table class="table num tall"><thead><tr><th>Item</th><th class="r">Amount</th></tr></thead><tbody>
+      <tr><td>Site survey and record check</td><td class="r">₹75,000</td></tr><tr><td>Model of one press line, fitted to your runs</td><td class="r">₹1,75,000</td></tr><tr><td>Four agents on every shift, weeks 6 to 12</td><td class="r">₹2,00,000</td></tr><tr><td>Weekly review and result report</td><td class="r">₹50,000</td></tr><tr><td>GST at 18%</td><td class="r">₹90,000</td></tr><tr class="total"><td style="font-size:32px">Total</td><td class="r" style="font-size:32px">₹5,90,000</td></tr></tbody></table></div>
+  </div>
+  <footer class="foot"><img src="stamped:art/mark.svg" alt=""><b>Stamped</b><span>Example amounts, valid for 30 days</span></footer>
+</section>
+
+<section class="slide orange" data-layout="close">
+  <div class="stage" style="align-content:space-between">
+    <h2>See Stamped on your own plant data</h2>
+    <ol class="steps" style="gap:32px"><li><span class="name">Book a site survey</span>Walk the line that costs you most with the people who run it.</li><li><span class="name">Share three months of records</span>Exports are enough. No new sensors and no link to your controllers.</li><li><span class="name">See where it loses parts</span>A read-out from your own records, before you commit to a pilot.</li></ol>
+    <div class="base"><span class="brand"><img src="stamped:art/mark-white.svg" alt="">Stamped</span><span>stamped.work</span></div>
+  </div>
+</section>
+
+<script src="stamped:deck.js"></script>
+</body>
+</html>

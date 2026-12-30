@@ -1095,3 +1095,86 @@ The owner's likes and dislikes are listed in `docs/design/QUALITY_BAR.md` under 
 - Sync short pointers into `DESIGN.md`, `docs/design/brand-tokens.md`, `docs/design/QUALITY_BAR.md` and `design-library/mascot/README.md`.
 
 **Scope note:** the zero blue and green rule applies to decks and static collateral. It does not change the product UI's own semantic colours.
+
+## ADR-068: One kit for decks and client documents (29 Dec 2026)
+
+**Context:** The library had 953 files and a lot of written rules, but nothing to start a deck or document from. Each client deck and proposal copied an earlier one and drifted. The two December proposals each carried about 23 text sizes, some under 8pt, on a retired cream ground. The rules for slides also disagreed with the approved engineering deck in a few places.
+
+**Decision:**
+- Add `design-library/collateral/`: one token file, one set of parts, 15 slide layouts, four A4 starters (proposal, one-pager, case study, note), 11 charts drawn from their data, and one command that builds a self-contained HTML file, a PDF and page pictures.
+- The same command checks the result and stops on broken rules: fonts, sizes, colours, contrast, overlaps, cut-off text, blank areas, unlabelled example data, retired words, placeholders and leftover starter text.
+- Client files refer to the kit and never copy its CSS. The build puts everything inside the finished file.
+- Add `design-library/START_HERE.md` as the single entry point for web, product, deck and document work.
+- Keep from the approved deck: large working charts for each agent, native product screens, the verification plot. Do not keep: the coloured stripe down one edge of its finding card, white cards inside grey plates, and text sizes off the scale. Sequences are ruled steps, not boxes with arrows.
+- Mark `tokens/stamped-tokens.yaml` as superseded.
+
+**Trade-offs:** Pages have a fixed size, so long text must be split by hand. The kit exports PDF and HTML, not PowerPoint. The check finds faults, not weak design, so every page still needs a look at full size.
+
+**Public repository:** the starters use a made-up plant. Client work is made in the private `stamped-external` repository.
+
+## ADR-069: The kit covers everything the company makes (30 Dec 2026)
+
+**Context:** The owner asked for a library that covers sites, decks, documents, videos and anything else a company makes, with many things to refer to, so that agents choose from good examples instead of inventing. They also asked for independent reviews and for nothing useless in it.
+
+**Decision:**
+- Add 48 patterns in `design-library/collateral/patterns/`. Each says one thing, shows a real claim as its title, and states when to use it and when not. They work at any size: slide, page, post, print, film or web page.
+- Grow the starters from 4 documents and a deck to 15, adding posts, print and stall pieces, film, email, landing page, quotation, review, datasheet, letter and brochure.
+- Add 15 chart types, 26 in all. New ones include the model against measurements, matched pairs of lots, every part hour by hour, where a bad lot went, and what waits at each machine.
+- Make 78 existing drawings callable by name, with the crop for each large machine and what its orange part is.
+- Export video from a web page, frame by frame, with the frames written to disk before encoding.
+- Add `IDEAS.md` (what to show and in what order) and `WEB_SECTIONS.md` (which live section says what). Search with `stamped.mjs ideas`, look up a chart with `stamped.mjs chart`.
+- One orange item in a view. If two things are orange, neither leads.
+
+**How it was checked:** four independent reviewers: a design critic, a usefulness audit, and two people-like tests where an agent with no background made a cement deck, a carousel, an event page, a stall film, a roll-up and a review. The design critic then looked again (7.5 for patterns and 7 for starters, up from 6.5) and found ten titles or numbers that contradicted their picture. Those were corrected and four more patterns cut.
+
+**Trade-offs:** The check cannot tell whether a number in a sentence is true or a design is good. Process plants have few small machine drawings: no raw mill, preheater or silo. Without ffmpeg installed, video comes out as `.webm`.
+
+## ADR-070: The library keeps only what is in use, and it is for design, not copy (30 Dec 2026)
+
+**Context:** About half the library was older rounds of design and copies of other repositories: a brand book and boards in retired typefaces, film sources, product styles, superseded tokens, research notes, and drawings a command can make again. Agents had to read past it, and it contradicted the current rules. One folder and one script held real company names in a public repository.
+
+**Decision:**
+- Remove `brand/`, `components/`, `motion/`, `tokens/`, `gallery/`, `machines/exploded/`, the split machine parts, the product copy of the mascot, and the unused parts of `twin-kit/`. Also remove the two old "limits" pictures that showed orange on black.
+- Keep what is used: `collateral/`, `kit/`, `machines/anatomy/`, `twin-kit/prototype-kit/`, `mascot/`, `share-image/`, `scripts/`.
+- Move the mascot engine and its licence to `mascot/`. `split-machines.mjs` still makes the machine parts when someone needs them; git ignores the result.
+- The library is for design. Words come from the copy guide in `stamped-external` and from `lib/content/`. Example words here are not approved copy.
+- One version of each thing: whoever adds a better one removes the old one in the same change.
+
+**Trade-offs:** The removed files remain in git history before this commit, which also means the company names do. Removing them from history would need a rewrite of a shared public branch. The index no longer scans for company names, because the list of names was itself the leak, so people must check for them.
+
+## ADR-071: No generic pictures (30 Dec 2026)
+
+**Context:** The owner rejected the landing page's opening picture, a casting drawn from a rounded box and circles, as "very generic AI stuff", and found the words too long.
+
+**Decision:**
+- Remove that drawing and its chart type, and three patterns with the same fault: a drawn phone, a four-step cycle and a flowchart of boxes.
+- A picture must be a counted number, a real reading, one of our machine drawings, a real product screen, or the client's own drawing or photograph. The list of what never goes in is in `design-library/IDEAS.md`.
+- The build stops on pictures drawn on the page from basic shapes.
+- Add the `hours` chart and the `hour-by-hour` pattern: every part made, one square each, so the bad hour shows itself.
+- Headlines of about six words, with one short sentence under them.
+
+**Trade-offs:** The check catches shapes drawn on the page. It cannot catch a generic picture brought in as an image file, so a person still has to look.
+
+## ADR-072: Action cards carry the whole decision, with a picture that proves it (30 Dec 2026)
+
+**Context:** The owner found the approval cards too thin: a title, one band chart, two facts and three buttons.
+
+**Decision:**
+- One content order: who and by when, the action, why, what happens if left and if changed, then limits, cost or risk, records and undo where they apply, and the buttons.
+- Three formats: `act wide` (with progress steps), `act tall` and `act line`. One replaces the `finding` card everywhere; its styles are removed.
+- Eight new chart types (`runs`, `futures`, `window`, `lots`, `options`, `order`, `spectrum`, `day`), the existing `heat` and the machine drawings give the pictures.
+- `starters/action-cards.html` holds ten finished examples.
+
+**Trade-offs:** A full card needs room. In a small box use `line`, which drops detail, and give `options` three rows. All figures are illustrative and need an engineer's check.
+
+## ADR-073: The small block machines are icons, never pictures (30 Dec 2026)
+
+**Context:** The owner rejected a small block-drawn hobbing machine on a carousel card as cheap and generic, the second time this kind of figure was turned down. ADR-071 had banned hand-drawn shapes on the page but let the kit's own 49 block machines through.
+
+**Decision:**
+- Pictures are the detailed machine drawings, shown large, or real counts and readings.
+- The block machines stay for use as icons only: 64px or smaller, beside words. The build gives an error above that, and flags any other simple SVG for a person to look at.
+- Replace all of them in `line-map`, `plant-shops`, the landing page, the carousel, the LinkedIn cover and the stall back wall.
+- Add `stamped:machine/<name>/plain` (no orange) and the `stacks` chart, one square for each part.
+
+**Trade-offs:** There are 18 detailed machines and none for die casting, gear cutting, paint or welding. Those need the client's own photograph or a count until someone draws them.

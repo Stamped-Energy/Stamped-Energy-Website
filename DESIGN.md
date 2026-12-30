@@ -166,7 +166,7 @@ Runtime chrome: `styles/theme.css` only. Do not introduce competing corals or se
 - **Contrast on orange:** On `#F75440` orange fills, white text only: primary buttons >= 14px weight 600 (brand exception), full orange bands/footer >= 24px (3.33:1 WCAG large text). No small white text on orange, and no dark/obsidian text or buttons on orange.
 - **Orange contrast ratio (26 Dec 2026):** White on `#F75440` is **3.33:1**. It is allowed on primary buttons as a brand exception (keep labels 14px weight 600 or larger). On full orange bands and the orange footer it is allowed **only when the text is 24px or larger** (WCAG AA large text, 3:1). Never put small white text (under 24px) on `#F75440`; use a larger size, or move that text onto white or obsidian.
 - **Small orange text:** Use `--accent-text` `#C2361F` (Pending runtime wire-up in `styles/theme.css`.) for orange text under 24px on light surfaces. It is 5.47:1 on `#FFFFFF` and 5.06:1 on `#F6F6F7`, so it passes WCAG AA. Keep `#F75440` for fills, marks, and large text (24px or larger).
-- **Brand colour pairing (Vinayak, 26 Dec 2026):** **DO NOT put `#F75440` orange on top of `#0B0E11` black/obsidian.** Even though `#F75440` on `#0B0E11` passes WCAG at 5.80:1, it is disallowed by Stamped's brand pairing rule. Use orange on white, white on orange (buttons >= 14px weight 600, or bands >= 24px), or white on black. Orange marks, icons, curves or text on an obsidian chapter are recoloured white. `design-library/kit/reference/home-limits-desktop.jpg` and `design-library/kit/reference/home-limits-phone.jpg` are legacy frames from before 26 Dec 2026 that show orange on an obsidian chapter. They are pending Vinayak's call and must NOT be copied for new work.
+- **Brand colour pairing (Vinayak, 26 Dec 2026):** **DO NOT put `#F75440` orange on top of `#0B0E11` black/obsidian.** Even though `#F75440` on `#0B0E11` passes WCAG at 5.80:1, it is disallowed by Stamped's brand pairing rule. Use orange on white, white on orange (buttons >= 14px weight 600, or bands >= 24px), or white on black. Orange marks, icons, curves or text on an obsidian chapter are recoloured white.
 
 ## 3. Typography
 
@@ -201,7 +201,7 @@ Loaded in `app/layout.tsx`; wired in `app/globals.css`.
 
 ## 4. Motion & easing
 
-Spec: [`docs/design/v2-handoff/FORGIS_MOTION_STUDY.md`](v2-handoff/FORGIS_MOTION_STUDY.md). Prototype: [`motion-prototype.html`](v2-handoff/motion-prototype.html) (superseded).
+Spec: [`docs/design/v2-handoff/FORGIS_MOTION_STUDY.md`](docs/design/v2-handoff/FORGIS_MOTION_STUDY.md). Prototype: [`motion-prototype.html`](docs/design/v2-handoff/motion-prototype.html) (superseded).
 
 ```css
 --ease-expo-out: cubic-bezier(0.19, 1, 0.22, 1);
@@ -251,7 +251,7 @@ The navigation bar retracts to a centred mark on scroll (`EditorialNavbar.tsx`).
 
 ## 5b. Core Fundamentals (Enforceable Rules)
 
-These rules apply to every new Stamped screen, page, board, deck and graphic. They are written as DO / DO NOT so an agent can check them without judgement calls. Where an older document, board or frame disagrees, this section wins. A short version is in [`docs/design/brand-tokens.md`](docs/design/brand-tokens.md).
+These rules apply to every new Stamped screen, page, board, deck and graphic. They are written as DO / DO NOT so an agent can check them without judgement calls. Where an older document, board or frame disagrees, this section wins, except for anything made with [`design-library/collateral/`](design-library/collateral/README.md), where the kit wins. A short version is in [`docs/design/brand-tokens.md`](docs/design/brand-tokens.md).
 
 The **Law of Earned Ink** (every mark must trace to a real number, a real physical artifact, or typographic hierarchy), five falsifiable pre-ship tests, the **Hard SVG Rule for Agents**, the cold-start "What to do instead" decision table, positive visual-weight primitives (`#F6F6F7` plates, real machine anatomy drawings capped at 1 to 2 per deck/page, 10x10 counted-mark grids, to-scale bars, straight-mark diagnostics, plain typographic engineering specification ledgers, and dark/orange bookends), static-canvas layout archetypes, and medium-translation rules live in [`docs/design/STATIC_CANVAS_AND_VISUAL_WEIGHT.md`](docs/design/STATIC_CANVAS_AND_VISUAL_WEIGHT.md).
 
@@ -321,7 +321,6 @@ The **Law of Earned Ink** (every mark must trace to a real number, a real physic
 - **DO NOT put `#F75440` orange on top of `#0B0E11` black or obsidian.** This covers orange text, marks, icons, curves, chart lines and buttons on an obsidian ground.
 - Even though `#F75440` on `#0B0E11` passes WCAG at **5.80:1**, it is disallowed by Stamped's brand pairing rule. Passing contrast is not a reason to use it.
 - DO use orange on white, white on orange (buttons >= 14px weight 600, or bands >= 24px), or white on black.
-- `design-library/kit/reference/home-limits-desktop.jpg` and `design-library/kit/reference/home-limits-phone.jpg` are legacy frames from before 26 Dec 2026 that show orange on an obsidian chapter. They are pending Vinayak's call and **must NOT be copied** for new work.
 
 ### 7. Fixed nav mark
 

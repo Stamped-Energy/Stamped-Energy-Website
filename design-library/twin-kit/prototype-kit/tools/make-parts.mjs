@@ -2,10 +2,11 @@
 // markers, labels) and tokens.json. Each part is a small SVG whose {{placeholders}} the composer
 // fills with projected geometry. Edit a part file to restyle every plant that uses it.
 // Re-running this script overwrites the parametric parts; machines are separate sprites.
+import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
 import path from 'node:path';
 import { T, mix, palette } from '../composer/lib/tokens.mjs';
-const K = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const K = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const INK = (t) => mix(T.white, T.ink, t);
 const N = palette('normal'), DIM = palette('dimmed');
 

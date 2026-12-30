@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Find the bad hour | Stamped</title>
+<meta name="description" content="Stamped reads the records your foundry already keeps and shows which setting made the rejects.">
+<link rel="stylesheet" href="stamped:tokens.css"><link rel="stylesheet" href="stamped:parts.css"><link rel="stylesheet" href="stamped:site.css">
+<script src="stamped:charts.js"></script>
+</head>
+<body data-gallery>
+<!-- A page for one audience and one action. Each section is a different kind; keep five to eight and delete the rest. Agree the offer with a founder. Links: replace every href. -->
+<main class="site">
+  <nav class="nav"><span class="brand"><img src="stamped:art/mark.svg" alt="">Stamped</span><div><a class="far" href="#how">How it works</a><a class="far" href="#questions">Questions</a><a class="go" style="padding:12px 20px;font-size:16px" href="#visit">Book a visit</a></div></nav>
+  <!-- Hero: a few words, then the evidence. Every square is one casting, so the picture makes the point before the words do. -->
+  <section style="padding-top:48px"><div class="open"><h1>Find the bad hour</h1><div><p class="lead">Your shot log already shows when castings go porous.</p><a class="go" href="#visit">Book a visit</a></div></div>
+    <st-chart style="height:min(460px,96vw);font-size:16px" type="hours" source="illustrative" alt="Every casting made in 24 hours; 38 of 51 porous ones were made between 02:00 and 05:00" data='{"from":18,"made":[34,36,38,37,21,36,38,37,36,38,35,12,37,38,36,37,38,30,36,38,37,24,36,38],"bad":[0,1,0,2,0,1,0,1,9,21,8,1,0,0,1,0,2,0,1,0,1,0,2,0],"focus":[8,10],"label":"38 of 51 porous castings"}'></st-chart><p class="note" style="margin-top:12px">Each square is one casting from cell 3. Orange ones failed at X-ray. Illustrative.</p></section>
+  <!-- Cause: the same night, one more record. -->
+  <section><h2>The metal had gone cold</h2><st-chart style="height:min(360px,90vw)" type="trend" source="illustrative" alt="Metal temperature falling after cold ingots were charged at 02:00" data='{"unit":"°C","from":600,"x":["18:00","20:00","22:00","00:00","02:00","04:00","06:00","08:00","10:00","12:00","14:00","16:00"],"event":{"at":4,"label":"Cold ingots charged"},"series":[{"name":"Metal","focus":true,"values":[664,662,665,663,661,638,652,661,664,662,665,663]}]}'></st-chart><p class="note" style="margin-top:12px">Holding furnace, same 24 hours. Illustrative.</p></section>
+  <!-- How: three plain steps. -->
+  <section id="how" class="tint"><h2>How it works</h2><div class="three"><div class="topline"><p class="f3">Join</p><p>Your logs and sheets go on one clock.</p></div><div class="topline"><p class="f3">Model</p><p>We learn how your cells behave.</p></div><div class="topline" style="border-color:var(--orange)"><p class="f3 hot">Change</p><p>Your engineer approves each tested fix.</p></div></div></section>
+  <!-- Product: one real screen, not a collage. -->
+  <section><h2>One screen, one decision</h2><article class="act wide" style="--f3:32px"><div class="see"><p>Porous castings, by option tested</p><st-chart type="options" source="illustrative" alt="Five options tested; only ingot preheat keeps its whole likely range under 3% porous castings" data='{"unit":"%","limit":3,"limitLabel":"Target","rows":[{"label":"Do nothing","lo":5.1,"mid":5.8,"hi":6.5},{"label":"Slow the second phase","lo":4,"mid":4.9,"hi":6},{"label":"Hold metal 15 °C hotter","lo":2.8,"mid":3.6,"hi":4.6},{"label":"Vacuum 0.4 s longer","lo":2.2,"mid":3.1,"hi":4.3},{"label":"Preheat ingots to 160 °C","lo":1.9,"mid":2.4,"hi":2.9,"pick":true}]}'></st-chart></div><div class="say"><div class="who"><span><b>Quality agent</b>, casting cell 3</span><span class="chip hot">Needs a decision</span></div><h3 class="do">Preheat the ingots to 160 °C</h3><p>38 of 51 porous castings came in the three hours after a cold charge.</p><div class="get"><p>Porous if left<b>5.8%</b></p><p class="new">With the change<b>2.4%</b></p></div><dl><dt>Why this one</dt><dd>The only option whose whole range is under 3%</dd><dt>Cost</dt><dd>About 26 kWh for each tonne melted</dd><dt>Records</dt><dd>Melt log, shot log, X-ray sheet</dd><dt>Undo</dt><dd>Charge cold again, from the next ingot</dd></dl><div class="actions"><span class="go">Approve a one-week trial</span><span>Ask why</span><span>Decline</span></div></div><ol class="life"><li class="done"><b>Noticed</b>Monday, X-ray sheet</li><li class="done"><b>Tested on the model</b>Tuesday, five options</li><li class="now"><b>Waiting for you</b>The process head signs</li><li><b>Measured</b>One week, every casting</li></ol></article><p class="note" style="margin-top:12px">Example decision. Illustrative.</p></section>
+  <!-- Proof on black: white figures only, never orange. -->
+  <section class="dark"><h2>What plants have seen</h2><div class="four"><div><p class="soft">Up to</p><p class="f4">40%</p><p>less scrap</p></div><div><p class="soft">Up to</p><p class="f4">30%</p><p>less downtime</p></div><div><p class="soft">Up to</p><p class="f4">20%</p><p>lower energy costs</p></div><div><p class="soft">Up to</p><p class="f4">20%</p><p>more orders on time</p></div></div><p class="soft" style="margin-top:40px">Seen across plants using Stamped.</p></section>
+  <!-- Reach: what we read, beside one large machine drawing. Never a row of small ones. -->
+  <section class="two"><div><h2>We read what you already keep</h2><p class="lead">X-ray sheet, melt log, shot log and PLC tags.</p></div><img class="machine" style="object-view-box:inset(11% 7% 11% 5%);height:auto" src="stamped:machine/control-cabinet/light" alt="Control cabinet with the edge gateway beside the PLC in orange"></section>
+  <!-- Questions they will ask. Real ones only. -->
+  <section id="questions" class="two" style="align-items:start"><h2>Before you ask</h2><div><details open><summary>Do we need new sensors?</summary><p>Usually not. The survey will say.</p></details><details><summary>Can it change a machine setting by itself?</summary><p>No. Every change waits for the person you name.</p></details><details><summary>Where does our data stay?</summary><p>[PLACEHOLDER: hosting and retention, as agreed for this audience]</p></details></div></section>
+  <section id="visit" class="orange"><h2>Show us your worst die</h2><p class="f3" style="margin:32px 0;color:var(--white)">Two days on your floor. You keep the findings.</p><a class="go" href="mailto:[PLACEHOLDER]">Book a visit</a></section>
+  <footer class="foot"><span>Stamped, [PLACEHOLDER: registered address]</span><span>stamped.work</span></footer>
+</main>
+</body>
+</html>

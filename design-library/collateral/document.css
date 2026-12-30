@@ -1,0 +1,34 @@
+/* Stamped documents: A4. One .page is one printed page. Sizes allowed: 8 9 10 12 14 18 24 32 44 64 pt. */
+@page{size:210mm 297mm;margin:0}
+:root{--t:10pt;--s:9pt;--h:12pt;--u:4pt;--f5:64pt;--f4:32pt;--f3:18pt;--f2:12pt}
+html{background:#9BA0A6}
+.page{position:relative;width:210mm;height:297mm;margin:24px auto;overflow:hidden;background:var(--white);padding:16mm 18mm 22mm;display:flex;flex-direction:column;font-size:10pt;line-height:1.5;color:var(--ink-2);break-after:page}
+.page:last-of-type{break-after:auto}
+.capture,.capture .page{margin:0}
+@media print{html{background:#fff}.page{margin:0}}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:9pt;color:var(--ink-3);padding-bottom:3mm;border-bottom:1px solid var(--rule-strong);margin-bottom:10mm}
+.brand{display:flex;align-items:center;gap:6pt;font-family:var(--display);font-weight:500;font-size:14pt;letter-spacing:-.02em;color:var(--ink)}.brand img{width:18pt;height:18pt}
+.top .brand{font-size:10pt}.top .brand img{width:12pt;height:12pt}
+.foot{position:absolute;left:18mm;right:18mm;bottom:10mm;display:flex;justify-content:space-between;font-size:8pt;color:var(--ink-3)}
+.page h1,.page h2,.page h3,.page .name,.page .f5,.page .f4,.page .f3{color:var(--ink)}.page .or{color:var(--orange)}.page .hot{color:var(--orange-text)}.page .steps .now .name{color:var(--orange-text)}
+.page h1{font-size:44pt;line-height:1;letter-spacing:-.04em}
+.page h2{font-size:24pt;line-height:1.08;letter-spacing:-.03em;margin-bottom:3mm}
+.page h3{font-size:14pt;line-height:1.2;margin:7mm 0 2.5mm}
+.lead{font-size:12pt;line-height:1.45;max-width:58ch;margin-bottom:7mm}
+.page p+p{margin-top:2.5mm}
+.measure{max-width:68ch}
+.big{font-family:var(--display);font-weight:500;letter-spacing:-.04em;line-height:.95;color:var(--ink)}
+.c2,.c3,.c4,.c57,.c75{display:grid;gap:6mm}.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.c4{grid-template-columns:repeat(4,minmax(0,1fr))}.c57{grid-template-columns:5fr 7fr}.c75{grid-template-columns:7fr 5fr}
+.fill{flex:1;min-height:0}.stack{display:flex;flex-direction:column}
+st-chart{font-size:9pt;width:100%}
+.table{font-size:10pt}
+.figure{display:flex;flex-direction:column;gap:2.5mm;margin:5mm 0}.figure figcaption{font-size:9pt;line-height:1.4;color:var(--ink-3)}.figure figcaption b{color:var(--ink)}
+.machine{width:100%;height:100%;object-fit:contain}
+/* Facts under a cover title: reference, dates, who it is for */
+.facts-table td{padding:2.4mm 0;border-bottom:1px solid var(--rule-strong);vertical-align:top}.facts-table td:first-child{width:42mm;color:var(--ink-3)}.facts-table td:last-child{color:var(--ink)}.facts-table tr:first-child td{border-top:1px solid var(--ink)}
+/* The one thing the reader must not miss */
+.key{background:var(--orange-tint);padding:5mm 6mm;color:var(--ink)}
+.terms{counter-reset:t;display:grid;grid-template-columns:1fr 1fr;gap:0 8mm}.terms li{counter-increment:t;border-top:1px solid var(--rule-strong);padding:3mm 0;display:grid;grid-template-columns:7mm 1fr}.terms li:before{content:counter(t);color:var(--ink-3)}.terms b{display:block}
+.sign{display:grid;grid-template-columns:1fr 1fr;gap:10mm}.sign .line{border-bottom:1px solid var(--ink);height:13mm;margin-bottom:1.5mm}.sign .label{margin-bottom:1mm}
+
+.page>.panel:not(.fill){flex-shrink:0}.page .actions .go{font-size:var(--s)}

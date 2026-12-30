@@ -8,14 +8,14 @@ is lit in Stamped coral.
 
 ## How this differs from the twin components
 
-| | `design/living-digital-twin/components/` | `design/machine-anatomy/` (this folder) |
+| | `twin-kit/prototype-kit/` | this folder |
 |---|---|---|
 | Purpose | Plant Twin line views, product UI | Explainers, technical walkthroughs, deck and web figures about one machine |
 | Detail | Simple clay icon, about 5 to 20 shapes | About 100 to 350 real parts, readable at 4× zoom |
 | Scale | 32 px per grid square, shared across a line | One machine per figure, own camera |
 | Colour | 7 Dec state grammar (cobalt, coral, red, green) | Ink and clay grey, one coral accent on the part the twin reads |
 
-Brand placement follows `design/brand-book/DESIGN.md`: use these figures where one machine is the
+Use these figures where one machine is the
 point (what the twin models, where a sensor sits, how a maintenance flag is raised). Do not use them as
 wallpaper behind copy, and do not use them for whole-line views in product UI. Use the twin components for those. The marketing site is
 the exception: its plant scenes are built from these figures (ADR-053).
@@ -78,23 +78,6 @@ tube bundle is drawn as one solid with tube lines. The moulding machine has no h
 hoses. The cooling tower's fan blades have no pitch. The cabinet door shows the back of its devices, and
 individual wires are implied by the ducts. Most figures run past
 150 parts (about 100 to 350) once utilities are drawn.
-
-## Line A coverage
-
-Every asset in `design/living-digital-twin/spec/line-a.json` (forging to dispatch) has a figure.
-
-| Line A asset | Figure |
-|---|---|
-| `billet-in` Billet in | `billet-in` (Fig 5) |
-| `heater-1` Induction heater | `induction-heater` (Fig 6) |
-| `press-1` Forge press | `forging-press` (Fig 2) |
-| `furnace-2` Heat treatment furnace | `bogie-furnace` (Fig 1) |
-| `quench-1` Quench tank | `quench-tank` (Fig 7) |
-| `cnc-1` CNC turning | `cnc-lathe` (Fig 8) |
-| `cnc-2` CNC milling | `vmc` (Fig 9) |
-| `cmm-1` Inspection | `cmm` (Fig 10) |
-| `conv-1` Conveyor | `conveyor` (Fig 11) |
-| `dispatch` Dispatch | `dispatch` (Fig 12) |
 
 ## Recolouring a section
 

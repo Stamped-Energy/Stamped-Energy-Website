@@ -2,7 +2,9 @@
 
 ## Project
 
-**Anything a visitor will see is held to [`docs/design/QUALITY_BAR.md`](docs/design/QUALITY_BAR.md).** Read it first, then [`docs/design/STATIC_CANVAS_AND_VISUAL_WEIGHT.md`](docs/design/STATIC_CANVAS_AND_VISUAL_WEIGHT.md) for visual-weight primitives, static decks/one-pagers, neutral bar rules, and medium translation, and [`docs/design/SCENE_GUIDE.md`](docs/design/SCENE_GUIDE.md) if the work moves. The current site is the reference for look and finish. Start new scenes from [`design-library/kit/`](design-library/kit/README.md), which has approved frames, starter files, editable drawings and preview tools.
+**Decks, documents, films, posts, print, email and stand-alone pages: read [`design-library/START_HERE.md`](design-library/START_HERE.md) only. It names the two or three files you need.** The library is for design; words come from the copy sources below. The rest of this section is for the website.
+
+**Anything a visitor to the website will see is held to [`docs/design/QUALITY_BAR.md`](docs/design/QUALITY_BAR.md).** Read it first, then [`docs/design/STATIC_CANVAS_AND_VISUAL_WEIGHT.md`](docs/design/STATIC_CANVAS_AND_VISUAL_WEIGHT.md) for visual-weight primitives, static decks/one-pagers, neutral bar rules, and medium translation, and [`docs/design/SCENE_GUIDE.md`](docs/design/SCENE_GUIDE.md) if the work moves. The current site is the reference for look and finish. Start new scenes from [`design-library/kit/`](design-library/kit/README.md), which has approved frames, starter files, editable drawings and preview tools.
 
 Main website for Stamped Energy. Read [`docs/design/INSPIRATION.md`](docs/design/INSPIRATION.md) before design work, and add an entry when a new reference is used. **Editorial design system (locked 22 Dec 2026):** [`DESIGN.md`](DESIGN.md), [`docs/design/brand-tokens.md`](docs/design/brand-tokens.md), and handoff assets in [`docs/design/v2-handoff/`](docs/design/v2-handoff/) (`STAMPED_WEBSITE_DESIGN_SYSTEM.md`, `FORGIS_MOTION_STUDY.md`, SVGs, motion prototype).
 
@@ -13,6 +15,8 @@ Public homepage, solutions, and About copy live in `lib/content/` (`landing.ts`,
 When writing customer-facing copy: use that voice (or close paraphrases). Do not restore superseded About hero *Your plant has the data. It lacks the decision layer.* Write **rupee-scored** / **rupee-ranked**, never `₹-scored` / `₹-ranked`. Keep `₹` on amounts.
 
 ## Before you build
+
+Designing anything (a page, a screen, a deck or a client document)? Start at [design-library/START_HERE.md](design-library/START_HERE.md). It says which one file to read and what to copy.
 
 Non-trivial work: read [docs/THINKING_SKILLS_INSTALL.md](docs/THINKING_SKILLS_INSTALL.md). Skills in `.cursor/skills/`: **`think-before-ship`** (size + design note), **`briefing-and-planning`** (cloud/subagent brief), **`product-architecture-context`** (`PRODUCT.md`, `DESIGN.md`, copy SSOT). Formal verification is optional and rare here.
 

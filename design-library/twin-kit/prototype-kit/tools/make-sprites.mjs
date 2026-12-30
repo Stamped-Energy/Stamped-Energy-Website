@@ -2,12 +2,13 @@
 // states, and writes tools/machine-manifest.json. Run it after adding or changing an archetype,
 // then run tools/build-index.mjs. Needs Playwright (Chromium measures each drawing's bounds).
 //   node tools/make-sprites.mjs [variant ...]      (no names = all)
+import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
 import path from 'node:path';
 import { ARCHETYPES } from '../composer/lib/archetypes.mjs';
 import { projector, local, poly, f, C30, S30 } from '../composer/lib/iso.mjs';
 import { T, mix, palette } from '../composer/lib/tokens.mjs';
-const K = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const K = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const svgDir = path.join(K, 'parts', 'machines');
 const only = process.argv.slice(2).length ? process.argv.slice(2) : null;
 const UNIT = 32;        // px per grid unit in every component SVG

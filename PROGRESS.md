@@ -2,6 +2,14 @@
 
 ## Current Phase
 
+**Small block machines are icons only (ADR-073)** on branch `design/deck-document-kits`: replaced everywhere they were pictures, and the build refuses them above 64px. Deferred by the owner: ten detailed machine drawings, listed under "To be drawn" in `design-library/machines/README.md`.
+
+**Action cards (ADR-072)** on branch `design/deck-document-kits`: three card formats and ten visuals, used in the deck, proposal, landing and datasheet starters and in three patterns. The kit now has 50 patterns, 16 starters and 35 charts. Not done: an engineer's check of the example figures.
+
+**A kit for everything Stamped makes (ADR-069)** on branch `design/deck-document-kits`: 48 patterns, 15 starters, 26 charts and 78 drawings for decks, documents, films, posts, print, email and pages, with an ideas guide and a map of the live site's sections. Reviewed independently and corrected. Older folders that nothing used are gone (ADR-070). Next: an engineer checks the example figures, and `stamped-external` points at the kit.
+
+**Deck and document kit (ADR-068)** on branch `design/deck-document-kits`: a start page for all design work, 15 slide layouts, four A4 starters, charts drawn from data, and one command that builds, checks and exports. Next: point `stamped-external` at the kit and use it for the next client deck.
+
 **Edgeless floor, carts and working machines (ADR-061)** on branch `feat/editorial-polish-pass`: records start as a loose pile and are straightened onto one clock; every plant scene has a floor that fades out, shadows on the grid and carts in an open aisle; Platform and Agents machines are put together part by part; the press, kiln and tower fan move; the engineer's signature is redrawn.
 
 **Record cards and exploded assembly (ADR-060)** on branch `feat/editorial-polish-pass`: Home's records open as six straight cards that close to rows and open out onto one clock; each machine is built in four or five steps on a centre line, with the camera on the machine being built.

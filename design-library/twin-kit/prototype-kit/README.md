@@ -1,10 +1,8 @@
 # Plant twin SVG kit
 
-Atomic SVG parts, an index, schemas and a deterministic composer for drawing plant floors in the Stamped plant twin's clay isometric style. The prototype screens in `ui/twin-prototype/` render their maps through this kit (`source/company-map/src/site.mjs` re-exports `composer/compose.mjs`).
+Atomic SVG parts, an index, schemas and a deterministic composer for drawing plant floors in the Stamped plant twin's clay isometric style. 
 
 - Agents: read [AGENTS.md](AGENTS.md).
-- See every part: [index.html](index.html).
-- Proof that the kit draws what the screens show: [proof/](proof/README.md).
 
 ## Structure
 
@@ -20,9 +18,7 @@ kit/
   examples/             plant-4-press-shop (worked example), line-a.line-spec
   composer/compose.mjs  layout + view -> SVG; CLI and module
   composer/lib/         projection, tokens, archetypes, paint order, line auto-layout
-  tools/                validate, render-png, line-to-layout, make-sprites, make-parts, build-index, parts-sheet
-  renders/              composed SVG and PNG for every layout and the example
-  proof/                side-by-side and pixel checks against the screens
+  tools/                validate, render-png, line-to-layout, make-sprites, make-parts, build-index
 ```
 
 ## Commands

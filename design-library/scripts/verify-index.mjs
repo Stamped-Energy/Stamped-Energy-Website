@@ -30,6 +30,7 @@ function walk(dir) {
   const out = [];
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     const p = path.join(dir, e.name);
+    if (e.isDirectory() && (e.name === "dist" && p.includes("collateral") || e.name === "parts" && p.includes("anatomy") || e.name === "renders")) continue; // build output, not library
     if (e.isDirectory()) out.push(...walk(p));
     else if (e.isFile()) out.push(p);
   }

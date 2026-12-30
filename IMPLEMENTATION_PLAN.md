@@ -156,3 +156,27 @@ Replace the homepage hero MotionSlot with the handed-off Stamped plant-flow moti
 - Animated plant → Stamped → prescriptions flow on `/`
 - Reduced-motion static placement
 - Handoff folder left in place
+
+---
+
+# Implementation Plan: deck and document kit (ADR-068)
+
+_Status: built on `design/deck-document-kits`, 29 Dec 2026._
+
+1. Start page and settled rules: done
+2. Deck kit with 15 layouts: done
+3. A4 kit with proposal, one-pager, case study and note: done
+4. Build, check and export command: done
+5. Cold-start test with a client the kit has not seen: done
+6. Point `stamped-external` at the kit: to do, in that repository
+
+# Implementation Plan: a kit for everything Stamped makes (ADR-069)
+
+_Status: built on `design/deck-document-kits`, 30 Dec 2026._
+
+1. Patterns that work at any size, with pictures and a search: done
+2. Starters for posts, print, stalls, film, email, landing page and six more documents: done
+3. Ideas guide, recipes and a map of the live site's sections: done
+4. Independent reviews, then cut, redraw and correct: done
+5. Remove old library folders that nothing uses, and state that the library is for design, not copy (ADR-070): done
+6. A plant engineer checks the example chemistry and settings: to do

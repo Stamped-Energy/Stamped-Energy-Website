@@ -1,22 +1,34 @@
 # Machines
 
-## 1. Anatomy figures (`anatomy/`, canonical)
-18 detailed 30° isometric machine drawings from `Stamped-Energy/stamped-external` (`eafa12f`, PR #325 and #326), built with the vendored MIT [anatomy](https://github.com/wheresryan22/anatomy) kit (`anatomy/kit/`).
+18 detailed drawings in [`anatomy/`](anatomy/README.md). Each is a whole machine made from its real parts, with one part lit: the one the model reads.
 
-Each machine folder contains:
-- `assembled-light.svg` and `assembled-dark.svg` — lossless standalone vector SVGs (1dp precision, no CSS dependency)
-- `build.mjs` — procedural source generator
-- `sections.json` — real named part groups mapped to SVG `<g id="...">` IDs
-- `manifest.json` — exact painter's order (`zOrder`) of every top-level `<g>` element and reassembly verification flag
-- `parts/<section>.svg` — **156 individual editable SVG files** across all 18 machines, preserving original `viewBox`, `<defs>`, and `<g id="...">` attributes
+| File in each machine's folder | What it is |
+|---|---|
+| `assembled-light.svg`, `assembled-dark.svg` | The finished drawing |
+| `build.mjs` | The code that draws it |
+| `sections.json`, `manifest.json` | The named sections and the order they are painted in |
 
-**Reassembly note:** Anatomy SVGs interleave sections in painter's order (for example `base`, `structure`, `base-2`, `structure-2`). Do not stack `parts/*.svg` alphabetically; sort individual `<g>` nodes by `manifest.json` `zOrder` (verified byte-exact for all 18 machines by `scripts/split-machines.mjs`).
+**In the kit, call them by name:** `stamped:machine/forging-press/light`. `node design-library/collateral/stamped.mjs art` lists all 18, with the crop and what the orange part is.
 
-**Unassigned anonymous groups (3 of 2,054):** `bogie-furnace` has 1 and `heat-exchanger` has 2 anonymous `<g>` elements (glow/blur overlays with no `id`). They are preserved verbatim in `parts/unassigned.svg` so zero geometry is lost.
+**Need one section as its own file?** Run `node design-library/scripts/split-machines.mjs`. It writes `parts/` inside each machine's folder, which git ignores.
 
-## 2. Twin archetype icons (`../twin-kit/prototype-kit/parts/machines/`, canonical)
-49 machine archetypes × 5 states (`normal`, `constraint`, `bottleneck`, `selected`, `dimmed`) = **245 SVGs**. Not duplicated here; indexed directly under `twin-kit/prototype-kit/parts/machines/`.
+For a line or a map, use three or four of these drawings, large. The 49 block machines are icons only (64px or smaller, beside words); they are in [`../twin-kit/prototype-kit/`](../twin-kit/prototype-kit/README.md). Three exploded drawings used by the website are in `public/brand/v2/machines/exploded/`.
 
-## 3. Exploded views (`exploded/`)
-- `exploded/v2-11-exploded-machine-components.svg` — editorial exploded components board from Figma/disk (single SVG, 59 root shapes, no named `id` per part: flagged as a gap).
-- Website exploded SVGs (`public/brand/v2/machines/exploded/{control-cabinet,heat-exchanger,rotary-kiln}.svg`) are indexed **in place** in `index.json`; each uses `data-layer` attributes driven by `components/v2/shared/ExplodedMachineStage.tsx`.
+## To be drawn
+
+Not started. Draw each to the same standard as the 18 in `anatomy/`, and add it to the kit when done. The part to light is a suggestion: check it with an engineer first.
+
+| Machine | Needed for | Part to light (suggested) |
+|---|---|---|
+| Die casting cell | Foundry and casting work | Shot sleeve and plunger |
+| Melting and holding furnace | Foundry and casting work | Metal thermocouple |
+| Trim press | After casting or forging | Trim die |
+| Gear hobbing machine | Gear cutting | Hob spindle |
+| Paint booth | Paint lines | Spray gun |
+| Robot weld cell | Fabrication | Weld torch |
+| Shot blast machine | Cleaning after heat treatment | Blast wheel |
+| Parts washer | Cleaning before paint or assembly | Wash tank temperature probe |
+| Raw mill | Cement | Mill drive |
+| Silo | Cement and bulk materials | Level sensor |
+
+Until a machine is drawn, use the client's own photograph with their consent, a count, or plain `steps`. Never use a small block machine instead.
