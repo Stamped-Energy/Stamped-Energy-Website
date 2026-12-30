@@ -14,14 +14,14 @@ export const steelIndustryPage: IndustryPageData = {
   hero: {
     title: "Melt shop, ladle and rolling mill, planned as one.",
     lead:
-      "Stamped finds what could run better in your plant, recommends improvements and tests them before the line changes. Our first deployments are in auto components; in steel plants we start with a site survey on your floor and a written read-out of where we would begin.",
+      "Stamped finds what could run better across melt, ladle and rolling. First deployments are in auto components; in steel we start with a site survey and a written read-out on your floor.",
     imageSrc: "/brand/v2/story-hot-bar.jpg",
     imageAlt: "Glowing heated steel bar moving along a roller line out of a reheating furnace",
   },
   loss: {
     heading: "Where power per tonne, alloy cost and mill yield are lost",
     intro:
-      "A steel plant loses money in the handoffs between shops. A scrap-and-DRI charge mix that varies by heat forces extra power and oxygen in the furnace; a ladle held waiting for the caster loses superheat and burns electrodes; a billet charged cold into the reheat furnace burns extra fuel, builds scale and enters the rolling stands outside its temperature window.",
+      "Losses sit in the handoffs. A cold-charged billet burns extra fuel in the reheat furnace and enters the stands outside its temperature window.",
     tracks: [
       {
         label: "If nobody acts",
@@ -45,42 +45,70 @@ export const steelIndustryPage: IndustryPageData = {
     stages: [
       {
         id: "melt",
-        title: "Charge mix and melting (EAF and induction furnaces)",
+        title: "Charge mix and melting",
+        visualSrc: "/brand/v2/plant/home/induction-heater-ink.webp",
+        visualAlt: "Isometric drawing of an induction melting furnace",
         variables:
-          "Scrap / DRI / pig iron charge mix · Power-on time · Tap-to-tap time · kWh per tonne · Oxygen and carbon injection · Tap temperature",
+          "Scrap / DRI / pig iron charge mix, Power-on time, Tap-to-tap time, kWh per tonne, Oxygen and carbon injection, Tap temperature",
+        chips: ["Charge mix", "kWh/t", "Tap temp", "Tap-to-tap"],
+        summary:
+          "Variable scrap and DRI force extra power-on minutes and hotter taps than the caster needs.",
+        captureShort:
+          "Tests charge and power profiles on the model so tap temperature hits without spare thermal margin.",
         whatGoesWrong:
-          "Incoming scrap density and DRI metallisation vary from heap to heap, so melters add extra power-on minutes and tap hotter than the caster needs just to avoid a cold heat. That extra superheat raises specific power consumption, electrode and refractory wear, and slag iron loss.",
+          "Incoming scrap density and DRI metallisation vary from heap to heap, so melters add extra power-on minutes and tap hotter than the caster needs just to avoid a cold heat. That extra superheat raises specific power, electrode and refractory wear, and slag iron loss.",
         howWeCapture:
           "Stamped models melting energy and tap temperature against charge mix and furnace condition from past heats, recommending charge and power profiles that hit target tap temperature without carrying unnecessary thermal margin.",
       },
       {
         id: "ladle",
         title: "Ladle metallurgy and chemistry trimming",
+        visualSrc: "/brand/v2/plant/platform/heat-exchanger-ink.webp",
+        visualAlt: "Isometric drawing of a ladle refining heat-transfer circuit",
         variables:
-          "Spectrometer bath chemistry (C, Mn, Si, S, P) · Ferro-alloy and aluminium additions · Argon purging · Ladle residence time · Superheat at caster",
+          "Bath chemistry (C, Mn, Si, S, P), Ferro-alloy additions, Argon purging, Ladle residence time, Superheat at caster",
+        chips: ["Bath chemistry", "Alloy trim", "Argon purge", "Superheat"],
+        summary:
+          "Alloy additions aim high inside the grade band, and ladles lose heat while waiting on the caster.",
+        captureShort:
+          "Recommends tighter trim additions and paces tap times to real caster speed.",
         whatGoesWrong:
-          "Alloy additions often aim high inside the grade band to avoid a re-blow or downgraded heat, increasing ferro-alloy spend per tonne. When melt-shop pacing drifts from the continuous caster, ladles sit waiting, losing temperature and needing extra reheating at the ladle furnace.",
+          "Alloy additions often aim high inside the grade band to avoid a re-blow or downgraded heat, increasing ferro-alloy spend per tonne. When melt-shop pacing drifts from the continuous caster, ladles sit waiting, losing temperature and needing extra reheating.",
         howWeCapture:
           "Stamped uses past spectrometer results and alloy recovery rates to recommend tighter, tested trim additions inside grade limits, while pacing furnace tap times to real caster speed.",
       },
       {
         id: "reheat",
         title: "Reheat furnace and hot charging",
+        visualSrc: "/brand/v2/plant/home/billet-in-ink.webp",
+        visualAlt: "Isometric drawing of billets entering a reheating furnace",
         variables:
-          "Billet entry temp (hot vs cold charge) · Preheating, heating and soaking zone temps · Air-fuel ratio · Discharge temp · Scale loss",
+          "Billet entry temp, Heating and soaking zone temps, Air-fuel ratio, Discharge temp, Scale loss",
+        chips: ["Entry temp", "Zone temps", "Air-fuel", "Scale loss"],
+        summary:
+          "Yard-cooled billets force longer soaks, extra fuel and skid marks that disturb rolling.",
+        captureShort:
+          "Tests zone and air-fuel targets that cut fuel while holding uniform discharge temperature.",
         whatGoesWrong:
-          "Billets cool in the yard when mill and caster schedules drift apart, forcing the reheat furnace to burn extra fuel and soak longer. Running zones too hot or with excess air increases scale loss and creates skid marks that disturb rolling.",
+          "Billets cool in the yard when mill and caster schedules drift apart, forcing the reheat furnace to burn extra fuel and soak longer. Running zones too hot or with excess air increases scale loss and creates skid marks.",
         howWeCapture:
-          "Stamped models furnace zone heat transfer against billet entry temperature, steel grade and mill rolling pace, recommending zone temperatures and air-fuel targets that cut specific fuel consumption while delivering uniform discharge temperature.",
+          "Stamped models furnace zone heat transfer against billet entry temperature, steel grade and mill pace, recommending zone temperatures and air-fuel targets that cut specific fuel while delivering uniform discharge temperature.",
       },
       {
         id: "mill",
         title: "Rolling mill stands and cooling bed",
-        variables: "Entry and finishing stand temps · Mill motor amps · Roll-pass wear · Cobble and miss-roll logs · Yield (%) and section tolerances",
+        visualSrc: "/brand/v2/plant/agents/conveyor-ink.webp",
+        visualAlt: "Isometric drawing of a rolling-mill transfer line",
+        variables: "Entry and finishing temps, Mill motor amps, Roll-pass wear, Cobble logs, Yield and section tolerances",
+        chips: ["Stand temp", "Motor amps", "Roll wear", "Yield %"],
+        summary:
+          "A billet arriving cold or unevenly soaked spikes stand current and triggers cobbles that stop the mill.",
+        captureShort:
+          "Links reheat discharge, stand load and cobble logs to flag overload before a miss-roll.",
         whatGoesWrong:
           "A billet arriving slightly cold or unevenly soaked spikes stand current, accelerates roll wear and triggers cobbles that stop the entire mill while upstream billets sit cooking in the reheat furnace.",
         howWeCapture:
-          "Stamped links reheat discharge temperatures, mill motor loads and cobble logs to flag stand overload and roll-wear drift before a miss-roll occurs. Once the team has approved the setback, it keeps running it during later mill stops, inside the limits the team signed.",
+          "Stamped links reheat discharge temperatures, mill motor loads and cobble logs to flag stand overload and roll-wear drift before a miss-roll occurs.",
       },
     ],
   },
@@ -88,25 +116,47 @@ export const steelIndustryPage: IndustryPageData = {
     heading: "One world model built from the records on the floor",
     intro: WORLD_MODEL_RECORDS_INTRO,
     sheetLabels: ["Furnace SCADA", "Spectrometer", "Caster log", "Mill PLC", "Power meters", "CMMS"],
+    eventTime: "11:40",
+    modelStates: [
+      { label: "Thermal balance", value: "Reheat soak high", fillPct: 0.84, alert: true },
+      { label: "Quality margin", value: "Scale loss rising", fillPct: 0.72, alert: true },
+      { label: "Energy load", value: "Idle hold 2.1 GJ/h", isNumeric: true, fillPct: 0.61 },
+      { label: "Schedule slack", value: "Heat 441 buffered", isNumeric: true, fillPct: 0.48 },
+    ],
     rows: [
       {
         record: "EAF / induction furnace SCADA and Level 2 logs",
-        tellsModel: "Charge weights, power-on minutes, kWh per heat, oxygen/fuel flow, tap temperature and tap-to-tap delays",
+        shortRecord: "Furnace SCADA",
+        clockStamp: "11:40:07",
+        signalReadout: "Charge mix, kWh/t, tap temp",
+        tellsModel: "Charge weights, power-on minutes, kWh per heat, oxygen and fuel flow, tap temperature and tap-to-tap delays",
       },
       {
         record: "Spectrometer and LIMS chemistry sheets",
+        shortRecord: "Spectrometer",
+        clockStamp: "Sample 7",
+        signalReadout: "C Mn Si, alloy recovery",
         tellsModel: "Bath samples before and after ladle trimming, ferro-alloy additions, alloy recovery and downgraded heats",
       },
       {
         record: "Caster and reheat furnace historian",
+        shortRecord: "Caster & reheat",
+        clockStamp: "11:52",
+        signalReadout: "Hot-charge share, zone temps",
         tellsModel: "Casting speed, billet hot-charge share, furnace zone temperatures, fuel flow and air-fuel ratio",
       },
       {
         record: "Rolling mill PLC and downtime logs",
+        shortRecord: "Mill PLC",
+        clockStamp: "11:30 to 12:00",
+        signalReadout: "Stand amps, cobbles, yield",
         tellsModel: "Stand motor amps, finishing temperatures, roll changes, cobble counts and yield per shift",
       },
       {
         record: "Power meters, tariff schedules and CMMS",
+        shortRecord: "Power & CMMS",
+        clockStamp: "Heat 441",
+        signalReadout: "Peak demand, refractory wear",
         tellsModel: "Peak demand, kWh per tonne across melt shop and mill, transformer and refractory wear logs",
       },
     ],
@@ -114,12 +164,29 @@ export const steelIndustryPage: IndustryPageData = {
   agents: {
     heading: "Four agents working on the same model",
     intro:
-      "Energy is counted inside every recommendation across all four agents, tying power per tonne and reheat fuel directly to yield, chemistry and caster pacing.",
+      "Energy is counted inside every recommendation, so a fuel saving never pushes chemistry or mill yield off plan.",
     cells: [
       {
         id: "process",
         title: "Process",
-        job: "Tightens specific power, fuel and tap-to-tap discipline across the melt shop and reheat furnace.",
+        job: "Tightens specific power and reheat fuel across the melt shop and furnace.",
+        shortAction: "Tests charge, tap and zone settings to cut kWh and fuel per tonne inside signed limits.",
+        chartConfig: {
+          kind: "process",
+          data: {
+            headerLeft: "Setting space, reheat furnace",
+            headerRight: "Illustrative, GJ/t contours",
+            xLabel: "Discharge temp (°C)",
+            yLabel: "Soak time (min)",
+            xTicks: ["1120", "1150", "1180", "1210"],
+            yTicks: ["55", "40", "25"],
+            limitLabel: "Signed limits",
+            nowLabel: "Current",
+            chosenLabel: "Chosen",
+            contourLabel: "GJ per rolled tonne",
+            annotation: "Chosen setting, lowest fuel inside signed limits",
+          },
+        },
         bullets: [
           "Models kWh per tonne and fuel per tonne by charge mix, billet size and grade, recommending tested power and zone-temperature settings inside thermal limits.",
           "Flags reheat zones holding excess temperature during rolling delays and recommends tested setback profiles that protect billet discharge quality on restart.",
@@ -128,7 +195,22 @@ export const steelIndustryPage: IndustryPageData = {
       {
         id: "quality",
         title: "Quality",
-        job: "Keeps heat chemistry, superheat and rolling dimensions inside grade limits with less alloy and scale loss.",
+        job: "Keeps heat chemistry, superheat and rolling dimensions inside grade limits.",
+        shortAction: "Flags free-scale and alloy drift in process and traces section defects upstream.",
+        chartConfig: {
+          kind: "quality",
+          data: {
+            headerLeft: "SPC trend, free scale loss",
+            headerRight: "Illustrative, 18 heats",
+            unit: "%",
+            uslLabel: "USL 1.20",
+            clLabel: "CL 0.85",
+            lslLabel: "LSL 0.50",
+            flagLabel: "Drift flagged",
+            histLabel: "Heat spread",
+            annotation: "Four heats climb in a row, flagged before USL",
+          },
+        },
         bullets: [
           "Tracks ferro-alloy recovery across recent heats to recommend tighter trim additions that hold grade chemistry without over-alloying.",
           "Connects rolling section defects and surface scale back to reheat soak time, air-fuel ratio and billet entry temperature.",
@@ -137,7 +219,23 @@ export const steelIndustryPage: IndustryPageData = {
       {
         id: "planning",
         title: "Planning",
-        job: "Synchronises melt shop, ladle furnace, caster and rolling mill so hot metal does not wait.",
+        job: "Synchronises melt shop, ladle, caster and mill so hot metal does not wait.",
+        shortAction: "Tests heat sequences and hot-charge plans after a mill or furnace stop.",
+        chartConfig: {
+          kind: "planning",
+          data: {
+            headerLeft: "Shift schedule, four shops",
+            headerRight: "Illustrative, 06:00 to 18:00",
+            lines: ["EAF-2", "LF-1", "RF-1", "Mill-A"],
+            peakLabel: "Peak tariff",
+            stopLabel: "Stop",
+            stopTime: "09:45",
+            movedJob: "H-441",
+            otherJobs: ["H-438", "H-439", "H-442", "H-440", "H-444"],
+            peakRange: "14:00 to 17:00",
+            annotation: "H-441 moves to sister reheat window and finishes before the peak tariff",
+          },
+        },
         bullets: [
           "Tests heat sequences, grade transitions and hot-charging schedules on the world model to cut ladle waiting time and cold-yard reheating.",
           "Aligns heavy melt-shop power draws with utility demand windows and planned roll changes without missing dispatch dates.",
@@ -146,7 +244,21 @@ export const steelIndustryPage: IndustryPageData = {
       {
         id: "maintenance",
         title: "Maintenance",
-        job: "Catches refractory, transformer, roll and hydraulic degradation before a mid-heat or mid-bar stop.",
+        job: "Catches refractory, roll and hydraulic wear before a mid-heat or mid-bar stop.",
+        shortAction: "Tracks shell hot spots, stand amps and hydraulic drift into planned windows.",
+        chartConfig: {
+          kind: "maintenance",
+          data: {
+            headerLeft: "Wear trend, stand motor load",
+            headerRight: "Illustrative, 20-day window",
+            unit: "A",
+            limitLabel: "Watch limit 1850 A",
+            yTicks: ["1950", "1750", "1550"],
+            windowLabel: "Planned window",
+            windowSub: "Sun 02:00",
+            annotation: "Planned window, Sun 02:00, before the forecast reaches the limit",
+          },
+        },
         bullets: [
           "Watches furnace cooling-water Delta-T, electrode consumption anomalies, hydraulic pressure and mill stand motor currents to flag developing faults early.",
           "Recommends maintenance windows aligned with scheduled roll passes or grade changes so unplanned mill stops drop.",
@@ -157,13 +269,13 @@ export const steelIndustryPage: IndustryPageData = {
   worked: {
     sectionHeading: "Tested on the model before the line changes",
     sectionIntro:
-      "Before any change touches a furnace or rolling schedule, Stamped tests candidate settings on the world model against limits signed by the plant team. Unsafe options are blocked; multiple safe options clear every limit, and Stamped brings the best safe one for approval.",
+      "Every recommendation is tested on the world model against limits the plant signs beforehand. Unsafe candidates are stopped; several pass every limit, and Stamped picks the best safe option for approval.",
     headline: "The rolling mill is down for a stand roll change. The reheat furnace soaking zone is still at rolling temperature.",
-    tag: "Reheat furnace · Excess fuel and scale loss",
+    tag: "Reheat furnace, Excess fuel and scale loss",
     found:
       "The rolling mill has paused for a planned stand change while the reheat furnace soaking and heating zones remain at full discharge temperature. Billets in the soaking zone will accumulate heavy scale if held at this firing rate.",
     opportunity:
-      "Stepping down zone temperatures and trimming excess air during the stop cuts fuel consumption and scale loss without letting billets cool below rolling entry temperature.",
+      "Stepping down zone temperatures and trimming excess air during the stop cuts fuel and scale loss without letting billets cool below rolling entry temperature.",
     capture:
       "The furnace engineer approves. Zone temperatures step down to the tested holding profile and ramp back ahead of mill restart. Minimum discharge temperature and furnace pressure limits stay with the plant.",
     limits: [
@@ -177,13 +289,13 @@ export const steelIndustryPage: IndustryPageData = {
     bestLabel: "Best of 12 safe",
   },
   results: {
-    heading: "Start with a site survey on your floor",
-    showFloorFigures: false,
+    heading: "Seen across plants using Stamped",
+    showFloorFigures: true,
     howWeStart:
-      "Stamped's first deployments are in auto component plants. In steel plants we start the same way: a site survey on your floor, a written read-out using your own melt-shop and mill records, and an 8 to 12 week paid pilot on one shop or furnace-to-mill link before scaling across the whole plant.",
+      "Every engagement starts with a site survey and a written read-out from the records the plant already keeps. Paid pilots run 8 to 12 weeks on one shop or furnace-to-mill link.",
     startSteps: [
       { title: "Site survey on your floor", body: "Melt-shop and mill engineers walk the line with Stamped and map which records already exist." },
-      { title: "Written read-out", body: "A plain-language report on where power, alloy and yield losses sit in your own heat and mill logs." },
+      { title: "World model on your records", body: "We connect furnace, spectrometer, reheat and mill logs and check the model against how the shops actually run." },
       { title: "8 to 12 week paid pilot", body: "One furnace-to-mill link or shop, scoped with your team before expanding plant-wide." },
     ],
   },
@@ -192,29 +304,29 @@ export const steelIndustryPage: IndustryPageData = {
       id: "deployed",
       question: "Has Stamped deployed in steel plants yet?",
       answer:
-        "Stamped's first deployments are with auto component makers. In steel plants we start with a site survey on your floor and deliver a written read-out showing where losses sit in your own melt-shop and rolling records before any paid pilot begins.",
+        "Stamped's first deployments are with auto component makers. In steel plants we start with a site survey on your floor and a written read-out showing where losses sit in your own melt-shop and rolling records before any paid pilot begins.",
     },
     {
       id: "eaf-induction",
-      question: "Does Stamped work with both induction furnaces and electric arc furnaces (EAF)?",
+      question: "Does Stamped work with both induction furnaces and electric arc furnaces?",
       answer:
-        "Yes. The world model is built from the physics and historical heat logs of the specific furnace on site, whether an induction furnace melt shop, an EAF with ladle refining, or a reheat furnace feeding a bar, wire-rod or structural rolling mill.",
+        "Yes. The world model is built from the physics and historical heat logs of the specific furnace on site, whether an induction melt shop, an EAF with ladle refining, or a reheat furnace feeding a bar, wire-rod or structural mill.",
     },
     {
       id: "control",
       question: "Does Stamped replace our Level 2 furnace or rolling mill control system?",
       answer:
-        "No. Stamped runs alongside existing PLC, SCADA and Level 2 automation systems, reading their logs and sending tested recommendations to melt-shop and mill engineers, who approve every change.",
+        "No. Stamped runs alongside existing PLC, SCADA and Level 2 systems, reading their logs and sending tested recommendations to melt-shop and mill engineers, who approve every change.",
     },
     {
       id: "records",
       question: "What records do we need for a steel plant site survey?",
       answer:
-        "Existing heat sheets, furnace SCADA or PLC logs, spectrometer chemistry records, reheat furnace zone logs, mill cobble/downtime sheets and power/fuel meters are enough to assess where the largest energy and yield losses sit.",
+        "Existing heat sheets, furnace SCADA or PLC logs, spectrometer chemistry records, reheat furnace zone logs, mill cobble and downtime sheets and power or fuel meters are enough to assess where the largest energy and yield losses sit.",
     },
     {
       id: "scrap-dri",
-      question: "How does Stamped handle variable scrap and DRI quality in Indian steel plants?",
+      question: "How does Stamped handle variable scrap and DRI quality?",
       answer:
         "The world model uses recorded charge mixes, heap or supplier tags where available, and how power draw behaves during each heat, so recommendations adapt to actual melt conditions instead of assuming uniform scrap.",
     },
