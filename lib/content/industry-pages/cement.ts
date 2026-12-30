@@ -15,8 +15,8 @@ export const cementIndustryPage: IndustryPageData = {
     title: "A steadier kiln shows up in every tonne.",
     lead:
       "Stamped finds what could run better on kiln and mill. First deployments are in auto components; in cement we start with a site survey and a written read-out on your floor.",
-    imageSrc: "/industries/plant/cement/ash-grove.jpg",
-    imageAlt: "Cement plant preheater tower and rotary kiln",
+    imageSrc: "/industries/plant/cement/plant-exterior.jpg",
+    imageAlt: "Cement plant exterior with kiln line and preheater towers",
   },
   loss: {
     heading: "Where thermal energy, clinker quality and mill power drift",
