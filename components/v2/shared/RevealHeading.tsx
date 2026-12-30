@@ -45,23 +45,29 @@ export function RevealHeading({
     const el = ref.current;
     if (!el || text === null || immediate) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (el.getBoundingClientRect().top < window.innerHeight * 0.92) return;
+    const playReveal = () => {
+      let line = -1;
+      let lastTop = Number.NEGATIVE_INFINITY;
+      el.querySelectorAll<HTMLElement>(".rh-word").forEach((word) => {
+        if (word.offsetTop > lastTop + 4) {
+          line += 1;
+          lastTop = word.offsetTop;
+        }
+        word.style.setProperty("--rh-line", String(line));
+      });
+      el.dataset.reveal = "in";
+    };
 
-    el.dataset.reveal = "armed";
+    if (el.getBoundingClientRect().top < window.innerHeight * 0.92) {
+      playReveal();
+      return;
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
         observer.disconnect();
-        let line = -1;
-        let lastTop = Number.NEGATIVE_INFINITY;
-        el.querySelectorAll<HTMLElement>(".rh-word").forEach((word) => {
-          if (word.offsetTop > lastTop + 4) {
-            line += 1;
-            lastTop = word.offsetTop;
-          }
-          word.style.setProperty("--rh-line", String(line));
-        });
-        el.dataset.reveal = "in";
+        playReveal();
       },
       { rootMargin: "0px 0px -12% 0px" },
     );
