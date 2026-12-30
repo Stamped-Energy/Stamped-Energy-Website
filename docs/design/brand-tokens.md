@@ -146,7 +146,7 @@ CSS variables: `--brand-*` in `theme.css`; semantic extras `--brand-semantic-*`;
 
 **Azeret Mono role:** product telemetry and data (readings, timestamps, units, ids, tabular figures). Optional on marketing pages, where chart labels, times and captions may use Hanken Grotesk or DM Sans in sentence case. Never for uppercase eyebrows.
 
-**Discrete type steps:** Web / UI body 12, 14, 16, 18, 20px and display 24, 28, 32, 40, 48, 56, 64, 80px (plus larger monumental sizes per page). 1920x1080 static slides: `20, 24, 28, 32, 40, 48, 64, 80px` (display type 28px and up) (plus `18px` for dense mono ledger cells and monumental hero figures). Avoid near-identical fluid sizes such as 14.08, 15.2, 16.32 and 17.92px; keep a clear step between hierarchy levels.
+**Discrete type steps:** Web / UI body 12, 14, 16, 18, 20px and display 24, 28, 32, 40, 48, 56, 64, 80px (plus larger monumental sizes per page). 1920x1080 static slides: `20, 24, 28, 32, 40, 48, 64, 80, 96, 128, 160, 200, 240, 320px`, the list the kit build enforces (display type 28px and up; plus `18px` for dense mono ledger cells). Avoid near-identical fluid sizes such as 14.08, 15.2, 16.32 and 17.92px; keep a clear step between hierarchy levels.
 
 **Banned on site chrome:** Spline Sans Mono, IBM Plex Mono, Instrument Serif, Space Grotesk, Geist.
 
