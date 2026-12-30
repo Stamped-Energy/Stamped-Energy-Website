@@ -13,8 +13,7 @@ type IndustryHeroProps = {
 
 /**
  * Industry page opening matched to stamped.work editorial heroes:
- * quiet breadcrumb, balanced 2-3 line H1 on the left, concise lead anchored to its baseline on
- * the right, and a sharp high-resolution industrial photograph underneath. Readable without JS.
+ * quiet breadcrumb, balanced 2-3 line H1 on the left, concise lead set under the headline, anchored to the right, and a sharp high-resolution industrial photograph underneath. Readable without JS.
  */
 export function IndustryHero({ breadcrumbLabel, title, lead, imageSrc, imageAlt }: IndustryHeroProps) {
   return (
@@ -30,11 +29,14 @@ export function IndustryHero({ breadcrumbLabel, title, lead, imageSrc, imageAlt 
           <span className="text-[#0B0E11]">{breadcrumbLabel}</span>
         </nav>
 
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,23rem)] lg:items-end lg:gap-14">
-          <h1 className="max-w-[20ch] text-balance font-display text-[clamp(2.7rem,7vw,6.6rem)] font-medium leading-[0.97] tracking-[-0.048em] text-[#0B0E11]">
+        {/* From lg the lead sits under the headline, right-aligned, so the H1 can use a wider
+            measure (about 75vw, capped at 1080px). That measure lets a three-line headline stay
+            three lines at the shared 100.8px size instead of wrapping to four beside the lead. */}
+        <div className="grid gap-6 lg:gap-8">
+          <h1 className="max-lg:max-w-[20ch] text-balance font-display text-[clamp(2.7rem,7vw,6.6rem)] font-medium leading-[0.97] tracking-[-0.048em] text-[#0B0E11] lg:max-w-[min(75vw,1080px)]">
             {title}
           </h1>
-          <p className="max-w-[36ch] text-[1.05rem] leading-7 text-[#5C6168] lg:pb-1.5">{lead}</p>
+          <p className="max-w-[36ch] text-[1.05rem] leading-7 text-[#5C6168] lg:ml-auto lg:text-right">{lead}</p>
         </div>
       </div>
 
