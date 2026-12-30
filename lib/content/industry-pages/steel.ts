@@ -47,8 +47,8 @@ export const steelIndustryPage: IndustryPageData = {
       {
         id: "melt",
         title: "Charge mix and melting",
-        visualSrc: "/brand/v2/plant/home/arc-furnace-ink.webp",
-        visualAlt: "Isometric drawing of an electric arc furnace with three electrodes",
+        visualSrc: "/brand/v2/plant/home/arc-furnace-bay-ink.webp",
+        visualAlt: "Isometric drawing of an electric arc furnace with three electrodes, a receiving ladle and a transformer",
         variables:
           "Scrap / DRI / pig iron charge mix, Power-on time, Tap-to-tap time, kWh per tonne, Oxygen and carbon injection, Tap temperature",
         chips: ["Charge mix", "kWh/t", "Tap temp", "Tap-to-tap"],
