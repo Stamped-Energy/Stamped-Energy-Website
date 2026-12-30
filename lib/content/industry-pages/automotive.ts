@@ -286,7 +286,7 @@ export const automotiveIndustryPage: IndustryPageData = {
     showFloorFigures: true,
     forgingLineNote: "On one forging line, overheating scrap fell by about 54%, from 2.8% to 1.3%.",
     howWeStart:
-      "Every engagement starts with a site survey on the floor and a written read-out of where losses sit, using the records the plant already keeps. Paid pilots run 8 to 12 weeks on one line or shop before expanding across the whole plant.",
+      "Every engagement starts with a site survey and a written read-out of where losses sit, from the records the plant already keeps. Paid pilots run 8 to 12 weeks on one line.",
   },
   faq: [
     {
