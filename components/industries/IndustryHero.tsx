@@ -46,6 +46,7 @@ export function IndustryHero({ breadcrumbLabel, title, lead, imageSrc, imageAlt 
           scaleFrom={1.06}
           scaleTo={1.1}
         >
+          <div className="relative h-full w-full">
           <Image
             src={imageSrc}
             alt={imageAlt}
@@ -55,6 +56,7 @@ export function IndustryHero({ breadcrumbLabel, title, lead, imageSrc, imageAlt 
             sizes="(min-width: 1480px) 1320px, calc(100vw - 48px)"
             className="object-cover"
           />
+          </div>
         </ScrollParallax>
       </div>
     </header>
