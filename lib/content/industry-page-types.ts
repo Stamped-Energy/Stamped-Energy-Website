@@ -44,6 +44,7 @@ export type ProcessChartConfig = {
   limitLabel: string;
   nowLabel: string;
   chosenLabel: string;
+  annotation?: string;
 };
 
 export type QualityChartConfig = {
@@ -55,6 +56,7 @@ export type QualityChartConfig = {
   lslLabel: string;
   flagLabel: string;
   histLabel: string;
+  annotation?: string;
 };
 
 export type PlanningChartConfig = {
@@ -65,6 +67,8 @@ export type PlanningChartConfig = {
   stopLabel: string;
   movedJob: string;
   otherJobs: readonly [string, string, string, string, string];
+  peakRange?: string;
+  annotation?: string;
 };
 
 export type MaintenanceChartConfig = {
@@ -75,6 +79,7 @@ export type MaintenanceChartConfig = {
   yTicks: readonly [string, string, string];
   windowLabel: string;
   windowSub: string;
+  annotation?: string;
 };
 
 export type AgentChartConfig =

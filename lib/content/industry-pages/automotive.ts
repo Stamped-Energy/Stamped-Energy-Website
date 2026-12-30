@@ -180,6 +180,7 @@ export const automotiveIndustryPage: IndustryPageData = {
             limitLabel: "Signed limits",
             nowLabel: "Current",
             chosenLabel: "Chosen",
+            annotation: "Chosen setting, lowest energy inside signed limits",
           },
         },
         bullets: [
@@ -203,6 +204,7 @@ export const automotiveIndustryPage: IndustryPageData = {
             lslLabel: "LSL 59.0",
             flagLabel: "Drift flagged",
             histLabel: "Lot spread",
+            annotation: "Four lots climb in a row, flagged before USL",
           },
         },
         bullets: [
@@ -225,6 +227,8 @@ export const automotiveIndustryPage: IndustryPageData = {
             stopLabel: "Stop",
             movedJob: "Q-142",
             otherJobs: ["Q-138", "Q-139", "Q-144", "Q-141", "Q-146"],
+            peakRange: "14:00 to 17:00",
+            annotation: "Q-142 moves to sister press FP-2 and finishes before the peak tariff",
           },
         },
         bullets: [
@@ -247,6 +251,7 @@ export const automotiveIndustryPage: IndustryPageData = {
             yTicks: ["550", "490", "430"],
             windowLabel: "Planned window",
             windowSub: "Sun 02:00",
+            annotation: "Planned window, Sun 02:00, before the forecast reaches the limit",
           },
         },
         bullets: [

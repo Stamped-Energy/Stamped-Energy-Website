@@ -140,38 +140,39 @@ export function IndustryRecordsSection({ page }: { page: IndustryPageData }) {
 
 export function IndustryAgentsGrid({ page }: { page: IndustryPageData }) {
   return (
-    <section data-nav-theme="light" className="bg-white py-20 md:py-28">
+    <section id="industry-agents" data-nav-theme="light" className="bg-white py-16 md:py-20">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,26rem)] lg:items-end lg:gap-12">
-          <h2 className="max-w-[18ch] font-display text-[clamp(2rem,4.5vw,3.9rem)] font-medium leading-[1.03] tracking-[-0.04em] text-on-surface">
+          <h2 className="max-w-[18ch] font-display text-[clamp(2rem,4.5vw,3.9rem)] font-medium leading-[1.03] tracking-[-0.04em] text-[#0B0E11]">
             {page.agents.heading}
           </h2>
-          <p className="max-w-[42ch] text-[1.04rem] leading-7 text-on-surface-variant lg:pb-1">
+          <p className="max-w-[42ch] text-[1.04rem] leading-7 text-[#5C6168] lg:pb-1">
             {page.agents.intro}
           </p>
         </div>
 
-        <div className="mt-14 divide-y divide-[#E6E8EB] border-t border-b border-[#E6E8EB]">
+        <div className="mt-12 divide-y divide-[#E6E8EB] border-t border-b border-[#E6E8EB]">
           {page.agents.cells.map((cell, idx) => {
             const chartFirst = idx % 2 === 1;
             const subtitle = cell.chartConfig?.data.headerLeft;
             return (
               <article
                 key={cell.id}
-                className={`grid items-center gap-8 py-10 lg:gap-14 lg:py-12 ${chartFirst ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,0.56fr)]" : "lg:grid-cols-[minmax(0,0.56fr)_minmax(0,1fr)]"}`}
+                data-agent-row={cell.id}
+                className={`grid items-center gap-7 py-10 lg:gap-12 lg:py-11 ${chartFirst ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,0.46fr)]" : "lg:grid-cols-[minmax(0,0.46fr)_minmax(0,1fr)]"}`}
               >
                 <div className={chartFirst ? "lg:order-2" : "lg:order-1"}>
-                  <h3 className="font-display text-[clamp(1.6rem,2.2vw,2.05rem)] font-medium leading-[1.1] tracking-[-0.03em] text-on-surface">
+                  <h3 className="font-display text-[clamp(2.25rem,3.6vw,3.5rem)] font-medium leading-[1.0] tracking-[-0.04em] text-[#0B0E11]">
                     {cell.title}
                   </h3>
-                  <p className="mt-3 max-w-[38ch] font-display text-[1.08rem] font-medium leading-6 text-on-surface">
+                  <p className="mt-4 max-w-[26ch] font-display text-[clamp(1.18rem,1.5vw,1.38rem)] font-medium leading-[1.28] tracking-[-0.018em] text-[#0B0E11]">
                     {cell.job}
                   </p>
-                  <p className="mt-2.5 max-w-[40ch] text-[0.96rem] leading-6 text-on-surface-variant">
+                  <p className="mt-3 max-w-[34ch] text-[0.98rem] leading-[1.55] text-[#5C6168]">
                     {cell.shortAction ?? cell.bullets[0]}
                   </p>
                   {subtitle && (
-                    <p className="mt-5 text-[0.84rem] text-[#7A8088]">
+                    <p className="mt-5 text-[0.85rem] text-[#5C6168]">
                       {subtitle}
                     </p>
                   )}
@@ -185,7 +186,7 @@ export function IndustryAgentsGrid({ page }: { page: IndustryPageData }) {
           })}
         </div>
 
-        <p className="mt-5 text-right text-[0.85rem] text-[#5C6168]">
+        <p className="mt-5 text-left text-[0.85rem] text-[#5C6168] sm:text-right">
           Illustrative charts. Energy is counted inside all four agents.
         </p>
       </div>
