@@ -257,9 +257,7 @@ export function IndustryResultsSection({ page }: { page: IndustryPageData }) {
                 <div>
                   <p className="font-display text-[1.15rem] font-medium text-on-surface">
                     {item.label.charAt(0).toUpperCase() + item.label.slice(1)}, up to
-                    {"target" in item && item.target ? (
-                      <span className="ml-2 font-mono text-[0.75rem] font-normal text-[#5C6168]">Target</span>
-                    ) : null}
+                    
                   </p>
                   <p className="mt-1 text-[0.96rem] leading-6 text-on-surface-variant">{item.note}</p>
                 </div>
