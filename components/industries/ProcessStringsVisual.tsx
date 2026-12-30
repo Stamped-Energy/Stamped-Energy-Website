@@ -154,7 +154,7 @@ function StringsPanel({
           aria-label={`${track.label}: ${mode === "drift" ? `${outsideCount} of ${PARTS} parts drift outside limits` : `all ${PARTS} parts stay inside limits`}`}
         >
           {/* Spec band subtle plate */}
-          <rect x={0} y={Y(-1)} width={W} height={Y(1) - Y(-1)} fill="#F5F5F6" />
+          <rect x={0} y={Y(1)} width={W} height={Y(-1) - Y(1)} fill="#F5F5F6" />
 
           {/* Top & bottom frame hairlines */}
           <line x1={0} y1={TOP - 8} x2={W} y2={TOP - 8} stroke="#E6E8EB" strokeWidth={0.75} />
