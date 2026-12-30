@@ -33,6 +33,15 @@ export type IndustryRecordRow = {
   signalReadout?: string;
 };
 
+/** World-model sidebar readout on the records clock visual. */
+export type IndustryModelState = {
+  label: string;
+  value: string;
+  fillPct: number;
+  alert?: boolean;
+  isNumeric?: boolean;
+};
+
 
 export type ProcessChartConfig = {
   headerLeft: string;
@@ -154,6 +163,10 @@ export type IndustryPageData = {
     intro: string;
     rows: readonly IndustryRecordRow[];
     sheetLabels: readonly string[];
+    /** Shared event mark on the shift clock (e.g. "11:40"). */
+    eventTime?: string;
+    /** Four sidebar states shown in the world-model plate. */
+    modelStates?: readonly IndustryModelState[];
   };
   agents: {
     heading: string;

@@ -230,7 +230,7 @@ export function IndustryWorkedDecision({ worked }: IndustryWorkedDecisionProps) 
   const cleanTag = worked.tag.replace(/\s*·\s*/g, ", ");
   const lifecycle = [
     { stage: "Noticed", note: "Shift logs and live tags", active: false, done: true },
-    { stage: "Proposed", note: `Best of ${worked.tested} fixes`, active: false, done: true },
+    { stage: "Proposed", note: worked.bestLabel, active: false, done: true },
     { stage: "Waiting", note: "Plant team signs", active: true, done: false },
     { stage: "Measuring", note: "Next production lots", active: false, done: false },
     { stage: "Verdict", note: "Recorded against baseline", active: false, done: false },

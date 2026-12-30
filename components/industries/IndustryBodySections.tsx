@@ -6,6 +6,7 @@ import { ScrollDriftCard } from "@/components/v2/shared/ScrollMotion";
 import { AgentMiniChart } from "@/components/industries/AgentMiniChart";
 import { ProcessStringsVisual } from "@/components/industries/ProcessStringsVisual";
 import { RecordsClockVisual } from "@/components/industries/RecordsClockVisual";
+import { FaqSection } from "@/components/ui/FaqSection";
 import type { IndustryPageData } from "@/lib/content/industry-page-types";
 import { INDUSTRY_SLUGS, getIndustryPage } from "@/lib/content/industry-pages";
 import type { IndustryFaqItem } from "@/lib/content/types";
@@ -116,7 +117,11 @@ export function IndustryRecordsSection({ page }: { page: IndustryPageData }) {
         </div>
 
         <div className="mt-10 md:mt-12">
-          <RecordsClockVisual rows={page.records.rows} />
+          <RecordsClockVisual
+            rows={page.records.rows}
+            eventTime={page.records.eventTime}
+            modelStates={page.records.modelStates}
+          />
         </div>
       </div>
     </section>
@@ -316,7 +321,8 @@ export function IndustryStartBand({ page }: { page: IndustryPageData }) {
 }
 
 /**
- * Industry FAQ section matched to live FaqSection, with a plain SSR h2 so headings never blank out.
+ * Shared FaqSection used across the site, with an other-industries strip in the footer.
+ * RevealHeading keeps SSR-readable text (hidden only by script while below the fold).
  */
 export function IndustryFaqSection({
   items,
@@ -325,40 +331,7 @@ export function IndustryFaqSection({
   items: readonly IndustryFaqItem[];
   currentSlug: string;
 }) {
-  if (items.length === 0) return null;
-
-  return (
-    <section data-nav-theme="light" className="bg-white py-20 md:py-24">
-      <div className="mx-auto grid max-w-[1400px] gap-12 px-5 sm:px-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16 lg:px-10">
-        <h2 className="h-fit max-w-[14ch] text-balance font-display text-[clamp(2rem,4.4vw,3.9rem)] font-medium leading-[1.03] tracking-[-0.04em] text-[#0B0E11] lg:sticky lg:top-32">
-          Common questions
-        </h2>
-        <div>
-          <ul className="group/faq divide-y divide-[#E6E8EB] border-y border-[#E6E8EB]">
-            {items.map((item) => (
-              <li key={item.id}>
-                <details name="faq" className="group">
-                  <summary className="cursor-pointer list-none py-6 font-display text-[1.1rem] font-medium text-[#0B0E11] transition-[color,opacity] duration-300 marker:content-none hover:text-[#F75440] hover:!opacity-100 focus-visible:!opacity-100 group-open:!opacity-100 group-has-[details[open]]/faq:opacity-60 [&::-webkit-details-marker]:hidden">
-                    <span className="flex items-start justify-between gap-6">
-                      <h3 className="min-w-0 flex-1">{item.question}</h3>
-                      <span
-                        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-black/[0.045] font-mono text-base leading-none text-[#0B0E11] transition-all duration-300 group-open:rotate-45 group-open:bg-[#F75440] group-open:text-white motion-reduce:transition-none"
-                        aria-hidden
-                      >
-                        +
-                      </span>
-                    </span>
-                  </summary>
-                  <p className="-mt-3 max-w-2xl pb-6 text-[1rem] leading-7 text-[#5C6168]">{item.answer}</p>
-                </details>
-              </li>
-            ))}
-          </ul>
-          <OtherIndustriesStrip currentSlug={currentSlug} />
-        </div>
-      </div>
-    </section>
-  );
+  return <FaqSection items={items} footer={<OtherIndustriesStrip currentSlug={currentSlug} />} />;
 }
 
 export function OtherIndustriesStrip({ currentSlug }: { currentSlug: string }) {

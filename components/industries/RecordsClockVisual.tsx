@@ -1,5 +1,5 @@
 import { IndustryScrollScene } from "@/components/industries/IndustryScrollScene";
-import type { IndustryRecordRow } from "@/lib/content/industry-page-types";
+import type { IndustryModelState, IndustryRecordRow } from "@/lib/content/industry-page-types";
 
 const INK = "#0B0E11";
 const HOT = "#F75440";
@@ -13,17 +13,31 @@ const PLATE = "#F5F5F6";
 const MONO = "var(--font-mono), ui-monospace, SFMono-Regular, monospace";
 const SANS = "var(--font-sans), system-ui, sans-serif";
 
+const DEFAULT_MODEL_STATES: readonly IndustryModelState[] = [
+  { label: "Thermal balance", value: "Heater soak high", fillPct: 0.86, alert: true },
+  { label: "Quality margin", value: "Hardness near USL", fillPct: 0.78, alert: true },
+  { label: "Energy load", value: "Idle hold 142 kW", isNumeric: true, fillPct: 0.64 },
+  { label: "Schedule slack", value: "Order 3307 buffered", isNumeric: true, fillPct: 0.52 },
+];
+
 type RecordsClockVisualProps = {
   rows: readonly IndustryRecordRow[];
+  eventTime?: string;
+  modelStates?: readonly IndustryModelState[];
 };
 
 /**
  * Full-width precision engineering diagram showing five disparate plant records on different
- * native clocks aligning onto one shared shift clock (11:40) and resolving into one world model.
+ * native clocks aligning onto one shared shift clock and resolving into one world model.
  * Pure SSR SVG on desktop + clean stacked layout on mobile; zero JS required.
  */
-export function RecordsClockVisual({ rows }: RecordsClockVisualProps) {
+export function RecordsClockVisual({
+  rows,
+  eventTime = "11:40",
+  modelStates = DEFAULT_MODEL_STATES,
+}: RecordsClockVisualProps) {
   const lanes = rows.slice(0, 5);
+  const states = modelStates.slice(0, 4);
 
   // Desktop SVG coordinates (viewBox 0 0 1240 444)
   // Rendered at ~1320px width -> 1.064x scale, so fontSize >= 12 renders >= 12.7px
@@ -44,16 +58,9 @@ export function RecordsClockVisual({ rows }: RecordsClockVisualProps) {
     [0.05, "08:00", false],
     [0.24, "09:30", false],
     [0.43, "10:30", false],
-    [0.62, "11:40", true],
+    [0.62, eventTime, true],
     [0.81, "12:30", false],
     [0.95, "13:30", false],
-  ];
-
-  const modelStates: readonly { label: string; value: string; isNumeric?: boolean; fillPct: number; alert?: boolean }[] = [
-    { label: "Thermal balance", value: "Heater soak high", fillPct: 0.86, alert: true },
-    { label: "Quality margin", value: "Hardness near USL", fillPct: 0.78, alert: true },
-    { label: "Energy load", value: "Idle hold 142 kW", isNumeric: true, fillPct: 0.64 },
-    { label: "Schedule slack", value: "Order 3307 buffered", isNumeric: true, fillPct: 0.52 },
   ];
 
   return (
@@ -67,7 +74,7 @@ export function RecordsClockVisual({ rows }: RecordsClockVisualProps) {
           <span className="inline-flex items-center gap-2 font-medium text-[#C2361F]">
             <span className="h-2 w-2 rounded-full bg-[#F75440]" aria-hidden />
             <span>
-              Shared event (<span className="font-mono tabular-nums">11:40</span>)
+              Shared event (<span className="font-mono tabular-nums">{eventTime}</span>)
             </span>
           </span>
           <span>Illustrative trace</span>
@@ -80,7 +87,7 @@ export function RecordsClockVisual({ rows }: RecordsClockVisualProps) {
           viewBox="0 0 1240 444"
           className="block h-auto w-full"
           role="img"
-          aria-label="Five plant record lanes (PLC, lab sheets, MES, sub-meters, ERP) meeting at one 11:40 event and powering one world model"
+          aria-label={`Five plant record lanes meeting at one ${eventTime} event and powering one world model`}
         >
           <defs>
             <clipPath id="irc-lanes-clip" clipPathUnits="userSpaceOnUse">
@@ -380,7 +387,7 @@ export function RecordsClockVisual({ rows }: RecordsClockVisualProps) {
             One world model
           </text>
           <text x={MODEL_X + 20} y={MODEL_Y + 52} fontFamily={MONO} fontSize={12} fill={GREY}>
-            11:40 plant state
+            {`${eventTime} plant state`}
           </text>
           <line
             x1={MODEL_X + 20}
@@ -391,7 +398,7 @@ export function RecordsClockVisual({ rows }: RecordsClockVisualProps) {
             strokeWidth={1}
           />
 
-          {modelStates.map((st, idx) => {
+          {states.map((st, idx) => {
             const sy = MODEL_Y + 94 + idx * 58;
             const barW = MODEL_W - 40;
             return (
@@ -436,7 +443,7 @@ export function RecordsClockVisual({ rows }: RecordsClockVisualProps) {
               <p className="font-display text-[0.95rem] font-medium text-[#0B0E11]">
                 {row.shortRecord ?? row.record}
               </p>
-              <span className="font-mono text-[0.8rem] text-[#C2361F]">{row.clockStamp ?? "11:40"}</span>
+              <span className="font-mono text-[0.8rem] text-[#C2361F]">{row.clockStamp ?? eventTime}</span>
             </div>
             <p className="mt-1 text-[0.88rem] leading-5 text-[#5C6168]">
               {row.signalReadout ?? row.tellsModel}
@@ -446,7 +453,8 @@ export function RecordsClockVisual({ rows }: RecordsClockVisualProps) {
         <li className="border-t-2 border-[#0B0E11] bg-[#F5F5F6] px-4 py-4">
           <p className="font-display text-[0.98rem] font-medium text-[#0B0E11]">One world model</p>
           <p className="mt-1 text-[0.85rem] leading-5 text-[#5C6168]">
-            <span className="font-mono tabular-nums text-[#0B0E11]">11:40</span> plant state: thermal, quality, energy and orders linked
+            <span className="font-mono tabular-nums text-[#0B0E11]">{eventTime}</span> plant state:{" "}
+            {states.map((s) => s.label.toLowerCase()).join(", ")} linked
           </p>
         </li>
       </ul>
