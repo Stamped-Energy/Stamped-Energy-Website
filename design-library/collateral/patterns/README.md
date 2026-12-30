@@ -47,8 +47,10 @@ Ways to show something, grouped by what you want to say. Made by `stamped.mjs ga
 | [`made-found`](../previews/patterns/made-found.jpg) | The distance between cause and discovery | Any late-found defect. The best way in to Stamped's story | The defect is caught at the machine |
 | [`then-now`](../previews/patterns/then-now.jpg) | How a normal day changes | Showing the product to people who will use it | You have a measured result; show that |
 | [`limits`](../previews/patterns/limits.jpg) | Unsafe ideas are stopped | Trust and safety questions | It has already appeared in this piece |
+| [`limits-lines`](../previews/patterns/limits-lines.jpg) | Where each idea stopped, and which one went through | A wide, short space, or a second look at the same run. For one clear moment use the counted marks in limits | limits is on the same page |
 | [`family-tree`](../previews/patterns/family-tree.jpg) | Hold these, release the rest | Traceability, recalls, customer complaints, audits | They do not track lots |
 | [`queue`](../previews/patterns/queue.jpg) | Fixing one machine moves the queue | Investment, scheduling and bottleneck decisions | You have not modelled the second case |
+| [`strings`](../previews/patterns/strings.jpg) | A small upset grows down the line, or is caught | Why one small stop costs a whole lot, and what catching it early changes. One string is one part | The parts do not travel together, or there is only one step |
 
 ## Put the reader in the plant
 

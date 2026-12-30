@@ -1,4 +1,4 @@
-/* Stamped decks: 1920 by 1080. Sizes allowed: 20 24 28 32 40 48 64 80 96 128 160 240. Nothing under 20. */
+/* Stamped decks: 1920 by 1080. Sizes allowed: 20 24 28 32 40 48 64 80 96 128 160 200 240 320. Headings 28 or more, nothing under 20. */
 @page{size:1920px 1080px;margin:0}
 :root{--t:24px;--s:20px;--h:32px;--u:8px;--f5:160px;--f4:96px;--f3:48px;--f2:32px}
 html,body{background:#fff}

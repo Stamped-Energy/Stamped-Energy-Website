@@ -13,42 +13,36 @@ export const v2HomeContent = {
     videoSmall: "/brand/v2/hero-film-540.webm",
   },
   thesis: {
-    index: "THE GAP",
     title: "Your plant already keeps the records. Turn them into a working model.",
     body:
       "Process, quality, planning and maintenance each keep their own logs. Energy shows up in every one. When one area chases a local win without the full picture, scrap, downtime and power loss land somewhere else.",
     link: { label: "Our plant-floor story", href: "/about" },
   },
   worldModel: {
-    index: "WORLD MODEL",
     title: "One world model of your plant.",
     intro:
       "Stamped reads the records your plant already keeps, builds a physics-grounded model of how it runs, and tests every recommendation inside limits your team sets beforehand.",
     steps: [
       {
         id: "sense",
-        num: "01",
         label: "Sense",
         title: "Read what you already log.",
         body: "SCADA exports, load cards, lab sheets and energy meters feed one timeline.",
       },
       {
         id: "model",
-        num: "02",
         label: "Model",
         title: "Calibrate the whole plant.",
         body: "A world model ties machines, recipes and shifts together so cross-department tradeoffs stay visible.",
       },
       {
         id: "simulate",
-        num: "03",
         label: "Simulate",
         title: "Test before the line moves.",
         body: "Every proposed change runs against the model and your safety limits. Fault paths surface before they reach the floor.",
       },
       {
         id: "verify",
-        num: "04",
         label: "Verify",
         title: "Your team approves inside limits.",
         body: "Constraint, modelled, verified and fault states stay human-readable. Every decision carries the plant records behind it.",
@@ -88,7 +82,6 @@ export const v2HomeContent = {
     },
   ],
   anatomy: {
-    index: "ANATOMY",
     title: "Built for the machines your plant already runs",
     body:
       "Equipment models tune to your lines. Sensor callouts highlight where Stamped watches thermal drift, signal continuity and energy per tonne.",
@@ -151,7 +144,6 @@ export const v2HomeContent = {
       "Example: hold heater H1 cooler whenever the press stops. On the model, the next lot stays inside the temperature band your team already approved.",
   },
   fieldNotes: {
-    index: "FIELD NOTES",
     title: "In the news and on the floor",
     press: {
       date: "2 December 2026",
