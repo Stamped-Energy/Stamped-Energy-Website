@@ -44,6 +44,11 @@ export type ProcessChartConfig = {
   limitLabel: string;
   nowLabel: string;
   chosenLabel: string;
+  /** What the contour values count. */
+  contourLabel?: string;
+  pastLabel?: string;
+  testedLabel?: string;
+  outsideLabel?: string;
   annotation?: string;
 };
 
@@ -51,9 +56,12 @@ export type QualityChartConfig = {
   headerLeft: string;
   headerRight: string;
   unit: string;
+  /** Name then value, e.g. "USL 63.0". The value labels the axis, the name labels the line. */
   uslLabel: string;
   clLabel: string;
   lslLabel: string;
+  /** The band that the lots before the drift stayed inside. */
+  rangeLabel?: string;
   flagLabel: string;
   histLabel: string;
   annotation?: string;
@@ -65,6 +73,7 @@ export type PlanningChartConfig = {
   lines: readonly [string, string, string, string];
   peakLabel: string;
   stopLabel: string;
+  stopTime?: string;
   movedJob: string;
   otherJobs: readonly [string, string, string, string, string];
   peakRange?: string;

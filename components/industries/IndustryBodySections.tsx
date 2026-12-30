@@ -139,31 +139,29 @@ export function IndustryAgentsGrid({ page }: { page: IndustryPageData }) {
         <div className="mt-12 divide-y divide-[#E6E8EB] border-t border-b border-[#E6E8EB]">
           {page.agents.cells.map((cell, idx) => {
             const chartFirst = idx % 2 === 1;
-            const subtitle = cell.chartConfig?.data.headerLeft;
             return (
               <article
                 key={cell.id}
                 data-agent-row={cell.id}
-                className={`grid items-center gap-7 py-10 lg:gap-12 lg:py-11 ${chartFirst ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,0.46fr)]" : "lg:grid-cols-[minmax(0,0.46fr)_minmax(0,1fr)]"}`}
+                className={`grid gap-8 py-10 sm:grid-cols-[minmax(0,0.72fr)_minmax(0,1fr)] sm:items-center min-[51.25rem]:grid-cols-1 min-[51.25rem]:gap-10 lg:py-12 xl:gap-14 ${chartFirst ? "xl:grid-cols-[minmax(0,1fr)_minmax(0,0.44fr)]" : "xl:grid-cols-[minmax(0,0.44fr)_minmax(0,1fr)]"}`}
               >
-                <div className={chartFirst ? "lg:order-2" : "lg:order-1"}>
+                <div
+                  className={`min-[51.25rem]:grid min-[51.25rem]:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)] min-[51.25rem]:gap-10 xl:block ${chartFirst ? "xl:order-2" : ""}`}
+                >
                   <h3 className="font-display text-[clamp(2.25rem,3.6vw,3.5rem)] font-medium leading-[1.0] tracking-[-0.04em] text-[#0B0E11]">
                     {cell.title}
                   </h3>
-                  <p className="mt-4 max-w-[26ch] font-display text-[clamp(1.18rem,1.5vw,1.38rem)] font-medium leading-[1.28] tracking-[-0.018em] text-[#0B0E11]">
-                    {cell.job}
-                  </p>
-                  <p className="mt-3 max-w-[34ch] text-[0.98rem] leading-[1.55] text-[#5C6168]">
-                    {cell.shortAction ?? cell.bullets[0]}
-                  </p>
-                  {subtitle && (
-                    <p className="mt-5 text-[0.85rem] text-[#5C6168]">
-                      {subtitle}
+                  <div className="mt-4 min-[51.25rem]:mt-0 xl:mt-5">
+                    <p className="max-w-[26ch] font-display text-[clamp(1.18rem,1.5vw,1.38rem)] font-medium leading-[1.28] tracking-[-0.018em] text-[#0B0E11]">
+                      {cell.job}
                     </p>
-                  )}
+                    <p className="mt-3 max-w-[34ch] text-[1rem] leading-[1.55] text-[#5C6168]">
+                      {cell.shortAction ?? cell.bullets[0]}
+                    </p>
+                  </div>
                 </div>
 
-                <ScrollDriftCard className={chartFirst ? "lg:order-1" : "lg:order-2"} yFrom={40}>
+                <ScrollDriftCard className={chartFirst ? "xl:order-1" : undefined} yFrom={40}>
                   <AgentMiniChart agentId={cell.id} chartConfig={cell.chartConfig} />
                 </ScrollDriftCard>
               </article>
