@@ -22,7 +22,7 @@ const STAGES = [
   {
     id: "model",
     label: "Model",
-    line: "Those records build a working copy of your plant. It understands how machines and processes behave in general and follows the physics of each one, so it behaves the way your line does.",
+    line: "Those records power the world model of your plant. It holds an abstract understanding of the dynamics of machines and processes, grounded in physics and your actual records.",
   },
   {
     id: "simulate",
