@@ -51,7 +51,7 @@ const DEFAULT_QUALITY: QualityChartConfig = {
 const DEFAULT_PLANNING: PlanningChartConfig = {
   headerLeft: "Shift schedule, four lines",
   headerRight: "Illustrative, 06:00 to 18:00",
-  lines: ["IH-1", "FP-1", "HT-2", "CNC-4"],
+  lines: ["IH-1", "FP-1", "FP-2", "CNC-4"],
   peakLabel: "Peak tariff",
   stopLabel: "Stop",
   movedJob: "Q-142",
@@ -544,7 +544,7 @@ function PlanningInstrument({ cfg }: { cfg: PlanningChartConfig }) {
           {cfg.movedJob}
         </text>
 
-        {/* Row 2 (HT-2): Q-141 + MOVED Q-142 shifted cleanly before peak tariff */}
+        {/* Row 2 (FP-2, sister press): Q-141 + MOVED Q-142 shifted cleanly before peak tariff */}
         <rect x={xOf(6.2)} y={rowY(2)} width={xOf(9.8) - xOf(6.2)} height={rowH} rx={4} fill="#E5E7EB" />
         <text x={xOf(6.5)} y={rowY(2) + 17} fontFamily={MONO} fontSize={10.5} fill={INK}>{cfg.otherJobs[3]}</text>
         <rect

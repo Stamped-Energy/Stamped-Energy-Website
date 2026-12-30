@@ -220,7 +220,7 @@ export const automotiveIndustryPage: IndustryPageData = {
           data: {
             headerLeft: "Shift schedule, four lines",
             headerRight: "Illustrative, 06:00 to 18:00",
-            lines: ["IH-1", "FP-1", "HT-2", "CNC-4"],
+            lines: ["IH-1", "FP-1", "FP-2", "CNC-4"],
             peakLabel: "Peak tariff",
             stopLabel: "Stop",
             movedJob: "Q-142",
