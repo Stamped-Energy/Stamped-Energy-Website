@@ -19,8 +19,8 @@ const BAR = "#DFE1E4";
 const SURFACE = "#F4F4F5";
 const WHITE = "#FFFFFF";
 
-const SANS = "var(--font-dm-sans), 'DM Sans', system-ui, sans-serif";
-const MONO = "var(--font-azeret-mono), 'Azeret Mono', ui-monospace, monospace";
+const SANS = "var(--font-sans), system-ui, sans-serif";
+const MONO = "var(--font-mono), ui-monospace, monospace";
 
 /* ── Defaults ──────────────────────────────────────────────────────────────── */
 const DEFAULT_PROCESS: ProcessChartConfig = {

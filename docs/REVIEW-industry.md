@@ -12,6 +12,9 @@ Review run against `cursor/industry-pages-8b5e-8b5e`, comparing `/industries/aut
 | Medium | Worked-decision lifecycle "Proposed" said `Best of ${tested} fixes` (e.g. Best of 30) | Uses `worked.bestLabel` (e.g. Best of 11 safe) |
 | Medium | Automotive hero used rolling-mill `/brand/v2/story-hot-bar.jpg` | Automotive → `/brand/v2/press-steel-hall.jpg`; steel → `story-hot-bar.jpg` |
 | Medium | Industry FAQ reimplemented `FaqSection` with hex colours | Now composes shared `FaqSection` + other-industries footer |
+| Medium | Results heading hard-coded; figures re-sorted by % | Uses `page.results.heading`; keeps approved figure order |
+| Low | `AgentMiniChart` used `--font-dm-sans` / `--font-azeret-mono` | Switched to site `--font-sans` / `--font-mono` |
+| Low | Duplicate React `key` on loss-stage `article` | Removed; key stays on `ScrollDriftCard` |
 | Medium | Stage cards / records rows thinner on non-auto (no `visualSrc`, `chips`, `shortRecord`) | Phase 2 brings full automotive-parity fields |
 | Medium | Non-auto `showFloorFigures: false` hid the five approved result figures | Phase 2 sets `showFloorFigures: true` (only the five allowed figures; no invented numbers) |
 | Low | Industry pages use `#5C6168` body grey vs theme `on-surface-variant` `#475569` (blue-slate) | Kept `#5C6168` on industry instruments per brand/deck neutral rule; theme migration is site-wide, out of scope |
