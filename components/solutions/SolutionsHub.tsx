@@ -1,4 +1,5 @@
 import { V2ClosingBand } from "@/components/v2/home/V2ClosingBand";
+import { BuyerGuidesStrip } from "@/components/v2/pages/BuyerGuidesStrip";
 import { AgentMachine } from "@/components/v2/agents/AgentMachine";
 import { AgentsHeroScene } from "@/components/v2/agents/AgentsHeroScene";
 import { EditorialPageHero } from "@/components/v2/pages/EditorialPageHero";
@@ -66,6 +67,7 @@ export function SolutionsHub() {
           </div>
         </div>
       </section>
+      <BuyerGuidesStrip />
       <FaqSection id="faq" items={solutionsContent.hubFaq} title="What plants ask about the agents" />
       <V2ClosingBand />
     </>

@@ -1,3 +1,4 @@
+import { buyerPageFaqs, scrapAndDowntimePage, energyOptimizationPage, predictiveMaintenancePage, compareIndustrialAiPage } from "@/lib/content/buyer-pages";
 import { landingContent } from "@/lib/content/landing";
 import { PRICING_ANSWER } from "@/lib/content/engagement";
 import { icp } from "@/lib/content/icp";
@@ -48,6 +49,10 @@ const STATIC_SEO_ENTRIES: PageSeoConfig[] = [
   PAGE_SEO.home,
   PAGE_SEO.platform,
   PAGE_SEO.solutions,
+  PAGE_SEO.solutionsScrapAndDowntime,
+  PAGE_SEO.solutionsEnergyOptimization,
+  PAGE_SEO.solutionsPredictiveMaintenance,
+  PAGE_SEO.compareIndustrialAi,
   PAGE_SEO.industries,
   PAGE_SEO.caseStudies,
   PAGE_SEO.about,
@@ -166,7 +171,9 @@ export function buildLlmsTxtBody(): string {
   lines.push("## Navigation");
   pushBlank(lines);
   lines.push(navLinks.map((item) => item.label).join(" · "));
-  lines.push("Hub routes: /solutions, /platform, /industries, /case-studies, /about, /contact");
+  lines.push(
+    "Hub routes: /solutions, /platform, /industries, /case-studies, /about, /contact. Buyer guides: /solutions/scrap-and-downtime, /solutions/energy-optimization, /solutions/predictive-maintenance, /compare/industrial-ai-vs-mes-scada-dashboards",
+  );
   pushBlank(lines);
 
   lines.push("## How it works");
@@ -220,6 +227,23 @@ export function buildLlmsTxtBody(): string {
   pushBlank(lines);
 
   pushAgentsFaqSection(lines, SITE_URL);
+  lines.push("## Buyer guide pages (AI search)");
+  pushBlank(lines);
+  for (const page of [
+    { seo: PAGE_SEO.solutionsScrapAndDowntime, content: scrapAndDowntimePage },
+    { seo: PAGE_SEO.solutionsEnergyOptimization, content: energyOptimizationPage },
+    { seo: PAGE_SEO.solutionsPredictiveMaintenance, content: predictiveMaintenancePage },
+    { seo: PAGE_SEO.compareIndustrialAi, content: compareIndustrialAiPage },
+  ]) {
+    lines.push(`### ${page.seo.absoluteTitle} (${SITE_URL}${page.seo.path})`);
+    lines.push(page.content.openingAnswer);
+    pushBlank(lines);
+    for (const item of page.content.faq) {
+      lines.push(`- Q: ${item.question}`);
+      lines.push(`  A: ${item.answer}`);
+    }
+    pushBlank(lines);
+  }
   lines.push("## Solution area FAQs");
   pushBlank(lines);
   for (const area of solutionsContent.areas) {
@@ -362,6 +386,18 @@ export async function buildLlmsFullTxtBody(): Promise<string> {
   lines.push(
     `- Is Stamped an MES? → [${PAGE_SEO.platform.absoluteTitle}](${SITE_URL}${PAGE_SEO.platform.path}): ${PAGE_SEO.platform.description}`,
   );
+  lines.push(
+    `- Scrap and downtime in Indian plants → [${PAGE_SEO.solutionsScrapAndDowntime.absoluteTitle}](${SITE_URL}${PAGE_SEO.solutionsScrapAndDowntime.path}): ${PAGE_SEO.solutionsScrapAndDowntime.description}`,
+  );
+  lines.push(
+    `- Energy optimization (forging and auto) → [${PAGE_SEO.solutionsEnergyOptimization.absoluteTitle}](${SITE_URL}${PAGE_SEO.solutionsEnergyOptimization.path}): ${PAGE_SEO.solutionsEnergyOptimization.description}`,
+  );
+  lines.push(
+    `- Predictive maintenance without new vibration sensors → [${PAGE_SEO.solutionsPredictiveMaintenance.absoluteTitle}](${SITE_URL}${PAGE_SEO.solutionsPredictiveMaintenance.path}): ${PAGE_SEO.solutionsPredictiveMaintenance.description}`,
+  );
+  lines.push(
+    `- Industrial AI vs dashboards, MES and SCADA → [${PAGE_SEO.compareIndustrialAi.absoluteTitle}](${SITE_URL}${PAGE_SEO.compareIndustrialAi.path}): ${PAGE_SEO.compareIndustrialAi.description}`,
+  );
   pushBlank(lines);
   pushPressAndThirdPartyMentionsSection(lines);
 
@@ -389,6 +425,13 @@ export async function buildLlmsFullTxtBody(): Promise<string> {
   }
 
   pushAgentsFaqSection(lines, SITE_URL);
+  lines.push("## Buyer guide FAQs");
+  pushBlank(lines);
+  for (const item of buyerPageFaqs) {
+    lines.push(`### ${item.question}`);
+    lines.push(item.answer);
+    pushBlank(lines);
+  }
   lines.push("## Solution area FAQs");
   pushBlank(lines);
   for (const area of solutionsContent.areas) {
