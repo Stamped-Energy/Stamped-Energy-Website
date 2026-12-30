@@ -127,7 +127,7 @@ export const platformContent = {
     eyebrow: "Models",
     title: "Models built around the way your plant runs",
     description:
-      "Stamped's models are trained on your own plant's history, from machine learning on its sensor and lab data to digital twins and mathematical models of its process, so normal means normal for your machines, products and shifts, and energy is counted inside each of them.",
+      "Stamped's world model already understands how machines and processes behave in general, and it learns your plant from its own history, from sensor and lab data to the physics of each process, so normal means normal for your machines, products and shifts, and energy is counted inside each of them.",
     items: [
       {
         id: "process",

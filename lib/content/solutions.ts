@@ -63,7 +63,7 @@ const areas: SolutionArea[] = [
     method: {
       heading: "How a change reaches your line",
       paragraph:
-        "Stamped learns how each line behaves from its own history and builds a model of that line, combining the physics of the process with what past runs show. A new setting is tried on the model before it is tried on parts.",
+        "Stamped's world model starts with a general understanding of how machines and processes behave, then learns how each line runs from its own history, combining the physics of the process with what past runs show. A new setting is tried on the model before it is tried on parts.",
       steps: [
         { title: "Find loss", text: "A loss already happening, named in your plant's own words." },
         {
@@ -109,7 +109,7 @@ const areas: SolutionArea[] = [
         id: "how",
         question: "How does Stamped improve a process?",
         answer:
-          "Stamped builds a model of each line from its own history, combining the physics of the process with what past runs show. A better setting, control rule or restart routine is tried on that model first, then shown to your process engineer with the record behind it.",
+          "Stamped's world model starts with a general understanding of how machines and processes behave, then learns each line from its own history, combining the physics of the process with what past runs show. A better setting, control rule or restart routine is tried on that model first, then shown to your process engineer with the record behind it.",
       },
       {
         id: "losses",
