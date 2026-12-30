@@ -811,7 +811,11 @@ function PlanningChart({ cfg }: { cfg: PlanningChartConfig }) {
     <ChartFigure
       title={title}
       subtitle={cfg.headerLeft}
-      draw={(f) => {
+      draw={(frame) => {
+        // Mobile gutter is sized for short line names (IH-1, Mill-A). Longer names
+        // such as Press-A get a wider left gutter so the label is not clipped.
+        const longLines = frame.id === "m" && cfg.lines.some((line) => line.length > 6);
+        const f = longLines ? { ...frame, L: frame.L + 16 } : frame;
         const d = f.id === "d";
         const x = (hr: number) => f.L + ((hr - 6) / 12) * (f.R - f.L);
         const laneH = (f.B - f.T) / 4;

@@ -164,7 +164,7 @@ export const steelIndustryPage: IndustryPageData = {
       {
         record: "Power meters, tariff schedules and CMMS",
         shortRecord: "Power & CMMS",
-        clockStamp: "Heat 441",
+        clockStamp: "11:40",
         signalReadout: "Peak demand, refractory wear",
         laneMotif: "energy",
         laneTag: "Peak demand",
@@ -303,7 +303,7 @@ export const steelIndustryPage: IndustryPageData = {
   results: {
     heading: "Seen across plants using Stamped",
     showFloorFigures: true,
-    scrapGridCaption: "100 billets that used to be scrapped. The orange ones are now good.",
+    scrapGridCaption: "100 billets that used to be scrapped. The orange ones are now good.",
     energyNote: "Less fuel is burned on billets that are still waiting.",
     howWeStart:
       "Every engagement starts with a site survey and a written read-out from the records the plant already keeps. Paid pilots run 8 to 12 weeks on one shop or furnace-to-mill link.",

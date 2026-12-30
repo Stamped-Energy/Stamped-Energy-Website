@@ -300,7 +300,7 @@ export const pharmaIndustryPage: IndustryPageData = {
   results: {
     heading: "Seen across plants using Stamped",
     showFloorFigures: true,
-    scrapGridCaption: "100 batches that used to be rejected. The orange ones are now good.",
+    scrapGridCaption: "100 batches that used to be rejected. The orange ones are now good.",
     energyNote: "Less heating and cooling is held while batches wait.",
     howWeStart:
       "Every engagement starts with a site survey and a written read-out from existing batch and utility records. Paid pilots run 8 to 12 weeks, scoped with production, engineering and QA.",

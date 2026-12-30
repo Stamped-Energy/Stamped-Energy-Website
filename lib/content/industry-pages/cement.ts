@@ -63,8 +63,8 @@ export const cementIndustryPage: IndustryPageData = {
       {
         id: "kiln",
         title: "Rotary kiln burning zone and clinker cooler",
-        visualSrc: "/brand/v2/plant/platform/rotary-kiln-ink.webp",
-        visualAlt: "Isometric drawing of a rotary kiln in operation",
+        visualSrc: "/brand/v2/plant/assembly/rotary-kiln-1.webp",
+        visualAlt: "Isometric drawing of a rotary kiln drum on its supports",
         variables:
           "Burning zone temp, Kiln main-drive torque, Back-end O2 / NOx, Clinker free lime, Cooler grate speed and secondary air temp",
         chips: ["Burning zone", "Kiln torque", "Free lime", "Cooler air"],
@@ -300,7 +300,7 @@ export const cementIndustryPage: IndustryPageData = {
   results: {
     heading: "Seen across plants using Stamped",
     showFloorFigures: true,
-    scrapGridCaption: "100 tonnes that used to be off-spec. The orange ones are now good.",
+    scrapGridCaption: "100 tonnes that used to be off-spec. The orange ones are now good.",
     energyNote: "Less fuel is burned while the kiln waits on the mills.",
     howWeStart:
       "Every engagement starts with a site survey and a written read-out from the records the plant already keeps. Paid pilots run 8 to 12 weeks on one kiln line or grinding circuit.",

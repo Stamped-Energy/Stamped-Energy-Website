@@ -299,7 +299,7 @@ export const chemicalsIndustryPage: IndustryPageData = {
   results: {
     heading: "Seen across plants using Stamped",
     showFloorFigures: true,
-    scrapGridCaption: "100 batches that used to be off-spec. The orange ones are now good.",
+    scrapGridCaption: "100 batches that used to be off-spec. The orange ones are now good.",
     energyNote: "Less steam is held while batches wait on the next unit.",
     howWeStart:
       "Every engagement starts with a site survey and a written read-out from existing DCS and lab records. Paid pilots run 8 to 12 weeks on one reactor-and-column train.",
