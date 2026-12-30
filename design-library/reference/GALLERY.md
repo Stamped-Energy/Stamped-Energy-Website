@@ -30,6 +30,7 @@ For every pattern on its own, open [`collateral/previews/index.html`](../collate
 | ![Proof](deck-proof.jpg) | **One result.** A big 54% beside two bars from zero, before and with Stamped. |
 | ![Compare](deck-compare.jpg) | **Today and with Stamped.** A comparison table where the Stamped column is tinted, not boxed. |
 | ![Plan](deck-plan.jpg) | **Pilot plan.** A 12-week plan as bars on one time axis, with who does what underneath. |
+| ![Pilot scope](deck-pilot-scope.jpg) | **Pilot scope.** A machine drawing beside the four parts of the pilot, agreed before work starts, with no pricing. |
 
 ## Mascot
 

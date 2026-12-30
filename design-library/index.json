@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T17:45:36.472Z",
+  "generatedAt": "2026-12-30T18:11:53.959Z",
   "repository": "Stamped-Energy/Stamped-Energy-Website",
   "baseBranch": "cursor/v2-editorial-website-9a31",
   "sources": {
@@ -9,7 +9,7 @@
     "website": "804f3829f186d4aba2ed9336e9e4eb065f069728"
   },
   "summary": {
-    "totalEntries": 950,
+    "totalEntries": 951,
     "anatomyMachines": 18,
     "twinMachineArchetypeIcons": 245,
     "twinMachineArchetypes": 49,
@@ -25,7 +25,7 @@
       "machine-metadata": 64,
       "machine-kit": 8,
       "mascot": 2,
-      "visual-reference": 42,
+      "visual-reference": 43,
       "script": 4,
       "twin-kit": 22,
       "twin-layout": 7,
@@ -41,7 +41,7 @@
       "tokens-canonical": 2
     },
     "byStatus": {
-      "canonical": 915,
+      "canonical": 916,
       "reference": 35
     }
   },
@@ -119,7 +119,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 14574,
+      "bytes": 14895,
       "notes": "The kit for everything Stamped makes. Start at design-library/collateral/README.md."
     },
     {
@@ -183,7 +183,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 68997,
+      "bytes": 70295,
       "notes": "The kit for everything Stamped makes. Start at design-library/collateral/README.md."
     },
     {
@@ -199,7 +199,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 3820,
+      "bytes": 3878,
       "notes": "The kit for everything Stamped makes. Start at design-library/collateral/README.md."
     },
     {
@@ -439,7 +439,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 8437,
+      "bytes": 8488,
       "notes": "The kit for everything Stamped makes. Start at design-library/collateral/README.md."
     },
     {
@@ -487,7 +487,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 15036,
+      "bytes": 15061,
       "notes": "The kit for everything Stamped makes. Start at design-library/collateral/README.md."
     },
     {
@@ -535,7 +535,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 749386,
+      "bytes": 756624,
       "notes": "The kit for everything Stamped makes. Start at design-library/collateral/README.md."
     },
     {
@@ -551,7 +551,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 345583,
+      "bytes": 347614,
       "notes": "The kit for everything Stamped makes. Start at design-library/collateral/README.md."
     },
     {
@@ -615,7 +615,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 567761,
+      "bytes": 580210,
       "notes": "The kit for everything Stamped makes. Start at design-library/collateral/README.md."
     },
     {
@@ -647,7 +647,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 110096,
+      "bytes": 111078,
       "notes": "The kit for everything Stamped makes. Start at design-library/collateral/README.md."
     },
     {
@@ -679,7 +679,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 104880,
+      "bytes": 105039,
       "notes": "The kit for everything Stamped makes. Start at design-library/collateral/README.md."
     },
     {
@@ -695,7 +695,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 559244,
+      "bytes": 559573,
       "notes": "The kit for everything Stamped makes. Start at design-library/collateral/README.md."
     },
     {
@@ -759,7 +759,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 66113,
+      "bytes": 66429,
       "notes": "The kit for everything Stamped makes. Start at design-library/collateral/README.md."
     },
     {
@@ -775,7 +775,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 90973,
+      "bytes": 90241,
       "notes": "The kit for everything Stamped makes. Start at design-library/collateral/README.md."
     },
     {
@@ -935,7 +935,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 28610,
+      "bytes": 27952,
       "notes": "The kit for everything Stamped makes. Start at design-library/collateral/README.md."
     },
     {
@@ -999,7 +999,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 91281,
+      "bytes": 91242,
       "notes": "The kit for everything Stamped makes. Start at design-library/collateral/README.md."
     },
     {
@@ -1255,7 +1255,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 22104,
+      "bytes": 21896,
       "notes": "The kit for everything Stamped makes. Start at design-library/collateral/README.md."
     },
     {
@@ -1463,7 +1463,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 69914,
+      "bytes": 71262,
       "notes": "The kit for everything Stamped makes. Start at design-library/collateral/README.md."
     },
     {
@@ -1591,7 +1591,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 313699,
+      "bytes": 312591,
       "notes": "The kit for everything Stamped makes. Start at design-library/collateral/README.md."
     },
     {
@@ -1623,7 +1623,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 201003,
+      "bytes": 201017,
       "notes": "The kit for everything Stamped makes. Start at design-library/collateral/README.md."
     },
     {
@@ -1719,7 +1719,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 17152,
+      "bytes": 17227,
       "notes": "The kit for everything Stamped makes. Start at design-library/collateral/README.md."
     },
     {
@@ -1783,7 +1783,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 23382,
+      "bytes": 24863,
       "notes": "The kit for everything Stamped makes. Start at design-library/collateral/README.md."
     },
     {
@@ -1815,7 +1815,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 2203,
+      "bytes": 2254,
       "notes": "The kit for everything Stamped makes. Start at design-library/collateral/README.md."
     },
     {
@@ -1847,7 +1847,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 6689,
+      "bytes": 6714,
       "notes": "The kit for everything Stamped makes. Start at design-library/collateral/README.md."
     },
     {
@@ -1911,7 +1911,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 6018,
+      "bytes": 6034,
       "notes": "The kit for everything Stamped makes. Start at design-library/collateral/README.md."
     },
     {
@@ -2023,7 +2023,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 8563,
+      "bytes": 8496,
       "notes": "The kit for everything Stamped makes. Start at design-library/collateral/README.md."
     },
     {
@@ -5035,7 +5035,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 7173,
+      "bytes": 7365,
       "notes": "Visual reference gallery. Start at design-library/reference/GALLERY.md."
     },
     {
@@ -5051,7 +5051,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 149834,
+      "bytes": 149782,
       "notes": "Visual reference gallery. Start at design-library/reference/GALLERY.md."
     },
     {
@@ -5067,7 +5067,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 100790,
+      "bytes": 106000,
       "notes": "Visual reference gallery. Start at design-library/reference/GALLERY.md."
     },
     {
@@ -5163,7 +5163,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 75935,
+      "bytes": 75941,
       "notes": "Visual reference gallery. Start at design-library/reference/GALLERY.md."
     },
     {
@@ -5179,7 +5179,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 134765,
+      "bytes": 134948,
       "notes": "Visual reference gallery. Start at design-library/reference/GALLERY.md."
     },
     {
@@ -5243,7 +5243,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 146653,
+      "bytes": 146553,
       "notes": "Visual reference gallery. Start at design-library/reference/GALLERY.md."
     },
     {
@@ -5291,7 +5291,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 89786,
+      "bytes": 89745,
       "notes": "Visual reference gallery. Start at design-library/reference/GALLERY.md."
     },
     {
@@ -5307,7 +5307,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 86898,
+      "bytes": 86831,
       "notes": "Visual reference gallery. Start at design-library/reference/GALLERY.md."
     },
     {
@@ -5340,6 +5340,22 @@
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
       "bytes": 100914,
+      "notes": "Visual reference gallery. Start at design-library/reference/GALLERY.md."
+    },
+    {
+      "id": "lib:reference/deck-pilot-scope.jpg",
+      "name": "deck-pilot-scope.jpg",
+      "type": "visual-reference",
+      "path": "design-library/reference/deck-pilot-scope.jpg",
+      "parts": [],
+      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
+      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
+      "format": "jpg",
+      "status": "canonical",
+      "dependencies": [],
+      "licence": "Stamped Energy (internal)",
+      "whereUsedOnSite": [],
+      "bytes": 102222,
       "notes": "Visual reference gallery. Start at design-library/reference/GALLERY.md."
     },
     {
@@ -5435,7 +5451,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 110301,
+      "bytes": 112259,
       "notes": "Visual reference gallery. Start at design-library/reference/GALLERY.md."
     },
     {
@@ -5451,7 +5467,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 82067,
+      "bytes": 105366,
       "notes": "Visual reference gallery. Start at design-library/reference/GALLERY.md."
     },
     {
@@ -5499,7 +5515,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 67883,
+      "bytes": 70315,
       "notes": "Visual reference gallery. Start at design-library/reference/GALLERY.md."
     },
     {
@@ -5579,7 +5595,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 95557,
+      "bytes": 95484,
       "notes": "Visual reference gallery. Start at design-library/reference/GALLERY.md."
     },
     {
@@ -5627,7 +5643,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 41924,
+      "bytes": 41816,
       "notes": "Visual reference gallery. Start at design-library/reference/GALLERY.md."
     },
     {
@@ -5691,7 +5707,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 193787,
+      "bytes": 214240,
       "notes": "Visual reference gallery. Start at design-library/reference/GALLERY.md."
     },
     {
@@ -5707,7 +5723,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 143442,
+      "bytes": 143810,
       "notes": "Visual reference gallery. Start at design-library/reference/GALLERY.md."
     },
     {
@@ -12106,7 +12122,7 @@
       "whereUsedOnSite": [
         "in-place (docs/design/STATIC_CANVAS_AND_VISUAL_WEIGHT.md)"
       ],
-      "bytes": 58964
+      "bytes": 59197
     },
     {
       "id": "site:docs/design/brand-tokens.md",
@@ -12123,7 +12139,7 @@
       "whereUsedOnSite": [
         "in-place (docs/design/brand-tokens.md)"
       ],
-      "bytes": 15281
+      "bytes": 15342
     },
     {
       "id": "site:docs/design/v2-handoff/forgis_motion_study.md",
