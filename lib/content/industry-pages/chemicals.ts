@@ -22,6 +22,7 @@ export const chemicalsIndustryPage: IndustryPageData = {
     heading: "Where reactor yield, cycle time and steam are lost",
     intro:
       "Two batches of the same product rarely run identically. Jacket fouling and high reflux stretch cycle time and burn extra steam.",
+    stringUnit: "batch",
     tracks: [
       {
         label: "If nobody acts",
@@ -126,6 +127,8 @@ export const chemicalsIndustryPage: IndustryPageData = {
         shortRecord: "Batch DCS",
         clockStamp: "11:40:07",
         signalReadout: "Temp curves, reflux, vacuum",
+        laneMotif: "trace",
+        laneTag: "+6 °C",
         tellsModel: "Reactor temperature curves, jacket flows, addition rates, column temps, reflux ratios, vacuum and cycle times",
       },
       {
@@ -133,6 +136,8 @@ export const chemicalsIndustryPage: IndustryPageData = {
         shortRecord: "LIMS assay",
         clockStamp: "GC 14",
         signalReadout: "Purity, conversion, rework",
+        laneMotif: "samples",
+        laneTag: "Off spec",
         tellsModel: "Raw-material purity, in-process conversion checks, GC or HPLC purity, off-spec and rework batches",
       },
       {
@@ -140,6 +145,8 @@ export const chemicalsIndustryPage: IndustryPageData = {
         shortRecord: "Boiler & utilities",
         clockStamp: "11:30 to 12:00",
         signalReadout: "Steam tonnes, CW temps",
+        laneMotif: "energy",
+        laneTag: "Steam peak",
         tellsModel: "Reboiler steam tonnes, boiler fuel use, chilled-brine and cooling-water temps, power sub-meters",
       },
       {
@@ -147,6 +154,8 @@ export const chemicalsIndustryPage: IndustryPageData = {
         shortRecord: "CMMS",
         clockStamp: "11:52",
         signalReadout: "Jacket cleans, pump seals",
+        laneMotif: "runs",
+        laneLabels: ["WO 41", "WO 42", "WO 43", "Stop", "WO 44", "WO 45"],
         tellsModel: "Heat-exchanger and jacket cleaning dates, seal and pump maintenance, agitator and vacuum-pump faults",
       },
       {
@@ -154,6 +163,8 @@ export const chemicalsIndustryPage: IndustryPageData = {
         shortRecord: "ERP campaign",
         clockStamp: "Batch R-12",
         signalReadout: "Slots, washouts, dispatch",
+        laneMotif: "orders",
+        laneLabels: ["R-10", "R-11", "R-12", "R-13"],
         tellsModel: "Campaign sequences, vessel washouts, intermediate inventory and customer dispatch dates",
       },
     ],
@@ -173,13 +184,14 @@ export const chemicalsIndustryPage: IndustryPageData = {
             headerLeft: "Setting space, distillation reflux",
             headerRight: "Illustrative, t steam/t contours",
             xLabel: "Reflux ratio",
-            yLabel: "Reboiler steam (t/h)",
+            yLabel: "Steam (t/h)",
             xTicks: ["1.2", "1.6", "2.0", "2.4"],
             yTicks: ["3.5", "2.5", "1.5"],
             limitLabel: "Signed limits",
             nowLabel: "Current",
             chosenLabel: "Chosen",
             contourLabel: "Steam per on-spec tonne",
+            contourLevelLabels: { 490: "0.8", 500: "0.9", 510: "1.0", 530: "1.2" },
             annotation: "Chosen setting, lowest steam inside signed limits",
           },
         },
@@ -196,15 +208,15 @@ export const chemicalsIndustryPage: IndustryPageData = {
         chartConfig: {
           kind: "quality",
           data: {
-            headerLeft: "SPC trend, overhead purity",
+            headerLeft: "SPC trend, overhead impurity",
             headerRight: "Illustrative, 18 cuts",
             unit: "%",
-            uslLabel: "USL 99.8",
-            clLabel: "CL 99.4",
-            lslLabel: "LSL 99.0",
+            uslLabel: "USL 1.0",
+            clLabel: "CL 0.6",
+            lslLabel: "LSL 0.2",
             flagLabel: "Drift flagged",
             histLabel: "Cut spread",
-            annotation: "Four cuts fall in a row, flagged before LSL",
+            annotation: "Four cuts climb in a row, flagged before USL",
           },
         },
         bullets: [
@@ -222,7 +234,7 @@ export const chemicalsIndustryPage: IndustryPageData = {
           data: {
             headerLeft: "Shift schedule, four trains",
             headerRight: "Illustrative, 06:00 to 18:00",
-            lines: ["R-3", "R-5", "C-2", "C-4"],
+            lines: ["R-3", "R-5", "R-7", "C-4"],
             peakLabel: "Peak tariff",
             stopLabel: "Stop",
             stopTime: "08:50",
@@ -241,22 +253,22 @@ export const chemicalsIndustryPage: IndustryPageData = {
         id: "maintenance",
         title: "Maintenance",
         job: "Spots jacket fouling, exchanger scaling and rotating-equipment wear before they stretch cycle times.",
-        shortAction: "Tracks jacket heat-transfer coefficients and pump amps into planned campaign windows.",
+        shortAction: "Tracks jacket fouling and pump amps into planned campaign windows.",
         chartConfig: {
           kind: "maintenance",
           data: {
-            headerLeft: "Wear trend, jacket U-value",
+            headerLeft: "Wear trend, jacket fouling",
             headerRight: "Illustrative, 20-day window",
-            unit: "W/m²K",
-            limitLabel: "Watch limit 280 W/m²K",
-            yTicks: ["360", "300", "240"],
+            unit: "m²K/kW",
+            limitLabel: "Watch limit 0.35",
+            yTicks: ["0.50", "0.30", "0.10"],
             windowLabel: "Planned window",
             windowSub: "Sat 22:00",
             annotation: "Planned window, Sat 22:00, before the forecast reaches the limit",
           },
         },
         bullets: [
-          "Tracks declining jacket heat-transfer coefficients, rising pump amps and vacuum-pump drift across batches.",
+          "Tracks rising jacket fouling, rising pump amps and vacuum-pump drift across batches.",
           "Recommends cleaning and seal maintenance in planned campaign windows rather than mid-batch.",
         ],
       },
@@ -287,6 +299,8 @@ export const chemicalsIndustryPage: IndustryPageData = {
   results: {
     heading: "Seen across plants using Stamped",
     showFloorFigures: true,
+    scrapGridCaption: "100 batches that used to be off-spec. The orange ones are now good.",
+    energyNote: "Less steam is held while batches wait on the next unit.",
     howWeStart:
       "Every engagement starts with a site survey and a written read-out from existing DCS and lab records. Paid pilots run 8 to 12 weeks on one reactor-and-column train.",
     startSteps: [

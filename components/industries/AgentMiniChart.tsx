@@ -490,7 +490,7 @@ function ProcessChart({ cfg }: { cfg: ProcessChartConfig }) {
               const [t, s] = contourLabelAt(level, rise);
               return (
                 <Label key={level} x={x(t)} y={y(s) + f.tick * 0.35} size={f.tick} anchor="middle" mono halo={6}>
-                  {level}
+                  {cfg.contourLevelLabels?.[level] ?? level}
                 </Label>
               );
             })}

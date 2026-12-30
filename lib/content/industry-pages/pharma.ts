@@ -22,6 +22,7 @@ export const pharmaIndustryPage: IndustryPageData = {
     heading: "Where batch-to-batch drift, rejections and utility waste begin",
     intro:
       "A small shift in granule moisture rarely trips an alarm alone. It shows up as hardness drift, a held batch, or HVAC running hard around the clock.",
+    stringUnit: "batch",
     tracks: [
       {
         label: "If nobody acts",
@@ -126,6 +127,8 @@ export const pharmaIndustryPage: IndustryPageData = {
         shortRecord: "Batch SCADA",
         clockStamp: "11:40:07",
         signalReadout: "Torque, inlet/exhaust, force",
+        laneMotif: "trace",
+        laneTag: "+4 °C",
         tellsModel: "Step-by-step CPPs: impeller torque, inlet and exhaust air temps, compression force, coating bed temp and batch timing",
       },
       {
@@ -133,6 +136,8 @@ export const pharmaIndustryPage: IndustryPageData = {
         shortRecord: "LIMS & IPC",
         clockStamp: "Sample 09",
         signalReadout: "LOD, hardness, friability",
+        laneMotif: "samples",
+        laneTag: "Soft tablets",
         tellsModel: "CQAs: LOD moisture, granule size, blend uniformity, tablet weight, hardness, friability and dissolution",
       },
       {
@@ -140,6 +145,8 @@ export const pharmaIndustryPage: IndustryPageData = {
         shortRecord: "QMS / CAPA",
         clockStamp: "11:52",
         signalReadout: "Out-of-trend patterns",
+        laneMotif: "runs",
+        laneLabels: ["Dev 11", "Dev 12", "Dev 13", "Hold", "Dev 14", "Dev 15"],
         tellsModel: "Recurring out-of-trend patterns, vendor-lot sensitivity and root causes across past investigations",
       },
       {
@@ -147,6 +154,8 @@ export const pharmaIndustryPage: IndustryPageData = {
         shortRecord: "BMS meters",
         clockStamp: "11:30 to 12:00",
         signalReadout: "Room dP, RH, chiller kW",
+        laneMotif: "energy",
+        laneTag: "Chiller peak",
         tellsModel: "Cleanroom differential pressure, temp and RH compliance, chiller kW/TR, AHU loads and steam demand",
       },
       {
@@ -154,6 +163,8 @@ export const pharmaIndustryPage: IndustryPageData = {
         shortRecord: "ERP & CMMS",
         clockStamp: "Batch 17B",
         signalReadout: "Changeovers, calibration windows",
+        laneMotif: "orders",
+        laneLabels: ["B-16A", "B-17A", "B-17B", "B-18A"],
         tellsModel: "Product changeover sequences, cleaning windows, equipment qualification and calibration schedules",
       },
     ],
@@ -181,6 +192,7 @@ export const pharmaIndustryPage: IndustryPageData = {
             nowLabel: "Current",
             chosenLabel: "Chosen",
             contourLabel: "kWh per good batch",
+            contourLevelLabels: { 490: "42", 500: "46", 510: "50", 530: "58" },
             annotation: "Chosen setting, lowest energy inside validated limits",
           },
         },
@@ -205,7 +217,7 @@ export const pharmaIndustryPage: IndustryPageData = {
             lslLabel: "LSL 60",
             flagLabel: "Drift flagged",
             histLabel: "Lot spread",
-            annotation: "Four lots fall in a row, flagged before LSL",
+            annotation: "Four lots climb in a row, flagged before USL",
           },
         },
         bullets: [
@@ -223,7 +235,7 @@ export const pharmaIndustryPage: IndustryPageData = {
           data: {
             headerLeft: "Shift schedule, four suites",
             headerRight: "Illustrative, 06:00 to 18:00",
-            lines: ["Gran-1", "FBD-2", "Press-A", "Coat-1"],
+            lines: ["Gran-1", "Press-A", "Press-B", "Coat-1"],
             peakLabel: "Peak tariff",
             stopLabel: "Hold",
             stopTime: "09:20",
@@ -288,6 +300,8 @@ export const pharmaIndustryPage: IndustryPageData = {
   results: {
     heading: "Seen across plants using Stamped",
     showFloorFigures: true,
+    scrapGridCaption: "100 batches that used to be rejected. The orange ones are now good.",
+    energyNote: "Less heating and cooling is held while batches wait.",
     howWeStart:
       "Every engagement starts with a site survey and a written read-out from existing batch and utility records. Paid pilots run 8 to 12 weeks, scoped with production, engineering and QA.",
     startSteps: [

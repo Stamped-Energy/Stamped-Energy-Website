@@ -13,6 +13,10 @@ const PLATE = "#F5F5F6";
 const MONO = "var(--font-mono), ui-monospace, SFMono-Regular, monospace";
 const SANS = "var(--font-sans), system-ui, sans-serif";
 
+const DEFAULT_LANE_MOTIFS = ["trace", "samples", "runs", "energy", "orders"] as const;
+const DEFAULT_RUN_LABELS = ["Run 41", "Run 42", "Run 43", "Stop", "Run 44", "Run 45"] as const;
+const DEFAULT_ORDER_LABELS = ["3303", "3305", "3307", "3309"] as const;
+
 const DEFAULT_MODEL_STATES: readonly IndustryModelState[] = [
   { label: "Thermal balance", value: "Heater soak high", fillPct: 0.86, alert: true },
   { label: "Quality margin", value: "Hardness near USL", fillPct: 0.78, alert: true },
@@ -155,6 +159,9 @@ export function RecordsClockVisual({
 
           {/* Five horizontal signal lanes + convergence bezier connectors into World Model */}
           {lanes.map((row, idx) => {
+            const motif = row.laneMotif ?? DEFAULT_LANE_MOTIFS[idx] ?? "trace";
+            const runLabels = row.laneLabels ?? DEFAULT_RUN_LABELS;
+            const orderLabels = row.laneLabels ?? DEFAULT_ORDER_LABELS;
             const y0 = LANE_TOP + idx * LANE_H;
             const cy = y0 + LANE_H / 2;
             const targetY = MODEL_Y + 72 + idx * 56;
@@ -175,7 +182,7 @@ export function RecordsClockVisual({
 
                 <g clipPath="url(#irc-lanes-clip)">
                 {/* Lane 0: Continuous PLC pyrometer waveform with safe band & orange excursion */}
-                {idx === 0 ? (
+                {motif === "trace" ? (
                   <g>
                     <rect x={LANE_L + 8} y={cy - 14} width={LANE_W - 16} height={26} fill={PLATE} />
                     <line
@@ -211,13 +218,13 @@ export function RecordsClockVisual({
                     />
                     <circle cx={ALIGN_X} cy={cy - 24} r={4} fill={HOT} stroke="#FFFFFF" strokeWidth={1.5} />
                     <text x={ALIGN_X + 10} y={cy - 18} fontFamily={MONO} fontSize={12} fontWeight={500} fill={HOT_DARK}>
-                      +38 °C
+                      {row.laneTag ?? "+38 °C"}
                     </text>
                   </g>
                 ) : null}
 
                 {/* Lane 1: Discrete Lab & CMM samples against spec limit */}
-                {idx === 1 ? (
+                {motif === "samples" ? (
                   <g>
                     <line
                       x1={LANE_L + 10}
@@ -247,21 +254,21 @@ export function RecordsClockVisual({
                       );
                     })}
                     <text x={ALIGN_X + 10} y={cy + 23} fontFamily={SANS} fontSize={12} fontWeight={500} fill={HOT_DARK}>
-                      Soft lot
+                      {row.laneTag ?? "Soft lot"}
                     </text>
                   </g>
                 ) : null}
 
                 {/* Lane 2: MES shift runs & trim-die stop event */}
-                {idx === 2 ? (
+                {motif === "runs" ? (
                   <g>
                     {[
-                      [0.02, 0.16, "Run 41", false],
-                      [0.20, 0.18, "Run 42", false],
-                      [0.40, 0.17, "Run 43", false],
-                      [0.585, 0.075, "Stop", true],
-                      [0.68, 0.14, "Run 44", false],
-                      [0.84, 0.14, "Run 45", false],
+                      [0.02, 0.16, runLabels[0], false],
+                      [0.20, 0.18, runLabels[1], false],
+                      [0.40, 0.17, runLabels[2], false],
+                      [0.585, 0.075, runLabels[3], true],
+                      [0.68, 0.14, runLabels[4], false],
+                      [0.84, 0.14, runLabels[5], false],
                     ].map(([f, wf, lbl, isHot], i) => {
                       const bx = LANE_L + LANE_W * (f as number);
                       const bw = LANE_W * (wf as number);
@@ -295,7 +302,7 @@ export function RecordsClockVisual({
                 ) : null}
 
                 {/* Lane 3: Sub-meter 15-min kW bars */}
-                {idx === 3 ? (
+                {motif === "energy" ? (
                   <g>
                     {Array.from({ length: 28 }, (_, i) => {
                       const bx = LANE_L + 12 + i * 22;
@@ -314,19 +321,19 @@ export function RecordsClockVisual({
                       );
                     })}
                     <text x={ALIGN_X + 24} y={cy - 8} fontFamily={MONO} fontSize={12} fontWeight={500} fill={HOT_DARK}>
-                      142 kW idle
+                      {row.laneTag ?? "142 kW idle"}
                     </text>
                   </g>
                 ) : null}
 
                 {/* Lane 4: ERP order schedule blocks */}
-                {idx === 4 ? (
+                {motif === "orders" ? (
                   <g>
                     {[
-                      [0.02, 0.22, "3303", false],
-                      [0.26, 0.26, "3305", false],
-                      [0.54, 0.16, "3307", true],
-                      [0.72, 0.26, "3309", false],
+                      [0.02, 0.22, orderLabels[0], false],
+                      [0.26, 0.26, orderLabels[1], false],
+                      [0.54, 0.16, orderLabels[2], true],
+                      [0.72, 0.26, orderLabels[3], false],
                     ].map(([f, wf, lbl, isHot], i) => {
                       const bx = LANE_L + LANE_W * (f as number);
                       const bw = LANE_W * (wf as number);

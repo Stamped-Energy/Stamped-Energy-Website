@@ -3,6 +3,7 @@ import type { ProcessStringsTrack } from "@/lib/content/industry-page-types";
 
 type ProcessStringsVisualProps = {
   tracks: readonly [ProcessStringsTrack, ProcessStringsTrack];
+  stringUnit?: string;
 };
 
 const PARTS = 46;
@@ -215,7 +216,7 @@ function StringsPanel({
  * 46 thin strands (one per part in a lot) crossing the process stages, comparing drift left alone
  * against early correction at the first stage. Pure SSR SVG, zero JS required.
  */
-export function ProcessStringsVisual({ tracks }: ProcessStringsVisualProps) {
+export function ProcessStringsVisual({ tracks, stringUnit = "part" }: ProcessStringsVisualProps) {
   const [drift, caught] = tracks;
 
   return (
@@ -224,7 +225,7 @@ export function ProcessStringsVisual({ tracks }: ProcessStringsVisualProps) {
       <StringsPanel track={drift} mode="drift" order="a" />
       <StringsPanel track={caught} mode="caught" order="b" />
       <figcaption id="process-strings-caption" className="text-left text-[0.9rem] text-[#5C6168] sm:text-right">
-        One string is one part in a lot of <span className="font-mono tabular-nums">{PARTS}</span>. Illustrative.
+        One string is one {stringUnit} in a lot of <span className="font-mono tabular-nums">{PARTS}</span>. Illustrative.
       </figcaption>
     </figure>
     </IndustryScrollScene>

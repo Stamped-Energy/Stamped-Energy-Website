@@ -22,6 +22,7 @@ export const steelIndustryPage: IndustryPageData = {
     heading: "Where power per tonne, alloy cost and mill yield are lost",
     intro:
       "Losses sit in the handoffs. A cold-charged billet burns extra fuel in the reheat furnace and enters the stands outside its temperature window.",
+    stringUnit: "billet",
     tracks: [
       {
         label: "If nobody acts",
@@ -129,6 +130,8 @@ export const steelIndustryPage: IndustryPageData = {
         shortRecord: "Furnace SCADA",
         clockStamp: "11:40:07",
         signalReadout: "Charge mix, kWh/t, tap temp",
+        laneMotif: "trace",
+        laneTag: "+38 °C",
         tellsModel: "Charge weights, power-on minutes, kWh per heat, oxygen and fuel flow, tap temperature and tap-to-tap delays",
       },
       {
@@ -136,6 +139,8 @@ export const steelIndustryPage: IndustryPageData = {
         shortRecord: "Spectrometer",
         clockStamp: "Sample 7",
         signalReadout: "C Mn Si, alloy recovery",
+        laneMotif: "samples",
+        laneTag: "Off grade",
         tellsModel: "Bath samples before and after ladle trimming, ferro-alloy additions, alloy recovery and downgraded heats",
       },
       {
@@ -143,6 +148,8 @@ export const steelIndustryPage: IndustryPageData = {
         shortRecord: "Caster & reheat",
         clockStamp: "11:52",
         signalReadout: "Hot-charge share, zone temps",
+        laneMotif: "runs",
+        laneLabels: ["Heat 41", "Heat 42", "Heat 43", "Stop", "Heat 44", "Heat 45"],
         tellsModel: "Casting speed, billet hot-charge share, furnace zone temperatures, fuel flow and air-fuel ratio",
       },
       {
@@ -150,6 +157,8 @@ export const steelIndustryPage: IndustryPageData = {
         shortRecord: "Mill PLC",
         clockStamp: "11:30 to 12:00",
         signalReadout: "Stand amps, cobbles, yield",
+        laneMotif: "runs",
+        laneLabels: ["Coil 41", "Coil 42", "Coil 43", "Stop", "Coil 44", "Coil 45"],
         tellsModel: "Stand motor amps, finishing temperatures, roll changes, cobble counts and yield per shift",
       },
       {
@@ -157,6 +166,8 @@ export const steelIndustryPage: IndustryPageData = {
         shortRecord: "Power & CMMS",
         clockStamp: "Heat 441",
         signalReadout: "Peak demand, refractory wear",
+        laneMotif: "energy",
+        laneTag: "Peak demand",
         tellsModel: "Peak demand, kWh per tonne across melt shop and mill, transformer and refractory wear logs",
       },
     ],
@@ -184,6 +195,7 @@ export const steelIndustryPage: IndustryPageData = {
             nowLabel: "Current",
             chosenLabel: "Chosen",
             contourLabel: "GJ per rolled tonne",
+            contourLevelLabels: { 490: "1.2", 500: "1.3", 510: "1.4", 530: "1.6" },
             annotation: "Chosen setting, lowest fuel inside signed limits",
           },
         },
@@ -226,7 +238,7 @@ export const steelIndustryPage: IndustryPageData = {
           data: {
             headerLeft: "Shift schedule, four shops",
             headerRight: "Illustrative, 06:00 to 18:00",
-            lines: ["EAF-2", "LF-1", "RF-1", "Mill-A"],
+            lines: ["EAF-2", "RF-1", "RF-2", "Mill-A"],
             peakLabel: "Peak tariff",
             stopLabel: "Stop",
             stopTime: "09:45",
@@ -291,6 +303,8 @@ export const steelIndustryPage: IndustryPageData = {
   results: {
     heading: "Seen across plants using Stamped",
     showFloorFigures: true,
+    scrapGridCaption: "100 billets that used to be scrapped. The orange ones are now good.",
+    energyNote: "Less fuel is burned on billets that are still waiting.",
     howWeStart:
       "Every engagement starts with a site survey and a written read-out from the records the plant already keeps. Paid pilots run 8 to 12 weeks on one shop or furnace-to-mill link.",
     startSteps: [

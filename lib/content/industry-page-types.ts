@@ -31,6 +31,12 @@ export type IndustryRecordRow = {
   clockStamp?: string;
   /** Short readout (~4-6 words) shown beside the aligned signal strip. */
   signalReadout?: string;
+  /** Desktop lane drawing. Defaults to the automotive lane order when omitted. */
+  laneMotif?: "trace" | "samples" | "runs" | "orders" | "energy";
+  /** Short mark drawn on the lane (trace excursion or flagged sample). */
+  laneTag?: string;
+  /** Block labels for run or order lanes. */
+  laneLabels?: readonly string[];
 };
 
 /** World-model sidebar readout on the records clock visual. */
@@ -55,6 +61,11 @@ export type ProcessChartConfig = {
   chosenLabel: string;
   /** What the contour values count. */
   contourLabel?: string;
+  /**
+   * Contour numbers in the chart's own unit, keyed by the shared geometry level
+   * (490, 500, 510, 530). Omitted levels keep the automotive kWh/t numbers.
+   */
+  contourLevelLabels?: Readonly<Record<number, string>>;
   pastLabel?: string;
   testedLabel?: string;
   outsideLabel?: string;
@@ -156,6 +167,8 @@ export type IndustryPageData = {
     heading: string;
     intro: string;
     tracks: readonly [ProcessStringsTrack, ProcessStringsTrack];
+    /** What one string stands for, e.g. "part". Defaults to "part". */
+    stringUnit?: string;
     stages: readonly IndustryLossStage[];
   };
   records: {
@@ -178,6 +191,10 @@ export type IndustryPageData = {
     heading: string;
     showFloorFigures: boolean;
     forgingLineNote?: string;
+    /** Caption under the 100-square scrap grid. Defaults to the automotive parts wording. */
+    scrapGridCaption?: string;
+    /** Industry wording for the energy-cost note, replacing the shared homepage note. */
+    energyNote?: string;
     howWeStart?: string;
     startSteps?: readonly IndustryStartStep[];
   };

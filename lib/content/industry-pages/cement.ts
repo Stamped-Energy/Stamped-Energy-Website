@@ -15,13 +15,14 @@ export const cementIndustryPage: IndustryPageData = {
     title: "A steadier kiln shows up in every tonne.",
     lead:
       "Stamped finds what could run better on kiln and mill. First deployments are in auto components; in cement we start with a site survey and a written read-out on your floor.",
-    imageSrc: "/industries/plant/cement/plant-exterior.jpg",
-    imageAlt: "Cement plant exterior with kiln line and preheater towers",
+    imageSrc: "/industries/plant/cement/whr-pipes.jpg",
+    imageAlt: "Cement plant preheater towers and conveyor galleries",
   },
   loss: {
     heading: "Where thermal energy, clinker quality and mill power drift",
     intro:
       "Small swings in raw-meal chemistry or coal quality push operators to over-burn. Harder clinker then raises finish-mill kWh per tonne.",
+    stringUnit: "tonne",
     tracks: [
       {
         label: "If nobody acts",
@@ -127,6 +128,8 @@ export const cementIndustryPage: IndustryPageData = {
         shortRecord: "Kiln DCS",
         clockStamp: "11:40:07",
         signalReadout: "Torque, fuel, cooler air",
+        laneMotif: "trace",
+        laneTag: "+18 °C",
         tellsModel: "Preheater temps, kiln torque, fuel feed, cooler grate speed, secondary air temp, mill vibration and separator speed",
       },
       {
@@ -134,6 +137,8 @@ export const cementIndustryPage: IndustryPageData = {
         shortRecord: "XRF lab",
         clockStamp: "Hourly 11",
         signalReadout: "LSF, free lime, Blaine",
+        laneMotif: "samples",
+        laneTag: "High free lime",
         tellsModel: "Raw-meal LSF/SM/AM, clinker free lime, C3S trends, Blaine fineness and residue",
       },
       {
@@ -141,6 +146,8 @@ export const cementIndustryPage: IndustryPageData = {
         shortRecord: "Fuel & power",
         clockStamp: "11:30 to 12:00",
         signalReadout: "kcal/kg, mill kWh/t",
+        laneMotif: "energy",
+        laneTag: "High kcal/kg",
         tellsModel: "Specific heat consumption, mill kWh per tonne, coal and AFR calorific values",
       },
       {
@@ -148,6 +155,8 @@ export const cementIndustryPage: IndustryPageData = {
         shortRecord: "Stoppage log",
         clockStamp: "11:52",
         signalReadout: "Kiln stops, cyclone blocks",
+        laneMotif: "runs",
+        laneLabels: ["Run 41", "Run 42", "Run 43", "Stop", "Run 44", "Run 45"],
         tellsModel: "Kiln stops, cyclone blockages, refractory campaigns, mill liner wear and cooler maintenance",
       },
       {
@@ -155,6 +164,8 @@ export const cementIndustryPage: IndustryPageData = {
         shortRecord: "Silos & ERP",
         clockStamp: "Campaign 14",
         signalReadout: "Clinker stock, cement orders",
+        laneMotif: "orders",
+        laneLabels: ["C-11", "C-12", "C-14", "C-15"],
         tellsModel: "Clinker and cement silo levels, grinding campaign plans and dispatch due dates",
       },
     ],
@@ -181,6 +192,7 @@ export const cementIndustryPage: IndustryPageData = {
             nowLabel: "Current",
             chosenLabel: "Chosen",
             contourLabel: "kcal per kg clinker",
+            contourLevelLabels: { 490: "720", 500: "740", 510: "760", 530: "800" },
             annotation: "Chosen setting, lowest heat inside signed limits",
           },
         },
@@ -205,7 +217,7 @@ export const cementIndustryPage: IndustryPageData = {
             lslLabel: "LSL 0.70",
             flagLabel: "Drift flagged",
             histLabel: "Sample spread",
-            annotation: "Four samples drop in a row, flagged before LSL",
+            annotation: "Four samples climb in a row, flagged before USL",
           },
         },
         bullets: [
@@ -223,7 +235,7 @@ export const cementIndustryPage: IndustryPageData = {
           data: {
             headerLeft: "Shift schedule, four circuits",
             headerRight: "Illustrative, 06:00 to 18:00",
-            lines: ["Kiln-1", "Cooler", "Mill-A", "Mill-B"],
+            lines: ["Kiln-1", "Mill-A", "Mill-B", "Pack-1"],
             peakLabel: "Peak tariff",
             stopLabel: "Stop",
             stopTime: "10:15",
@@ -288,6 +300,8 @@ export const cementIndustryPage: IndustryPageData = {
   results: {
     heading: "Seen across plants using Stamped",
     showFloorFigures: true,
+    scrapGridCaption: "100 tonnes that used to be off-spec. The orange ones are now good.",
+    energyNote: "Less fuel is burned while the kiln waits on the mills.",
     howWeStart:
       "Every engagement starts with a site survey and a written read-out from the records the plant already keeps. Paid pilots run 8 to 12 weeks on one kiln line or grinding circuit.",
     startSteps: [

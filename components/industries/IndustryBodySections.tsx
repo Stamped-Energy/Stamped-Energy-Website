@@ -42,7 +42,7 @@ export function IndustryLossStages({ page }: { page: IndustryPageData }) {
           </div>
         </div>
 
-        <ProcessStringsVisual tracks={page.loss.tracks} />
+        <ProcessStringsVisual tracks={page.loss.tracks} stringUnit={page.loss.stringUnit} />
 
         <div className="mt-14 grid gap-6 md:grid-cols-2 lg:mt-16 lg:gap-8">
           {page.loss.stages.map((stage) => {
@@ -216,7 +216,7 @@ export function IndustryResultsSection({ page }: { page: IndustryPageData }) {
               viewBox="0 0 260 260"
               className="irs-grid mt-7 block h-auto w-full"
               role="img"
-              aria-label="100 parts grid: 60 black squares and 40 orange squares showing up to 40 percent less scrap"
+              aria-label={`100 ${page.loss.stringUnit ?? "part"} grid: 60 black squares and 40 orange squares showing up to 40 percent less scrap`}
             >
               {Array.from({ length: 100 }, (_, i) => {
                 const col = i % 10;
@@ -238,7 +238,7 @@ export function IndustryResultsSection({ page }: { page: IndustryPageData }) {
             </IndustryScrollScene>
 
             <p className="mt-5 text-[0.9rem] leading-6 text-[#5C6168]">
-              100 parts that used to be scrapped. The orange ones are now good.
+              {page.results.scrapGridCaption ?? "100 parts that used to be scrapped. The orange ones are now good."}
             </p>
           </div>
 
@@ -256,7 +256,7 @@ export function IndustryResultsSection({ page }: { page: IndustryPageData }) {
                     <p className="font-display text-[1.15rem] font-medium text-[#0B0E11]">
                       {item.label.charAt(0).toUpperCase() + item.label.slice(1)}, up to
                     </p>
-                    <p className="mt-1 text-[0.96rem] leading-6 text-[#5C6168]">{item.note}</p>
+                    <p className="mt-1 text-[0.96rem] leading-6 text-[#5C6168]">{item.label === "lower energy costs" && page.results.energyNote ? page.results.energyNote : item.note}</p>
                   </div>
                 </li>
               ))}
