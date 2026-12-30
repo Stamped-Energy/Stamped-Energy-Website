@@ -1,3 +1,4 @@
+import { IndustryScrollScene } from "@/components/industries/IndustryScrollScene";
 import type { ProcessStringsTrack } from "@/lib/content/industry-page-types";
 
 type ProcessStringsVisualProps = {
@@ -99,9 +100,11 @@ function buildSpreadValues(count: number, mode: "drift" | "caught"): number[] {
 function StringsPanel({
   track,
   mode,
+  order,
 }: {
   track: ProcessStringsTrack;
   mode: "drift" | "caught";
+  order: "a" | "b";
 }) {
   const stageCount = Math.max(3, track.stages.length);
   const spread = buildSpreadValues(stageCount, mode);
@@ -170,6 +173,7 @@ function StringsPanel({
           <line x1={0} y1={Y(-1)} x2={W} y2={Y(-1)} stroke="#0B0E11" strokeWidth={1.15} strokeDasharray="4 5" />
           <line x1={0} y1={Y(1)} x2={W} y2={Y(1)} stroke="#0B0E11" strokeWidth={1.15} strokeDasharray="4 5" />
 
+          <g className={`istr-draw istr-${order}`}>
           {/* In-spec strands */}
           {basePaths.map((d, i) => (
             <path key={i} d={d} fill="none" stroke="#5C6168" strokeWidth={1.0} strokeOpacity={0.68} />
@@ -180,9 +184,11 @@ function StringsPanel({
             <path key={i} d={d} fill="none" stroke="#F75440" strokeWidth={1.55} />
           ))}
 
+          </g>
+
           {/* Early correction marker */}
           {interventionX !== null ? (
-            <g>
+            <g className="istr-mark">
               <line x1={interventionX} y1={TOP - 8} x2={interventionX} y2={BOT + 8} stroke="#0B0E11" strokeWidth={2} />
               <circle cx={interventionX} cy={MID} r={5} fill="#0B0E11" stroke="#FFFFFF" strokeWidth={2} />
             </g>
@@ -213,12 +219,14 @@ export function ProcessStringsVisual({ tracks }: ProcessStringsVisualProps) {
   const [drift, caught] = tracks;
 
   return (
-    <figure className="mt-12 space-y-10 border-b border-[#E6E8EB] pb-8" aria-labelledby="process-strings-caption">
-      <StringsPanel track={drift} mode="drift" />
-      <StringsPanel track={caught} mode="caught" />
+    <IndustryScrollScene className="mt-12" start="top 88%" end="bottom 55%">
+    <figure className="space-y-10 border-b border-[#E6E8EB] pb-8" aria-labelledby="process-strings-caption">
+      <StringsPanel track={drift} mode="drift" order="a" />
+      <StringsPanel track={caught} mode="caught" order="b" />
       <figcaption id="process-strings-caption" className="text-left text-[0.9rem] text-[#5C6168] sm:text-right">
         One string is one part in a lot of <span className="font-mono tabular-nums">{PARTS}</span>. Illustrative.
       </figcaption>
     </figure>
+    </IndustryScrollScene>
   );
 }

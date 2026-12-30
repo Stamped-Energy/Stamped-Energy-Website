@@ -1,0 +1,38 @@
+/* Scroll-driven figure motion for industry pages. --sp runs 0 to 1 with scroll (IndustryScrollScene).
+   Defaults are the finished state, so no-JS and reduced motion show the complete figure. */
+
+.istr-draw {
+  clip-path: inset(-2% calc((1 - var(--draw, 1)) * 100%) -2% 0);
+}
+.istr-a {
+  --draw: clamp(0, calc(var(--sp, 1) / 0.56), 1);
+}
+.istr-b {
+  --draw: clamp(0, calc((var(--sp, 1) - 0.44) / 0.56), 1);
+}
+/* Correction marker at the first stage of the caught panel: settles in as that panel starts drawing. */
+.istr-mark {
+  opacity: clamp(0, calc((var(--sp, 1) - 0.44) / 0.12), 1);
+}
+
+/* Records clock */
+.irc-lanes {
+  transform: scaleX(clamp(0, calc(var(--sp, 1) / 0.5), 1));
+  transform-box: fill-box;
+  transform-origin: left center;
+}
+.irc-event {
+  transform: scaleY(clamp(0, calc((var(--sp, 1) - 0.42) / 0.2), 1));
+  transform-box: fill-box;
+  transform-origin: center top;
+}
+.irc-link {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - clamp(0, calc((var(--sp, 1) - 0.58) / 0.24), 1));
+}
+.irc-node {
+  opacity: clamp(0, calc((var(--sp, 1) - 0.78) / 0.08), 1);
+}
+.irc-model {
+  clip-path: inset(0 0 calc((1 - clamp(0, calc((var(--sp, 1) - 0.66) / 0.3), 1)) * 100%) 0);
+}
