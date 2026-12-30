@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 import type {
   AgentChartConfig,
   IndustryAgentCell,
@@ -7,22 +9,20 @@ import type {
   QualityChartConfig,
 } from "@/lib/content/industry-page-types";
 
-/* ── Strict neutral + orange palette (zero blue, green, or blue-slate) ─────── */
 const INK = "#0B0E11";
 const ORANGE = "#F75440";
 const GREY = "#5C6168";
-const GREY_MID = "#8A8D91";
-const GREY_LIGHT = "#B8BCC2";
-const HAIR = "#D6D8DC";
+const GREY_MID = "#8C8F94";
+const CONTOUR = "#CDCFD2";
 const RULE = "#E6E8EB";
-const SURFACE = "#F5F5F6";
-const SURFACE_ALT = "#EBECEF";
+const BAR = "#DFE1E4";
+const SURFACE = "#F4F4F5";
 const WHITE = "#FFFFFF";
 
 const SANS = "var(--font-dm-sans), 'DM Sans', system-ui, sans-serif";
 const MONO = "var(--font-azeret-mono), 'Azeret Mono', ui-monospace, monospace";
 
-/* ── Defaults (keep data-driven for all five industry pages) ───────────────── */
+/* ── Defaults ──────────────────────────────────────────────────────────────── */
 const DEFAULT_PROCESS: ProcessChartConfig = {
   headerLeft: "Setting space, induction heater",
   headerRight: "Illustrative, kWh/t contours",
@@ -33,6 +33,7 @@ const DEFAULT_PROCESS: ProcessChartConfig = {
   limitLabel: "Signed limits",
   nowLabel: "Current",
   chosenLabel: "Chosen",
+  contourLabel: "kWh per good tonne",
   annotation: "Chosen setting, lowest energy inside signed limits",
 };
 
@@ -55,6 +56,7 @@ const DEFAULT_PLANNING: PlanningChartConfig = {
   peakLabel: "Peak tariff",
   peakRange: "14:00 to 17:00",
   stopLabel: "Stop",
+  stopTime: "09:45",
   movedJob: "Q-142",
   otherJobs: ["Q-138", "Q-139", "Q-144", "Q-141", "Q-146"],
   annotation: "Q-142 moves to sister press FP-2 and finishes before the peak tariff",
@@ -71,7 +73,12 @@ const DEFAULT_MAINTENANCE: MaintenanceChartConfig = {
   annotation: "Planned window, Sun 02:00, before the forecast reaches the limit",
 };
 
-/* ── Deterministic PRNG for SSR-safe measurement texture ───────────────────── */
+/* ── Small maths ───────────────────────────────────────────────────────────── */
+type Pt = [number, number];
+
+const r1 = (n: number) => Math.round(n * 10) / 10;
+
+/** Seeded, so the server draws the same marks on every render. */
 function createRng(seed: number) {
   let s = seed >>> 0;
   return () => {
@@ -82,1821 +89,990 @@ function createRng(seed: number) {
 
 function gauss(r: () => number) {
   let u = 0;
-  let v = 0;
   while (u === 0) u = r();
-  while (v === 0) v = r();
-  return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+  return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * r());
 }
 
-const r1 = (n: number) => Math.round(n * 10) / 10;
+const pathOf = (pts: readonly Pt[], x: (v: number) => number, y: (v: number) => number) =>
+  pts.map(([a, b], i) => `${i === 0 ? "M" : "L"}${r1(x(a))},${r1(y(b))}`).join("");
 
-/* ══════════════════════════════════════════════════════════════════════════════
- * PRECOMPUTED GEOMETRY (computed once at module load)
- * ══════════════════════════════════════════════════════════════════════════════ */
-
-// ── 1. Process topographic contours (marching squares in data coords) ────────
-const P_X0 = 1140;
-const P_X1 = 1245;
-const P_Y0 = 45;
-const P_Y1 = 85;
-const P_CX = 1204;
-const P_CY = 69;
-
-function processEnergy(t: number, s: number): number {
-  const th = (-13 * Math.PI) / 180;
-  const dx = t - P_CX;
-  const dy = s - P_CY;
-  const u = dx * Math.cos(th) - dy * Math.sin(th);
-  const v = dx * Math.sin(th) + dy * Math.cos(th);
-  const A = 24;
-  const Bs = 8.6;
-  const ph = Math.atan2(v / Bs, u / A);
-  const wob =
-    1 +
-    0.045 * Math.sin(3 * ph + 0.7) +
-    0.028 * Math.sin(5 * ph + 2.1) +
-    0.02 * Math.cos(2 * ph);
-  return 480 + 60 * ((u / A) ** 2 + (v / Bs) ** 2) * wob * wob + 0.05 * dx;
+/** Splits "USL 63.0" into its name and its value. */
+function splitLimit(label: string) {
+  const match = label.match(/^(.*?)\s*(-?\d+(?:\.\d+)?)\s*$/);
+  return match ? { name: match[1] || label, value: match[2] } : { name: label, value: "" };
 }
 
-type Pt = [number, number];
-
-function buildProcessContours() {
-  const nx = 140;
-  const ny = 100;
-  const gx = (i: number) => P_X0 + (i / nx) * (P_X1 - P_X0);
-  const gy = (j: number) => P_Y0 + (j / ny) * (P_Y1 - P_Y0);
-  const grid: number[][] = [];
-  for (let j = 0; j <= ny; j++) {
-    const row: number[] = [];
-    for (let i = 0; i <= nx; i++) row.push(processEnergy(gx(i), gy(j)));
-    grid.push(row);
-  }
-
-  function extractLevel(level: number): Pt[][] {
-    const segs: [Pt, Pt][] = [];
-    const ip = (a: number, b: number) => (level - a) / (b - a);
-    for (let j = 0; j < ny; j++) {
-      for (let i = 0; i < nx; i++) {
-        const v0 = grid[j][i];
-        const v1 = grid[j][i + 1];
-        const v2 = grid[j + 1][i + 1];
-        const v3 = grid[j + 1][i];
-        const pts: Pt[] = [];
-        if ((v0 < level) !== (v1 < level)) pts.push([gx(i) + ip(v0, v1) * (gx(i + 1) - gx(i)), gy(j)]);
-        if ((v1 < level) !== (v2 < level)) pts.push([gx(i + 1), gy(j) + ip(v1, v2) * (gy(j + 1) - gy(j))]);
-        if ((v3 < level) !== (v2 < level)) pts.push([gx(i) + ip(v3, v2) * (gx(i + 1) - gx(i)), gy(j + 1)]);
-        if ((v0 < level) !== (v3 < level)) pts.push([gx(i), gy(j) + ip(v0, v3) * (gy(j + 1) - gy(j))]);
-        if (pts.length === 2) segs.push([pts[0], pts[1]]);
-        else if (pts.length === 4) {
-          segs.push([pts[0], pts[1]]);
-          segs.push([pts[2], pts[3]]);
-        }
-      }
-    }
-    const key = (p: Pt) => `${p[0].toFixed(3)},${p[1].toFixed(3)}`;
-    const adj = new Map<string, number[]>();
-    segs.forEach((s, k) => {
-      for (const p of s) {
-        const kk = key(p);
-        const list = adj.get(kk);
-        if (list) list.push(k);
-        else adj.set(kk, [k]);
-      }
-    });
-    const used = new Array<boolean>(segs.length).fill(false);
-    const lines: Pt[][] = [];
-    for (let k = 0; k < segs.length; k++) {
-      if (used[k]) continue;
-      used[k] = true;
-      const line: Pt[] = [segs[k][0], segs[k][1]];
-      let grow = true;
-      while (grow) {
-        grow = false;
-        for (const end of [0, 1] as const) {
-          const p = end ? line[line.length - 1] : line[0];
-          const cands = adj.get(key(p)) ?? [];
-          for (const c of cands) {
-            if (!used[c]) {
-              used[c] = true;
-              const other = key(segs[c][0]) === key(p) ? segs[c][1] : segs[c][0];
-              if (end) line.push(other);
-              else line.unshift(other);
-              grow = true;
-              break;
-            }
-          }
-        }
-      }
-      // Decimate slightly for compact SVG paths
-      const dec: Pt[] = [];
-      for (let m = 0; m < line.length; m += 2) dec.push(line[m]);
-      if (line.length > 1) dec.push(line[line.length - 1]);
-      lines.push(dec);
-    }
-    return lines;
-  }
-
-  const levels: { level: number; lines: Pt[][] }[] = [];
-  for (let l = 485; l <= 575; l += 5) {
-    levels.push({ level: l, lines: extractLevel(l) });
-  }
-
-  // Find inline knockout label anchors along staggered angles in the lower-right slope
-  const labelSpecs: { level: number; text: string; targetAngleDeg: number }[] = [
-    { level: 490, text: "490 kWh/t", targetAngleDeg: -74 },
-    { level: 500, text: "500", targetAngleDeg: -58 },
-    { level: 510, text: "510", targetAngleDeg: -45 },
-    { level: 520, text: "520", targetAngleDeg: -36 },
-    { level: 530, text: "530", targetAngleDeg: -10 },
-  ];
-
-  const inlineLabels = labelSpecs.map(({ level, text, targetAngleDeg }) => {
-    const entry = levels.find((e) => e.level === level);
-    const targetRad = (targetAngleDeg * Math.PI) / 180;
-    let bestPt: Pt = [P_CX + 10, P_CY - 6];
-    let bestPrev: Pt = [P_CX + 9, P_CY - 6];
-    let bestNext: Pt = [P_CX + 11, P_CY - 6];
-    let bestDiff = Infinity;
-
-    for (const line of entry?.lines ?? []) {
-      for (let i = 1; i < line.length - 1; i++) {
-        const [t, s] = line[i];
-        // Normalize dx/dy roughly by aspect ratio for angular search
-        const ang = Math.atan2((s - P_CY) / 12, (t - P_CX) / 30);
-        let diff = Math.abs(ang - targetRad);
-        if (diff > Math.PI) diff = 2 * Math.PI - diff;
-        if (diff < bestDiff) {
-          bestDiff = diff;
-          bestPt = line[i];
-          bestPrev = line[Math.max(0, i - 2)];
-          bestNext = line[Math.min(line.length - 1, i + 2)];
-        }
-      }
-    }
-    return { level, text, pt: bestPt, prev: bestPrev, next: bestNext };
-  });
-
-  return { levels, inlineLabels };
+/** The label halfway between two axis labels, or nothing when it would need extra decimals. */
+function midLabel(a: string, b: string) {
+  if (a === "" || b === "") return "";
+  const mid = (Number(a) + Number(b)) / 2;
+  if (!Number.isFinite(mid)) return "";
+  const decimals = Math.max(...[a, b].map((s) => s.split(".")[1]?.length ?? 0));
+  const text = mid.toFixed(decimals);
+  return Number(text) === mid ? text : "";
 }
 
-const PROCESS_GEO = buildProcessContours();
+/* ── Frames: every chart shares the same plot box, so the four rows line up ── */
+type Frame = {
+  id: "d" | "m";
+  W: number;
+  H: number;
+  L: number;
+  R: number;
+  T: number;
+  B: number;
+  /** Type sizes. The smallest stays at 12px or more at every width the frame is shown. */
+  tick: number;
+  label: number;
+  line: number;
+};
 
-// Past runs around Current (1171, 56.5)
-const PROCESS_PAST_RUNS: Pt[] = (() => {
-  const r = createRng(4109);
-  const pts: Pt[] = [];
-  for (let i = 0; i < 135; i++) {
-    const g1 = gauss(r);
-    const g2 = gauss(r);
-    const t = 1171.5 + g1 * 9.2 + g2 * 2.4;
-    const s = 56.5 + g2 * 3.9 + g1 * 0.9;
-    if (t > P_X0 + 2 && t < P_X1 - 2 && s > P_Y0 + 1 && s < P_Y1 - 1) {
-      pts.push([r1(t), r1(s)]);
-    }
-  }
-  return pts;
-})();
+const DESKTOP: Frame = { id: "d", W: 900, H: 528, L: 66, R: 872, T: 92, B: 492, tick: 14, label: 14.5, line: 1.25 };
+const MOBILE: Frame = { id: "m", W: 350, H: 318, L: 54, R: 326, T: 26, B: 288, tick: 13.2, label: 13.2, line: 1.1 };
 
-const PROCESS_CAND_IN: Pt[] = [
-  [1166, 54.0],
-  [1179.5, 59.8],
-  [1186, 52.3],
-  [1196, 57.2],
-  [1209, 55.2],
-  [1213, 76.2],
-];
+const TITLE_Y = 20;
+const SUBTITLE_Y = 43;
 
-const PROCESS_CAND_OUT: Pt[] = [
-  [1146.5, 50.6],
-  [1151, 70.1],
-  [1158, 77.8],
-  [1224, 58.0],
-  [1231, 72.1],
-];
-
-// ── 2. Quality SPC + per-part dots + beeswarm ────────────────────────────────
-const QUALITY_MEANS = [
-  60.92, 61.18, 60.72, 61.08, 60.82, 61.26, 60.9, 61.02, 61.2, 60.8, 61.1,
-  61.0, 61.28, 61.5, 61.84, 62.14, 62.42, 62.68,
-];
-
-const QUALITY_PARTS: { lot: number; val: number; jitter: number; flagged: boolean }[] = (() => {
-  const r = createRng(7721);
-  const parts: { lot: number; val: number; jitter: number; flagged: boolean }[] = [];
-  QUALITY_MEANS.forEach((m, lot) => {
-    const flagged = lot >= 14;
-    const count = 10;
-    const sd = flagged ? 0.24 : 0.42;
-    for (let k = 0; k < count; k++) {
-      const raw = m + gauss(r) * sd;
-      const val = Math.max(59.35, Math.min(62.94, raw));
-      const jitter = (r() - 0.5) * 0.42;
-      parts.push({ lot, val: Math.round(val * 100) / 100, jitter, flagged });
-    }
-  });
-  return parts;
-})();
-
-// Deterministic horizontal beeswarm offsets in px (for desktop beeswarm panel)
-function computeBeeswarm(yOf: (v: number) => number, radius: number) {
-  const sorted = [...QUALITY_PARTS].sort((a, b) => a.val - b.val);
-  const placed: { x: number; y: number; flagged: boolean }[] = [];
-  const minDist = radius * 2.15;
-  for (const p of sorted) {
-    const py = yOf(p.val);
-    let bestX = 0;
-    const candidates = [0];
-    for (let step = 1; step <= 18; step++) {
-      candidates.push(step * radius * 1.95, -step * radius * 1.95);
-    }
-    for (const cx of candidates) {
-      let ok = true;
-      for (const q of placed) {
-        const dx = cx - q.x;
-        const dy = py - q.y;
-        if (dx * dx + dy * dy < minDist * minDist) {
-          ok = false;
-          break;
-        }
-      }
-      if (ok) {
-        bestX = cx;
-        break;
-      }
-    }
-    placed.push({ x: r1(bestX), y: r1(py), flagged: p.flagged });
-  }
-  return placed;
+/* ── Drawing primitives ────────────────────────────────────────────────────── */
+function Label({
+  x,
+  y,
+  size,
+  children,
+  anchor = "start",
+  color = GREY,
+  weight = 400,
+  mono = false,
+  halo = 0,
+}: {
+  x: number;
+  y: number;
+  size: number;
+  children: ReactNode;
+  anchor?: "start" | "middle" | "end";
+  color?: string;
+  weight?: number;
+  mono?: boolean;
+  halo?: number;
+}) {
+  return (
+    <text
+      x={r1(x)}
+      y={r1(y)}
+      textAnchor={anchor}
+      fontFamily={mono ? MONO : SANS}
+      fontSize={size}
+      fontWeight={weight}
+      fill={color}
+      {...(halo ? { stroke: WHITE, strokeWidth: halo, strokeLinejoin: "round" as const, paintOrder: "stroke" } : {})}
+    >
+      {children}
+    </text>
+  );
 }
 
-// ── 4. Maintenance wear curve + daily readings + forecast sample paths ───────
-function maintTrend(day: number): number {
-  // Smooth monotonic wear from D-14 (442t) to Today (497t)
-  const u = (day + 14) / 14; // 0..1
-  return 442 + 12 * u + 43 * u * u;
+type Tick = { at: number; label?: string; sans?: boolean };
+
+function Axes({ f, x, y, right = f.R }: { f: Frame; x: readonly Tick[]; y?: readonly Tick[]; right?: number }) {
+  return (
+    <g>
+      <path d={`M${f.L},${f.T}V${f.B}H${right}`} fill="none" stroke={INK} strokeWidth={f.line} />
+      {x.map(({ at, label, sans }) => (
+        <g key={at}>
+          <line
+            x1={r1(at)}
+            x2={r1(at)}
+            y1={f.B}
+            y2={f.B + (label ? 7 : 4)}
+            stroke={label ? INK : GREY_MID}
+            strokeWidth={label ? 1 : 0.75}
+          />
+          {label ? (
+            <Label
+              x={at}
+              y={f.B + (f.id === "d" ? 26 : 22)}
+              size={f.tick}
+              anchor="middle"
+              mono={!sans}
+              color={sans ? INK : GREY}
+              weight={sans ? 500 : 400}
+            >
+              {label}
+            </Label>
+          ) : null}
+        </g>
+      ))}
+      {y?.map(({ at, label }) => (
+        <g key={at}>
+          <line
+            x1={f.L}
+            x2={f.L - (label ? 7 : 4)}
+            y1={r1(at)}
+            y2={r1(at)}
+            stroke={label ? INK : GREY_MID}
+            strokeWidth={label ? 1 : 0.75}
+          />
+          {label ? (
+            <Label x={f.L - (f.id === "d" ? 11 : 9)} y={at + f.tick * 0.35} size={f.tick} anchor="end" mono>
+              {label}
+            </Label>
+          ) : null}
+        </g>
+      ))}
+    </g>
+  );
 }
 
-const MAINT_HISTORY_PTS: Pt[] = Array.from({ length: 29 }, (_, idx) => {
-  const day = -14 + idx * 0.5;
-  return [day, r1(maintTrend(day))];
-});
+/**
+ * The finding, then what is plotted. With `to`, a hairline runs from the end of the
+ * sentence and drops onto the key mark. The line starts under the sentence and the
+ * halo hides that part, so it meets the last word whatever the sentence length.
+ */
+function Headline({ title, subtitle, to }: { title: string; subtitle: string; to?: Pt }) {
+  return (
+    <g>
+      {to ? (
+        <path
+          d={`M200,${TITLE_Y - 6}H${r1(to[0])}V${r1(to[1])}`}
+          fill="none"
+          stroke={GREY_MID}
+          strokeWidth={1}
+        />
+      ) : null}
+      <text
+        x={0}
+        y={TITLE_Y}
+        fontFamily={SANS}
+        fontSize={18}
+        fontWeight={500}
+        fill={INK}
+        stroke={WHITE}
+        strokeWidth={20}
+        strokeLinejoin="round"
+        paintOrder="stroke"
+      >
+        {title}
+      </text>
+      <Label x={0} y={SUBTITLE_Y} size={15}>
+        {subtitle}
+      </Label>
+    </g>
+  );
+}
 
-const MAINT_READINGS: Pt[] = (() => {
-  const r = createRng(9317);
-  const pts: Pt[] = [];
-  for (let i = 0; i < 84; i++) {
-    const day = -14 + r() * 14;
-    const val = maintTrend(day) + gauss(r) * 3.8;
-    if (val > 432 && val < 516) pts.push([r1(day), r1(val)]);
-  }
-  return pts;
-})();
-
-const MAINT_SAMPLE_PATHS: Pt[][] = (() => {
-  const r = createRng(5581);
-  const paths: Pt[][] = [];
-  for (let k = 0; k < 14; k++) {
-    // Spread drift rates realistically across the cone
-    const drift = 4.2 + (k / 13) * 4.4 + (r() - 0.5) * 0.9;
-    const pts: Pt[] = [[0, 497]];
-    let cur = 497;
-    for (let step = 1; step <= 12; step++) {
-      const day = step * 0.5;
-      cur += drift * 0.5 + gauss(r) * 1.45;
-      pts.push([day, r1(cur)]);
-    }
-    paths.push(pts);
-  }
-  return paths;
-})();
-
-/* ══════════════════════════════════════════════════════════════════════════════
- * 1. PROCESS INSTRUMENT (Desktop 900x540 + Mobile 350x290)
- * ══════════════════════════════════════════════════════════════════════════════ */
-function ProcessInstrument({ cfg }: { cfg: ProcessChartConfig }) {
-  const annotation = cfg.annotation ?? DEFAULT_PROCESS.annotation!;
-  // Desktop geometry (900x540, ~1.67:1)
-  const W = 900;
-  const H = 540;
-  const L = 82;
-  const R = 866;
-  const T = 76;
-  const B = 468;
-  const xOf = (t: number) => L + ((t - P_X0) / (P_X1 - P_X0)) * (R - L);
-  const yOf = (s: number) => B - ((s - P_Y0) / (P_Y1 - P_Y0)) * (B - T);
-
-  const limX1 = xOf(1162);
-  const limX2 = xOf(1218);
-  const limY1 = yOf(80.5);
-  const limY2 = yOf(51.5);
-
-  const curX = xOf(1171.5);
-  const curY = yOf(56.5);
-  const chX = xOf(P_CX);
-  const chY = yOf(P_CY);
-
-  // Shorten arrow so tip stops cleanly at chosen ring edge
-  const adx = chX - curX;
-  const ady = chY - curY;
-  const alen = Math.hypot(adx, ady);
-  const arrowStartX = curX + (adx / alen) * 9;
-  const arrowStartY = curY + (ady / alen) * 9;
-  const arrowEndX = chX - (adx / alen) * 13;
-  const arrowEndY = chY - (ady / alen) * 13;
-
-  const polyToD = (pts: Pt[], closed = false) =>
-    pts.map((p, idx) => `${idx === 0 ? "M" : "L"}${r1(xOf(p[0]))},${r1(yOf(p[1]))}`).join(" ") +
-    (closed ? " Z" : "");
-
-  // Axis rugs: all candidates + 12 evenly sampled past runs
-  const rugPoints: Pt[] = [
-    ...PROCESS_CAND_IN,
-    ...PROCESS_CAND_OUT,
-    ...PROCESS_PAST_RUNS.filter((_, i) => i % 11 === 0),
-  ];
-
-  // Mobile geometry (350x290 — 1 SVG px = 1 CSS px at 390px viewport!)
-  const mW = 350;
-  const mH = 290;
-  const mL = 44;
-  const mR = 336;
-  const mT = 18;
-  const mB = 238;
-  const mxOf = (t: number) => mL + ((t - P_X0) / (P_X1 - P_X0)) * (mR - mL);
-  const myOf = (s: number) => mB - ((s - P_Y0) / (P_Y1 - P_Y0)) * (mB - mT);
-  const mPolyToD = (pts: Pt[], closed = false) =>
-    pts.map((p, idx) => `${idx === 0 ? "M" : "L"}${r1(mxOf(p[0]))},${r1(myOf(p[1]))}`).join(" ") +
-    (closed ? " Z" : "");
-  const mCurX = mxOf(1171.5);
-  const mCurY = myOf(56.5);
-  const mChX = mxOf(P_CX);
-  const mChY = myOf(P_CY);
-  const madx = mChX - mCurX;
-  const mady = mChY - mCurY;
-  const malen = Math.hypot(madx, mady);
-
+/** Desktop drawing with its sentence inside, phone drawing with the sentence set as text above it. */
+function ChartFigure({
+  title,
+  subtitle,
+  draw,
+}: {
+  title: string;
+  subtitle: string;
+  draw: (f: Frame) => ReactNode;
+}) {
   return (
     <figure className="m-0">
-      {/* Desktop SVG */}
-      <svg
-        viewBox={`0 0 ${W} ${H}`}
-        className="hidden h-auto w-full select-none sm:block"
-        role="img"
-        aria-label={`${cfg.headerLeft}: ${annotation}`}
-      >
-        <defs>
-          <clipPath id="proc-plot-clip">
-            <rect x={L} y={T} width={R - L} height={B - T} />
-          </clipPath>
-          <marker
-            id="proc-orange-arrow"
-            viewBox="0 0 10 10"
-            refX="7"
-            refY="5"
-            markerWidth="7"
-            markerHeight="7"
-            orient="auto"
-          >
-            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill={ORANGE} />
-          </marker>
-        </defs>
-
-        {/* Subtle gridlines */}
-        {[1175, 1210].map((v) => (
-          <line key={v} x1={xOf(v)} y1={T} x2={xOf(v)} y2={B} stroke={RULE} strokeWidth={0.6} />
-        ))}
-        {[55, 65, 75].map((v) => (
-          <line key={v} x1={L} y1={yOf(v)} x2={R} y2={yOf(v)} stroke={RULE} strokeWidth={0.6} />
-        ))}
-
-        {/* Contours + subtle monochrome tonal bowls inside plot clip */}
-        <g clipPath="url(#proc-plot-clip)">
-          {PROCESS_GEO.levels
-            .filter((e) => e.level === 520 || e.level === 505 || e.level === 490)
-            .map((e) => {
-              const fill = e.level === 520 ? "#F7F7F8" : e.level === 505 ? "#F1F2F4" : "#EAECEF";
-              return e.lines.map((line, li) => (
-                <path key={`fill-${e.level}-${li}`} d={polyToD(line, true)} fill={fill} stroke="none" />
-              ));
-            })}
-
-          {PROCESS_GEO.levels.map((e) => {
-            const isMajor = e.level % 10 === 0;
-            return e.lines.map((line, li) => (
-              <path
-                key={`c-${e.level}-${li}`}
-                d={polyToD(line, false)}
-                fill="none"
-                stroke={isMajor ? GREY_LIGHT : HAIR}
-                strokeWidth={isMajor ? 0.9 : 0.55}
-              />
-            ));
-          })}
-
-          {/* Past runs texture around Current */}
-          {PROCESS_PAST_RUNS.map(([t, s], i) => (
-            <circle
-              key={`pr-${i}`}
-              cx={xOf(t)}
-              cy={yOf(s)}
-              r={1.65}
-              fill={INK}
-              fillOpacity={0.14}
-            />
+      <figcaption className="mb-4 max-w-[30rem] min-[51.25rem]:sr-only">
+        <span className="block text-[1.05rem] font-medium leading-[1.35] text-balance text-[#0B0E11]">
+          {title.split(" ").map((word, i) => (
+            <span key={i} className={word.includes("-") ? "whitespace-nowrap" : undefined}>
+              {i > 0 ? ` ${word}` : word}
+            </span>
           ))}
-
-          {/* Inline topographic knockout labels riding their own contour lines */}
-          {PROCESS_GEO.inlineLabels.map(({ level, text, pt, prev, next }) => {
-            const px = xOf(pt[0]);
-            const py = yOf(pt[1]);
-            let angle = (Math.atan2(yOf(next[1]) - yOf(prev[1]), xOf(next[0]) - xOf(prev[0])) * 180) / Math.PI;
-            if (angle > 90) angle -= 180;
-            if (angle < -90) angle += 180;
-            return (
-              <text
-                key={`clab-${level}`}
-                x={px}
-                y={py}
-                transform={`rotate(${r1(angle)} ${r1(px)} ${r1(py)})`}
-                textAnchor="middle"
-                dominantBaseline="central"
-                fontFamily={MONO}
-                fontSize={12.5}
-                fill={GREY}
-                stroke={WHITE}
-                strokeWidth={5.5}
-                strokeLinejoin="round"
-                paintOrder="stroke"
-              >
-                {text}
-              </text>
-            );
-          })}
-        </g>
-
-        {/* Signed limits box */}
-        <rect
-          x={limX1}
-          y={limY1}
-          width={limX2 - limX1}
-          height={limY2 - limY1}
-          fill="none"
-          stroke={INK}
-          strokeWidth={1.1}
-          strokeDasharray="6 4"
-        />
-        <text
-          x={limX1 + 12}
-          y={limY1 + 4}
-          fontFamily={SANS}
-          fontSize={13.5}
-          fontWeight={500}
-          fill={INK}
-          stroke={WHITE}
-          strokeWidth={6}
-          strokeLinejoin="round"
-          paintOrder="stroke"
+        </span>
+        <span className="mt-1 block text-[0.9rem] leading-[1.4] text-[#5C6168]">{subtitle}</span>
+      </figcaption>
+      {[DESKTOP, MOBILE].map((f) => (
+        <svg
+          key={f.id}
+          viewBox={`0 0 ${f.W} ${f.H}`}
+          className={
+            f.id === "d"
+              ? "hidden h-auto w-full select-none min-[51.25rem]:block"
+              : "block h-auto w-full max-w-[30rem] select-none min-[51.25rem]:hidden"
+          }
+          role="img"
+          aria-label={`${subtitle}: ${title}`}
         >
-          {cfg.limitLabel}
-        </text>
+          {draw(f)}
+        </svg>
+      ))}
+    </figure>
+  );
+}
 
-        {/* Evaluated candidates (outside = hollow, inside = solid dark neutral) */}
-        {PROCESS_CAND_OUT.map(([t, s], i) => (
-          <circle
-            key={`co-${i}`}
-            cx={xOf(t)}
-            cy={yOf(s)}
-            r={3.8}
-            fill={WHITE}
-            stroke={GREY_MID}
-            strokeWidth={1.1}
-          />
-        ))}
-        {PROCESS_CAND_IN.map(([t, s], i) => (
-          <circle key={`ci-${i}`} cx={xOf(t)} cy={yOf(s)} r={3.5} fill={GREY} />
-        ))}
+/* ══ 1. Process: energy over temperature and soak ════════════════════════════ */
+const P_X: Pt = [1140, 1245];
+const P_Y: Pt = [45, 85];
+const P_LIMITS = { x0: 1160, x1: 1220, y0: 50, y1: 80 };
+const P_NOW: Pt = [1172, 56];
+const P_CHOSEN: Pt = [1204, 69];
 
-        {/* Dimension callout from Current to Chosen (A + C merged, zero clip) */}
-        <line x1={curX} y1={curY - 12} x2={curX} y2={44} stroke={GREY_LIGHT} strokeWidth={0.75} />
-        <line x1={chX} y1={chY - 16} x2={chX} y2={44} stroke={GREY_LIGHT} strokeWidth={0.75} />
-        <line x1={curX + 2} y1={52} x2={chX - 2} y2={52} stroke={GREY} strokeWidth={0.95} />
-        {/* Crisp open arrowheads on dimension line */}
-        <path
-          d={`M ${r1(curX + 7)} 48.5 L ${r1(curX + 1)} 52 L ${r1(curX + 7)} 55.5`}
-          fill="none"
-          stroke={GREY}
-          strokeWidth={0.95}
-        />
-        <path
-          d={`M ${r1(chX - 7)} 48.5 L ${r1(chX - 1)} 52 L ${r1(chX - 7)} 55.5`}
-          fill="none"
-          stroke={GREY}
-          strokeWidth={0.95}
-        />
-        <text
-          x={(curX + chX) / 2}
-          y={33}
-          textAnchor="middle"
-          fontFamily={SANS}
-          fontSize={15.5}
-          fontWeight={500}
-          fill={INK}
-        >
-          {annotation}
-        </text>
+/**
+ * Energy per good tonne. The valley runs from cool with a long soak to hot with a
+ * short one, because either can bring the billet core up to heat, and it bends the way a
+ * time and temperature trade does. Falling short costs scrap, which climbs faster than the
+ * extra power and scale from going over.
+ */
+function processEnergy(t: number, s: number) {
+  const px = (t - P_CHOSEN[0]) * 7.68;
+  const py = (s - P_CHOSEN[1]) * 10;
+  const along = px * 0.788 - py * 0.616;
+  const off = px * 0.616 + py * 0.788 - 0.0009 * along ** 2;
+  const across = off * (off < 0 ? 1.12 : 1);
+  return 482 + (10 / 36) * (Math.sqrt((along / 1.75) ** 2 + across ** 2 + 4900) - 70);
+}
 
-        {/* Orange vector from Current to Chosen (the single orange mark) */}
-        <line
-          x1={arrowStartX}
-          y1={arrowStartY}
-          x2={arrowEndX}
-          y2={arrowEndY}
-          stroke={ORANGE}
-          strokeWidth={2}
-          markerEnd="url(#proc-orange-arrow)"
-        />
-        <circle cx={curX} cy={curY} r={5.2} fill={INK} />
-        <text
-          x={curX}
-          y={curY + 21}
-          textAnchor="middle"
-          fontFamily={SANS}
-          fontSize={13.5}
-          fontWeight={500}
-          fill={INK}
-          stroke={WHITE}
-          strokeWidth={4}
-          paintOrder="stroke"
-        >
-          {cfg.nowLabel}
-        </text>
-        <circle cx={chX} cy={chY} r={12} fill="none" stroke={ORANGE} strokeWidth={1} strokeOpacity={0.45} />
-        <circle cx={chX} cy={chY} r={5.6} fill={ORANGE} />
+/** Marching squares over the plot box, joined into continuous lines. */
+function contour(level: number): Pt[][] {
+  const nx = 84;
+  const ny = 64;
+  const gx = (i: number) => P_X[0] + (i / nx) * (P_X[1] - P_X[0]);
+  const gy = (j: number) => P_Y[0] + (j / ny) * (P_Y[1] - P_Y[0]);
+  const cut = (a: Pt, b: Pt): Pt | null => {
+    const va = processEnergy(...a);
+    const vb = processEnergy(...b);
+    if (va < level === vb < level) return null;
+    const k = (level - va) / (vb - va);
+    return [a[0] + k * (b[0] - a[0]), a[1] + k * (b[1] - a[1])];
+  };
+  const key = (p: Pt) => `${p[0].toFixed(3)},${p[1].toFixed(3)}`;
+  const open = new Map<string, Pt[]>();
+  const done: Pt[][] = [];
 
-        {/* Axes (1.25px) + major/minor tick hierarchy + marginal rugs */}
-        <line x1={L} y1={T} x2={L} y2={B} stroke={INK} strokeWidth={1.25} />
-        <line x1={L} y1={B} x2={R} y2={B} stroke={INK} strokeWidth={1.25} />
+  const add = (a: Pt, b: Pt) => {
+    let line: Pt[] = [a, b];
+    for (const end of [a, b]) {
+      const other = open.get(key(end));
+      if (!other || other === line) continue;
+      open.delete(key(other[0]));
+      open.delete(key(other[other.length - 1]));
+      const head = key(line[0]) === key(end) ? [...line].reverse() : line;
+      const tail = key(other[0]) === key(end) ? other : [...other].reverse();
+      line = [...head, ...tail.slice(1)];
+    }
+    if (key(line[0]) === key(line[line.length - 1])) done.push(line);
+    else {
+      open.set(key(line[0]), line);
+      open.set(key(line[line.length - 1]), line);
+    }
+  };
 
-        {/* Rugs along inner x and y axes */}
-        {rugPoints.map(([t, s], i) => (
-          <g key={`rug-${i}`}>
-            <line x1={xOf(t)} y1={B} x2={xOf(t)} y2={B - 5} stroke={GREY_MID} strokeWidth={0.7} />
-            <line x1={L} y1={yOf(s)} x2={L + 5} y2={yOf(s)} stroke={GREY_MID} strokeWidth={0.7} />
-          </g>
-        ))}
+  for (let j = 0; j < ny; j++) {
+    for (let i = 0; i < nx; i++) {
+      const c: Pt[] = [
+        [gx(i), gy(j)],
+        [gx(i + 1), gy(j)],
+        [gx(i + 1), gy(j + 1)],
+        [gx(i), gy(j + 1)],
+      ];
+      const hits = c.map((p, k) => cut(p, c[(k + 1) % 4])).filter((p): p is Pt => p !== null);
+      if (hits.length === 2) add(hits[0], hits[1]);
+    }
+  }
+  return [...done, ...new Set(open.values())];
+}
 
-        {/* X major + minor ticks */}
-        {[1140, 1157.5, 1175, 1192.5, 1210, 1227.5, 1245].map((v, i) => {
-          const major = i % 2 === 0;
-          const x = xOf(v);
-          const label = cfg.xTicks[i / 2];
-          return (
-            <g key={`xt-${v}`}>
-              <line
-                x1={x}
-                y1={B}
-                x2={x}
-                y2={B + (major ? 7 : 4)}
-                stroke={major ? INK : GREY_MID}
-                strokeWidth={major ? 1 : 0.6}
-              />
-              {major && label && (
-                <text
-                  x={x}
-                  y={B + 24}
-                  textAnchor="middle"
-                  fontFamily={MONO}
-                  fontSize={13}
-                  fill={GREY}
-                >
-                  {label}
-                </text>
-              )}
-            </g>
-          );
-        })}
+const P_CONTOURS = Array.from({ length: 13 }, (_, i) => 490 + i * 10).map((level) => ({
+  level,
+  lines: contour(level),
+}));
 
-        {/* Y major + minor ticks */}
-        {[45, 50, 55, 60, 65, 70, 75, 80, 85].map((v) => {
-          const major = v % 10 === 5;
-          const y = yOf(v);
-          return (
-            <g key={`yt-${v}`}>
-              <line
-                x1={L}
-                y1={y}
-                x2={L - (major ? 7 : 4)}
-                y2={y}
-                stroke={major ? INK : GREY_MID}
-                strokeWidth={major ? 1 : 0.6}
-              />
-              {major && (
-                <text
-                  x={L - 12}
-                  y={y + 4.5}
-                  textAnchor="end"
-                  fontFamily={MONO}
-                  fontSize={13}
-                  fill={GREY}
-                >
-                  {v}
-                </text>
-              )}
-            </g>
-          );
-        })}
+/** Where a level crosses a ray to the right of the chosen setting. `rise` is seconds gained per °C. */
+function contourLabelAt(level: number, rise: number): Pt {
+  let t = P_CHOSEN[0];
+  const s = () => P_CHOSEN[1] + rise * (t - P_CHOSEN[0]);
+  while (processEnergy(t, s()) < level) t += 0.1;
+  return [t, s()];
+}
 
-        {/* Axis labels */}
-        <text
-          x={(L + R) / 2}
-          y={522}
-          textAnchor="middle"
-          fontFamily={SANS}
-          fontSize={14}
-          fill={GREY}
-        >
-          {cfg.xLabel}
-        </text>
-        <text
-          x={22}
-          y={(T + B) / 2}
-          textAnchor="middle"
-          transform={`rotate(-90 22 ${r1((T + B) / 2)})`}
-          fontFamily={SANS}
-          fontSize={14}
-          fill={GREY}
-        >
-          {cfg.yLabel}
-        </text>
-      </svg>
+/** Level and ray. Each one must cross its contour inside the plot. */
+const P_LEVEL_LABELS: Record<Frame["id"], readonly Pt[]> = {
+  d: [
+    [490, 0],
+    [500, 0],
+    [510, 0],
+  ],
+  m: [
+    [510, 0],
+    [530, 0.3],
+  ],
+};
 
-      {/* Dedicated Mobile SVG (350x290 -> 1:1 CSS px at 390px, all labels >= 12px) */}
-      <svg
-        viewBox={`0 0 ${mW} ${mH}`}
-        className="block h-auto w-full select-none sm:hidden"
-        role="img"
-        aria-label={`${cfg.headerLeft}: ${annotation}`}
-      >
-        <defs>
-          <clipPath id="proc-m-clip">
-            <rect x={mL} y={mT} width={mR - mL} height={mB - mT} />
-          </clipPath>
-          <marker
-            id="proc-m-arrow"
-            viewBox="0 0 10 10"
-            refX="7"
-            refY="5"
-            markerWidth="6"
-            markerHeight="6"
-            orient="auto"
-          >
-            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill={ORANGE} />
-          </marker>
-        </defs>
+const P_PAST: Pt[] = (() => {
+  const r = createRng(4109);
+  const pts: Pt[] = [];
+  while (pts.length < 90) {
+    const t = P_NOW[0] + gauss(r) * 5.2;
+    const s = P_NOW[1] + gauss(r) * 2.4;
+    const inside = t > P_LIMITS.x0 + 0.8 && t < P_LIMITS.x1 && s > P_LIMITS.y0 + 0.6 && s < P_LIMITS.y1;
+    if (inside) pts.push([r1(t), r1(s)]);
+  }
+  return pts;
+})();
 
-        <g clipPath="url(#proc-m-clip)">
-          {PROCESS_GEO.levels
-            .filter((e) => e.level === 520 || e.level === 505 || e.level === 490)
-            .map((e) => {
-              const fill = e.level === 520 ? "#F7F7F8" : e.level === 505 ? "#F1F2F4" : "#EAECEF";
-              return e.lines.map((line, li) => (
-                <path key={`mf-${e.level}-${li}`} d={mPolyToD(line, true)} fill={fill} />
-              ));
-            })}
-          {PROCESS_GEO.levels
-            .filter((e) => e.level % 10 === 0)
-            .map((e) =>
-              e.lines.map((line, li) => (
+const P_TESTED: Pt[] = [
+  [1167, 72.5],
+  [1180, 67.5],
+  [1184, 75],
+  [1187, 53],
+  [1197, 58.5],
+  [1197, 76.5],
+  [1202, 53.5],
+  [1208, 62.5],
+  [1213, 75.5],
+  [1215, 57],
+];
+
+const P_OUTSIDE: Pt[] = [
+  [1146, 62],
+  [1151, 71],
+  [1154, 78],
+  [1192, 47.6],
+  [1227, 77.5],
+  [1229, 57],
+  [1236, 64],
+];
+
+function ProcessChart({ cfg }: { cfg: ProcessChartConfig }) {
+  const title = cfg.annotation ?? DEFAULT_PROCESS.annotation!;
+
+  return (
+    <ChartFigure
+      title={title}
+      subtitle={cfg.headerLeft}
+      draw={(f) => {
+        const d = f.id === "d";
+        const x = (t: number) => f.L + ((t - P_X[0]) / (P_X[1] - P_X[0])) * (f.R - f.L);
+        const y = (s: number) => f.B - ((s - P_Y[0]) / (P_Y[1] - P_Y[0])) * (f.B - f.T);
+        const now: Pt = [x(P_NOW[0]), y(P_NOW[1])];
+        const chosen: Pt = [x(P_CHOSEN[0]), y(P_CHOSEN[1])];
+        const len = Math.hypot(chosen[0] - now[0], chosen[1] - now[1]);
+        const ux = (chosen[0] - now[0]) / len;
+        const uy = (chosen[1] - now[1]) / len;
+        const dot = d ? 7.5 : 6;
+        const head = d ? 11 : 8;
+        const tip: Pt = [chosen[0] - ux * (dot + 4), chosen[1] - uy * (dot + 4)];
+        const neck: Pt = [tip[0] - ux * head, tip[1] - uy * head];
+
+        const [yTop, yMid, yLow] = cfg.yTicks;
+        const yTicks: Tick[] = [
+          { at: y(85), label: yTop },
+          { at: y(75), label: d ? midLabel(yTop, yMid) : undefined },
+          { at: y(65), label: yMid },
+          { at: y(55), label: d ? midLabel(yMid, yLow) : undefined },
+          { at: y(45), label: yLow },
+        ];
+        const xTicks: Tick[] = Array.from({ length: 7 }, (_, i) => ({
+          at: x(P_X[0] + i * 17.5),
+          label: i % 2 === 0 ? cfg.xTicks[i / 2] : undefined,
+        }));
+
+        return (
+          <>
+            {P_CONTOURS.map(({ level, lines }) =>
+              lines.map((line, i) => (
                 <path
-                  key={`mc-${e.level}-${li}`}
-                  d={mPolyToD(line, false)}
-                  fill="none"
-                  stroke={GREY_LIGHT}
-                  strokeWidth={0.8}
+                  key={`${level}-${i}`}
+                  d={pathOf(line, x, y)}
+                  fill={level === 490 ? SURFACE : "none"}
+                  stroke={CONTOUR}
+                  strokeWidth={d ? 1 : 0.8}
                 />
               ))
             )}
-          {PROCESS_PAST_RUNS.filter((_, i) => i % 2 === 0).map(([t, s], i) => (
-            <circle key={`mpr-${i}`} cx={mxOf(t)} cy={myOf(s)} r={1.3} fill={INK} fillOpacity={0.15} />
-          ))}
-        </g>
 
-        <rect
-          x={mxOf(1162)}
-          y={myOf(80.5)}
-          width={mxOf(1218) - mxOf(1162)}
-          height={myOf(51.5) - myOf(80.5)}
-          fill="none"
-          stroke={INK}
-          strokeWidth={1}
-          strokeDasharray="5 3"
-        />
-        <text
-          x={mxOf(1162) + 6}
-          y={myOf(80.5) + 4}
-          fontFamily={SANS}
-          fontSize={12}
-          fontWeight={500}
-          fill={INK}
-          stroke={WHITE}
-          strokeWidth={4}
-          paintOrder="stroke"
-        >
-          {cfg.limitLabel}
-        </text>
+            {d ? (
+              <Headline title={title} subtitle={cfg.headerLeft} to={[chosen[0], chosen[1] - dot - 5]} />
+            ) : null}
 
-        {PROCESS_CAND_IN.map(([t, s], i) => (
-          <circle key={`mci-${i}`} cx={mxOf(t)} cy={myOf(s)} r={2.6} fill={GREY} />
-        ))}
-        {PROCESS_CAND_OUT.map(([t, s], i) => (
-          <circle key={`mco-${i}`} cx={mxOf(t)} cy={myOf(s)} r={2.8} fill={WHITE} stroke={GREY_MID} strokeWidth={1} />
-        ))}
+            {P_LEVEL_LABELS[f.id].map(([level, rise]) => {
+              const [t, s] = contourLabelAt(level, rise);
+              return (
+                <Label key={level} x={x(t)} y={y(s) + f.tick * 0.35} size={f.tick} anchor="middle" mono halo={6}>
+                  {level}
+                </Label>
+              );
+            })}
+            <Label x={f.R} y={f.T + f.label} size={f.label} anchor="end" halo={6}>
+              {cfg.contourLabel ?? "kWh/t"}
+            </Label>
 
-        <line
-          x1={mCurX + (madx / malen) * 7}
-          y1={mCurY + (mady / malen) * 7}
-          x2={mChX - (madx / malen) * 10}
-          y2={mChY - (mady / malen) * 10}
-          stroke={ORANGE}
-          strokeWidth={1.8}
-          markerEnd="url(#proc-m-arrow)"
-        />
-        <circle cx={mCurX} cy={mCurY} r={4} fill={INK} />
-        <text
-          x={mCurX}
-          y={mCurY + 16}
-          textAnchor="middle"
-          fontFamily={SANS}
-          fontSize={12}
-          fontWeight={500}
-          fill={INK}
-          stroke={WHITE}
-          strokeWidth={3.5}
-          paintOrder="stroke"
-        >
-          {cfg.nowLabel}
-        </text>
-        <circle cx={mChX} cy={mChY} r={8.5} fill="none" stroke={ORANGE} strokeWidth={0.9} strokeOpacity={0.45} />
-        <circle cx={mChX} cy={mChY} r={4.2} fill={ORANGE} />
-
-        <line x1={mL} y1={mT} x2={mL} y2={mB} stroke={INK} strokeWidth={1.2} />
-        <line x1={mL} y1={mB} x2={mR} y2={mB} stroke={INK} strokeWidth={1.2} />
-        {[1140, 1175, 1210, 1245].map((v, i) => (
-          <g key={`mxt-${v}`}>
-            <line x1={mxOf(v)} y1={mB} x2={mxOf(v)} y2={mB + 5} stroke={INK} strokeWidth={0.9} />
-            <text
-              x={mxOf(v)}
-              y={mB + 19}
-              textAnchor={i === 0 ? "start" : i === 3 ? "end" : "middle"}
-              fontFamily={MONO}
-              fontSize={12}
-              fill={GREY}
-            >
-              {cfg.xTicks[i]}
-            </text>
-          </g>
-        ))}
-        {[45, 65, 85].map((v) => (
-          <g key={`myt-${v}`}>
-            <line x1={mL} y1={myOf(v)} x2={mL - 5} y2={myOf(v)} stroke={INK} strokeWidth={0.9} />
-            <text x={mL - 8} y={myOf(v) + 4} textAnchor="end" fontFamily={MONO} fontSize={12} fill={GREY}>
-              {v}
-            </text>
-          </g>
-        ))}
-        <text x={(mL + mR) / 2} y={282} textAnchor="middle" fontFamily={SANS} fontSize={12.5} fill={GREY}>
-          {cfg.xLabel}
-        </text>
-      </svg>
-
-      <figcaption className="mt-3 block text-[0.9rem] font-medium leading-[1.4] text-[#0B0E11] sm:hidden">
-        {annotation}
-      </figcaption>
-    </figure>
-  );
-}
-
-/* ══════════════════════════════════════════════════════════════════════════════
- * 2. QUALITY SPC + BEESWARM (Desktop 900x540 + Mobile 350x290)
- * ══════════════════════════════════════════════════════════════════════════════ */
-function QualityInstrument({ cfg }: { cfg: QualityChartConfig }) {
-  const annotation = cfg.annotation ?? DEFAULT_QUALITY.annotation!;
-
-  // Desktop geometry
-  const W = 900;
-  const H = 540;
-  const L = 82;
-  const R = 708;
-  const T = 76;
-  const B = 468;
-  const yMin = 58.6;
-  const yMax = 63.4;
-
-  const xOf = (lotIdx: number) => L + 22 + (lotIdx / 17) * (R - L - 56);
-  const yOf = (v: number) => B - ((v - yMin) / (yMax - yMin)) * (B - T);
-
-  const swarmSepX = 738;
-  const swarmCx = 812;
-  const swarmPts = computeBeeswarm(yOf, 2.35);
-
-  const normalPath = QUALITY_MEANS.slice(0, 15)
-    .map((v, i) => `${i === 0 ? "M" : "L"}${r1(xOf(i))},${r1(yOf(v))}`)
-    .join(" ");
-  const driftPath = QUALITY_MEANS.slice(14)
-    .map((v, i) => `${i === 0 ? "M" : "L"}${r1(xOf(i + 14))},${r1(yOf(v))}`)
-    .join(" ");
-
-  const lastLotX = xOf(17);
-  const lastLotY = yOf(QUALITY_MEANS[17]);
-  const uslY = yOf(63.0);
-  const clY = yOf(61.0);
-  const lslY = yOf(59.0);
-  const gapX = lastLotX + 22;
-
-  // Mobile geometry (350x290)
-  const mW = 350;
-  const mH = 290;
-  const mL = 48;
-  const mR = 336;
-  const mT = 26;
-  const mB = 246;
-  const mxOf = (lotIdx: number) => mL + 10 + (lotIdx / 17) * (mR - mL - 26);
-  const myOf = (v: number) => mB - ((v - yMin) / (yMax - yMin)) * (mB - mT);
-
-  const mNormalPath = QUALITY_MEANS.slice(0, 15)
-    .map((v, i) => `${i === 0 ? "M" : "L"}${r1(mxOf(i))},${r1(myOf(v))}`)
-    .join(" ");
-  const mDriftPath = QUALITY_MEANS.slice(14)
-    .map((v, i) => `${i === 0 ? "M" : "L"}${r1(mxOf(i + 14))},${r1(myOf(v))}`)
-    .join(" ");
-
-  return (
-    <figure className="m-0">
-      {/* Desktop SVG */}
-      <svg
-        viewBox={`0 0 ${W} ${H}`}
-        className="hidden h-auto w-full select-none sm:block"
-        role="img"
-        aria-label={`${cfg.headerLeft}: ${annotation}`}
-      >
-        {/* Subtle ±1σ normal band around CL 61.0 */}
-        <rect
-          x={L}
-          y={yOf(61.5)}
-          width={R - L}
-          height={yOf(60.5) - yOf(61.5)}
-          fill={SURFACE}
-        />
-
-        {/* Horizontal minor gridlines */}
-        {[59.5, 60.0, 60.5, 61.5, 62.0, 62.5].map((v) => (
-          <line key={`hg-${v}`} x1={L} y1={yOf(v)} x2={R} y2={yOf(v)} stroke={RULE} strokeWidth={0.55} />
-        ))}
-
-        {/* Spec & control limits */}
-        <line x1={L} y1={uslY} x2={R} y2={uslY} stroke={INK} strokeWidth={1.05} strokeDasharray="5 4" />
-        <line x1={L} y1={clY} x2={R} y2={clY} stroke={GREY_LIGHT} strokeWidth={1} />
-        <line x1={L} y1={lslY} x2={R} y2={lslY} stroke={GREY_MID} strokeWidth={1} strokeDasharray="5 4" />
-
-        {/* Limit labels */}
-        <text x={L + 10} y={uslY - 8} fontFamily={SANS} fontSize={13.5} fontWeight={500} fill={INK}>
-          {`${cfg.uslLabel} ${cfg.unit}`}
-        </text>
-        <text x={R - 8} y={clY - 8} textAnchor="end" fontFamily={SANS} fontSize={13} fill={GREY}>
-          {cfg.clLabel}
-        </text>
-        <text x={L + 10} y={lslY - 8} fontFamily={SANS} fontSize={13} fill={GREY}>
-          {cfg.lslLabel}
-        </text>
-
-        {/* Per-part measurements texture around each lot mean */}
-        {QUALITY_PARTS.map((p, i) => (
-          <circle
-            key={`qp-${i}`}
-            cx={xOf(p.lot) + p.jitter * 14}
-            cy={yOf(p.val)}
-            r={2}
-            fill={INK}
-            fillOpacity={p.flagged ? 0.3 : 0.16}
-          />
-        ))}
-
-        {/* Trend line + lot means */}
-        <path d={normalPath} fill="none" stroke={INK} strokeWidth={1.5} />
-        <path d={driftPath} fill="none" stroke={ORANGE} strokeWidth={2} />
-        {QUALITY_MEANS.map((v, i) => {
-          const flagged = i >= 14;
-          return (
-            <circle
-              key={`qm-${i}`}
-              cx={xOf(i)}
-              cy={yOf(v)}
-              r={flagged ? 4.3 : 3.3}
-              fill={flagged ? ORANGE : INK}
-              stroke={WHITE}
-              strokeWidth={1.2}
+            <rect
+              x={r1(x(P_LIMITS.x0))}
+              y={r1(y(P_LIMITS.y1))}
+              width={r1(x(P_LIMITS.x1) - x(P_LIMITS.x0))}
+              height={r1(y(P_LIMITS.y0) - y(P_LIMITS.y1))}
+              fill="none"
+              stroke={INK}
+              strokeWidth={f.line}
+              strokeDasharray={d ? "7 5" : "5 4"}
             />
-          );
-        })}
-
-        {/* Gap dimension from flagged lot L-18 to USL 63.0 (from A) */}
-        <line x1={lastLotX + 6} y1={lastLotY} x2={gapX + 6} y2={lastLotY} stroke={GREY_LIGHT} strokeWidth={0.75} />
-        <line x1={gapX} y1={uslY + 2} x2={gapX} y2={lastLotY - 2} stroke={GREY} strokeWidth={0.95} />
-        <path
-          d={`M ${r1(gapX - 3.5)} ${r1(uslY + 7)} L ${r1(gapX)} ${r1(uslY + 1)} L ${r1(gapX + 3.5)} ${r1(uslY + 7)}`}
-          fill="none"
-          stroke={GREY}
-          strokeWidth={0.95}
-        />
-        <path
-          d={`M ${r1(gapX - 3.5)} ${r1(lastLotY - 7)} L ${r1(gapX)} ${r1(lastLotY - 1)} L ${r1(gapX + 3.5)} ${r1(lastLotY - 7)}`}
-          fill="none"
-          stroke={GREY}
-          strokeWidth={0.95}
-        />
-
-        {/* Plain ink sentence annotation on thin grey leader */}
-        <path
-          d={`M ${r1(xOf(16))} ${r1(yOf(QUALITY_MEANS[16]) - 10)} L ${r1(xOf(15.2))} 38 L ${r1(xOf(12.2))} 38`}
-          fill="none"
-          stroke={GREY_MID}
-          strokeWidth={0.9}
-        />
-        <text
-          x={xOf(12.2) - 10}
-          y={43}
-          textAnchor="end"
-          fontFamily={SANS}
-          fontSize={15.5}
-          fontWeight={500}
-          fill={INK}
-        >
-          {annotation}
-        </text>
-
-        {/* Axes (1.25px) + major/minor ticks + lot rugs */}
-        <line x1={L} y1={T} x2={L} y2={B} stroke={INK} strokeWidth={1.25} />
-        <line x1={L} y1={B} x2={R} y2={B} stroke={INK} strokeWidth={1.25} />
-
-        {[59.0, 59.5, 60.0, 60.5, 61.0, 61.5, 62.0, 62.5, 63.0].map((v) => {
-          const major = Math.abs(v - Math.round(v)) < 0.01;
-          const y = yOf(v);
-          return (
-            <g key={`qyt-${v}`}>
-              <line
-                x1={L}
-                y1={y}
-                x2={L - (major ? 7 : 4)}
-                y2={y}
-                stroke={major ? INK : GREY_MID}
-                strokeWidth={major ? 1 : 0.6}
-              />
-              {major && (
-                <text x={L - 12} y={y + 4.5} textAnchor="end" fontFamily={MONO} fontSize={13} fill={GREY}>
-                  {v.toFixed(1)}
-                </text>
-              )}
-            </g>
-          );
-        })}
-
-        {QUALITY_MEANS.map((_, i) => {
-          const x = xOf(i);
-          const major = i === 0 || i === 5 || i === 11 || i === 17;
-          const flagged = i >= 14;
-          return (
-            <g key={`qxt-${i}`}>
-              {/* Inner rug tick */}
-              <line
-                x1={x}
-                y1={B}
-                x2={x}
-                y2={B - 5}
-                stroke={flagged ? ORANGE : GREY_MID}
-                strokeWidth={flagged ? 0.9 : 0.65}
-              />
-              {/* Outer tick */}
-              <line
-                x1={x}
-                y1={B}
-                x2={x}
-                y2={B + (major ? 7 : 4)}
-                stroke={major ? INK : GREY_MID}
-                strokeWidth={major ? 1 : 0.6}
-              />
-              {major && (
-                <text x={x} y={B + 24} textAnchor="middle" fontFamily={MONO} fontSize={13} fill={GREY}>
-                  {`L-${String(i + 1).padStart(2, "0")}`}
-                </text>
-              )}
-            </g>
-          );
-        })}
-
-        {/* Y axis label */}
-        <text
-          x={20}
-          y={(T + B) / 2}
-          textAnchor="middle"
-          transform={`rotate(-90 20 ${r1((T + B) / 2)})`}
-          fontFamily={SANS}
-          fontSize={14}
-          fill={GREY}
-        >
-          {`Surface hardness (${cfg.unit})`}
-        </text>
-
-        {/* Lot spread beeswarm panel on exact same HRC scale */}
-        <line x1={swarmSepX} y1={T} x2={swarmSepX} y2={B} stroke={RULE} strokeWidth={1} />
-        <line x1={swarmSepX} y1={uslY} x2={876} y2={uslY} stroke={RULE} strokeWidth={0.75} strokeDasharray="4 4" />
-        <line x1={swarmSepX} y1={lslY} x2={876} y2={lslY} stroke={RULE} strokeWidth={0.75} strokeDasharray="4 4" />
-        {swarmPts.map((p, i) => (
-          <circle
-            key={`sw-${i}`}
-            cx={swarmCx + p.x}
-            cy={p.y}
-            r={2.2}
-            fill={p.flagged ? GREY : "#C6C9CE"}
-          />
-        ))}
-        <text x={swarmCx} y={B + 24} textAnchor="middle" fontFamily={SANS} fontSize={13.5} fill={GREY}>
-          {cfg.histLabel}
-        </text>
-      </svg>
-
-      {/* Dedicated Mobile SVG (350x290, all labels >= 12px) */}
-      <svg
-        viewBox={`0 0 ${mW} ${mH}`}
-        className="block h-auto w-full select-none sm:hidden"
-        role="img"
-        aria-label={`${cfg.headerLeft}: ${annotation}`}
-      >
-        <rect
-          x={mL}
-          y={myOf(61.5)}
-          width={mR - mL}
-          height={myOf(60.5) - myOf(61.5)}
-          fill={SURFACE}
-        />
-        <line x1={mL} y1={myOf(63.0)} x2={mR} y2={myOf(63.0)} stroke={INK} strokeWidth={1} strokeDasharray="4 3" />
-        <line x1={mL} y1={myOf(61.0)} x2={mR} y2={myOf(61.0)} stroke={GREY_LIGHT} strokeWidth={0.9} />
-        <line x1={mL} y1={myOf(59.0)} x2={mR} y2={myOf(59.0)} stroke={GREY_MID} strokeWidth={0.9} strokeDasharray="4 3" />
-
-        <text x={mL + 6} y={myOf(63.0) - 6} fontFamily={SANS} fontSize={12} fontWeight={500} fill={INK}>
-          {`${cfg.uslLabel} ${cfg.unit}`}
-        </text>
-        <text x={mL + 6} y={myOf(59.0) - 5} fontFamily={SANS} fontSize={12} fill={GREY}>
-          {cfg.lslLabel}
-        </text>
-
-        {QUALITY_PARTS.filter((_, i) => i % 2 === 0).map((p, i) => (
-          <circle
-            key={`mqp-${i}`}
-            cx={mxOf(p.lot) + p.jitter * 6}
-            cy={myOf(p.val)}
-            r={1.4}
-            fill={INK}
-            fillOpacity={p.flagged ? 0.3 : 0.16}
-          />
-        ))}
-        <path d={mNormalPath} fill="none" stroke={INK} strokeWidth={1.4} />
-        <path d={mDriftPath} fill="none" stroke={ORANGE} strokeWidth={1.9} />
-        {QUALITY_MEANS.map((v, i) => (
-          <circle
-            key={`mqm-${i}`}
-            cx={mxOf(i)}
-            cy={myOf(v)}
-            r={i >= 14 ? 3.4 : 2.5}
-            fill={i >= 14 ? ORANGE : INK}
-          />
-        ))}
-
-        <line x1={mL} y1={mT} x2={mL} y2={mB} stroke={INK} strokeWidth={1.2} />
-        <line x1={mL} y1={mB} x2={mR} y2={mB} stroke={INK} strokeWidth={1.2} />
-        {[59.0, 61.0, 63.0].map((v) => (
-          <g key={`mqyt-${v}`}>
-            <line x1={mL} y1={myOf(v)} x2={mL - 5} y2={myOf(v)} stroke={INK} strokeWidth={0.9} />
-            <text x={mL - 8} y={myOf(v) + 4} textAnchor="end" fontFamily={MONO} fontSize={12} fill={GREY}>
-              {v.toFixed(1)}
-            </text>
-          </g>
-        ))}
-        {[0, 5, 11, 17].map((i) => (
-          <g key={`mqxt-${i}`}>
-            <line x1={mxOf(i)} y1={mB} x2={mxOf(i)} y2={mB + 5} stroke={INK} strokeWidth={0.9} />
-            <text
-              x={mxOf(i)}
-              y={mB + 19}
-              textAnchor={i === 0 ? "start" : i === 17 ? "end" : "middle"}
-              fontFamily={MONO}
-              fontSize={12}
-              fill={GREY}
+            <Label
+              x={x(P_LIMITS.x0) + (d ? 12 : 7)}
+              y={y(P_LIMITS.y1) + f.label + (d ? 9 : 5)}
+              size={f.label}
+              weight={500}
+              color={INK}
+              halo={6}
             >
-              {`L-${String(i + 1).padStart(2, "0")}`}
-            </text>
-          </g>
-        ))}
-      </svg>
+              {cfg.limitLabel}
+            </Label>
 
-      <figcaption className="mt-3 block text-[0.9rem] font-medium leading-[1.4] text-[#0B0E11] sm:hidden">
-        {annotation}
-      </figcaption>
-    </figure>
+            {(d ? P_PAST : P_PAST.slice(0, 45)).map(([t, s], i) => (
+              <circle key={i} cx={r1(x(t))} cy={r1(y(s))} r={d ? 2.2 : 1.6} fill={INK} fillOpacity={0.2} />
+            ))}
+            {P_TESTED.map(([t, s]) => (
+              <circle key={t} cx={r1(x(t))} cy={r1(y(s))} r={d ? 4 : 3} fill={GREY} />
+            ))}
+            {P_OUTSIDE.map(([t, s]) => (
+              <circle
+                key={t}
+                cx={r1(x(t))}
+                cy={r1(y(s))}
+                r={d ? 4 : 3}
+                fill={WHITE}
+                stroke={GREY_MID}
+                strokeWidth={1.25}
+              />
+            ))}
+
+            {d ? (
+              <>
+                <Label x={x(1161.6)} y={y(62.6)} size={f.label} halo={6}>
+                  {cfg.pastLabel ?? "Past runs"}
+                </Label>
+                <Label x={x(1202) + 10} y={y(53.5) + 5} size={f.label} halo={6}>
+                  {cfg.testedLabel ?? "Tested"}
+                </Label>
+                <Label x={x(1229) + 10} y={y(57) + 5} size={f.label} halo={6}>
+                  {cfg.outsideLabel ?? "Outside limits"}
+                </Label>
+              </>
+            ) : null}
+
+            <line
+              x1={r1(now[0] + ux * 10)}
+              y1={r1(now[1] + uy * 10)}
+              x2={r1(neck[0])}
+              y2={r1(neck[1])}
+              stroke={ORANGE}
+              strokeWidth={d ? 2.5 : 2}
+            />
+            <path
+              d={`M${r1(tip[0])},${r1(tip[1])}L${r1(neck[0] - uy * head * 0.45)},${r1(neck[1] + ux * head * 0.45)}L${r1(neck[0] + uy * head * 0.45)},${r1(neck[1] - ux * head * 0.45)}Z`}
+              fill={ORANGE}
+            />
+            <circle cx={r1(chosen[0])} cy={r1(chosen[1])} r={dot} fill={ORANGE} />
+            <circle cx={r1(now[0])} cy={r1(now[1])} r={d ? 6 : 4.5} fill={INK} />
+            <Label
+              x={now[0]}
+              y={now[1] + f.label + (d ? 10 : 6)}
+              size={f.label}
+              anchor="middle"
+              weight={500}
+              color={INK}
+              halo={5}
+            >
+              {cfg.nowLabel}
+            </Label>
+            {d ? null : (
+              <Label x={chosen[0]} y={chosen[1] - 12} size={f.label} anchor="middle" weight={500} color={INK} halo={5}>
+                {cfg.chosenLabel}
+              </Label>
+            )}
+
+            <Label x={f.L + (d ? 12 : 7)} y={f.T + f.label} size={f.label} halo={6}>
+              {cfg.yLabel}
+            </Label>
+            <Label x={f.R} y={f.B - (d ? 12 : 9)} size={f.label} anchor="end" halo={6}>
+              {cfg.xLabel}
+            </Label>
+            <Axes f={f} x={xTicks} y={yTicks} />
+          </>
+        );
+      }}
+    />
   );
 }
 
-/* ══════════════════════════════════════════════════════════════════════════════
- * 3. PLANNING SHIFT SCHEDULE (Desktop 900x540 + Mobile 350x290)
- * ══════════════════════════════════════════════════════════════════════════════ */
-function PlanningInstrument({ cfg }: { cfg: PlanningChartConfig }) {
-  const annotation = cfg.annotation ?? DEFAULT_PLANNING.annotation!;
-  const peakRange = cfg.peakRange ?? "14:00 to 17:00";
+/* ══ 2. Quality: lot means, parts and spread against the limits ══════════════ */
+/** The last four lots each sit above the one before. The lot before them falls. */
+const Q_MEANS = [
+  60.92, 61.18, 60.76, 61.08, 60.82, 61.24, 60.9, 61.02, 61.2, 60.8, 61.1, 60.94, 61.16, 60.98, 61.5, 61.84, 62.16,
+  62.44,
+];
+const Q_DRIFT = 14;
+const Q_USUAL: Pt = [Math.min(...Q_MEANS.slice(0, Q_DRIFT)), Math.max(...Q_MEANS.slice(0, Q_DRIFT))];
+const Q_RANGE: Pt = [58.6, 63.4];
 
-  // Desktop geometry (900x540)
-  const W = 900;
-  const H = 540;
-  const L = 86;
-  const R = 868;
-  const T = 76;
-  const B = 434;
-  const tStart = 6;
-  const tEnd = 18;
-  const xOf = (hr: number) => L + ((hr - tStart) / (tEnd - tStart)) * (R - L);
+const Q_PARTS = (() => {
+  const r = createRng(7721);
+  return Q_MEANS.flatMap((mean, lot) =>
+    Array.from({ length: 10 }, () => ({
+      lot,
+      value: Math.round((mean + Math.max(-2, Math.min(2, gauss(r))) * (lot >= Q_DRIFT ? 0.21 : 0.4)) * 100) / 100,
+      jitter: r() - 0.5,
+    }))
+  );
+})();
 
-  const laneH = (B - T) / 4;
-  const laneY = (idx: number) => T + idx * laneH + laneH / 2;
-  const barH = 38;
-  const nowHr = 9.75; // 09:45 press trip moment
-  const nowX = xOf(nowHr);
+/** Every part on the same scale, pushed sideways only as far as it needs to clear its neighbours. */
+function swarm(y: (v: number) => number, radius: number) {
+  const placed: { x: number; y: number; drift: boolean }[] = [];
+  const gap = radius * 2.2;
+  [...Q_PARTS]
+    .sort((a, b) => a.value - b.value)
+    .forEach((p, n) => {
+      const py = y(p.value);
+      const side = n % 2 === 0 ? 1 : -1;
+      const free = (px: number) => placed.every((q) => (px - q.x) ** 2 + (py - q.y) ** 2 >= gap ** 2);
+      let step = 0;
+      let px = 0;
+      while (!free(px) && step < 80) {
+        step += 1;
+        px = Math.ceil(step / 2) * radius * 0.7 * (step % 2 === 0 ? -side : side);
+      }
+      placed.push({ x: px, y: py, drift: p.lot >= Q_DRIFT });
+    });
+  return placed;
+}
 
-  const peakX1 = xOf(14);
-  const peakX2 = xOf(17);
+const lotName = (i: number) => `L-${String(i + 1).padStart(2, "0")}`;
 
-  // Jobs (hr start, hr end)
-  const ghostStart = 12.6;
-  const ghostEnd = 15.8;
-  const movedStart = 10.35;
-  const movedEnd = 13.55;
-
-  // Elbow connector from ghost Q-142 bottom center to moved Q-142 right edge
-  const ghostCx = xOf((ghostStart + ghostEnd) / 2);
-  const ghostBottom = laneY(1) + barH / 2;
-  const movedRight = xOf(movedEnd);
-  const movedMidY = laneY(2);
-
-  // Top rail transition rugs
-  const transitionHrs = [6.2, 6.8, 9.4, 9.75, 10.35, 11.1, 11.5, 11.8, 13.55, 14.0, 15.2, 17.0];
-
-  // Mobile geometry (350x290)
-  const mW = 350;
-  const mH = 290;
-  const mL = 54;
-  const mR = 336;
-  const mT = 32;
-  const mB = 240;
-  const mxOf = (hr: number) => mL + ((hr - tStart) / (tEnd - tStart)) * (mR - mL);
-  const mLaneH = (mB - mT) / 4;
-  const mLaneY = (idx: number) => mT + idx * mLaneH + mLaneH / 2;
-  const mBarH = 26;
+function QualityChart({ cfg }: { cfg: QualityChartConfig }) {
+  const title = cfg.annotation ?? DEFAULT_QUALITY.annotation!;
+  const subtitle = `${cfg.headerLeft} (${cfg.unit})`;
+  const usl = splitLimit(cfg.uslLabel);
+  const cl = splitLimit(cfg.clLabel);
+  const lsl = splitLimit(cfg.lslLabel);
 
   return (
-    <figure className="m-0">
-      {/* Desktop SVG */}
-      <svg
-        viewBox={`0 0 ${W} ${H}`}
-        className="hidden h-auto w-full select-none sm:block"
-        role="img"
-        aria-label={`${cfg.headerLeft}: ${annotation}`}
-      >
-        <defs>
-          <pattern id="plan-co-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-            <line x1="0" y1="0" x2="0" y2="6" stroke={GREY_LIGHT} strokeWidth={1.2} />
-          </pattern>
-        </defs>
+    <ChartFigure
+      title={title}
+      subtitle={subtitle}
+      draw={(f) => {
+        const d = f.id === "d";
+        const right = d ? 678 : f.R;
+        const swarmX = 772;
+        const x = (lot: number) => f.L + (d ? 24 : 12) + (lot / 17) * (right - f.L - (d ? 54 : 26));
+        const y = (v: number) => f.B - ((v - Q_RANGE[0]) / (Q_RANGE[1] - Q_RANGE[0])) * (f.B - f.T);
+        const means = Q_MEANS.map((v, i): Pt => [i, v]);
+        const last: Pt = [x(17), y(Q_MEANS[17])];
+        const dash = d ? "7 5" : "5 4";
+        const inset = d ? 12 : 7;
 
-        {/* Peak tariff band (14:00 to 17:00) */}
-        <rect x={peakX1} y={T} width={peakX2 - peakX1} height={B - T} fill={SURFACE} />
+        const yTicks: Tick[] = [
+          { at: y(63), label: usl.value },
+          { at: y(62), label: d ? midLabel(usl.value, cl.value) : undefined },
+          { at: y(61), label: cl.value },
+          { at: y(60), label: d ? midLabel(cl.value, lsl.value) : undefined },
+          { at: y(59), label: lsl.value },
+        ];
+        const xTicks: Tick[] = Q_MEANS.map((_, i) => ({
+          at: x(i),
+          label: [0, 5, 11, 17].includes(i) ? lotName(i) : undefined,
+        }));
 
-        {/* Peak tariff span dimension (from A) */}
-        <line x1={peakX1} y1={T} x2={peakX1} y2={42} stroke={GREY_LIGHT} strokeWidth={0.75} />
-        <line x1={peakX2} y1={T} x2={peakX2} y2={42} stroke={GREY_LIGHT} strokeWidth={0.75} />
-        <line x1={peakX1 + 2} y1={50} x2={peakX2 - 2} y2={50} stroke={GREY} strokeWidth={0.95} />
-        <path
-          d={`M ${r1(peakX1 + 7)} 46.5 L ${r1(peakX1 + 1)} 50 L ${r1(peakX1 + 7)} 53.5`}
-          fill="none"
-          stroke={GREY}
-          strokeWidth={0.95}
-        />
-        <path
-          d={`M ${r1(peakX2 - 7)} 46.5 L ${r1(peakX2 - 1)} 50 L ${r1(peakX2 - 7)} 53.5`}
-          fill="none"
-          stroke={GREY}
-          strokeWidth={0.95}
-        />
-        <text
-          x={(peakX1 + peakX2) / 2}
-          y={33}
-          textAnchor="middle"
-          fontFamily={SANS}
-          fontSize={13.5}
-          fontWeight={500}
-          fill={GREY}
-        >
-          {`${cfg.peakLabel}, ${peakRange}`}
-        </text>
+        return (
+          <>
+            {d ? <Headline title={title} subtitle={subtitle} to={[last[0], last[1] - 11]} /> : null}
 
-        {/* Subtle completed-shift tint left of Now (09:45) + vertical hourly gridlines */}
-        <rect x={L} y={T} width={nowX - L} height={B - T} fill="#FAFAFB" />
-        {Array.from({ length: 13 }, (_, i) => {
-          const hr = 6 + i;
-          return (
-            <line key={`pg-${hr}`} x1={xOf(hr)} y1={T} x2={xOf(hr)} y2={B} stroke={RULE} strokeWidth={0.6} />
-          );
-        })}
-
-        {/* Horizontal lane dividers */}
-        {[1, 2, 3].map((i) => (
-          <line key={`ld-${i}`} x1={L} y1={T + i * laneH} x2={R} y2={T + i * laneH} stroke={RULE} strokeWidth={0.75} />
-        ))}
-
-        {/* Top transition rugs (subtle shift schedule density) */}
-        {transitionHrs.map((hr, i) => (
-          <line key={`tr-${i}`} x1={xOf(hr)} y1={T} x2={xOf(hr)} y2={T + 5} stroke={GREY_LIGHT} strokeWidth={0.75} />
-        ))}
-
-        {/* Lane labels */}
-        {cfg.lines.map((line, i) => (
-          <text
-            key={line}
-            x={L - 14}
-            y={laneY(i) + 5}
-            textAnchor="end"
-            fontFamily={MONO}
-            fontSize={13.5}
-            fontWeight={500}
-            fill={INK}
-          >
-            {line}
-          </text>
-        ))}
-
-        {/* Lane 0 (IH-1): Q-138, changeover, Q-144 */}
-        <rect x={xOf(6.2)} y={laneY(0) - barH / 2} width={xOf(11.1) - xOf(6.2)} height={barH} rx={3} fill={SURFACE_ALT} />
-        <text x={xOf(6.2) + 12} y={laneY(0) + 5} fontFamily={MONO} fontSize={13} fill={INK}>
-          {cfg.otherJobs[0]}
-        </text>
-        <rect x={xOf(11.25)} y={laneY(0) - 9} width={xOf(11.75) - xOf(11.25)} height={18} rx={2} fill="url(#plan-co-hatch)" stroke={HAIR} strokeWidth={0.75} />
-        <rect x={xOf(11.9)} y={laneY(0) - barH / 2} width={xOf(15.2) - xOf(11.9)} height={barH} rx={3} fill={SURFACE_ALT} />
-        <text x={xOf(11.9) + 12} y={laneY(0) + 5} fontFamily={MONO} fontSize={13} fill={INK}>
-          {cfg.otherJobs[2]}
-        </text>
-
-        {/* Lane 1 (FP-1): Q-139, Stop, Ghost Q-142 */}
-        <rect x={xOf(6.2)} y={laneY(1) - barH / 2} width={xOf(9.45) - xOf(6.2)} height={barH} rx={3} fill={SURFACE_ALT} />
-        <text x={xOf(6.2) + 12} y={laneY(1) + 5} fontFamily={MONO} fontSize={13} fill={INK}>
-          {cfg.otherJobs[1]}
-        </text>
-        <rect x={xOf(9.75)} y={laneY(1) - barH / 2} width={xOf(11.35) - xOf(9.75)} height={barH} rx={3} fill={INK} />
-        <text
-          x={xOf(10.55)}
-          y={laneY(1) + 5}
-          textAnchor="middle"
-          fontFamily={SANS}
-          fontSize={13.5}
-          fontWeight={500}
-          fill={WHITE}
-        >
-          {cfg.stopLabel}
-        </text>
-        <rect
-          x={xOf(ghostStart)}
-          y={laneY(1) - barH / 2}
-          width={xOf(ghostEnd) - xOf(ghostStart)}
-          height={barH}
-          rx={3}
-          fill={WHITE}
-          stroke={GREY_MID}
-          strokeWidth={1}
-          strokeDasharray="4 3"
-        />
-        <text
-          x={ghostCx}
-          y={laneY(1) + 5}
-          textAnchor="middle"
-          fontFamily={MONO}
-          fontSize={13}
-          fill={GREY}
-        >
-          {cfg.movedJob}
-        </text>
-
-        {/* Lane 2 (FP-2): Q-141, changeover, Moved Q-142 (the single orange mark) */}
-        <rect x={xOf(6.2)} y={laneY(2) - barH / 2} width={xOf(9.7) - xOf(6.2)} height={barH} rx={3} fill={SURFACE_ALT} />
-        <text x={xOf(6.2) + 12} y={laneY(2) + 5} fontFamily={MONO} fontSize={13} fill={INK}>
-          {cfg.otherJobs[3]}
-        </text>
-        <rect x={xOf(9.82)} y={laneY(2) - 9} width={xOf(10.22) - xOf(9.82)} height={18} rx={2} fill="url(#plan-co-hatch)" stroke={HAIR} strokeWidth={0.75} />
-        <rect
-          x={xOf(movedStart)}
-          y={laneY(2) - barH / 2}
-          width={movedRight - xOf(movedStart)}
-          height={barH}
-          rx={3}
-          fill={ORANGE}
-        />
-        <text
-          x={xOf(movedStart) + 14}
-          y={laneY(2) + 5}
-          fontFamily={MONO}
-          fontSize={13.5}
-          fontWeight={500}
-          fill={WHITE}
-        >
-          {cfg.movedJob}
-        </text>
-
-        {/* Lane 3 (CNC-4): Q-146 */}
-        <rect x={xOf(6.8)} y={laneY(3) - barH / 2} width={xOf(11.45) - xOf(6.8)} height={barH} rx={3} fill={SURFACE_ALT} />
-        <text x={xOf(6.8) + 12} y={laneY(3) + 5} fontFamily={MONO} fontSize={13} fill={INK}>
-          {cfg.otherJobs[4]}
-        </text>
-
-        {/* Now hairline at 09:45 (real shift texture, zero scratch marks) */}
-        <line x1={nowX} y1={T - 6} x2={nowX} y2={B} stroke={GREY_MID} strokeWidth={0.9} strokeDasharray="3 3" />
-        <text x={nowX} y={T - 13} textAnchor="middle" fontFamily={MONO} fontSize={13} fill={GREY}>
-          09:45
-        </text>
-
-        {/* Crisp 90-degree elbow connector from ghost Q-142 to moved Q-142 (from A) */}
-        <path
-          d={`M ${r1(ghostCx)} ${r1(ghostBottom)} L ${r1(ghostCx)} ${r1(movedMidY)} L ${r1(movedRight + 4)} ${r1(movedMidY)}`}
-          fill="none"
-          stroke={GREY}
-          strokeWidth={1.1}
-        />
-        <path
-          d={`M ${r1(movedRight + 10)} ${r1(movedMidY - 3.8)} L ${r1(movedRight + 3)} ${r1(movedMidY)} L ${r1(movedRight + 10)} ${r1(movedMidY + 3.8)}`}
-          fill="none"
-          stroke={GREY}
-          strokeWidth={1.1}
-        />
-
-        {/* Margin-before-peak witness + plain ink sentence */}
-        <line x1={movedRight} y1={laneY(2) + barH / 2 + 4} x2={movedRight} y2={494} stroke={GREY_MID} strokeWidth={0.9} />
-        <line x1={peakX1} y1={B + 32} x2={peakX1} y2={494} stroke={GREY_LIGHT} strokeWidth={0.75} />
-        <line x1={movedRight} y1={488} x2={peakX1} y2={488} stroke={GREY} strokeWidth={1} />
-        <line x1={movedRight} y1={484} x2={movedRight} y2={492} stroke={GREY} strokeWidth={1} />
-        <line x1={peakX1} y1={484} x2={peakX1} y2={492} stroke={GREY} strokeWidth={1} />
-        <path
-          d={`M ${r1(movedRight)} 494 L ${r1(movedRight)} 512 L ${r1(movedRight - 14)} 512`}
-          fill="none"
-          stroke={GREY_MID}
-          strokeWidth={0.9}
-        />
-        <text
-          x={movedRight - 22}
-          y={517}
-          textAnchor="end"
-          fontFamily={SANS}
-          fontSize={15.5}
-          fontWeight={500}
-          fill={INK}
-        >
-          {annotation}
-        </text>
-
-        {/* Axes (1.25px) + hourly major & 30-min minor ticks */}
-        <line x1={L} y1={T} x2={L} y2={B} stroke={INK} strokeWidth={1.25} />
-        <line x1={L} y1={B} x2={R} y2={B} stroke={INK} strokeWidth={1.25} />
-        {Array.from({ length: 25 }, (_, i) => {
-          const hr = 6 + i * 0.5;
-          const major = i % 4 === 0;
-          const hourTick = i % 2 === 0;
-          const x = xOf(hr);
-          return (
-            <g key={`pxt-${hr}`}>
+            <rect
+              x={f.L}
+              y={r1(y(Q_USUAL[1]))}
+              width={right - f.L}
+              height={r1(y(Q_USUAL[0]) - y(Q_USUAL[1]))}
+              fill={SURFACE}
+            />
+            {d
+              ? [60, 62].map((v) => (
+                  <line key={v} x1={f.L} x2={right} y1={r1(y(v))} y2={r1(y(v))} stroke={RULE} strokeWidth={1} />
+                ))
+              : null}
+            <line x1={f.L} x2={d ? f.R : right} y1={r1(y(61))} y2={r1(y(61))} stroke={CONTOUR} strokeWidth={1} />
+            {[63, 59].map((v) => (
               <line
-                x1={x}
-                y1={B}
-                x2={x}
-                y2={B + (major ? 7 : hourTick ? 4.5 : 3)}
-                stroke={major ? INK : GREY_MID}
-                strokeWidth={major ? 1 : 0.6}
+                key={v}
+                x1={f.L}
+                x2={d ? f.R : right}
+                y1={r1(y(v))}
+                y2={r1(y(v))}
+                stroke={v === 63 ? INK : GREY_MID}
+                strokeWidth={f.line}
+                strokeDasharray={dash}
               />
-              {major && (
-                <text x={x} y={B + 24} textAnchor="middle" fontFamily={MONO} fontSize={13} fill={GREY}>
-                  {`${String(hr).padStart(2, "0")}:00`}
-                </text>
-              )}
-            </g>
-          );
-        })}
-      </svg>
+            ))}
 
-      {/* Dedicated Mobile SVG (350x290, all labels >= 12px) */}
-      <svg
-        viewBox={`0 0 ${mW} ${mH}`}
-        className="block h-auto w-full select-none sm:hidden"
-        role="img"
-        aria-label={`${cfg.headerLeft}: ${annotation}`}
-      >
-        <rect x={mxOf(14)} y={mT} width={mxOf(17) - mxOf(14)} height={mB - mT} fill={SURFACE} />
-        <text x={(mxOf(14) + mxOf(17)) / 2} y={20} textAnchor="middle" fontFamily={SANS} fontSize={12} fontWeight={500} fill={GREY}>
-          {cfg.peakLabel}
-        </text>
-        {[1, 2, 3].map((i) => (
-          <line key={`mld-${i}`} x1={mL} y1={mT + i * mLaneH} x2={mR} y2={mT + i * mLaneH} stroke={RULE} strokeWidth={0.7} />
-        ))}
-        {cfg.lines.map((line, i) => (
-          <text key={`ml-${line}`} x={mL - 7} y={mLaneY(i) + 4} textAnchor="end" fontFamily={MONO} fontSize={12} fontWeight={500} fill={INK}>
-            {line}
-          </text>
-        ))}
+            {(d ? Q_PARTS : Q_PARTS.filter((_, i) => i % 2 === 0)).map((p, i) => (
+              <circle
+                key={i}
+                cx={r1(x(p.lot) + p.jitter * (d ? 12 : 6))}
+                cy={r1(y(p.value))}
+                r={d ? 2.2 : 1.5}
+                fill={INK}
+                fillOpacity={p.lot >= Q_DRIFT ? 0.34 : 0.18}
+              />
+            ))}
 
-        {/* Bars */}
-        <rect x={mxOf(6.2)} y={mLaneY(0) - mBarH / 2} width={mxOf(11.1) - mxOf(6.2)} height={mBarH} rx={2.5} fill={SURFACE_ALT} />
-        <rect x={mxOf(11.9)} y={mLaneY(0) - mBarH / 2} width={mxOf(15.2) - mxOf(11.9)} height={mBarH} rx={2.5} fill={SURFACE_ALT} />
+            <path
+              d={pathOf(means.slice(0, Q_DRIFT), x, y)}
+              fill="none"
+              stroke={INK}
+              strokeWidth={d ? 1.75 : 1.5}
+              strokeLinejoin="round"
+            />
+            <path
+              d={pathOf(means.slice(Q_DRIFT - 1), x, y)}
+              fill="none"
+              stroke={ORANGE}
+              strokeWidth={d ? 2.5 : 2}
+              strokeLinejoin="round"
+            />
+            {means.map(([lot, v]) => {
+              const drift = lot >= Q_DRIFT;
+              return (
+                <circle
+                  key={lot}
+                  cx={r1(x(lot))}
+                  cy={r1(y(v))}
+                  r={(drift ? 5.5 : 3.8) * (d ? 1 : 0.78)}
+                  fill={drift ? ORANGE : INK}
+                  stroke={WHITE}
+                  strokeWidth={d ? 1.5 : 1}
+                />
+              );
+            })}
 
-        <rect x={mxOf(6.2)} y={mLaneY(1) - mBarH / 2} width={mxOf(9.45) - mxOf(6.2)} height={mBarH} rx={2.5} fill={SURFACE_ALT} />
-        <rect x={mxOf(9.65)} y={mLaneY(1) - mBarH / 2} width={mxOf(11.35) - mxOf(9.65)} height={mBarH} rx={2.5} fill={INK} />
-        <text x={mxOf(10.5)} y={mLaneY(1) + 4} textAnchor="middle" fontFamily={SANS} fontSize={12} fontWeight={500} fill={WHITE}>
-          {cfg.stopLabel}
-        </text>
-        <rect
-          x={mxOf(ghostStart)}
-          y={mLaneY(1) - mBarH / 2}
-          width={mxOf(ghostEnd) - mxOf(ghostStart)}
-          height={mBarH}
-          rx={2.5}
-          fill={WHITE}
-          stroke={GREY_MID}
-          strokeWidth={0.9}
-          strokeDasharray="3 2.5"
-        />
+            <Label x={f.L + inset} y={y(63) - 9} size={f.label} weight={500} color={INK}>
+              {usl.name}
+            </Label>
+            <Label x={f.L + inset} y={y(59) - 9} size={f.label}>
+              {lsl.name}
+            </Label>
+            {d ? (
+              <>
+                <Label x={right - 8} y={y(61) - 5} size={f.label} anchor="end">
+                  {cl.name}
+                </Label>
+                <Label x={right - 8} y={y(Q_USUAL[0]) + f.label + 4} size={f.label} anchor="end">
+                  {cfg.rangeLabel ?? "Usual range"}
+                </Label>
+              </>
+            ) : (
+              <Label x={last[0] - 9} y={last[1] - 5} size={f.label} anchor="end" weight={500} color={INK} halo={5}>
+                {cfg.flagLabel}
+              </Label>
+            )}
+            <Axes f={f} x={xTicks} y={yTicks} right={right} />
 
-        <rect x={mxOf(6.2)} y={mLaneY(2) - mBarH / 2} width={mxOf(9.7) - mxOf(6.2)} height={mBarH} rx={2.5} fill={SURFACE_ALT} />
-        <rect
-          x={mxOf(movedStart)}
-          y={mLaneY(2) - mBarH / 2}
-          width={mxOf(movedEnd) - mxOf(movedStart)}
-          height={mBarH}
-          rx={2.5}
-          fill={ORANGE}
-        />
-        <text x={(mxOf(movedStart) + mxOf(movedEnd)) / 2} y={mLaneY(2) + 4} textAnchor="middle" fontFamily={MONO} fontSize={12} fontWeight={500} fill={WHITE}>
-          {cfg.movedJob}
-        </text>
-
-        <rect x={mxOf(6.8)} y={mLaneY(3) - mBarH / 2} width={mxOf(11.45) - mxOf(6.8)} height={mBarH} rx={2.5} fill={SURFACE_ALT} />
-
-        {/* Mobile elbow */}
-        <path
-          d={`M ${r1(mxOf((ghostStart + ghostEnd) / 2))} ${r1(mLaneY(1) + mBarH / 2)} L ${r1(mxOf((ghostStart + ghostEnd) / 2))} ${r1(mLaneY(2))} L ${r1(mxOf(movedEnd) + 3)} ${r1(mLaneY(2))}`}
-          fill="none"
-          stroke={GREY}
-          strokeWidth={1}
-        />
-
-        <line x1={mL} y1={mT} x2={mL} y2={mB} stroke={INK} strokeWidth={1.2} />
-        <line x1={mL} y1={mB} x2={mR} y2={mB} stroke={INK} strokeWidth={1.2} />
-        {[6, 10, 14, 18].map((hr, i) => (
-          <g key={`mpxt-${hr}`}>
-            <line x1={mxOf(hr)} y1={mB} x2={mxOf(hr)} y2={mB + 5} stroke={INK} strokeWidth={0.9} />
-            <text
-              x={mxOf(hr)}
-              y={mB + 19}
-              textAnchor={i === 0 ? "start" : i === 3 ? "end" : "middle"}
-              fontFamily={MONO}
-              fontSize={12}
-              fill={GREY}
-            >
-              {`${String(hr).padStart(2, "0")}:00`}
-            </text>
-          </g>
-        ))}
-      </svg>
-
-      <figcaption className="mt-3 block text-[0.9rem] font-medium leading-[1.4] text-[#0B0E11] sm:hidden">
-        {annotation}
-      </figcaption>
-    </figure>
+            {d ? (
+              <g>
+                {swarm(y, 2.7).map((p, i) => (
+                  <circle key={i} cx={r1(swarmX + p.x)} cy={r1(p.y)} r={2.7} fill={p.drift ? GREY : CONTOUR} />
+                ))}
+                <Label x={swarmX + 27} y={y(62.45) + 5} size={f.label}>
+                  {`${lotName(Q_DRIFT)} to ${lotName(17)}`}
+                </Label>
+                <Label x={swarmX} y={f.B + 26} size={f.label} anchor="middle">
+                  {cfg.histLabel}
+                </Label>
+              </g>
+            ) : null}
+          </>
+        );
+      }}
+    />
   );
 }
 
-/* ══════════════════════════════════════════════════════════════════════════════
- * 4. MAINTENANCE WEAR + FORECAST FAN (Desktop 900x540 + Mobile 350x290)
- * ══════════════════════════════════════════════════════════════════════════════ */
-function MaintenanceInstrument({ cfg }: { cfg: MaintenanceChartConfig }) {
-  const annotation = cfg.annotation ?? DEFAULT_MAINTENANCE.annotation!;
+/* ══ 3. Planning: one stop, one job moved, the peak left clear ═══════════════ */
+/**
+ * Hours on the clock. FP-1 trips at 09:45 as Q-139 ends. Left on FP-1, Q-142 would wait
+ * for the restart and run into the peak. FP-2 has a die change after Q-141, then takes it.
+ * The heater clears its last job before 14:00. Machining is a light load and runs through.
+ */
+const S_STOP: Pt = [9.75, 12.25];
+const S_LEFT: Pt = [12.5, 15.7];
+const S_MOVED: Pt = [10.35, 13.55];
+const S_PEAK: Pt = [14, 17];
+const S_JOBS: readonly { lane: number; job: number; span: Pt }[] = [
+  { lane: 0, job: 0, span: [6.25, 10.9] },
+  { lane: 0, job: 2, span: [11.3, 13.75] },
+  { lane: 1, job: 1, span: [6.25, 9.75] },
+  { lane: 2, job: 3, span: [6.25, 9.7] },
+  { lane: 3, job: 4, span: [9, 15.25] },
+];
 
-  // Desktop geometry (900x540)
-  const W = 900;
-  const H = 540;
-  const L = 82;
-  const R = 868;
-  const T = 56;
-  const B = 434;
-  const dMin = -14;
-  const dMax = 6;
-  const yMin = 426;
-  const yMax = 558;
-
-  const xOf = (day: number) => L + ((day - dMin) / (dMax - dMin)) * (R - L);
-  const yOf = (t: number) => B - ((t - yMin) / (yMax - yMin)) * (B - T);
-
-  const histPath = MAINT_HISTORY_PTS.map(
-    ([d, v], i) => `${i === 0 ? "M" : "L"}${r1(xOf(d))},${r1(yOf(v))}`
-  ).join(" ");
-
-  const todayX = xOf(0);
-  const todayY = yOf(497);
-  const limitY = yOf(525);
-  const winX1 = xOf(1.75);
-  const winX2 = xOf(2.55);
-  const winMidX = (winX1 + winX2) / 2;
-
-  const fanPoly = `${r1(todayX)},${r1(todayY)} ${r1(xOf(6))},${r1(yOf(552))} ${r1(xOf(6))},${r1(yOf(518))}`;
-  const medianEndY = yOf(539);
-  const headroomX = todayX - 24;
-
-  // Mobile geometry (350x290)
-  const mW = 350;
-  const mH = 290;
-  const mL = 46;
-  const mR = 336;
-  const mT = 24;
-  const mB = 240;
-  const mxOf = (day: number) => mL + ((day - dMin) / (dMax - dMin)) * (mR - mL);
-  const myOf = (t: number) => mB - ((t - yMin) / (yMax - yMin)) * (mB - mT);
-  const mHistPath = MAINT_HISTORY_PTS.map(
-    ([d, v], i) => `${i === 0 ? "M" : "L"}${r1(mxOf(d))},${r1(myOf(v))}`
-  ).join(" ");
+function PlanningChart({ cfg }: { cfg: PlanningChartConfig }) {
+  const title = cfg.annotation ?? DEFAULT_PLANNING.annotation!;
 
   return (
-    <figure className="m-0">
-      {/* Desktop SVG */}
-      <svg
-        viewBox={`0 0 ${W} ${H}`}
-        className="hidden h-auto w-full select-none sm:block"
-        role="img"
-        aria-label={`${cfg.headerLeft}: ${annotation}`}
-      >
-        {/* Horizontal gridlines */}
-        {[460, 490, 520, 550].map((v) => (
-          <line key={`mg-${v}`} x1={L} y1={yOf(v)} x2={R} y2={yOf(v)} stroke={RULE} strokeWidth={0.55} />
-        ))}
+    <ChartFigure
+      title={title}
+      subtitle={cfg.headerLeft}
+      draw={(f) => {
+        const d = f.id === "d";
+        const x = (hr: number) => f.L + ((hr - 6) / 12) * (f.R - f.L);
+        const laneH = (f.B - f.T) / 4;
+        const barH = d ? 46 : 32;
+        const top = (lane: number) => f.T + laneH * (lane + 0.5) - barH / 2;
+        const textY = (lane: number) => top(lane) + barH / 2 + f.tick * 0.35;
+        const inset = d ? 13 : 7;
+        const bar = (lane: number, [a, b]: Pt) => ({
+          x: r1(x(a)),
+          y: r1(top(lane)),
+          width: r1(x(b) - x(a)),
+          height: barH,
+        });
+        const drop = x((S_LEFT[0] + S_MOVED[1]) / 2);
+        const from = top(1) + barH;
+        const to = top(2) - 3;
 
-        {/* Planned window vertical soft orange tint */}
-        <rect x={winX1} y={T} width={winX2 - winX1} height={B - T} fill={ORANGE} fillOpacity={0.08} />
+        const every = d ? 2 : 4;
+        const ticks: Tick[] = Array.from({ length: 13 }, (_, i) => ({
+          at: x(6 + i),
+          label: i % every === 0 ? `${String(6 + i).padStart(2, "0")}:00` : undefined,
+        }));
 
-        {/* Today divider */}
-        <line x1={todayX} y1={T} x2={todayX} y2={B} stroke={HAIR} strokeWidth={1} />
-        <text x={todayX - 10} y={T + 14} textAnchor="end" fontFamily={SANS} fontSize={13.5} fill={GREY}>
-          Today
-        </text>
-        <text x={R} y={T + 14} textAnchor="end" fontFamily={SANS} fontSize={13.5} fill={GREY}>
-          Forecast
-        </text>
+        return (
+          <>
+            {d ? <Headline title={title} subtitle={cfg.headerLeft} /> : null}
 
-        {/* Forecast fan cone + 14 stochastic sample paths (from C) */}
-        <polygon points={fanPoly} fill={SURFACE} />
-        {MAINT_SAMPLE_PATHS.map((pts, i) => (
-          <path
-            key={`sp-${i}`}
-            d={pts.map(([d, v], j) => `${j === 0 ? "M" : "L"}${r1(xOf(d))},${r1(yOf(v))}`).join(" ")}
-            fill="none"
-            stroke={GREY_MID}
-            strokeWidth={0.7}
-            strokeOpacity={0.36}
-          />
-        ))}
-        <line x1={todayX} y1={todayY} x2={xOf(6)} y2={yOf(552)} stroke={GREY_LIGHT} strokeWidth={0.8} />
-        <line x1={todayX} y1={todayY} x2={xOf(6)} y2={yOf(518)} stroke={GREY_LIGHT} strokeWidth={0.8} />
-
-        {/* Watch limit 525 t */}
-        <line x1={L} y1={limitY} x2={R} y2={limitY} stroke={INK} strokeWidth={1.05} strokeDasharray="5 4" />
-        <text x={L + 12} y={limitY - 10} fontFamily={SANS} fontSize={13.5} fontWeight={500} fill={INK}>
-          {cfg.limitLabel}
-        </text>
-
-        {/* Headroom dimension at Today (from A) */}
-        <line x1={headroomX - 6} y1={todayY} x2={todayX - 8} y2={todayY} stroke={GREY_LIGHT} strokeWidth={0.75} />
-        <line x1={headroomX} y1={limitY + 2} x2={headroomX} y2={todayY - 2} stroke={GREY} strokeWidth={0.95} />
-        <path
-          d={`M ${r1(headroomX - 3.5)} ${r1(limitY + 7)} L ${r1(headroomX)} ${r1(limitY + 1)} L ${r1(headroomX + 3.5)} ${r1(limitY + 7)}`}
-          fill="none"
-          stroke={GREY}
-          strokeWidth={0.95}
-        />
-        <path
-          d={`M ${r1(headroomX - 3.5)} ${r1(todayY - 7)} L ${r1(headroomX)} ${r1(todayY - 1)} L ${r1(headroomX + 3.5)} ${r1(todayY - 7)}`}
-          fill="none"
-          stroke={GREY}
-          strokeWidth={0.95}
-        />
-
-        {/* Daily / within-day sensor readings texture (from C) */}
-        {MAINT_READINGS.map(([d, v], i) => (
-          <circle key={`mr-${i}`} cx={xOf(d)} cy={yOf(v)} r={1.8} fill={INK} fillOpacity={0.16} />
-        ))}
-
-        {/* Smooth history curve + median forecast */}
-        <path d={histPath} fill="none" stroke={INK} strokeWidth={1.75} strokeLinecap="round" />
-        <line
-          x1={todayX}
-          y1={todayY}
-          x2={xOf(6)}
-          y2={medianEndY}
-          stroke={INK}
-          strokeWidth={1.5}
-          strokeDasharray="5 4"
-        />
-        <circle cx={todayX} cy={todayY} r={5} fill={INK} stroke={WHITE} strokeWidth={1.4} />
-
-        {/* Axes (1.25px) + major/minor ticks + daily rugs */}
-        <line x1={L} y1={T} x2={L} y2={B} stroke={INK} strokeWidth={1.25} />
-        <line x1={L} y1={B} x2={R} y2={B} stroke={INK} strokeWidth={1.25} />
-
-        {/* Planned window orange mark anchored on x-axis (the single orange mark) */}
-        <rect x={winX1} y={B - 4} width={winX2 - winX1} height={4.5} rx={1} fill={ORANGE} />
-
-        {/* Plain ink sentence annotation on thin grey leader */}
-        <path
-          d={`M ${r1(winMidX)} ${B + 4} L ${r1(winMidX)} 512 L ${r1(winMidX - 18)} 512`}
-          fill="none"
-          stroke={GREY_MID}
-          strokeWidth={0.9}
-        />
-        <text
-          x={winMidX - 26}
-          y={517}
-          textAnchor="end"
-          fontFamily={SANS}
-          fontSize={15.5}
-          fontWeight={500}
-          fill={INK}
-        >
-          {annotation}
-        </text>
-
-        {/* Y major + minor ticks */}
-        {[430, 445, 460, 475, 490, 505, 520, 535, 550].map((v) => {
-          const major = v === 430 || v === 460 || v === 490 || v === 520 || v === 550;
-          const y = yOf(v);
-          return (
-            <g key={`myt-${v}`}>
-              <line
-                x1={L}
-                y1={y}
-                x2={L - (major ? 7 : 4)}
-                y2={y}
-                stroke={major ? INK : GREY_MID}
-                strokeWidth={major ? 1 : 0.6}
-              />
-              {major && (
-                <text x={L - 12} y={y + 4.5} textAnchor="end" fontFamily={MONO} fontSize={13} fill={GREY}>
-                  {v}
-                </text>
-              )}
-            </g>
-          );
-        })}
-
-        {/* X daily ticks + major labels */}
-        {Array.from({ length: 21 }, (_, i) => {
-          const day = -14 + i;
-          const x = xOf(day);
-          const label =
-            day === -14 ? "D-14" : day === -7 ? "D-7" : day === 0 ? "Today" : day === 3 ? "D+3" : day === 6 ? "D+6" : null;
-          const major = label !== null;
-          return (
-            <g key={`mxt-${day}`}>
-              {day <= 0 && (
-                <line x1={x} y1={B} x2={x} y2={B - 4.5} stroke={GREY_MID} strokeWidth={0.65} />
-              )}
-              <line
-                x1={x}
-                y1={B}
-                x2={x}
-                y2={B + (major ? 7 : 4)}
-                stroke={major ? INK : GREY_MID}
-                strokeWidth={major ? 1 : 0.6}
-              />
-              {label && (
-                <text
-                  x={x}
-                  y={B + 24}
-                  textAnchor="middle"
-                  fontFamily={label === "Today" ? SANS : MONO}
-                  fontSize={13}
-                  fontWeight={label === "Today" ? 500 : 400}
-                  fill={label === "Today" ? INK : GREY}
-                >
-                  {label}
-                </text>
-              )}
-            </g>
-          );
-        })}
-
-        <text
-          x={20}
-          y={(T + B) / 2}
-          textAnchor="middle"
-          transform={`rotate(-90 20 ${r1((T + B) / 2)})`}
-          fontFamily={SANS}
-          fontSize={14}
-          fill={GREY}
-        >
-          {`Press tonnage (${cfg.unit})`}
-        </text>
-      </svg>
-
-      {/* Dedicated Mobile SVG (350x290, all labels >= 12px) */}
-      <svg
-        viewBox={`0 0 ${mW} ${mH}`}
-        className="block h-auto w-full select-none sm:hidden"
-        role="img"
-        aria-label={`${cfg.headerLeft}: ${annotation}`}
-      >
-        <rect
-          x={mxOf(1.75)}
-          y={mT}
-          width={mxOf(2.55) - mxOf(1.75)}
-          height={mB - mT}
-          fill={ORANGE}
-          fillOpacity={0.09}
-        />
-        <line x1={mxOf(0)} y1={mT} x2={mxOf(0)} y2={mB} stroke={HAIR} strokeWidth={0.9} />
-        <polygon
-          points={`${r1(mxOf(0))},${r1(myOf(497))} ${r1(mxOf(6))},${r1(myOf(552))} ${r1(mxOf(6))},${r1(myOf(518))}`}
-          fill={SURFACE}
-        />
-        {MAINT_SAMPLE_PATHS.filter((_, i) => i % 2 === 0).map((pts, i) => (
-          <path
-            key={`msp-${i}`}
-            d={pts.map(([d, v], j) => `${j === 0 ? "M" : "L"}${r1(mxOf(d))},${r1(myOf(v))}`).join(" ")}
-            fill="none"
-            stroke={GREY_MID}
-            strokeWidth={0.65}
-            strokeOpacity={0.35}
-          />
-        ))}
-        <line x1={mL} y1={myOf(525)} x2={mR} y2={myOf(525)} stroke={INK} strokeWidth={1} strokeDasharray="4 3" />
-        <text x={mL + 6} y={myOf(525) - 6} fontFamily={SANS} fontSize={12} fontWeight={500} fill={INK}>
-          {cfg.limitLabel}
-        </text>
-
-        {MAINT_READINGS.filter((_, i) => i % 2 === 0).map(([d, v], i) => (
-          <circle key={`mmr-${i}`} cx={mxOf(d)} cy={myOf(v)} r={1.3} fill={INK} fillOpacity={0.16} />
-        ))}
-        <path d={mHistPath} fill="none" stroke={INK} strokeWidth={1.6} />
-        <line x1={mxOf(0)} y1={myOf(497)} x2={mxOf(6)} y2={myOf(539)} stroke={INK} strokeWidth={1.3} strokeDasharray="4 3" />
-        <circle cx={mxOf(0)} cy={myOf(497)} r={3.8} fill={INK} />
-
-        <line x1={mL} y1={mT} x2={mL} y2={mB} stroke={INK} strokeWidth={1.2} />
-        <line x1={mL} y1={mB} x2={mR} y2={mB} stroke={INK} strokeWidth={1.2} />
-        <rect x={mxOf(1.75)} y={mB - 4} width={mxOf(2.55) - mxOf(1.75)} height={4.5} rx={1} fill={ORANGE} />
-
-        {[430, 490, 550].map((v) => (
-          <g key={`mmyt-${v}`}>
-            <line x1={mL} y1={myOf(v)} x2={mL - 5} y2={myOf(v)} stroke={INK} strokeWidth={0.9} />
-            <text x={mL - 8} y={myOf(v) + 4} textAnchor="end" fontFamily={MONO} fontSize={12} fill={GREY}>
-              {v}
-            </text>
-          </g>
-        ))}
-        {[
-          { d: -14, label: "D-14" },
-          { d: -7, label: "D-7" },
-          { d: 0, label: "Today" },
-          { d: 6, label: "D+6" },
-        ].map(({ d, label }, i) => (
-          <g key={`mmxt-${d}`}>
-            <line x1={mxOf(d)} y1={mB} x2={mxOf(d)} y2={mB + 5} stroke={INK} strokeWidth={0.9} />
-            <text
-              x={mxOf(d)}
-              y={mB + 19}
-              textAnchor={i === 0 ? "start" : i === 3 ? "end" : "middle"}
-              fontFamily={label === "Today" ? SANS : MONO}
-              fontSize={12}
-              fill={label === "Today" ? INK : GREY}
+            <rect x={r1(x(S_PEAK[0]))} y={f.T} width={r1(x(S_PEAK[1]) - x(S_PEAK[0]))} height={f.B - f.T} fill={SURFACE} />
+            <Label
+              x={(x(S_PEAK[0]) + x(S_PEAK[1])) / 2}
+              y={f.T - (d ? 12 : 9)}
+              size={f.label}
+              anchor="middle"
+              color={GREY}
             >
-              {label}
-            </text>
-          </g>
-        ))}
-      </svg>
+              {d && cfg.peakRange ? `${cfg.peakLabel}, ${cfg.peakRange}` : cfg.peakLabel}
+            </Label>
 
-      <figcaption className="mt-3 block text-[0.9rem] font-medium leading-[1.4] text-[#0B0E11] sm:hidden">
-        {annotation}
-      </figcaption>
-    </figure>
+            {[1, 2, 3].map((i) => (
+              <line
+                key={i}
+                x1={f.L}
+                x2={f.R}
+                y1={r1(f.T + i * laneH)}
+                y2={r1(f.T + i * laneH)}
+                stroke={RULE}
+                strokeWidth={1}
+              />
+            ))}
+            {cfg.lines.map((line, i) => (
+              <Label key={line} x={f.L - (d ? 11 : 8)} y={textY(i)} size={f.label} anchor="end" weight={500} color={INK}>
+                {line}
+              </Label>
+            ))}
+
+            {S_JOBS.map(({ lane, job, span }) => (
+              <g key={job}>
+                <rect {...bar(lane, span)} fill={BAR} />
+                <Label x={x(span[0]) + inset} y={textY(lane)} size={f.tick} mono color={INK}>
+                  {cfg.otherJobs[job]}
+                </Label>
+              </g>
+            ))}
+
+            <rect {...bar(1, S_STOP)} fill={INK} />
+            <Label x={x(S_STOP[0]) + inset} y={textY(1)} size={f.label} weight={500} color={WHITE}>
+              {cfg.stopLabel}
+              {d && cfg.stopTime ? (
+                <tspan dx={9} fontFamily={MONO} fontSize={f.tick} fontWeight={400}>
+                  {cfg.stopTime}
+                </tspan>
+              ) : null}
+            </Label>
+
+            <rect {...bar(1, S_LEFT)} fill={WHITE} stroke={GREY_MID} strokeWidth={1} />
+            <Label x={x(S_LEFT[0]) + inset} y={textY(1)} size={f.tick} mono>
+              {cfg.movedJob}
+            </Label>
+
+            <rect {...bar(2, S_MOVED)} fill={ORANGE} />
+            <Label x={x(S_MOVED[0]) + inset} y={textY(2)} size={d ? 15.5 : 14.2} mono weight={600} color={WHITE}>
+              {cfg.movedJob}
+            </Label>
+
+            <path
+              d={`M${r1(drop)},${r1(from)}V${r1(to)}M${r1(drop - 4.5)},${r1(to - 6)}L${r1(drop)},${r1(to)}L${r1(drop + 4.5)},${r1(to - 6)}`}
+              fill="none"
+              stroke={INK}
+              strokeWidth={d ? 1.5 : 1.25}
+            />
+            <Axes f={f} x={ticks} />
+          </>
+        );
+      }}
+    />
   );
 }
 
-/* ── Main Export ───────────────────────────────────────────────────────────── */
+/* ══ 4. Maintenance: daily tonnage, forecast and the planned stop ════════════ */
+const M_DAYS: Pt = [-14, 6];
+const M_RANGE: Pt = [426, 558];
+const M_LIMIT = 525;
+const M_TODAY = 497;
+const M_RATE = 7;
+/** Day 0 is Friday 00:00, so Sunday 02:00 is two days and two hours on. One eight-hour shift. */
+const M_WINDOW: Pt = [2 + 2 / 24, 2 + 10 / 24];
+
+/** Meets today's value at today's rate, so the forecast carries on from the trend. */
+const maintTrend = (day: number) => {
+  const u = (day + 14) / 14;
+  return 442 + 12 * u + 43 * u * u;
+};
+const maintMedian = (day: number) => M_TODAY + M_RATE * day;
+const maintSpread = (day: number) => 17 * (day / 6) ** 0.85;
+
+const M_HISTORY: Pt[] = Array.from({ length: 29 }, (_, i) => [-14 + i / 2, maintTrend(-14 + i / 2)]);
+const M_AHEAD = Array.from({ length: 13 }, (_, i) => i / 2);
+const M_FAN: Pt[] = [
+  ...M_AHEAD.map((day): Pt => [day, maintMedian(day) + maintSpread(day)]),
+  ...[...M_AHEAD].reverse().map((day): Pt => [day, maintMedian(day) - maintSpread(day)]),
+];
+
+/** One mark a day: the mean, with the lowest and highest stroke behind it. */
+const M_READINGS = (() => {
+  const r = createRng(9317);
+  return Array.from({ length: 14 }, (_, i) => {
+    const day = i - 14;
+    const mean = maintTrend(day) + Math.max(-1.6, Math.min(1.6, gauss(r))) * 2.4;
+    return { day, mean, low: mean - 3 - r() * 4, high: mean + 3 + r() * 4 };
+  });
+})();
+
+/** Paths keep to the fan, so none of them reaches the limit before the planned window ends. */
+const M_PATHS: Pt[][] = (() => {
+  const r = createRng(5581);
+  return Array.from({ length: 12 }, (_, k) => {
+    const lean = -0.78 + (k / 11) * 1.56;
+    let wander = 0;
+    return M_AHEAD.map((day): Pt => {
+      wander = wander * 0.6 + gauss(r) * 0.16;
+      const share = Math.max(-0.96, Math.min(0.96, lean + wander));
+      return [day, maintMedian(day) + share * maintSpread(day)];
+    });
+  });
+})();
+
+function MaintenanceChart({ cfg }: { cfg: MaintenanceChartConfig }) {
+  const title = cfg.annotation ?? DEFAULT_MAINTENANCE.annotation!;
+  const subtitle = `${cfg.headerLeft} (${cfg.unit})`;
+
+  return (
+    <ChartFigure
+      title={title}
+      subtitle={subtitle}
+      draw={(f) => {
+        const d = f.id === "d";
+        const inset = d ? 18 : 8;
+        const x = (day: number) =>
+          f.L + inset + ((day - M_DAYS[0]) / (M_DAYS[1] - M_DAYS[0])) * (f.R - f.L - inset);
+        const y = (v: number) => f.B - ((v - M_RANGE[0]) / (M_RANGE[1] - M_RANGE[0])) * (f.B - f.T);
+        const winX = x(M_WINDOW[0]);
+        const winW = Math.max(x(M_WINDOW[1]) - winX, 6);
+        const reach = (M_LIMIT - M_TODAY) / M_RATE;
+
+        const [yTop, yMid, yLow] = cfg.yTicks;
+        const yTicks: Tick[] = [
+          { at: y(550), label: yTop },
+          { at: y(520), label: d ? midLabel(yTop, yMid) : undefined },
+          { at: y(490), label: yMid },
+          { at: y(460), label: d ? midLabel(yMid, yLow) : undefined },
+          { at: y(430), label: yLow },
+        ];
+        const dayLabels: Record<number, string> = d
+          ? { [-14]: "D-14", [-7]: "D-7", 0: "Today", 3: "D+3", 6: "D+6" }
+          : { [-14]: "D-14", [-7]: "D-7", 0: "Today", 6: "D+6" };
+        const xTicks: Tick[] = Array.from({ length: 21 }, (_, i) => ({
+          at: x(i - 14),
+          label: dayLabels[i - 14],
+          sans: i === 14,
+        }));
+
+        return (
+          <>
+            {d ? <Headline title={title} subtitle={subtitle} to={[winX + winW / 2, f.T]} /> : null}
+
+            {(d ? [460, 490, 520, 550] : [490, 550]).map((v) => (
+              <line key={v} x1={f.L} x2={f.R} y1={r1(y(v))} y2={r1(y(v))} stroke={RULE} strokeWidth={1} />
+            ))}
+
+            <path d={`${pathOf(M_FAN, x, y)}Z`} fill={SURFACE} />
+            {(d ? M_PATHS : M_PATHS.filter((_, i) => i % 2 === 0)).map((pts, i) => (
+              <path key={i} d={pathOf(pts, x, y)} fill="none" stroke="#BDBFC3" strokeWidth={d ? 0.9 : 0.75} />
+            ))}
+            <line x1={r1(x(0))} x2={r1(x(0))} y1={f.T} y2={f.B} stroke={CONTOUR} strokeWidth={1} />
+
+            <rect x={r1(winX)} y={f.T} width={r1(winW)} height={f.B - f.T} fill={ORANGE} fillOpacity={0.24} />
+
+            <line
+              x1={f.L}
+              x2={f.R}
+              y1={r1(y(M_LIMIT))}
+              y2={r1(y(M_LIMIT))}
+              stroke={INK}
+              strokeWidth={f.line}
+              strokeDasharray={d ? "7 5" : "5 4"}
+            />
+            <Label x={f.L + (d ? 12 : 7)} y={y(M_LIMIT) - 9} size={f.label} weight={500} color={INK} halo={4}>
+              {cfg.limitLabel}
+            </Label>
+
+            {M_READINGS.map(({ day, mean, low, high }) => (
+              <g key={day}>
+                <line x1={r1(x(day))} x2={r1(x(day))} y1={r1(y(low))} y2={r1(y(high))} stroke="#BDBFC3" strokeWidth={d ? 2 : 1.5} />
+                <circle cx={r1(x(day))} cy={r1(y(mean))} r={d ? 3.4 : 2.3} fill={GREY} />
+              </g>
+            ))}
+            <path d={pathOf(M_HISTORY, x, y)} fill="none" stroke={INK} strokeWidth={d ? 2 : 1.7} />
+            <line
+              x1={r1(x(0))}
+              y1={r1(y(M_TODAY))}
+              x2={r1(x(6))}
+              y2={r1(y(maintMedian(6)))}
+              stroke={INK}
+              strokeWidth={d ? 2.2 : 1.9}
+              strokeDasharray={d ? "0.1 5.5" : "0.1 4.5"}
+              strokeLinecap="round"
+            />
+            <circle cx={r1(x(0))} cy={r1(y(M_TODAY))} r={d ? 6 : 4.5} fill={INK} />
+            <circle
+              cx={r1(x(reach))}
+              cy={r1(y(M_LIMIT))}
+              r={d ? 5.5 : 4}
+              fill={WHITE}
+              stroke={INK}
+              strokeWidth={d ? 1.75 : 1.4}
+            />
+
+            {d ? (
+              <Label x={f.R} y={y(maintMedian(6) - maintSpread(6)) + 42} size={f.label} anchor="end">
+                Forecast
+              </Label>
+            ) : (
+              <>
+                <Label x={winX - 7} y={f.B - 28} size={f.label} anchor="end" weight={500} color={INK} halo={5}>
+                  {cfg.windowLabel}
+                </Label>
+                <Label x={winX - 7} y={f.B - 11} size={f.label} anchor="end" halo={5}>
+                  {cfg.windowSub}
+                </Label>
+              </>
+            )}
+
+            <Axes f={f} x={xTicks} y={yTicks} />
+            <rect x={r1(winX)} y={f.B - (d ? 12 : 8)} width={r1(winW)} height={d ? 12 : 8} fill={ORANGE} />
+          </>
+        );
+      }}
+    />
+  );
+}
+
 export function AgentMiniChart({
   agentId,
   chartConfig,
@@ -1904,30 +1080,14 @@ export function AgentMiniChart({
   agentId: IndustryAgentCell["id"];
   chartConfig?: AgentChartConfig;
 }) {
-  if (chartConfig?.kind === "process" || (!chartConfig && agentId === "process")) {
-    return (
-      <ProcessInstrument
-        cfg={chartConfig?.kind === "process" ? chartConfig.data : DEFAULT_PROCESS}
-      />
-    );
+  switch (chartConfig?.kind ?? agentId) {
+    case "process":
+      return <ProcessChart cfg={chartConfig?.kind === "process" ? chartConfig.data : DEFAULT_PROCESS} />;
+    case "quality":
+      return <QualityChart cfg={chartConfig?.kind === "quality" ? chartConfig.data : DEFAULT_QUALITY} />;
+    case "planning":
+      return <PlanningChart cfg={chartConfig?.kind === "planning" ? chartConfig.data : DEFAULT_PLANNING} />;
+    default:
+      return <MaintenanceChart cfg={chartConfig?.kind === "maintenance" ? chartConfig.data : DEFAULT_MAINTENANCE} />;
   }
-  if (chartConfig?.kind === "quality" || (!chartConfig && agentId === "quality")) {
-    return (
-      <QualityInstrument
-        cfg={chartConfig?.kind === "quality" ? chartConfig.data : DEFAULT_QUALITY}
-      />
-    );
-  }
-  if (chartConfig?.kind === "planning" || (!chartConfig && agentId === "planning")) {
-    return (
-      <PlanningInstrument
-        cfg={chartConfig?.kind === "planning" ? chartConfig.data : DEFAULT_PLANNING}
-      />
-    );
-  }
-  return (
-    <MaintenanceInstrument
-      cfg={chartConfig?.kind === "maintenance" ? chartConfig.data : DEFAULT_MAINTENANCE}
-    />
-  );
 }
