@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440" width="600" height="440">
 <defs></defs>
-<text x="0" y="15.75" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="start" fill="rgba(71,85,105,1)">Good to go</text>
-<text x="600" y="15.75" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="end" fill="rgba(71,85,105,1)">Held</text>
+<text x="0" y="15.75" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="start" fill="rgba(92,97,104,1)">Good to go</text>
+<text x="600" y="15.75" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="end" fill="rgba(92,97,104,1)">Held</text>
 <path d="M316.29 30.5L369.61 30.5L369.61 85.53L316.29 85.53Z" fill="none" stroke="rgba(11,14,17,0.35)" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter"/>
 <path d="M126.82 98.83L180.13 98.83L180.13 153.87L126.82 153.87Z" fill="none" stroke="rgba(11,14,17,0.35)" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter"/>
 <path d="M442.61 167.17L495.92 167.17L495.92 222.2L442.61 222.2Z" fill="none" stroke="rgba(11,14,17,0.35)" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter"/>

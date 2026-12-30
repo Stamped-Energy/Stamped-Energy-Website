@@ -303,11 +303,11 @@
 <path d="M68 99L72 99L72 297L68 297Z" fill="#F75440"/>
 <path d="M459.5 394L787.5 394L787.5 398L459.5 398Z" fill="#F75440"/>
 <path d="M763.44 74.94L811.56 74.94L811.56 123.06L763.44 123.06Z" fill="none" stroke="#F75440" stroke-width="2.6" stroke-linecap="butt" stroke-linejoin="miter"/>
-<text x="0" y="15.25" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="start" fill="#475569">Faster</text>
-<text x="0" y="391.25" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="start" fill="#475569">Slower</text>
-<text x="70" y="427.25" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="start" fill="#475569">Cooler furnace</text>
-<text x="685" y="427.25" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="middle" fill="#475569">Each square is one run on the model. Filled ones came out sound.</text>
-<text x="1300" y="427.25" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="end" fill="#475569">Hotter furnace</text>
+<text x="0" y="15.25" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="start" fill="#5C6168">Faster</text>
+<text x="0" y="391.25" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="start" fill="#5C6168">Slower</text>
+<text x="70" y="427.25" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="start" fill="#5C6168">Cooler furnace</text>
+<text x="685" y="427.25" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="middle" fill="#5C6168">Each square is one run on the model. Filled ones came out sound.</text>
+<text x="1300" y="427.25" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="end" fill="#5C6168">Hotter furnace</text>
 <path d="M806.24 342.4L968.84 342.4A2 2 0 0 1 970.84 344.4L970.84 368.4A2 2 0 0 1 968.84 370.4L806.24 370.4A2 2 0 0 1 804.24 368.4L804.24 344.4A2 2 0 0 1 806.24 342.4Z" fill="#0B0E11"/>
 <text x="814.74" y="362.3" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="14" text-anchor="start" fill="#FFFFFF">Limits your team set</text>
 <text x="459.5" y="341.5" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="14" text-anchor="middle" fill="#0B0E11">Today</text>

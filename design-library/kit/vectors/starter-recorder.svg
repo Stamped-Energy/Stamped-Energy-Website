@@ -56,6 +56,6 @@
 <path d="M735.62 315.28L876.38 315.28A2 2 0 0 1 878.38 317.28L878.38 341.28A2 2 0 0 1 876.38 343.28L735.62 343.28A2 2 0 0 1 733.62 341.28L733.62 317.28A2 2 0 0 1 735.62 315.28Z" fill="#F75440"/>
 <text x="744.12" y="335.18" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="14" text-anchor="start" fill="#FFFFFF">Heater eased back</text>
 <path d="M0 392L1300 392" fill="none" stroke="rgba(11,14,17,0.500)" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter"/>
-<text x="0" y="427.25" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="start" fill="#475569">06:00</text>
-<text x="1300" y="427.25" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="end" fill="#475569">14:00</text>
+<text x="0" y="427.25" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="start" fill="#5C6168">06:00</text>
+<text x="1300" y="427.25" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="end" fill="#5C6168">14:00</text>
 </svg>
