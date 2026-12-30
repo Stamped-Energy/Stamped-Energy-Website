@@ -116,7 +116,7 @@ export const automotiveIndustryPage: IndustryPageData = {
   records: {
     heading: "One world model built from the records on the floor",
     intro:
-      "Stamped joins the logs already on your floor onto one shift clock. The world model holds an abstract understanding of the dynamics of machines and processes, grounded in physics and your plant's own records.",
+      "Everything your plant already records powers one world model of the floor. It holds an abstract understanding of the dynamics of machines and processes, grounded in physics and your actual records.",
     sheetLabels: ["PLC trace", "Furnace chart", "Lab sheet", "MES log", "Energy meter", "ERP orders"],
     rows: [
       {

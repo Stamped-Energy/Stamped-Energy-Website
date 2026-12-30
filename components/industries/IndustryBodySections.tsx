@@ -18,7 +18,7 @@ const DEFAULT_START_STEPS = [
   },
   {
     title: "World model on your records",
-    body: "We align your PLC, furnace, lab and meter logs onto one shift clock and verify the model against how the line actually runs.",
+    body: "We connect your PLC, furnace, lab and meter records and check the model against how the line actually runs.",
   },
   {
     title: "8 to 12 week paid pilot",

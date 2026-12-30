@@ -61,7 +61,7 @@ export function RecordsClockVisual({ rows }: RecordsClockVisualProps) {
       {/* Clean hairline instrument header */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E6E8EB] px-5 py-3.5 md:px-7">
         <span className="font-display text-[0.98rem] font-medium text-[#0B0E11]">
-          Five plant records aligned onto one shift clock
+          Five plant records powering one world model
         </span>
         <div className="flex flex-wrap items-center gap-5 text-[0.82rem] text-[#5C6168]">
           <span className="inline-flex items-center gap-2 font-medium text-[#C2361F]">
