@@ -9,9 +9,20 @@ import { RevealHeading } from "@/components/v2/shared/RevealHeading";
 import { v2HomeContent } from "@/lib/content";
 import { gsap, useGSAP } from "@/lib/motion/gsap";
 
+type V2ClosingBandProps = {
+  heading?: string;
+  ctaLabel?: string;
+  ctaHref?: string;
+  body?: string;
+};
+
 /** Closing moment: signal orange opens from an inset frame to the full width of the page. */
-export function V2ClosingBand() {
+export function V2ClosingBand({ heading, ctaLabel, ctaHref, body }: V2ClosingBandProps = {}) {
   const { closing } = v2HomeContent;
+  const title = heading ?? closing.title;
+  const label = ctaLabel ?? closing.cta.label;
+  const href = ctaHref ?? closing.cta.href;
+  const subcopy = body ?? closing.body;
   const wrapRef = useRef<HTMLElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const markRef = useRef<HTMLDivElement>(null);
@@ -55,17 +66,17 @@ export function V2ClosingBand() {
 
         <div className="relative mx-auto flex min-h-[58svh] md:min-h-[74svh] max-w-[1400px] flex-col justify-between gap-16 px-5 pb-16 pt-20 sm:px-6 md:pb-24 md:pt-32 lg:px-10">
           <RevealHeading className="max-w-[18ch] text-balance font-display text-[clamp(2.9rem,8vw,7.25rem)] font-medium leading-[0.97] tracking-[-0.045em]">
-            {closing.title}
+            {title}
           </RevealHeading>
           <div className="flex flex-col items-start gap-8 md:flex-row md:items-end md:gap-14">
             <Link
-              href={closing.cta.href}
+              href={href}
               className="v2-cta-pill inline-flex h-14 shrink-0 items-center justify-center bg-secondary px-9 font-display text-[1rem] font-medium text-white transition-colors duration-200 hover:bg-white hover:text-on-surface"
             >
-              {closing.cta.label}
+              {label}
             </Link>
             <p className="max-w-[40ch] font-display text-[1.1rem] font-medium leading-[1.45] tracking-[-0.01em] md:text-[1.25rem]">
-              {closing.body}
+              {subcopy}
             </p>
           </div>
         </div>

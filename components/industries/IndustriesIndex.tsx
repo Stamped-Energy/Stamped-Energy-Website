@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useRef } from "react";
 
 import { clamp, smootherstep } from "@/lib/motion/scroll-curve";
@@ -35,26 +36,35 @@ export function IndustriesIndex() {
         {industryRows.map((row, i) => (
           <li
             key={row.id}
-            id={row.id}
             ref={(el) => {
               rowRefs.current[i] = el;
             }}
             style={{ ["--open" as string]: 1, ["--slide" as string]: 0.5 }}
-            className="grid scroll-mt-24 items-center gap-6 border-t border-on-surface/80 py-8 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] md:gap-14 md:py-10"
+            className="border-t border-on-surface/80 py-8 md:py-10"
           >
-            <div>
-              <h2 className="font-display text-[clamp(2.3rem,5.4vw,5rem)] font-medium leading-[0.98] tracking-[-0.045em] text-on-surface">{row.name}</h2>
-              <p className="mt-4 max-w-[40ch] text-[1.05rem] leading-7 text-on-surface-variant md:text-[1.12rem]">{row.line}</p>
-            </div>
-            <div className="relative aspect-[16/9] overflow-hidden [clip-path:inset(0_0_0_calc((1-var(--open))*100%)_round_16px)]">
-              <Image
-                src={row.imageSrc}
-                alt={row.imageAlt}
-                fill
-                sizes="(max-width: 768px) 100vw, 50vw"
-                className="object-cover [transform:translateY(calc((var(--slide)-0.5)*12%))_scale(1.14)]"
-              />
-            </div>
+            <Link
+              href={row.href}
+              className="group grid items-center gap-6 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] md:gap-14"
+            >
+              <div>
+                <h2 className="font-display text-[clamp(2.3rem,5.4vw,5rem)] font-medium leading-[0.98] tracking-[-0.045em] text-on-surface transition-colors group-hover:text-primary">
+                  {row.name}
+                </h2>
+                <p className="mt-4 max-w-[40ch] text-[1.05rem] leading-7 text-on-surface-variant md:text-[1.12rem]">{row.line}</p>
+                <p className="mt-6 font-display text-[1rem] font-medium text-on-surface underline decoration-on-surface/25 underline-offset-4 transition-colors group-hover:text-primary group-hover:decoration-primary">
+                  {row.exploreLabel}
+                </p>
+              </div>
+              <div className="relative aspect-[16/9] overflow-hidden [clip-path:inset(0_0_0_calc((1-var(--open))*100%)_round_16px)]">
+                <Image
+                  src={row.imageSrc}
+                  alt={row.imageAlt}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="object-cover [transform:translateY(calc((var(--slide)-0.5)*12%))_scale(1.14)]"
+                />
+              </div>
+            </Link>
           </li>
         ))}
       </ul>

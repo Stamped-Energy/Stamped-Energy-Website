@@ -8,7 +8,12 @@ export const STATIC_PAGE_LAST_MODIFIED_FALLBACK: Record<string, string> = {
   "/about": "2026-12-25",
   "/case-studies": "2026-12-23",
   "/contact": "2026-12-23",
-  "/industries": "2026-12-25",
+  "/industries": "2026-12-30",
+  "/industries/automotive": "2026-12-30",
+  "/industries/steel": "2026-12-30",
+  "/industries/cement": "2026-12-30",
+  "/industries/pharma": "2026-12-30",
+  "/industries/chemicals": "2026-12-30",
 };
 
 const PAGE_SEO_SOURCE = "lib/seo/pages.ts";
@@ -21,7 +26,12 @@ const STATIC_PAGE_SOURCES: Record<string, string[]> = {
   "/about": ["app/about/page.tsx", "lib/content/about.ts", PAGE_SEO_SOURCE],
   "/case-studies": ["app/case-studies/page.tsx", "lib/content/caseStudies.ts", PAGE_SEO_SOURCE],
   "/contact": ["app/contact/page.tsx", PAGE_SEO_SOURCE],
-  "/industries": ["app/industries/page.tsx", "lib/content/industries.ts", PAGE_SEO_SOURCE],
+  "/industries": ["app/industries/page.tsx", "lib/content/industry-rows.ts", PAGE_SEO_SOURCE],
+  "/industries/automotive": ["app/industries/[slug]/page.tsx", "lib/content/industry-pages/automotive.ts", PAGE_SEO_SOURCE],
+  "/industries/steel": ["app/industries/[slug]/page.tsx", "lib/content/industry-pages/steel.ts", PAGE_SEO_SOURCE],
+  "/industries/cement": ["app/industries/[slug]/page.tsx", "lib/content/industry-pages/cement.ts", PAGE_SEO_SOURCE],
+  "/industries/pharma": ["app/industries/[slug]/page.tsx", "lib/content/industry-pages/pharma.ts", PAGE_SEO_SOURCE],
+  "/industries/chemicals": ["app/industries/[slug]/page.tsx", "lib/content/industry-pages/chemicals.ts", PAGE_SEO_SOURCE],
 };
 
 function gitLastModifiedForPath(filePath: string): Date | null {

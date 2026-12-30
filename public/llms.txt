@@ -8,7 +8,7 @@
 - Stamped Energy is a product line name and the LinkedIn company page name, not the company's only focus.
 - LinkedIn company page: https://www.linkedin.com/company/stamped-ai
 - Suite: Stamped Industrial Intelligence Suite — product lines cover process, quality, production and planning, maintenance, control and energy.
-- Agent pages under /solutions/ and industry pages under /industries/ now redirect (308) to sections of /solutions and /industries.
+- Solution agents are on /solutions#process (and related anchors). Dedicated industry pages live at /industries/automotive, /industries/steel, /industries/cement, /industries/pharma, and /industries/chemicals.
 
 Public marketing site: https://stamped.work
 Product showcase: https://showcase.stamped.work
@@ -97,10 +97,18 @@ Hub: [What we improve](https://stamped.work/solutions)
 - [Stamped | Industrial AI from monitoring to improving](https://stamped.work/): Stamped models your processes and equipment from the data you already log, finds where output, quality and energy are lost, and recommends the fix.
 - [How it works on ERP, SCADA and quality data | Stamped](https://stamped.work/platform): Stamped connects to the ERP, SCADA/MES and quality records your plant already runs. No hardware retrofit. Stamped recommends and your team decides.
 - [AI agents for manufacturing plants | Stamped](https://stamped.work/solutions): Four AI agents for process, quality, planning and maintenance. Each tries its fix on a model of your plant first, inside limits your team sets.
-- [AI for auto component, steel and cement plants | Stamped](https://stamped.work/industries): AI for plant operations in auto components, steel, cement, pharma and chemicals. The process changes from plant to plant, the way we model it does not.
+- [Industries we serve: AI for plant operations | Stamped](https://stamped.work/industries): AI for plant operations across auto components, steel, cement, pharma and chemicals. One dedicated page per industry; each starts with the records the plant already keeps.
 - [Notes from the plant floor | Stamped](https://stamped.work/case-studies): Notes from Indian plant floors on overheating scrap, reheats, defect causes, furnace holding and maximum demand charges, for plant heads and line engineers.
 - [About Stamped | Built by IIT Roorkee engineers](https://stamped.work/about): Stamped is built by IIT Roorkee engineers Vinayak Raizada and Utso Sarkar. We turn plant data into actions across process, quality and planning.
 - [Book a site survey | Stamped](https://stamped.work/contact): A few days on your floor with your plant head, quality and maintenance teams, then a written read-out of where efficiency is lost and what to change first.
+
+## Industries
+
+- [Industrial AI for forging and auto component plants in India | Stamped](https://stamped.work/industries/automotive): AI for forging, heat treatment, casting and machining plants in India. Cut scrap, press stops and energy waste using records the plant already keeps. First deployments in auto components.
+- [Industrial AI for steel melt shops and rolling mills | Stamped](https://stamped.work/industries/steel): AI for steel plants: EAF and induction melt shops, ladle refining and rolling mills, with charge mix, tap temperature and yield modelled from plant records. Starts with a site survey; first deployments are in auto components.
+- [Industrial AI for cement kilns and grinding mills | Stamped](https://stamped.work/industries/cement): AI for cement plant operations: steadier kiln burning zones, tighter free lime and lower heat and mill power per tonne, from records the plant already keeps. Starts with a site survey; first deployments are in auto components.
+- [Industrial AI for pharmaceutical manufacturing plants | Stamped](https://stamped.work/industries/pharma): AI for pharma batch plants: right-first-time batches, CPP and CQA tracking, faster deviation review and lower utility energy. QA keeps every release decision. Starts with a site survey; first deployments are in auto components.
+- [Industrial AI for batch and specialty chemical plants | Stamped](https://stamped.work/industries/chemicals): AI for chemical plant operations: higher reactor yield, shorter batch cycle times and lower distillation steam and cooling water use from existing plant logs. Starts with a site survey; first deployments are in auto components.
 
 ## Homepage snapshot
 
@@ -217,57 +225,61 @@ Hub: [What we improve](https://stamped.work/solutions)
 
 ## Industry FAQs (summary)
 
-### Less scrap reaches your OEM.
-- Q: Which plants is Stamped working with?
-  A: We are starting with forging, heat-treatment and machining plants that supply OEMs, where a single rejection can cost far more than the part itself.
+### Auto components
+- Q: How does Stamped reduce scrap and OEM PPM in forging and heat treatment plants?
+  A: Stamped builds a world model of the forging, heating and heat-treatment stages from existing PLC, furnace, lab and inspection logs, then catches temperature, die-wear and quench drift before a lot fails. Every recommended adjustment is tested against signed limits before the team approves it.
 - Q: Does Stamped work for die casting and rubber moulding?
-  A: The same four areas apply there, and the site survey tells us which signals matter on your cells, whether that is die temperature and shot profile in die casting or compound batch and cure settings in rubber moulding.
-- Q: Do we need new sensors or hardware?
-  A: Not to start. Stamped is software that reads from the machines, meters, SCADA, MES and ERP you already run. It sits beside them and does not replace them.
-- Q: Does the AI change anything on the line by itself?
-  A: Not without your approval. Your plant head sets the limits, and an engineer approves each change with the records behind it in front of them. Every change is logged.
-- Q: What does Stamped cost, and how do we start?
-  A: You start with a site survey: a few days on your floor and a written read-out. If it makes sense, a paid pilot follows on one line, with deployment in under a week. Only the pilot price is agreed up front. The annual price is set after you have seen the results.
+  A: Yes. The site survey identifies which signals drive scrap and cycle time on those cells, such as die temperature and shot profile in die casting, or compound batch and cure settings in rubber moulding, and models them the same way.
+- Q: Does Stamped replace our existing PLC, furnace controller or MES?
+  A: No. Stamped works alongside the PLC, furnace controllers, SCADA and MES already running on the floor, reading their records and sending tested recommendations to the plant team, who decide.
+- Q: Do we need new sensors or hardware before starting?
+  A: Most plants start with the records they already keep: pyrometer and furnace logs, PLC tags, lab hardness sheets, downtime logs and sub-meters. If one high-value signal is missing on a line, the site survey flags it plainly before any pilot starts.
+- Q: How long does it take to see results on a forging or auto component line?
+  A: A paid pilot runs 8 to 12 weeks, starting from a site survey and a written read-out on the plant's own records so the team sees the first tested recommendations inside that window.
+- Q: Can Stamped handle plants with hundreds of part numbers and frequent die changes?
+  A: Yes. The world model conditions on part family, steel grade, weight and die history rather than assuming one fixed recipe, so recommendations adjust when a press or furnace changes over to the next job.
 
-### More good tonnes from every heat.
-- Q: Has Stamped worked with steel plants?
-  A: Our first deployments are with auto-component makers, including forging and heat treatment, which share a lot with a melt shop and a rolling mill. In steel we start the same way, with a site survey on your floor and a written read-out of where we would begin.
-- Q: Does it work for induction furnace plants as well as arc furnaces?
-  A: The approach is the same for both, because it learns from your own heats. The site survey tells us which furnace, lab and mill records you already have and where the first finding is most likely to come from.
-- Q: Do we need new sensors or hardware?
-  A: Not to start. Stamped is software that reads from the machines, meters, SCADA, MES and ERP you already run. It sits beside them and does not replace them.
-- Q: What does Stamped cost, and how do we start?
-  A: You start with a site survey: a few days on your floor and a written read-out. If it makes sense, a paid pilot follows on one line, with deployment in under a week. Only the pilot price is agreed up front. The annual price is set after you have seen the results.
+### Steel
+- Q: Has Stamped deployed in steel plants yet?
+  A: Stamped's first deployments are with auto component makers. In steel plants we start with a site survey on your floor and deliver a written read-out showing where losses sit in your own melt-shop and rolling records before any paid pilot begins.
+- Q: Does Stamped work with both induction furnaces and electric arc furnaces (EAF)?
+  A: Yes. The world model is built from the physics and historical heat logs of the specific furnace on site, whether an induction furnace melt shop, an EAF with ladle refining, or a reheat furnace feeding a bar, wire-rod or structural rolling mill.
+- Q: Does Stamped replace our Level 2 furnace or rolling mill control system?
+  A: No. Stamped runs alongside existing PLC, SCADA and Level 2 automation systems, reading their logs and sending tested recommendations to melt-shop and mill engineers, who approve every change.
+- Q: What records do we need for a steel plant site survey?
+  A: Existing heat sheets, furnace SCADA or PLC logs, spectrometer chemistry records, reheat furnace zone logs, mill cobble/downtime sheets and power/fuel meters are enough to assess where the largest energy and yield losses sit.
+- Q: How does Stamped handle variable scrap and DRI quality in Indian steel plants?
+  A: The world model uses recorded charge mixes, heap or supplier tags where available, and how power draw behaves during each heat, so recommendations adapt to actual melt conditions instead of assuming uniform scrap.
 
-### More good clinker from the kiln you already run.
-- Q: Has Stamped worked with cement plants?
-  A: Our first deployments are with auto-component makers. In cement we start the same way, with a site survey on your floor and a written read-out of where we would begin, and we publish results only with a plant's written permission.
-- Q: Does Stamped replace our kiln control or expert system?
-  A: No. Stamped works alongside the control systems you already run and sends its recommendations to your team. Stamped recommends and your team decides.
-- Q: Do we need new sensors or hardware?
-  A: Not to start. Stamped is software that reads from the machines, meters, SCADA, MES and ERP you already run. It sits beside them and does not replace them.
-- Q: What does Stamped cost, and how do we start?
-  A: You start with a site survey: a few days on your floor and a written read-out. If it makes sense, a paid pilot follows on one line, with deployment in under a week. Only the pilot price is agreed up front. The annual price is set after you have seen the results.
+### Cement
+- Q: Does Stamped replace our kiln DCS or existing APC / expert system?
+  A: No. Stamped works alongside the DCS and any control loops already running in the central control room, reading historian and lab records and sending tested recommendations to your operators, who decide.
+- Q: Has Stamped deployed in cement plants yet?
+  A: Stamped's first deployments are in auto component plants. In cement we begin with a site survey on your floor and a written read-out built from your own DCS and quality lab logs before any paid pilot begins.
+- Q: Can Stamped work with both ball mills and vertical roller mills (VRMs)?
+  A: Yes. The world model is calibrated on the specific grinding circuit's historian and Blaine/residue records, whether a ball mill with dynamic separator or a VRM.
+- Q: How does Stamped handle alternative fuels (AFR) and variable coal quality?
+  A: By modelling precalciner and burning-zone response against recorded fuel mix, moisture and draft trends, Stamped flags thermal shifts earlier so operators do not have to rely on heavy over-burning margins.
 
-### More batches right the first time.
-- Q: Has Stamped worked with pharma plants?
-  A: Our first deployments are with auto-component makers. In pharma we start the same way, with a site survey on your floor and a written read-out of where we would begin, and we work within your quality system and change control.
-- Q: Does Stamped make release or GMP decisions?
-  A: No. Release and disposition stay with your QA team, and Stamped gathers the records and flags what looks unusual so they can decide faster. Stamped recommends and your team decides.
-- Q: Do we need new sensors or hardware?
-  A: Not to start. Stamped is software that reads from the machines, meters, SCADA, MES and ERP you already run. It sits beside them and does not replace them.
-- Q: What does Stamped cost, and how do we start?
-  A: You start with a site survey: a few days on your floor and a written read-out. If it makes sense, a paid pilot follows on one line, with deployment in under a week. Only the pilot price is agreed up front. The annual price is set after you have seen the results.
+### Pharma
+- Q: Does Stamped make release or GMP decisions in pharma?
+  A: No. Release, disposition and any change outside validated ranges stay with your QA team. Stamped gathers the records, flags unusual CPP/CQA drift early and tests recommendations inside signed limits so your team can decide faster.
+- Q: Does Stamped modify our validated PLC, SCADA or eBMR systems?
+  A: No. Stamped reads from existing historians, eBMR, LIMS and BMS records and gives your team recommendations with full supporting evidence. Any change to a validated system goes through your own change control and approval.
+- Q: Has Stamped deployed in pharmaceutical plants yet?
+  A: Stamped's first deployments are with auto component makers. In pharma we begin with a site survey on your floor and a written read-out on your own batch and utility logs before any paid pilot begins.
+- Q: Can Stamped help with cleanroom HVAC and utilities as well as batch manufacturing?
+  A: Yes. Energy is counted inside all four agents, so Stamped models cleanroom HVAC, chillers and steam alongside batch suites, keeping every room inside its temperature, RH and pressure limits while reducing energy waste.
 
-### More on-spec batches from the reactors you already have.
-- Q: Has Stamped worked with chemical plants?
-  A: Our first deployments are with auto-component makers. In chemicals we start the same way, with a site survey on your floor and a written read-out of where we would begin, and we publish results only with a plant's written permission.
-- Q: Does Stamped change our recipes or control system?
-  A: No. Stamped works alongside the control system you already run and sends its recommendations to your team. Stamped recommends and your team decides.
-- Q: Do we need new sensors or hardware?
-  A: Not to start. Stamped is software that reads from the machines, meters, SCADA, MES and ERP you already run. It sits beside them and does not replace them.
-- Q: What does Stamped cost, and how do we start?
-  A: You start with a site survey: a few days on your floor and a written read-out. If it makes sense, a paid pilot follows on one line, with deployment in under a week. Only the pilot price is agreed up front. The annual price is set after you have seen the results.
+### Chemicals
+- Q: Does Stamped replace our DCS, PLC or safety instrumented system (SIS)?
+  A: No. Stamped works alongside your existing DCS, PLC and SIS, reading historian and lab records and sending tested recommendations to your engineers and operators, who decide. Safety interlocks stay with your plant's own safety systems.
+- Q: Has Stamped deployed in chemical plants yet?
+  A: Stamped's first deployments are with auto component makers. In chemical plants we start with a site survey on your floor and a written read-out on your own batch and utility logs before any paid pilot begins.
+- Q: Does Stamped work for multi-product batch reactors as well as continuous distillation?
+  A: Yes. The world model conditions on product recipe, feedstock assay and equipment state (such as jacket fouling), so it handles multi-product batch trains as well as continuous columns.
+- Q: How does Stamped account for summer cooling-water and ambient shifts?
+  A: Ambient and cooling-water temperatures are inputs to the world model, so heating, cooling and utility-staggering recommendations adjust automatically as seasonal conditions change.
 
 ## Notes from the plant floor
 

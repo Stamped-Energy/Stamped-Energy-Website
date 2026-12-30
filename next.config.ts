@@ -58,7 +58,8 @@ const nextConfig: NextConfig = {
       { source: "/solutions/control", destination: "/solutions#process", permanent: true },
       { source: "/solutions/production", destination: "/solutions#planning", permanent: true },
       { source: "/solutions/equipment-intelligence", destination: "/solutions#maintenance", permanent: true },
-      { source: "/industries/:slug(automotive|steel|cement|pharma|chemical)", destination: "/industries#:slug", permanent: true },
+      { source: "/industries/auto-components", destination: "/industries/automotive", permanent: true },
+      { source: "/industries/chemical", destination: "/industries/chemicals", permanent: true },
       // Legacy blog slugs → the published posts (one hop, no chains).
       // Older notes, folded into one (RETIRED_SLUGS in lib/blog/local-posts.ts).
       {

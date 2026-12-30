@@ -600,7 +600,7 @@ export function buildCaseStudySchema(study: CaseStudySchemaInput): WithContext<A
   };
 }
 
-function faqItemsToSchema(items: IndustryFaqItem[]): Question[] {
+function faqItemsToSchema(items: readonly IndustryFaqItem[]): Question[] {
   return items.map((item) => ({
     "@type": "Question" as const,
     name: item.question,

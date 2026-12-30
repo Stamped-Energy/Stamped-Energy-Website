@@ -11,6 +11,8 @@ import { useTrack } from "@/lib/motion/useTrack";
 type EditorialPageHeroProps = {
   title: string;
   description: string;
+  /** Quiet breadcrumb line above the H1 (crawlable internal link). */
+  breadcrumb?: ReactNode;
   imageSrc?: string;
   imageAlt?: string;
   /** A short loop that starts on the picture. */
@@ -23,7 +25,7 @@ type EditorialPageHeroProps = {
  * Page opening: one large statement on white, then a picture that widens to the full screen as the
  * page moves. The statement is readable before any script runs.
  */
-export function EditorialPageHero({ title, description, imageSrc, imageAlt = "", film, children }: EditorialPageHeroProps) {
+export function EditorialPageHero({ title, description, breadcrumb, imageSrc, imageAlt = "", film, children }: EditorialPageHeroProps) {
   const frameRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLDivElement>(null);
 
@@ -47,6 +49,7 @@ export function EditorialPageHero({ title, description, imageSrc, imageAlt = "",
   return (
     <header data-nav-theme="light" className="bg-white text-on-surface">
       <div className="mx-auto max-w-[1400px] px-5 pb-10 pt-28 sm:px-6 md:pb-16 md:pt-44 lg:px-10">
+        {breadcrumb}
         <div className="grid gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,21rem)] lg:items-end lg:gap-16">
           <RevealHeading
             as="h1"

@@ -5,7 +5,7 @@ import { platformContent } from "@/lib/content/platform";
 import { navLinks } from "@/lib/content/site";
 import { solutionsContent } from "@/lib/content/solutions";
 import { v2HomeContent } from "@/lib/content/v2-home";
-import { VERTICAL_SLUGS, getVerticalPage } from "@/lib/content/vertical-pages";
+import { INDUSTRY_SLUGS, getIndustryPage } from "@/lib/content/industry-pages";
 import { formatLlmsProductsSection, STAMPED_SUITE_NAME } from "@/lib/seo/brand";
 import { COMPANY_LINKEDIN_URL, SEO_KEYWORDS, SHOWCASE_URL } from "@/lib/seo/constants";
 import { BLOG_POST_SEO_META_DESCRIPTION } from "@/lib/seo/blog-post-titles";
@@ -71,7 +71,7 @@ function pushAboutTheNameSection(lines: string[], siteUrl: string): void {
   lines.push(
     `- Suite: ${STAMPED_SUITE_NAME} — product lines cover process, quality, production and planning, maintenance, control and energy.`,
   );
-  lines.push("- Agent pages under /solutions/ and industry pages under /industries/ now redirect (308) to sections of /solutions and /industries.");
+  lines.push("- Solution agents are on /solutions#process (and related anchors). Dedicated industry pages live at /industries/automotive, /industries/steel, /industries/cement, /industries/pharma, and /industries/chemicals.");
   pushBlank(lines);
 }
 
@@ -195,6 +195,19 @@ export function buildLlmsTxtBody(): string {
   }
   pushBlank(lines);
 
+  lines.push("## Industries");
+  pushBlank(lines);
+  for (const slug of INDUSTRY_SLUGS) {
+    const page = getIndustryPage(slug);
+    if (!page) continue;
+    const deployNote =
+      slug === "automotive"
+        ? "First deployments in auto components."
+        : "Starts with a site survey; first deployments are in auto components.";
+    lines.push(`- [${page.seo.absoluteTitle}](${SITE_URL}${page.path}): ${page.seo.description} ${deployNote}`);
+  }
+  pushBlank(lines);
+
   lines.push("## Homepage snapshot");
   pushBlank(lines);
   lines.push(`- Badge: ${landingContent.hero.badge}`);
@@ -252,10 +265,10 @@ export function buildLlmsTxtBody(): string {
 
   lines.push("## Industry FAQs (summary)");
   pushBlank(lines);
-  for (const slug of VERTICAL_SLUGS) {
-    const page = getVerticalPage(slug);
+  for (const slug of INDUSTRY_SLUGS) {
+    const page = getIndustryPage(slug);
     if (!page) continue;
-    lines.push(`### ${page.hero.title}`);
+    lines.push(`### ${page.breadcrumbLabel}`);
     for (const item of page.faq) {
       lines.push(`- Q: ${item.question}`);
       lines.push(`  A: ${item.answer}`);
@@ -357,7 +370,7 @@ export async function buildLlmsFullTxtBody(): Promise<string> {
     `- Using existing ERP / SCADA / quality data (no new hardware) → [${PAGE_SEO.platform.absoluteTitle}](${SITE_URL}${PAGE_SEO.platform.path}): ${PAGE_SEO.platform.description}`,
   );
   lines.push(
-    `- Forging and auto-component plants → [${PAGE_SEO.industries.absoluteTitle}](${SITE_URL}${PAGE_SEO.industries.path}): ${PAGE_SEO.industries.description}`,
+    `- Forging and auto-component plants → [${getIndustryPage("automotive")?.seo.absoluteTitle ?? PAGE_SEO.industries.absoluteTitle}](${SITE_URL}/industries/automotive): ${getIndustryPage("automotive")?.seo.description ?? PAGE_SEO.industries.description}`,
   );
   lines.push(
     `- Is Stamped an MES? → [${PAGE_SEO.platform.absoluteTitle}](${SITE_URL}${PAGE_SEO.platform.path}): ${PAGE_SEO.platform.description}`,
@@ -369,6 +382,15 @@ export async function buildLlmsFullTxtBody(): Promise<string> {
   pushBlank(lines);
   for (const page of STATIC_SEO_ENTRIES) {
     lines.push(`- [${page.absoluteTitle}](${SITE_URL}${page.path}): ${page.description}`);
+  }
+  pushBlank(lines);
+
+  lines.push("## Industry pages");
+  pushBlank(lines);
+  for (const slug of INDUSTRY_SLUGS) {
+    const page = getIndustryPage(slug);
+    if (!page) continue;
+    lines.push(`- [${page.seo.absoluteTitle}](${SITE_URL}${page.path}): ${page.seo.description}`);
   }
   pushBlank(lines);
 
@@ -401,10 +423,10 @@ export async function buildLlmsFullTxtBody(): Promise<string> {
 
   lines.push("## Industry FAQs");
   pushBlank(lines);
-  for (const slug of VERTICAL_SLUGS) {
-    const page = getVerticalPage(slug);
+  for (const slug of INDUSTRY_SLUGS) {
+    const page = getIndustryPage(slug);
     if (!page) continue;
-    lines.push(`### ${slug}: ${page.hero.title}`);
+    lines.push(`### ${slug}: ${page.breadcrumbLabel}`);
     pushBlank(lines);
     for (const item of page.faq) {
       lines.push(`Q: ${item.question}`);
