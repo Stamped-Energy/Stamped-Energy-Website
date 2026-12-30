@@ -1,6 +1,4 @@
 import type { IndustryPageData } from "../industry-page-types";
-import { WORLD_MODEL_DIGITAL_TWIN_GLOSS } from "./world-model-gloss";
-
 export const automotiveIndustryPage: IndustryPageData = {
   slug: "automotive",
   path: "/industries/automotive",
@@ -118,7 +116,7 @@ export const automotiveIndustryPage: IndustryPageData = {
   records: {
     heading: "One world model built from the records on the floor",
     intro:
-      `Stamped joins the logs already on your floor onto one shift clock to build a world model.${WORLD_MODEL_DIGITAL_TWIN_GLOSS}`,
+      "Stamped joins the logs already on your floor onto one shift clock. The world model holds an abstract understanding of the dynamics of machines and processes, grounded in physics and your plant's own records.",
     sheetLabels: ["PLC trace", "Furnace chart", "Lab sheet", "MES log", "Energy meter", "ERP orders"],
     rows: [
       {
