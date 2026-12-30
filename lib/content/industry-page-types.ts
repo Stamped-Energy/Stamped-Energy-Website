@@ -33,6 +33,56 @@ export type IndustryRecordRow = {
   signalReadout?: string;
 };
 
+
+export type ProcessChartConfig = {
+  headerLeft: string;
+  headerRight: string;
+  xLabel: string;
+  yLabel: string;
+  xTicks: readonly [string, string, string, string];
+  yTicks: readonly [string, string, string];
+  limitLabel: string;
+  nowLabel: string;
+  chosenLabel: string;
+};
+
+export type QualityChartConfig = {
+  headerLeft: string;
+  headerRight: string;
+  unit: string;
+  uslLabel: string;
+  clLabel: string;
+  lslLabel: string;
+  flagLabel: string;
+  histLabel: string;
+};
+
+export type PlanningChartConfig = {
+  headerLeft: string;
+  headerRight: string;
+  lines: readonly [string, string, string, string];
+  peakLabel: string;
+  stopLabel: string;
+  movedJob: string;
+  otherJobs: readonly [string, string, string, string, string];
+};
+
+export type MaintenanceChartConfig = {
+  headerLeft: string;
+  headerRight: string;
+  unit: string;
+  limitLabel: string;
+  yTicks: readonly [string, string, string];
+  windowLabel: string;
+  windowSub: string;
+};
+
+export type AgentChartConfig =
+  | { kind: "process"; data: ProcessChartConfig }
+  | { kind: "quality"; data: QualityChartConfig }
+  | { kind: "planning"; data: PlanningChartConfig }
+  | { kind: "maintenance"; data: MaintenanceChartConfig };
+
 export type IndustryAgentCell = {
   id: "process" | "quality" | "planning" | "maintenance";
   title: string;
@@ -40,6 +90,8 @@ export type IndustryAgentCell = {
   bullets: readonly string[];
   /** Concise single-line action replacing multi-bullet walls on the card. */
   shortAction?: string;
+  /** Optional industry-specific axes, units and labels for the instrument chart. */
+  chartConfig?: AgentChartConfig;
 };
 
 export type IndustryWorkedDecision = {

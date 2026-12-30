@@ -168,6 +168,20 @@ export const automotiveIndustryPage: IndustryPageData = {
         title: "Process",
         job: "Keeps heating, forging, heat treatment and casting inside their best window.",
         shortAction: "Tests billet, zone and changeover ramps to cut fuel and kWh per good part.",
+        chartConfig: {
+          kind: "process",
+          data: {
+            headerLeft: "Setting space, induction heater",
+            headerRight: "Illustrative, kWh/t contours",
+            xLabel: "Billet exit temp (°C)",
+            yLabel: "Soak time (s)",
+            xTicks: ["1140", "1175", "1210", "1245"],
+            yTicks: ["85", "65", "45"],
+            limitLabel: "Signed limits",
+            nowLabel: "Current",
+            chosenLabel: "Chosen",
+          },
+        },
         bullets: [
           "Watches billet temperature, furnace zone profiles and press cycle time against steel grade and part weight, recommending tested settings that cut fuel and kWh per good part.",
           "Flags furnaces still held at the previous part family's temperature during changeovers and recommends the exact ramp down inside thermal limits.",
@@ -178,6 +192,19 @@ export const automotiveIndustryPage: IndustryPageData = {
         title: "Quality",
         job: "Catches lots drifting toward scrap or OEM PPM rejections before parts leave the line.",
         shortAction: "Flags hardness or die drift in process and traces CMM rejects to their source.",
+        chartConfig: {
+          kind: "quality",
+          data: {
+            headerLeft: "SPC trend, surface hardness",
+            headerRight: "Illustrative, 18 lots",
+            unit: "HRC",
+            uslLabel: "USL 63.0",
+            clLabel: "CL 61.0",
+            lslLabel: "LSL 59.0",
+            flagLabel: "Drift flagged",
+            histLabel: "Lot spread",
+          },
+        },
         bullets: [
           "Tracks die-wear trends, quench cooling rates and post-heat-treat hardness against historical passing lots to flag drift while the load is still in the furnace or quench tank.",
           "Traces final-inspection and machining rejection spikes back to the upstream billet heat, die cavity or furnace zone that caused them.",
@@ -188,6 +215,18 @@ export const automotiveIndustryPage: IndustryPageData = {
         title: "Planning",
         job: "Balances OEM schedules, die changes, furnace loads and power tariffs together.",
         shortAction: "Groups shared furnace heats and rebuilds shift plans cleanly after a press trip.",
+        chartConfig: {
+          kind: "planning",
+          data: {
+            headerLeft: "Shift schedule, four lines",
+            headerRight: "Illustrative, 06:00 to 18:00",
+            lines: ["IH-1", "FP-1", "HT-2", "CNC-4"],
+            peakLabel: "Peak tariff",
+            stopLabel: "Stop",
+            movedJob: "Q-142",
+            otherJobs: ["Q-138", "Q-139", "Q-144", "Q-141", "Q-146"],
+          },
+        },
         bullets: [
           "Tests schedule changes on the world model before committing: moving a job to another press, grouping parts that share a furnace temperature, or shifting heavy induction loads into off-peak tariff hours.",
           "Rebuilds the shift plan quickly after an unscheduled press or furnace trip so urgent OEM dispatches stay on time.",
@@ -198,6 +237,18 @@ export const automotiveIndustryPage: IndustryPageData = {
         title: "Maintenance",
         job: "Spots wear and utility losses early so stops land in planned windows.",
         shortAction: "Tracks tonnage, spindle load and coil Delta-T to stage work before breakdown.",
+        chartConfig: {
+          kind: "maintenance",
+          data: {
+            headerLeft: "Wear trend, press tonnage",
+            headerRight: "Illustrative, 20-day window",
+            unit: "t",
+            limitLabel: "Watch limit 525 t",
+            yTicks: ["550", "490", "430"],
+            windowLabel: "Planned window",
+            windowSub: "Sun 02:00",
+          },
+        },
         bullets: [
           "Tracks rising press tonnage, spindle load, hydraulic pressure drift and induction coil cooling Delta-T to flag developing faults ahead of breakdown.",
           "Stages maintenance findings with the supporting sensor record and recommends the lowest-cost window to take the machine down.",

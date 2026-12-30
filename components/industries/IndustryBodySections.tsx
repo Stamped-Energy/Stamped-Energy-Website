@@ -111,13 +111,13 @@ export function IndustryRecordsSection({ page }: { page: IndustryPageData }) {
   return (
     <section data-nav-theme="light" className="bg-[#F6F6F7] py-20 md:py-28">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
-        <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] lg:gap-14">
-          <div>
-            <h2 className="max-w-[16ch] font-display text-[clamp(1.95rem,4.2vw,3.5rem)] font-medium leading-[1.04] tracking-[-0.038em] text-on-surface">
-              {page.records.heading}
-            </h2>
-            <p className="mt-5 max-w-[44ch] text-[1.02rem] leading-7 text-on-surface-variant">{page.records.intro}</p>
-            <p className="mt-6 text-[0.94rem] leading-6 text-on-surface-variant">
+        <div className="grid gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,28rem)] lg:items-end lg:gap-12">
+          <h2 className="max-w-[18ch] font-display text-[clamp(1.95rem,4.2vw,3.6rem)] font-medium leading-[1.04] tracking-[-0.038em] text-on-surface">
+            {page.records.heading}
+          </h2>
+          <div className="lg:pb-1">
+            <p className="max-w-[44ch] text-[1.02rem] leading-7 text-on-surface-variant">{page.records.intro}</p>
+            <p className="mt-3 text-[0.92rem] leading-6 text-on-surface-variant">
               Read more on{" "}
               <Link
                 href="/platform"
@@ -135,7 +135,9 @@ export function IndustryRecordsSection({ page }: { page: IndustryPageData }) {
               .
             </p>
           </div>
+        </div>
 
+        <div className="mt-12">
           <RecordsClockVisual rows={page.records.rows} />
         </div>
       </div>
@@ -168,8 +170,8 @@ export function IndustryAgentsGrid({ page }: { page: IndustryPageData }) {
                 </span>
               </div>
 
-              <div className="mt-4 rounded-xl border border-outline-variant bg-white p-4">
-                <AgentMiniChart agentId={cell.id} />
+              <div className="mt-4">
+                <AgentMiniChart agentId={cell.id} chartConfig={cell.chartConfig} />
               </div>
 
               <p className="mt-5 font-display text-[1.06rem] font-medium leading-6 text-on-surface">{cell.job}</p>
