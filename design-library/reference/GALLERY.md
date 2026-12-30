@@ -24,7 +24,7 @@ For every pattern on its own, open [`collateral/previews/index.html`](../collate
 | ![Agents](deck-agents.jpg) | **Four agents.** Process, Quality, Planning and Maintenance each get a real chart, so no card is empty. Energy is counted inside all four. |
 | ![Machine and records](deck-machine-records.jpg) | **Where the model starts.** One large machine drawing with the records it reads listed beside it. |
 | ![Check](deck-check.jpg) | **Checked before approval.** The counted chart ends on 11 safe fixes, all kept, with the best one in orange, next to the approval card and the five-stage strip. |
-| ![Surfaces](deck-surfaces.jpg) | **What your team sees.** A plain question answered with its records, and two options compared on the model. |
+| ![Surfaces](deck-surfaces.jpg) | **What your team sees.** A plain question answered with its records, two options compared on the model, and the approval card for the change. |
 | ![Matrix](deck-matrix.jpg) | **One model, four shops.** A ruled table with generous rows, one line per agent and shop. |
 | ![Results](deck-results.jpg) | **Results.** The lead result is drawn as a counted grid, and the other four results sit beside it with the agent that delivers each. |
 | ![Proof](deck-proof.jpg) | **One result.** A big 54% beside two bars from zero, before and with Stamped. |

@@ -36,7 +36,7 @@ node design-library/collateral/stamped.mjs build work/acme/walkthrough.html
 
 ## Patterns work everywhere
 
-**A deck layout is a finished slide. A pattern is the middle of one.** Start from the deck starter for the slides every client deck needs (cover, agents, plan, price, close) and use patterns for the ones that make this deck theirs. Where both exist, such as `plan` and `weeks`, use one. To make a slide from a pattern:
+**A deck layout is a finished slide. A pattern is the middle of one.** Start from the deck starter for the slides every client deck needs (cover, agents, plan, pilot scope, close) and use patterns for the ones that make this deck theirs. Where both exist, such as `plan` and `weeks`, use one. To make a slide from a pattern:
 
 ```html
 <section class="slide">
@@ -76,16 +76,16 @@ A pattern uses size names, not pixels, so the same markup fits a slide, a page, 
 | `agents` | What the four agents do | Four large working charts |
 | `machine` | What we read, and from where | One machine and a ruled list |
 | `check` | Why a change is safe | 30 tried fixes, counted at each limit, and the card that asks for a decision |
-| `surfaces` | What the team will use | Three product screens |
+| `surfaces` | What the team will use | Three product screens: a question and answer, a comparison on the model, and an approval card |
 | `matrix` | What each agent does in each shop | A full table |
 | `results` | What plants have seen | 100 counted squares and four figures |
 | `proof` | One result, in depth | One huge number and two bars |
 | `compare` | Today against with Stamped | A table with one tinted column. In a first meeting, make that column the questions you want to ask |
 | `plan` | When things happen | A week-by-week chart and its decision points |
-| `price` | What it costs | One total and the lines that make it |
+| `pilot-scope` | What the pilot covers | One machine and the work it includes, with no prices |
 | `close` | What to do next | Three steps on orange |
 
-A usual order is cover, `route` or `statement`, `agents`, `check`, `proof` or `results`, `machine`, `plan`, `close`. Add `price` when they have asked.
+A usual order is cover, `route` or `statement`, `agents`, `check`, `proof` or `results`, `machine`, `plan`, `close`. Add `pilot-scope` to agree what the pilot includes.
 
 ## Documents
 
@@ -115,7 +115,7 @@ One `<section class="page">` is one printed page. Text does not flow to the next
 | `rows`, `rows wide` | Ruled list. The normal way to set points |
 | `steps` | Sequence with a rule above each step. Use this instead of boxes and arrows |
 | `table`, with `us`, `r`, `total` | Table, with a highlighted column, right-aligned figures and a total row. The build adds up ₹ rows; give a line that repeats a sum the class `subtotal`. Add `tall` to fill a slide |
-| `act`, `ask`, `life`, `actions` | Product screens. Action cards are `act wide`, `act tall` and `act line`; see [Action cards](#action-cards). Change the words and the picture, keep the structure |
+| `act`, `ask`, `life`, `actions` | Product screens. Use `Noticed, Proposed, Waiting, Measuring, Verdict` for every change lifecycle, in decks and documents. Action cards are `act wide`, `act tall` and `act line`; see [Action cards](#action-cards). Change the words and the picture, keep the structure |
 | `chip`, `chip hot` | Short status |
 | `big`, `name`, `label`, `note`, `src` | Large figure, small heading, quiet label, caption, code or file type |
 | `key` | Documents only: the one thing not to miss |
@@ -142,7 +142,7 @@ Every chart is drawn from its numbers, so never draw one by hand. Give it a heig
 | `wear` | Wear rising towards a limit (Maintenance) |
 | `verify` | The same fixes counted at each limit: black go on, open ones stop; the safe ones stay black and the best of them is orange, for a person to sign |
 | `cuts` | The same tried fixes as straight lines, each stopping at the limit it breaks |
-| `strands` | Every part in a lot, as a string: they spread when something goes wrong, or stay together |
+| `strands` | Every part in a lot, as a string: they spread when something goes wrong, or stay together. Add `intervention` with the step index `at` and a `label` to mark where it was corrected |
 | `rings` | A share as a hundred round parts, as on the website |
 | `stacks` | Counted squares, stacked by shop or cause |
 | `band` | One setting: its limits, now and proposed |
