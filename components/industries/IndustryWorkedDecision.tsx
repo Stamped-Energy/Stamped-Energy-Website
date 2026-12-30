@@ -344,7 +344,7 @@ export function IndustryWorkedDecision({ worked }: IndustryWorkedDecisionProps) 
           </div>
         </div>
 
-        <p className="mt-4 text-left text-[0.85rem] text-[#5C6168] sm:text-right">{ILLUSTRATIVE}</p>
+        <p className="mt-4 text-left text-[0.9rem] text-[#5C6168] sm:text-right">{ILLUSTRATIVE}</p>
       </div>
     </section>
   );

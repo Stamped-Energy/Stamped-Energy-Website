@@ -216,7 +216,7 @@ export function ProcessStringsVisual({ tracks }: ProcessStringsVisualProps) {
     <figure className="mt-12 space-y-10 border-b border-[#E6E8EB] pb-8" aria-labelledby="process-strings-caption">
       <StringsPanel track={drift} mode="drift" />
       <StringsPanel track={caught} mode="caught" />
-      <figcaption id="process-strings-caption" className="text-left text-[0.85rem] text-[#5C6168] sm:text-right">
+      <figcaption id="process-strings-caption" className="text-left text-[0.9rem] text-[#5C6168] sm:text-right">
         One string is one part in a lot of <span className="font-mono tabular-nums">{PARTS}</span>. Illustrative.
       </figcaption>
     </figure>

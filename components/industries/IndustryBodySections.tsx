@@ -167,7 +167,7 @@ export function IndustryAgentsGrid({ page }: { page: IndustryPageData }) {
           })}
         </div>
 
-        <p className="mt-5 text-left text-[0.85rem] text-[#5C6168] sm:text-right">
+        <p className="mt-5 text-left text-[0.9rem] text-[#5C6168] sm:text-right">
           Illustrative charts. Energy is counted inside all four agents.
         </p>
       </div>
