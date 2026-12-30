@@ -159,7 +159,7 @@ Do **not** place `justify-content: space-between` on a full-height static slide 
 1. Give the slide a fixed outer padding on the 4/8px scale (for example `64px 80px` or `64px 96px` at 1920x1080).
 2. Place the header group (title + optional single-line standfirst) at the top with a tight inner gap (`8px` to `16px`). **Eyebrow discipline:** omit generic eyebrows (`The problem`, `How it runs`) when the headline already states the point. If a running section kicker is needed, set it quietly in `#475569` inside a consistent top chrome strip, never `#F75440`.
 3. Give the main stage `flex: 1; min-height: 0;` with a deliberate top gap (`32px` to `48px`) so the **visual anchor itself fills the vertical height** (full-height `#F6F6F7` plate, scaled chart, editorial ledger, split grid, or anatomy drawing).
-4. Pin any subtle source/provenance or footer bar at the bottom with a crisp `1px #E5E7EB` hairline and `24px` top margin. Inside that footer bar, use an explicit balanced grid or equal gaps rather than bunching remaining items asymmetrically.
+4. Pin any subtle source/provenance or footer bar at the bottom with a crisp `1px #E6E8EB` hairline (the kit's neutral rule; `#E5E7EB` is the website hairline) and `24px` top margin. Inside that footer bar, use an explicit balanced grid or equal gaps rather than bunching remaining items asymmetrically.
 
 ### Four positive layout archetypes (16:9 / 1920x1080)
 

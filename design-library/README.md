@@ -4,7 +4,7 @@ Everything an agent or designer needs to make something for Stamped that looks r
 
 **Making something? Read [`START_HERE.md`](START_HERE.md).** This page only explains the folders.
 
-**It is for design, not for copy.** The words in it are examples. Take real copy from `copy/STAMPED_COPY_GUIDE.md` in the private `stamped-external` repository, and from [`lib/content/`](../lib/content/) for what the live site says.
+**It is for design, not for copy.** The words in it are examples. Take real copy from [`docs/copy/stamped-copy-v3.md`](../docs/copy/stamped-copy-v3.md), and from [`lib/content/`](../lib/content/) for what the live site says.
 
 ## What is here
 

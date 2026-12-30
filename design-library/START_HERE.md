@@ -2,7 +2,7 @@
 
 Read [`IDEAS.md`](IDEAS.md) to choose what to show, then [`collateral/README.md`](collateral/README.md) for how to build it. Those two and one starter are all you need. Copy the nearest example, put real words and numbers in it, then check the result by eye. There are 52 ways to show something, each with a picture: open [`collateral/previews/index.html`](collateral/previews/index.html).
 
-**This library is for design, not for copy.** It settles how things look and how to show an idea. The words in patterns and starters are there to show length, tone and layout. Before you use a line, take it from, or check it against, the copy sources: `copy/STAMPED_COPY_GUIDE.md` in the private `stamped-external` repository, and [`lib/content/`](../lib/content/) for what the live site says. If the two disagree with something here, they win.
+**This library is for design, not for copy.** It settles how things look and how to show an idea. The words in patterns and starters are there to show length, tone and layout. Before you use a line, take it from, or check it against, the copy sources: [`docs/copy/stamped-copy-v3.md`](../docs/copy/stamped-copy-v3.md), and [`lib/content/`](../lib/content/) for what the live site says. If the two disagree with something here, they win.
 
 | You are making | Read | Start from | Check with |
 |---|---|---|---|
