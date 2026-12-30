@@ -1,4 +1,6 @@
 import type { IndustryPageData } from "../industry-page-types";
+import { WORLD_MODEL_RECORDS_INTRO } from "./world-model-gloss";
+
 export const automotiveIndustryPage: IndustryPageData = {
   slug: "automotive",
   path: "/industries/automotive",
@@ -18,8 +20,8 @@ export const automotiveIndustryPage: IndustryPageData = {
     title: "Forging, heat treatment, casting and machining, run as one plant.",
     lead:
       "Stamped finds what could run better on your line and tests each change first. Built for forging, heat treatment, casting and machining.",
-    imageSrc: "/brand/v2/story-hot-bar.jpg",
-    imageAlt: "Glowing heated steel billet moving along a roller line out of a reheating furnace",
+    imageSrc: "/brand/v2/press-steel-hall.jpg",
+    imageAlt: "Closed-die forging press hall with heated steel under the ram",
   },
   loss: {
     heading: "Where scrap, press stops and energy waste begin",
@@ -115,9 +117,15 @@ export const automotiveIndustryPage: IndustryPageData = {
   },
   records: {
     heading: "One world model built from the records on the floor",
-    intro:
-      "Everything your plant already records powers one world model of the floor. It holds an abstract understanding of the dynamics of machines and processes, grounded in physics and your actual records.",
+    intro: WORLD_MODEL_RECORDS_INTRO,
     sheetLabels: ["PLC trace", "Furnace chart", "Lab sheet", "MES log", "Energy meter", "ERP orders"],
+    eventTime: "11:40",
+    modelStates: [
+      { label: "Thermal balance", value: "Heater soak high", fillPct: 0.86, alert: true },
+      { label: "Quality margin", value: "Hardness near USL", fillPct: 0.78, alert: true },
+      { label: "Energy load", value: "Idle hold 142 kW", isNumeric: true, fillPct: 0.64 },
+      { label: "Schedule slack", value: "Order 3307 buffered", isNumeric: true, fillPct: 0.52 },
+    ],
     rows: [
       {
         record: "PLC / SCADA and pyrometer logs",

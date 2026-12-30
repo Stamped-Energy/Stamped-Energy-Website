@@ -1,5 +1,5 @@
 import type { IndustryPageData } from "../industry-page-types";
-import { WORLD_MODEL_DIGITAL_TWIN_GLOSS } from "./world-model-gloss";
+import { WORLD_MODEL_RECORDS_INTRO } from "./world-model-gloss";
 
 export const pharmaIndustryPage: IndustryPageData = {
   slug: "pharma",
@@ -74,8 +74,7 @@ export const pharmaIndustryPage: IndustryPageData = {
   },
   records: {
     heading: "One world model built from the records on the floor",
-    intro:
-      `Pharma plants keep thorough, audited records across SCADA/historians, eBMR/MES, LIMS, QMS and Building Management Systems (BMS). Stamped reads those records and builds a world model of batch and utility behaviour, while changes to validated systems stay with the plant's own change control.${WORLD_MODEL_DIGITAL_TWIN_GLOSS}`,
+    intro: WORLD_MODEL_RECORDS_INTRO,
     sheetLabels: ["Batch SCADA", "eBMR steps", "LIMS results", "Deviation log", "BMS trends", "ERP schedule"],
     rows: [
       {

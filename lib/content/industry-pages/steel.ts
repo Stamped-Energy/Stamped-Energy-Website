@@ -1,5 +1,5 @@
 import type { IndustryPageData } from "../industry-page-types";
-import { WORLD_MODEL_DIGITAL_TWIN_GLOSS } from "./world-model-gloss";
+import { WORLD_MODEL_RECORDS_INTRO } from "./world-model-gloss";
 
 export const steelIndustryPage: IndustryPageData = {
   slug: "steel",
@@ -15,8 +15,8 @@ export const steelIndustryPage: IndustryPageData = {
     title: "Melt shop, ladle and rolling mill, planned as one.",
     lead:
       "Stamped finds what could run better in your plant, recommends improvements and tests them before the line changes. Our first deployments are in auto components; in steel plants we start with a site survey on your floor and a written read-out of where we would begin.",
-    imageSrc: "/industries/plant/steel/melt.jpg",
-    imageAlt: "Molten steel in a melt shop",
+    imageSrc: "/brand/v2/story-hot-bar.jpg",
+    imageAlt: "Glowing heated steel bar moving along a roller line out of a reheating furnace",
   },
   loss: {
     heading: "Where power per tonne, alloy cost and mill yield are lost",
@@ -86,8 +86,7 @@ export const steelIndustryPage: IndustryPageData = {
   },
   records: {
     heading: "One world model built from the records on the floor",
-    intro:
-      `Steel melt shops and rolling mills already log every heat, chemistry sample and stand current across SCADA, Level 2 historians, spectrometer systems and energy meters. Stamped aligns those logs onto one plant clock to build a world model from process physics and the plant's own heats.${WORLD_MODEL_DIGITAL_TWIN_GLOSS}`,
+    intro: WORLD_MODEL_RECORDS_INTRO,
     sheetLabels: ["Furnace SCADA", "Spectrometer", "Caster log", "Mill PLC", "Power meters", "CMMS"],
     rows: [
       {

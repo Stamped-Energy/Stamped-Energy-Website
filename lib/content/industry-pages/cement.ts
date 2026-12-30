@@ -1,5 +1,5 @@
 import type { IndustryPageData } from "../industry-page-types";
-import { WORLD_MODEL_DIGITAL_TWIN_GLOSS } from "./world-model-gloss";
+import { WORLD_MODEL_RECORDS_INTRO } from "./world-model-gloss";
 
 export const cementIndustryPage: IndustryPageData = {
   slug: "cement",
@@ -75,8 +75,7 @@ export const cementIndustryPage: IndustryPageData = {
   },
   records: {
     heading: "One world model built from the records on the floor",
-    intro:
-      `Cement plants run rich DCS historians alongside hourly XRF and free-lime lab sheets. Stamped joins those streams onto one timeline to build a world model from pyro-processing and grinding physics calibrated on the plant's own runs.${WORLD_MODEL_DIGITAL_TWIN_GLOSS}`,
+    intro: WORLD_MODEL_RECORDS_INTRO,
     sheetLabels: ["Kiln DCS", "XRF lab", "Fuel log", "Mill historian", "Stoppage log", "CMMS"],
     rows: [
       {

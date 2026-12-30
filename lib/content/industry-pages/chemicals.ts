@@ -1,5 +1,5 @@
 import type { IndustryPageData } from "../industry-page-types";
-import { WORLD_MODEL_DIGITAL_TWIN_GLOSS } from "./world-model-gloss";
+import { WORLD_MODEL_RECORDS_INTRO } from "./world-model-gloss";
 
 export const chemicalsIndustryPage: IndustryPageData = {
   slug: "chemicals",
@@ -74,8 +74,7 @@ export const chemicalsIndustryPage: IndustryPageData = {
   },
   records: {
     heading: "One world model built from the records on the floor",
-    intro:
-      `Batch and specialty chemical plants already log temperatures, pressures, flows and lab assays across DCS/SCADA historians, batch reports and LIMS. Stamped aligns those records onto one timeline to build a world model from reaction, heat-transfer and separation physics calibrated on the plant's own batches.${WORLD_MODEL_DIGITAL_TWIN_GLOSS}`,
+    intro: WORLD_MODEL_RECORDS_INTRO,
     sheetLabels: ["Batch log", "Column DCS", "LIMS assay", "Boiler log", "CMMS", "Batch report"],
     rows: [
       {
