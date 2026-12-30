@@ -9,13 +9,6 @@ import { INDUSTRY_SLUGS, getIndustryPage } from "@/lib/content/industry-pages";
 import type { IndustryFaqItem } from "@/lib/content/types";
 import { v2HomeContent } from "@/lib/content/v2-home";
 
-const AGENT_STATUS: Record<IndustryPageData["agents"]["cells"][number]["id"], string> = {
-  process: "Setting check",
-  quality: "Drift flagged",
-  planning: "Order updated",
-  maintenance: "Wear watch",
-};
-
 const DEFAULT_START_STEPS = [
   {
     title: "Site survey on your floor",
@@ -158,31 +151,41 @@ export function IndustryAgentsGrid({ page }: { page: IndustryPageData }) {
           </p>
         </div>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2">
-          {page.agents.cells.map((cell) => (
-            <article key={cell.id} className="flex flex-col rounded-2xl bg-[#F6F6F7] p-6 md:p-7">
-              <div className="flex items-baseline justify-between gap-4">
-                <h3 className="font-display text-[1.45rem] font-medium tracking-[-0.025em] text-on-surface">
-                  {cell.title}
-                </h3>
-                <span className="font-display text-[0.85rem] font-medium text-[#C2361F]">
-                  {AGENT_STATUS[cell.id]}
-                </span>
-              </div>
+        <div className="mt-14 divide-y divide-[#E6E8EB] border-t border-b border-[#E6E8EB]">
+          {page.agents.cells.map((cell, idx) => {
+            const chartFirst = idx % 2 === 1;
+            const subtitle = cell.chartConfig?.data.headerLeft;
+            return (
+              <article
+                key={cell.id}
+                className={`grid items-center gap-8 py-10 lg:gap-14 lg:py-12 ${chartFirst ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,0.56fr)]" : "lg:grid-cols-[minmax(0,0.56fr)_minmax(0,1fr)]"}`}
+              >
+                <div className={chartFirst ? "lg:order-2" : "lg:order-1"}>
+                  <h3 className="font-display text-[clamp(1.6rem,2.2vw,2.05rem)] font-medium leading-[1.1] tracking-[-0.03em] text-on-surface">
+                    {cell.title}
+                  </h3>
+                  <p className="mt-3 max-w-[38ch] font-display text-[1.08rem] font-medium leading-6 text-on-surface">
+                    {cell.job}
+                  </p>
+                  <p className="mt-2.5 max-w-[40ch] text-[0.96rem] leading-6 text-on-surface-variant">
+                    {cell.shortAction ?? cell.bullets[0]}
+                  </p>
+                  {subtitle && (
+                    <p className="mt-5 text-[0.84rem] text-[#7A8088]">
+                      {subtitle}
+                    </p>
+                  )}
+                </div>
 
-              <div className="mt-4">
-                <AgentMiniChart agentId={cell.id} chartConfig={cell.chartConfig} />
-              </div>
-
-              <p className="mt-5 font-display text-[1.06rem] font-medium leading-6 text-on-surface">{cell.job}</p>
-              <p className="mt-2 text-[0.95rem] leading-6 text-on-surface-variant">
-                {cell.shortAction ?? cell.bullets[0]}
-              </p>
-            </article>
-          ))}
+                <div className={chartFirst ? "lg:order-1" : "lg:order-2"}>
+                  <AgentMiniChart agentId={cell.id} chartConfig={cell.chartConfig} />
+                </div>
+              </article>
+            );
+          })}
         </div>
 
-        <p className="mt-4 text-right text-[0.85rem] text-[#5C6168]">
+        <p className="mt-5 text-right text-[0.85rem] text-[#5C6168]">
           Illustrative charts. Energy is counted inside all four agents.
         </p>
       </div>
