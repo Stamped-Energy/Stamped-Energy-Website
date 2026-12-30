@@ -36,7 +36,7 @@ export function IndustryHero({ breadcrumbLabel, title, lead, imageSrc, imageAlt 
           <h1 className="max-lg:max-w-[20ch] text-balance font-display text-[clamp(2.7rem,7vw,6.6rem)] font-medium leading-[0.97] tracking-[-0.048em] text-[#0B0E11] lg:max-w-[min(75vw,1080px)]">
             {title}
           </h1>
-          <p className="max-w-[36ch] text-[1.05rem] leading-7 text-[#5C6168] lg:ml-auto lg:max-w-[48ch] lg:text-right">{lead}</p>
+          <p className="max-w-[36ch] text-[1.05rem] leading-7 text-[#5C6168] lg:ml-auto lg:max-w-[52ch] lg:text-right">{lead}</p>
         </div>
       </div>
 
