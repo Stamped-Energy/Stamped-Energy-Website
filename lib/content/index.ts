@@ -7,6 +7,14 @@ export {
 } from "./caseStudies";
 export { platformContent, howItWorksContent } from "./platform";
 export {
+  BUYER_GUIDE_LINKS,
+  buyerPageFaqs,
+  scrapAndDowntimePage,
+  energyOptimizationPage,
+  predictiveMaintenancePage,
+  compareIndustrialAiPage,
+} from "./buyer-pages";
+export {
   industriesContent,
   getIndustryNavItems,
   getIndustryVertical,

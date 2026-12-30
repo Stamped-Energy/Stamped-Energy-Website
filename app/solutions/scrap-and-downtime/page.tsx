@@ -1,0 +1,15 @@
+import { scrapAndDowntimePage } from "@/lib/content/buyer-pages";
+import { BuyerPageRoute, buildBuyerPageMetadata } from "@/lib/content/buyer-page-routes";
+import { PAGE_SEO } from "@/lib/seo/pages";
+
+export const metadata = buildBuyerPageMetadata(PAGE_SEO.solutionsScrapAndDowntime);
+
+export default function ScrapAndDowntimePage() {
+  return (
+    <BuyerPageRoute
+      seo={PAGE_SEO.solutionsScrapAndDowntime}
+      content={scrapAndDowntimePage}
+      breadcrumbSegment="Scrap and downtime"
+    />
+  );
+}

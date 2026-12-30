@@ -10,9 +10,9 @@ export type PageSeoConfig = {
 };
 
 const HOW_IT_WORKS_SEO = {
-  absoluteTitle: "How it works on ERP, SCADA and quality data | Stamped",
+  absoluteTitle: "AI Alongside Existing SCADA, MES and ERP | Stamped",
   description:
-    "Stamped connects to the ERP, SCADA/MES and quality records your plant already runs. No hardware retrofit. Stamped recommends and your team decides.",
+    "AI for plant operations that works alongside existing SCADA, MES and ERP, without new sensors. Stamped recommends and your team decides.",
   path: "/platform",
   keywords: [
     "AI for plant operations",
@@ -102,6 +102,48 @@ export const PAGE_SEO = {
       "forging plant software India",
       "heat treatment software India",
       "steel cement pharma chemical plant software",
+    ],
+  },
+  solutionsScrapAndDowntime: {
+    absoluteTitle: "AI to Reduce Scrap and Downtime in Indian Plants | Stamped",
+    description:
+      "AI for industrial plants in India that finds where scrap and downtime start, using the SCADA, MES, ERP and quality data you already record.",
+    path: "/solutions/scrap-and-downtime",
+    keywords: [
+      "reduce scrap manufacturing India",
+      "reduce downtime manufacturing",
+      "AI for plant operations",
+      "predictive quality manufacturing India",
+    ],
+  },
+  solutionsEnergyOptimization: {
+    absoluteTitle: "Energy Optimization for Forging and Auto Plants | Stamped",
+    description:
+      "Manufacturing energy optimization for forging and auto-component plants: furnace holding, reheats, compressed air and demand peaks, from data you already log.",
+    path: "/solutions/energy-optimization",
+    keywords: [
+      "manufacturing energy optimization",
+      "forging plant energy",
+      "energy efficiency manufacturing India",
+    ],
+  },
+  solutionsPredictiveMaintenance: {
+    absoluteTitle: "Predictive Maintenance for Forging and Auto Plants | Stamped",
+    description:
+      "Predictive maintenance for auto-component and forging plants, with no new vibration sensors. Stamped reads existing PLC, SCADA and maintenance logs.",
+    path: "/solutions/predictive-maintenance",
+    keywords: ["predictive maintenance manufacturing", "forging plant maintenance", "AI for plant operations"],
+  },
+  compareIndustrialAi: {
+    absoluteTitle: "Industrial AI vs Dashboards vs MES and SCADA | Stamped",
+    description:
+      "A buyer's guide comparing dashboards and BI, MES and SCADA, point predictive maintenance sensors and industrial AI that works alongside existing systems.",
+    path: "/compare/industrial-ai-vs-mes-scada-dashboards",
+    keywords: [
+      "industrial AI vs MES",
+      "AI vs SCADA",
+      "manufacturing dashboards vs AI",
+      "MES ERP SCADA convergence",
     ],
   },
 } as const satisfies Record<string, PageSeoConfig>;
