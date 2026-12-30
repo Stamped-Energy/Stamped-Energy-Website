@@ -63,7 +63,7 @@ const areas: SolutionArea[] = [
     method: {
       heading: "How a change reaches your line",
       paragraph:
-        "Stamped's world model holds an abstract understanding of the dynamics of machines and processes, and learns how each line runs from its own history, combining the physics of the process with what past runs show. A new setting is tried on the model before it is tried on parts.",
+        "Stamped's world model holds an abstract understanding of the dynamics of machines and processes, how heat, load, wear and flow move through a plant, and learns how each line runs from its own history, combining the physics of the process with what past runs show. A new setting is tried on the model before it is tried on parts.",
       steps: [
         { title: "Find loss", text: "A loss already happening, named in your plant's own words." },
         {
@@ -109,7 +109,7 @@ const areas: SolutionArea[] = [
         id: "how",
         question: "How does Stamped improve a process?",
         answer:
-          "Stamped's world model holds an abstract understanding of the dynamics of machines and processes, and learns each line from its own history, combining the physics of the process with what past runs show. A better setting, control rule or restart routine is tried on that model first, then shown to your process engineer with the record behind it.",
+          "Stamped's world model learns each line from its own history, combining the physics of the process with what past runs show. A better setting, control rule or restart routine is tried on that model first, then shown to your process engineer with the record behind it.",
       },
       {
         id: "losses",

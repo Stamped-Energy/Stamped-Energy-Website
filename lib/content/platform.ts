@@ -127,7 +127,7 @@ export const platformContent = {
     eyebrow: "Models",
     title: "Models built around the way your plant runs",
     description:
-      "Stamped's world model holds an abstract understanding of the dynamics of machines and processes, and it learns your plant from its own history, from sensor and lab data to the physics of each process, so normal means normal for your machines, products and shifts, and energy is counted inside each of them.",
+      "Stamped's world model holds an abstract understanding of the dynamics of machines and processes, how heat, load, wear and flow move through a plant, and it learns your plant from its own history, from sensor and lab data to the physics of each process, so normal means normal for your machines, products and shifts, and energy is counted inside each of them.",
     items: [
       {
         id: "process",
