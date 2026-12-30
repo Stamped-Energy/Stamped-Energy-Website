@@ -15,8 +15,8 @@ export const pharmaIndustryPage: IndustryPageData = {
     title: "Batches made right the first time, with QA keeping every release decision.",
     lead:
       "Stamped finds what could run better across granulation, drying and compression. First deployments are in auto components; in pharma we start with a site survey and a written read-out.",
-    imageSrc: "/industries/plant/pharma/cleanroom.jpg",
-    imageAlt: "Pharmaceutical manufacturing cleanroom",
+    imageSrc: "/industries/plant/pharma/filling-line.jpg",
+    imageAlt: "Vial filling line in a pharmaceutical manufacturing hall",
   },
   loss: {
     heading: "Where batch-to-batch drift, rejections and utility waste begin",
