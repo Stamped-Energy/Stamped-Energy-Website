@@ -2,7 +2,7 @@
 
 ## Current Phase
 
-**Small block machines are icons only (ADR-073)** on branch `design/deck-document-kits`: replaced everywhere they were pictures, and the build refuses them above 64px. Open: detailed drawings for die casting, gear cutting, paint and welding.
+**Small block machines are icons only (ADR-073)** on branch `design/deck-document-kits`: replaced everywhere they were pictures, and the build refuses them above 64px. Deferred by the owner: ten detailed machine drawings, listed under "To be drawn" in `design-library/machines/README.md`.
 
 **Action cards (ADR-072)** on branch `design/deck-document-kits`: three card formats and ten visuals, used in the deck, proposal, landing and datasheet starters and in three patterns. The kit now has 50 patterns, 16 starters and 35 charts. Not done: an engineer's check of the example figures.
 

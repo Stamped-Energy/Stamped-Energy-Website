@@ -156,7 +156,7 @@ One HTML page, one shot in each section. Open it in a browser to watch, `build` 
 
 The command also gives the crop for each large machine and says what its orange part is. Read that before you label it.
 
-The 18 detailed machines cover forging, heat treatment, machining, moulding and utilities. There is none for die casting, gear cutting, paint, welding, raw mill or silo. If a machine is missing, use the client's own photograph with their consent, a count, or plain `steps`. Never fill the gap with a small block machine.
+The 18 detailed machines cover forging, heat treatment, machining, moulding and utilities. There is none for die casting, gear cutting, paint, welding, raw mill or silo; the full list is under "To be drawn" in [`machines/README.md`](machines/README.md). If a machine is missing, use the client's own photograph with their consent, a count, or plain `steps`. Never fill the gap with a small block machine.
 
 ## When nothing fits
 
