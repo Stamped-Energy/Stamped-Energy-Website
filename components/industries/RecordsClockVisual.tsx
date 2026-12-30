@@ -80,7 +80,7 @@ export function RecordsClockVisual({ rows }: RecordsClockVisualProps) {
           viewBox="0 0 1240 444"
           className="block h-auto w-full"
           role="img"
-          aria-label="Five plant record lanes (PLC, lab sheets, MES, sub-meters, ERP) aligning on one shared 11:40 shift clock and converging into one world model"
+          aria-label="Five plant record lanes (PLC, lab sheets, MES, sub-meters, ERP) meeting at one 11:40 event and powering one world model"
         >
           <defs>
             <clipPath id="irc-lanes-clip" clipPathUnits="userSpaceOnUse">
