@@ -1,3 +1,4 @@
+import { IndustryScrollScene } from "@/components/industries/IndustryScrollScene";
 import type { IndustryRecordRow } from "@/lib/content/industry-page-types";
 
 const INK = "#0B0E11";
@@ -56,7 +57,7 @@ export function RecordsClockVisual({ rows }: RecordsClockVisualProps) {
   ];
 
   return (
-    <div className="border-y border-[#D6D8DC] bg-white">
+    <IndustryScrollScene className="border-y border-[#D6D8DC] bg-white" start="top 85%" end="bottom 60%">
       {/* Clean hairline instrument header */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E6E8EB] px-5 py-3.5 md:px-7">
         <span className="font-display text-[0.98rem] font-medium text-[#0B0E11]">
@@ -81,6 +82,14 @@ export function RecordsClockVisual({ rows }: RecordsClockVisualProps) {
           role="img"
           aria-label="Five plant record lanes (PLC, lab sheets, MES, sub-meters, ERP) aligning on one shared 11:40 shift clock and converging into one world model"
         >
+          <defs>
+            <clipPath id="irc-lanes-clip" clipPathUnits="userSpaceOnUse">
+              <rect className="irc-lanes" x={LANE_L} y={0} width={LANE_W} height={444} />
+            </clipPath>
+            <clipPath id="irc-event-clip" clipPathUnits="userSpaceOnUse">
+              <rect className="irc-event" x={0} y={0} width={1240} height={444} />
+            </clipPath>
+          </defs>
           {/* Shift time ruler background */}
           <rect x={LANE_L} y={14} width={LANE_W} height={36} fill={PLATE} />
           <line x1={24} y1={RULER_Y + 4} x2={LANE_R} y2={RULER_Y + 4} stroke={RULE} strokeWidth={1} />
@@ -96,6 +105,7 @@ export function RecordsClockVisual({ rows }: RecordsClockVisualProps) {
             return (
               <g key={lbl}>
                 <line
+                  clipPath={isHot ? "url(#irc-event-clip)" : undefined}
                   x1={x}
                   y1={RULER_Y + 4}
                   x2={x}
@@ -156,6 +166,7 @@ export function RecordsClockVisual({ rows }: RecordsClockVisualProps) {
                   {row.clockStamp ?? "Shift log"}
                 </text>
 
+                <g clipPath="url(#irc-lanes-clip)">
                 {/* Lane 0: Continuous PLC pyrometer waveform with safe band & orange excursion */}
                 {idx === 0 ? (
                   <g>
@@ -341,20 +352,25 @@ export function RecordsClockVisual({ rows }: RecordsClockVisualProps) {
                   </g>
                 ) : null}
 
+                </g>
+
                 {/* Right-edge alignment node + bezier convergence into World Model */}
-                <circle cx={LANE_R} cy={cy} r={3} fill={INK} />
+                <circle className="irc-node" cx={LANE_R} cy={cy} r={3} fill={INK} />
                 <path
+                  className="irc-link"
+                  pathLength={1}
                   d={`M ${LANE_R} ${cy} C ${LANE_R + 52} ${cy}, ${MODEL_X - 52} ${targetY}, ${MODEL_X} ${targetY}`}
                   fill="none"
                   stroke={idx <= 1 ? HOT : "#B8BCC2"}
                   strokeWidth={idx <= 1 ? 1.4 : 1}
                   strokeOpacity={idx <= 1 ? 0.9 : 0.8}
                 />
-                <circle cx={MODEL_X} cy={targetY} r={3} fill={idx <= 1 ? HOT : INK} />
+                <circle className="irc-node" cx={MODEL_X} cy={targetY} r={3} fill={idx <= 1 ? HOT : INK} />
               </g>
             );
           })}
 
+          <g className="irc-model">
           {/* World model architectural readout plate (no nested rounded box chrome) */}
           <rect x={MODEL_X} y={MODEL_Y} width={MODEL_W} height={MODEL_H} fill={PLATE} />
           <line x1={MODEL_X} y1={MODEL_Y} x2={MODEL_X + MODEL_W} y2={MODEL_Y} stroke={INK} strokeWidth={2} />
@@ -408,6 +424,7 @@ export function RecordsClockVisual({ rows }: RecordsClockVisualProps) {
           <text x={MODEL_X + 20} y={MODEL_Y + MODEL_H - 18} fontFamily={SANS} fontSize={12} fill={GREY}>
             Ready for all four agents
           </text>
+          </g>
         </svg>
       </div>
 
@@ -433,6 +450,6 @@ export function RecordsClockVisual({ rows }: RecordsClockVisualProps) {
           </p>
         </li>
       </ul>
-    </div>
+    </IndustryScrollScene>
   );
 }

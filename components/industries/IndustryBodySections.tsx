@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { IndustryScrollScene } from "@/components/industries/IndustryScrollScene";
+import { ScrollDriftCard } from "@/components/v2/shared/ScrollMotion";
 import { AgentMiniChart } from "@/components/industries/AgentMiniChart";
 import { ProcessStringsVisual } from "@/components/industries/ProcessStringsVisual";
 import { RecordsClockVisual } from "@/components/industries/RecordsClockVisual";
@@ -33,7 +35,7 @@ export function IndustryLossStages({ page }: { page: IndustryPageData }) {
             <h2 className="max-w-[20ch] font-display text-[clamp(2rem,4.4vw,3.9rem)] font-medium leading-[1.03] tracking-[-0.04em] text-[#0B0E11]">
               {page.loss.heading}
             </h2>
-            <p className="max-w-[40ch] text-[1.04rem] leading-7 text-[#5C6168] lg:pb-1">
+            <p className="max-w-[40ch] text-[1.05rem] leading-7 text-[#5C6168] lg:pb-1">
               {page.loss.intro}
             </p>
           </div>
@@ -54,6 +56,7 @@ export function IndustryLossStages({ page }: { page: IndustryPageData }) {
             const action = stage.captureShort ?? stage.howWeCapture;
 
             return (
+              <ScrollDriftCard key={stage.id} className="flex flex-col" yFrom={36}>
               <article
                 key={stage.id}
                 className="flex flex-col overflow-hidden rounded-2xl border border-[#E6E8EB] bg-[#F5F5F6]"
@@ -90,6 +93,7 @@ export function IndustryLossStages({ page }: { page: IndustryPageData }) {
                   </p>
                 </div>
               </article>
+              </ScrollDriftCard>
             );
           })}
         </div>
@@ -106,7 +110,7 @@ export function IndustryRecordsSection({ page }: { page: IndustryPageData }) {
           <h2 className="max-w-[16ch] font-display text-[clamp(2rem,4.4vw,3.9rem)] font-medium leading-[1.03] tracking-[-0.04em] text-[#0B0E11]">
             {page.records.heading}
           </h2>
-          <p className="max-w-[54ch] text-[1.04rem] leading-7 text-[#5C6168] lg:pb-1">
+          <p className="max-w-[54ch] text-[1.05rem] leading-7 text-[#5C6168] lg:pb-1">
             {page.records.intro}
           </p>
         </div>
@@ -127,7 +131,7 @@ export function IndustryAgentsGrid({ page }: { page: IndustryPageData }) {
           <h2 className="max-w-[18ch] font-display text-[clamp(2rem,4.4vw,3.9rem)] font-medium leading-[1.03] tracking-[-0.04em] text-[#0B0E11]">
             {page.agents.heading}
           </h2>
-          <p className="max-w-[42ch] text-[1.04rem] leading-7 text-[#5C6168] lg:pb-1">
+          <p className="max-w-[42ch] text-[1.05rem] leading-7 text-[#5C6168] lg:pb-1">
             {page.agents.intro}
           </p>
         </div>
@@ -157,15 +161,15 @@ export function IndustryAgentsGrid({ page }: { page: IndustryPageData }) {
                   </div>
                 </div>
 
-                <div className={chartFirst ? "xl:order-1" : ""}>
+                <ScrollDriftCard className={chartFirst ? "xl:order-1" : undefined} yFrom={40}>
                   <AgentMiniChart agentId={cell.id} chartConfig={cell.chartConfig} />
-                </div>
+                </ScrollDriftCard>
               </article>
             );
           })}
         </div>
 
-        <p className="mt-5 text-left text-[0.85rem] text-[#5C6168] sm:text-right">
+        <p className="mt-5 text-left text-[0.9rem] text-[#5C6168] sm:text-right">
           Illustrative charts. Energy is counted inside all four agents.
         </p>
       </div>
@@ -206,9 +210,10 @@ export function IndustryResultsSection({ page }: { page: IndustryPageData }) {
               </div>
             </div>
 
+            <IndustryScrollScene start="top 88%" end="bottom 62%">
             <svg
               viewBox="0 0 260 260"
-              className="mt-7 block h-auto w-full"
+              className="irs-grid mt-7 block h-auto w-full"
               role="img"
               aria-label="100 parts grid: 60 black squares and 40 orange squares showing up to 40 percent less scrap"
             >
@@ -229,6 +234,7 @@ export function IndustryResultsSection({ page }: { page: IndustryPageData }) {
                 );
               })}
             </svg>
+            </IndustryScrollScene>
 
             <p className="mt-5 text-[0.9rem] leading-6 text-[#5C6168]">
               100 parts that used to be scrapped. The orange ones are now good.
@@ -285,7 +291,7 @@ export function IndustryStartBand({ page }: { page: IndustryPageData }) {
             {heading}
           </h2>
           {page.results.howWeStart ? (
-            <p className="max-w-[42ch] text-[1.04rem] leading-7 text-white/75 lg:pb-1">
+            <p className="max-w-[42ch] text-[1.05rem] leading-7 text-white/75 lg:pb-1">
               {page.results.howWeStart}
             </p>
           ) : null}
