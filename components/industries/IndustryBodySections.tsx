@@ -33,7 +33,7 @@ export function IndustryLossStages({ page }: { page: IndustryPageData }) {
             <h2 className="max-w-[20ch] font-display text-[clamp(2rem,4.4vw,3.9rem)] font-medium leading-[1.03] tracking-[-0.04em] text-[#0B0E11]">
               {page.loss.heading}
             </h2>
-            <p className="max-w-[40ch] text-[1.04rem] leading-7 text-[#5C6168] lg:pb-1">
+            <p className="max-w-[40ch] text-[1.05rem] leading-7 text-[#5C6168] lg:pb-1">
               {page.loss.intro}
             </p>
           </div>
@@ -106,7 +106,7 @@ export function IndustryRecordsSection({ page }: { page: IndustryPageData }) {
           <h2 className="max-w-[16ch] font-display text-[clamp(2rem,4.4vw,3.9rem)] font-medium leading-[1.03] tracking-[-0.04em] text-[#0B0E11]">
             {page.records.heading}
           </h2>
-          <p className="max-w-[54ch] text-[1.04rem] leading-7 text-[#5C6168] lg:pb-1">
+          <p className="max-w-[54ch] text-[1.05rem] leading-7 text-[#5C6168] lg:pb-1">
             {page.records.intro}
           </p>
         </div>
@@ -127,7 +127,7 @@ export function IndustryAgentsGrid({ page }: { page: IndustryPageData }) {
           <h2 className="max-w-[18ch] font-display text-[clamp(2rem,4.4vw,3.9rem)] font-medium leading-[1.03] tracking-[-0.04em] text-[#0B0E11]">
             {page.agents.heading}
           </h2>
-          <p className="max-w-[42ch] text-[1.04rem] leading-7 text-[#5C6168] lg:pb-1">
+          <p className="max-w-[42ch] text-[1.05rem] leading-7 text-[#5C6168] lg:pb-1">
             {page.agents.intro}
           </p>
         </div>
@@ -287,7 +287,7 @@ export function IndustryStartBand({ page }: { page: IndustryPageData }) {
             {heading}
           </h2>
           {page.results.howWeStart ? (
-            <p className="max-w-[42ch] text-[1.04rem] leading-7 text-white/75 lg:pb-1">
+            <p className="max-w-[42ch] text-[1.05rem] leading-7 text-white/75 lg:pb-1">
               {page.results.howWeStart}
             </p>
           ) : null}

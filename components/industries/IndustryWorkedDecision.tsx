@@ -240,7 +240,7 @@ export function IndustryWorkedDecision({ worked }: IndustryWorkedDecisionProps) 
           <h2 className="max-w-[20ch] font-display text-[clamp(2rem,4.4vw,3.9rem)] font-medium leading-[1.03] tracking-[-0.04em] text-[#0B0E11]">
             {worked.sectionHeading}
           </h2>
-          <p className="max-w-[42ch] text-[1.04rem] leading-7 text-[#5C6168] lg:pb-1">
+          <p className="max-w-[42ch] text-[1.05rem] leading-7 text-[#5C6168] lg:pb-1">
             {worked.sectionIntro}
           </p>
         </div>

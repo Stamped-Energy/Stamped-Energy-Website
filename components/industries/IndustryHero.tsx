@@ -29,10 +29,10 @@ export function IndustryHero({ breadcrumbLabel, title, lead, imageSrc, imageAlt 
         </nav>
 
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,23rem)] lg:items-end lg:gap-14">
-          <h1 className="max-w-[20ch] text-balance font-display text-[clamp(2.45rem,4.9vw,4.65rem)] font-medium leading-[0.99] tracking-[-0.045em] text-[#0B0E11]">
+          <h1 className="max-w-[20ch] text-balance font-display text-[clamp(2.7rem,7vw,6.6rem)] font-medium leading-[0.97] tracking-[-0.048em] text-[#0B0E11]">
             {title}
           </h1>
-          <p className="max-w-[34ch] text-[1.06rem] leading-7 text-[#5C6168] lg:pb-1.5">{lead}</p>
+          <p className="max-w-[36ch] text-[1.05rem] leading-7 text-[#5C6168] lg:pb-1.5">{lead}</p>
         </div>
       </div>
 
