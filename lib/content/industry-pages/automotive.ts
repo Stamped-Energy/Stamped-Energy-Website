@@ -20,8 +20,8 @@ export const automotiveIndustryPage: IndustryPageData = {
     title: "Forging, heat treatment, casting and machining, run as one plant.",
     lead:
       "Stamped finds what could run better on your line and tests each change first. Built for forging, heat treatment, casting and machining.",
-    imageSrc: "/images/stock/hot-metal-worker.jpg",
-    imageAlt: "Glowing forged steel billet clamped inside a closed-die forging press",
+    imageSrc: "/brand/v2/story-hot-bar.jpg",
+    imageAlt: "Glowing heated steel billet moving along a roller line out of a reheating furnace",
   },
   loss: {
     heading: "Where scrap, press stops and energy waste begin",

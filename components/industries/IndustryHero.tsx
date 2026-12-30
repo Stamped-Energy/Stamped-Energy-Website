@@ -16,28 +16,28 @@ type IndustryHeroProps = {
  */
 export function IndustryHero({ breadcrumbLabel, title, lead, imageSrc, imageAlt }: IndustryHeroProps) {
   return (
-    <header data-nav-theme="light" className="bg-white text-on-surface">
+    <header data-nav-theme="light" className="bg-white text-[#0B0E11]">
       <div className="mx-auto max-w-[1400px] px-5 pb-9 pt-28 sm:px-6 md:pb-12 md:pt-40 lg:px-10">
-        <nav aria-label="Breadcrumb" className="mb-5 font-display text-[0.95rem] text-on-surface-variant">
-          <Link href="/industries" className="transition-colors hover:text-on-surface">
+        <nav aria-label="Breadcrumb" className="mb-5 font-display text-[0.95rem] text-[#5C6168]">
+          <Link href="/industries" className="transition-colors hover:text-[#0B0E11]">
             Industries
           </Link>
-          <span aria-hidden className="mx-2 text-on-surface/35">
+          <span aria-hidden className="mx-2 text-[#0B0E11]/35">
             /
           </span>
-          <span className="text-on-surface">{breadcrumbLabel}</span>
+          <span className="text-[#0B0E11]">{breadcrumbLabel}</span>
         </nav>
 
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,23rem)] lg:items-end lg:gap-14">
-          <h1 className="max-w-[20ch] text-balance font-display text-[clamp(2.45rem,4.9vw,4.65rem)] font-medium leading-[0.99] tracking-[-0.045em] text-on-surface">
+          <h1 className="max-w-[20ch] text-balance font-display text-[clamp(2.45rem,4.9vw,4.65rem)] font-medium leading-[0.99] tracking-[-0.045em] text-[#0B0E11]">
             {title}
           </h1>
-          <p className="max-w-[34ch] text-[1.06rem] leading-7 text-on-surface-variant lg:pb-1.5">{lead}</p>
+          <p className="max-w-[34ch] text-[1.06rem] leading-7 text-[#5C6168] lg:pb-1.5">{lead}</p>
         </div>
       </div>
 
       <div className="mx-auto max-w-[1400px] px-5 pb-4 sm:px-6 md:pb-8 lg:px-10">
-        <div className="relative aspect-[16/9] max-h-[640px] w-full overflow-hidden rounded-[22px] bg-secondary md:rounded-[28px]">
+        <div className="relative aspect-[16/9] max-h-[640px] w-full overflow-hidden rounded-[22px] bg-[#0B0E11] md:rounded-[28px]">
           <Image
             src={imageSrc}
             alt={imageAlt}

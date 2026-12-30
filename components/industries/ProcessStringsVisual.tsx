@@ -7,9 +7,9 @@ type ProcessStringsVisualProps = {
 const PARTS = 46;
 const SAMPLES = 140;
 const W = 1000;
-const H = 196;
-const TOP = 20;
-const BOT = 176;
+const H = 204;
+const TOP = 26;
+const BOT = 180;
 const MID = (TOP + BOT) / 2;
 
 const f = (n: number) => n.toFixed(1);
@@ -48,60 +48,36 @@ function computeStrands(stageCount: number, spread: readonly number[], intervent
   const rows = Array.from({ length: PARTS }, (_, i) => {
     const lane = ((i + 0.5) / PARTS) * 2 - 1;
     const pace = 4.6 + ((i * 7) % 11) * 0.55;
-    const ph = i * 2.399;
-    return (x: number) => (lane * 0.68 + 0.32 * Math.sin((x / W) * pace + ph)) * wide(x);
+    const offset = ((i * 19) % 23) * 0.27;
+    const points: [number, number][] = [];
+    for (let j = 0; j <= SAMPLES; j++) {
+      const x = (j / SAMPLES) * W;
+      const w = wide(x);
+      const wave = 0.055 * Math.sin(pace * (x / W) + offset) * (0.4 + 0.6 * w);
+      points.push([x, lane * w + wave]);
+    }
+    const outside = Math.abs(points[SAMPLES][1]) > 1;
+    return { points, outside };
   });
 
-  const pts = rows.map((fn) =>
-    Array.from({ length: SAMPLES + 1 }, (_, k) => {
-      const x = (W * k) / SAMPLES;
-      return [x, fn(x)] as const;
-    }),
-  );
+  const maxY = Math.max(1.22, ...rows.flatMap((r) => r.points.map((p) => Math.abs(p[1]))));
+  const Y = (v: number) => MID - (v / maxY) * ((BOT - TOP) / 2);
+  const X = (stageIdx: number) => W * (0.125 + (0.75 * stageIdx) / Math.max(1, stageCount - 1));
 
-  let maxAbs = 1.15;
-  for (const row of pts) {
-    for (const [, v] of row) {
-      const a = Math.abs(v);
-      if (a > maxAbs) maxAbs = a;
-    }
-  }
+  const toPath = (points: [number, number][]) =>
+    "M" + points.map(([x, v]) => `${f(x)} ${f(Y(v))}`).join("L");
 
-  const Y = (v: number) => MID + (v / maxAbs) * ((BOT - TOP) / 2);
-  const X = (i: number) => W * (0.125 + (0.75 * i) / Math.max(1, stageCount - 1));
-
-  const basePaths = pts.map((row) => "M" + row.map(([x, v]) => `${f(x)} ${f(Y(v))}`).join("L"));
-
-  const outPaths: string[] = [];
-  for (const row of pts) {
-    let d = "";
-    let on = false;
-    for (let k = 0; k < row.length; k++) {
-      const [x, v] = row[k];
-      const out = Math.abs(v) > 1;
-      const prev = row[k - 1];
-      if (prev && out !== on) {
-        const side = (out ? v : prev[1]) > 0 ? 1 : -1;
-        const h = (side - prev[1]) / (v - prev[1]);
-        const ix = prev[0] + (x - prev[0]) * h;
-        d += (out ? "M" : "L") + `${f(ix)} ${f(Y(side))}`;
-      }
-      if (out) {
-        d += ((d && on) || prev ? "L" : "M") + `${f(x)} ${f(Y(v))}`;
-      }
-      on = out;
-    }
-    if (d) outPaths.push(d);
-  }
-
-  const outsideCount = pts.filter((row) => Math.abs(row[row.length - 1][1]) > 1).length;
-  const interventionX = interventionAt !== undefined ? X(interventionAt) : null;
+  const basePaths = rows.filter((r) => !r.outside).map((r) => toPath(r.points));
+  const outPaths = rows.filter((r) => r.outside).map((r) => toPath(r.points));
+  const outsideCount = outPaths.length;
+  const interventionX =
+    interventionAt !== undefined ? W * (0.125 + (0.75 * interventionAt) / Math.max(1, stageCount - 1)) : null;
 
   return { basePaths, outPaths, outsideCount, Y, X, interventionX };
 }
 
 function splitStageLabel(raw: string): { title: string; note: string } {
-  const match = raw.match(/^([^(]+)\(([^)]+)\)$/);
+  const match = /^([^(]+)\(([^)]+)\)$/.exec(raw.trim());
   if (!match) return { title: raw.trim(), note: "" };
   const title = match[1].trim();
   const noteRaw = match[2].trim();
@@ -134,29 +110,38 @@ function StringsPanel({
   const parsedStages = track.stages.map(splitStageLabel);
 
   return (
-    <div className="space-y-3">
+    <div className="border-t border-[#E6E8EB] pt-6">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <p className="font-display text-[1.15rem] font-medium tracking-[-0.02em] text-on-surface md:text-[1.25rem]">
+        <p className="font-display text-[1.2rem] font-medium tracking-[-0.025em] text-[#0B0E11] md:text-[1.35rem]">
           {track.label}
         </p>
         <p
           className={
             mode === "drift"
-              ? "font-display text-[0.95rem] font-medium text-[#C2361F]"
-              : "font-display text-[0.95rem] font-medium text-on-surface"
+              ? "text-[0.95rem] font-medium text-[#C2361F]"
+              : "text-[0.95rem] font-medium text-[#0B0E11]"
           }
         >
-          {mode === "drift" ? `${outsideCount} of ${PARTS} end outside` : `All ${PARTS} end inside`}
+          {mode === "drift" ? (
+            <>
+              <span className="font-mono tabular-nums">{outsideCount}</span> of{" "}
+              <span className="font-mono tabular-nums">{PARTS}</span> end outside limits
+            </>
+          ) : (
+            <>
+              All <span className="font-mono tabular-nums">{PARTS}</span> stay inside limits
+            </>
+          )}
         </p>
       </div>
 
-      <div className="overflow-hidden rounded-xl border border-outline-variant bg-white px-2 pt-3 pb-2 md:px-4 md:pt-4">
-        <div className="mb-1 flex items-center justify-between px-1 text-[0.78rem] text-[#5C6168]">
-          <span>Limits</span>
+      <div className="mt-4">
+        <div className="mb-1.5 flex items-center justify-between text-[0.82rem] text-[#5C6168]">
+          <span>Signed spec band</span>
           {mode === "caught" ? (
-            <span className="font-display font-medium text-on-surface">Corrected at first stage</span>
+            <span className="font-medium text-[#0B0E11]">Corrected at first stage</span>
           ) : (
-            <span>Spec band</span>
+            <span>Drift compounds downstream</span>
           )}
         </div>
         <svg
@@ -165,33 +150,52 @@ function StringsPanel({
           role="img"
           aria-label={`${track.label}: ${mode === "drift" ? `${outsideCount} of ${PARTS} parts drift outside limits` : `all ${PARTS} parts stay inside limits`}`}
         >
-          <rect x={0} y={Y(-1)} width={W} height={Y(1) - Y(-1)} fill="#F6F6F7" />
+          {/* Spec band subtle plate */}
+          <rect x={0} y={Y(-1)} width={W} height={Y(1) - Y(-1)} fill="#F5F5F6" />
+
+          {/* Top & bottom frame hairlines */}
+          <line x1={0} y1={TOP - 8} x2={W} y2={TOP - 8} stroke="#E6E8EB" strokeWidth={0.75} />
+          <line x1={0} y1={BOT + 8} x2={W} y2={BOT + 8} stroke="#E6E8EB" strokeWidth={0.75} />
+
+          {/* Stage vertical hairlines + precision top/bottom instrument ticks */}
           {parsedStages.map((s, i) => (
-            <line key={s.title} x1={X(i)} y1={TOP} x2={X(i)} y2={BOT} stroke="#D6D8DC" strokeWidth={1} />
+            <g key={s.title}>
+              <line x1={X(i)} y1={TOP - 8} x2={X(i)} y2={BOT + 8} stroke="#D6D8DC" strokeWidth={0.85} />
+              <line x1={X(i)} y1={TOP - 13} x2={X(i)} y2={TOP - 8} stroke="#0B0E11" strokeWidth={1.1} />
+              <line x1={X(i)} y1={BOT + 8} x2={X(i)} y2={BOT + 13} stroke="#0B0E11" strokeWidth={1.1} />
+            </g>
           ))}
-          <line x1={0} y1={Y(-1)} x2={W} y2={Y(-1)} stroke="#0B0E11" strokeWidth={1.25} strokeDasharray="5 6" />
-          <line x1={0} y1={Y(1)} x2={W} y2={Y(1)} stroke="#0B0E11" strokeWidth={1.25} strokeDasharray="5 6" />
+
+          {/* Upper and lower spec limit dashed rules */}
+          <line x1={0} y1={Y(-1)} x2={W} y2={Y(-1)} stroke="#0B0E11" strokeWidth={1.15} strokeDasharray="4 5" />
+          <line x1={0} y1={Y(1)} x2={W} y2={Y(1)} stroke="#0B0E11" strokeWidth={1.15} strokeDasharray="4 5" />
+
+          {/* In-spec strands */}
           {basePaths.map((d, i) => (
-            <path key={i} d={d} fill="none" stroke="#5C6168" strokeWidth={1.05} strokeOpacity={0.72} />
+            <path key={i} d={d} fill="none" stroke="#5C6168" strokeWidth={1.0} strokeOpacity={0.68} />
           ))}
+
+          {/* Out-of-spec strands (single orange focal mark) */}
           {outPaths.map((d, i) => (
             <path key={i} d={d} fill="none" stroke="#F75440" strokeWidth={1.55} />
           ))}
+
+          {/* Early correction marker */}
           {interventionX !== null ? (
             <g>
-              <line x1={interventionX} y1={TOP - 6} x2={interventionX} y2={Y(1)} stroke="#0B0E11" strokeWidth={2.5} />
+              <line x1={interventionX} y1={TOP - 8} x2={interventionX} y2={BOT + 8} stroke="#0B0E11" strokeWidth={2} />
               <circle cx={interventionX} cy={MID} r={5} fill="#0B0E11" stroke="#FFFFFF" strokeWidth={2} />
             </g>
           ) : null}
         </svg>
       </div>
 
-      <div className="grid gap-4 pt-1 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0">
+      <div className="mt-3.5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0">
         {parsedStages.map((stage) => (
           <div key={stage.title} className="min-w-0 lg:px-3 lg:text-center">
-            <p className="font-display text-[0.95rem] font-medium leading-snug text-on-surface">{stage.title}</p>
+            <p className="font-display text-[0.95rem] font-medium leading-snug text-[#0B0E11]">{stage.title}</p>
             {stage.note ? (
-              <p className="mt-1 text-[0.88rem] leading-5 text-on-surface-variant">{stage.note}</p>
+              <p className="mt-1 text-[0.86rem] leading-5 text-[#5C6168]">{stage.note}</p>
             ) : null}
           </div>
         ))}
@@ -209,11 +213,11 @@ export function ProcessStringsVisual({ tracks }: ProcessStringsVisualProps) {
   const [drift, caught] = tracks;
 
   return (
-    <figure className="mt-12 space-y-10" aria-labelledby="process-strings-caption">
+    <figure className="mt-12 space-y-10 border-b border-[#E6E8EB] pb-8" aria-labelledby="process-strings-caption">
       <StringsPanel track={drift} mode="drift" />
       <StringsPanel track={caught} mode="caught" />
-      <figcaption id="process-strings-caption" className="text-right text-[0.85rem] text-[#5C6168]">
-        One string is one part in a lot of {PARTS}. Illustrative.
+      <figcaption id="process-strings-caption" className="text-left text-[0.85rem] text-[#5C6168] sm:text-right">
+        One string is one part in a lot of <span className="font-mono tabular-nums">{PARTS}</span>. Illustrative.
       </figcaption>
     </figure>
   );

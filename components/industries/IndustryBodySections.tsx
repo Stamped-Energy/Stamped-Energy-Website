@@ -26,14 +26,14 @@ const DEFAULT_START_STEPS = [
 
 export function IndustryLossStages({ page }: { page: IndustryPageData }) {
   return (
-    <section data-nav-theme="light" className="bg-white py-20 md:py-28">
+    <section data-nav-theme="light" className="bg-white py-20 md:py-24">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
-        <div className="border-t border-on-surface/80 pt-10 md:pt-14">
-          <div className="grid gap-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,26rem)] lg:items-end lg:gap-12">
-            <h2 className="max-w-[20ch] font-display text-[clamp(2rem,4.5vw,3.9rem)] font-medium leading-[1.03] tracking-[-0.04em] text-on-surface">
+        <div className="border-t border-[#0B0E11]/80 pt-10 md:pt-12">
+          <div className="grid gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,26rem)] lg:items-end lg:gap-12">
+            <h2 className="max-w-[20ch] font-display text-[clamp(2rem,4.4vw,3.9rem)] font-medium leading-[1.03] tracking-[-0.04em] text-[#0B0E11]">
               {page.loss.heading}
             </h2>
-            <p className="max-w-[40ch] text-[1.04rem] leading-7 text-on-surface-variant lg:pb-1">
+            <p className="max-w-[40ch] text-[1.04rem] leading-7 text-[#5C6168] lg:pb-1">
               {page.loss.intro}
             </p>
           </div>
@@ -43,7 +43,7 @@ export function IndustryLossStages({ page }: { page: IndustryPageData }) {
 
         <div className="mt-14 grid gap-6 md:grid-cols-2 lg:mt-16 lg:gap-8">
           {page.loss.stages.map((stage) => {
-            const chips =
+            const variablesList =
               stage.chips ??
               stage.variables
                 .split(/,|·/)
@@ -56,10 +56,10 @@ export function IndustryLossStages({ page }: { page: IndustryPageData }) {
             return (
               <article
                 key={stage.id}
-                className="flex flex-col overflow-hidden rounded-2xl border border-outline-variant/80 bg-[#F6F6F7]"
+                className="flex flex-col overflow-hidden rounded-2xl border border-[#E6E8EB] bg-[#F5F5F6]"
               >
                 {stage.visualSrc ? (
-                  <div className="relative flex h-[250px] items-center justify-center bg-white px-6 py-5 sm:h-[290px] md:h-[310px]">
+                  <div className="relative flex h-[250px] items-center justify-center border-b border-[#E6E8EB] bg-white px-6 py-5 sm:h-[280px] md:h-[300px]">
                     <div className="relative h-full w-full max-w-[460px]">
                       <Image
                         src={stage.visualSrc}
@@ -74,22 +74,20 @@ export function IndustryLossStages({ page }: { page: IndustryPageData }) {
                 ) : null}
 
                 <div className="flex flex-1 flex-col p-6 md:p-8">
-                  <h3 className="font-display text-[1.4rem] font-medium leading-snug tracking-[-0.025em] text-on-surface md:text-[1.55rem]">
+                  <h3 className="font-display text-[1.4rem] font-medium leading-snug tracking-[-0.025em] text-[#0B0E11] md:text-[1.55rem]">
                     {stage.title}
                   </h3>
-                  <p className="mt-2.5 max-w-[46ch] text-[0.98rem] leading-6 text-on-surface-variant">{summary}</p>
-                  <p className="mt-3 max-w-[46ch] text-[0.95rem] font-medium leading-6 text-on-surface">{action}</p>
+                  <p className="mt-2.5 max-w-[46ch] text-[0.98rem] leading-6 text-[#5C6168]">{summary}</p>
+                  <p className="mt-3 max-w-[46ch] text-[0.95rem] font-medium leading-6 text-[#0B0E11]">{action}</p>
 
-                  <div className="mt-auto flex flex-wrap gap-1.5 pt-5">
-                    {chips.map((chip) => (
-                      <span
-                        key={chip}
-                        className="rounded-md border border-outline-variant bg-white px-2.5 py-1 font-mono text-[0.74rem] text-[#5C6168]"
-                      >
-                        {chip}
+                  <p className="mt-auto border-t border-[#E6E8EB] pt-4 text-[0.84rem] leading-5 text-[#5C6168]">
+                    {variablesList.map((item, idx) => (
+                      <span key={item}>
+                        {idx > 0 ? <span className="mx-2 text-[#B8BCC2]" aria-hidden>/</span> : null}
+                        <span>{item}</span>
                       </span>
                     ))}
-                  </div>
+                  </p>
                 </div>
               </article>
             );
@@ -102,35 +100,18 @@ export function IndustryLossStages({ page }: { page: IndustryPageData }) {
 
 export function IndustryRecordsSection({ page }: { page: IndustryPageData }) {
   return (
-    <section data-nav-theme="light" className="bg-[#F6F6F7] py-20 md:py-28">
+    <section data-nav-theme="light" className="bg-[#F5F5F6] py-20 md:py-24">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
-        <div className="grid gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,28rem)] lg:items-end lg:gap-12">
-          <h2 className="max-w-[18ch] font-display text-[clamp(1.95rem,4.2vw,3.6rem)] font-medium leading-[1.04] tracking-[-0.038em] text-on-surface">
+        <div className="grid gap-5 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,34rem)] lg:items-end lg:gap-12">
+          <h2 className="max-w-[16ch] font-display text-[clamp(2rem,4.4vw,3.9rem)] font-medium leading-[1.03] tracking-[-0.04em] text-[#0B0E11]">
             {page.records.heading}
           </h2>
-          <div className="lg:pb-1">
-            <p className="max-w-[44ch] text-[1.02rem] leading-7 text-on-surface-variant">{page.records.intro}</p>
-            <p className="mt-3 text-[0.92rem] leading-6 text-on-surface-variant">
-              Read more on{" "}
-              <Link
-                href="/platform"
-                className="border-b border-on-surface/30 font-medium text-on-surface transition-colors hover:border-primary hover:text-primary"
-              >
-                How it works
-              </Link>{" "}
-              and{" "}
-              <Link
-                href="/solutions"
-                className="border-b border-on-surface/30 font-medium text-on-surface transition-colors hover:border-primary hover:text-primary"
-              >
-                Solutions
-              </Link>
-              .
-            </p>
-          </div>
+          <p className="max-w-[54ch] text-[1.04rem] leading-7 text-[#5C6168] lg:pb-1">
+            {page.records.intro}
+          </p>
         </div>
 
-        <div className="mt-12">
+        <div className="mt-10 md:mt-12">
           <RecordsClockVisual rows={page.records.rows} />
         </div>
       </div>
@@ -140,10 +121,10 @@ export function IndustryRecordsSection({ page }: { page: IndustryPageData }) {
 
 export function IndustryAgentsGrid({ page }: { page: IndustryPageData }) {
   return (
-    <section id="industry-agents" data-nav-theme="light" className="bg-white py-16 md:py-20">
+    <section id="industry-agents" data-nav-theme="light" className="bg-white py-20 md:py-24">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,26rem)] lg:items-end lg:gap-12">
-          <h2 className="max-w-[18ch] font-display text-[clamp(2rem,4.5vw,3.9rem)] font-medium leading-[1.03] tracking-[-0.04em] text-[#0B0E11]">
+          <h2 className="max-w-[18ch] font-display text-[clamp(2rem,4.4vw,3.9rem)] font-medium leading-[1.03] tracking-[-0.04em] text-[#0B0E11]">
             {page.agents.heading}
           </h2>
           <p className="max-w-[42ch] text-[1.04rem] leading-7 text-[#5C6168] lg:pb-1">
@@ -196,7 +177,6 @@ export function IndustryAgentsGrid({ page }: { page: IndustryPageData }) {
 
 /**
  * Static editorial results grid matching design-library/reference/deck-results.jpg.
- * Replaces the 3870px sticky FloorFigures runway so there is zero dead white space.
  */
 export function IndustryResultsSection({ page }: { page: IndustryPageData }) {
   if (!page.results.showFloorFigures) return null;
@@ -205,23 +185,23 @@ export function IndustryResultsSection({ page }: { page: IndustryPageData }) {
   const otherFigures = [...rawOtherFigures].sort((a, b) => parseInt(b.value, 10) - parseInt(a.value, 10));
 
   return (
-    <section data-nav-theme="light" className="bg-white py-20 md:py-28">
+    <section data-nav-theme="light" className="bg-white py-20 md:py-24">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <h2 className="max-w-[18ch] font-display text-[clamp(2rem,4.5vw,3.9rem)] font-medium leading-[1.03] tracking-[-0.04em] text-on-surface">
+          <h2 className="max-w-[18ch] font-display text-[clamp(2rem,4.4vw,3.9rem)] font-medium leading-[1.03] tracking-[-0.04em] text-[#0B0E11]">
             Results from plants like yours
           </h2>
           <p className="text-[0.95rem] text-[#5C6168]">{v2HomeContent.figures.source}</p>
         </div>
 
         <div className="mt-12 grid items-start gap-8 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:gap-14">
-          <div className="rounded-2xl bg-[#F6F6F7] p-6 md:p-8">
+          <div className="rounded-2xl bg-[#F5F5F6] p-6 md:p-8">
             <div className="flex flex-wrap items-baseline justify-between gap-4">
-              <p className="font-display text-[clamp(3.2rem,5.2vw,4.75rem)] font-medium leading-none tracking-[-0.045em] text-primary">
+              <p className="font-display text-[clamp(3.2rem,5.2vw,4.75rem)] font-medium leading-none tracking-[-0.045em] text-[#F75440] tabular-nums">
                 {leadFigure.value}
               </p>
               <div className="text-right">
-                <p className="font-display text-[1.1rem] font-medium text-on-surface">
+                <p className="font-display text-[1.1rem] font-medium text-[#0B0E11]">
                   {leadFigure.label.charAt(0).toUpperCase() + leadFigure.label.slice(1)}, up to
                 </p>
                 <p className="mt-0.5 text-[0.9rem] text-[#5C6168]">Quality agent</p>
@@ -257,32 +237,33 @@ export function IndustryResultsSection({ page }: { page: IndustryPageData }) {
             </p>
           </div>
 
-          <ul className="divide-y divide-outline-variant border-t border-on-surface/80">
-            {otherFigures.map((item) => (
-              <li
-                key={item.label}
-                className="grid grid-cols-[6.5rem_minmax(0,1fr)] items-baseline gap-6 py-6 sm:grid-cols-[8.5rem_minmax(0,1fr)] md:py-7"
-              >
-                <p className="font-display text-[clamp(2.25rem,3.6vw,3.3rem)] font-medium leading-none tracking-[-0.04em] text-on-surface">
-                  {item.value}
-                </p>
-                <div>
-                  <p className="font-display text-[1.15rem] font-medium text-on-surface">
-                    {item.label.charAt(0).toUpperCase() + item.label.slice(1)}, up to
-                    
+          <div className="flex flex-col">
+            <ul className="divide-y divide-[#E6E8EB] border-t border-b border-[#0B0E11]/80">
+              {otherFigures.map((item) => (
+                <li
+                  key={item.label}
+                  className="grid grid-cols-[6.5rem_minmax(0,1fr)] items-baseline gap-6 py-6 sm:grid-cols-[8.5rem_minmax(0,1fr)] md:py-7"
+                >
+                  <p className="font-display text-[clamp(2.25rem,3.6vw,3.3rem)] font-medium leading-none tracking-[-0.04em] text-[#0B0E11] tabular-nums">
+                    {item.value}
                   </p>
-                  <p className="mt-1 text-[0.96rem] leading-6 text-on-surface-variant">{item.note}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
+                  <div>
+                    <p className="font-display text-[1.15rem] font-medium text-[#0B0E11]">
+                      {item.label.charAt(0).toUpperCase() + item.label.slice(1)}, up to
+                    </p>
+                    <p className="mt-1 text-[0.96rem] leading-6 text-[#5C6168]">{item.note}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
 
-        {page.results.forgingLineNote ? (
-          <p className="mt-10 border-t border-outline-variant pt-6 text-[0.98rem] leading-7 text-on-surface-variant">
-            {page.results.forgingLineNote}
-          </p>
-        ) : null}
+            {page.results.forgingLineNote ? (
+              <p className="mt-6 text-[0.96rem] leading-7 text-[#5C6168]">
+                {page.results.forgingLineNote}
+              </p>
+            ) : null}
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -299,14 +280,18 @@ export function IndustryStartBand({ page }: { page: IndustryPageData }) {
     : page.results.heading;
 
   return (
-    <section data-nav-theme="dark" className="bg-secondary py-20 text-white md:py-28">
+    <section data-nav-theme="dark" className="bg-[#0B0E11] py-20 text-white md:py-24">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
-        <h2 className="max-w-[18ch] font-display text-[clamp(2rem,4.8vw,4.2rem)] font-medium leading-[1.02] tracking-[-0.04em] text-white">
-          {heading}
-        </h2>
-        {page.results.howWeStart ? (
-          <p className="mt-5 max-w-[58ch] text-[1.05rem] leading-7 text-white/70">{page.results.howWeStart}</p>
-        ) : null}
+        <div className="grid gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,26rem)] lg:items-end lg:gap-12">
+          <h2 className="max-w-[18ch] font-display text-[clamp(2rem,4.4vw,3.9rem)] font-medium leading-[1.03] tracking-[-0.04em] text-white">
+            {heading}
+          </h2>
+          {page.results.howWeStart ? (
+            <p className="max-w-[42ch] text-[1.04rem] leading-7 text-white/75 lg:pb-1">
+              {page.results.howWeStart}
+            </p>
+          ) : null}
+        </div>
 
         <ol className="mt-12 divide-y divide-white/15 border-y border-white/15">
           {steps.map((step) => (
@@ -317,7 +302,7 @@ export function IndustryStartBand({ page }: { page: IndustryPageData }) {
               <h3 className="font-display text-[1.35rem] font-medium tracking-[-0.02em] text-white md:text-[1.5rem]">
                 {step.title}
               </h3>
-              <p className="max-w-[52ch] text-[1rem] leading-7 text-white/70">{step.body}</p>
+              <p className="max-w-[52ch] text-[1rem] leading-7 text-white/75">{step.body}</p>
             </li>
           ))}
         </ol>
@@ -339,28 +324,28 @@ export function IndustryFaqSection({
   if (items.length === 0) return null;
 
   return (
-    <section data-nav-theme="light" className="bg-white py-20 md:py-28">
+    <section data-nav-theme="light" className="bg-white py-20 md:py-24">
       <div className="mx-auto grid max-w-[1400px] gap-12 px-5 sm:px-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16 lg:px-10">
-        <h2 className="h-fit max-w-[14ch] text-balance font-display text-[clamp(2.2rem,4.6vw,4.1rem)] font-medium leading-[1.01] tracking-[-0.038em] text-on-surface lg:sticky lg:top-32">
+        <h2 className="h-fit max-w-[14ch] text-balance font-display text-[clamp(2rem,4.4vw,3.9rem)] font-medium leading-[1.03] tracking-[-0.04em] text-[#0B0E11] lg:sticky lg:top-32">
           Common questions
         </h2>
         <div>
-          <ul className="group/faq divide-y divide-outline-variant border-y border-outline-variant">
+          <ul className="group/faq divide-y divide-[#E6E8EB] border-y border-[#E6E8EB]">
             {items.map((item) => (
               <li key={item.id}>
                 <details name="faq" className="group">
-                  <summary className="cursor-pointer list-none py-6 font-display text-[1.1rem] font-medium text-on-surface transition-[color,opacity] duration-300 marker:content-none hover:text-primary hover:!opacity-100 focus-visible:!opacity-100 group-open:!opacity-100 group-has-[details[open]]/faq:opacity-60 [&::-webkit-details-marker]:hidden">
+                  <summary className="cursor-pointer list-none py-6 font-display text-[1.1rem] font-medium text-[#0B0E11] transition-[color,opacity] duration-300 marker:content-none hover:text-[#F75440] hover:!opacity-100 focus-visible:!opacity-100 group-open:!opacity-100 group-has-[details[open]]/faq:opacity-60 [&::-webkit-details-marker]:hidden">
                     <span className="flex items-start justify-between gap-6">
                       <h3 className="min-w-0 flex-1">{item.question}</h3>
                       <span
-                        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-black/[0.045] font-mono text-base leading-none text-on-surface transition-all duration-300 group-open:rotate-45 group-open:bg-primary group-open:text-white motion-reduce:transition-none"
+                        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-black/[0.045] font-mono text-base leading-none text-[#0B0E11] transition-all duration-300 group-open:rotate-45 group-open:bg-[#F75440] group-open:text-white motion-reduce:transition-none"
                         aria-hidden
                       >
                         +
                       </span>
                     </span>
                   </summary>
-                  <p className="-mt-3 max-w-2xl pb-6 text-[1rem] leading-7 text-on-surface-variant">{item.answer}</p>
+                  <p className="-mt-3 max-w-2xl pb-6 text-[1rem] leading-7 text-[#5C6168]">{item.answer}</p>
                 </details>
               </li>
             ))}
@@ -375,8 +360,8 @@ export function IndustryFaqSection({
 export function OtherIndustriesStrip({ currentSlug }: { currentSlug: string }) {
   const others = INDUSTRY_SLUGS.filter((slug) => slug !== currentSlug);
   return (
-    <nav aria-label="Other industries" className="mt-14 border-t border-outline-variant pt-9">
-      <p className="font-display text-[1.05rem] font-medium text-on-surface">Other industries</p>
+    <nav aria-label="Other industries" className="mt-12 border-t border-[#E6E8EB] pt-8">
+      <p className="font-display text-[1.05rem] font-medium text-[#0B0E11]">Other industries</p>
       <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 md:flex md:flex-wrap md:gap-x-8">
         {others.map((slug) => {
           const other = getIndustryPage(slug);
@@ -385,7 +370,7 @@ export function OtherIndustriesStrip({ currentSlug }: { currentSlug: string }) {
             <li key={slug}>
               <Link
                 href={other.path}
-                className="text-[1rem] text-on-surface underline decoration-on-surface/25 underline-offset-4 transition-colors hover:text-primary hover:decoration-primary"
+                className="text-[1rem] text-[#0B0E11] underline decoration-[#0B0E11]/25 underline-offset-4 transition-colors hover:text-[#F75440] hover:decoration-[#F75440]"
               >
                 {other.breadcrumbLabel}
               </Link>
@@ -395,7 +380,7 @@ export function OtherIndustriesStrip({ currentSlug }: { currentSlug: string }) {
         <li className="col-span-2 md:col-span-1">
           <Link
             href="/industries"
-            className="text-[1rem] text-on-surface underline decoration-on-surface/25 underline-offset-4 transition-colors hover:text-primary hover:decoration-primary"
+            className="text-[1rem] text-[#0B0E11] underline decoration-[#0B0E11]/25 underline-offset-4 transition-colors hover:text-[#F75440] hover:decoration-[#F75440]"
           >
             All industries
           </Link>
