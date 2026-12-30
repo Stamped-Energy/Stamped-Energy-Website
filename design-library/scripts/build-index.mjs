@@ -283,6 +283,14 @@ for (const it of items) {
   byStatus[it.status] = (byStatus[it.status] || 0) + 1;
 }
 
+// Superseded files stay in git history and on disk where the site still links them,
+// but the index lists only current material (design-library/README.md, "Adding to it").
+for (let i = items.length - 1; i >= 0; i--) if (items[i].status === "superseded") items.splice(i, 1);
+for (const k of Object.keys(byType)) delete byType[k];
+for (const k of Object.keys(byStatus)) delete byStatus[k];
+for (const it of items) { byType[it.type] = (byType[it.type] || 0) + 1; byStatus[it.status] = (byStatus[it.status] || 0) + 1; }
+
+
 const output = {
   schemaVersion: 1,
   generatedAt: new Date().toISOString(),

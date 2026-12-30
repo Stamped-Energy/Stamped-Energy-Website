@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T10:22:05.030Z",
+  "generatedAt": "2026-12-30T17:14:52.731Z",
   "repository": "Stamped-Energy/Stamped-Energy-Website",
   "baseBranch": "cursor/v2-editorial-website-9a31",
   "sources": {
@@ -9,7 +9,7 @@
     "website": "804f3829f186d4aba2ed9336e9e4eb065f069728"
   },
   "summary": {
-    "totalEntries": 913,
+    "totalEntries": 907,
     "anatomyMachines": 18,
     "twinMachineArchetypeIcons": 245,
     "twinMachineArchetypes": 49,
@@ -33,16 +33,15 @@
       "website-component": 45,
       "website-motion-legacy": 14,
       "website-mascot": 9,
-      "website-docs": 19,
-      "website-brand-asset": 216,
+      "website-docs": 15,
+      "website-brand-asset": 214,
       "machine-exploded-live": 3,
       "website-data": 1,
       "tokens-canonical": 2
     },
     "byStatus": {
       "canonical": 872,
-      "reference": 35,
-      "superseded": 6
+      "reference": 35
     }
   },
   "items": [
@@ -74,7 +73,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 3462
+      "bytes": 3454
     },
     {
       "id": "lib:start_here.md",
@@ -89,7 +88,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 4962
+      "bytes": 4954
     },
     {
       "id": "lib:web_sections.md",
@@ -119,7 +118,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 14521,
+      "bytes": 14574,
       "notes": "The kit for everything Stamped makes. Start at design-library/collateral/README.md."
     },
     {
@@ -183,7 +182,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 68791,
+      "bytes": 68994,
       "notes": "The kit for everything Stamped makes. Start at design-library/collateral/README.md."
     },
     {
@@ -439,7 +438,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 8408,
+      "bytes": 8417,
       "notes": "The kit for everything Stamped makes. Start at design-library/collateral/README.md."
     },
     {
@@ -615,7 +614,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 571553,
+      "bytes": 567761,
       "notes": "The kit for everything Stamped makes. Start at design-library/collateral/README.md."
     },
     {
@@ -679,7 +678,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 104862,
+      "bytes": 104880,
       "notes": "The kit for everything Stamped makes. Start at design-library/collateral/README.md."
     },
     {
@@ -743,7 +742,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 47032,
+      "bytes": 48305,
       "notes": "The kit for everything Stamped makes. Start at design-library/collateral/README.md."
     },
     {
@@ -983,7 +982,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 43458,
+      "bytes": 43575,
       "notes": "The kit for everything Stamped makes. Start at design-library/collateral/README.md."
     },
     {
@@ -999,7 +998,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 81450,
+      "bytes": 91281,
       "notes": "The kit for everything Stamped makes. Start at design-library/collateral/README.md."
     },
     {
@@ -1623,7 +1622,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 196692,
+      "bytes": 201003,
       "notes": "The kit for everything Stamped makes. Start at design-library/collateral/README.md."
     },
     {
@@ -1783,7 +1782,7 @@
       "dependencies": [],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 22697,
+      "bytes": 23382,
       "notes": "The kit for everything Stamped makes. Start at design-library/collateral/README.md."
     },
     {
@@ -4124,7 +4123,7 @@
       "dependencies": [],
       "licence": "MIT (wheresryan22/anatomy)",
       "whereUsedOnSite": [],
-      "bytes": 1082
+      "bytes": 1061
     },
     {
       "id": "lib:machines/anatomy/kit/audit.mjs",
@@ -4990,7 +4989,7 @@
       "dependencies": [],
       "licence": "MIT (Jérémy Perret) for the bloub base",
       "whereUsedOnSite": [],
-      "bytes": 1093
+      "bytes": 1072
     },
     {
       "id": "lib:mascot/readme.md",
@@ -5037,7 +5036,7 @@
       ],
       "licence": "Stamped Energy (internal)",
       "whereUsedOnSite": [],
-      "bytes": 13807
+      "bytes": 14327
     },
     {
       "id": "lib:scripts/check-bundle-isolation.mjs",
@@ -11217,7 +11216,7 @@
       "whereUsedOnSite": [
         "in-place (lib/mascot/bloub/LICENSE)"
       ],
-      "bytes": 1093
+      "bytes": 1072
     },
     {
       "id": "site:lib/mascot/bloub/decor.ts",
@@ -11418,7 +11417,7 @@
       "whereUsedOnSite": [
         "in-place (docs/design/STATIC_CANVAS_AND_VISUAL_WEIGHT.md)"
       ],
-      "bytes": 58904
+      "bytes": 58964
     },
     {
       "id": "site:docs/design/brand-tokens.md",
@@ -11435,25 +11434,7 @@
       "whereUsedOnSite": [
         "in-place (docs/design/brand-tokens.md)"
       ],
-      "bytes": 15225
-    },
-    {
-      "id": "site:docs/design/how-it-works-page.md",
-      "name": "how-it-works-page.md",
-      "type": "website-docs",
-      "path": "docs/design/how-it-works-page.md",
-      "parts": [],
-      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
-      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
-      "format": "md",
-      "status": "superseded",
-      "dependencies": [],
-      "licence": "Stamped Energy",
-      "whereUsedOnSite": [
-        "in-place (docs/design/how-it-works-page.md)"
-      ],
-      "bytes": 16174,
-      "notes": "Superseded 26 Dec 2026: retired page design from the first version of the site. Use docs/design/QUALITY_BAR.md, docs/design/SCENE_GUIDE.md and DESIGN.md."
+      "bytes": 15248
     },
     {
       "id": "site:docs/design/v2-handoff/forgis_motion_study.md",
@@ -11488,24 +11469,6 @@
         "in-place (docs/design/v2-handoff/STAMPED_WEBSITE_DESIGN_SYSTEM.md)"
       ],
       "bytes": 8637
-    },
-    {
-      "id": "site:docs/design/v2-handoff/motion-prototype.html",
-      "name": "motion-prototype.html",
-      "type": "website-docs",
-      "path": "docs/design/v2-handoff/motion-prototype.html",
-      "parts": [],
-      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
-      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
-      "format": "html",
-      "status": "superseded",
-      "dependencies": [],
-      "licence": "Stamped Energy",
-      "whereUsedOnSite": [
-        "in-place (docs/design/v2-handoff/motion-prototype.html)"
-      ],
-      "bytes": 1143016,
-      "notes": "Superseded 26 Dec 2026: first-handoff motion prototype using retired Inter Tight and IBM Plex Mono and retired Vernier, signal-path and Beethoven motifs. Reference only."
     },
     {
       "id": "site:docs/design/v2-handoff/previews/01-brand-elements-and-beethoven.png",
@@ -11650,42 +11613,6 @@
       ],
       "bytes": 2308,
       "notes": "Reference only, 26 Dec 2026: the 16-band Beethoven motif is retired from page design (DESIGN.md). Kept as a historical record. Do not copy it into new pages."
-    },
-    {
-      "id": "site:docs/design/v2-handoff/svg/v2-03-vernier-datum-ruler.svg",
-      "name": "v2-03-vernier-datum-ruler.svg",
-      "type": "website-docs",
-      "path": "docs/design/v2-handoff/svg/v2-03-vernier-datum-ruler.svg",
-      "parts": [],
-      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
-      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
-      "format": "svg",
-      "status": "superseded",
-      "dependencies": [],
-      "licence": "Stamped Energy",
-      "whereUsedOnSite": [
-        "in-place (docs/design/v2-handoff/svg/v2-03-vernier-datum-ruler.svg)"
-      ],
-      "bytes": 5137,
-      "notes": "Superseded 26 Dec 2026: Vernier rulers are retired from page design (DESIGN.md). Uses retired IBM Plex Mono. Reference only."
-    },
-    {
-      "id": "site:docs/design/v2-handoff/svg/v2-04-signal-path-world-model.svg",
-      "name": "v2-04-signal-path-world-model.svg",
-      "type": "website-docs",
-      "path": "docs/design/v2-handoff/svg/v2-04-signal-path-world-model.svg",
-      "parts": [],
-      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
-      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
-      "format": "svg",
-      "status": "superseded",
-      "dependencies": [],
-      "licence": "Stamped Energy",
-      "whereUsedOnSite": [
-        "in-place (docs/design/v2-handoff/svg/v2-04-signal-path-world-model.svg)"
-      ],
-      "bytes": 2605,
-      "notes": "Superseded 26 Dec 2026: signal-path routing is retired from page design (DESIGN.md). Uses retired Inter Tight and IBM Plex Mono. Reference only."
     },
     {
       "id": "site:public/brand/v2/about-film-1440.mp4",
@@ -15405,42 +15332,6 @@
       ],
       "bytes": 2308,
       "notes": "Reference only, 26 Dec 2026: the 16-band Beethoven motif is retired from page design (DESIGN.md). Kept as a historical record. Do not copy it into new pages."
-    },
-    {
-      "id": "site:public/brand/v2/v2-03-vernier-datum-ruler.svg",
-      "name": "v2-03-vernier-datum-ruler.svg",
-      "type": "website-brand-asset",
-      "path": "public/brand/v2/v2-03-vernier-datum-ruler.svg",
-      "parts": [],
-      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
-      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
-      "format": "svg",
-      "status": "superseded",
-      "dependencies": [],
-      "licence": "Stamped Energy",
-      "whereUsedOnSite": [
-        "in-place (public/brand/v2/v2-03-vernier-datum-ruler.svg)"
-      ],
-      "bytes": 5137,
-      "notes": "Superseded 26 Dec 2026: Vernier rulers are retired from page design (DESIGN.md). Uses retired IBM Plex Mono. Reference only."
-    },
-    {
-      "id": "site:public/brand/v2/v2-04-signal-path-world-model.svg",
-      "name": "v2-04-signal-path-world-model.svg",
-      "type": "website-brand-asset",
-      "path": "public/brand/v2/v2-04-signal-path-world-model.svg",
-      "parts": [],
-      "sourceRepo": "Stamped-Energy/Stamped-Energy-Website",
-      "sourceCommit": "804f3829f186d4aba2ed9336e9e4eb065f069728",
-      "format": "svg",
-      "status": "superseded",
-      "dependencies": [],
-      "licence": "Stamped Energy",
-      "whereUsedOnSite": [
-        "in-place (public/brand/v2/v2-04-signal-path-world-model.svg)"
-      ],
-      "bytes": 2605,
-      "notes": "Superseded 26 Dec 2026: signal-path routing is retired from page design (DESIGN.md). Uses retired Inter Tight and IBM Plex Mono. Reference only."
     },
     {
       "id": "site:lib/content/exploded-machines.ts",
