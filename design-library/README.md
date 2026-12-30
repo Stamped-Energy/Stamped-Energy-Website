@@ -13,10 +13,10 @@ Everything an agent or designer needs to make something for Stamped that looks r
 | [`START_HERE.md`](START_HERE.md) | Where to begin, and the rules that hold everywhere | Everything |
 | [`IDEAS.md`](IDEAS.md) | What to show, how to show it, and an order that works for each kind of piece | Choosing before you design |
 | [`WEB_SECTIONS.md`](WEB_SECTIONS.md) | Which live section of stamped.work says what | Website pages |
-| [`collateral/`](collateral/README.md) | The kit: 50 patterns, 16 starters, 34 charts, 78 drawings, and one command that builds, checks and exports | Decks, documents, films, posts, print, email, stand-alone pages |
+| [`collateral/`](collateral/README.md) | The kit: 50 patterns, 16 starters, 35 charts, 78 drawings, and one command that builds, checks and exports | Decks, documents, films, posts, print, email, stand-alone pages |
 | [`kit/`](kit/README.md) | Approved frames of the site, scene starter files, plant drawings and preview tools | New website scenes |
 | [`machines/`](machines/README.md) | 18 detailed machines, light and dark, with the code that draws them | One machine, shown large |
-| [`twin-kit/prototype-kit/`](twin-kit/prototype-kit/README.md) | 49 small machines, and a tool that draws a plant floor from a layout file | Process lines, plant maps. The floor tool draws flows in green, a product colour: make them ink in a deck or document |
+| [`twin-kit/prototype-kit/`](twin-kit/prototype-kit/README.md) | 49 block machines, and a tool that draws a plant floor from a layout file | Icons only, 64px or smaller. Never the picture in a deck, post, page or print. The floor tool draws flows in green, a product colour: make them ink in a deck or document |
 | [`mascot/`](mascot/README.md) | The mascot, its poses and its rules | One friendly moment, at most |
 | `share-image/` | The picture shown when a link to the site is shared | Social cards |
 | `scripts/` | Index builder and checks | After any change here |

@@ -1167,3 +1167,14 @@ The owner's likes and dislikes are listed in `docs/design/QUALITY_BAR.md` under 
 
 **Trade-offs:** A full card needs room. In a small box use `line`, which drops detail, and give `options` three rows. All figures are illustrative and need an engineer's check.
 
+## ADR-073: The small block machines are icons, never pictures (30 Dec 2026)
+
+**Context:** The owner rejected a small block-drawn hobbing machine on a carousel card as cheap and generic, the second time this kind of figure was turned down. ADR-071 had banned hand-drawn shapes on the page but let the kit's own 49 block machines through.
+
+**Decision:**
+- Pictures are the detailed machine drawings, shown large, or real counts and readings.
+- The block machines stay for use as icons only: 64px or smaller, beside words. The build gives an error above that, and flags any other simple SVG for a person to look at.
+- Replace all of them in `line-map`, `plant-shops`, the landing page, the carousel, the LinkedIn cover and the stall back wall.
+- Add `stamped:machine/<name>/plain` (no orange) and the `stacks` chart, one square for each part.
+
+**Trade-offs:** There are 18 detailed machines and none for die casting, gear cutting, paint or welding. Those need the client's own photograph or a count until someone draws them.

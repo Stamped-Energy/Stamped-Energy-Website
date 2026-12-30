@@ -1,17 +1,18 @@
 // Recolours a machine from design-library/machines/anatomy when a page asks for stamped:machine/<name>/<light|dark>.
-// light: neutral greys with one orange part, the one the model reads. dark: white and grey only, because orange never sits on obsidian.
+// light: neutral greys with one orange part, the one the model reads. plain: the same with no orange, for the machines beside the one that matters. dark: white and grey only, because orange never sits on obsidian.
 import fs from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
 const DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../machines/anatomy");
 const grey = n => "#" + Math.round(n).toString(16).padStart(2, "0").repeat(3);
 const lum = h => { const [r, g, b] = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); return .3 * r + .59 * g + .11 * b; };
 export function machine(name, ground) {
+  const plain = ground === "plain"; if (plain) ground = "light";
   const src = path.join(DIR, name, `assembled-${ground}.svg`);
   if (!fs.existsSync(src)) throw new Error(`No machine "${name}/${ground}". Machines: ${fs.readdirSync(DIR).filter(d => fs.existsSync(path.join(DIR, d, "assembled-light.svg"))).join(", ")}`);
   const dark = ground === "dark";
   return fs.readFileSync(src, "utf8").replace(/<\?xml[^>]*\?>\s*/, "")
     .replace(/<path[^>]*filter="url\([^)]*\)"[^>]*\/>/g, "").replace(/<filter[\s\S]*?<\/filter>/g, "")   // no soft halo
     .replace(/<(path|line|circle|ellipse|rect|polyline|polygon|g)\b[^>]*>/g, tag => {
-      const hot = /stroke="#f75440"/i.test(tag);
+      const hot = !plain && /stroke="#f75440"/i.test(tag); if (plain) tag = tag.replace(/#f75440/gi, "#8A8A8A");
       tag = tag.replace(/(stroke|fill)="(#[0-9a-fA-F]{6})"/g, (_, k, h) => {
         if (/^#f75440$/i.test(h)) return `${k}="${dark ? "#FFFFFF" : "#F75440"}"`;
         const v = lum(h); return `${k}="${grey(!dark ? (k === "stroke" ? v * .62 : v) : k === "stroke" ? Math.max(150, v) : v > 128 ? v : Math.max(16, v * .8))}"`;
@@ -24,7 +25,7 @@ const LIB = path.resolve(DIR, "../..");
 const list = (d, re) => [...new Set(fs.readdirSync(path.join(LIB, d)).map(f => f.match(re)?.[1]).filter(Boolean))];
 const pick = (kind, name, names) => { if (!names.includes(name)) throw new Error(`No ${kind} "${name}". Choose from: ${names.join(", ")}`); };
 
-// 49 small machines for maps, process lines and lists. State: normal, focus (orange), quiet, dark (for a black ground).
+// 49 small machines, for use as icons only: 64px or smaller, beside words. The build refuses them any larger. State: normal, focus (orange), quiet, dark (for a black ground).
 const ICONS = "twin-kit/prototype-kit/parts/machines";
 export function icon(name, state = "normal") {
   pick("icon", name, list(ICONS, /^(.+)--normal\.svg$/)); pick("icon state", state, ["normal", "focus", "quiet", "dark"]);

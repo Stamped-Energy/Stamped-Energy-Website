@@ -16,6 +16,7 @@ The owner's words for these are "generic, sloppy AI". Anyone could put them in a
 
 | Never | Use instead |
 |---|---|
+| A small block machine (`stamped:icon`) used as the picture | One large `stamped:machine` drawing, three or four in a row at most, or a count: `plant-shops`, `hour-by-hour` |
 | A part, machine, factory or person drawn from boxes and circles | One of the 78 drawings (`stamped.mjs art`), or the client's own drawing or photograph, used with their consent |
 | A drawn phone or laptop with a small chart inside | The product screen itself, large: `action-card`, `ask-thread` |
 | Steps in a circle, a flywheel, arrows from box to box | A real case moving through time: `one-clock`, `then-now`, `lot-passport` |
@@ -149,13 +150,13 @@ One HTML page, one shot in each section. Open it in a browser to watch, `build` 
 | Kind | Count | Use |
 |---|---|---|
 | `stamped:machine/<name>/light` or `/dark` | 18 | One machine, large. Detailed |
-| `stamped:icon/<name>` with `/focus` `/quiet` `/dark` | 49 | Several machines together: lines, shops, industries. Never larger than about a third of the view |
+| `stamped:icon/<name>` with `/focus` `/quiet` `/dark` | 49 | As icons only: 64px or smaller, beside words. Never the picture in a deck, post, page or print; the build refuses it |
 | `stamped:drawing/<name>` | 5 | The website's plant drawings. Put them wide |
 | `stamped:mascot/<pose>` | 6 | Light moments. Never near a fault, money or a result |
 
 The command also gives the crop for each large machine and says what its orange part is. Read that before you label it.
 
-The small machines cover metal, casting, plastics, paint and batch chemistry. There is no raw mill, preheater or silo. If a machine is missing, use the nearest honest one, plain `steps`, or lead with a chart. Do not draw one by hand and do not call it by the wrong name.
+The 18 detailed machines cover forging, heat treatment, machining, moulding and utilities. There is none for die casting, gear cutting, paint, welding, raw mill or silo. If a machine is missing, use the client's own photograph with their consent, a count, or plain `steps`. Never fill the gap with a small block machine.
 
 ## When nothing fits
 

@@ -12,4 +12,4 @@
 
 **Need one section as its own file?** Run `node design-library/scripts/split-machines.mjs`. It writes `parts/` inside each machine's folder, which git ignores.
 
-For small machines on a line or a map, use the 49 icons in [`../twin-kit/prototype-kit/`](../twin-kit/prototype-kit/README.md). Three exploded drawings used by the website are in `public/brand/v2/machines/exploded/`.
+For a line or a map, use three or four of these drawings, large. The 49 block machines are icons only (64px or smaller, beside words); they are in [`../twin-kit/prototype-kit/`](../twin-kit/prototype-kit/README.md). Three exploded drawings used by the website are in `public/brand/v2/machines/exploded/`.

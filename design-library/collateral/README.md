@@ -7,7 +7,7 @@ One command starts, checks and exports everything Stamped makes outside the live
 | Command | Does |
 |---|---|
 | `ideas "late defect"` | Lists ways to show something. With no words, lists all 48. It understands plain words such as "money" or "late order" |
-| `chart scatter` | Shows the options of a chart, with an example to copy. With no name, lists all 34 |
+| `chart scatter` | Shows the options of a chart, with an example to copy. With no name, lists all 35 |
 | `show one-clock` | Prints a pattern to paste into your file |
 | `new <starter> <file>` | Copies a starter. Add format names to keep only those: `new posts a.html carousel` |
 | `build <file>` | Checks it, then writes HTML, PDF, pictures and a report |
@@ -163,7 +163,7 @@ Every chart is drawn from its numbers, so never draw one by hand. Give it a heig
 
 ## Machines, mark and mascot
 
-- `<img class="machine" src="stamped:machine/<name>/light">`, or `/dark` on black. `stamped.mjs art` lists all 18, with the 49 small machines, 5 drawings and 6 mascot poses. Use at most two in a deck, and pick a machine the client owns. If theirs is not there, use the nearest honest one or lead with a chart of their own number. Do not call it by the wrong name. To enlarge a drawing, trim its margin with the crop that `art` prints: `style="object-view-box:inset(...)"`. `injection-moulding` is a plastics machine; for die casting use the icon `injection-moulder-diecast`.
+- `<img class="machine" src="stamped:machine/<name>/light">`, or `/dark` on black. Add `/plain` for a machine with no orange, beside the one that matters. `stamped.mjs art` lists all 18, with 49 icons, 5 drawings and 6 mascot poses. The icons are for use as icons only, 64px or smaller beside words; the build refuses them as pictures. Use at most two in a deck, and pick a machine the client owns. If theirs is not there, use the nearest honest one or lead with a chart of their own number. Do not call it by the wrong name. To enlarge a drawing, trim its margin with the crop that `art` prints: `style="object-view-box:inset(...)"`. `injection-moulding` is a plastics machine; for die casting use the icon `injection-moulder-diecast`.
 - `stamped:art/mark.svg` in the footer. `stamped:art/mark-white.svg` on the orange close only.
 - `stamped:mascot/<pose>` at most once in a deck, away from data.
 - Your own pictures: save them beside your file and use a normal path. No raw plant photographs, no screenshots of the product.

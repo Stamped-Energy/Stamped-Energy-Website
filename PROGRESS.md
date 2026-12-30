@@ -2,7 +2,9 @@
 
 ## Current Phase
 
-**Action cards (ADR-072)** on branch `design/deck-document-kits`: three card formats and ten visuals, used in the deck, proposal, landing and datasheet starters and in three patterns. The kit now has 50 patterns, 16 starters and 34 charts. Not done: an engineer's check of the example figures.
+**Small block machines are icons only (ADR-073)** on branch `design/deck-document-kits`: replaced everywhere they were pictures, and the build refuses them above 64px. Open: detailed drawings for die casting, gear cutting, paint and welding.
+
+**Action cards (ADR-072)** on branch `design/deck-document-kits`: three card formats and ten visuals, used in the deck, proposal, landing and datasheet starters and in three patterns. The kit now has 50 patterns, 16 starters and 35 charts. Not done: an engineer's check of the example figures.
 
 **A kit for everything Stamped makes (ADR-069)** on branch `design/deck-document-kits`: 48 patterns, 15 starters, 26 charts and 78 drawings for decks, documents, films, posts, print, email and pages, with an ideas guide and a map of the live site's sections. Reviewed independently and corrected. Older folders that nothing used are gone (ADR-070). Next: an engineer checks the example figures, and `stamped-external` points at the kit.
 

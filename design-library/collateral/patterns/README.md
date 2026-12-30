@@ -43,7 +43,7 @@ Ways to show something, grouped by what you want to say. Made by `stamped.mjs ga
 
 | Pattern | Says | Use it for | Not when |
 |---|---|---|---|
-| [`line-map`](../previews/patterns/line-map.jpg) | Where on their line we are talking about | First meetings and scopes. Swap in their real machines, for any industry | We have no drawing of their machines, as with cement or chemicals. Use the large kiln, reactor or vessel, or plain steps |
+| [`line-map`](../previews/patterns/line-map.jpg) | Where on their line we are talking about | First meetings and scopes. Three or four machines, drawn large | We have no drawing of their machines. Use their own layout or photographs, or plain steps |
 | [`made-found`](../previews/patterns/made-found.jpg) | The distance between cause and discovery | Any late-found defect. The best way in to Stamped's story | The defect is caught at the machine |
 | [`then-now`](../previews/patterns/then-now.jpg) | How a normal day changes | Showing the product to people who will use it | You have a measured result; show that |
 | [`limits`](../previews/patterns/limits.jpg) | Unsafe ideas are stopped | Trust and safety questions | It has already appeared in this piece |
@@ -57,7 +57,7 @@ Ways to show something, grouped by what you want to say. Made by `stamped.mjs ga
 | [`machine-large`](../previews/patterns/machine-large.jpg) | This is about your floor | Covers, chapter openers, the slide that names the machine. On black, use /dark and white words only | It is not a machine they own |
 | [`machine-notes`](../previews/patterns/machine-notes.jpg) | What we read, and where | Engineers. Two to four notes. Move the line ends when you change the drawing | You cannot name the real sensor |
 | [`hour-by-hour`](../previews/patterns/hour-by-hour.jpg) | The bad parts were made together, at one time | You have a count for each hour and the rejects gather. Each square is one part, so it is evidence and not an illustration | The rejects are spread evenly |
-| [`plant-shops`](../previews/patterns/plant-shops.jpg) | Where in the whole plant parts are lost | Showing reach across four to eight shops, in the order parts travel | The piece is about a single line |
+| [`plant-shops`](../previews/patterns/plant-shops.jpg) | Where in the whole plant parts are lost | Showing reach across four to eight shops, in the order parts travel | The piece is about a single line, or the counts run past about 150 a shop |
 
 ## Show the evidence
 
