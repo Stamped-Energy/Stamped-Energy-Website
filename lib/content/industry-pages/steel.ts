@@ -14,7 +14,7 @@ export const steelIndustryPage: IndustryPageData = {
   hero: {
     title: "Melt shop, ladle and rolling mill, planned as one.",
     lead:
-      "Stamped finds what could run better across melt, ladle and rolling. First deployments are in auto components; in steel we start with a site survey and a written read-out on your floor.",
+      "Stamped finds what could run better across the melt shop, the ladle and the rolling mill. We started with auto component makers, and in steel we begin with a site survey and a read-out from your melt shop and mill records.",
     imageSrc: "/brand/v2/story-hot-bar.jpg",
     imageAlt: "Glowing heated steel bar moving along a roller line out of a reheating furnace",
   },
@@ -245,7 +245,7 @@ export const steelIndustryPage: IndustryPageData = {
             movedJob: "H-441",
             otherJobs: ["H-438", "H-439", "H-442", "H-440", "H-444"],
             peakRange: "14:00 to 17:00",
-            annotation: "H-441 moves to sister reheat window and finishes before the peak tariff",
+            annotation: "H-441 moves from RF-1 to the sister reheat furnace RF-2 and finishes before the peak tariff",
           },
         },
         bullets: [
@@ -343,6 +343,12 @@ export const steelIndustryPage: IndustryPageData = {
       question: "How does Stamped handle variable scrap and DRI quality?",
       answer:
         "The world model uses recorded charge mixes, heap or supplier tags where available, and how power draw behaves during each heat, so recommendations adapt to actual melt conditions instead of assuming uniform scrap.",
+    },
+    {
+      id: "hot-charging",
+      question: "Can Stamped help with hot charging between the caster and the reheat furnace?",
+      answer:
+        "Yes. The world model tests heat sequences and hot-charging plans against billet entry temperature, reheat fuel and mill pace, so fewer billets cool in the yard and the reheat furnace burns less fuel bringing them back up to rolling temperature.",
     },
   ],
   closing: {

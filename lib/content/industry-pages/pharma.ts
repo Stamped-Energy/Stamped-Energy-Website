@@ -12,9 +12,9 @@ export const pharmaIndustryPage: IndustryPageData = {
     keywords: ["pharmaceutical manufacturing AI", "CPP CQA batch optimisation", "GMP plant operations"],
   },
   hero: {
-    title: "Batches made right the first time, with QA keeping every release decision.",
+    title: "Batches made right the first time, with QA on every release.",
     lead:
-      "Stamped finds what could run better across granulation, drying and compression. First deployments are in auto components; in pharma we start with a site survey and a written read-out.",
+      "Stamped finds what could run better across granulation, drying and compression, while QA keeps every release decision. In pharma the first step is a site survey and a written read-out on your own batch records.",
     imageSrc: "/industries/plant/pharma/filling-line.jpg",
     imageAlt: "Vial filling line in a pharmaceutical manufacturing hall",
   },
@@ -340,6 +340,12 @@ export const pharmaIndustryPage: IndustryPageData = {
       question: "Which other industries does Stamped cover?",
       answer:
         "Besides pharma, Stamped pages cover auto components, steel, cement and chemicals. Each starts the same way: a site survey on your floor and a written read-out from records you already keep.",
+    },
+    {
+      id: "changeovers",
+      question: "Can Stamped help with product changeovers and cleaning between batches?",
+      answer:
+        "Yes. Stamped models each cleaning cycle against past validated clearances and recommends tested rinse endpoints inside your signed cleaning limits, so suites can be ready sooner. QA keeps the release decision.",
     },
   ],
   closing: {

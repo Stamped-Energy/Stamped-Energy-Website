@@ -14,7 +14,7 @@ export const chemicalsIndustryPage: IndustryPageData = {
   hero: {
     title: "Every batch run closer to your best one.",
     lead:
-      "Stamped finds what could run better across reactors and columns. First deployments are in auto components; in chemicals we start with a site survey and a written read-out on your floor.",
+      "Stamped finds what could run better across reactors, distillation columns and the utilities that feed them. Every chemical plant starts with a site survey and a written read-out on its own batch and utility logs.",
     imageSrc: "/industries/plant/chemical/refinery.jpg",
     imageAlt: "Distillation columns and pipework at a chemical plant",
   },
@@ -339,6 +339,12 @@ export const chemicalsIndustryPage: IndustryPageData = {
       question: "Which other industries does Stamped cover?",
       answer:
         "Besides chemicals, Stamped pages cover auto components, steel, cement and pharma. Each starts the same way: a site survey on your floor and a written read-out from records you already keep.",
+    },
+    {
+      id: "utilities",
+      question: "Can Stamped help with steam and cooling utilities as well as the reactors?",
+      answer:
+        "Yes. Steam, cooling water and power are counted inside every recommendation, and the world model tests staggered reactor starts so that simultaneous steam or brine peaks do not drop header pressure and slow the batches on the floor.",
     },
   ],
   closing: {

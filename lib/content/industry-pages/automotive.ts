@@ -17,7 +17,7 @@ export const automotiveIndustryPage: IndustryPageData = {
     ],
   },
   hero: {
-    title: "Forging, heat treatment, casting and machining, run as one plant.",
+    title: "Auto components, forging to machining, run as one plant.",
     lead:
       "Stamped finds what could run better on your line and tests each change first. Built for forging, heat treatment, casting and machining.",
     imageSrc: "/brand/v2/press-steel-hall.jpg",
@@ -327,7 +327,7 @@ export const automotiveIndustryPage: IndustryPageData = {
       id: "timeline",
       question: "How long does it take to see results on a forging or auto component line?",
       answer:
-        "A paid pilot runs 8 to 12 weeks, starting from a site survey and a written read-out on the plant's own records so the team sees the first tested recommendations inside that window.",
+        "Every engagement starts with a site survey and a written read-out on the plant's own records, followed by a paid pilot of 8 to 12 weeks, and the team sees the first tested recommendations inside that window.",
     },
     {
       id: "part-numbers",

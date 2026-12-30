@@ -194,7 +194,7 @@ export function IndustryResultsSection({ page }: { page: IndustryPageData }) {
           <h2 className="max-w-[18ch] font-display text-[clamp(2rem,4.4vw,3.9rem)] font-medium leading-[1.03] tracking-[-0.04em] text-[#0B0E11]">
             {page.results.heading}
           </h2>
-          <p className="text-[0.95rem] text-[#5C6168]">{v2HomeContent.figures.source}</p>
+          <p className="text-[0.95rem] text-[#5C6168]">{"Scrap, downtime, process efficiency, energy costs and orders delivered on time."}</p>
         </div>
 
         <div className="mt-12 grid items-start gap-8 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:gap-14">

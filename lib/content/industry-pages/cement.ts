@@ -12,9 +12,9 @@ export const cementIndustryPage: IndustryPageData = {
     keywords: ["cement kiln AI", "cement plant optimisation India", "free lime kiln control"],
   },
   hero: {
-    title: "A steadier kiln shows up in every tonne.",
+    title: "A steadier kiln and mill show up in every tonne.",
     lead:
-      "Stamped finds what could run better on kiln and mill. First deployments are in auto components; in cement we start with a site survey and a written read-out on your floor.",
+      "Stamped finds what could run better on the kiln, the cooler and the grinding mills. Every cement engagement opens with a site survey and a written read-out from the kiln and mill records you already keep.",
     imageSrc: "/industries/plant/cement/whr-pipes.jpg",
     imageAlt: "Cement plant preheater towers and conveyor galleries",
   },
@@ -340,6 +340,12 @@ export const cementIndustryPage: IndustryPageData = {
       question: "Which other industries does Stamped cover?",
       answer:
         "Besides cement, Stamped pages cover auto components, steel, pharma and chemicals. Each starts the same way: a site survey on your floor and a written read-out from records you already keep.",
+    },
+    {
+      id: "finish-mill",
+      question: "Can Stamped work on the finish mill as well as the kiln?",
+      answer:
+        "Yes. The world model links clinker burning conditions to finish-mill power and Blaine fineness, and tests feed and separator settings that hit the fineness target at lower kWh per tonne.",
     },
   ],
   closing: {
