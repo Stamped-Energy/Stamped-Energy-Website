@@ -450,10 +450,6 @@
   display: inline-block;
 }
 
-.rh[data-reveal="armed"] .rh-inner {
-  transform: translateY(125%);
-}
-
 .rh[data-reveal="in"] .rh-inner {
   transform: none;
   transition: transform 0.95s var(--ease-expo-out);

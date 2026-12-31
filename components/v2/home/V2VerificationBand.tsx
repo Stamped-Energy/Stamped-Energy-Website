@@ -59,7 +59,7 @@ const countAt = (head: number) => {
 /** When each stroke is written, as shares of `--sign`: the name, a lift of the pen, then the line under it. */
 const STROKES = [[0, 0.74], [0.84, 1]] as const;
 
-function Signature({ className = "-mt-[4.6rem] mb-[-0.55rem] ml-1 h-[5rem] w-auto" }: { className?: string }) {
+export function Signature({ className = "-mt-[4.6rem] mb-[-0.55rem] ml-1 h-[5rem] w-auto" }: { className?: string }) {
   const id = useId();
   return (
     <svg viewBox={`0 0 ${SIGNATURE.w} ${SIGNATURE.h}`} className={className} fill="none" aria-hidden>

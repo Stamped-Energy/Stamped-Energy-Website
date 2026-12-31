@@ -15,13 +15,6 @@ const EXPLORE: readonly FooterLink[] = [
   { label: "About", href: "/about" },
 ];
 
-const GUIDES: readonly FooterLink[] = [
-  { label: "Scrap and downtime", href: "/solutions/scrap-and-downtime" },
-  { label: "Energy optimization", href: "/solutions/energy-optimization" },
-  { label: "Predictive maintenance", href: "/solutions/predictive-maintenance" },
-  { label: "AI vs MES and SCADA", href: "/compare/industrial-ai-vs-mes-scada-dashboards" },
-];
-
 const AGENTS: readonly FooterLink[] = [
   { label: "Process", href: "/solutions#process" },
   { label: "Quality", href: "/solutions#quality" },
@@ -60,7 +53,7 @@ export function EditorialFooter() {
     >
       <div className="relative z-10 mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
         <div className="grid gap-12 border-t border-white/50 pb-12 pt-10 md:pb-16 md:pt-14 lg:grid-cols-12 lg:gap-x-8">
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-4">
             <Link
               href="/"
               aria-label="Stamped home"
@@ -76,10 +69,9 @@ export function EditorialFooter() {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-2 lg:col-span-7 lg:grid-cols-4 lg:gap-x-8">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-2 lg:col-span-8 lg:grid-cols-[repeat(3,auto)] lg:justify-between lg:gap-x-12">
             <LinkList title="Explore" links={EXPLORE} />
             <LinkList title="Agents" titleHref="/solutions" links={AGENTS} />
-            <LinkList title="Guides" links={GUIDES} />
             <div className="col-span-2 sm:col-span-1">
               <p className={TITLE}>Contact</p>
               <ul className="mt-3 md:mt-4">

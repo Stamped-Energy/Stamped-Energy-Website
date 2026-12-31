@@ -2,6 +2,8 @@
 
 ## Current Phase
 
+**Six industry pages (PR 57),** including plastics and injection moulding. Reviewed on desktop, phone, reduced motion and without JavaScript. Open: an engineer's check of the example figures.
+
 **Strings, a counted chart of tried fixes and a website recipe (ADR-074)** on branch `design/library-review-fixes` (PR 55, on top of PR 54): fixes from the cold test of the library. Library greys are neutral; the live website still uses blue-slate greys and awaits the owner's decision (ADR-074). Open: hero text contrast on the live site.
 
 **Small block machines are icons only (ADR-073)** on branch `design/deck-document-kits`: replaced everywhere they were pictures, and the build refuses them above 64px. Deferred by the owner: ten detailed machine drawings, listed under "To be drawn" in `design-library/machines/README.md`.
@@ -125,3 +127,7 @@
 ## Push / PR readiness
 
 `main` is ahead of origin with ADR-023/024/025 About, origin-story, and copy-canon work. Push when requested or at auto-push threshold. Submodule `external/` brand files are local until stamped-external is committed and the pin is bumped.
+
+## Industry pages brought up to the site's standard (31 Dec 2026, ADR-075)
+
+Done on the industry pages branch. Production build passes with the type step off, because `schema-dts` is not installed on this computer. The example card figures need an engineer's check.

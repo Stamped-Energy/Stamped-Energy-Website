@@ -11,19 +11,26 @@ import { useTrack } from "@/lib/motion/useTrack";
 type EditorialPageHeroProps = {
   title: string;
   description: string;
+  /** Quiet breadcrumb line above the H1 (crawlable internal link). */
+  breadcrumb?: ReactNode;
   imageSrc?: string;
   imageAlt?: string;
   /** A short loop that starts on the picture. */
   film?: Film;
   /** Replaces the photograph with a drawn scene. */
   children?: ReactNode;
+  /** Align the lead with the top of the H1 block on large screens. */
+  leadAlign?: "end" | "start";
+  /** Keep the longer industry headlines to three lines on phones, with the same page margins. */
+  compactPhoneTitle?: boolean;
+  desktopBreakAfter?: number[];
 };
 
 /**
  * Page opening: one large statement on white, then a picture that widens to the full screen as the
  * page moves. The statement is readable before any script runs.
  */
-export function EditorialPageHero({ title, description, imageSrc, imageAlt = "", film, children }: EditorialPageHeroProps) {
+export function EditorialPageHero({ title, description, breadcrumb, imageSrc, imageAlt = "", film, children, leadAlign = "end", compactPhoneTitle = false, desktopBreakAfter }: EditorialPageHeroProps) {
   const frameRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLDivElement>(null);
 
@@ -47,15 +54,20 @@ export function EditorialPageHero({ title, description, imageSrc, imageAlt = "",
   return (
     <header data-nav-theme="light" className="bg-white text-on-surface">
       <div className="mx-auto max-w-[1400px] px-5 pb-10 pt-28 sm:px-6 md:pb-16 md:pt-44 lg:px-10">
-        <div className="grid gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,21rem)] lg:items-end lg:gap-16">
+        {breadcrumb}
+        <div className={`grid gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,21rem)] lg:gap-16 ${leadAlign === "start" ? "lg:items-start" : "lg:items-end"}`}>
           <RevealHeading
             as="h1"
             immediate
-            className="max-w-[16ch] text-balance font-display text-[clamp(2.7rem,7vw,6.6rem)] font-medium leading-[0.97] tracking-[-0.048em]"
+            desktopBreakAfter={desktopBreakAfter}
+            className={"max-w-[16ch] text-balance font-display text-[clamp(2.7rem,7vw,6.6rem)] font-medium leading-[0.97] tracking-[-0.048em]" + (compactPhoneTitle ? " max-sm:max-w-none max-sm:text-[clamp(1.9rem,9.2vw,2.6rem)]" : "")}
           >
             {title}
           </RevealHeading>
-          <p style={{ ["--enter-delay" as string]: "0.45s" }} className="v2-enter max-w-[36ch] text-[1.05rem] leading-7 text-on-surface-variant lg:pb-3">
+          <p
+            style={{ ["--enter-delay" as string]: "0.45s" }}
+            className={`v2-enter max-w-[36ch] text-[1.05rem] leading-7 text-on-surface-variant ${leadAlign === "start" ? "lg:pt-[0.35em]" : "lg:pb-3"}`}
+          >
             {description}
           </p>
         </div>

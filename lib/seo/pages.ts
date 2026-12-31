@@ -92,9 +92,9 @@ export const PAGE_SEO = {
     keywords: ["book a site survey", "manufacturing efficiency survey India", "AI for plant operations"],
   },
   industries: {
-    absoluteTitle: "AI for auto component, steel and cement plants | Stamped",
+    absoluteTitle: "Industries we serve: AI for plant operations | Stamped",
     description:
-      "AI for plant operations in auto components, steel, cement, pharma and chemicals. The process changes from plant to plant, the way we model it does not.",
+      "AI for plant operations across auto components, steel, cement, pharma, chemicals and plastics moulding. One dedicated page per industry; each starts with the records the plant already keeps.",
     path: "/industries",
     keywords: [
       "industrial AI companies in India",
@@ -102,6 +102,7 @@ export const PAGE_SEO = {
       "forging plant software India",
       "heat treatment software India",
       "steel cement pharma chemical plant software",
+      "plastics injection molding plant software",
     ],
   },
   solutionsScrapAndDowntime: {

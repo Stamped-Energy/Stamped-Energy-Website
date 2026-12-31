@@ -19,7 +19,6 @@ const POINTS = [
   { name: "Inspection", before: "Lot is scrapped", after: "Lot ships" },
 ] as const;
 
-const AT = [0.08, 0.29, 0.5, 0.71, 0.92] as const;
 /** Reduced motion: the uncaught stop, then the caught one. */
 const STILLS = [0.46, 1] as const;
 /** The agreed limits, as a share of the drawing's half height. */
@@ -28,7 +27,57 @@ const LIMIT = 0.46;
 const STRANDS = Array.from({ length: 46 }, (_, i) => ({ lane: ((i + 0.5) / 46) * 2 - 1, pace: 7 + ((i * 7) % 11) * 0.9, phase: (i * 2.399) % (Math.PI * 2) }));
 const step = (p: number, from: number, to: number) => smootherstep((p - from) / (to - from));
 
-export function DriftScene() {
+/** How far the lot has spread by this point along the line. Caught early, it closes up again. */
+const spreadAt = (x: number, caughtAt: number | null) =>
+  caughtAt === null ? 0.1 + 0.95 * smootherstep((x - 0.06) / 0.94) ** 0.9 : 0.1 + 0.3 * Math.exp(-(((x - caughtAt) / 0.085) ** 2));
+
+/** One finished picture of the lot, for readers without JavaScript. */
+function Still({ caughtAt, stations }: { caughtAt: number | null; stations: readonly number[] }) {
+  const Y = (y: number) => 120 + y * 112;
+  const paths = STRANDS.map((q) =>
+    Array.from({ length: 65 }, (_, i) => {
+      const x = i / 64;
+      const own = q.lane * 0.68 + 0.32 * Math.sin(x * q.pace + q.phase);
+      return `${i ? "L" : "M"}${(x * 1000).toFixed(1)} ${Y(own * spreadAt(x, caughtAt)).toFixed(1)}`;
+    }).join(""),
+  ).join("");
+  const id = caughtAt === null ? "outside-loose" : "outside-caught";
+  return (
+    <svg viewBox="0 0 1000 240" preserveAspectRatio="none" className="mt-3 h-[180px] w-full sm:h-auto" aria-hidden>
+      <clipPath id={id}>
+        <rect x="0" y="0" width="1000" height={Y(-LIMIT)} />
+        <rect x="0" y={Y(LIMIT)} width="1000" height={240 - Y(LIMIT)} />
+      </clipPath>
+      <rect x="0" y={Y(-LIMIT)} width="1000" height={Y(LIMIT) - Y(-LIMIT)} fill="#F6F6F7" />
+      <path d={`M0 ${Y(-LIMIT)}H1000M0 ${Y(LIMIT)}H1000`} stroke="#0B0E11" strokeOpacity="0.5" strokeDasharray="5 6" />
+      <path d={paths} fill="none" stroke="#0B0E11" strokeOpacity="0.72" vectorEffect="non-scaling-stroke" />
+      <path d={paths} fill="none" stroke="#F75440" strokeWidth="1.6" vectorEffect="non-scaling-stroke" clipPath={`url(#${id})`} />
+      {stations.map((x) => (
+        <path key={x} d={`M${x * 1000} 8V232`} stroke="#0B0E11" strokeOpacity="0.5" />
+      ))}
+    </svg>
+  );
+}
+
+type DriftPoint = { name: string; before: string; after: string };
+
+type DriftSceneProps = {
+  /** The stop that nobody catches, then the same one caught. */
+  titles?: readonly [string, string];
+  points?: readonly DriftPoint[];
+  id?: string;
+  /** Where along the line the correction is made, as a share of its length. */
+  caughtAt?: number;
+  /** A short sentence under the headline. */
+  lead?: string;
+  note?: string;
+};
+
+const TITLES = ["A six-minute stop becomes a scrapped lot.", "Caught at the heater, the lot ships."] as const;
+
+export function DriftScene({ titles = TITLES, points = POINTS, id = "one-line", caughtAt = 0.17, lead, note = "" }: DriftSceneProps = {}) {
+  // Stations are spread evenly from the first to the last step.
+  const AT = points.map((_, i) => 0.08 + (i * 0.84) / Math.max(1, points.length - 1));
   const trackRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const titleRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -42,23 +91,26 @@ export function DriftScene() {
       el.style.opacity = on.toFixed(3);
       el.style.transform = `translate3d(0, ${((i === 0 ? -1 : 1) * (1 - on) * 22).toFixed(1)}px, 0)`;
     });
-    const head = p < 0.56 ? step(p, 0, 0.46) * 1.05 : step(p, 0.6, 0.94) * 1.05;
     pointRefs.current.forEach((el, i) => {
       if (!el) return;
-      const lit = clamp((head - AT[i] + 0.06) / 0.08);
+      const advance = Math.min(1, step(p, 0.52, 0.94) * 1.05);
+      const lit = p < 0.52 ? clamp((step(p, 0, 0.46) * 1.05 - AT[i] + 0.06) / 0.08) : 1;
+      const changed = p < 0.52 ? 0 : p >= 0.94 ? 1 : advance >= AT[i] ? 1 : 0;
       el.style.setProperty("--lit", lit.toFixed(3));
-      el.style.setProperty("--swap", (p < 0.56 ? 0 : 1).toString());
+      el.style.setProperty("--swap", changed.toFixed(3));
     });
   }, { restSteps: STILLS });
 
   usePlantCanvas(canvasRef, (ctx, w, h, seconds) => {
-    const p = progress.current;
+    const position = progress.current;
+    const drawPass = (p: number, opacity: number, overlay = false, wipe?: number) => {
+
     const wide = w >= 700;
     const L = wide ? w : h;
     const S = wide ? h : w * 0.34;
     const second = p >= 0.56;
-    const head = Math.min(1, second ? step(p, 0.6, 0.94) * 1.05 : step(p, 0, 0.46) * 1.05);
-    const fade = p > 0.46 && p < 0.6 ? clamp(Math.abs(p - 0.56) / 0.08) : 1;
+    const head = wipe ?? Math.min(1, second ? step(p, 0.6, 0.94) * 1.05 : step(p, 0, 0.46) * 1.05);
+    const fade = opacity;
     // `x` runs along the line, `y` across it from -1 to 1. On a phone the line runs downwards.
     const at = (x: number, y: number): [number, number] => (wide ? [x * L, S * (0.5 + y * 0.48)] : [S * (0.5 + y * 0.48), x * L]);
     const area = (x0: number, y0: number, x1: number, y1: number) => {
@@ -68,7 +120,7 @@ export function DriftScene() {
     };
     /** How far the lot has spread by this point. Caught at the heater, it closes up again. */
     const spread = (x: number) =>
-      second ? 0.1 + 0.3 * Math.exp(-(((x - 0.17) / 0.085) ** 2)) : 0.1 + 0.95 * smootherstep((x - 0.06) / 0.94) ** 0.9;
+      second ? 0.1 + 0.3 * Math.exp(-(((x - caughtAt) / 0.085) ** 2)) : 0.1 + 0.95 * smootherstep((x - 0.06) / 0.94) ** 0.9;
 
     ctx.fillStyle = "#F6F6F7";
     ctx.fillRect(...area(0, -LIMIT, 1, LIMIT));
@@ -82,6 +134,7 @@ export function DriftScene() {
       ctx.stroke();
     }
     ctx.setLineDash([]);
+
 
     // One strand for each billet in the lot.
     const reach = Math.max(...Array.from({ length: 41 }, (_, i) => spread((i / 40) * head)));
@@ -116,8 +169,7 @@ export function DriftScene() {
         ctx.save();
         ctx.beginPath();
         ctx.rect(...area(0, side * LIMIT, 1, side * 1.1));
-        ctx.fillStyle = "#FFFFFF";
-        ctx.fill();
+        if (!overlay) { ctx.fillStyle = "#FFFFFF"; ctx.fill(); }
         ctx.clip();
         ctx.strokeStyle = "#F75440";
         ctx.lineWidth = wide ? 1.7 : 1.3;
@@ -144,17 +196,65 @@ export function DriftScene() {
       ctx.lineTo(...at(x, 1));
       ctx.stroke();
     });
-    ctx.font = `500 ${wide ? 14 : 11}px ${getComputedStyle(ctx.canvas).fontFamily}`;
-    ctx.fillStyle = "#475569";
-    if (wide) ctx.fillText("Inside the limits", 0, at(0, -LIMIT)[1] - 10);
+      ctx.globalAlpha = 1;
+    };
+    if (position >= 0.52 && position < 0.94) {
+      // The corrected pass wipes across the first one, with no empty band between them.
+      const wide = w >= 700;
+      const advance = Math.min(1, step(position, 0.52, 0.94) * 1.05);
+      for (const incoming of [false, true]) {
+        ctx.save();
+        ctx.beginPath();
+        const from = incoming ? 0 : advance;
+        const to = incoming ? advance : 1;
+        if (wide) ctx.rect(from * w, 0, (to - from) * w, h);
+        else ctx.rect(0, from * h, w, (to - from) * h);
+        ctx.clip();
+        if (incoming) drawPass(Math.max(position, 0.56), 1, true, advance);
+        else drawPass(0.46, 1);
+        ctx.restore();
+      }
+    } else {
+      drawPass(position, 1);
+    }
+    ctx.font = "500 14px " + getComputedStyle(ctx.canvas).fontFamily;
+    ctx.fillStyle = "#5C6168";
+    if (w >= 700) ctx.fillText("Inside the limits", 0, h * (0.5 - LIMIT * 0.48) - 10);
   });
 
   return (
-    <section ref={trackRef} id="one-line" data-nav-theme="light" className="relative min-h-[320svh] scroll-mt-20 bg-white md:min-h-[360svh] motion-reduce:min-h-[200svh]!">
+    <>
+    <noscript>
+      <section id={id} data-nav-theme="light" className="scroll-mt-20 bg-white py-20">
+        <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
+          {titles.map((title, i) => (
+            <div key={title} className="mb-14">
+              <h2 className="max-w-[20ch] font-display text-[clamp(2rem,4.4vw,3.9rem)] font-medium leading-[1.03] tracking-[-0.04em] text-on-surface">{title}</h2>
+              {i === 0 && lead ? <p className="mt-4 max-w-[60ch] text-[1.05rem] leading-7 text-on-surface-variant">{lead}</p> : null}
+              <Still caughtAt={i ? caughtAt : null} stations={AT} />
+              <ul className="relative mt-3 grid gap-4 lg:block lg:h-[5.5rem]">
+                {points.map((pt, k) => (
+                  <li
+                    key={pt.name}
+                    style={{ ["--at" as string]: AT[k] * 100 + "%" }}
+                    className="text-[0.95rem] leading-6 text-on-surface-variant lg:absolute lg:left-[var(--at)] lg:top-0 lg:w-[16%] lg:-translate-x-1/2 lg:text-center"
+                  >
+                    <span className="block font-display font-medium text-on-surface">{pt.name}</span>
+                    {i ? pt.after : pt.before}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          {note ? <p className="text-[0.88rem] text-on-surface-variant">{note}</p> : null}
+        </div>
+      </section>
+    </noscript>
+    <section ref={trackRef} id={id} data-nav-theme="light" className="relative min-h-[320svh] scroll-mt-20 bg-white md:min-h-[360svh] motion-reduce:min-h-[200svh]! [@media(scripting:none)]:hidden">
       <div className="sticky top-0 flex h-[100dvh] min-h-[600px] flex-col overflow-hidden pb-5 pt-20 md:min-h-[640px] md:pb-14 md:pt-28">
         <div className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col px-5 sm:px-6 lg:px-10">
           <div className="grid font-display text-[clamp(2.1rem,5vw,4.6rem)] font-medium leading-[1] tracking-[-0.04em] text-on-surface">
-            {["A six-minute stop becomes a scrapped lot.", "Caught at the heater, the lot ships."].map((title, i) => (
+            {titles.map((title, i) => (
               <div
                 key={title}
                 ref={(el) => {
@@ -168,10 +268,12 @@ export function DriftScene() {
             ))}
           </div>
 
+          {lead ? <p className="mt-4 hidden max-w-[60ch] text-[1.05rem] leading-7 text-on-surface-variant md:block">{lead}</p> : null}
+
           <div className="relative mt-8 min-h-0 flex-1">
-            <canvas ref={canvasRef} className="font-display absolute inset-0 h-full w-full md:bottom-auto md:h-[calc(100%-6.5rem)]" aria-hidden />
-            <ul className="absolute inset-0 md:bottom-0 md:top-auto md:h-[6rem]">
-              {POINTS.map((pt, i) => (
+            <canvas ref={canvasRef} className="font-display absolute inset-0 h-full w-full md:bottom-auto md:h-[calc(100%-8.5rem)]" aria-hidden />
+            <ul className="absolute inset-0 md:bottom-0 md:top-auto md:h-[8rem]">
+              {points.map((pt, i) => (
                 <li
                   key={pt.name}
                   ref={(el) => {
@@ -191,9 +293,10 @@ export function DriftScene() {
               ))}
             </ul>
           </div>
-          <p className="mt-4 text-[0.88rem] text-on-surface-variant">Example data.</p>
+          {note ? <p className="mt-4 text-[0.88rem] text-on-surface-variant">{note}</p> : null}
         </div>
       </div>
     </section>
+    </>
   );
 }

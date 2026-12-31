@@ -1,5 +1,4 @@
 import { V2ClosingBand } from "@/components/v2/home/V2ClosingBand";
-import { BuyerGuidesStrip } from "@/components/v2/pages/BuyerGuidesStrip";
 import { IndustriesIndex } from "@/components/industries/IndustriesIndex";
 import { EditorialPageHero } from "@/components/v2/pages/EditorialPageHero";
 import { FaqSection } from "@/components/ui/FaqSection";
@@ -11,7 +10,7 @@ export function IndustriesHubPage() {
     <>
       <EditorialPageHero
         title="Different plants. The same way in."
-        description="We start with auto components. Any plant that records its process can be modelled the same way."
+        description="Any plant that records its process can be modelled the same way."
         imageSrc="/images/industries-opener.webp"
         imageAlt="Columns, stacks and pipework of a large process plant"
       />
@@ -23,7 +22,6 @@ export function IndustriesHubPage() {
           </RevealHeading>
         </div>
       </section>
-      <BuyerGuidesStrip />
       <FaqSection id="faq" items={industriesFaq} title="Before you decide it fits" className="bg-[#F6F6F7]" />
       <V2ClosingBand />
     </>

@@ -6,7 +6,7 @@ import { platformContent } from "@/lib/content/platform";
 import { navLinks } from "@/lib/content/site";
 import { solutionsContent } from "@/lib/content/solutions";
 import { v2HomeContent } from "@/lib/content/v2-home";
-import { VERTICAL_SLUGS, getVerticalPage } from "@/lib/content/vertical-pages";
+import { INDUSTRY_SLUGS, getIndustryPage } from "@/lib/content/industry-pages";
 import { formatLlmsProductsSection, STAMPED_SUITE_NAME } from "@/lib/seo/brand";
 import { COMPANY_LINKEDIN_URL, SEO_KEYWORDS, SHOWCASE_URL } from "@/lib/seo/constants";
 import { BLOG_POST_SEO_META_DESCRIPTION } from "@/lib/seo/blog-post-titles";
@@ -76,7 +76,7 @@ function pushAboutTheNameSection(lines: string[], siteUrl: string): void {
   lines.push(
     `- Suite: ${STAMPED_SUITE_NAME} — product lines cover process, quality, production and planning, maintenance, control and energy.`,
   );
-  lines.push("- Agent pages under /solutions/ and industry pages under /industries/ now redirect (308) to sections of /solutions and /industries.");
+  lines.push("- Solution agents are on /solutions#process (and related anchors). Dedicated industry pages live at /industries/automotive, /industries/steel, /industries/cement, /industries/pharma, /industries/chemicals, and /industries/plastics.");
   pushBlank(lines);
 }
 
@@ -202,6 +202,15 @@ export function buildLlmsTxtBody(): string {
   }
   pushBlank(lines);
 
+  lines.push("## Industries");
+  pushBlank(lines);
+  for (const slug of INDUSTRY_SLUGS) {
+    const page = getIndustryPage(slug);
+    if (!page) continue;
+    lines.push(`- [${page.seo.absoluteTitle}](${SITE_URL}${page.path}): ${page.seo.description}`);
+  }
+  pushBlank(lines);
+
   lines.push("## Homepage snapshot");
   pushBlank(lines);
   lines.push(`- Badge: ${landingContent.hero.badge}`);
@@ -263,23 +272,23 @@ export function buildLlmsTxtBody(): string {
   );
   lines.push(`- Who is it for? → ${icp.seo.audienceLine}`);
   lines.push(
-    "- Does it need new hardware? → No. Stamped connects to the systems the plant already runs, so there is nothing new to install before work starts.",
+    "- Does it need new hardware? → Stamped starts from the systems and records the plant already runs, and the site survey shows whether any signal it needs is missing.",
   );
   lines.push(
     "- How are results measured? → Against the plant's own baseline, in the units the team already tracks. What the pilot should achieve is agreed in writing during the site survey, together with the price of the pilot.",
   );
   lines.push(
-    "- How does an engagement start? → A site survey of a few days on the floor, then a written read-out, then, if it makes sense, a paid pilot on one line for 8 to 12 weeks. Deployment takes under a week.",
+    "- How does an engagement start? → A site survey of a few days on the floor, then a written read-out, then, if it makes sense, a paid pilot on one line for 8 to 12 weeks.",
   );
   lines.push(`- How is it priced? → ${PRICING_ANSWER}`);
   pushBlank(lines);
 
   lines.push("## Industry FAQs (summary)");
   pushBlank(lines);
-  for (const slug of VERTICAL_SLUGS) {
-    const page = getVerticalPage(slug);
+  for (const slug of INDUSTRY_SLUGS) {
+    const page = getIndustryPage(slug);
     if (!page) continue;
-    lines.push(`### ${page.hero.title}`);
+    lines.push(`### ${page.breadcrumbLabel}`);
     for (const item of page.faq) {
       lines.push(`- Q: ${item.question}`);
       lines.push(`  A: ${item.answer}`);
@@ -309,7 +318,6 @@ export function buildLlmsTxtBody(): string {
   pushBlank(lines);
   lines.push("- Measured against your own plant's baseline, in the units your team already tracks");
   lines.push("- Stamped works inside limits set beforehand");
-  lines.push("- Example actions and sample findings are illustrative and carry no real figures");
   pushBlank(lines);
 
   lines.push("## About (safe facts)");
@@ -381,7 +389,7 @@ export async function buildLlmsFullTxtBody(): Promise<string> {
     `- Using existing ERP / SCADA / quality data (no new hardware) → [${PAGE_SEO.platform.absoluteTitle}](${SITE_URL}${PAGE_SEO.platform.path}): ${PAGE_SEO.platform.description}`,
   );
   lines.push(
-    `- Forging and auto-component plants → [${PAGE_SEO.industries.absoluteTitle}](${SITE_URL}${PAGE_SEO.industries.path}): ${PAGE_SEO.industries.description}`,
+    `- Forging and auto-component plants → [${getIndustryPage("automotive")?.seo.absoluteTitle ?? PAGE_SEO.industries.absoluteTitle}](${SITE_URL}/industries/automotive): ${getIndustryPage("automotive")?.seo.description ?? PAGE_SEO.industries.description}`,
   );
   lines.push(
     `- Is Stamped an MES? → [${PAGE_SEO.platform.absoluteTitle}](${SITE_URL}${PAGE_SEO.platform.path}): ${PAGE_SEO.platform.description}`,
@@ -405,6 +413,15 @@ export async function buildLlmsFullTxtBody(): Promise<string> {
   pushBlank(lines);
   for (const page of STATIC_SEO_ENTRIES) {
     lines.push(`- [${page.absoluteTitle}](${SITE_URL}${page.path}): ${page.description}`);
+  }
+  pushBlank(lines);
+
+  lines.push("## Industry pages");
+  pushBlank(lines);
+  for (const slug of INDUSTRY_SLUGS) {
+    const page = getIndustryPage(slug);
+    if (!page) continue;
+    lines.push(`- [${page.seo.absoluteTitle}](${SITE_URL}${page.path}): ${page.seo.description}`);
   }
   pushBlank(lines);
 
@@ -444,10 +461,10 @@ export async function buildLlmsFullTxtBody(): Promise<string> {
 
   lines.push("## Industry FAQs");
   pushBlank(lines);
-  for (const slug of VERTICAL_SLUGS) {
-    const page = getVerticalPage(slug);
+  for (const slug of INDUSTRY_SLUGS) {
+    const page = getIndustryPage(slug);
     if (!page) continue;
-    lines.push(`### ${slug}: ${page.hero.title}`);
+    lines.push(`### ${slug}: ${page.breadcrumbLabel}`);
     pushBlank(lines);
     for (const item of page.faq) {
       lines.push(`Q: ${item.question}`);

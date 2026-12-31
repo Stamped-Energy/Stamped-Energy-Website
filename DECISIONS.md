@@ -1193,3 +1193,21 @@ The owner's likes and dislikes are listed in `docs/design/QUALITY_BAR.md` under 
 - Retake the four results pictures from the live site, make every file use the slide sizes the build enforces, and remove unused capital labels and step numbers from `lib/content/v2-home.ts`.
 
 **Trade-offs:** Past about 60 fixes the marks become too small to count. The chart's existing options are unchanged, so older files still work.
+
+## ADR-075: Industry pages use the site's own scenes (31 Dec 2026)
+
+**Context:** The owner found the five industry pages below the rest of the site: scroll motion of their own, a weak strings section and a crowded tested-fix card.
+
+**Decision:**
+- The losses section is the platform page's pinned strings scene, fed by each industry's stages.
+- The tested-fix section is a pinned scene: 30 marks, three signed limits applied in turn, one chosen and signed.
+- Each page shows one example action card with illustrative figures.
+- The opening and the results figures are the shared site components. The one-off wipe and drift effects are removed.
+
+**Trade-offs:** The pages are longer to scroll. The card's figures are made up and need an engineer's check.
+
+- The records figure is now time-aligned strips that slide into place, and the action card chart is redrawn with a scale, the limit zone and named outcomes.
+
+- After review: every canvas drawing has a server-rendered still inside `<noscript>`, and pinned scenes collapse under `@media (scripting: none)`. The card sign-off is plain text again, the chemicals card charts reboiler steam, and steel has its own ladle furnace drawing.
+
+- Card figures were reviewed for plant sense and each card now leads with what the change saves. Owner asked for no illustrative or example-data captions on the site, so they are gone. The auto components hero is a forging press photo (credited in `public/industries/plant/CREDITS.md`).

@@ -44,15 +44,21 @@ const STOP = { from: 3.15, to: 12.45 } as const;
 const OF = JOBS.flatMap((j, job) => Array.from({ length: j.long }, (_, n) => ({ job, n })));
 
 const plan = ({ w, h, foot, small }: Box) => {
+  const gutter = small ? 56 : 64;
   const pitch = (h - foot) / 4;
-  const name = small ? 17 : 24;
-  return { slot: w / 16, y: (row: number) => row * pitch + name, tall: Math.max(6, pitch - name - (small ? 8 : 14)) };
+  const label = small ? 22 : 28;
+  return {
+    gutter,
+    slot: (w - gutter) / 16,
+    y: (row: number) => row * pitch + label,
+    tall: Math.max(6, pitch - label - (small ? 6 : 10)),
+  };
 };
 const jobAt = (box: Box, job: number, t: number) => {
   const j = JOBS[job];
   const p = plan(box);
   const row = job === MOVED ? lerp(1, 0, ease(t, 0.54, 0.66)) : j.row;
-  return { x: lerp(j.before, j.after, ease(t, j.from, j.to)) * p.slot, y: p.y(row) };
+  return { x: p.gutter + lerp(j.before, j.after, ease(t, j.from, j.to)) * p.slot, y: p.y(row) };
 };
 
 /** Vibration, one bar a day. It is level for four weeks, then climbs in a straight line. */
@@ -133,9 +139,13 @@ export function drawAgentMarks(
     ctx.lineTo(x1, y1);
     ctx.stroke();
   };
-  const along = (words: readonly string[], alpha: number) => {
-    line(0, floor, w, floor, `rgba(${INK},${0.5 * alpha})`);
-    words.forEach((t, i) => text(t, (i / (words.length - 1)) * w, h - size * 0.7, alpha, i === 0 ? "left" : i === words.length - 1 ? "right" : "center"));
+  const along = (words: readonly string[], alpha: number, left = 0, span = w) => {
+    line(left, floor, left + span, floor, `rgba(${INK},${0.5 * alpha})`);
+    words.forEach((t, i) => {
+      if (!t) return;
+      const x = left + (i / (words.length - 1)) * span;
+      text(t, x, h - size * 0.7, alpha, i === 0 ? "left" : i === words.length - 1 ? "right" : "center");
+    });
   };
 
   const [g0, g1, g2, g3] = [0, 1, 2, 3].map(guide);
@@ -158,22 +168,23 @@ export function drawAgentMarks(
     });
   }
   if (g2 > 0) {
-    along(small ? ["22:00", "02:00", "06:00"] : ["22:00", "00:00", "02:00", "04:00", "06:00"], g2);
+    along(small ? ["22:00", "02:00", "06:00"] : ["22:00", "00:00", "02:00", "04:00", "06:00"], g2, p.gutter, w - p.gutter);
     ["Press 1", "Press 2", "Furnace", "Lathe"].forEach((t, row) => {
-      text(t, 0, p.y(row) - size * 0.75, g2);
+      text(t, 0, p.y(row) - size * 0.95, g2);
       ctx.fillStyle = `rgba(${INK},${0.06 * g2})`;
-      ctx.fillRect(0, p.y(row), w, p.tall);
+      ctx.fillRect(p.gutter, p.y(row), w - p.gutter, p.tall);
     });
     // Press 2 stops: an open box for as long as it is down.
     const down = ease(show(2), 0.06, 0.2);
     if (show(2) > 0 && down > 0) {
       const long = lerp(0, STOP.to - STOP.from, down) * p.slot;
+      const stopX = p.gutter + STOP.from * p.slot;
       ctx.fillStyle = `rgba(246,246,247,${g2})`;
-      ctx.fillRect(STOP.from * p.slot, p.y(1), long, p.tall);
+      ctx.fillRect(stopX, p.y(1), long, p.tall);
       ctx.strokeStyle = `rgba(${INK},${0.8 * g2})`;
       ctx.lineWidth = 1.5;
-      ctx.strokeRect(STOP.from * p.slot + 0.75, p.y(1) + 0.75, long - 1.5, p.tall - 1.5);
-      text("Stopped", STOP.from * p.slot + size * 0.8, p.y(1) + p.tall / 2, g2 * ease(show(2), 0.64, 0.72));
+      ctx.strokeRect(stopX + 0.75, p.y(1) + 0.75, long - 1.5, p.tall - 1.5);
+      if (long > size * 4) text("Stopped", stopX + size * 0.6, p.y(1) + p.tall / 2, g2 * ease(show(2), 0.64, 0.72));
     }
   }
   if (g3 > 0) along([small ? "7 weeks ago" : "Seven weeks ago", small ? "" : "", ""], g3);
@@ -219,9 +230,9 @@ export function drawAgentMarks(
       const { x, y } = jobAt(box, n, show(2));
       const name = small ? j.name.replace("Load ", "L") : j.name;
       ctx.font = `500 ${size}px ${font}`;
-      // On a narrow screen a short job goes without its name.
-      if (p.tall < size || ctx.measureText(name).width > j.long * p.slot - (small ? 8 : 20)) return;
-      text(name, x + (small ? 6 : 12), y + p.tall / 2, g2, "left", "255,255,255");
+      const barW = j.long * p.slot;
+      if (p.tall < size + 2 || barW < size * 3 || ctx.measureText(name).width > barW - (small ? 10 : 16)) return;
+      text(name, x + (small ? 6 : 10), y + p.tall / 2, g2, "left", "255,255,255");
     });
   if (g3 > 0) {
     const t = show(3);

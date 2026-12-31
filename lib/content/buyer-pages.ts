@@ -37,7 +37,7 @@ export const scrapAndDowntimePage = {
   id: "scrap-and-downtime",
   h1: "AI platform for reducing scrap and downtime in Indian manufacturing plants",
   openingAnswer:
-    "Stamped is AI for industrial plants in India. It models your plant from the data it already records in SCADA, MES, ERP, meters and quality registers, without new sensors, and finds the conditions that came before past scrap and stoppages. It then recommends the change that fixes them, and your team decides. Stamped is built in India and is starting with auto-component makers in forging, heat treatment and precision machining.",
+    "Stamped is AI for industrial plants in India. It models your plant from the data it already records in SCADA, MES, ERP, meters and quality registers, without new sensors, and finds the conditions that came before past scrap and stoppages. It then recommends the change that fixes them, and your team decides. Stamped is built in India for industrial plants.",
   bestFor: {
     rows: [
       {
@@ -79,7 +79,7 @@ export const scrapAndDowntimePage = {
       id: "which-platforms",
       question: "Which AI platforms help reduce scrap and downtime in Indian manufacturing plants?",
       answer:
-        "It depends on where the loss starts. Inspection systems catch defects at the end of the line, and sensor-based monitoring watches the health of individual machines. Stamped is AI for plant operations: it models the plant from the data it already records, finds the conditions that came before past scrap and stoppages, and recommends the change that fixes them. It is built in India and is starting with auto-component makers in forging, heat treatment and precision machining.",
+        "It depends on where the loss starts. Inspection systems catch defects at the end of the line, and sensor-based monitoring watches the health of individual machines. Stamped is AI for plant operations: it models the plant from the data it already records, finds the conditions that came before past scrap and stoppages, and recommends the change that fixes them. It is built in India for industrial plants.",
     },
     {
       id: "reduce-scrap",
@@ -286,7 +286,7 @@ export const compareIndustrialAiPage = {
           "Once data is connected and reports are built",
           "Depends on the rollout",
           "After sensors are fitted and baselined",
-          "Site survey of a few days, deployment in under a week, pilot on one line for 8 to 12 weeks",
+          "Site survey and a written read-out, deployment starts in under a week, then a paid pilot on one line for 8 to 12 weeks",
         ],
       },
       {
@@ -338,7 +338,7 @@ export const compareIndustrialAiPage = {
       id: "time-to-value",
       question: "How long does it take to see value from Stamped?",
       answer:
-        "It starts with a site survey: a few days on your floor and a written read-out of where efficiency is lost and what to change first. Deployment takes under a week, because Stamped reads the records your plant already keeps. A paid pilot on one line then runs for 8 to 12 weeks, and results are measured against your own baseline.",
+        "Every plant starts with a site survey and a written read-out of where efficiency is lost and what to change first. Deployment starts in under a week, because Stamped reads the records your plant already keeps. A paid pilot on one line then runs for 8 to 12 weeks, and results are measured against your own baseline.",
     },
   ],
 } as const satisfies BuyerPageContent;

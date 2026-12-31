@@ -298,3 +298,9 @@
     transition: none;
   }
 }
+
+/* Industry pages: neutral secondary ink. */
+.industry-page {
+  --brand-on-surface-variant: #5c5c5c;
+  --color-on-surface-variant: #5c5c5c;
+}

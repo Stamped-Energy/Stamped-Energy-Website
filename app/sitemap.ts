@@ -5,6 +5,7 @@ import { listPublishedCaseStudiesForSitemap } from "@/lib/case-studies/studies";
 import { safeDbQuery } from "@/lib/db/safe-query";
 import { resolveBlogPostSitemapLastModified } from "@/lib/seo/blog-post-titles";
 import { absoluteUrl } from "@/lib/seo/metadata";
+import { INDUSTRY_SLUGS } from "@/lib/content/industry-pages";
 import { getStaticPageLastModified } from "@/lib/seo/sitemap-lastmod";
 
 export const revalidate = 3600;
@@ -21,6 +22,7 @@ const STATIC_PATHS = [
   "/case-studies",
   "/contact",
   "/industries",
+  ...INDUSTRY_SLUGS.map((slug) => `/industries/${slug}` as const),
 ] as const;
 
 const STATIC_PRIORITIES: Record<string, number> = {
@@ -34,6 +36,12 @@ const STATIC_PRIORITIES: Record<string, number> = {
   "/about": 0.8,
   "/case-studies": 0.85,
   "/industries": 0.8,
+  "/industries/automotive": 0.85,
+  "/industries/steel": 0.85,
+  "/industries/cement": 0.8,
+  "/industries/pharma": 0.8,
+  "/industries/chemicals": 0.8,
+  "/industries/plastics": 0.8,
   "/contact": 0.75,
 };
 

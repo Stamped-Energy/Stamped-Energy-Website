@@ -188,3 +188,8 @@ _Status: built on `design/deck-document-kits`, 30 Dec 2026._
 - [x] Still website section starter and size table
 - [x] Results pictures, limits wording, slide sizes and counts corrected
 - [ ] Owner to decide on one set of greys
+
+## Industry page quality pass (ADR-075)
+
+- [x] Platform strings scene, tested-fix scene, example action card, shared opening and results
+- [ ] Engineer checks the example figures on the five cards

@@ -13,6 +13,8 @@ type RevealHeadingProps = {
   immediate?: boolean;
   /** Starts each sentence on its own line from tablet up. */
   bySentence?: boolean;
+  /** Word indices after which the headline starts a new line on desktop. */
+  desktopBreakAfter?: number[];
 };
 
 function toPlainText(node: ReactNode): string | null {
@@ -37,6 +39,7 @@ export function RevealHeading({
   id,
   immediate = false,
   bySentence = false,
+  desktopBreakAfter,
 }: RevealHeadingProps) {
   const ref = useRef<HTMLHeadingElement>(null);
   const text = toPlainText(children);
@@ -45,23 +48,29 @@ export function RevealHeading({
     const el = ref.current;
     if (!el || text === null || immediate) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (el.getBoundingClientRect().top < window.innerHeight * 0.92) return;
+    const playReveal = () => {
+      let line = -1;
+      let lastTop = Number.NEGATIVE_INFINITY;
+      el.querySelectorAll<HTMLElement>(".rh-word").forEach((word) => {
+        if (word.offsetTop > lastTop + 4) {
+          line += 1;
+          lastTop = word.offsetTop;
+        }
+        word.style.setProperty("--rh-line", String(line));
+      });
+      el.dataset.reveal = "in";
+    };
 
-    el.dataset.reveal = "armed";
+    if (el.getBoundingClientRect().top < window.innerHeight * 0.92) {
+      playReveal();
+      return;
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
         observer.disconnect();
-        let line = -1;
-        let lastTop = Number.NEGATIVE_INFINITY;
-        el.querySelectorAll<HTMLElement>(".rh-word").forEach((word) => {
-          if (word.offsetTop > lastTop + 4) {
-            line += 1;
-            lastTop = word.offsetTop;
-          }
-          word.style.setProperty("--rh-line", String(line));
-        });
-        el.dataset.reveal = "in";
+        playReveal();
       },
       { rootMargin: "0px 0px -12% 0px" },
     );
@@ -86,6 +95,7 @@ export function RevealHeading({
                   <span className="rh-inner">{word}</span>
                 </span>
                 {bySentence && word.endsWith(".") && i < words.length - 1 ? <br className="hidden md:block" /> : null}
+                {desktopBreakAfter?.includes(i) ? <br className="hidden lg:block" /> : null}
               </Fragment>
             ))}
     </Tag>

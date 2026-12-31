@@ -333,7 +333,7 @@ export const landingContent = {
         id: "deployment-time",
         question: "How long does it take to deploy Stamped?",
         answer:
-          "Deployment takes under a week, because Stamped reads the records your plant already keeps. A site survey of a few days comes first, and a paid pilot on one line then runs for 8 to 12 weeks.",
+          "Every plant starts with a site survey and a written read-out. Deployment starts in under a week, because Stamped reads the records your plant already keeps, and a paid pilot on one line then runs for 8 to 12 weeks.",
       },
       {
         id: "hardware",
@@ -363,7 +363,7 @@ export const landingContent = {
         id: "cost",
         question: "What does Stamped cost, and how do we start?",
         answer:
-          "You start with a site survey: a few days on your floor and a written read-out. If it makes sense, a paid pilot follows on one line, with deployment in under a week. Only the pilot price is agreed up front. The annual price is set after you have seen the results.",
+          "Every plant starts with a site survey and a written read-out. If it makes sense, deployment starts in under a week and a paid pilot on one line runs for 8 to 12 weeks. Only the pilot price is agreed up front. The annual price is set after you have seen the results.",
       },
     ] satisfies HomeFaqItem[],
   },

@@ -70,7 +70,7 @@ const SCENARIOS: AskScenario[] = [
       { lot: "7719", line: "Moulding 4", predicted: "0.12 to 0.14 mm", limit: "0.15 mm", note: "Same tool as 7713" },
     ],
     band: {
-      caption: "Lot 3307 decarb depth, mm (example data)",
+      caption: "Lot 3307 decarb depth, mm",
       min: 0.68,
       max: 0.86,
       specFrom: 0.68,
@@ -97,7 +97,7 @@ const SCENARIOS: AskScenario[] = [
       { label: "14:05", record: "Lab sheet 3307", detail: "Decarb came closest to the limit" },
     ],
     band: {
-      caption: "Heater H1 hold temperature vs last good run (example data)",
+      caption: "Heater H1 hold temperature vs last good run",
       min: 0,
       max: 100,
       specFrom: 22,
@@ -241,7 +241,6 @@ export function AskAiShowcase({
                   );
                 })}
               </ol>
-              <p className="mt-5 hidden text-[0.95rem] text-on-surface-variant lg:block">Example data</p>
             </div>
 
             {/* Right column: the typed question, the mascot and the cited answer */}
@@ -252,7 +251,6 @@ export function AskAiShowcase({
                 <div className="min-w-0 flex-1">
                   <p className="flex justify-between gap-2 font-display text-[0.88rem] font-medium text-on-surface-variant">
                     <span>{isTyping || isThinking ? "Reading your records" : "From your records"}</span>
-                    <span className="font-normal lg:hidden">Example data</span>
                   </p>
                   <p className="mt-0.5 font-display text-[0.95rem] font-medium leading-snug text-on-surface sm:truncate sm:text-[1.1rem]">
                     {displayedQuestion}

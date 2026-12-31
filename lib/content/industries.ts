@@ -5,7 +5,7 @@ import { getVerticalPage, VERTICAL_SLUGS, type VerticalSlug } from "./vertical-p
 /**
  * Industries copy. Canon: Stamped copy v3 (3 Oct 2026), revision 2.
  * Auto components lead. Steel, cement, pharma and chemicals are covered with the same four areas,
- * written qualitatively and with an honest note that first deployments are in auto components.
+ * written qualitatively.
  */
 
 const INDUSTRY_IMAGES = {
@@ -137,7 +137,7 @@ export const industriesContent = {
       eyebrow: "By industry",
       title: "Where Stamped looks in each industry.",
       disclaimer:
-        "Stamped looks across process, quality, planning and maintenance in each of them, with energy counted in all four. Our first deployments are in auto components.",
+        "Stamped looks across process, quality, planning and maintenance in each of them, with energy counted in all four.",
       rows: [
         {
           id: "automotive",
@@ -193,6 +193,17 @@ export const industriesContent = {
           equipment: ["Reactor yield", "Cycle time", "Off-spec batches", "Steam and cooling"],
           body: "More on-spec batches from the reactors you already have, with each batch improved phase by phase beyond your best ones and the off-spec path caught while it can still be corrected.",
           footerNote: "Batch and specialty",
+        },
+        {
+          id: "plastics",
+          slug: "plastics",
+          name: "Plastics moulding",
+          href: "/industries/plastics",
+          imageSrc: "/industries/plant/plastics/screw-caps.jpg",
+          imageAlt: "Pile of white moulded plastic screw caps",
+          equipment: ["Short shots and sink", "Cycle time", "Mould changes", "Dryers and chillers"],
+          body: "Less scrap from short shots, sink and flash, with shot-by-shot drift caught while the press is still running, and mould changes, dryers and chillers planned with the presses as one plant.",
+          footerNote: "Presses, moulds and auxiliaries",
         },
       ] satisfies IndustryHubRow[],
     },
