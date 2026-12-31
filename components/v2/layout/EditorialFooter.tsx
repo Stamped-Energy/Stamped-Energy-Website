@@ -69,7 +69,7 @@ export function EditorialFooter() {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-2 lg:col-span-8 lg:grid-cols-[0.8fr_1fr_1.3fr] lg:gap-x-6">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-2 lg:col-span-8 lg:grid-cols-[repeat(3,auto)] lg:justify-between lg:gap-x-12">
             <LinkList title="Explore" links={EXPLORE} />
             <LinkList title="Agents" titleHref="/solutions" links={AGENTS} />
             <div className="col-span-2 sm:col-span-1">
