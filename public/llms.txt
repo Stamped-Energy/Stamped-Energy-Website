@@ -129,7 +129,7 @@ Hub: [What we improve](https://stamped.work/solutions)
 - Q: What results can a plant expect from Stamped?
   A: Plants using Stamped have seen up to 40% less scrap, up to 30% less downtime, up to 15% better process efficiency and up to 20% lower energy costs. Every plant starts from a different place, so your results are measured against your own baseline.
 - Q: How long does it take to deploy Stamped?
-  A: Every plant starts with a site survey and a written read-out. Stamped reads the records your plant already keeps, and a paid pilot on one line then runs for 8 to 12 weeks.
+  A: Every plant starts with a site survey and a written read-out. Deployment starts in under a week, because Stamped reads the records your plant already keeps, and a paid pilot on one line then runs for 8 to 12 weeks.
 - Q: Do we need new sensors or hardware?
   A: Not to start. Stamped is software that reads from the machines, meters, SCADA, MES and ERP you already run. It sits beside them and does not replace them.
 - Q: Half our records are on paper or in Excel. Is that enough?
@@ -139,7 +139,7 @@ Hub: [What we improve](https://stamped.work/solutions)
 - Q: Is our plant data safe with Stamped?
   A: We sign an NDA before the site survey, and we work only with the data your team agrees to share.
 - Q: What does Stamped cost, and how do we start?
-  A: Every plant starts with a site survey and a written read-out. If it makes sense, a paid pilot on one line then runs for 8 to 12 weeks. Only the pilot price is agreed up front. The annual price is set after you have seen the results.
+  A: Every plant starts with a site survey and a written read-out. If it makes sense, deployment starts in under a week and a paid pilot on one line runs for 8 to 12 weeks. Only the pilot price is agreed up front. The annual price is set after you have seen the results.
 
 ## How it works FAQ
 
@@ -236,7 +236,7 @@ Dashboards and BI show what happened in the plant. MES and SCADA record and run 
 - Q: Do we need new sensors to use AI in our plant?
   A: Not always. Point predictive maintenance sensors are fitted to specific machines to watch their health. Stamped models the plant from data it already records, without new sensors, and says plainly when a machine has no signal that would show a problem.
 - Q: How long does it take to see value from Stamped?
-  A: Every plant starts with a site survey and a written read-out of where efficiency is lost and what to change first. Stamped reads the records your plant already keeps. A paid pilot on one line then runs for 8 to 12 weeks, and results are measured against your own baseline.
+  A: Every plant starts with a site survey and a written read-out of where efficiency is lost and what to change first. Deployment starts in under a week, because Stamped reads the records your plant already keeps. A paid pilot on one line then runs for 8 to 12 weeks, and results are measured against your own baseline.
 
 ## Solution area FAQs
 
