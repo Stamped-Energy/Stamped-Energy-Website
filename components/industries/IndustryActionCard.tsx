@@ -24,7 +24,7 @@ function scaleOf(card: IndustryActionCardData, w = 700) {
   // Keep the bounds close to the readings; put rounded ticks inside them.
   const lo = min - span * (w < 520 ? 0.12 : 0.1);
   const hi = max + span * (w < 520 ? 0.12 : 0.1);
-  const raw = span / 3;
+  const raw = span / 4.5;
   const power = 10 ** Math.floor(Math.log10(raw));
   const gap = ([1, 2, 2.5, 5, 10].find((m) => m * power >= raw) ?? 10) * power;
   const ticks: number[] = [];
@@ -332,10 +332,12 @@ export function IndustryActionCard({ card }: { card: IndustryActionCardData }) {
               <div className="mt-auto flex flex-wrap items-baseline gap-x-3 gap-y-1 pt-6 text-[0.95rem] leading-6">
                 <span className="w-full text-on-surface-variant">Operator sign-off</span>
                 <span className="font-medium text-on-surface">{card.approve}</span>
-                <span aria-hidden className="text-[#767676]">/</span>
-                <span className="whitespace-nowrap text-on-surface-variant">Change the value</span>
-                <span aria-hidden className="text-[#767676]">/</span>
-                <span className="text-on-surface-variant">Decline</span>
+                <span aria-hidden className="hidden text-[#767676] sm:inline">/</span>
+                <span className="inline-flex basis-full flex-wrap items-baseline gap-x-3 text-on-surface-variant sm:basis-auto">
+                  <span className="whitespace-nowrap">Change the value</span>
+                  <span aria-hidden className="text-[#767676]">/</span>
+                  <span>Decline</span>
+                </span>
               </div>
             </div>
           </div>
