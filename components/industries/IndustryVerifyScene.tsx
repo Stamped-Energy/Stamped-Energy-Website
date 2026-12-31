@@ -51,7 +51,16 @@ export function IndustryVerifyScene({ worked }: { worked: IndustryWorkedDecision
 
   usePlantCanvas(canvasRef, (ctx, w, h) => {
     const p = progress.current;
-    const cols = w > h * 1.5 ? 10 : 6;
+    let cols = 6;
+    let bestCell = 0;
+    for (const candidate of [6, 10, 15]) {
+      const candidateRows = Math.ceil(tested / candidate);
+      const candidateCell = Math.min(w / candidate, h / candidateRows);
+      if (candidateCell > bestCell) {
+        bestCell = candidateCell;
+        cols = candidate;
+      }
+    }
     const rows = Math.ceil(tested / cols);
     const cell = Math.min(w / cols, h / rows);
     const d = cell * 0.7;
@@ -96,9 +105,14 @@ export function IndustryVerifyScene({ worked }: { worked: IndustryWorkedDecision
         <div className="sticky top-0 flex h-[100dvh] min-h-[640px] flex-col overflow-hidden pb-6 pt-20 md:pb-10 md:pt-28 [@media(scripting:none)]:static [@media(scripting:none)]:h-auto [@media(scripting:none)]:min-h-0 [@media(scripting:none)]:p-0">
           <div className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col px-5 sm:px-6 lg:px-10">
             <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between md:gap-12">
-              <RevealHeading className="max-w-[17ch] text-balance font-display text-[clamp(2.1rem,5vw,4.6rem)] font-medium leading-[1] tracking-[-0.04em] text-on-surface">
-                {worked.sectionHeading}
-              </RevealHeading>
+              <div className="min-w-0">
+                <RevealHeading className="max-w-[17ch] text-balance font-display text-[clamp(2.1rem,5vw,4.6rem)] font-medium leading-[1] tracking-[-0.04em] text-on-surface">
+                  {worked.sectionHeading}
+                </RevealHeading>
+                <p className="mt-3 max-w-[54ch] text-[0.98rem] leading-6 text-on-surface-variant md:mt-4 md:text-[1.05rem] md:leading-7">
+                  The AI proposes. Your plant&apos;s own physics decides. Your team approves each change, and the ones that prove themselves keep running inside your limits.
+                </p>
+              </div>
               <div className="flex items-baseline gap-3 md:block md:shrink-0 md:text-right" aria-hidden>
                 <span ref={countRef} className="font-display text-[clamp(3.2rem,8vw,7rem)] font-medium leading-none tracking-[-0.055em] tabular-nums text-[#F75440]">
                   1
@@ -108,9 +122,6 @@ export function IndustryVerifyScene({ worked }: { worked: IndustryWorkedDecision
                 </p>
               </div>
             </div>
-            <p className="mt-4 max-w-[62ch] text-[0.98rem] leading-6 text-on-surface-variant md:mt-5 md:text-[1.05rem] md:leading-7">
-              The AI proposes. Your plant&apos;s own physics decides. Your team approves each change, and the ones that prove themselves keep running inside your limits.
-            </p>
 
             <noscript>
               <div className="my-8 grid grid-cols-6 justify-items-center gap-x-3 gap-y-3 md:grid-cols-10 md:gap-x-6 md:gap-y-5" aria-hidden>
@@ -121,7 +132,7 @@ export function IndustryVerifyScene({ worked }: { worked: IndustryWorkedDecision
                 ))}
               </div>
             </noscript>
-            <div className="relative my-5 min-h-0 flex-1 md:my-8 [@media(scripting:none)]:hidden">
+            <div className="relative my-1 min-h-0 flex-1 md:my-2 [@media(scripting:none)]:hidden">
               <canvas
                 ref={canvasRef}
                 className="absolute inset-0 h-full w-full"
