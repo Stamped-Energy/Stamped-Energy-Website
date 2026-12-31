@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440" width="600" height="440">
 <defs></defs>
 <path d="M0 408.5L600 408.5" fill="none" stroke="rgba(11,14,17,0.5)" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter"/>
-<text x="0" y="434.75" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="start" fill="rgba(71,85,105,1)">22:00</text>
-<text x="150" y="434.75" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="middle" fill="rgba(71,85,105,1)">00:00</text>
-<text x="300" y="434.75" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="middle" fill="rgba(71,85,105,1)">02:00</text>
-<text x="450" y="434.75" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="middle" fill="rgba(71,85,105,1)">04:00</text>
-<text x="600" y="434.75" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="end" fill="rgba(71,85,105,1)">06:00</text>
-<text x="0" y="18" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="start" fill="rgba(71,85,105,1)">Press 1</text>
+<text x="0" y="434.75" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="start" fill="rgba(92,97,104,1)">22:00</text>
+<text x="150" y="434.75" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="middle" fill="rgba(92,97,104,1)">00:00</text>
+<text x="300" y="434.75" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="middle" fill="rgba(92,97,104,1)">02:00</text>
+<text x="450" y="434.75" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="middle" fill="rgba(92,97,104,1)">04:00</text>
+<text x="600" y="434.75" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="end" fill="rgba(92,97,104,1)">06:00</text>
+<text x="0" y="18" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="start" fill="rgba(92,97,104,1)">Press 1</text>
 <path d="M0 24L600 24L600 88.13L0 88.13Z" fill="rgba(11,14,17,0.06)"/>
-<text x="0" y="120.13" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="start" fill="rgba(71,85,105,1)">Press 2</text>
+<text x="0" y="120.13" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="start" fill="rgba(92,97,104,1)">Press 2</text>
 <path d="M0 126.13L600 126.13L600 190.25L0 190.25Z" fill="rgba(11,14,17,0.06)"/>
-<text x="0" y="222.25" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="start" fill="rgba(71,85,105,1)">Furnace</text>
+<text x="0" y="222.25" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="start" fill="rgba(92,97,104,1)">Furnace</text>
 <path d="M0 228.25L600 228.25L600 292.38L0 292.38Z" fill="rgba(11,14,17,0.06)"/>
-<text x="0" y="324.38" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="start" fill="rgba(71,85,105,1)">Lathe</text>
+<text x="0" y="324.38" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="start" fill="rgba(92,97,104,1)">Lathe</text>
 <path d="M0 330.38L600 330.38L600 394.5L0 394.5Z" fill="rgba(11,14,17,0.06)"/>
 <path d="M118.13 126.13L466.87 126.13L466.87 190.25L118.13 190.25Z" fill="rgba(246,246,247,1)"/>
 <path d="M118.88 126.88L466.12 126.88L466.12 189.5L118.88 189.5Z" fill="none" stroke="rgba(11,14,17,0.8)" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter"/>

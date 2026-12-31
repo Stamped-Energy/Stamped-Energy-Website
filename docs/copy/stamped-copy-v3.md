@@ -36,7 +36,7 @@ Avoid "machine learning and AI" as a stock phrase, and avoid "AI-powered", "cutt
 ### Options (recommendation first)
 
 1. **From monitoring your plant to improving it.** *(recommended)* This is Vinayak's own line from LinkedIn. It sets Stamped against the dashboards most plants already have and leads naturally into a subhead that ends on "improves it".
-2. **AI for plant operations.** Clear and short, though it names a category rather than a change in the plant, so it does more work as the eyebrow and tagline than as the hero.
+2. **AI for plant operations.** Clear and short, though it names a category rather than a change in the plant, so it does more work as the tagline than as the hero.
 3. **Turn plant data into action.** The current hero still reads well, and it stays on the page as the heading of the "What Stamped does" section.
 4. **Run a more efficient plant, every shift.** The most direct way of saying "operational efficiency", although it is also the least distinctive of the four.
 
@@ -45,7 +45,6 @@ Avoid "machine learning and AI" as a stock phrase, and avoid "AI-powered", "cutt
 | Line | Where it goes |
 |---|---|
 | **From monitoring your plant to improving it.** | Homepage H1 until 4 Oct 2026; the H1 is now "Turn plant data into action." (ADR-044) |
-| **AI for industrial plants** | Homepage hero eyebrow above the H1 (3 Oct 2026: broad on purpose, no sector or country) |
 | **AI for plant operations.** | Title tag, LinkedIn tagline, email signature, footer |
 | **Turn plant data into action.** | Heading of the "What Stamped does" section and the final call-to-action band |
 | **From plant data to operator actions.** | How-it-works heading on the homepage and /platform |
@@ -194,8 +193,6 @@ Optional line for the About page, for people searching the old name: "Stamped wa
 
 ---
 
-**Eyebrow:** AI for industrial plants
-
 # From monitoring your plant to improving it.
 
 Stamped builds models of your plant from the data it already records, finds where efficiency is lost across process, quality, planning and maintenance, and improves it with actions your team can take.
@@ -215,8 +212,6 @@ Stamped builds models of your plant from the data it already records, finds wher
 
 ---
 
-**Eyebrow:** Problem
-
 ## Every plant has data. Very few turn it into action.
 
 ### Data is abundant. Clear priorities are not.
@@ -230,8 +225,6 @@ Choices like running harder, delaying maintenance or changing the sequence all a
 
 ---
 
-**Eyebrow:** What Stamped does
-
 ## Turn plant data into action.
 
 Stamped helps manufacturing plants run more efficiently, with fewer rejections, more output from the lines you already have, and less energy and material in every good part. Most plants already record the data that explains where efficiency is lost, but it sits in separate systems that rarely get looked at together. Stamped brings it into one view and builds a model of how your plant actually runs to find those losses, then turns them into specific actions for the person who can fix them, whether that's a setting that has drifted or a batch that looks like last month's rejections.
@@ -239,8 +232,6 @@ Stamped helps manufacturing plants run more efficiently, with fewer rejections, 
 Stamped recommends and your team decides. Once a change is made, we check it against your own baseline, so you can see what actually worked and catch it early if a gain starts to slip.
 
 ---
-
-**Eyebrow:** How it works
 
 ## From plant data to operator actions.
 
@@ -252,8 +243,6 @@ When something is worth acting on, Stamped sends it to the person best placed to
 
 ---
 
-**Eyebrow:** Impact
-
 ## What changes in the plant.
 
 - **Fewer rejections reach the customer,** because batches at risk are flagged while they are still in the plant.
@@ -264,8 +253,6 @@ When something is worth acting on, Stamped sends it to the person best placed to
 The first finding usually comes within about two weeks. Results are measured against your own baseline and published only with your permission. [PLACEHOLDER: first permitted plant result, stated in units with dates]
 
 ---
-
-**Eyebrow:** What we improve
 
 ## Across the plant, not one machine.
 
@@ -280,8 +267,6 @@ The first finding usually comes within about two weeks. Results are measured aga
 Energy is counted in all four.
 
 ---
-
-**Eyebrow:** Industries
 
 ## Different plants, the same four places to improve.
 
@@ -299,15 +284,11 @@ See all industries »
 
 ---
 
-**Eyebrow:** Resources
-
 ## Notes from the plant floor.
 
 [Three latest posts]
 
 ---
-
-**Eyebrow:** FAQ
 
 ## Questions plant leaders ask
 

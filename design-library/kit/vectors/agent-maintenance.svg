@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440" width="600" height="440">
 <defs></defs>
 <path d="M0 408.5L600 408.5" fill="none" stroke="rgba(11,14,17,0.5)" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter"/>
-<text x="0" y="434.75" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="start" fill="rgba(71,85,105,1)">Seven weeks ago</text>
-<text x="300" y="434.75" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="middle" fill="rgba(71,85,105,1)"></text>
-<text x="600" y="434.75" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="end" fill="rgba(71,85,105,1)"></text>
+<text x="0" y="434.75" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="start" fill="rgba(92,97,104,1)">Seven weeks ago</text>
+<text x="300" y="434.75" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="middle" fill="rgba(92,97,104,1)"></text>
+<text x="600" y="434.75" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="end" fill="rgba(92,97,104,1)"></text>
 <path d="M0 322.58L8.25 322.58L8.25 408.5L0 408.5Z" fill="rgb(11,14,17)"/>
 <path d="M12.5 323.01L20.75 323.01L20.75 408.5L12.5 408.5Z" fill="rgb(11,14,17)"/>
 <path d="M25 325.76L33.25 325.76L33.25 408.5L25 408.5Z" fill="rgb(11,14,17)"/>
@@ -53,8 +53,8 @@
 <path d="M575.75 84.18L582.5 84.18L582.5 407.75L575.75 407.75Z" fill="none" stroke="rgb(247,84,64)" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter"/>
 <path d="M588.25 73.38L595 73.38L595 407.75L588.25 407.75Z" fill="none" stroke="rgb(247,84,64)" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter"/>
 <path d="M0 138.89L600 138.89" fill="none" stroke="rgba(11,14,17,0.75)" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter"/>
-<text x="0" y="129.14" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="start" fill="rgba(71,85,105,1)">Limit</text>
-<text x="479.13" y="434.75" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="end" fill="rgba(71,85,105,1)">Today</text>
+<text x="0" y="129.14" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="start" fill="rgba(92,97,104,1)">Limit</text>
+<text x="479.13" y="434.75" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="end" fill="rgba(92,97,104,1)">Today</text>
 <path d="M516.63 30L516.63 408.5" fill="none" stroke="rgba(11,14,17,1)" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter"/>
 <text x="516.63" y="20.25" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="middle" fill="rgba(11,14,17,1)">Sunday</text>
 </svg>

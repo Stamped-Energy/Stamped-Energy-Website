@@ -65,7 +65,7 @@
 
 <section class="slide" data-layout="strings">
   <div class="head"><h2>A six-minute stop becomes a scrapped lot</h2></div>
-  <div class="stage"><st-chart style="height:100%" type="strands" source="illustrative" alt="46 parts stay together at the press, then spread at each step until many leave the limits by inspection" data='{"steps":["Press","Heater","Die","Quench","Inspection"],"spread":[0.22,0.5,1,1.6,2.1],"notes":["Stops for six minutes","Keeps heating","Fills differently","Hardness drifts","Lot is scrapped"]}'></st-chart></div>
+  <div class="stage"><div class="col full" style="--g:4"><div class="col" style="flex:1;min-height:0;--g:1"><p class="f2">If nobody acts</p><st-chart style="flex:1;min-height:0;font-size:var(--t)" type="strands" source="illustrative" alt="46 parts stay together at the press, then spread at each step until most leave the limits by inspection" data='{"steps":["Press","Heater","Die","Quench","Inspection"],"spread":[0.22,0.5,1,1.6,2.1],"notes":["Stops for six minutes","Keeps heating","Fills differently","Hardness drifts","Lot is scrapped"]}'></st-chart></div><div class="col" style="flex:1;min-height:0;--g:1"><p class="f2">Caught at the heater</p><st-chart style="flex:1;min-height:0;font-size:var(--t)" type="strands" source="illustrative" alt="The same stop, caught at the heater: the 46 parts close up again and all end inside the limits" data='{"steps":["Press","Heater","Die","Quench","Inspection"],"spread":[0.22,0.62,0.26,0.22,0.22],"notes":["Stops for six minutes","Eased back","Fills as it should","Hardness holds","Lot ships"],"intervention":{"at":1,"label":"Heater corrected"}}'></st-chart></div></div></div>
   <footer class="foot"><img src="stamped:art/mark.svg" alt=""><b>Stamped</b><span>One string is one part in a lot of 46. Illustrative</span></footer>
 </section>
 
@@ -106,12 +106,12 @@
 
 <section class="slide" data-layout="check">
   <div class="head"><h2>Tested on the model, then approved by your team</h2></div>
-  <div class="stage"><article class="act wide" style="--s:24px"><div class="see"><p>30 fixes tried on the model, 11 cleared every limit</p><st-chart type="verify" source="illustrative" alt="30 fixes tried: 7 stop at heat, 7 at load, 5 at cycle time. 11 are safe, and the best of those goes to be signed" data='{"limits":[{"name":"Heat","stops":7,"why":"too hot"},{"name":"Load","stops":7,"why":"overload"},{"name":"Cycle","stops":5,"why":"too slow"}],"safe":11}'></st-chart></div><div class="say"><div class="who"><span><b>Process agent</b>, press line 1</span><span class="chip hot">Needs a decision</span></div><h3 class="do">Raise the heater from 1,178 to 1,204 °C</h3><p>Billets are reaching the press too cold. Exit temperature fell 26 °C after the 09:40 stop.</p><div class="get"><p>Scrap if left<b>3.4%</b></p><p class="new">With the change<b>2.3%</b></p></div><dl><dt>Limits</dt><dd>1,160 to 1,230 °C, signed by the process head</dd><dt>Records</dt><dd>Heater log, press force, lot 2214 inspection sheet</dd><dt>Undo</dt><dd>Back to 1,178 °C from the next billet</dd></dl><div class="actions"><span class="go">Approve 1,204 °C</span><span>Change the value</span><span>Decline</span></div></div><ol class="life"><li class="done"><b>Noticed</b>09:52, exit pyrometer</li><li class="done"><b>Tested on the model</b>10:05, 30 fixes</li><li class="now"><b>Waiting for you</b>The process head signs</li><li><b>Measured</b>Next six lots</li></ol></article></div>
+  <div class="stage"><article class="act wide" style="--s:24px"><div class="see"><p>30 fixes tried on the model, 11 cleared every limit</p><st-chart type="verify" source="illustrative" alt="30 fixes tried: 7 stop at heat, 7 at load, 5 at cycle time. 11 are safe, and the best of those goes to be signed" data='{"limits":[{"name":"Heat","stops":7,"why":"too hot"},{"name":"Load","stops":7,"why":"overload"},{"name":"Cycle","stops":5,"why":"too slow"}],"safe":11}'></st-chart></div><div class="say"><div class="who"><span><b>Process agent</b>, press line 1</span><span class="chip hot">Needs a decision</span></div><h3 class="do">Raise the heater from 1,178 to 1,204 °C</h3><p>Billets are reaching the press too cold. Exit temperature fell 26 °C after the 09:40 stop.</p><div class="get"><p>Scrap if left<b>3.4%</b></p><p class="new">With the change<b>2.3%</b></p></div><dl><dt>Limits</dt><dd>1,160 to 1,230 °C, signed by the process head</dd><dt>Records</dt><dd>Heater log, press force, lot 2214 inspection sheet</dd><dt>Undo</dt><dd>Back to 1,178 °C from the next billet</dd></dl><div class="actions"><span class="go">Approve 1,204 °C</span><span>Change the value</span><span>Decline</span></div></div><ol class="life"><li class="done"><b>Noticed</b>09:52, exit pyrometer</li><li class="done"><b>Proposed</b>10:05, best of 30 fixes</li><li class="now"><b>Waiting</b>The process head signs</li><li><b>Measuring</b>Next six lots</li><li><b>Verdict</b>After those lots</li></ol></article></div>
   <footer class="foot"><img src="stamped:art/mark.svg" alt=""><b>Stamped</b><span>Illustrative run and finding</span></footer>
 </section>
 
 <section class="slide" data-layout="surfaces">
-  <div class="head"><h2>What your team sees</h2><p>Plain questions, and choices compared before anything moves.</p></div>
+  <div class="head"><h2>What your team sees</h2><p>Plain questions, choices compared on the model, and every change approved by your team.</p></div>
   <div class="stage c2">
     <div class="panel ask" style="gap:24px">
       <div class="name" style="font-size:32px">Ask the plant anything</div>
@@ -120,13 +120,22 @@
       <div class="from">From <span class="chip">Heater log</span><span class="chip">Press force</span><span class="chip">Inspection sheet</span></div>
       <st-chart class="fill" type="trend" source="illustrative" alt="Billet exit temperature falling after the 21:10 stop" data='{"unit":"°C","from":1140,"x":["20:30","20:50","21:10","21:30","21:50","22:10","22:30"],"series":[{"name":"Exit","focus":true,"values":[1206,1204,1205,1172,1176,1181,1203]}],"event":{"at":2,"label":"Line stop"}}'></st-chart>
     </div>
-    <div class="stack" style="gap:32px">
-      <div class="panel" style="gap:24px;flex:1.35">
+    <div class="stack" style="gap:24px">
+      <div class="panel" style="gap:16px">
         <div class="row"><span class="name" style="font-size:32px">Try a rush order on the model</span><span class="chip hot">Option B holds the date</span></div>
-        <table class="table tall"><thead><tr><th></th><th>A: keep the plan</th><th class="us">B: swap two jobs</th></tr></thead><tbody>
+        <table class="table"><thead><tr><th></th><th>A: keep the plan</th><th class="us">B: swap two jobs</th></tr></thead><tbody>
           <tr><td>Rush order ready</td><td>Friday 18:00</td><td class="us">Thursday 14:00</td></tr>
-          <tr><td>Other orders late</td><td>1</td><td class="us">0</td></tr></tbody></table>
+          <tr><td style="border-bottom:0">Other orders late</td><td style="border-bottom:0">1</td><td class="us" style="border-bottom:0">0</td></tr></tbody></table>
       </div>
+      <article class="act" style="flex:1">
+        <div class="say" style="flex:1;gap:16px">
+          <div class="who"><span><b>Process agent</b>, press line 1</span><span class="chip hot">Needs a decision</span></div>
+          <h3 class="do">Raise the heater from 1,178 to 1,204 °C</h3>
+          <dl><dt>Limits</dt><dd>1,160 to 1,230 °C, signed by the process head</dd><dt>Undo</dt><dd>Back to 1,178 °C from the next billet</dd></dl>
+          <div class="actions"><span class="go">Approve 1,204 °C</span><span>Change the value</span><span>Decline</span></div>
+        </div>
+        <ol class="life"><li class="done"><b>Noticed</b></li><li class="done"><b>Proposed</b></li><li class="now"><b>Waiting</b></li><li><b>Measuring</b></li><li><b>Verdict</b></li></ol>
+      </article>
     </div>
   </div>
   <footer class="foot"><img src="stamped:art/mark.svg" alt=""><b>Stamped</b><span>Illustrative screens</span></footer>
@@ -197,15 +206,24 @@
   <footer class="foot"><img src="stamped:art/mark.svg" alt=""><b>Stamped</b><span>Example plan</span></footer>
 </section>
 
-<section class="slide" data-layout="price">
-  <div class="head"><h2>What the pilot costs</h2></div>
+<section class="slide" data-layout="pilot-scope">
+  <div class="head"><h2>What the pilot covers</h2><p>One press line, from your existing records to changes your team approves.</p></div>
   <div class="stage c57">
-    <div class="stack" style="justify-content:space-between"><div><div class="big" style="font-size:128px">₹5,90,000</div><p style="font-size:28px;margin-top:24px">for 12 weeks on one press line, including 18% GST</p></div>
-      <div class="rows"><div><div class="name">60% to start</div><p>₹3,54,000, before the site survey</p></div><div><div class="name">40% at the result review</div><p>₹2,36,000, in week 12</p></div><div><div class="name">No new hardware</div><p>The pilot runs on records the plant already keeps</p></div></div></div>
-    <div class="stack"><table class="table num tall"><thead><tr><th>Item</th><th class="r">Amount</th></tr></thead><tbody>
-      <tr><td>Site survey and record check</td><td class="r">₹75,000</td></tr><tr><td>Model of one press line, fitted to your runs</td><td class="r">₹1,75,000</td></tr><tr><td>Four agents on every shift, weeks 6 to 12</td><td class="r">₹2,00,000</td></tr><tr><td>Weekly review and result report</td><td class="r">₹50,000</td></tr><tr><td>GST at 18%</td><td class="r">₹90,000</td></tr><tr class="total"><td style="font-size:32px">Total</td><td class="r" style="font-size:32px">₹5,90,000</td></tr></tbody></table></div>
+    <div class="plate" style="justify-content:center;gap:40px;padding:48px">
+      <img class="machine" style="flex:1;min-height:0;height:0;object-view-box:inset(9% 7%)" src="stamped:machine/forging-press/light" alt="Four-column hydraulic forging press">
+      <div style="border-top:1px solid var(--rule-strong);padding-top:24px"><div class="name" style="font-size:40px">One press line</div><p style="font-size:24px;margin-top:12px;color:var(--ink-2)">Runs on records the plant already keeps. No new hardware.</p></div>
+    </div>
+    <div class="stack" style="justify-content:space-between">
+      <div class="rows" style="display:flex;flex-direction:column;flex:1">
+        <div style="flex:1;align-content:center"><div class="row"><span class="name">Join the records</span></div><p>Heater, press, order and inspection records become one history for every lot.</p></div>
+        <div style="flex:1;align-content:center"><div class="name">Fit the world model</div><p>Your engineer checks the model against runs it has not seen before agents begin.</p></div>
+        <div style="flex:1;align-content:center"><div class="name">Run the four agents</div><p>Process, Quality, Planning and Maintenance test each fix. Your team approves every change.</p></div>
+        <div style="flex:1;align-content:center;border-bottom:1px solid var(--rule-strong)"><div class="name">Measure and report</div><p>A weekly review on site, and a final report that compares scrap and energy against matched lots.</p></div>
+      </div>
+      <p style="margin-top:24px;font-size:24px;color:var(--ink-2)"><b>Not included:</b> new sensors, changes to your PLC or SCADA, and other press lines.</p>
+    </div>
   </div>
-  <footer class="foot"><img src="stamped:art/mark.svg" alt=""><b>Stamped</b><span>Example amounts, valid for 30 days</span></footer>
+  <footer class="foot"><img src="stamped:art/mark.svg" alt=""><b>Stamped</b><span>Example pilot scope</span></footer>
 </section>
 
 <section class="slide orange" data-layout="close">

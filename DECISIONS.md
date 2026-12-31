@@ -1189,6 +1189,7 @@ The owner's likes and dislikes are listed in `docs/design/QUALITY_BAR.md` under 
 - Keep the best line version as its own chart, `cuts`, and pattern, `limits-lines`: straight lines grouped by the limit that stops them.
 - Use strings only for parts that travel together. Options that are ruled out one limit at a time are counted marks.
 - Add the `web-section` starter and a table of live sizes in `WEB_SECTIONS.md`. It keeps the live site's own greys until the owner decides on one set.
+- **Blue-slate greys (Vinayak, 30 Dec 2026):** remove a blue-slate grey if no design uses it. The live website was checked: `#475569` is still rendered as secondary text and canvas labels, `#334155` in published articles, `#94A3B8` on white-tag stems, and `#1E293B` as shadows. Website app code, and the docs and website recipe that document those live values, are unchanged pending Vinayak's decision. The library's nine drawings, the static-canvas guidance and the older handoff drawings now use neutral greys: `#5C6168` for secondary text (6.24:1 on white), `#3F4246` for stronger ink and outlines, and `#9BA0A6` or `#D6D8DC` for lines and text on dark grounds.
 - Retake the four results pictures from the live site, make every file use the slide sizes the build enforces, and remove unused capital labels and step numbers from `lib/content/v2-home.ts`.
 
 **Trade-offs:** Past about 60 fixes the marks become too small to count. The chart's existing options are unchanged, so older files still work.

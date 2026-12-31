@@ -45,7 +45,7 @@ const POSES = ["idle", "listening", "thinking", "wink", "wide", "doze"];
 // The website's plant drawings, placed inline so their labels use the brand fonts.
 export function drawing(name) {
   pick("drawing", name, DRAWINGS);
-  return fs.readFileSync(path.join(LIB, "kit/vectors", name + ".svg"), "utf8").replace(/#475569/gi, "#5C6168").replace(/71,85,105/g, "92,97,104").replace(/font-family="Hanken Grotesk[^"]*"/g, 'font-family="DM Sans"').replace(/<svg ([^>]*?) width="\d+" height="\d+"/, `<svg $1 data-drawing="${name}" width="100%" height="100%"`);
+  return fs.readFileSync(path.join(LIB, "kit/vectors", name + ".svg"), "utf8").replace(/font-family="Hanken Grotesk[^"]*"/g, 'font-family="DM Sans"').replace(/<svg ([^>]*?) width="\d+" height="\d+"/, `<svg $1 data-drawing="${name}" width="100%" height="100%"`);
 }
 // The official mascot, still, in any of its poses.
 export async function mascot(state) {

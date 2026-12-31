@@ -53,11 +53,11 @@
 <path d="M0 257.36L600 257.36" fill="none" stroke="rgba(11,14,17,0.75)" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter"/>
 <path d="M0 204.25L600 204.25" fill="none" stroke="rgba(11,14,17,0.3)" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter"/>
 <path d="M0 408.5L600 408.5" fill="none" stroke="rgba(11,14,17,0.5)" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter"/>
-<text x="0" y="434.75" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="start" fill="rgba(71,85,105,1)">06:00</text>
-<text x="150" y="434.75" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="middle" fill="rgba(71,85,105,1)">08:00</text>
-<text x="300" y="434.75" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="middle" fill="rgba(71,85,105,1)">10:00</text>
-<text x="450" y="434.75" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="middle" fill="rgba(71,85,105,1)">12:00</text>
-<text x="600" y="434.75" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="end" fill="rgba(71,85,105,1)">14:00</text>
-<text x="0" y="141.39" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="start" fill="rgba(71,85,105,1)">Upper limit</text>
-<text x="0" y="277.61" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="start" fill="rgba(71,85,105,1)">Lower limit</text>
+<text x="0" y="434.75" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="start" fill="rgba(92,97,104,1)">06:00</text>
+<text x="150" y="434.75" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="middle" fill="rgba(92,97,104,1)">08:00</text>
+<text x="300" y="434.75" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="middle" fill="rgba(92,97,104,1)">10:00</text>
+<text x="450" y="434.75" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="middle" fill="rgba(92,97,104,1)">12:00</text>
+<text x="600" y="434.75" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="end" fill="rgba(92,97,104,1)">14:00</text>
+<text x="0" y="141.39" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="start" fill="rgba(92,97,104,1)">Upper limit</text>
+<text x="0" y="277.61" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="15" text-anchor="start" fill="rgba(92,97,104,1)">Lower limit</text>
 </svg>
