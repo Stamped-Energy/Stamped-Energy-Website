@@ -123,3 +123,7 @@
 ## Push / PR readiness
 
 `main` is ahead of origin with ADR-023/024/025 About, origin-story, and copy-canon work. Push when requested or at auto-push threshold. Submodule `external/` brand files are local until stamped-external is committed and the pin is bumped.
+
+## Industry pages brought up to the site's standard (31 Dec 2026, ADR-074)
+
+Done on the industry pages branch. Production build passes with the type step off, because `schema-dts` is not installed on this computer. The example card figures need an engineer's check.

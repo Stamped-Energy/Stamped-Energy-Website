@@ -19,7 +19,6 @@ const POINTS = [
   { name: "Inspection", before: "Lot is scrapped", after: "Lot ships" },
 ] as const;
 
-const AT = [0.08, 0.29, 0.5, 0.71, 0.92] as const;
 /** Reduced motion: the uncaught stop, then the caught one. */
 const STILLS = [0.46, 1] as const;
 /** The agreed limits, as a share of the drawing's half height. */
@@ -28,7 +27,25 @@ const LIMIT = 0.46;
 const STRANDS = Array.from({ length: 46 }, (_, i) => ({ lane: ((i + 0.5) / 46) * 2 - 1, pace: 7 + ((i * 7) % 11) * 0.9, phase: (i * 2.399) % (Math.PI * 2) }));
 const step = (p: number, from: number, to: number) => smootherstep((p - from) / (to - from));
 
-export function DriftScene() {
+type DriftPoint = { name: string; before: string; after: string };
+
+type DriftSceneProps = {
+  /** The stop that nobody catches, then the same one caught. */
+  titles?: readonly [string, string];
+  points?: readonly DriftPoint[];
+  id?: string;
+  /** Where along the line the correction is made, as a share of its length. */
+  caughtAt?: number;
+  /** A short sentence under the headline. */
+  lead?: string;
+  note?: string;
+};
+
+const TITLES = ["A six-minute stop becomes a scrapped lot.", "Caught at the heater, the lot ships."] as const;
+
+export function DriftScene({ titles = TITLES, points = POINTS, id = "one-line", caughtAt = 0.17, lead, note = "Example data." }: DriftSceneProps = {}) {
+  // Stations are spread evenly from the first to the last step.
+  const AT = points.map((_, i) => 0.08 + (i * 0.84) / Math.max(1, points.length - 1));
   const trackRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const titleRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -68,7 +85,7 @@ export function DriftScene() {
     };
     /** How far the lot has spread by this point. Caught at the heater, it closes up again. */
     const spread = (x: number) =>
-      second ? 0.1 + 0.3 * Math.exp(-(((x - 0.17) / 0.085) ** 2)) : 0.1 + 0.95 * smootherstep((x - 0.06) / 0.94) ** 0.9;
+      second ? 0.1 + 0.3 * Math.exp(-(((x - caughtAt) / 0.085) ** 2)) : 0.1 + 0.95 * smootherstep((x - 0.06) / 0.94) ** 0.9;
 
     ctx.fillStyle = "#F6F6F7";
     ctx.fillRect(...area(0, -LIMIT, 1, LIMIT));
@@ -150,11 +167,11 @@ export function DriftScene() {
   });
 
   return (
-    <section ref={trackRef} id="one-line" data-nav-theme="light" className="relative min-h-[320svh] scroll-mt-20 bg-white md:min-h-[360svh] motion-reduce:min-h-[200svh]!">
+    <section ref={trackRef} id={id} data-nav-theme="light" className="relative min-h-[320svh] scroll-mt-20 bg-white md:min-h-[360svh] motion-reduce:min-h-[200svh]!">
       <div className="sticky top-0 flex h-[100dvh] min-h-[600px] flex-col overflow-hidden pb-5 pt-20 md:min-h-[640px] md:pb-14 md:pt-28">
         <div className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col px-5 sm:px-6 lg:px-10">
           <div className="grid font-display text-[clamp(2.1rem,5vw,4.6rem)] font-medium leading-[1] tracking-[-0.04em] text-on-surface">
-            {["A six-minute stop becomes a scrapped lot.", "Caught at the heater, the lot ships."].map((title, i) => (
+            {titles.map((title, i) => (
               <div
                 key={title}
                 ref={(el) => {
@@ -168,10 +185,12 @@ export function DriftScene() {
             ))}
           </div>
 
+          {lead ? <p className="mt-4 hidden max-w-[60ch] text-[1.05rem] leading-7 text-on-surface-variant md:block">{lead}</p> : null}
+
           <div className="relative mt-8 min-h-0 flex-1">
             <canvas ref={canvasRef} className="font-display absolute inset-0 h-full w-full md:bottom-auto md:h-[calc(100%-6.5rem)]" aria-hidden />
             <ul className="absolute inset-0 md:bottom-0 md:top-auto md:h-[6rem]">
-              {POINTS.map((pt, i) => (
+              {points.map((pt, i) => (
                 <li
                   key={pt.name}
                   ref={(el) => {
@@ -191,7 +210,7 @@ export function DriftScene() {
               ))}
             </ul>
           </div>
-          <p className="mt-4 text-[0.88rem] text-on-surface-variant">Example data.</p>
+          <p className="mt-4 text-[0.88rem] text-on-surface-variant">{note}</p>
         </div>
       </div>
     </section>

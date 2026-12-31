@@ -295,6 +295,10 @@ export const cementIndustryPage: IndustryPageData = {
     tested: 30,
     stopped: 19,
     passed: 11,
+    gates: [{ name: "Free lime", stops: 8 }, { name: "Kiln CO", stops: 7 }, { name: "Coating", stops: 4 }],
+    action: "Trim kiln main-burner fuel by the tested step.",
+    signer: "the control room operator",
+    card: {"agent":"Process agent","where":"rotary kiln","deadline":"Decide by 07:30","title":"Trim main-burner fuel by 0.2 t/h","why":"Coal is dry again after a wet shift, and the kiln is still fired for wet coal.","chartTitle":"Clinker free lime","unit":"%","past":[1.3,1.2,1.1,1,0.9,0.82,0.74],"leave":[0.68,0.63,0.6,0.57,0.55,0.54],"change":[0.78,0.88,0.99,1.07,1.12,1.14],"limit":0.8,"limitLabel":"Lower target","times":["04:00","07:00","10:00"],"metric":"Heat, kcal/kg","ifLeft":"748","withChange":"734","rows":[["At risk","Hard clinker and more mill power next shift"],["Limits","Free lime 0.8 to 1.5%, CO below trip"],["Undo","Restore the fuel rate at any time"]],"approve":"Approve the trim","steps":["06:40, lab sample and torque","07:05, 30 fixes","Next three lab samples"],"chartAlt":"Clinker free lime. Left alone it reaches 0.54%; with the change it reaches 1.14%. Lower target 0.8%."},
     bestLabel: "Best of 11 safe",
   },
   results: {

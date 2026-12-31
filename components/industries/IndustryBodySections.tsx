@@ -1,16 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { IndustryScrollScene } from "@/components/industries/IndustryScrollScene";
-import { ScrollDriftCard } from "@/components/v2/shared/ScrollMotion";
+import { FloorFigures } from "@/components/v2/home/FloorFigures";
+import { DriftScene } from "@/components/v2/platform/DriftScene";
+import { RevealHeading } from "@/components/v2/shared/RevealHeading";
 import { AgentMiniChart } from "@/components/industries/AgentMiniChart";
-import { ProcessStringsVisual } from "@/components/industries/ProcessStringsVisual";
 import { RecordsClockVisual } from "@/components/industries/RecordsClockVisual";
 import { FaqSection } from "@/components/ui/FaqSection";
 import type { IndustryPageData } from "@/lib/content/industry-page-types";
 import { INDUSTRY_SLUGS, getIndustryPage } from "@/lib/content/industry-pages";
 import type { IndustryFaqItem } from "@/lib/content/types";
-import { v2HomeContent } from "@/lib/content/v2-home";
 
 const DEFAULT_START_STEPS = [
   {
@@ -27,24 +26,33 @@ const DEFAULT_START_STEPS = [
   },
 ] as const;
 
+/** "Billet heating (stops hold billets hot)" into the station name and what happens there. */
+function station(text: string) {
+  const [, name = text, what = ""] = text.match(/^(.*?)\s*\((.*)\)$/) ?? [];
+  return { name, what: what.charAt(0).toUpperCase() + what.slice(1) };
+}
+
 export function IndustryLossStages({ page }: { page: IndustryPageData }) {
+  const [drifting, caught] = page.loss.tracks;
+  const points = drifting.stages.map((text, i) => ({
+    name: station(text).name,
+    before: station(text).what,
+    after: station(caught.stages[i] ?? text).what,
+  }));
+
   return (
-    <section data-nav-theme="light" className="bg-white py-20 md:py-24">
-      <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
-        <div className="border-t border-[#0B0E11]/80 pt-10 md:pt-12">
-          <div className="grid gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,26rem)] lg:items-end lg:gap-12">
-            <h2 className="max-w-[20ch] font-display text-[clamp(2rem,4.4vw,3.9rem)] font-medium leading-[1.03] tracking-[-0.04em] text-[#0B0E11]">
-              {page.loss.heading}
-            </h2>
-            <p className="max-w-[40ch] text-[1.05rem] leading-7 text-[#5C6168] lg:pb-1">
-              {page.loss.intro}
-            </p>
-          </div>
-        </div>
-
-        <ProcessStringsVisual tracks={page.loss.tracks} stringUnit={page.loss.stringUnit} />
-
-        <div className="mt-14 grid gap-6 md:grid-cols-2 lg:mt-16 lg:gap-8">
+    <>
+      <DriftScene
+        id="where-losses-begin"
+        titles={[page.loss.heading, `${caught.label}, the line stays inside its limits.`]}
+        points={points}
+        caughtAt={0.12}
+        lead={page.loss.intro}
+        note={`One string is one ${page.loss.stringUnit ?? "part"}. Example data.`}
+      />
+      <section data-nav-theme="light" className="bg-white py-20 md:py-24">
+        <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
+        <div className="grid gap-6 md:grid-cols-2 lg:gap-8">
           {page.loss.stages.map((stage) => {
             const variablesList =
               stage.chips ??
@@ -57,8 +65,7 @@ export function IndustryLossStages({ page }: { page: IndustryPageData }) {
             const action = stage.captureShort ?? stage.howWeCapture;
 
             return (
-              <ScrollDriftCard key={stage.id} className="flex flex-col" yFrom={36}>
-              <article className="flex flex-col overflow-hidden rounded-2xl border border-[#E6E8EB] bg-[#F5F5F6]">
+              <article key={stage.id} className="flex flex-col overflow-hidden rounded-2xl border border-[#E6E8EB] bg-[#F5F5F6]">
                 {stage.visualSrc ? (
                   <div className="relative flex h-[250px] items-center justify-center border-b border-[#E6E8EB] bg-white px-6 py-5 sm:h-[280px] md:h-[300px]">
                     <div className="relative h-full w-full max-w-[460px]">
@@ -91,12 +98,12 @@ export function IndustryLossStages({ page }: { page: IndustryPageData }) {
                   </p>
                 </div>
               </article>
-              </ScrollDriftCard>
             );
           })}
         </div>
       </div>
     </section>
+    </>
   );
 }
 
@@ -105,9 +112,9 @@ export function IndustryRecordsSection({ page }: { page: IndustryPageData }) {
     <section data-nav-theme="light" className="bg-[#F5F5F6] py-20 md:py-24">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
         <div className="grid gap-5 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,34rem)] lg:items-end lg:gap-12">
-          <h2 className="max-w-[16ch] font-display text-[clamp(2rem,4.4vw,3.9rem)] font-medium leading-[1.03] tracking-[-0.04em] text-[#0B0E11]">
+          <RevealHeading className="max-w-[16ch] font-display text-[clamp(2rem,4.4vw,3.9rem)] font-medium leading-[1.03] tracking-[-0.04em] text-[#0B0E11]">
             {page.records.heading}
-          </h2>
+          </RevealHeading>
           <p className="max-w-[54ch] text-[1.05rem] leading-7 text-[#5C6168] lg:pb-1">
             {page.records.intro}
           </p>
@@ -130,9 +137,9 @@ export function IndustryAgentsGrid({ page }: { page: IndustryPageData }) {
     <section id="industry-agents" data-nav-theme="light" className="bg-white py-20 md:py-24">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,26rem)] lg:items-end lg:gap-12">
-          <h2 className="max-w-[18ch] font-display text-[clamp(2rem,4.4vw,3.9rem)] font-medium leading-[1.03] tracking-[-0.04em] text-[#0B0E11]">
+          <RevealHeading className="max-w-[18ch] font-display text-[clamp(2rem,4.4vw,3.9rem)] font-medium leading-[1.03] tracking-[-0.04em] text-[#0B0E11]">
             {page.agents.heading}
-          </h2>
+          </RevealHeading>
           <p className="max-w-[42ch] text-[1.05rem] leading-7 text-[#5C6168] lg:pb-1">
             {page.agents.intro}
           </p>
@@ -163,9 +170,9 @@ export function IndustryAgentsGrid({ page }: { page: IndustryPageData }) {
                   </div>
                 </div>
 
-                <ScrollDriftCard className={chartFirst ? "xl:order-1" : undefined} yFrom={40}>
+                <div className={chartFirst ? "xl:order-1" : undefined}>
                   <AgentMiniChart agentId={cell.id} chartConfig={cell.chartConfig} />
-                </ScrollDriftCard>
+                </div>
               </article>
             );
           })}
@@ -179,98 +186,19 @@ export function IndustryAgentsGrid({ page }: { page: IndustryPageData }) {
   );
 }
 
-/**
- * Static editorial results grid matching design-library/reference/deck-results.jpg.
- */
+/** The five approved figures, shown the same way as on the homepage. */
 export function IndustryResultsSection({ page }: { page: IndustryPageData }) {
   if (!page.results.showFloorFigures) return null;
 
-  const [leadFigure, ...otherFigures] = v2HomeContent.figures.items;
-
   return (
-    <section data-nav-theme="light" className="bg-white py-20 md:py-24">
-      <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <h2 className="max-w-[18ch] font-display text-[clamp(2rem,4.4vw,3.9rem)] font-medium leading-[1.03] tracking-[-0.04em] text-[#0B0E11]">
-            {page.results.heading}
-          </h2>
-          <p className="text-[0.95rem] text-[#5C6168]">{"Scrap, downtime, process efficiency, energy costs and orders delivered on time."}</p>
-        </div>
-
-        <div className="mt-12 grid items-start gap-8 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:gap-14">
-          <div className="rounded-2xl bg-[#F5F5F6] p-6 md:p-8">
-            <div className="flex flex-wrap items-baseline justify-between gap-4">
-              <p className="font-display text-[clamp(3.2rem,5.2vw,4.75rem)] font-medium leading-none tracking-[-0.045em] text-[#F75440] tabular-nums">
-                {leadFigure.value}
-              </p>
-              <div className="text-right">
-                <p className="font-display text-[1.1rem] font-medium text-[#0B0E11]">
-                  {leadFigure.label.charAt(0).toUpperCase() + leadFigure.label.slice(1)}, up to
-                </p>
-                <p className="mt-0.5 text-[0.9rem] text-[#5C6168]">Quality agent</p>
-              </div>
-            </div>
-
-            <IndustryScrollScene start="top 88%" end="bottom 62%">
-            <svg
-              viewBox="0 0 260 260"
-              className="irs-grid mt-7 block h-auto w-full"
-              role="img"
-              aria-label={`100 ${page.loss.stringUnit ?? "part"} grid: 60 black squares and 40 orange squares showing up to 40 percent less scrap`}
-            >
-              {Array.from({ length: 100 }, (_, i) => {
-                const col = i % 10;
-                const row = Math.floor(i / 10);
-                const isOrange = row >= 6;
-                return (
-                  <rect
-                    key={i}
-                    x={col * 26.5}
-                    y={row * 26.5}
-                    width={21.5}
-                    height={21.5}
-                    rx={1.5}
-                    fill={isOrange ? "#F75440" : "#0B0E11"}
-                  />
-                );
-              })}
-            </svg>
-            </IndustryScrollScene>
-
-            <p className="mt-5 text-[0.9rem] leading-6 text-[#5C6168]">
-              {page.results.scrapGridCaption ?? "100 parts that used to be scrapped. The orange ones are now good."}
-            </p>
-          </div>
-
-          <div className="flex flex-col">
-            <ul className="divide-y divide-[#E6E8EB] border-t border-b border-[#0B0E11]/80">
-              {otherFigures.map((item) => (
-                <li
-                  key={item.label}
-                  className="grid grid-cols-[6.5rem_minmax(0,1fr)] items-baseline gap-6 py-6 sm:grid-cols-[8.5rem_minmax(0,1fr)] md:py-7"
-                >
-                  <p className="font-display text-[clamp(2.25rem,3.6vw,3.3rem)] font-medium leading-none tracking-[-0.04em] text-[#0B0E11] tabular-nums">
-                    {item.value}
-                  </p>
-                  <div>
-                    <p className="font-display text-[1.15rem] font-medium text-[#0B0E11]">
-                      {item.label.charAt(0).toUpperCase() + item.label.slice(1)}, up to
-                    </p>
-                    <p className="mt-1 text-[0.96rem] leading-6 text-[#5C6168]">{item.label === "lower energy costs" && page.results.energyNote ? page.results.energyNote : item.note}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-
-            {page.results.forgingLineNote ? (
-              <p className="mt-6 text-[0.96rem] leading-7 text-[#5C6168]">
-                {page.results.forgingLineNote}
-              </p>
-            ) : null}
-          </div>
-        </div>
-      </div>
-    </section>
+    <>
+      <FloorFigures />
+      {page.results.forgingLineNote ? (
+        <p className="mx-auto max-w-[1400px] px-5 pb-16 text-[1.05rem] leading-7 text-on-surface sm:px-6 lg:px-10">
+          {page.results.forgingLineNote}
+        </p>
+      ) : null}
+    </>
   );
 }
 
@@ -288,9 +216,9 @@ export function IndustryStartBand({ page }: { page: IndustryPageData }) {
     <section data-nav-theme="dark" className="bg-[#0B0E11] py-20 text-white md:py-24">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,26rem)] lg:items-end lg:gap-12">
-          <h2 className="max-w-[18ch] font-display text-[clamp(2rem,4.4vw,3.9rem)] font-medium leading-[1.03] tracking-[-0.04em] text-white">
+          <RevealHeading className="max-w-[18ch] font-display text-[clamp(2rem,4.4vw,3.9rem)] font-medium leading-[1.03] tracking-[-0.04em] text-white">
             {heading}
-          </h2>
+          </RevealHeading>
           {page.results.howWeStart ? (
             <p className="max-w-[42ch] text-[1.05rem] leading-7 text-white/75 lg:pb-1">
               {page.results.howWeStart}

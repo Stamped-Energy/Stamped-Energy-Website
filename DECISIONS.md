@@ -1178,3 +1178,15 @@ The owner's likes and dislikes are listed in `docs/design/QUALITY_BAR.md` under 
 - Add `stamped:machine/<name>/plain` (no orange) and the `stacks` chart, one square for each part.
 
 **Trade-offs:** There are 18 detailed machines and none for die casting, gear cutting, paint or welding. Those need the client's own photograph or a count until someone draws them.
+
+## ADR-074: Industry pages use the site's own scenes (31 Dec 2026)
+
+**Context:** The owner found the five industry pages below the rest of the site: scroll motion of their own, a weak strings section and a crowded tested-fix card.
+
+**Decision:**
+- The losses section is the platform page's pinned strings scene, fed by each industry's stages.
+- The tested-fix section is a pinned scene: 30 marks, three signed limits applied in turn, one chosen and signed.
+- Each page shows one example action card with illustrative figures.
+- The opening and the results figures are the shared site components. The one-off wipe and drift effects are removed.
+
+**Trade-offs:** The pages are longer to scroll. The card's figures are made up and need an engineer's check.

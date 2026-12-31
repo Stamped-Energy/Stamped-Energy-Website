@@ -6,9 +6,11 @@ import {
   IndustryResultsSection,
   IndustryStartBand,
 } from "@/components/industries/IndustryBodySections";
-import { IndustryHero } from "@/components/industries/IndustryHero";
-import { IndustryWorkedDecision } from "@/components/industries/IndustryWorkedDecision";
+import { IndustryActionCard } from "@/components/industries/IndustryActionCard";
+import { IndustryVerifyScene } from "@/components/industries/IndustryVerifyScene";
 import { V2ClosingBand } from "@/components/v2/home/V2ClosingBand";
+import { EditorialPageHero } from "@/components/v2/pages/EditorialPageHero";
+import Link from "next/link";
 import type { IndustryPageData } from "@/lib/content/industry-page-types";
 
 type IndustryVerticalPageProps = {
@@ -18,17 +20,26 @@ type IndustryVerticalPageProps = {
 export function IndustryVerticalPage({ page }: IndustryVerticalPageProps) {
   return (
     <>
-      <IndustryHero
-        breadcrumbLabel={page.breadcrumbLabel}
+      <EditorialPageHero
         title={page.hero.title}
-        lead={page.hero.lead}
+        description={page.hero.lead}
         imageSrc={page.hero.imageSrc}
         imageAlt={page.hero.imageAlt}
+        breadcrumb={
+          <nav aria-label="Breadcrumb" className="mb-5 font-display text-[0.95rem] text-on-surface-variant">
+            <Link href="/industries" className="transition-colors hover:text-on-surface">
+              Industries
+            </Link>
+            <span aria-hidden className="mx-2 text-on-surface/35">/</span>
+            <span className="text-on-surface">{page.breadcrumbLabel}</span>
+          </nav>
+        }
       />
       <IndustryLossStages page={page} />
       <IndustryRecordsSection page={page} />
       <IndustryAgentsGrid page={page} />
-      <IndustryWorkedDecision worked={page.worked} />
+      <IndustryVerifyScene worked={page.worked} />
+      <IndustryActionCard card={page.worked.card} />
       <IndustryResultsSection page={page} />
       <IndustryStartBand page={page} />
       <IndustryFaqSection items={page.faq} currentSlug={page.slug} />

@@ -298,6 +298,10 @@ export const steelIndustryPage: IndustryPageData = {
     tested: 30,
     stopped: 18,
     passed: 12,
+    gates: [{ name: "Rolling spread", stops: 7 }, { name: "Discharge heat", stops: 7 }, { name: "Combustion", stops: 4 }],
+    action: "Step the reheat furnace down to its holding profile until the mill restarts.",
+    signer: "the furnace engineer",
+    card: {"agent":"Process agent","where":"reheat furnace","deadline":"Decide by 14:20","title":"Step the soaking zone down to 1,150 °C","why":"A roll change has stopped the mill for 40 minutes. The furnace is still at rolling temperature.","chartTitle":"Billet surface temperature, soaking zone","unit":" °C","past":[1198,1200,1203,1207,1212,1218,1223],"leave":[1231,1238,1244,1249,1252,1254],"change":[1212,1190,1170,1158,1152,1150],"limit":1240,"limitLabel":"Scale limit","times":["14:00","14:15","14:45"],"metric":"Fuel this stop","ifLeft":"610 Nm³","withChange":"470 Nm³","rows":[["At risk","Scale on every billet in the soaking zone"],["Limits","Discharge at 1,150 °C or above on restart"],["Undo","Ramp back at any time before the mill restarts"]],"approve":"Approve 1,150 °C","steps":["14:08, mill stop log","14:12, 30 fixes","Fuel and scale at restart"],"chartAlt":"Billet surface temperature, soaking zone. Left alone it reaches 1,254 °C; with the change it reaches 1,150 °C. Scale limit 1,240 °C."},
     bestLabel: "Best of 12 safe",
   },
   results: {

@@ -1,0 +1,149 @@
+"use client";
+
+import { useRef } from "react";
+
+import { Signature } from "@/components/v2/home/V2VerificationBand";
+import { usePlantCanvas } from "@/components/v2/plant/usePlantCanvas";
+import { RevealHeading } from "@/components/v2/shared/RevealHeading";
+import type { IndustryWorkedDecision } from "@/lib/content/industry-page-types";
+import { clamp, lerp, smootherstep } from "@/lib/motion/scroll-curve";
+import { useTrack } from "@/lib/motion/useTrack";
+
+/** Where in the scroll each limit is applied, then the choice, then the signature. */
+const GATE_AT = [0.1, 0.28, 0.46] as const;
+const CHOOSE_AT = 0.64;
+const SIGN_AT = 0.76;
+const step = (p: number, from: number, to: number) => smootherstep((p - from) / (to - from));
+
+/**
+ * Every fix tried on the model is one mark. Scrolling applies the signed limits one at a time, the
+ * marks they stop fall hollow, one of the survivors is chosen and the slip for it is signed.
+ */
+export function IndustryVerifyScene({ worked }: { worked: IndustryWorkedDecision }) {
+  const trackRef = useRef<HTMLElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const countRef = useRef<HTMLSpanElement>(null);
+  const saysRef = useRef<HTMLParagraphElement>(null);
+  const gateRefs = useRef<(HTMLLIElement | null)[]>([]);
+  const slipRef = useRef<HTMLDivElement>(null);
+  const { tested, passed, gates } = worked;
+
+  const progress = useTrack(trackRef, (p) => {
+    let left = tested;
+    gates.forEach((g, i) => {
+      if (p >= GATE_AT[i] + 0.07) left -= g.stops;
+      gateRefs.current[i]?.style.setProperty("--lit", step(p, GATE_AT[i], GATE_AT[i] + 0.1).toFixed(3));
+    });
+    const chosen = p >= CHOOSE_AT + 0.05;
+    if (countRef.current) {
+      countRef.current.textContent = String(chosen ? 1 : left);
+      countRef.current.style.color = chosen ? "#F75440" : "#0B0E11";
+    }
+    if (saysRef.current) saysRef.current.textContent = chosen ? "best change to sign" : left === tested ? "fixes tried on the model" : "still inside your limits";
+    const slip = slipRef.current;
+    if (slip) {
+      const on = step(p, CHOOSE_AT, CHOOSE_AT + 0.1);
+      slip.style.opacity = on.toFixed(3);
+      slip.style.transform = `translate3d(0, ${((1 - on) * 24).toFixed(1)}px, 0)`;
+      slip.style.setProperty("--sign", clamp((p - SIGN_AT) / 0.16).toFixed(3));
+    }
+  });
+
+  usePlantCanvas(canvasRef, (ctx, w, h) => {
+    const p = progress.current;
+    const cols = w > h * 1.5 ? 10 : 6;
+    const rows = Math.ceil(tested / cols);
+    const cell = Math.min(w / cols, h / rows);
+    const d = cell * 0.7;
+    const x0 = (w - cell * cols) / 2 + cell / 2;
+    const y0 = (h - cell * rows) / 2 + cell / 2;
+    const chosen = step(p, CHOOSE_AT, CHOOSE_AT + 0.08);
+    for (let i = 0; i < tested; i += 1) {
+      // Marks are counted down each column, so each limit clears a clean block from the left.
+      const cx = x0 + Math.floor(i / rows) * cell;
+      const cy = y0 + (i % rows) * cell;
+      let end = 0;
+      const gate = gates.findIndex((g) => i < (end += g.stops));
+      const out = gate < 0 ? 0 : step(p, GATE_AT[gate] + (i % rows) * 0.012, GATE_AT[gate] + 0.08 + (i % rows) * 0.012);
+      const best = i === tested - passed;
+      const grey = gate < 0 && !best ? chosen : 0;
+      if (out < 0.99) {
+        ctx.globalAlpha = 1 - out;
+        ctx.fillStyle = best && chosen > 0.5 ? "#F75440" : `rgb(${[11, 14, 17].map((v, k) => Math.round(lerp(v, [214, 216, 220][k], grey))).join(",")})`;
+        ctx.beginPath();
+        ctx.arc(cx, cy, d / 2, 0, Math.PI * 2);
+        ctx.fill();
+        // A mark is a part, so it has a bore.
+        ctx.fillStyle = "#FFFFFF";
+        ctx.beginPath();
+        ctx.arc(cx, cy, d * 0.17, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      if (out > 0.01) {
+        ctx.globalAlpha = out;
+        ctx.strokeStyle = "rgba(11,14,17,0.3)";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(cx, cy, d / 2 - 1, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+    }
+    ctx.globalAlpha = 1;
+  });
+
+  return (
+    <section ref={trackRef} data-nav-theme="light" className="relative min-h-[300svh] bg-[#F6F6F7] motion-reduce:min-h-[100svh]!">
+        <div className="sticky top-0 flex h-[100dvh] min-h-[640px] flex-col overflow-hidden pb-6 pt-20 md:pb-10 md:pt-28">
+          <div className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col px-5 sm:px-6 lg:px-10">
+            <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between md:gap-12">
+              <RevealHeading className="max-w-[17ch] text-balance font-display text-[clamp(2.1rem,5vw,4.6rem)] font-medium leading-[1] tracking-[-0.04em] text-on-surface">
+                {worked.sectionHeading}
+              </RevealHeading>
+              <div className="flex items-baseline gap-3 md:block md:shrink-0 md:text-right" aria-hidden>
+                <span ref={countRef} className="font-display text-[clamp(3.2rem,8vw,7rem)] font-medium leading-none tracking-[-0.055em] tabular-nums text-[#F75440]">
+                  1
+                </span>
+                <p ref={saysRef} className="font-display text-[1rem] font-medium text-on-surface md:mt-1 md:text-[1.15rem]">
+                  best change to sign
+                </p>
+              </div>
+            </div>
+
+            <div className="relative my-5 min-h-0 flex-1 md:my-8">
+              <canvas
+                ref={canvasRef}
+                className="absolute inset-0 h-full w-full"
+                role="img"
+                aria-label={`${tested} fixes tried on the model. ${tested - passed} are stopped by signed limits, ${passed} are safe, and the best one goes to be signed.`}
+              />
+            </div>
+
+            <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] md:items-end md:gap-10">
+              <ul className="grid grid-cols-3 gap-x-3 md:gap-x-8">
+                {gates.map((gate, i) => (
+                  <li
+                    key={gate.name}
+                    ref={(el) => {
+                      gateRefs.current[i] = el;
+                    }}
+                    style={{ ["--lit" as string]: 1 }}
+                    className="border-t border-on-surface/70 pt-3 opacity-[calc(0.3+var(--lit)*0.7)]"
+                  >
+                    <p className="font-display text-[1rem] font-medium tracking-[-0.018em] text-on-surface md:text-[1.25rem]">{gate.name}</p>
+                    <p className="text-[0.95rem] text-on-surface">{gate.stops} stopped</p>
+                    <p className="mt-1 hidden text-[0.9rem] leading-5 text-on-surface-variant md:block">{worked.limits[i]}</p>
+                  </li>
+                ))}
+              </ul>
+              <div ref={slipRef} style={{ ["--sign" as string]: 1 }} className="rounded-xl border border-[#E6E8EB] bg-white p-4 md:p-5">
+                <p className="text-[0.9rem] text-on-surface-variant">{worked.bestLabel}</p>
+                <p className="mt-1 font-display text-[1.05rem] font-medium leading-snug tracking-[-0.018em] text-on-surface md:text-[1.25rem]">{worked.action}</p>
+                <Signature className="-mb-2 -mt-1 ml-1 h-12 w-auto md:h-16" />
+                <p className="border-t border-[#E6E8EB] pt-2 text-[0.88rem] text-on-surface-variant">Approved by {worked.signer}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+    </section>
+  );
+}

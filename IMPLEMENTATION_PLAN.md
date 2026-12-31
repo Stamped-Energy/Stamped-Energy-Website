@@ -180,3 +180,8 @@ _Status: built on `design/deck-document-kits`, 30 Dec 2026._
 4. Independent reviews, then cut, redraw and correct: done
 5. Remove old library folders that nothing uses, and state that the library is for design, not copy (ADR-070): done
 6. A plant engineer checks the example chemistry and settings: to do
+
+## Industry page quality pass (ADR-074)
+
+- [x] Platform strings scene, tested-fix scene, example action card, shared opening and results
+- [ ] Engineer checks the example figures on the five cards

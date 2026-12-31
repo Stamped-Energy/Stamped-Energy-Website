@@ -1,4 +1,3 @@
-import { IndustryScrollScene } from "@/components/industries/IndustryScrollScene";
 import type { IndustryModelState, IndustryRecordRow } from "@/lib/content/industry-page-types";
 
 const INK = "#0B0E11";
@@ -68,7 +67,7 @@ export function RecordsClockVisual({
   ];
 
   return (
-    <IndustryScrollScene className="border-y border-[#D6D8DC] bg-white" start="top 85%" end="bottom 60%">
+    <div className="border-y border-[#D6D8DC] bg-white">
       {/* Clean hairline instrument header */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E6E8EB] px-5 py-3.5 md:px-7">
         <span className="font-display text-[0.98rem] font-medium text-[#0B0E11]">
@@ -320,7 +319,7 @@ export function RecordsClockVisual({
                         />
                       );
                     })}
-                    <text x={ALIGN_X + 24} y={cy - 8} fontFamily={MONO} fontSize={12} fontWeight={500} fill={HOT_DARK}>
+                    <text x={ALIGN_X + 24} y={cy - 8} fontFamily={MONO} fontSize={12} fontWeight={500} fill={HOT_DARK} stroke="#FFFFFF" strokeWidth={6} paintOrder="stroke">
                       {row.laneTag ?? "142 kW idle"}
                     </text>
                   </g>
@@ -465,6 +464,6 @@ export function RecordsClockVisual({
           </p>
         </li>
       </ul>
-    </IndustryScrollScene>
+    </div>
   );
 }

@@ -294,6 +294,10 @@ export const chemicalsIndustryPage: IndustryPageData = {
     tested: 30,
     stopped: 17,
     passed: 13,
+    gates: [{ name: "Purity", stops: 7 }, { name: "Flooding", stops: 6 }, { name: "Degradation", stops: 4 }],
+    action: "Step reflux and reboiler steam down to the tested profile.",
+    signer: "the process engineer",
+    card: {"agent":"Process agent","where":"distillation column 1","deadline":"Decide by 16:40","title":"Lower the reflux ratio from 3.2 to 2.7","why":"This batch has fewer light impurities, and the column is still set for the last lot.","chartTitle":"Overhead purity","unit":"%","past":[99.62,99.64,99.65,99.67,99.68,99.69,99.7],"leave":[99.71,99.72,99.72,99.73,99.73,99.73],"change":[99.6,99.48,99.4,99.35,99.33,99.32],"limit":99,"limitLabel":"Customer spec","times":["15:30","16:30","18:00"],"metric":"Steam","ifLeft":"4.2 t/h","withChange":"3.6 t/h","rows":[["Also","The next batch transfers about 25 minutes sooner"],["Limits","Purity 99.0% or above, pressure below flooding"],["Undo","Return to 3.2 at any time"]],"approve":"Approve 2.7","steps":["16:12, in-process sample","16:25, 30 fixes","Next three samples"],"chartAlt":"Overhead purity. Left alone it reaches 99.73%; with the change it reaches 99.32%. Customer spec 99%."},
     bestLabel: "Best of 13 safe",
   },
   results: {

@@ -295,6 +295,10 @@ export const pharmaIndustryPage: IndustryPageData = {
     tested: 30,
     stopped: 21,
     passed: 9,
+    gates: [{ name: "Moisture", stops: 8 }, { name: "Exhaust heat", stops: 8 }, { name: "Batch record", stops: 5 }],
+    action: "Stop drying at the validated exhaust temperature.",
+    signer: "Production and QA",
+    card: {"agent":"Process agent","where":"fluid-bed dryer 2","deadline":"Decide by 11:05","title":"Stop drying at the validated exhaust temperature","why":"This excipient lot arrived drier, and the dryer is still on the fixed timer.","chartTitle":"Granule moisture, loss on drying","unit":"%","past":[6.8,6,5.2,4.5,3.8,3.2,2.6],"leave":[2.1,1.7,1.4,1.2,1.05,0.95],"change":[2.3,2.15,2.08,2.05,2.04,2.04],"limit":1.5,"limitLabel":"Lower limit","times":["10:35","11:00","11:25"],"metric":"Drying time","ifLeft":"52 min","withChange":"38 min","rows":[["At risk","Soft or capping tablets and a deviation"],["Limits","Moisture 1.5 to 2.5%, inside the validated range"],["Undo","Restart drying if the sample reads high"]],"approve":"Approve the endpoint","steps":["10:52, exhaust temperature","10:58, 30 fixes","Moisture sample and hardness"],"chartAlt":"Granule moisture, loss on drying. Left alone it reaches 0.95%; with the change it reaches 2.04%. Lower limit 1.5%."},
     bestLabel: "Best of 9 safe",
   },
   results: {

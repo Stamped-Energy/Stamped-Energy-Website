@@ -128,6 +128,33 @@ export type IndustryAgentCell = {
   chartConfig?: AgentChartConfig;
 };
 
+/** An example action card. All figures are illustrative. */
+export type IndustryActionCardData = {
+  agent: string;
+  where: string;
+  deadline: string;
+  title: string;
+  why: string;
+  chartTitle: string;
+  chartAlt: string;
+  unit: string;
+  /** Readings up to now, then the two futures from now. */
+  past: readonly number[];
+  leave: readonly number[];
+  change: readonly number[];
+  limit: number;
+  limitLabel: string;
+  /** Start of the chart, now, and its end. */
+  times: readonly [string, string, string];
+  metric: string;
+  ifLeft: string;
+  withChange: string;
+  rows: readonly (readonly [string, string])[];
+  approve: string;
+  /** When it was noticed, when it was tested, how it will be measured. */
+  steps: readonly [string, string, string];
+};
+
 export type IndustryWorkedDecision = {
   sectionHeading: string;
   sectionIntro: string;
@@ -141,6 +168,12 @@ export type IndustryWorkedDecision = {
   stopped: number;
   passed: number;
   bestLabel: string;
+  /** The three signed limits in short, with how many tried fixes each one stops. Same order as `limits`. */
+  gates: readonly { name: string; stops: number }[];
+  /** The chosen change in one short line, and who signs it. Shown on the slip. */
+  action: string;
+  signer: string;
+  card: IndustryActionCardData;
 };
 
 export type IndustryStartStep = {

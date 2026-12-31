@@ -32,3 +32,7 @@ Review run against `cursor/industry-pages-8b5e-8b5e`, comparing `/industries/aut
 
 - Lane SVG motifs inside `RecordsClockVisual` (waveform / soft lot / run bars) remain illustrative forging-shaped geometry; labels and model states are per industry. Full motif packs per vertical would be a larger visual pass.
 - Theme.css still ships blue-slate `#475569` as `on-surface-variant`; industry pages correctly prefer `#5C6168`.
+
+## Quality pass (31 Dec 2026)
+
+The animation wiring listed above (`IndustryScrollScene`, `ProcessStringsVisual`, the verify columns) has been replaced by the site's shared scenes. See ADR-074.
