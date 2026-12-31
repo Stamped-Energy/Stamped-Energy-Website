@@ -108,7 +108,7 @@ Hub: [What we improve](https://stamped.work/solutions)
 
 ## Industries
 
-- [Industrial AI for forging and auto component plants in India | Stamped](https://stamped.work/industries/automotive): AI for forging, heat treatment, casting and machining plants in India. Cut scrap, press stops and energy waste using records the plant already keeps.
+- [Industrial AI for forging and auto component plants in India | Stamped](https://stamped.work/industries/automotive): AI for forging, heat treatment, casting, welding and machining plants in India. Cut scrap, press stops and energy waste using records the plant already keeps.
 - [Industrial AI for steel melt shops and rolling mills | Stamped](https://stamped.work/industries/steel): AI for steel plants: EAF and induction melt shops, ladle refining and rolling mills, with charge mix, tap temperature and yield modelled from plant records.
 - [Industrial AI for cement kilns and grinding mills | Stamped](https://stamped.work/industries/cement): AI for cement plant operations: steadier kiln burning zones, tighter free lime and lower heat and mill power per tonne, from records the plant already keeps.
 - [Industrial AI for pharmaceutical manufacturing plants | Stamped](https://stamped.work/industries/pharma): AI for pharma batch plants: right-first-time batches, CPP and CQA tracking, faster deviation review and lower utility energy. QA keeps every release decision.
@@ -289,8 +289,8 @@ Dashboards and BI show what happened in the plant. MES and SCADA record and run 
 ### Auto components
 - Q: How does Stamped reduce scrap and OEM PPM in forging and heat treatment plants?
   A: Stamped builds a world model of the forging, heating and heat-treatment stages from existing PLC, furnace, lab and inspection logs, then flags temperature, die-wear and quench drift so your team can act while the lot may still be saved. Every recommended adjustment is tested against signed limits before the team approves it.
-- Q: Does Stamped work for die casting and rubber moulding?
-  A: Yes. The site survey identifies which signals drive scrap and cycle time on those cells, such as die temperature and shot profile in die casting, or compound batch and cure settings in rubber moulding, and models them the same way.
+- Q: Does Stamped work for welding, rubber moulding and paint shops?
+  A: Yes. The site survey identifies which signals drive scrap and rework in each cell, such as weld current, wire feed and electrode tip wear in welding, compound batch and cure settings in rubber moulding, or booth humidity, oven temperature profile and film thickness in a paint shop, and models them the same way. Paint ovens and booths are also among the largest energy users in the plant, so their energy is counted inside every recommendation.
 - Q: Does Stamped replace our existing PLC, furnace controller or MES?
   A: No. Stamped works alongside the PLC, furnace controllers, SCADA and MES already running on the floor, reading their records and sending tested recommendations to the plant team, who decide.
 - Q: Do we need new sensors or hardware before starting?

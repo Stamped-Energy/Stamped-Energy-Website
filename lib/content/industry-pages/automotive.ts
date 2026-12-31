@@ -8,7 +8,7 @@ export const automotiveIndustryPage: IndustryPageData = {
   seo: {
     absoluteTitle: "Industrial AI for forging and auto component plants in India | Stamped",
     description:
-      "AI for forging, heat treatment, casting and machining plants in India. Cut scrap, press stops and energy waste using records the plant already keeps.",
+      "AI for forging, heat treatment, casting, welding and machining plants in India. Cut scrap, press stops and energy waste using records the plant already keeps.",
     keywords: [
       "industrial AI for forging and auto component plants India",
       "forging plant software India",
@@ -84,19 +84,19 @@ export const automotiveIndustryPage: IndustryPageData = {
       },
       {
         id: "casting",
-        title: "Die casting and rubber moulding",
+        title: "Die casting and welding",
         visualSrc: "/brand/v2/plant/agents/injection-moulding-ink.webp",
         visualAlt: "Isometric architectural drawing of a die casting and moulding press",
-        variables: "Melt furnace temp, Die thermal map, Shot velocity, Intensification pressure, Cure profile",
-        chips: ["Die thermal map", "Shot velocity", "Intensification", "Cure profile"],
+        variables: "Die thermal map, Shot velocity, Intensification pressure, Weld current and voltage, Wire feed speed, Shielding gas flow, Electrode tip wear",
+        chips: ["Die thermal map", "Shot velocity", "Weld current", "Tip wear"],
         summary:
-          "Swinging die temperatures cause cold shuts and die soldering, while fixed rubber cure times leave some parts under-cured and keep others in the press too long.",
+          "Swinging die temperatures cause cold shuts and porosity in castings, while worn electrode tips and drifting weld settings leave weak or porous welds.",
         captureShort:
-          "Models die thermal response and cure profiles to catch shift-start scrap before it builds.",
+          "Links die temperatures and weld settings to inspection results, and flags drift before porosity or weak welds build up.",
         whatGoesWrong:
-          "In high-pressure die casting, die temperature swings after shift starts or short pauses drive cold shuts and soldering, while gas trapped during the shot shows up as porosity. In rubber moulding, compound viscosity varies by batch while press cure time stays fixed, producing under-cured rejects or wasted press time.",
+          "In high-pressure die casting, die temperature swings after shift starts or short pauses drive cold shuts and soldering, while gas trapped during the shot shows up as porosity. In the weld cells, spot-weld electrode tips wear and mushroom, and arc welds drift with wire feed, gas flow and fit-up, so nuggets come out undersized and seams show porosity or lack of fusion, often found only at a teardown or peel test.",
         howWeCapture:
-          "Stamped models die thermal behaviour and cure response from cell logs and inspection records, recommending warmup, spray or cure adjustments before porosity or cure defects build up across a shift.",
+          "Stamped models die thermal behaviour and weld cell settings against inspection and destructive test records, recommending warmup, spray, tip dressing or weld schedule adjustments before porosity or weak welds build up across a shift.",
       },
       {
         id: "machining",
@@ -317,9 +317,9 @@ export const automotiveIndustryPage: IndustryPageData = {
     },
     {
       id: "casting",
-      question: "Does Stamped work for die casting and rubber moulding?",
+      question: "Does Stamped work for welding, rubber moulding and paint shops?",
       answer:
-        "Yes. The site survey identifies which signals drive scrap and cycle time on those cells, such as die temperature and shot profile in die casting, or compound batch and cure settings in rubber moulding, and models them the same way.",
+        "Yes. The site survey identifies which signals drive scrap and rework in each cell, such as weld current, wire feed and electrode tip wear in welding, compound batch and cure settings in rubber moulding, or booth humidity, oven temperature profile and film thickness in a paint shop, and models them the same way. Paint ovens and booths are also among the largest energy users in the plant, so their energy is counted inside every recommendation.",
     },
     {
       id: "control",
