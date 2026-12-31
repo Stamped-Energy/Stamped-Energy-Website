@@ -102,22 +102,20 @@ export function IndustryVerifyScene({ worked }: { worked: IndustryWorkedDecision
 
   return (
     <section ref={trackRef} data-nav-theme="light" className="relative min-h-[300svh] bg-[#F6F6F7] motion-reduce:min-h-[100svh]! [@media(scripting:none)]:min-h-0! [@media(scripting:none)]:py-20">
-        <div className="sticky top-0 flex h-[100dvh] min-h-[640px] flex-col overflow-hidden pb-6 pt-20 md:pb-10 md:pt-28 [@media(scripting:none)]:static [@media(scripting:none)]:h-auto [@media(scripting:none)]:min-h-0 [@media(scripting:none)]:p-0">
+        <div className="sticky top-0 flex h-[100dvh] min-h-[640px] flex-col overflow-hidden pb-4 pt-16 md:pb-10 md:pt-28 [@media(scripting:none)]:static [@media(scripting:none)]:h-auto [@media(scripting:none)]:min-h-0 [@media(scripting:none)]:p-0">
           <div className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col px-5 sm:px-6 lg:px-10">
-            <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between md:gap-12">
-              <div className="min-w-0">
-                <RevealHeading className="max-w-[17ch] text-balance font-display text-[clamp(2.1rem,5vw,4.6rem)] font-medium leading-[1] tracking-[-0.04em] text-on-surface">
-                  {worked.sectionHeading}
-                </RevealHeading>
-                <p className="mt-3 max-w-[54ch] text-[0.98rem] leading-6 text-on-surface-variant md:mt-4 md:text-[1.05rem] md:leading-7">
-                  The AI proposes. Your plant&apos;s own physics decides. Your team approves each change, and the ones that prove themselves keep running inside your limits.
-                </p>
-              </div>
-              <div className="flex items-baseline gap-3 md:block md:shrink-0 md:text-right" aria-hidden>
+            <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 md:items-end md:gap-x-12">
+              <RevealHeading className="col-start-1 row-start-1 max-w-[17ch] text-balance font-display text-[clamp(2.1rem,5vw,4.6rem)] font-medium leading-[1] tracking-[-0.04em] text-on-surface">
+                {worked.sectionHeading}
+              </RevealHeading>
+              <p className="col-span-2 row-start-2 mt-3 max-w-[54ch] text-[0.98rem] leading-6 text-on-surface-variant md:col-span-1 md:col-start-1 md:mt-4 md:text-[1.05rem] md:leading-7">
+                The AI proposes. Your plant&apos;s own physics decides. Your team approves each change, and the ones that prove themselves keep running inside your limits.
+              </p>
+              <div className="col-start-2 row-start-1 flex flex-col items-end gap-1 md:row-span-2 md:flex md:flex-col md:items-end md:shrink-0 md:self-end md:gap-1 md:text-right" aria-hidden>
                 <span ref={countRef} className="font-display text-[clamp(3.2rem,8vw,7rem)] font-medium leading-none tracking-[-0.055em] tabular-nums text-[#F75440]">
                   1
                 </span>
-                <p ref={saysRef} className="font-display text-[1rem] font-medium text-on-surface md:mt-1 md:text-[1.15rem]">
+                <p ref={saysRef} className="max-w-[5.5rem] text-right font-display text-[0.85rem] font-medium leading-4 text-on-surface md:mt-1 md:max-w-none md:text-[1.15rem] md:leading-snug">
                   best option for your approval
                 </p>
               </div>
@@ -132,7 +130,7 @@ export function IndustryVerifyScene({ worked }: { worked: IndustryWorkedDecision
                 ))}
               </div>
             </noscript>
-            <div className="relative my-1 min-h-0 flex-1 md:my-2 [@media(scripting:none)]:hidden">
+            <div className="relative my-0 min-h-0 flex-1 md:my-2 [@media(scripting:none)]:hidden">
               <canvas
                 ref={canvasRef}
                 className="absolute inset-0 h-full w-full"
@@ -141,7 +139,7 @@ export function IndustryVerifyScene({ worked }: { worked: IndustryWorkedDecision
               />
             </div>
 
-            <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] md:items-end md:gap-10">
+            <div className="grid gap-3 md:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] md:items-end md:gap-10">
               <ul className="grid grid-cols-3 gap-x-3 md:gap-x-8">
                 {gates.map((gate, i) => (
                   <li
@@ -158,10 +156,10 @@ export function IndustryVerifyScene({ worked }: { worked: IndustryWorkedDecision
                   </li>
                 ))}
               </ul>
-              <div ref={slipRef} style={{ ["--sign" as string]: 1 }} className="rounded-xl border border-[#E6E8EB] bg-white p-4 md:p-5">
+              <div ref={slipRef} style={{ ["--sign" as string]: 1 }} className="rounded-xl border border-[#E6E8EB] bg-white p-3 md:p-5">
                 <p className="text-[0.9rem] text-on-surface-variant">{worked.bestLabel}</p>
                 <p className="mt-1 font-display text-[1.05rem] font-medium leading-snug tracking-[-0.018em] text-on-surface md:text-[1.25rem]">{worked.action}</p>
-                <Signature className="mt-2 mb-2 ml-1 block h-12 w-auto md:h-16" />
+                <Signature className="mt-1 mb-1 ml-1 block h-10 w-auto md:mt-2 md:mb-2 md:h-16" />
                 <p className="border-t border-[#E6E8EB] pt-2 text-[0.88rem] text-on-surface-variant">Approved by {worked.signer}</p>
               </div>
             </div>
