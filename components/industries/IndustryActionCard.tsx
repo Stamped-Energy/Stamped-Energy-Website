@@ -66,12 +66,24 @@ function Still({ card }: { card: IndustryActionCardData }) {
         </svg>
         <span aria-hidden className="absolute h-[9px] w-[9px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#0B0E11]" style={{ left: X(now) / 10 + "%", top: Y(past[now]) / 3 + "%" }} />
         {limit === undefined ? null : (
-          <span
-            className="absolute left-2 bg-[#FEF2F0] px-1 text-[12px] leading-5 text-[#C2361F]"
-            style={above ? { bottom: 100 - Y(limit) / 3 + "%", marginBottom: 4 } : { top: Y(limit) / 3 + "%", marginTop: 4 }}
-          >
-            {limitLabel} <span className="font-mono">{show(limit)}{unit}</span>
-          </span>
+          <>
+            <span
+              className={
+                "absolute left-2 bg-[#FEF2F0] px-1 text-[12px] leading-5 text-[#C2361F]" +
+                (above ? " max-md:left-0 max-md:flex max-md:flex-col max-md:items-start max-md:leading-4" : "") +
+                (!above && past[past.length - 1] < limit ? " max-md:hidden" : "")
+              }
+              style={above ? { bottom: 100 - Y(limit) / 3 + "%", marginBottom: 4 } : { top: Y(limit) / 3 + "%", marginTop: 4 }}
+            >
+              <span>{limitLabel}</span>{" "}
+              <span className="whitespace-nowrap font-mono">{show(limit)}{unit}</span>
+            </span>
+            {!above && past[past.length - 1] < limit ? (
+              <span className="absolute bottom-0 left-0 bg-[#FEF2F0] px-1 text-[12px] leading-5 text-[#C2361F] md:hidden">
+                {limitLabel} <span className="font-mono">{show(limit)}{unit}</span>
+              </span>
+            ) : null}
+          </>
         )}
         <span className="absolute -top-6 -translate-x-1/2 rounded-full bg-[#0B0E11] px-2 py-0.5 font-mono text-[12px] leading-4 text-white" style={{ left: X(now) / 10 + "%" }}>
           Now {times[1]}
