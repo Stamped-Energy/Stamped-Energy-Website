@@ -85,8 +85,8 @@ export const automotiveIndustryPage: IndustryPageData = {
       {
         id: "casting",
         title: "Die casting and welding",
-        visualSrc: "/brand/v2/plant/agents/injection-moulding-ink.webp",
-        visualAlt: "Isometric architectural drawing of a die casting and moulding press",
+        visualSrc: "/brand/v2/plant/agents/welding-cell-ink.webp",
+        visualAlt: "Isometric architectural drawing of a robotic welding cell",
         variables: "Die thermal map, Shot velocity, Intensification pressure, Weld current and voltage, Wire feed speed, Shielding gas flow, Electrode tip wear",
         chips: ["Die thermal map", "Shot velocity", "Weld current", "Tip wear"],
         summary:
