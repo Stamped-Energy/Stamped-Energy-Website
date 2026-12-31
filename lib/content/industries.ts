@@ -5,7 +5,7 @@ import { getVerticalPage, VERTICAL_SLUGS, type VerticalSlug } from "./vertical-p
 /**
  * Industries copy. Canon: Stamped copy v3 (3 Oct 2026), revision 2.
  * Auto components lead. Steel, cement, pharma and chemicals are covered with the same four areas,
- * written qualitatively and with an honest note that first deployments are in auto components.
+ * written qualitatively.
  */
 
 const INDUSTRY_IMAGES = {
@@ -137,7 +137,7 @@ export const industriesContent = {
       eyebrow: "By industry",
       title: "Where Stamped looks in each industry.",
       disclaimer:
-        "Stamped looks across process, quality, planning and maintenance in each of them, with energy counted in all four. Our first deployments are in auto components.",
+        "Stamped looks across process, quality, planning and maintenance in each of them, with energy counted in all four.",
       rows: [
         {
           id: "automotive",

@@ -64,13 +64,13 @@ export const industriesFaq: readonly IndustryFaqItem[] = [
     id: "which",
     question: "Which industries does Stamped work with?",
     answer:
-      "Stamped starts with auto component makers: forging, heat treatment, casting and machining plants that supply vehicle makers. The same approach applies in steel, cement, pharma, chemical and plastics moulding plants that record their process.",
+      "Stamped works with auto component makers: forging, heat treatment, casting and machining plants that supply vehicle makers. The same approach applies in steel, cement, pharma, chemical and plastics moulding plants that record their process.",
   },
   {
     id: "experience",
     question: "Has Stamped worked with steel, cement, pharma, chemical or plastics moulding plants?",
     answer:
-      "Our first deployments are with auto component makers. In the other industries we start the same way, with a site survey on your floor and a written read-out of where we would begin.",
+      "We start with a site survey on your floor and a written read-out of where we would begin.",
   },
   {
     id: "survey",

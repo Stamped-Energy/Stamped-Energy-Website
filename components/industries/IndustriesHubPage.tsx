@@ -10,7 +10,7 @@ export function IndustriesHubPage() {
     <>
       <EditorialPageHero
         title="Different plants. The same way in."
-        description="We start with auto components. Any plant that records its process can be modelled the same way."
+        description="Any plant that records its process can be modelled the same way."
         imageSrc="/images/industries-opener.webp"
         imageAlt="Columns, stacks and pipework of a large process plant"
       />
