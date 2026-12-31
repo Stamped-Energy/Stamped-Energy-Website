@@ -181,7 +181,15 @@ _Status: built on `design/deck-document-kits`, 30 Dec 2026._
 5. Remove old library folders that nothing uses, and state that the library is for design, not copy (ADR-070): done
 6. A plant engineer checks the example chemistry and settings: to do
 
-## Industry page quality pass (ADR-074)
+## Library fixes after the cold test (30 Dec 2026)
+
+- [x] Strings chart, slide, pattern, post and film
+- [x] Tried fixes as counted marks
+- [x] Still website section starter and size table
+- [x] Results pictures, limits wording, slide sizes and counts corrected
+- [ ] Owner to decide on one set of greys
+
+## Industry page quality pass (ADR-075)
 
 - [x] Platform strings scene, tested-fix scene, example action card, shared opening and results
 - [ ] Engineer checks the example figures on the five cards

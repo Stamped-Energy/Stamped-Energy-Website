@@ -1179,7 +1179,21 @@ The owner's likes and dislikes are listed in `docs/design/QUALITY_BAR.md` under 
 
 **Trade-offs:** There are 18 detailed machines and none for die casting, gear cutting, paint or welding. Those need the client's own photograph or a count until someone draws them.
 
-## ADR-074: Industry pages use the site's own scenes (31 Dec 2026)
+## ADR-074: Strings, a counted chart of tried fixes, and a still website recipe (30 Dec 2026)
+
+**Context:** The owner liked the strings on the platform page ("A six-minute stop becomes a scrapped lot") and asked for them in the library. They were not convinced by the chart of 30 tried fixes (lines in random order, dashed limits, crosses). They then turned down strings passing through walls ("alien and not professional"), and plain columns, and asked for a design that looks good and clearly shows what is happening. They called the counted marks decent, and asked to keep the best of the line versions too.
+
+**Decision:**
+- Add the `strands` chart: one string for each part in a lot. It is a deck slide, a pattern, a post and a short film (`film-strings`).
+- Draw `verify` as counted round marks, like the website's results section. The same 30 marks stand at each limit: black ones go on, open ones stop there, and one orange mark is picked from the safe ones to sign. A short reason sits under each limit (`why`).
+- Keep the best line version as its own chart, `cuts`, and pattern, `limits-lines`: straight lines grouped by the limit that stops them.
+- Use strings only for parts that travel together. Options that are ruled out one limit at a time are counted marks.
+- Add the `web-section` starter and a table of live sizes in `WEB_SECTIONS.md`. It keeps the live site's own greys until the owner decides on one set.
+- Retake the four results pictures from the live site, make every file use the slide sizes the build enforces, and remove unused capital labels and step numbers from `lib/content/v2-home.ts`.
+
+**Trade-offs:** Past about 60 fixes the marks become too small to count. The chart's existing options are unchanged, so older files still work.
+
+## ADR-075: Industry pages use the site's own scenes (31 Dec 2026)
 
 **Context:** The owner found the five industry pages below the rest of the site: scroll motion of their own, a weak strings section and a crowded tested-fix card.
 

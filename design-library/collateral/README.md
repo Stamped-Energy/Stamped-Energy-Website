@@ -6,8 +6,8 @@ One command starts, checks and exports everything Stamped makes outside the live
 
 | Command | Does |
 |---|---|
-| `ideas "late defect"` | Lists ways to show something. With no words, lists all 48. It understands plain words such as "money" or "late order" |
-| `chart scatter` | Shows the options of a chart, with an example to copy. With no name, lists all 35 |
+| `ideas "late defect"` | Lists ways to show something. With no words, lists all 52. It understands plain words such as "money" or "late order" |
+| `chart scatter` | Shows the options of a chart, with an example to copy. With no name, lists all 38 |
 | `show one-clock` | Prints a pattern to paste into your file |
 | `new <starter> <file>` | Copies a starter. Add format names to keep only those: `new posts a.html carousel` |
 | `build <file>` | Checks it, then writes HTML, PDF, pictures and a report |
@@ -15,7 +15,7 @@ One command starts, checks and exports everything Stamped makes outside the live
 | `art`, `formats` | Names of every drawing, the crop for each machine and what its orange part is; sizes of every post, print and stall format |
 | `gallery` | Rebuilds all previews after a change to the kit |
 
-Starters: `deck`, `proposal`, `quotation`, `one-pager`, `case-study`, `note`, `review`, `datasheet`, `letter`, `brochure`, `landing`, `email`, `posts`, `print`, `film`. Pictures of each are in [`previews/`](previews/).
+Starters: `deck`, `proposal`, `quotation`, `one-pager`, `case-study`, `note`, `review`, `datasheet`, `letter`, `brochure`, `landing`, `email`, `posts`, `print`, `film`, `film-strings`, `web-section`. Pictures of each are in [`previews/`](previews/).
 
 ```
 node design-library/collateral/stamped.mjs new deck work/acme/walkthrough.html
@@ -72,9 +72,10 @@ A pattern uses size names, not pixels, so the same markup fits a slide, a page, 
 | `cover-light` | The same, when it will be emailed | Machine on white, orange mark |
 | `statement` | The problem, in one sentence | Very large type, three short reasons |
 | `route` | Where a loss starts and where it is found | One figure, 1,000 counted squares and the process steps. The best second slide when you know their number |
+| `strings` | How one small upset grows down the line | 46 strings, one for each part |
 | `agents` | What the four agents do | Four large working charts |
 | `machine` | What we read, and from where | One machine and a ruled list |
-| `check` | Why a change is safe | 30 tried fixes against limits, and the card that asks for a decision |
+| `check` | Why a change is safe | 30 tried fixes, counted at each limit, and the card that asks for a decision |
 | `surfaces` | What the team will use | Three product screens |
 | `matrix` | What each agent does in each shop | A full table |
 | `results` | What plants have seen | 100 counted squares and four figures |
@@ -139,7 +140,11 @@ Every chart is drawn from its numbers, so never draw one by hand. Give it a heig
 | `drift` | Lots climbing past a limit (Quality) |
 | `gantt` | Jobs on lines across a shift (Planning) |
 | `wear` | Wear rising towards a limit (Maintenance) |
-| `verify` | Many tried fixes, the safe ones and the best |
+| `verify` | The same fixes counted at each limit: black go on, open ones stop, one is left to sign |
+| `cuts` | The same tried fixes as straight lines, each stopping at the limit it breaks |
+| `strands` | Every part in a lot, as a string: they spread when something goes wrong, or stay together |
+| `rings` | A share as a hundred round parts, as on the website |
+| `stacks` | Counted squares, stacked by shop or cause |
 | `band` | One setting: its limits, now and proposed |
 | `plan` | Weeks, work and decision points |
 | `slope` | Several things at two moments |

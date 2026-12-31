@@ -2,6 +2,8 @@
 
 ## Current Phase
 
+**Strings, a counted chart of tried fixes and a website recipe (ADR-074)** on branch `design/deck-document-kits`, for a new PR after PR 53: fixes from the cold test of the library. Open: one set of greys for website and kit, and hero text contrast on the live site.
+
 **Small block machines are icons only (ADR-073)** on branch `design/deck-document-kits`: replaced everywhere they were pictures, and the build refuses them above 64px. Deferred by the owner: ten detailed machine drawings, listed under "To be drawn" in `design-library/machines/README.md`.
 
 **Action cards (ADR-072)** on branch `design/deck-document-kits`: three card formats and ten visuals, used in the deck, proposal, landing and datasheet starters and in three patterns. The kit now has 50 patterns, 16 starters and 35 charts. Not done: an engineer's check of the example figures.
@@ -124,6 +126,6 @@
 
 `main` is ahead of origin with ADR-023/024/025 About, origin-story, and copy-canon work. Push when requested or at auto-push threshold. Submodule `external/` brand files are local until stamped-external is committed and the pin is bumped.
 
-## Industry pages brought up to the site's standard (31 Dec 2026, ADR-074)
+## Industry pages brought up to the site's standard (31 Dec 2026, ADR-075)
 
 Done on the industry pages branch. Production build passes with the type step off, because `schema-dts` is not installed on this computer. The example card figures need an engineer's check.

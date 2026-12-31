@@ -31,13 +31,13 @@ Every name is a pattern with a picture in [`collateral/previews/patterns/`](coll
 
 | You want them to think | Try first | Or |
 |---|---|---|
-| "That is exactly our problem" | `made-found` `one-number` `big-line` | `counted` `two-voices` |
+| "That is exactly our problem" | `strings` `made-found` `one-number` | `counted` `two-voices` |
 | "It costs more than I thought" | `part-cost` `in-other-units` `loss-bridge` | `stack` `fill-in` |
-| "The cause was there all along" | `hour-by-hour` `one-clock` | `trend-event` `sheets` `chain` |
+| "The cause was there all along" | `hour-by-hour` `one-clock` | `strings` `trend-event` `sheets` `chain` |
 | "We can already do better" | `gap` `scatter` | `spread` `heat` |
 | "I see where to begin" | `pareto` `line-map` | `heat` `plant-shops` |
 | "I understand how it works" | `one-clock` `made-found` | `definition` |
-| "It is safe, and it stays ours" | `limits` `stays-yours` | `question` |
+| "It is safe, and it stays ours" | `limits` `stays-yours` | `limits-lines` `question` |
 | "I believe the model" | `question` `pairs` | `chain` `definition` |
 | "I can picture my team using it" | `action-card` `ask-thread` | `decision-queue` `shift-brief` `then-now` |
 | "They know our kind of plant" | `machine-notes` `line-map` | `machine-large` `hour-by-hour` |
@@ -57,7 +57,7 @@ Orders that work. Leave out what you have nothing true to say about.
 | Deck | Order |
 |---|---|
 | First meeting, 20 minutes | cover, `made-found`, `one-clock`, `fill-in` (do the sum together), `action-card`, `stays-yours` if they ask who is in charge, `one-ask` |
-| Engineers, one hour | cover, `line-map`, `machine-notes`, `one-clock`, `scatter`, `question`, `limits`, `action-card`, `weeks` |
+| Engineers, one hour | cover, `line-map`, `strings`, `machine-notes`, `one-clock`, `scatter`, `question`, `limits`, `action-card`, `weeks` |
 | Plant head or owner, 10 minutes | cover, `one-number`, `loss-bridge`, `then-now`, `payback`, `options`, `one-ask` |
 | Planning and dispatch | cover, `order-route`, `queue`, `family-tree`, `action-card`, `one-ask` |
 | Survey findings | cover, `score-list`, `heat`, `pareto`, `chain`, `gap`, `options`, `weeks` |
