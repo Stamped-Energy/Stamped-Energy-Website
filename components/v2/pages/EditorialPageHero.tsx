@@ -23,13 +23,14 @@ type EditorialPageHeroProps = {
   leadAlign?: "end" | "start";
   /** Keep the longer industry headlines to three lines on phones, with the same page margins. */
   compactPhoneTitle?: boolean;
+  desktopBreakAfter?: number[];
 };
 
 /**
  * Page opening: one large statement on white, then a picture that widens to the full screen as the
  * page moves. The statement is readable before any script runs.
  */
-export function EditorialPageHero({ title, description, breadcrumb, imageSrc, imageAlt = "", film, children, leadAlign = "end", compactPhoneTitle = false }: EditorialPageHeroProps) {
+export function EditorialPageHero({ title, description, breadcrumb, imageSrc, imageAlt = "", film, children, leadAlign = "end", compactPhoneTitle = false, desktopBreakAfter }: EditorialPageHeroProps) {
   const frameRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLDivElement>(null);
 
@@ -58,6 +59,7 @@ export function EditorialPageHero({ title, description, breadcrumb, imageSrc, im
           <RevealHeading
             as="h1"
             immediate
+            desktopBreakAfter={desktopBreakAfter}
             className={"max-w-[16ch] text-balance font-display text-[clamp(2.7rem,7vw,6.6rem)] font-medium leading-[0.97] tracking-[-0.048em]" + (compactPhoneTitle ? " max-sm:max-w-none max-sm:text-[clamp(1.9rem,9.2vw,2.6rem)]" : "")}
           >
             {title}

@@ -286,7 +286,7 @@ export const compareIndustrialAiPage = {
           "Once data is connected and reports are built",
           "Depends on the rollout",
           "After sensors are fitted and baselined",
-          "Site survey of a few days, deployment in under a week, pilot on one line for 8 to 12 weeks",
+          "Site survey and a written read-out, then a paid pilot on one line for 8 to 12 weeks",
         ],
       },
       {
@@ -338,7 +338,7 @@ export const compareIndustrialAiPage = {
       id: "time-to-value",
       question: "How long does it take to see value from Stamped?",
       answer:
-        "It starts with a site survey: a few days on your floor and a written read-out of where efficiency is lost and what to change first. Deployment takes under a week, because Stamped reads the records your plant already keeps. A paid pilot on one line then runs for 8 to 12 weeks, and results are measured against your own baseline.",
+        "Every plant starts with a site survey and a written read-out of where efficiency is lost and what to change first. Stamped reads the records your plant already keeps. A paid pilot on one line then runs for 8 to 12 weeks, and results are measured against your own baseline.",
     },
   ],
 } as const satisfies BuyerPageContent;

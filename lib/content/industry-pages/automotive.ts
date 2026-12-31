@@ -17,7 +17,8 @@ export const automotiveIndustryPage: IndustryPageData = {
     ],
   },
   hero: {
-    title: "Less scrap across forging, heat treatment and machining.",
+    title: "Less scrap from forging to machining.",
+    desktopBreakAfter: [2, 4],
     lead:
       "Stamped uses the records from your forging, heat treatment, casting and machining lines to find where they lose scrap, stops and power, and tests each change before your team approves it.",
     imageSrc: "/brand/v2/press-steel-hall.jpg",

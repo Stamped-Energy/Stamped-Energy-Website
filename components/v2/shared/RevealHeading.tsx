@@ -13,6 +13,8 @@ type RevealHeadingProps = {
   immediate?: boolean;
   /** Starts each sentence on its own line from tablet up. */
   bySentence?: boolean;
+  /** Word indices after which the headline starts a new line on desktop. */
+  desktopBreakAfter?: number[];
 };
 
 function toPlainText(node: ReactNode): string | null {
@@ -37,6 +39,7 @@ export function RevealHeading({
   id,
   immediate = false,
   bySentence = false,
+  desktopBreakAfter,
 }: RevealHeadingProps) {
   const ref = useRef<HTMLHeadingElement>(null);
   const text = toPlainText(children);
@@ -92,6 +95,7 @@ export function RevealHeading({
                   <span className="rh-inner">{word}</span>
                 </span>
                 {bySentence && word.endsWith(".") && i < words.length - 1 ? <br className="hidden md:block" /> : null}
+                {desktopBreakAfter?.includes(i) ? <br className="hidden lg:block" /> : null}
               </Fragment>
             ))}
     </Tag>

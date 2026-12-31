@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -115,8 +116,32 @@ export function IndustryRecordsSection({ page }: { page: IndustryPageData }) {
           <RevealHeading className="max-w-[16ch] lg:w-[16ch] lg:min-w-0 font-display text-[clamp(2rem,4.4vw,3.9rem)] font-medium leading-[1.03] tracking-[-0.04em] text-[#0B0E11]">
             {page.records.heading}
           </RevealHeading>
-          <p className="min-w-0 max-w-[64ch] text-pretty text-[1.05rem] leading-7 text-[#5C6168] lg:flex-1 lg:pb-1">
-            {page.records.intro}
+          <p className="min-w-0 max-w-[64ch] text-[1.05rem] leading-7 text-[#5C6168] lg:flex-1 lg:pb-1">
+            {page.records.intro.split(/(?<=\.)\s+/).map((sentence, i) => {
+              const words = sentence.split(/\s+/);
+              const groups: string[] = [];
+              let current = "";
+              words.forEach((word, j) => {
+                current = current ? current + " " + word : word;
+                if (!/^(a|an|the|of|in|on|your|from)$/i.test(word) || j === words.length - 1) {
+                  groups.push(current);
+                  current = "";
+                }
+              });
+              return (
+                <Fragment key={i}>
+                  {i > 0 ? " " : null}
+                  <span className="block text-balance">
+                    {groups.map((group, j) => (
+                      <Fragment key={j}>
+                        {j > 0 ? " " : null}
+                        {group.includes(" ") ? <span className="whitespace-nowrap">{group}</span> : group}
+                      </Fragment>
+                    ))}
+                  </span>
+                </Fragment>
+              );
+            })}
           </p>
         </div>
 

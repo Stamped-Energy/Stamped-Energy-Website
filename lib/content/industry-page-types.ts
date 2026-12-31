@@ -195,6 +195,7 @@ export type IndustryPageData = {
   };
   hero: {
     title: string;
+    desktopBreakAfter?: number[];
     lead: string;
     imageSrc: string;
     imageAlt: string;

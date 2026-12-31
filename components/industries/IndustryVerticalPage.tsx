@@ -23,6 +23,7 @@ export function IndustryVerticalPage({ page }: IndustryVerticalPageProps) {
       <EditorialPageHero
         compactPhoneTitle
         title={page.hero.title}
+        desktopBreakAfter={page.hero.desktopBreakAfter}
         description={page.hero.lead}
         imageSrc={page.hero.imageSrc}
         imageAlt={page.hero.imageAlt}

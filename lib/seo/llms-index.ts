@@ -112,16 +112,6 @@ function pushAgentsFaqSection(lines: string[], siteUrl: string) {
   pushBlank(lines);
 }
 
-/** Remove the unsupported one-week deployment claim from the AI indexes only. */
-function withoutDeploymentClaim(lines: string[]): string {
-  return lines.join("\n")
-    .replaceAll("Deployment takes under a week, because Stamped reads", "Stamped reads")
-    .replaceAll(" Deployment takes under a week.", "")
-    .replaceAll("Deployment takes under a week. ", "")
-    .replaceAll("Deployment takes under a week.", "")
-    .replaceAll(", with deployment in under a week.", ".");
-}
-
 /** Static site guide for AI crawlers (llms.txt body). Copy canon: Stamped copy v3 (3 Oct 2026). */
 export function buildLlmsTxtBody(): string {
   const SITE_URL = llmsSiteUrl();
@@ -352,7 +342,7 @@ export function buildLlmsTxtBody(): string {
   );
   pushBlank(lines);
 
-  return withoutDeploymentClaim(lines);
+  return lines.join("\n");
 }
 
 /** Dynamic full index for /llms-full.txt */
@@ -519,5 +509,5 @@ export async function buildLlmsFullTxtBody(): Promise<string> {
   }
   pushBlank(lines);
 
-  return withoutDeploymentClaim(lines);
+  return lines.join("\n");
 }
