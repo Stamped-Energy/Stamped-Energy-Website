@@ -190,16 +190,7 @@ export function IndustryAgentsGrid({ page }: { page: IndustryPageData }) {
 export function IndustryResultsSection({ page }: { page: IndustryPageData }) {
   if (!page.results.showFloorFigures) return null;
 
-  return (
-    <>
-      <FloorFigures />
-      {page.results.forgingLineNote ? (
-        <p className="mx-auto max-w-[1400px] px-5 pb-16 text-[1.05rem] leading-7 text-on-surface sm:px-6 lg:px-10">
-          {page.results.forgingLineNote}
-        </p>
-      ) : null}
-    </>
-  );
+  return <FloorFigures note={page.results.forgingLineNote} />;
 }
 
 /**

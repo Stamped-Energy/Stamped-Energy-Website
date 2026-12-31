@@ -43,7 +43,7 @@ export function IndustryVerifyScene({ worked }: { worked: IndustryWorkedDecision
     const slip = slipRef.current;
     if (slip) {
       const on = step(p, CHOOSE_AT, CHOOSE_AT + 0.1);
-      slip.style.opacity = on.toFixed(3);
+      slip.style.opacity = (window.innerWidth < 768 ? 0.4 + on * 0.6 : on).toFixed(3);
       slip.style.transform = `translate3d(0, ${((1 - on) * 24).toFixed(1)}px, 0)`;
       slip.style.setProperty("--sign", clamp((p - SIGN_AT) / 0.16).toFixed(3));
     }
@@ -92,8 +92,8 @@ export function IndustryVerifyScene({ worked }: { worked: IndustryWorkedDecision
   });
 
   return (
-    <section ref={trackRef} data-nav-theme="light" className="relative min-h-[300svh] bg-[#F6F6F7] motion-reduce:min-h-[100svh]!">
-        <div className="sticky top-0 flex h-[100dvh] min-h-[640px] flex-col overflow-hidden pb-6 pt-20 md:pb-10 md:pt-28">
+    <section ref={trackRef} data-nav-theme="light" className="relative min-h-[300svh] bg-[#F6F6F7] motion-reduce:min-h-[100svh]! [@media(scripting:none)]:min-h-0! [@media(scripting:none)]:py-20">
+        <div className="sticky top-0 flex h-[100dvh] min-h-[640px] flex-col overflow-hidden pb-6 pt-20 md:pb-10 md:pt-28 [@media(scripting:none)]:static [@media(scripting:none)]:h-auto [@media(scripting:none)]:min-h-0 [@media(scripting:none)]:p-0">
           <div className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col px-5 sm:px-6 lg:px-10">
             <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between md:gap-12">
               <RevealHeading className="max-w-[17ch] text-balance font-display text-[clamp(2.1rem,5vw,4.6rem)] font-medium leading-[1] tracking-[-0.04em] text-on-surface">
@@ -109,7 +109,14 @@ export function IndustryVerifyScene({ worked }: { worked: IndustryWorkedDecision
               </div>
             </div>
 
-            <div className="relative my-5 min-h-0 flex-1 md:my-8">
+            <noscript>
+              <div className="my-8 grid grid-cols-6 gap-2 md:max-w-[640px] md:grid-cols-10 md:gap-3" aria-hidden>
+                {Array.from({ length: tested }, (_, i) => (
+                  <span key={i} className={`aspect-square rounded-full ${i < tested - passed ? "border-[1.5px] border-[#0B0E11]/30" : i === tested - passed ? "bg-[#F75440]" : "bg-[#D6D8DC]"}`} />
+                ))}
+              </div>
+            </noscript>
+            <div className="relative my-5 min-h-0 flex-1 md:my-8 [@media(scripting:none)]:hidden">
               <canvas
                 ref={canvasRef}
                 className="absolute inset-0 h-full w-full"

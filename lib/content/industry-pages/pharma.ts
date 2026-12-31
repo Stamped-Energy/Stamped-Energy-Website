@@ -34,7 +34,7 @@ export const pharmaIndustryPage: IndustryPageData = {
         ],
       },
       {
-        label: "Caught inside validated range",
+        label: "Caught early",
         stages: [
           "Wet granulation (endpoint drift flagged against golden batches)",
           "Fluid-bed drying (tested exhaust-temp endpoint inside validated range)",

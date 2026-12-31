@@ -89,8 +89,35 @@ const STILLS = [0.135, 0.335, 0.535, 0.735, 1] as const;
 
 const tint = (t: number) => `rgb(${[11, 14, 17].map((v, k) => Math.round(lerp(v, [247, 84, 64][k], clamp(t)))).join(",")})`;
 
+/** The same figures as five finished pictures, for readers without JavaScript. */
+function Stills({ note }: { note?: string }) {
+  return (
+    <section data-nav-theme="light" className="bg-white py-20">
+      <ul className="mx-auto grid max-w-[1400px] gap-12 px-5 sm:px-6 md:grid-cols-2 lg:px-10">
+        {items.map((item, n) => (
+          <li key={item.label}>
+            <p className="font-display text-[1.7rem] font-medium leading-tight tracking-[-0.03em] text-on-surface">
+              Up to <span className="text-primary">{item.value}</span> {item.label}
+            </p>
+            <p className="mt-1 text-[1rem] leading-6 text-on-surface">{item.note}</p>
+            {n === 0 && note ? <p className="text-[1rem] leading-6 text-on-surface-variant">{note}</p> : null}
+            <svg viewBox="0 0 600 240" className="mt-4 h-auto w-full" aria-hidden>
+              {Array.from({ length: MARKS }, (_, i) => LAYOUTS[n](i, 1, 600, 240)).map((m, i) =>
+                m.show < 0.01 ? null : (
+                  <rect key={i} x={m.x} y={m.y} width={Math.max(1, m.w)} height={Math.max(1, m.h)} rx={Math.max(0, m.r)} fill={m.hollow > 0.5 ? "none" : tint(m.hot)} stroke={m.hollow > 0.5 ? tint(m.hot) : "none"} strokeWidth="1.75" />
+                ),
+              )}
+            </svg>
+          </li>
+        ))}
+      </ul>
+      <p className="mx-auto mt-8 max-w-[1400px] px-5 text-[0.95rem] text-on-surface-variant sm:px-6 lg:px-10">{source}</p>
+    </section>
+  );
+}
+
 /** The approved figures. The same hundred marks rearrange into what each figure is about, and its share changes. */
-export function FloorFigures() {
+export function FloorFigures({ note }: { note?: string } = {}) {
   const trackRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const bigRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -164,10 +191,14 @@ export function FloorFigures() {
   });
 
   return (
-    <section ref={trackRef} id="results" data-nav-theme="light" className="relative min-h-[370svh] scroll-mt-0 bg-white md:min-h-[430svh] motion-reduce:min-h-[330svh]!">
+    <>
+    <noscript>
+      <Stills note={note} />
+    </noscript>
+    <section ref={trackRef} id="results" data-nav-theme="light" className="relative min-h-[370svh] scroll-mt-0 bg-white md:min-h-[430svh] motion-reduce:min-h-[330svh]! [@media(scripting:none)]:hidden">
       <div className="sticky top-0 h-[100dvh] min-h-[600px] overflow-hidden pb-6 pt-20 md:min-h-[640px] md:pb-10 md:pt-28">
         <div className="mx-auto flex h-full max-w-[1400px] flex-col px-5 sm:px-6 lg:px-10">
-          <div className="relative h-[12.6rem] shrink-0 md:h-[13.5rem]" aria-hidden>
+          <div className={`relative shrink-0 md:h-[13.5rem] ${note ? "h-[15.5rem]" : "h-[12.6rem]"}`} aria-hidden>
             {items.map((item, i) => (
               <div
                 key={item.label}
@@ -184,7 +215,11 @@ export function FloorFigures() {
                 </p>
                 <div className="text-[1rem] leading-6 md:max-w-[19rem] md:text-[1.08rem] md:leading-7">
                   <p className="text-on-surface">{item.note}</p>
-                  <p className="mt-1 hidden text-on-surface-variant md:block">{UNITS[i]}</p>
+                  {i === 0 && note ? (
+                    <p className="mt-1 text-on-surface-variant">{note}</p>
+                  ) : (
+                    <p className="mt-1 hidden text-on-surface-variant md:block">{UNITS[i]}</p>
+                  )}
                 </div>
               </div>
             ))}
@@ -219,5 +254,6 @@ export function FloorFigures() {
         </div>
       </div>
     </section>
+    </>
   );
 }

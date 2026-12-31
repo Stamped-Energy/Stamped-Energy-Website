@@ -89,6 +89,39 @@ const FACES: Record<Motif, Face> = {
   },
 };
 
+/** A finished strip for readers without JavaScript, with the shared moment marked. */
+function Strip({ motif, labels }: { motif: Motif; labels?: readonly string[] }) {
+  const x = (t: number) => (MOMENT + t) * 600;
+  const blocks = (pitch: number, names: readonly string[], centre: number) =>
+    [-2, -1, 0, 1].map((i) => (
+      <g key={i}>
+        <rect x={x(i * pitch - pitch / 2)} y="13" width={pitch * 600 - 3} height="34" rx="5" fill={i ? "#EBECEE" : HOT} />
+        <text x={x(i * pitch) - 1} y="35" textAnchor="middle" fontSize="13" fill={i ? INK : "#FFFFFF"}>
+          {names[centre + i]}
+        </text>
+      </g>
+    ));
+  const runs = labels ?? ["Run 41", "Run 42", "Run 43", "Stop", "Run 44", "Run 45"];
+  return (
+    <svg viewBox="0 0 600 60" preserveAspectRatio="none" className="h-full w-full rounded-[10px] bg-white" aria-hidden>
+      {motif === "trace" ? <path d={`M0 42L${x(-0.09)} 40L${x(0)} 12L${x(0.09)} 40L600 41`} fill="none" stroke={INK} strokeWidth="1.75" /> : null}
+      {motif === "samples"
+        ? [-5, -4, -3, -2, -1, 0, 1, 2, 3].map((i) => <circle key={i} cx={x(i * 0.105)} cy={i ? 18 + noise(i + 40) * 13 : 48} r={i ? 3.5 : 5.5} fill={i ? INK : HOT} />)
+        : null}
+      {motif === "runs" ? blocks(0.19, runs, runs.findIndex((l) => l === "Stop" || l === "Hold")) : null}
+      {motif === "orders" ? blocks(0.27, labels ?? ["3303", "3305", "3307", "3309"], 2) : null}
+      {motif === "energy"
+        ? Array.from({ length: 21 }, (_, n) => n - 13).map((i) => {
+            const low = Math.abs(i) <= 1;
+            const v = 60 * (low ? 0.22 : 0.46 + noise(i) * 0.24);
+            return <rect key={i} x={x(i * 0.047) - 10} y={50 - v} width="20" height={v} rx="2" fill={low ? HOT : "#B4B8BF"} />;
+          })
+        : null}
+      <path d={`M${x(0)} 0V60`} stroke={HOT} strokeWidth="1.5" />
+    </svg>
+  );
+}
+
 type RecordsClockVisualProps = {
   rows: readonly IndustryRecordRow[];
   eventTime?: string;
@@ -167,7 +200,7 @@ export function RecordsClockVisual({ rows, eventTime = "11:40", modelStates = []
   return (
     <div ref={trackRef} style={{ ["--found" as string]: 1 }}>
       <div ref={stageRef} className="relative">
-        <canvas ref={canvasRef} className="font-display pointer-events-none absolute inset-0 h-full w-full" aria-hidden />
+        <canvas ref={canvasRef} className="font-display pointer-events-none absolute inset-0 h-full w-full [@media(scripting:none)]:hidden" aria-hidden />
 
         <div className="hidden pb-3 lg:grid lg:grid-cols-[15rem_minmax(0,1fr)_17rem] lg:gap-6" aria-hidden>
           <span />
@@ -191,7 +224,11 @@ export function RecordsClockVisual({ rows, eventTime = "11:40", modelStates = []
                   cellRefs.current[i] = el;
                 }}
                 className="h-[3.75rem]"
-              />
+              >
+                <noscript>
+                  <Strip motif={row.laneMotif ?? MOTIFS[i]} labels={row.laneLabels} />
+                </noscript>
+              </div>
               <p className="text-[0.98rem] font-medium leading-6 text-[#0B0E11] opacity-[var(--found)]">
                 <span className="mr-2 text-[#C2361F] lg:hidden">{eventTime}</span>
                 {row.reading ?? row.signalReadout}

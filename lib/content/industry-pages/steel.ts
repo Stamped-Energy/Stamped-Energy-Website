@@ -64,8 +64,8 @@ export const steelIndustryPage: IndustryPageData = {
       {
         id: "ladle",
         title: "Ladle metallurgy and chemistry trimming",
-        visualSrc: "/brand/v2/plant/platform/heat-exchanger-ink.webp",
-        visualAlt: "Isometric drawing of a ladle refining heat-transfer circuit",
+        visualSrc: "/brand/v2/plant/home/ladle-furnace-ink.webp",
+        visualAlt: "Isometric drawing of a ladle refining furnace: a ladle on its car under a lid with three electrodes, with an alloy feed",
         variables:
           "Bath chemistry (C, Mn, Si, S, P), Ferro-alloy additions, Argon purging, Ladle residence time, Superheat at caster",
         chips: ["Bath chemistry", "Alloy trim", "Argon purge", "Superheat"],

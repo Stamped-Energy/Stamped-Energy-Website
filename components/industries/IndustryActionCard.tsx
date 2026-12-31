@@ -15,6 +15,31 @@ const HOT = "#F75440";
  * One decision as the plant team sees it: what happens if it is left, what happens with the change,
  * and everything needed to sign it. The two futures draw out as the card scrolls in.
  */
+/** The same chart, finished, for readers without JavaScript. */
+function Still({ card }: { card: IndustryActionCardData }) {
+  const { past, leave, change, limit, limitLabel, times, unit } = card;
+  const all = [...past, ...leave, ...change, ...(limit === undefined ? [] : [limit])];
+  const [lo, hi] = [Math.min(...all), Math.max(...all)];
+  const now = past.length - 1;
+  const Y = (v: number) => 270 - ((v - lo) / (hi - lo || 1)) * 240;
+  const line = (values: readonly number[], from: number) => values.map((v, i) => `${i ? "L" : "M"}${((from + i) / (now + leave.length)) * 600} ${Y(v)}`).join("");
+  const show = (v: number) => `${v.toLocaleString("en-GB", { maximumFractionDigits: 2 })}${unit}`;
+  return (
+    <figure className="absolute inset-0 flex flex-col">
+      <svg viewBox="0 0 600 300" preserveAspectRatio="none" className="min-h-0 w-full flex-1 overflow-visible" role="img" aria-label={card.chartAlt}>
+        {limit === undefined ? null : <path d={`M0 ${Y(limit)}H600`} stroke="#C2361F" strokeDasharray="6 5" />}
+        <path d={line(past, 0)} fill="none" stroke="#0B0E11" strokeWidth="2.5" />
+        <path d={line([past[now], ...leave], now)} fill="none" stroke="#0B0E11" strokeWidth="2.25" strokeDasharray="3 6" />
+        <path d={line([past[now], ...change], now)} fill="none" stroke="#F75440" strokeWidth="3.5" />
+      </svg>
+      <figcaption className="mt-3 text-[0.9rem] leading-6 text-on-surface-variant">
+        {times[0]} to {times[2]}. Dotted, leave it: {show(leave[leave.length - 1])}. Orange, with the change: {show(change[change.length - 1])}.
+        {limit === undefined ? null : ` Dashed, ${limitLabel?.toLowerCase()}: ${show(limit)}.`}
+      </figcaption>
+    </figure>
+  );
+}
+
 export function IndustryActionCard({ card }: { card: IndustryActionCardData }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -23,7 +48,7 @@ export function IndustryActionCard({ card }: { card: IndustryActionCardData }) {
   usePlantCanvas(canvasRef, (ctx, w, h) => {
     const p = progress.current;
     const { past, leave, change, limit, limitLabel, times, unit } = card;
-    const all = [...past, ...leave, ...change, limit];
+    const all = [...past, ...leave, ...change, ...(limit === undefined ? [] : [limit])];
     const span = Math.max(...all) - Math.min(...all);
     // Round steps for the scale.
     const raw = span / 3;
@@ -83,9 +108,11 @@ export function IndustryActionCard({ card }: { card: IndustryActionCardData }) {
     ctx.textBaseline = "middle";
 
     // Past the limit is where nobody wants to be.
-    const above = limit > past[0];
-    ctx.fillStyle = "rgba(247,84,64,0.07)";
-    ctx.fillRect(left, above ? top : Y(limit), end - left, above ? Y(limit) - top : bottom - Y(limit));
+    const above = limit !== undefined && limit > past[0];
+    if (limit !== undefined) {
+      ctx.fillStyle = "rgba(247,84,64,0.07)";
+      ctx.fillRect(left, above ? top : Y(limit), end - left, above ? Y(limit) - top : bottom - Y(limit));
+    }
 
     font(12);
     for (let v = lo; v <= hi + gap / 2; v += gap) {
@@ -96,25 +123,29 @@ export function IndustryActionCard({ card }: { card: IndustryActionCardData }) {
       ctx.fillText(show(v), left - 9, Y(v));
     }
     ctx.textAlign = "left";
-    ctx.setLineDash([6, 5]);
-    ctx.strokeStyle = "#C2361F";
-    ctx.lineWidth = 1.25;
-    ctx.beginPath();
-    ctx.moveTo(left, Y(limit));
-    ctx.lineTo(end, Y(limit));
-    ctx.stroke();
-    ctx.setLineDash([]);
+    if (limit !== undefined) {
+      ctx.setLineDash([6, 5]);
+      ctx.strokeStyle = "#C2361F";
+      ctx.lineWidth = 1.25;
+      ctx.beginPath();
+      ctx.moveTo(left, Y(limit));
+      ctx.lineTo(end, Y(limit));
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
 
     const nowX = X(now);
     ctx.fillStyle = INK;
     ctx.fillRect(Math.round(nowX), top - 6, 1, bottom - top + 6);
-    // Named after the now line so the line never runs through the words.
-    const named = `${limitLabel} ${show(limit)}${unit}`;
-    const namedY = wide ? Y(limit) + (above ? -12 : 13) : above ? top + 12 : bottom - 12;
-    ctx.fillStyle = "#FFFFFF";
-    ctx.fillRect(left + 4, namedY - 8, ctx.measureText(named).width + 8, 16);
-    ctx.fillStyle = "#C2361F";
-    ctx.fillText(named, left + 8, namedY);
+    if (limit !== undefined) {
+      // Named after the now line so the line never runs through the words.
+      const named = `${limitLabel} ${show(limit)}${unit}`;
+      const namedY = wide ? Y(limit) + (above ? -12 : 13) : above ? top + 12 : bottom - 12;
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(left + 4, namedY - 8, ctx.measureText(named).width + 8, 16);
+      ctx.fillStyle = "#C2361F";
+      ctx.fillText(named, left + 8, namedY);
+    }
     pill(`Now ${times[1]}`, nowX, top - 17, INK, "#FFFFFF", "center");
 
     ctx.fillStyle = "#5C6168";
@@ -190,7 +221,10 @@ export function IndustryActionCard({ card }: { card: IndustryActionCardData }) {
             <div className="flex min-w-0 flex-col border-b border-[#E6E8EB] p-5 md:p-8 lg:border-b-0 lg:border-r">
               <p className="font-display text-[1.05rem] font-medium text-on-surface">{card.chartTitle}</p>
               <div ref={trackRef} className="relative mt-5 min-h-[320px] flex-1">
-                <canvas ref={canvasRef} className="font-display absolute inset-0 h-full w-full" role="img" aria-label={card.chartAlt} />
+                <canvas ref={canvasRef} className="font-display absolute inset-0 h-full w-full [@media(scripting:none)]:hidden" role="img" aria-label={card.chartAlt} />
+                <noscript>
+                  <Still card={card} />
+                </noscript>
               </div>
             </div>
 
@@ -206,9 +240,10 @@ export function IndustryActionCard({ card }: { card: IndustryActionCardData }) {
               </h3>
               <p className="mt-3 text-[1rem] leading-7 text-on-surface-variant">{card.why}</p>
 
-              <div className="mt-5 grid grid-cols-2 gap-4 border-t border-on-surface pt-4">
+              <p className="mt-5 border-t border-on-surface pt-4 font-display text-[1rem] font-medium text-on-surface">{card.metric}</p>
+              <div className="mt-2 grid grid-cols-2 gap-4">
                 {[
-                  { label: `${card.metric} if left`, value: card.ifLeft, tone: "text-on-surface" },
+                  { label: "If left", value: card.ifLeft, tone: "text-on-surface" },
                   { label: "With the change", value: card.withChange, tone: "text-[#C2361F]" },
                 ].map((n) => (
                   <p key={n.label} className="text-[0.95rem] text-on-surface-variant">
@@ -227,11 +262,14 @@ export function IndustryActionCard({ card }: { card: IndustryActionCardData }) {
                 ))}
               </dl>
 
-              {/* A picture of the product's sign-off, not controls. */}
-              <div className="mt-auto flex flex-wrap gap-2 pt-6 font-display text-[0.95rem] font-medium" aria-hidden>
-                <span className="rounded-full bg-[#F75440] px-5 py-2.5 text-white">{card.approve}</span>
-                <span className="rounded-full border border-[#D6D8DC] px-5 py-2.5 text-on-surface">Change the value</span>
-                <span className="rounded-full border border-[#D6D8DC] px-5 py-2.5 text-on-surface">Decline</span>
+              <div className="mt-auto flex flex-wrap items-baseline justify-between gap-3 pt-6 text-[0.95rem]">
+                <span className="text-on-surface-variant">Operator sign-off</span>
+                <span className="font-display font-medium text-on-surface">
+                  {card.approve} <span className="mx-1.5 text-[#D6D8DC]">/</span>
+                  <span className="font-normal text-on-surface-variant">Change the value</span>
+                  <span className="mx-1.5 text-[#D6D8DC]">/</span>
+                  <span className="font-normal text-on-surface-variant">Decline</span>
+                </span>
               </div>
             </div>
           </div>

@@ -1206,3 +1206,5 @@ The owner's likes and dislikes are listed in `docs/design/QUALITY_BAR.md` under 
 **Trade-offs:** The pages are longer to scroll. The card's figures are made up and need an engineer's check.
 
 - The records figure is now time-aligned strips that slide into place, and the action card chart is redrawn with a scale, the limit zone and named outcomes.
+
+- After review: every canvas drawing has a server-rendered still inside `<noscript>`, and pinned scenes collapse under `@media (scripting: none)`. The card sign-off is plain text again, the chemicals card charts reboiler steam, and steel has its own ladle furnace drawing.

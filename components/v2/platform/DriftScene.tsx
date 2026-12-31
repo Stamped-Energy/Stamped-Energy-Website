@@ -27,6 +27,38 @@ const LIMIT = 0.46;
 const STRANDS = Array.from({ length: 46 }, (_, i) => ({ lane: ((i + 0.5) / 46) * 2 - 1, pace: 7 + ((i * 7) % 11) * 0.9, phase: (i * 2.399) % (Math.PI * 2) }));
 const step = (p: number, from: number, to: number) => smootherstep((p - from) / (to - from));
 
+/** How far the lot has spread by this point along the line. Caught early, it closes up again. */
+const spreadAt = (x: number, caughtAt: number | null) =>
+  caughtAt === null ? 0.1 + 0.95 * smootherstep((x - 0.06) / 0.94) ** 0.9 : 0.1 + 0.3 * Math.exp(-(((x - caughtAt) / 0.085) ** 2));
+
+/** One finished picture of the lot, for readers without JavaScript. */
+function Still({ caughtAt, stations }: { caughtAt: number | null; stations: readonly number[] }) {
+  const Y = (y: number) => 120 + y * 112;
+  const paths = STRANDS.map((q) =>
+    Array.from({ length: 65 }, (_, i) => {
+      const x = i / 64;
+      const own = q.lane * 0.68 + 0.32 * Math.sin(x * q.pace + q.phase);
+      return `${i ? "L" : "M"}${(x * 1000).toFixed(1)} ${Y(own * spreadAt(x, caughtAt)).toFixed(1)}`;
+    }).join(""),
+  ).join("");
+  const id = caughtAt === null ? "outside-loose" : "outside-caught";
+  return (
+    <svg viewBox="0 0 1000 240" className="mt-3 h-auto w-full" aria-hidden>
+      <clipPath id={id}>
+        <rect x="0" y="0" width="1000" height={Y(-LIMIT)} />
+        <rect x="0" y={Y(LIMIT)} width="1000" height={240 - Y(LIMIT)} />
+      </clipPath>
+      <rect x="0" y={Y(-LIMIT)} width="1000" height={Y(LIMIT) - Y(-LIMIT)} fill="#F6F6F7" />
+      <path d={`M0 ${Y(-LIMIT)}H1000M0 ${Y(LIMIT)}H1000`} stroke="#0B0E11" strokeOpacity="0.5" strokeDasharray="5 6" />
+      <path d={paths} fill="none" stroke="#0B0E11" strokeOpacity="0.72" />
+      <path d={paths} fill="none" stroke="#F75440" strokeWidth="1.6" clipPath={`url(#${id})`} />
+      {stations.map((x) => (
+        <path key={x} d={`M${x * 1000} 8V232`} stroke="#0B0E11" strokeOpacity="0.5" />
+      ))}
+    </svg>
+  );
+}
+
 type DriftPoint = { name: string; before: string; after: string };
 
 type DriftSceneProps = {
@@ -167,7 +199,29 @@ export function DriftScene({ titles = TITLES, points = POINTS, id = "one-line", 
   });
 
   return (
-    <section ref={trackRef} id={id} data-nav-theme="light" className="relative min-h-[320svh] scroll-mt-20 bg-white md:min-h-[360svh] motion-reduce:min-h-[200svh]!">
+    <>
+    <noscript>
+      <section data-nav-theme="light" className="bg-white py-20">
+        <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
+          {titles.map((title, i) => (
+            <div key={title} className="mb-14">
+              <h2 className="max-w-[20ch] font-display text-[clamp(2rem,4.4vw,3.9rem)] font-medium leading-[1.03] tracking-[-0.04em] text-on-surface">{title}</h2>
+              <Still caughtAt={i ? caughtAt : null} stations={AT} />
+              <ul className="mt-3 grid gap-4 md:grid-flow-col md:auto-cols-fr">
+                {points.map((pt) => (
+                  <li key={pt.name} className="text-[0.95rem] leading-6 text-on-surface-variant">
+                    <span className="block font-display font-medium text-on-surface">{pt.name}</span>
+                    {i ? pt.after : pt.before}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          <p className="text-[0.88rem] text-on-surface-variant">{note}</p>
+        </div>
+      </section>
+    </noscript>
+    <section ref={trackRef} id={id} data-nav-theme="light" className="relative min-h-[320svh] scroll-mt-20 bg-white md:min-h-[360svh] motion-reduce:min-h-[200svh]! [@media(scripting:none)]:hidden">
       <div className="sticky top-0 flex h-[100dvh] min-h-[600px] flex-col overflow-hidden pb-5 pt-20 md:min-h-[640px] md:pb-14 md:pt-28">
         <div className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col px-5 sm:px-6 lg:px-10">
           <div className="grid font-display text-[clamp(2.1rem,5vw,4.6rem)] font-medium leading-[1] tracking-[-0.04em] text-on-surface">
@@ -214,5 +268,6 @@ export function DriftScene({ titles = TITLES, points = POINTS, id = "one-line", 
         </div>
       </div>
     </section>
+    </>
   );
 }

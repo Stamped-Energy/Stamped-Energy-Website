@@ -144,8 +144,9 @@ export type IndustryActionCardData = {
   past: readonly number[];
   leave: readonly number[];
   change: readonly number[];
-  limit: number;
-  limitLabel: string;
+  /** A signed limit on the charted reading, where there is one. */
+  limit?: number;
+  limitLabel?: string;
   /** Start of the chart, now, and its end. */
   times: readonly [string, string, string];
   metric: string;
