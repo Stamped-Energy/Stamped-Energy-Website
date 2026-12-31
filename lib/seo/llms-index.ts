@@ -318,7 +318,6 @@ export function buildLlmsTxtBody(): string {
   pushBlank(lines);
   lines.push("- Measured against your own plant's baseline, in the units your team already tracks");
   lines.push("- Stamped works inside limits set beforehand");
-  lines.push("- Example actions and sample findings are illustrative and carry no real figures");
   pushBlank(lines);
 
   lines.push("## About (safe facts)");

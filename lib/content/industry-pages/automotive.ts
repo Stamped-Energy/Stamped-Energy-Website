@@ -21,8 +21,8 @@ export const automotiveIndustryPage: IndustryPageData = {
     desktopBreakAfter: [2, 4],
     lead:
       "Stamped uses the records from your forging, heat treatment, casting and machining lines to find where they lose scrap, stops and power, and tests each change before your team approves it.",
-    imageSrc: "/brand/v2/press-steel-hall.jpg",
-    imageAlt: "Closed-die forging press hall with heated steel under the ram",
+    imageSrc: "/industries/plant/automotive/forging-press.jpg",
+    imageAlt: "Glowing steel billet between the dies of a forging press",
   },
   loss: {
     heading: "Where scrap, press stops and energy waste begin",
@@ -298,7 +298,7 @@ export const automotiveIndustryPage: IndustryPageData = {
     gates: [{ name: "Temperature", stops: 8 }, { name: "Scale", stops: 7 }, { name: "Heater load", stops: 4 }],
     action: "Ease the billet heater to its holding setting until the press restarts.",
     signer: "the shift lead",
-    card: {"agent":"Process agent","where":"billet heater 1","deadline":"Decide by 09:52","title":"Hold the heater at 1,180 °C until the press restarts","why":"The press is stopped for a trim-die change and six billets are still heating.","chartTitle":"Billet exit temperature, heater 1 (modelled)","unit":" °C","past":[1196,1199,1203,1209,1217,1226,1234],"leave":[1244,1254,1263,1270,1276,1280],"change":[1224,1208,1196,1188,1183,1180],"limit":1255,"limitLabel":"Upper limit","times":["09:40","09:50","10:02"],"metric":"Billets over limit","ifLeft":"6","withChange":"0","rows":[["Modelled saving","About 70 kWh over this stop"],["Limits","1,150 to 1,255 °C, signed by the forge head"],["Undo","Back to full heat from the next billet"]],"approve":"Approve 1,180 °C","steps":["09:46, stop log and pyrometer","09:49, 30 options tested","Next six billets"],"chartAlt":"Billet exit temperature, heater 1. Left alone it reaches 1,280 °C; with the change it reaches 1,180 °C. Upper limit 1,255 °C."},
+    card: {"agent":"Process agent","where":"billet heater 1","deadline":"Decide by 09:52","title":"Hold the heater at 1,180 °C until the press restarts","why":"The press is stopped for a trim-die change and six billets are still heating.","chartTitle":"Billet exit temperature, heater 1 (modelled)","unit":" °C","past":[1196,1199,1203,1209,1217,1226,1234],"leave":[1244,1254,1263,1270,1276,1280],"change":[1224,1208,1196,1188,1183,1180],"limit":1255,"limitLabel":"Upper limit","times":["09:40","09:50","10:02"],"metric":"Billets over limit","ifLeft":"6","withChange":"0","rows":[["Saves","Six billets from scrap and about 70 kWh this stop"],["Limits","1,150 to 1,255 °C, signed by the forge head"],["Undo","Back to full heat from the next billet"]],"approve":"Approve 1,180 °C","steps":["09:46, stop log and pyrometer","09:49, 30 options tested","Next six billets"],"chartAlt":"Billet exit temperature, heater 1. Left alone it reaches 1,280 °C; with the change it reaches 1,180 °C. Upper limit 1,255 °C."},
     bestLabel: "Best of 11 within limits",
   },
   results: {

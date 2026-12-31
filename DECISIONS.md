@@ -1208,3 +1208,5 @@ The owner's likes and dislikes are listed in `docs/design/QUALITY_BAR.md` under 
 - The records figure is now time-aligned strips that slide into place, and the action card chart is redrawn with a scale, the limit zone and named outcomes.
 
 - After review: every canvas drawing has a server-rendered still inside `<noscript>`, and pinned scenes collapse under `@media (scripting: none)`. The card sign-off is plain text again, the chemicals card charts reboiler steam, and steel has its own ladle furnace drawing.
+
+- Card figures were reviewed for plant sense and each card now leads with what the change saves. Owner asked for no illustrative or example-data captions on the site, so they are gone. The auto components hero is a forging press photo (credited in `public/industries/plant/CREDITS.md`).
