@@ -15,13 +15,6 @@ const EXPLORE: readonly FooterLink[] = [
   { label: "About", href: "/about" },
 ];
 
-const GUIDES: readonly FooterLink[] = [
-  { label: "Scrap and downtime", href: "/solutions/scrap-and-downtime" },
-  { label: "Energy optimization", href: "/solutions/energy-optimization" },
-  { label: "Predictive maintenance", href: "/solutions/predictive-maintenance" },
-  { label: "AI vs MES and SCADA", href: "/compare/industrial-ai-vs-mes-scada-dashboards" },
-];
-
 const AGENTS: readonly FooterLink[] = [
   { label: "Process", href: "/solutions#process" },
   { label: "Quality", href: "/solutions#quality" },
@@ -76,10 +69,9 @@ export function EditorialFooter() {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-2 lg:col-span-8 lg:grid-cols-[0.75fr_0.8fr_1.35fr_1.1fr] lg:gap-x-6">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-2 lg:col-span-8 lg:grid-cols-[0.8fr_1fr_1.3fr] lg:gap-x-6">
             <LinkList title="Explore" links={EXPLORE} />
             <LinkList title="Agents" titleHref="/solutions" links={AGENTS} />
-            <LinkList title="Guides" links={GUIDES} />
             <div className="col-span-2 sm:col-span-1">
               <p className={TITLE}>Contact</p>
               <ul className="mt-3 md:mt-4">
