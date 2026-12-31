@@ -205,6 +205,7 @@ export type IndustryPageData = {
     tracks: readonly [ProcessStringsTrack, ProcessStringsTrack];
     /** What one string stands for, e.g. "part". Defaults to "part". */
     stringUnit?: string;
+    caughtHeading?: string;
     stages: readonly IndustryLossStage[];
   };
   records: {

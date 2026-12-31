@@ -19,8 +19,9 @@ type IndustryVerticalPageProps = {
 
 export function IndustryVerticalPage({ page }: IndustryVerticalPageProps) {
   return (
-    <>
+    <div className="industry-page">
       <EditorialPageHero
+        compactPhoneTitle
         title={page.hero.title}
         description={page.hero.lead}
         imageSrc={page.hero.imageSrc}
@@ -44,6 +45,6 @@ export function IndustryVerticalPage({ page }: IndustryVerticalPageProps) {
       <IndustryStartBand page={page} />
       <IndustryFaqSection items={page.faq} currentSlug={page.slug} />
       <V2ClosingBand heading={page.closing.heading} ctaLabel={page.closing.ctaLabel} />
-    </>
+    </div>
   );
 }

@@ -44,7 +44,7 @@ export function IndustryLossStages({ page }: { page: IndustryPageData }) {
     <>
       <DriftScene
         id="where-losses-begin"
-        titles={[page.loss.heading, `${caught.label}, the line stays inside its limits.`]}
+        titles={[page.loss.heading, page.loss.caughtHeading ?? `${caught.label}, the line stays inside its limits.`]}
         points={points}
         caughtAt={0.12}
         lead={page.loss.intro}

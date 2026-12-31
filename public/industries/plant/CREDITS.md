@@ -24,7 +24,7 @@ Licenses: Unsplash License unless noted. Wikimedia files need attribution.
 ## Pharma (`pharma/`)
 
 - `cleanroom.jpg` — Unsplash [k2H_b2AEqbg](https://unsplash.com/photos/k2H_b2AEqbg) (`photo-1748349221526-33b51820b21e`). Hero + HVAC/cleanroom row.
-- `filling-line.jpg` — Pexels [38688812](https://www.pexels.com/photo/pharmaceutical-workers-in-a-sterile-manufacturing-facility-38688812/), "Pharmaceutical Workers in a Sterile Manufacturing Facility" by Rawal. Pexels License. Pharma industry-page hero.
+- `filling-line.jpg` — Pexels [38688812](https://www.pexels.com/photo/pharmaceutical-workers-in-a-sterile-manufacturing-facility-38688812/), "Pharmaceutical Workers in a Sterile Manufacturing Facility" by Rawal. Pexels License. Pharma industry-page source. The hero uses filling-line-warm.jpg, a warm colour grade of the same photograph.
 - `hvac-roof.jpg` — Unsplash [8PuhEqdwaN8](https://unsplash.com/photos/8PuhEqdwaN8) (`photo-1774290331891-5d759056c68d`). Chillers row.
 - `factory-machinery.jpg` — Unsplash [C4c9iOcy4_8](https://unsplash.com/photos/C4c9iOcy4_8) (`photo-1655874837055-7adc909ae602`). Compressed-air / utility hall.
 - `ahu-units.jpg` — Unsplash [4YGvQCztjiM](https://unsplash.com/photos/4YGvQCztjiM) (`photo-1777793918984-e40e628d7cf5`). Pumps/AHU deck.

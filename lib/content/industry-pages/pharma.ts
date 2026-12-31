@@ -15,7 +15,7 @@ export const pharmaIndustryPage: IndustryPageData = {
     title: "Batches made right the first time, with QA on every release.",
     lead:
       "Stamped finds what could run better across granulation, drying and compression, while QA keeps every release decision. In pharma the first step is a site survey and a written read-out on your own batch records.",
-    imageSrc: "/industries/plant/pharma/filling-line.jpg",
+    imageSrc: "/industries/plant/pharma/filling-line-warm.jpg",
     imageAlt: "Vial filling line in a pharmaceutical manufacturing hall",
   },
   loss: {
@@ -23,6 +23,7 @@ export const pharmaIndustryPage: IndustryPageData = {
     intro:
       "A small shift in granule moisture rarely trips an alarm alone. It shows up as hardness drift, a held batch, or HVAC running hard around the clock.",
     stringUnit: "batch",
+    caughtHeading: "Caught at drying, the batch stays inside its limits.",
     tracks: [
       {
         label: "If nobody acts",
@@ -36,8 +37,8 @@ export const pharmaIndustryPage: IndustryPageData = {
       {
         label: "Caught early",
         stages: [
-          "Wet granulation (endpoint drift flagged against golden batches)",
-          "Fluid-bed drying (tested exhaust-temp endpoint inside validated range)",
+          "Wet granulation (endpoint drift flagged early)",
+          "Fluid-bed drying (drying ends within validated range)",
           "Tablet compression (hardness and friability hold)",
           "QA review (clean batch record ready for review)",
         ],
