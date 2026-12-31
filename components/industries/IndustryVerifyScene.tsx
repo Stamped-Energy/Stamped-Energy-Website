@@ -110,9 +110,11 @@ export function IndustryVerifyScene({ worked }: { worked: IndustryWorkedDecision
             </div>
 
             <noscript>
-              <div className="my-8 grid grid-cols-6 gap-2 md:max-w-[640px] md:grid-cols-10 md:gap-3" aria-hidden>
+              <div className="my-8 grid grid-cols-6 justify-items-center gap-x-3 gap-y-3 md:grid-cols-10 md:gap-x-6 md:gap-y-5" aria-hidden>
                 {Array.from({ length: tested }, (_, i) => (
-                  <span key={i} className={`aspect-square rounded-full ${i < tested - passed ? "border-[1.5px] border-[#0B0E11]/30" : i === tested - passed ? "bg-[#F75440]" : "bg-[#D6D8DC]"}`} />
+                  <span key={i} className={"flex aspect-square w-full max-w-[76px] items-center justify-center rounded-full " + (i < tested - passed ? "border-[1.5px] border-[#0B0E11]/30" : i === tested - passed ? "bg-[#F75440]" : "bg-[#D6D6D6]")}>
+                    {i < tested - passed ? null : <span className="aspect-square w-[34%] rounded-full bg-[#F6F6F7]" />}
+                  </span>
                 ))}
               </div>
             </noscript>

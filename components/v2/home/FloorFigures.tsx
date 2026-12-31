@@ -92,7 +92,7 @@ const tint = (t: number) => `rgb(${[11, 14, 17].map((v, k) => Math.round(lerp(v,
 /** The same figures as five finished pictures, for readers without JavaScript. */
 function Stills({ note }: { note?: string }) {
   return (
-    <section data-nav-theme="light" className="bg-white py-20">
+    <section id="results" data-nav-theme="light" className="scroll-mt-20 bg-white py-20">
       <ul className="mx-auto grid max-w-[1400px] gap-12 px-5 sm:px-6 md:grid-cols-2 lg:px-10">
         {items.map((item, n) => (
           <li key={item.label}>

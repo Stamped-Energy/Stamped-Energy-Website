@@ -101,13 +101,15 @@ export function DriftScene({ titles = TITLES, points = POINTS, id = "one-line", 
   }, { restSteps: STILLS });
 
   usePlantCanvas(canvasRef, (ctx, w, h, seconds) => {
-    const p = progress.current;
+    const position = progress.current;
+    const drawPass = (p: number, opacity: number, overlay = false) => {
+
     const wide = w >= 700;
     const L = wide ? w : h;
     const S = wide ? h : w * 0.34;
     const second = p >= 0.56;
     const head = Math.min(1, second ? step(p, 0.6, 0.94) * 1.05 : step(p, 0, 0.46) * 1.05);
-    const fade = p > 0.46 && p < 0.6 ? clamp(Math.abs(p - 0.56) / 0.08) : 1;
+    const fade = opacity;
     // `x` runs along the line, `y` across it from -1 to 1. On a phone the line runs downwards.
     const at = (x: number, y: number): [number, number] => (wide ? [x * L, S * (0.5 + y * 0.48)] : [S * (0.5 + y * 0.48), x * L]);
     const area = (x0: number, y0: number, x1: number, y1: number) => {
@@ -131,6 +133,7 @@ export function DriftScene({ titles = TITLES, points = POINTS, id = "one-line", 
       ctx.stroke();
     }
     ctx.setLineDash([]);
+
 
     // One strand for each billet in the lot.
     const reach = Math.max(...Array.from({ length: 41 }, (_, i) => spread((i / 40) * head)));
@@ -165,8 +168,7 @@ export function DriftScene({ titles = TITLES, points = POINTS, id = "one-line", 
         ctx.save();
         ctx.beginPath();
         ctx.rect(...area(0, side * LIMIT, 1, side * 1.1));
-        ctx.fillStyle = "#FFFFFF";
-        ctx.fill();
+        if (!overlay) { ctx.fillStyle = "#FFFFFF"; ctx.fill(); }
         ctx.clip();
         ctx.strokeStyle = "#F75440";
         ctx.lineWidth = wide ? 1.7 : 1.3;
@@ -193,23 +195,46 @@ export function DriftScene({ titles = TITLES, points = POINTS, id = "one-line", 
       ctx.lineTo(...at(x, 1));
       ctx.stroke();
     });
-    ctx.font = `500 ${wide ? 14 : 11}px ${getComputedStyle(ctx.canvas).fontFamily}`;
-    ctx.fillStyle = "#475569";
-    if (wide) ctx.fillText("Inside the limits", 0, at(0, -LIMIT)[1] - 10);
+      ctx.globalAlpha = 1;
+    };
+    if (position >= 0.52 && position < 0.94) {
+      // The corrected pass wipes across the first one, with no empty band between them.
+      const next = Math.max(position, 0.56);
+      const advance = position < 0.56 ? 0 : Math.min(1, step(next, 0.6, 0.94) * 1.05);
+      const wide = w >= 700;
+      ctx.save();
+      ctx.beginPath();
+      if (wide) ctx.rect(advance * w, 0, (1 - advance) * w, h);
+      else ctx.rect(0, advance * h, w, (1 - advance) * h);
+      ctx.clip();
+      drawPass(0.46, 1);
+      ctx.restore();
+      if (position >= 0.52) drawPass(next, 1, true);
+    } else {
+      drawPass(position, 1);
+    }
+    ctx.font = "500 14px " + getComputedStyle(ctx.canvas).fontFamily;
+    ctx.fillStyle = "#5C6168";
+    if (w >= 700) ctx.fillText("Inside the limits", 0, h * (0.5 - LIMIT * 0.48) - 10);
   });
 
   return (
     <>
     <noscript>
-      <section data-nav-theme="light" className="bg-white py-20">
+      <section id={id} data-nav-theme="light" className="scroll-mt-20 bg-white py-20">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
           {titles.map((title, i) => (
             <div key={title} className="mb-14">
               <h2 className="max-w-[20ch] font-display text-[clamp(2rem,4.4vw,3.9rem)] font-medium leading-[1.03] tracking-[-0.04em] text-on-surface">{title}</h2>
+              {i === 0 && lead ? <p className="mt-4 max-w-[60ch] text-[1.05rem] leading-7 text-on-surface-variant">{lead}</p> : null}
               <Still caughtAt={i ? caughtAt : null} stations={AT} />
-              <ul className="mt-3 grid gap-4 md:grid-flow-col md:auto-cols-fr">
-                {points.map((pt) => (
-                  <li key={pt.name} className="text-[0.95rem] leading-6 text-on-surface-variant">
+              <ul className="relative mt-3 grid gap-4 lg:block lg:h-[5.5rem]">
+                {points.map((pt, k) => (
+                  <li
+                    key={pt.name}
+                    style={{ ["--at" as string]: AT[k] * 100 + "%" }}
+                    className="text-[0.95rem] leading-6 text-on-surface-variant lg:absolute lg:left-[var(--at)] lg:top-0 lg:w-[16%] lg:-translate-x-1/2 lg:text-center"
+                  >
                     <span className="block font-display font-medium text-on-surface">{pt.name}</span>
                     {i ? pt.after : pt.before}
                   </li>
