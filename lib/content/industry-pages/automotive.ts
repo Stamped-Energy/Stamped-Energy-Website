@@ -303,6 +303,7 @@ export const automotiveIndustryPage: IndustryPageData = {
   results: {
     heading: "Seen across plants using Stamped",
     showFloorFigures: true,
+    sourceNote: "These results come from the auto component plants where Stamped started. A site survey and paid pilot in your auto component plant measure the change against your own baseline.",
     forgingLineNote: "On one forging line, overheating scrap fell by about 54%, from 2.8% to 1.3%.",
     howWeStart:
       "Every engagement starts with a site survey and a written read-out of where losses sit, from the records the plant already keeps. Paid pilots run 8 to 12 weeks on one line.",

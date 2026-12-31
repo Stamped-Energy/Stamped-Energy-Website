@@ -246,12 +246,12 @@ export function FloorFigures({ note, sourceNote }: { note?: string; sourceNote?:
               </li>
             ))}
           </ul>
-          <div className="mt-3 flex shrink-0 items-center justify-between gap-4">
-            <div>
+          <div className={sourceNote ? "mt-3 flex shrink-0 flex-col-reverse items-start gap-y-3 md:flex-row md:items-center md:justify-between md:gap-x-4" : "mt-3 flex shrink-0 items-center justify-between gap-4"}>
+            <div className={sourceNote ? "w-full md:w-auto" : undefined}>
               <p className="text-[0.95rem] text-on-surface-variant">{source}</p>
               {sourceNote ? <p className="mt-1 max-w-[62ch] text-[0.85rem] leading-5 text-on-surface-variant">{sourceNote}</p> : null}
             </div>
-            <Link href="/contact" className="ml-auto whitespace-nowrap border-b border-on-surface/30 pb-0.5 font-display text-[0.95rem] font-medium text-on-surface transition-colors hover:border-primary hover:text-primary md:text-[1.02rem]">
+            <Link href="/contact" className={`${sourceNote ? "md:ml-auto" : "ml-auto"} whitespace-nowrap border-b border-on-surface/30 pb-0.5 font-display text-[0.95rem] font-medium text-on-surface transition-colors hover:border-primary hover:text-primary md:text-[1.02rem]`}>
               Book a site survey
             </Link>
           </div>
