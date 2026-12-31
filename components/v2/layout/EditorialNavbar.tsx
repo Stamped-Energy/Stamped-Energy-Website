@@ -11,6 +11,8 @@ import { gsap } from "@/lib/motion/gsap";
 import { cn } from "@/lib/utils";
 
 /** Vector pinwheel mark matching public/brand/v2/stamped-mark.svg for razor-sharp rotation at any DPR. */
+const NAV_NO_SCRIPT = "[data-editorial-nav-capsule]{background:rgba(255,255,255,.96)!important;color:#0b0e11!important;border-color:rgba(11,14,17,.11)!important}[data-editorial-nav-capsule] nav a,[data-editorial-nav-capsule] a[href='/'] span{color:#0b0e11!important}[data-editorial-nav-capsule] nav a[aria-current]{background:rgba(0,0,0,.06)!important}[data-editorial-nav-capsule] a.v2-cta-pill{background:#0b0e11!important;color:#fff!important}@media(max-width:767px){[data-editorial-nav-capsule] button[aria-controls='editorial-mobile-drawer']{display:none}}";
+
 export function StampedMarkSvg({ size = 28, className }: { size?: number; className?: string }) {
   return (
     <svg
@@ -437,6 +439,7 @@ export function EditorialNavbar() {
       <div ref={shellRef} className="relative mx-auto flex w-full max-w-[76rem] justify-center">
         <div
           ref={capsuleRef}
+          data-editorial-nav-capsule
           data-nav-retracted={retracted ? "true" : "false"}
           onClick={() => {
             if (retracted) setManualExpanded(true);
@@ -577,6 +580,9 @@ export function EditorialNavbar() {
         </div>
       </div>
 
+      <noscript>
+        <style>{NAV_NO_SCRIPT}</style>
+      </noscript>
     </header>
   );
 }
