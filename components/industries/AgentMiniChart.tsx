@@ -52,14 +52,14 @@ const DEFAULT_QUALITY: QualityChartConfig = {
 const DEFAULT_PLANNING: PlanningChartConfig = {
   headerLeft: "Shift schedule, four lines",
   headerRight: "06:00 to 18:00",
-  lines: ["IH-1", "FP-1", "FP-2", "CNC-4"],
+  lines: ["IH‑1", "FP‑1", "FP‑2", "CNC‑4"],
   peakLabel: "Peak tariff",
   peakRange: "14:00 to 17:00",
   stopLabel: "Stop",
   stopTime: "09:45",
-  movedJob: "Q-142",
-  otherJobs: ["Q-138", "Q-139", "Q-144", "Q-141", "Q-146"],
-  annotation: "Q-142 moves to sister press FP-2 and finishes before the peak tariff",
+  movedJob: "Q‑142",
+  otherJobs: ["Q‑138", "Q‑139", "Q‑144", "Q‑141", "Q‑146"],
+  annotation: "Q‑142 moves to sister press FP‑2 and finishes before the peak tariff",
 };
 
 const DEFAULT_MAINTENANCE: MaintenanceChartConfig = {

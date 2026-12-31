@@ -235,14 +235,14 @@ export const automotiveIndustryPage: IndustryPageData = {
           data: {
             headerLeft: "Shift schedule, four lines",
             headerRight: "06:00 to 18:00",
-            lines: ["IH-1", "FP-1", "FP-2", "CNC-4"],
+            lines: ["IH‑1", "FP‑1", "FP‑2", "CNC‑4"],
             peakLabel: "Peak tariff",
             stopLabel: "Stop",
             stopTime: "09:45",
-            movedJob: "Q-142",
-            otherJobs: ["Q-138", "Q-139", "Q-144", "Q-141", "Q-146"],
+            movedJob: "Q‑142",
+            otherJobs: ["Q‑138", "Q‑139", "Q‑144", "Q‑141", "Q‑146"],
             peakRange: "14:00 to 17:00",
-            annotation: "Q-142 moves from FP-1 to FP-2 to stay on schedule for dispatch",
+            annotation: "Q‑142 moves from FP‑1 to FP‑2 to stay on schedule for dispatch",
           },
         },
         bullets: [

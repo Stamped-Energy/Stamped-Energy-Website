@@ -118,7 +118,7 @@ export const plasticsIndustryPage: IndustryPageData = {
       { label: "Thermal balance", value: "Uneven mould temperature", fillPct: 0.81, alert: true },
       { label: "Quality margin", value: "Part weight falling", fillPct: 0.74, alert: true },
       { label: "Energy load", value: "Dryer running on idle machine", fillPct: 0.67 },
-      { label: "Production plan", value: "M-14 due for next job", fillPct: 0.49 },
+      { label: "Production plan", value: "M‑14 due for next job", fillPct: 0.49 },
     ],
     rows: [
       {
@@ -155,7 +155,7 @@ export const plasticsIndustryPage: IndustryPageData = {
         record: "Mould register and CMMS maintenance logs",
         shortRecord: "Mould & CMMS",
         clockStamp: "11:52",
-        reading: "M-14 returned from repair",
+        reading: "M‑14 returned from repair",
         signalReadout: "Shot counts, mould location, repairs",
         laneMotif: "runs",
         laneLabels: ["WO 41", "WO 42", "WO 43", "Stop", "WO 44", "WO 45"],
@@ -168,7 +168,7 @@ export const plasticsIndustryPage: IndustryPageData = {
         reading: "Order 3307 is queued",
         signalReadout: "Orders, resin lots, due dates",
         laneMotif: "orders",
-        laneLabels: ["J-10", "J-11", "J-12", "J-13"],
+        laneLabels: ["J‑10", "J‑11", "J‑12", "J‑13"],
         tellsModel: "Production orders, assigned moulding machines and moulds, resin and colour lots, mould change durations and customer dispatch dates",
       },
     ],
@@ -239,14 +239,14 @@ export const plasticsIndustryPage: IndustryPageData = {
           data: {
             headerLeft: "Production schedule, four moulding machines",
             headerRight: "06:00 to 18:00",
-            lines: ["IM-1", "IM-2", "IM-3", "IM-4"],
+            lines: ["IM‑1", "IM‑2", "IM‑3", "IM‑4"],
             peakLabel: "Peak tariff",
             stopLabel: "Stop",
             stopTime: "08:50",
-            movedJob: "J-12",
-            otherJobs: ["J-09", "J-10", "J-11", "J-13", "J-14"],
+            movedJob: "J‑12",
+            otherJobs: ["J‑09", "J‑10", "J‑11", "J‑13", "J‑14"],
             peakRange: "14:00 to 17:00",
-            annotation: "J-12 moves to compatible machine IM-3 once its mould is free",
+            annotation: "J‑12 moves to compatible machine IM‑3 once its mould is free",
           },
         },
         bullets: [
@@ -283,10 +283,10 @@ export const plasticsIndustryPage: IndustryPageData = {
     sectionHeading: "Tested on the model before the line changes",
     sectionIntro:
       "Every recommendation is tested on the world model against the process, quality and safety limits the plant sets beforehand, and candidates outside those limits are set aside. Your operator approves the recommended change.",
-    headline: "Part weight is falling on mould M-14. The holding pressure is still set for the last resin lot.",
+    headline: "Part weight is falling on mould M‑14. The holding pressure is still set for the last resin lot.",
     tag: "Holding pressure, Sink marks and falling part weight",
     found:
-      "Part weight on M-14 has dropped over recent shots, and inspection has started to find sink marks. The resin lot changed this morning, and the holding pressure has stayed the same.",
+      "Part weight on M‑14 has dropped over recent shots, and inspection has started to find sink marks. The resin lot changed this morning, and the holding pressure has stayed the same.",
     opportunity:
       "If holding pressure stays low, more parts leave the mould with sink marks and go to scrap or rework.",
     capture:
@@ -300,9 +300,9 @@ export const plasticsIndustryPage: IndustryPageData = {
     stopped: 17,
     passed: 13,
     gates: [{ name: "Part weight", stops: 7 }, { name: "Flash", stops: 6 }, { name: "Cycle time", stops: 4 }],
-    action: "Raise holding pressure on mould M-14 to the tested setting.",
+    action: "Raise holding pressure on mould M‑14 to the tested setting.",
     signer: "the operator",
-    card: {"agent":"Process agent","where":"moulding machine IM-2, mould M-14","deadline":"Decide by 12:40","title":"Increase holding pressure on mould M-14","why":"Part weight has fallen on recent shots, and sink marks have started to appear.","chartTitle":"Part weight, mould M-14 (modelled)","unit":" g","past":[42.12,42.1,42.06,42.01,41.95,41.88,41.82],"leave":[41.76,41.7,41.64,41.59,41.55,41.52],"change":[41.9,41.97,42.02,42.05,42.06,42.07],"limit":41.6,"limitLabel":"Lower limit","times":["11:50","12:30","13:10"],"metric":"Part weight","ifLeft":"41.5 g","withChange":"42.1 g","rows":[["At risk","Sink marks on more parts from M-14"],["Limits","Part weight 41.6 to 42.4 g, flash checked on the first shots"],["Undo","Return to the previous holding pressure"]],"approve":"Approve the new holding pressure","steps":["12:24, part weight check","12:31, 30 options tested","Next part weight checks"],"chartAlt":"Part weight, mould M-14. Left alone it falls to 41.5 g; with the change it returns to 42.1 g. Lower limit 41.6 g."},
+    card: {"agent":"Process agent","where":"moulding machine IM‑2, mould M‑14","deadline":"Decide by 12:40","title":"Increase holding pressure on mould M‑14","why":"Part weight has fallen on recent shots, and sink marks have started to appear.","chartTitle":"Part weight, mould M‑14 (modelled)","unit":" g","past":[42.12,42.1,42.06,42.01,41.95,41.88,41.82],"leave":[41.76,41.7,41.64,41.59,41.55,41.52],"change":[41.9,41.97,42.02,42.05,42.06,42.07],"limit":41.6,"limitLabel":"Lower limit","times":["11:50","12:30","13:10"],"metric":"Part weight","ifLeft":"41.5 g","withChange":"42.1 g","rows":[["At risk","Sink marks on more parts from M‑14"],["Limits","Part weight 41.6 to 42.4 g, flash checked on the first shots"],["Undo","Return to the previous holding pressure"]],"approve":"Approve the new holding pressure","steps":["12:24, part weight check","12:31, 30 options tested","Next part weight checks"],"chartAlt":"Part weight, mould M‑14. Left alone it falls to 41.5 g; with the change it returns to 42.1 g. Lower limit 41.6 g."},
     bestLabel: "Best of 13 within limits",
   },
   results: {

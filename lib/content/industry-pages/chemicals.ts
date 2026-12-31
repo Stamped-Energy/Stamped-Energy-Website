@@ -119,7 +119,7 @@ export const chemicalsIndustryPage: IndustryPageData = {
       { label: "Thermal balance", value: "Weak jacket cooling", fillPct: 0.81, alert: true },
       { label: "Quality margin", value: "Reflux still high", fillPct: 0.74, alert: true },
       { label: "Energy load", value: "1.8 t/h idle steam", isNumeric: true, fillPct: 0.67 },
-      { label: "Production plan", value: "Batch R-12 queued", isNumeric: true, fillPct: 0.49 },
+      { label: "Production plan", value: "Batch R‑12 queued", isNumeric: true, fillPct: 0.49 },
     ],
     rows: [
       {
@@ -165,11 +165,11 @@ export const chemicalsIndustryPage: IndustryPageData = {
       {
         record: "Batch report and ERP campaign plan",
         shortRecord: "ERP campaign",
-        clockStamp: "Batch R-12",
-        reading: "Batch R-12 is queued",
+        clockStamp: "Batch R‑12",
+        reading: "Batch R‑12 is queued",
         signalReadout: "Slots, washouts, dispatch",
         laneMotif: "orders",
-        laneLabels: ["R-10", "R-11", "R-12", "R-13"],
+        laneLabels: ["R‑10", "R‑11", "R‑12", "R‑13"],
         tellsModel: "Campaign sequences, vessel washouts, intermediate inventory and customer dispatch dates",
       },
     ],
@@ -239,14 +239,14 @@ export const chemicalsIndustryPage: IndustryPageData = {
           data: {
             headerLeft: "Shift schedule, four trains",
             headerRight: "06:00 to 18:00",
-            lines: ["R-3", "R-5", "R-7", "C-4"],
+            lines: ["R‑3", "R‑5", "R‑7", "C‑4"],
             peakLabel: "Peak tariff",
             stopLabel: "Stop",
             stopTime: "08:50",
-            movedJob: "R-12",
-            otherJobs: ["R-09", "R-10", "R-13", "R-11", "R-14"],
+            movedJob: "R‑12",
+            otherJobs: ["R‑09", "R‑10", "R‑13", "R‑11", "R‑14"],
             peakRange: "14:00 to 17:00",
-            annotation: "R-12 moves to another compatible reactor and keeps its distillation slot",
+            annotation: "R‑12 moves to another compatible reactor and keeps its distillation slot",
           },
         },
         bullets: [

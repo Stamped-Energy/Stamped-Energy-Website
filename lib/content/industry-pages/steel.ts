@@ -243,14 +243,14 @@ export const steelIndustryPage: IndustryPageData = {
           data: {
             headerLeft: "Shift schedule, four shops",
             headerRight: "06:00 to 18:00",
-            lines: ["EAF-2", "RF-1", "RF-2", "Mill-A"],
+            lines: ["EAF‑2", "RF‑1", "RF‑2", "Mill‑A"],
             peakLabel: "Peak tariff",
             stopLabel: "Stop",
             stopTime: "09:45",
-            movedJob: "H-441",
-            otherJobs: ["H-438", "H-439", "H-442", "H-440", "H-444"],
+            movedJob: "H‑441",
+            otherJobs: ["H‑438", "H‑439", "H‑442", "H‑440", "H‑444"],
             peakRange: "14:00 to 17:00",
-            annotation: "H-441 moves from RF-1 to RF-2 during the delay and reaches the mill at rolling temperature",
+            annotation: "H‑441 moves from RF‑1 to RF‑2 during the delay and reaches the mill at rolling temperature",
           },
         },
         bullets: [
