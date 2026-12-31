@@ -23,7 +23,7 @@ export const pharmaIndustryPage: IndustryPageData = {
     intro:
       "A small shift in granule moisture rarely trips an alarm alone. It shows up as hardness drift, a held batch, or HVAC running hard around the clock.",
     stringUnit: "batch",
-    caughtHeading: "Caught at drying, the batch stays inside its limits.",
+    caughtHeading: "Caught at the dryer, the batch stays inside its limits.",
     tracks: [
       {
         label: "If nobody acts",
