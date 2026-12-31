@@ -147,7 +147,7 @@ export function IndustryVerifyScene({ worked }: { worked: IndustryWorkedDecision
               <div ref={slipRef} style={{ ["--sign" as string]: 1 }} className="rounded-xl border border-[#E6E8EB] bg-white p-4 md:p-5">
                 <p className="text-[0.9rem] text-on-surface-variant">{worked.bestLabel}</p>
                 <p className="mt-1 font-display text-[1.05rem] font-medium leading-snug tracking-[-0.018em] text-on-surface md:text-[1.25rem]">{worked.action}</p>
-                <Signature className="mt-2 mb-0 ml-1 block h-12 w-auto md:h-16" />
+                <Signature className="mt-2 mb-2 ml-1 block h-12 w-auto md:h-16" />
                 <p className="border-t border-[#E6E8EB] pt-2 text-[0.88rem] text-on-surface-variant">Approved by {worked.signer}</p>
               </div>
             </div>

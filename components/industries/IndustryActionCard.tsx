@@ -64,6 +64,7 @@ function Still({ card }: { card: IndustryActionCardData }) {
           <path d={line([past[now], ...leave], now)} fill="none" stroke={INK} strokeWidth="2.25" strokeDasharray="3 6" vectorEffect="non-scaling-stroke" />
           <path d={line([past[now], ...change], now)} fill="none" stroke={HOT} strokeWidth="3.5" vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
         </svg>
+        <span aria-hidden className="absolute h-[9px] w-[9px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#0B0E11]" style={{ left: X(now) / 10 + "%", top: Y(past[now]) / 3 + "%" }} />
         {limit === undefined ? null : (
           <span
             className="absolute left-2 bg-[#FEF2F0] px-1 text-[12px] leading-5 text-[#C2361F]"
@@ -80,7 +81,7 @@ function Still({ card }: { card: IndustryActionCardData }) {
         <span>{times[0]}</span>
         <span>{times[2]}</span>
       </div>
-      <figcaption className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-[0.9rem] leading-6 text-on-surface-variant">
+      <figcaption className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-[0.85rem] leading-6 text-on-surface-variant sm:gap-x-5 sm:text-[0.9rem]">
         <span><span aria-hidden className="mr-2 inline-block w-4 border-t-2 border-dotted border-[#0B0E11] align-middle" />Leave it: <span className="font-mono text-[12px]">{show(leave[leave.length - 1])}{unit}</span></span>
         <span className="text-[#C2361F]"><span aria-hidden className="mr-2 inline-block w-4 border-t-[3px] border-[#F75440] align-middle" />With change: <span className="font-mono text-[12px]">{show(change[change.length - 1])}{unit}</span></span>
       </figcaption>

@@ -130,15 +130,25 @@ function Strip({ row, motif, industry }: { row: IndustryRecordRow; motif: Motif;
             .map((b) => {
               const left = MOMENT + b.t - b.pitch / 2;
               const right = left + b.pitch;
-              const inside = left >= 0 && right <= 0.995;
+              const visible = Math.max(0, Math.min(1, right) - Math.max(0, left));
+              const inside = b.label.length > 0 && visible >= b.pitch * 0.7;
               return (
                 <span
                   key={b.t}
                   className={"absolute top-[13px] flex h-[34px] items-center justify-center overflow-hidden rounded-[5px] text-[12px] font-medium lg:text-[13px] " + (b.hit ? "border-[1.5px] border-[#F75440] bg-[#FFF0EC] text-[#0B0E11]" : "bg-[#EBEBEB] text-[#0B0E11]") + " " + (motif === "orders" ? "font-mono" : "font-sans")}
                   style={{ left: left * 100 + "%", width: "calc(" + b.pitch * 100 + "% - 3px)" }}
                 >
-                  {inside ? <span className="hidden whitespace-nowrap lg:inline">{b.label}</span> : null}
-                  {inside ? <span className="whitespace-nowrap lg:hidden">{b.label}</span> : null}
+                  {inside ? (
+                    <span
+                      className="absolute inset-y-0 flex items-center justify-center whitespace-nowrap"
+                      style={{
+                        left: (Math.max(0, -left) / b.pitch) * 100 + "%",
+                        right: (Math.max(0, right - 1) / b.pitch) * 100 + "%",
+                      }}
+                    >
+                      {b.label}
+                    </span>
+                  ) : null}
                 </span>
               );
             })
@@ -286,10 +296,12 @@ export function RecordsClockVisual({ rows, eventTime = "11:40", modelStates = []
             ctx.stroke();
           }
           if (!b.label) continue;
-          const centre = left + (w - 3) / 2;
+          const visibleLeft = Math.max(left, cx);
+          const visibleRight = Math.min(left + w - 3, cx + cw);
+          const centre = (visibleLeft + visibleRight) / 2;
           const tw = ctx.measureText(b.label).width;
-          // Print a label only when every letter is inside both its block and the strip.
-          if (tw > w - 10 || centre - tw / 2 < cx + 6 || centre + tw / 2 > cx + cw - 6) continue;
+          // Centre a label in the visible part of its block, and only when the whole label fits there.
+          if (tw > visibleRight - visibleLeft - 10) continue;
           ctx.fillStyle = INK;
           ctx.fillText(b.label, centre, top + bh / 2 + 1);
         }

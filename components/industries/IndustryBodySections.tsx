@@ -111,11 +111,11 @@ export function IndustryRecordsSection({ page }: { page: IndustryPageData }) {
   return (
     <section data-nav-theme="light" className="bg-[#F5F5F6] py-20 md:py-24">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
-        <div className="grid gap-5 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-end lg:gap-12">
-          <RevealHeading className="max-w-[16ch] font-display text-[clamp(2rem,4.4vw,3.9rem)] font-medium leading-[1.03] tracking-[-0.04em] text-[#0B0E11]">
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:gap-16">
+          <RevealHeading className="max-w-[16ch] lg:w-[16ch] lg:min-w-0 font-display text-[clamp(2rem,4.4vw,3.9rem)] font-medium leading-[1.03] tracking-[-0.04em] text-[#0B0E11]">
             {page.records.heading}
           </RevealHeading>
-          <p className="max-w-[64ch] text-pretty text-[1.05rem] leading-7 text-[#5C6168] lg:pb-1">
+          <p className="min-w-0 max-w-[64ch] text-pretty text-[1.05rem] leading-7 text-[#5C6168] lg:flex-1 lg:pb-1">
             {page.records.intro}
           </p>
         </div>
