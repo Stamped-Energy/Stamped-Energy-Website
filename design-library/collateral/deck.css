@@ -30,6 +30,7 @@ st-chart{font-size:20px;width:100%}
 [data-layout^=cover] h1{font-size:128px;line-height:.98;letter-spacing:-.045em}
 [data-layout^=cover] .sub{font-size:32px;line-height:1.35;margin-top:40px;max-width:30ch}
 [data-layout^=cover] .base{display:grid;grid-template-columns:7fr 6fr;gap:32px;font-size:24px;border-top:1px solid;padding-top:24px}
+[data-layout^=cover] .base>*:last-child{text-align:right}
 [data-layout=cover-dark] .base{border-color:#3F4246}[data-layout=cover-light] .base{border-color:var(--ink)}
 [data-layout^=cover] .machine{height:760px;width:100%;object-view-box:inset(9% 7%)}
 .brand{display:flex;align-items:center;gap:16px;font-family:var(--display);font-weight:500;font-size:32px;letter-spacing:-.02em}.brand img{width:40px;height:40px}

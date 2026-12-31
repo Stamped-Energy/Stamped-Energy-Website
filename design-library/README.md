@@ -4,13 +4,14 @@ Everything an agent or designer needs to make something for Stamped that looks r
 
 **Making something? Read [`START_HERE.md`](START_HERE.md).** This page only explains the folders.
 
-**It is for design, not for copy.** The words in it are examples. Take real copy from `copy/STAMPED_COPY_GUIDE.md` in the private `stamped-external` repository, and from [`lib/content/`](../lib/content/) for what the live site says.
+**It is for design, not for copy.** The words in it are examples. Take real copy from [`docs/copy/stamped-copy-v3.md`](../docs/copy/stamped-copy-v3.md), and from [`lib/content/`](../lib/content/) for what the live site says.
 
 ## What is here
 
 | Path | What it is | Use it for |
 |---|---|---|
 | [`START_HERE.md`](START_HERE.md) | Where to begin, and the rules that hold everywhere | Everything |
+| [`reference/GALLERY.md`](reference/GALLERY.md) | Approved pictures grouped by what you are making, plus four marked counter-examples | Seeing what good looks like before you design |
 | [`IDEAS.md`](IDEAS.md) | What to show, how to show it, and an order that works for each kind of piece | Choosing before you design |
 | [`WEB_SECTIONS.md`](WEB_SECTIONS.md) | Which live section of stamped.work says what | Website pages |
 | [`collateral/`](collateral/README.md) | The kit: 52 patterns, 18 starters, 38 charts, 78 drawings, and one command that builds, checks and exports | Decks, documents, films, posts, print, email, stand-alone pages |
