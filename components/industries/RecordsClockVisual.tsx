@@ -221,7 +221,7 @@ export function RecordsClockVisual({ rows, eventTime = "11:40", modelStates = []
     const el = trackRef.current;
     if (!el) return;
     const mono = getComputedStyle(el).getPropertyValue("--font-mono").trim();
-    if (mono) void document.fonts.load("500 12px " + mono);
+    if (mono) void document.fonts.load("500 12px " + mono).catch(() => {});
   }, []);
 
   const progress = useTrack(

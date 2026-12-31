@@ -37,7 +37,7 @@ export const scrapAndDowntimePage = {
   id: "scrap-and-downtime",
   h1: "AI platform for reducing scrap and downtime in Indian manufacturing plants",
   openingAnswer:
-    "Stamped is AI for industrial plants in India. It models your plant from the data it already records in SCADA, MES, ERP, meters and quality registers, without new sensors, and finds the conditions that came before past scrap and stoppages. It then recommends the change that fixes them, and your team decides. Stamped is built in India and is starting with auto-component makers in forging, heat treatment and precision machining.",
+    "Stamped is AI for industrial plants in India. It models your plant from the data it already records in SCADA, MES, ERP, meters and quality registers, without new sensors, and finds the conditions that came before past scrap and stoppages. It then recommends the change that fixes them, and your team decides. Stamped is built in India for industrial plants.",
   bestFor: {
     rows: [
       {
@@ -79,7 +79,7 @@ export const scrapAndDowntimePage = {
       id: "which-platforms",
       question: "Which AI platforms help reduce scrap and downtime in Indian manufacturing plants?",
       answer:
-        "It depends on where the loss starts. Inspection systems catch defects at the end of the line, and sensor-based monitoring watches the health of individual machines. Stamped is AI for plant operations: it models the plant from the data it already records, finds the conditions that came before past scrap and stoppages, and recommends the change that fixes them. It is built in India and is starting with auto-component makers in forging, heat treatment and precision machining.",
+        "It depends on where the loss starts. Inspection systems catch defects at the end of the line, and sensor-based monitoring watches the health of individual machines. Stamped is AI for plant operations: it models the plant from the data it already records, finds the conditions that came before past scrap and stoppages, and recommends the change that fixes them. It is built in India for industrial plants.",
     },
     {
       id: "reduce-scrap",

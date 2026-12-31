@@ -108,7 +108,7 @@ export function IndustryActionCard({ card }: { card: IndustryActionCardData }) {
     const el = canvasRef.current;
     if (!el) return;
     const mono = getComputedStyle(el).getPropertyValue("--font-mono").trim();
-    if (mono) void document.fonts.load("500 12px " + mono);
+    if (mono) void document.fonts.load("500 12px " + mono).catch(() => {});
   }, []);
   const progress = useTrack(trackRef, undefined, { start: "top 85%", end: "center 55%", restAt: 1 });
 
