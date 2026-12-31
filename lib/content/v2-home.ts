@@ -21,7 +21,7 @@ export const v2HomeContent = {
   worldModel: {
     title: "One world model of your plant.",
     intro:
-      "Stamped reads the records your plant already keeps, builds a physics-grounded model of how it runs, and tests every recommendation inside limits your team sets beforehand.",
+      "Your plant's records power Stamped's world model, which holds an abstract understanding of the dynamics of machines and processes, grounded in physics and your actual records. Stamped tests every recommendation inside limits your team sets beforehand.",
     steps: [
       {
         id: "sense",
