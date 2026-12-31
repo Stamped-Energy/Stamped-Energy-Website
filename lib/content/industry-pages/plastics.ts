@@ -14,7 +14,7 @@ export const plasticsIndustryPage: IndustryPageData = {
   hero: {
     title: "Fewer short shots, sink and flash, mould after mould.",
     lead: "Stamped uses your moulding machine, mould and quality records to spot short shots, sink marks and flash early, and tests each correction before your operator approves it.",
-    imageSrc: "/industries/plant/plastics/moulding-hall.jpg",
+    imageSrc: "/industries/plant/plastics/moulding-hall-olive.jpg",
     imageAlt: "Injection moulding hall with rows of machines and take-out robots",
   },
   loss: {
