@@ -3,10 +3,11 @@ import { automotiveIndustryPage } from "./automotive";
 import { cementIndustryPage } from "./cement";
 import { chemicalsIndustryPage } from "./chemicals";
 import { pharmaIndustryPage } from "./pharma";
+import { plasticsIndustryPage } from "./plastics";
 import { steelIndustryPage } from "./steel";
 
 /** Canonical industry page slugs (200 URLs under /industries/<slug>). */
-export const INDUSTRY_SLUGS = ["automotive", "steel", "cement", "pharma", "chemicals"] as const;
+export const INDUSTRY_SLUGS = ["automotive", "steel", "cement", "pharma", "chemicals", "plastics"] as const;
 export type IndustrySlug = (typeof INDUSTRY_SLUGS)[number];
 
 /** @deprecated Use INDUSTRY_SLUGS — kept for SEO/llms imports during migration. */
@@ -19,6 +20,7 @@ const pages: Record<IndustrySlug, IndustryPageData> = {
   cement: cementIndustryPage,
   pharma: pharmaIndustryPage,
   chemicals: chemicalsIndustryPage,
+  plastics: plasticsIndustryPage,
 };
 
 export function isIndustrySlug(slug: string): slug is IndustrySlug {
@@ -39,4 +41,4 @@ export function getVerticalPage(slug: string): IndustryPageData | undefined {
 
 export const industryPages = pages;
 
-export { automotiveIndustryPage, steelIndustryPage, cementIndustryPage, pharmaIndustryPage, chemicalsIndustryPage };
+export { automotiveIndustryPage, steelIndustryPage, cementIndustryPage, pharmaIndustryPage, chemicalsIndustryPage, plasticsIndustryPage };

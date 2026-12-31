@@ -21,7 +21,7 @@ const noise = (i: number) => {
   return v - Math.floor(v);
 };
 
-export type RecordsIndustry = "automotive" | "steel" | "cement" | "pharma" | "chemicals";
+export type RecordsIndustry = "automotive" | "steel" | "cement" | "pharma" | "chemicals" | "plastics";
 type Motif = NonNullable<IndustryRecordRow["laneMotif"]>;
 const MOTIFS: readonly Motif[] = ["trace", "samples", "runs", "energy", "orders"];
 
@@ -61,10 +61,22 @@ const PATTERNS: Record<RecordsIndustry, { trace: (t: number) => number; sample: 
     flagged: 0.2,
     peak: true,
   },
+  plastics: {
+    // Shot by shot: each cycle fills, holds and recovers, and the cushion drifts after the shared moment.
+    trace: (t) => {
+      const phase = ((t + 0.62) / 0.075) % 1;
+      const cycle = phase < 0.18 ? 0.7 - 1.6 * phase : phase < 0.55 ? 0.41 + 0.12 * (phase - 0.18) : 0.455 + 0.55 * (phase - 0.55);
+      const drift = t > 0 ? 0.07 * (1 - Math.exp(-t * 6)) : 0;
+      return cycle + drift + Math.sin(t * 140) * 0.004;
+    },
+    sample: (i) => 0.34 + noise(i + 21) * 0.18,
+    flagged: 0.8,
+    peak: true,
+  },
 };
 
-const THRESHOLD: Record<RecordsIndustry, number> = { automotive: 0.68, steel: 0.36, cement: 0.68, pharma: 0.68, chemicals: 0.36 };
-const SAMPLE_PITCH: Record<RecordsIndustry, number> = { automotive: 0.105, steel: 0.085, cement: 0.125, pharma: 0.095, chemicals: 0.115 };
+const THRESHOLD: Record<RecordsIndustry, number> = { automotive: 0.68, steel: 0.36, cement: 0.68, pharma: 0.68, chemicals: 0.36, plastics: 0.68 };
+const SAMPLE_PITCH: Record<RecordsIndustry, number> = { automotive: 0.105, steel: 0.085, cement: 0.125, pharma: 0.095, chemicals: 0.115, plastics: 0.09 };
 
 type Block = { t: number; pitch: number; label: string; hit: boolean };
 
@@ -73,7 +85,7 @@ function blocksFor(row: IndustryRecordRow, motif: Motif): Block[] {
   const runs = row.laneLabels ?? ["Run 41", "Run 42", "Run 43", "Stop", "Run 44", "Run 45"];
   const orders = row.laneLabels ?? ["3303", "3305", "3307", "3309"];
   const names = motif === "runs" ? runs : orders;
-  const centre = motif === "runs" ? runs.findIndex((l) => l === "Stop" || l === "Hold") : 2;
+  const centre = motif === "runs" ? runs.findIndex((l) => l === "Stop" || l === "Hold" || l === "Change") : 2;
   const pitch = motif === "runs" ? 0.19 : 0.27;
   return Array.from({ length: 17 }, (_, n) => n - 8)
     .filter((i) => Math.abs(i) <= 5)

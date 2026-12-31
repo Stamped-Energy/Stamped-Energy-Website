@@ -36,3 +36,7 @@ Licenses: Unsplash License unless noted. Wikimedia files need attribution.
 - `refinery.jpg` — same as `cement/kiln-aux.jpg`
 - `complex.jpg` — Unsplash [EeqxbxILScA](https://unsplash.com/photos/EeqxbxILScA)
 - `existing.png` — existing site asset (`public/industries/chemical.png`)
+
+## Plastics moulding (`plastics/`)
+
+- `mould-cavities.jpg` — Unsplash [FizNN4mzOA0](https://unsplash.com/photos/a-close-up-of-a-metal-object-with-a-black-and-white-background-FizNN4mzOA0) (`photo-1676646606766-f8325cac7faf`), "metal injection mold" by @hoseinfayton. Unsplash License. Original 3648x4560, landscape crop stored at 2400x1600 progressive JPEG with a light warm grade. Hero on /industries/plastics and the plastics moulding row on /industries.
