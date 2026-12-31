@@ -53,8 +53,8 @@ export const industryRows = [
     line: "Presses, moulds, dryers and chillers. Short shots, sink and flash caught before a lot is boxed.",
     href: "/industries/plastics",
     exploreLabel: "Explore plastics moulding",
-    imageSrc: "/industries/plant/plastics/mould-cavities.jpg",
-    imageAlt: "Close-up of a steel injection mold with machined cavities",
+    imageSrc: "/industries/plant/plastics/screw-caps.jpg",
+    imageAlt: "Pile of white moulded plastic screw caps",
   },
 ] as const;
 
