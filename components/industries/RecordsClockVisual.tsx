@@ -396,7 +396,7 @@ export function RecordsClockVisual({ rows, eventTime = "11:40", modelStates = []
                   <Strip row={row} motif={row.laneMotif ?? MOTIFS[i]} industry={industry} />
                 </noscript>
               </div>
-              <p className="text-[0.98rem] font-medium leading-6 text-[#0B0E11] opacity-[var(--found)]">
+              <p className="text-[0.98rem] font-medium leading-6 text-[#0B0E11] lg:opacity-[var(--found)]">
                 <span className="mr-2 font-mono text-[12px] text-[#C2361F] lg:hidden">{eventTime}</span>
                 {row.reading ?? row.signalReadout}
               </p>

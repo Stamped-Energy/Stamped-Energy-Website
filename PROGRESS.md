@@ -2,6 +2,8 @@
 
 ## Current Phase
 
+**Six industry pages (PR 57),** including plastics and injection moulding. Reviewed on desktop, phone, reduced motion and without JavaScript. Open: an engineer's check of the example figures.
+
 **Strings, a counted chart of tried fixes and a website recipe (ADR-074)** on branch `design/deck-document-kits`, for a new PR after PR 53: fixes from the cold test of the library. Open: one set of greys for website and kit, and hero text contrast on the live site.
 
 **Small block machines are icons only (ADR-073)** on branch `design/deck-document-kits`: replaced everywhere they were pictures, and the build refuses them above 64px. Deferred by the owner: ten detailed machine drawings, listed under "To be drawn" in `design-library/machines/README.md`.

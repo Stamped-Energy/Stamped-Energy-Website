@@ -271,8 +271,8 @@ export function DriftScene({ titles = TITLES, points = POINTS, id = "one-line", 
           {lead ? <p className="mt-4 hidden max-w-[60ch] text-[1.05rem] leading-7 text-on-surface-variant md:block">{lead}</p> : null}
 
           <div className="relative mt-8 min-h-0 flex-1">
-            <canvas ref={canvasRef} className="font-display absolute inset-0 h-full w-full md:bottom-auto md:h-[calc(100%-6.5rem)]" aria-hidden />
-            <ul className="absolute inset-0 md:bottom-0 md:top-auto md:h-[6rem]">
+            <canvas ref={canvasRef} className="font-display absolute inset-0 h-full w-full md:bottom-auto md:h-[calc(100%-8.5rem)]" aria-hidden />
+            <ul className="absolute inset-0 md:bottom-0 md:top-auto md:h-[8rem]">
               {points.map((pt, i) => (
                 <li
                   key={pt.name}
