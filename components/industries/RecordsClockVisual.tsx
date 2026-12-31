@@ -1,27 +1,93 @@
+"use client";
+
+import { useRef } from "react";
+
+import { usePlantCanvas } from "@/components/v2/plant/usePlantCanvas";
 import type { IndustryModelState, IndustryRecordRow } from "@/lib/content/industry-page-types";
+import { clamp, lerp, smootherstep } from "@/lib/motion/scroll-curve";
+import { useTrack } from "@/lib/motion/useTrack";
 
 const INK = "#0B0E11";
 const HOT = "#F75440";
-const HOT_DARK = "#C2361F";
-const HOT_MID = "#FBB4AB";
-const GREY = "#5C6168";
-const GREY_MUTED = "#8A8D91";
-const GRID = "#E6E8EB";
-const RULE = "#D6D8DC";
-const PLATE = "#F5F5F6";
-const MONO = "var(--font-mono), ui-monospace, SFMono-Regular, monospace";
-const SANS = "var(--font-sans), system-ui, sans-serif";
+const QUIET = "#C9CCD1";
 
-const DEFAULT_LANE_MOTIFS = ["trace", "samples", "runs", "energy", "orders"] as const;
-const DEFAULT_RUN_LABELS = ["Run 41", "Run 42", "Run 43", "Stop", "Run 44", "Run 45"] as const;
-const DEFAULT_ORDER_LABELS = ["3303", "3305", "3307", "3309"] as const;
+/** Where the shared moment sits on every strip, and how far out each record starts before it is aligned. */
+const MOMENT = 0.62;
+const OFF = [0.14, -0.18, 0.22, -0.11, 0.17] as const;
+const step = (p: number, from: number, to: number) => smootherstep((p - from) / (to - from));
+const noise = (i: number) => {
+  const v = Math.sin(i * 91.7 + 3.1) * 43758.5453;
+  return v - Math.floor(v);
+};
 
-const DEFAULT_MODEL_STATES: readonly IndustryModelState[] = [
-  { label: "Thermal balance", value: "Heater soak high", fillPct: 0.86, alert: true },
-  { label: "Quality margin", value: "Hardness near USL", fillPct: 0.78, alert: true },
-  { label: "Energy load", value: "Idle hold 142 kW", isNumeric: true, fillPct: 0.64 },
-  { label: "Schedule slack", value: "Order 3307 buffered", isNumeric: true, fillPct: 0.52 },
-];
+type Motif = NonNullable<IndustryRecordRow["laneMotif"]>;
+const MOTIFS: readonly Motif[] = ["trace", "samples", "runs", "energy", "orders"];
+
+/** What is drawn on each strip. `t` is time around the moment (0), in strip widths. */
+type Face = (ctx: CanvasRenderingContext2D, x: (t: number) => number, y: number, h: number, hot: string, labels?: readonly string[]) => void;
+
+const block = (ctx: CanvasRenderingContext2D, left: number, top: number, w: number, h: number, hit: boolean, hot: string, label?: string) => {
+  ctx.fillStyle = hit ? hot : "#EBECEE";
+  ctx.beginPath();
+  ctx.roundRect(left, top, Math.max(1, w - 3), h, 5);
+  ctx.fill();
+  if (!label || ctx.measureText(label).width > w - 10) return;
+  ctx.fillStyle = hit && hot !== QUIET ? "#FFFFFF" : INK;
+  ctx.fillText(label, left + (w - 3) / 2, top + h / 2 + 1);
+};
+
+const FACES: Record<Motif, Face> = {
+  trace: (ctx, x, y, h, hot) => {
+    const at = (t: number) => y + h * (0.66 + Math.sin(t * 23) * 0.045 + (noise(Math.round(t * 90)) - 0.5) * 0.04 - 0.46 * Math.exp(-((t / 0.04) ** 2)));
+    for (const [from, to, colour, width] of [[-1.3, -0.08, INK, 1.75], [-0.08, 0.08, hot, 2.5], [0.08, 1.3, INK, 1.75]] as const) {
+      ctx.strokeStyle = colour;
+      ctx.lineWidth = width;
+      ctx.lineJoin = "round";
+      ctx.beginPath();
+      for (let t = from; t <= to + 0.001; t += 1 / 200) ctx.lineTo(x(t), at(t));
+      ctx.stroke();
+    }
+  },
+  samples: (ctx, x, y, h, hot) => {
+    ctx.setLineDash([4, 5]);
+    ctx.strokeStyle = "rgba(11,14,17,0.35)";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(x(-1.3), y + h * 0.68);
+    ctx.lineTo(x(1.3), y + h * 0.68);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    for (let i = -12; i < 13; i += 1) {
+      ctx.fillStyle = i ? INK : hot;
+      ctx.beginPath();
+      ctx.arc(x(i * 0.105), y + h * (i ? 0.3 + noise(i + 40) * 0.22 : 0.8), i ? 3.5 : 5.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  },
+  runs: (ctx, x, y, h, hot, labels = ["Run 41", "Run 42", "Run 43", "Stop", "Run 44", "Run 45"]) => {
+    const w = x(0.19) - x(0);
+    const centre = labels.findIndex((l) => l === "Stop" || l === "Hold");
+    for (let i = -8; i < 9; i += 1) {
+      const label = labels[centre + i];
+      block(ctx, x(i * 0.19) - w / 2, y + h * 0.22, w, h * 0.56, i === 0, hot, label);
+    }
+  },
+  energy: (ctx, x, y, h, hot) => {
+    const w = x(0.034) - x(0);
+    for (let i = -28; i < 29; i += 1) {
+      const low = Math.abs(i) <= 1;
+      const v = low ? 0.22 : 0.46 + noise(i) * 0.24;
+      ctx.fillStyle = low ? hot : "#B4B8BF";
+      ctx.beginPath();
+      ctx.roundRect(x(i * 0.047) - w / 2, y + h * (0.84 - v), w, h * v, 2);
+      ctx.fill();
+    }
+  },
+  orders: (ctx, x, y, h, hot, labels = ["3303", "3305", "3307", "3309"]) => {
+    const w = x(0.27) - x(0);
+    for (let i = -5; i < 6; i += 1) block(ctx, x(i * 0.27) - w / 2, y + h * 0.22, w, h * 0.56, i === 0, hot, labels[i + 2]);
+  },
+};
 
 type RecordsClockVisualProps = {
   rows: readonly IndustryRecordRow[];
@@ -30,440 +96,123 @@ type RecordsClockVisualProps = {
 };
 
 /**
- * Full-width precision engineering diagram showing five disparate plant records on different
- * native clocks aligning onto one shared shift clock and resolving into one world model.
- * Pure SSR SVG on desktop + clean stacked layout on mobile; zero JS required.
+ * Five records of one morning, each out of step, slide until one moment sits under one line on all
+ * of them. Beside each strip is what it says at that moment, and below is what the model makes of it.
  */
-export function RecordsClockVisual({
-  rows,
-  eventTime = "11:40",
-  modelStates = DEFAULT_MODEL_STATES,
-}: RecordsClockVisualProps) {
+export function RecordsClockVisual({ rows, eventTime = "11:40", modelStates = [] }: RecordsClockVisualProps) {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const cellRefs = useRef<(HTMLDivElement | null)[]>([]);
   const lanes = rows.slice(0, 5);
-  const states = modelStates.slice(0, 4);
 
-  // Desktop SVG coordinates (viewBox 0 0 1240 444)
-  // Rendered at ~1320px width -> 1.064x scale, so fontSize >= 12 renders >= 12.7px
-  const LANE_L = 212;
-  const LANE_R = 842;
-  const LANE_W = LANE_R - LANE_L; // 630px signal span
-  const ALIGN_X = LANE_L + LANE_W * 0.62; // 11:40 shared shift clock (~602.6)
-  const RULER_Y = 48;
-  const LANE_TOP = 66;
-  const LANE_H = 70;
+  const progress = useTrack(
+    trackRef,
+    (p) => {
+      trackRef.current?.style.setProperty("--found", step(p, 0.68, 0.9).toFixed(3));
+    },
+    { start: "top 80%", end: "center 52%", restAt: 1 },
+  );
 
-  const MODEL_X = 954;
-  const MODEL_W = 262;
-  const MODEL_Y = 66;
-  const MODEL_H = 350;
+  usePlantCanvas(canvasRef, (ctx) => {
+    const stage = stageRef.current?.getBoundingClientRect();
+    if (!stage) return;
+    const p = progress.current;
+    ctx.font = `500 ${stage.width < 700 ? 11 : 13}px ${getComputedStyle(ctx.canvas).fontFamily}`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
 
-  const timeTicks: readonly [number, string, boolean][] = [
-    [0.05, "08:00", false],
-    [0.24, "09:30", false],
-    [0.43, "10:30", false],
-    [0.62, eventTime, true],
-    [0.81, "12:30", false],
-    [0.95, "13:30", false],
-  ];
+    lanes.forEach((row, i) => {
+      const cell = cellRefs.current[i]?.getBoundingClientRect();
+      if (!cell) return;
+      const [cx, cy, cw, ch] = [cell.left - stage.left, cell.top - stage.top, cell.width, cell.height];
+      const fit = step(p, 0.05 + i * 0.07, 0.3 + i * 0.07);
+      const shift = lerp(OFF[i], 0, fit);
+      const x = (t: number) => cx + (MOMENT + shift + t) * cw;
+      ctx.save();
+      ctx.beginPath();
+      ctx.roundRect(cx, cy, cw, ch, 10);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fill();
+      ctx.clip();
+      FACES[row.laneMotif ?? MOTIFS[i]](ctx, x, cy, ch, fit > 0.95 ? HOT : QUIET, row.laneLabels);
+      ctx.restore();
+    });
+
+    // One line through every record at the shared moment.
+    const first = cellRefs.current[0]?.getBoundingClientRect();
+    const last = cellRefs.current[lanes.length - 1]?.getBoundingClientRect();
+    if (!first || !last) return;
+    const lx = first.left - stage.left + first.width * MOMENT;
+    ctx.strokeStyle = HOT;
+    ctx.globalAlpha = clamp((p - 0.45) / 0.2);
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    if (window.innerWidth >= 1024) {
+      ctx.moveTo(lx, first.top - stage.top - 8);
+      ctx.lineTo(lx, last.bottom - stage.top + 6);
+    } else {
+      // Stacked, the words sit between the strips, so the line stays on the strips.
+      cellRefs.current.forEach((el) => {
+        const cell = el?.getBoundingClientRect();
+        if (!cell) return;
+        ctx.moveTo(lx, cell.top - stage.top);
+        ctx.lineTo(lx, cell.bottom - stage.top);
+      });
+    }
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+  });
 
   return (
-    <div className="border-y border-[#D6D8DC] bg-white">
-      {/* Clean hairline instrument header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E6E8EB] px-5 py-3.5 md:px-7">
-        <span className="font-display text-[0.98rem] font-medium text-[#0B0E11]">
-          Five plant records powering one world model
-        </span>
-        <div className="flex flex-wrap items-center gap-5 text-[0.82rem] text-[#5C6168]">
-          <span className="inline-flex items-center gap-2 font-medium text-[#C2361F]">
-            <span className="h-2 w-2 rounded-full bg-[#F75440]" aria-hidden />
-            <span>
-              Shared event (<span className="font-mono tabular-nums">{eventTime}</span>)
+    <div ref={trackRef} style={{ ["--found" as string]: 1 }}>
+      <div ref={stageRef} className="relative">
+        <canvas ref={canvasRef} className="font-display pointer-events-none absolute inset-0 h-full w-full" aria-hidden />
+
+        <div className="hidden pb-3 lg:grid lg:grid-cols-[15rem_minmax(0,1fr)_17rem] lg:gap-6" aria-hidden>
+          <span />
+          <span className="relative h-7">
+            <span className="absolute -translate-x-1/2 rounded-full bg-[#F75440] px-3 py-1 font-display text-[0.9rem] font-medium leading-5 text-white opacity-[var(--found)]" style={{ left: `${MOMENT * 100}%` }}>
+              {eventTime}
             </span>
           </span>
-          <span>Illustrative trace</span>
+          <span className="self-end font-display text-[0.95rem] font-medium text-[#0B0E11]">What each one says at {eventTime}</span>
         </div>
-      </div>
 
-      {/* Desktop precision SVG instrument (md+) */}
-      <div className="hidden md:block">
-        <svg
-          viewBox="0 0 1240 444"
-          className="block h-auto w-full"
-          role="img"
-          aria-label={`Five plant record lanes meeting at one ${eventTime} event and powering one world model`}
-        >
-          <defs>
-            <clipPath id="irc-lanes-clip" clipPathUnits="userSpaceOnUse">
-              <rect className="irc-lanes" x={LANE_L} y={0} width={LANE_W} height={444} />
-            </clipPath>
-            <clipPath id="irc-event-clip" clipPathUnits="userSpaceOnUse">
-              <rect className="irc-event" x={0} y={0} width={1240} height={444} />
-            </clipPath>
-          </defs>
-          {/* Shift time ruler background */}
-          <rect x={LANE_L} y={14} width={LANE_W} height={36} fill={PLATE} />
-          <line x1={24} y1={RULER_Y + 4} x2={LANE_R} y2={RULER_Y + 4} stroke={RULE} strokeWidth={1} />
-
-          {/* Ruler column title */}
-          <text x={24} y={37} fontFamily={SANS} fontSize={12.5} fontWeight={500} fill={GREY}>
-            Floor source and native clock
-          </text>
-
-          {/* Time ticks & vertical hairline grid */}
-          {timeTicks.map(([frac, lbl, isHot]) => {
-            const x = LANE_L + LANE_W * frac;
-            return (
-              <g key={lbl}>
-                <line
-                  clipPath={isHot ? "url(#irc-event-clip)" : undefined}
-                  x1={x}
-                  y1={RULER_Y + 4}
-                  x2={x}
-                  y2={LANE_TOP + lanes.length * LANE_H}
-                  stroke={isHot ? HOT : GRID}
-                  strokeWidth={isHot ? 1.5 : 0.85}
-                  strokeDasharray={isHot ? "4 3" : undefined}
-                />
-                <line
-                  x1={x}
-                  y1={RULER_Y - 1}
-                  x2={x}
-                  y2={RULER_Y + 4}
-                  stroke={isHot ? HOT : INK}
-                  strokeWidth={isHot ? 1.75 : 1}
-                />
-                {isHot ? (
-                  <>
-                    <line x1={x - 24} y1={14} x2={x + 24} y2={14} stroke={HOT} strokeWidth={2.5} />
-                    <text
-                      x={x}
-                      y={37}
-                      textAnchor="middle"
-                      fontFamily={MONO}
-                      fontSize={12.5}
-                      fontWeight={600}
-                      fill={HOT_DARK}
-                    >
-                      {lbl}
-                    </text>
-                  </>
-                ) : (
-                  <text x={x} y={37} textAnchor="middle" fontFamily={MONO} fontSize={12} fill={GREY}>
-                    {lbl}
-                  </text>
-                )}
-              </g>
-            );
-          })}
-
-          {/* Five horizontal signal lanes + convergence bezier connectors into World Model */}
-          {lanes.map((row, idx) => {
-            const motif = row.laneMotif ?? DEFAULT_LANE_MOTIFS[idx] ?? "trace";
-            const runLabels = row.laneLabels ?? DEFAULT_RUN_LABELS;
-            const orderLabels = row.laneLabels ?? DEFAULT_ORDER_LABELS;
-            const y0 = LANE_TOP + idx * LANE_H;
-            const cy = y0 + LANE_H / 2;
-            const targetY = MODEL_Y + 72 + idx * 56;
-
-            return (
-              <g key={row.record}>
-                {idx > 0 ? (
-                  <line x1={24} y1={y0} x2={LANE_R} y2={y0} stroke={GRID} strokeWidth={0.85} />
-                ) : null}
-
-                {/* Left source name & native timestamp */}
-                <text x={24} y={cy - 4} fontFamily={SANS} fontSize={13.5} fontWeight={500} fill={INK}>
-                  {row.shortRecord ?? row.record}
-                </text>
-                <text x={24} y={cy + 15} fontFamily={MONO} fontSize={12} fill={GREY}>
-                  {row.clockStamp ?? "Shift log"}
-                </text>
-
-                <g clipPath="url(#irc-lanes-clip)">
-                {/* Lane 0: Continuous PLC pyrometer waveform with safe band & orange excursion */}
-                {motif === "trace" ? (
-                  <g>
-                    <rect x={LANE_L + 8} y={cy - 14} width={LANE_W - 16} height={26} fill={PLATE} />
-                    <line
-                      x1={LANE_L + 8}
-                      y1={cy - 14}
-                      x2={LANE_R - 8}
-                      y2={cy - 14}
-                      stroke={RULE}
-                      strokeWidth={0.9}
-                      strokeDasharray="3 3"
-                    />
-                    <path
-                      d={`M ${LANE_L + 12} ${cy + 1} L ${LANE_L + 58} ${cy - 2} L ${LANE_L + 108} ${cy + 3} L ${LANE_L + 162} ${cy - 1} L ${LANE_L + 216} ${cy + 2} L ${LANE_L + 272} ${cy - 3} L ${LANE_L + 332} ${cy + 1} L ${ALIGN_X - 38} ${cy - 1}`}
-                      fill="none"
-                      stroke={INK}
-                      strokeWidth={1.6}
-                      strokeLinecap="round"
-                    />
-                    <path
-                      d={`M ${ALIGN_X - 38} ${cy - 1} L ${ALIGN_X - 18} ${cy - 9} L ${ALIGN_X} ${cy - 24} L ${ALIGN_X + 20} ${cy - 11} L ${ALIGN_X + 42} ${cy - 1}`}
-                      fill="none"
-                      stroke={HOT}
-                      strokeWidth={2.2}
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                    <path
-                      d={`M ${ALIGN_X + 42} ${cy - 1} L ${LANE_R - 140} ${cy + 2} L ${LANE_R - 82} ${cy - 2} L ${LANE_R - 16} ${cy + 1}`}
-                      fill="none"
-                      stroke={INK}
-                      strokeWidth={1.6}
-                      strokeLinecap="round"
-                    />
-                    <circle cx={ALIGN_X} cy={cy - 24} r={4} fill={HOT} stroke="#FFFFFF" strokeWidth={1.5} />
-                    <text x={ALIGN_X + 10} y={cy - 18} fontFamily={MONO} fontSize={12} fontWeight={500} fill={HOT_DARK}>
-                      {row.laneTag ?? "+38 °C"}
-                    </text>
-                  </g>
-                ) : null}
-
-                {/* Lane 1: Discrete Lab & CMM samples against spec limit */}
-                {motif === "samples" ? (
-                  <g>
-                    <line
-                      x1={LANE_L + 10}
-                      y1={cy + 9}
-                      x2={LANE_R - 10}
-                      y2={cy + 9}
-                      stroke={GREY_MUTED}
-                      strokeWidth={1}
-                      strokeDasharray="3 3"
-                    />
-                    {[0.07, 0.15, 0.23, 0.31, 0.39, 0.47, 0.55, 0.62, 0.70, 0.78, 0.86, 0.94].map((f, i) => {
-                      const px = LANE_L + LANE_W * f;
-                      const isHot = Math.abs(f - 0.62) < 0.01;
-                      const py = isHot ? cy + 19 : cy - 5 + ((i * 7) % 9) - 4;
-                      return (
-                        <g key={i}>
-                          <line x1={px} y1={cy + 9} x2={px} y2={py} stroke={isHot ? HOT_MID : GRID} strokeWidth={1} />
-                          <circle
-                            cx={px}
-                            cy={py}
-                            r={isHot ? 4.5 : 3.2}
-                            fill={isHot ? HOT : INK}
-                            stroke="#FFFFFF"
-                            strokeWidth={1.2}
-                          />
-                        </g>
-                      );
-                    })}
-                    <text x={ALIGN_X + 10} y={cy + 23} fontFamily={SANS} fontSize={12} fontWeight={500} fill={HOT_DARK}>
-                      {row.laneTag ?? "Soft lot"}
-                    </text>
-                  </g>
-                ) : null}
-
-                {/* Lane 2: MES shift runs & trim-die stop event */}
-                {motif === "runs" ? (
-                  <g>
-                    {[
-                      [0.02, 0.16, runLabels[0], false],
-                      [0.20, 0.18, runLabels[1], false],
-                      [0.40, 0.17, runLabels[2], false],
-                      [0.585, 0.075, runLabels[3], true],
-                      [0.68, 0.14, runLabels[4], false],
-                      [0.84, 0.14, runLabels[5], false],
-                    ].map(([f, wf, lbl, isHot], i) => {
-                      const bx = LANE_L + LANE_W * (f as number);
-                      const bw = LANE_W * (wf as number);
-                      return (
-                        <g key={i}>
-                          <rect
-                            x={bx}
-                            y={cy - 12}
-                            width={bw}
-                            height={24}
-                            rx={2}
-                            fill={isHot ? HOT : PLATE}
-                            stroke={isHot ? HOT : RULE}
-                            strokeWidth={isHot ? 0 : 0.85}
-                          />
-                          <text
-                            x={bx + bw / 2}
-                            y={cy + 4}
-                            textAnchor="middle"
-                            fontFamily={isHot ? SANS : MONO}
-                            fontSize={12}
-                            fontWeight={isHot ? 600 : 400}
-                            fill={isHot ? "#FFFFFF" : INK}
-                          >
-                            {lbl as string}
-                          </text>
-                        </g>
-                      );
-                    })}
-                  </g>
-                ) : null}
-
-                {/* Lane 3: Sub-meter 15-min kW bars */}
-                {motif === "energy" ? (
-                  <g>
-                    {Array.from({ length: 28 }, (_, i) => {
-                      const bx = LANE_L + 12 + i * 22;
-                      const isHot = i >= 16 && i <= 18;
-                      const bh = isHot ? 14 : 24 + ((i * 11) % 14);
-                      return (
-                        <rect
-                          key={i}
-                          x={bx}
-                          y={cy + 16 - bh}
-                          width={12}
-                          height={bh}
-                          rx={1}
-                          fill={isHot ? HOT : "#B8BCC2"}
-                        />
-                      );
-                    })}
-                    <text x={ALIGN_X + 24} y={cy - 8} fontFamily={MONO} fontSize={12} fontWeight={500} fill={HOT_DARK} stroke="#FFFFFF" strokeWidth={6} paintOrder="stroke">
-                      {row.laneTag ?? "142 kW idle"}
-                    </text>
-                  </g>
-                ) : null}
-
-                {/* Lane 4: ERP order schedule blocks */}
-                {motif === "orders" ? (
-                  <g>
-                    {[
-                      [0.02, 0.22, orderLabels[0], false],
-                      [0.26, 0.26, orderLabels[1], false],
-                      [0.54, 0.16, orderLabels[2], true],
-                      [0.72, 0.26, orderLabels[3], false],
-                    ].map(([f, wf, lbl, isHot], i) => {
-                      const bx = LANE_L + LANE_W * (f as number);
-                      const bw = LANE_W * (wf as number);
-                      return (
-                        <g key={i}>
-                          <rect
-                            x={bx}
-                            y={cy - 12}
-                            width={bw}
-                            height={24}
-                            rx={2}
-                            fill={isHot ? "#FFF2F0" : PLATE}
-                            stroke={isHot ? HOT : RULE}
-                            strokeWidth={isHot ? 1.25 : 0.85}
-                          />
-                          <text
-                            x={bx + bw / 2}
-                            y={cy + 4}
-                            textAnchor="middle"
-                            fontFamily={MONO}
-                            fontSize={12}
-                            fontWeight={isHot ? 600 : 400}
-                            fill={isHot ? HOT_DARK : INK}
-                          >
-                            {lbl as string}
-                          </text>
-                        </g>
-                      );
-                    })}
-                  </g>
-                ) : null}
-
-                </g>
-
-                {/* Right-edge alignment node + bezier convergence into World Model */}
-                <circle className="irc-node" cx={LANE_R} cy={cy} r={3} fill={INK} />
-                <path
-                  className="irc-link"
-                  pathLength={1}
-                  d={`M ${LANE_R} ${cy} C ${LANE_R + 52} ${cy}, ${MODEL_X - 52} ${targetY}, ${MODEL_X} ${targetY}`}
-                  fill="none"
-                  stroke={idx <= 1 ? HOT : "#B8BCC2"}
-                  strokeWidth={idx <= 1 ? 1.4 : 1}
-                  strokeOpacity={idx <= 1 ? 0.9 : 0.8}
-                />
-                <circle className="irc-node" cx={MODEL_X} cy={targetY} r={3} fill={idx <= 1 ? HOT : INK} />
-              </g>
-            );
-          })}
-
-          <g className="irc-model">
-          {/* World model architectural readout plate (no nested rounded box chrome) */}
-          <rect x={MODEL_X} y={MODEL_Y} width={MODEL_W} height={MODEL_H} fill={PLATE} />
-          <line x1={MODEL_X} y1={MODEL_Y} x2={MODEL_X + MODEL_W} y2={MODEL_Y} stroke={INK} strokeWidth={2} />
-          <line x1={MODEL_X} y1={MODEL_Y} x2={MODEL_X} y2={MODEL_Y + MODEL_H} stroke={RULE} strokeWidth={1} />
-
-          <text x={MODEL_X + 20} y={MODEL_Y + 32} fontFamily={SANS} fontSize={15} fontWeight={600} fill={INK}>
-            One world model
-          </text>
-          <text x={MODEL_X + 20} y={MODEL_Y + 52} fontFamily={MONO} fontSize={12} fill={GREY}>
-            {`${eventTime} plant state`}
-          </text>
-          <line
-            x1={MODEL_X + 20}
-            y1={MODEL_Y + 66}
-            x2={MODEL_X + MODEL_W - 20}
-            y2={MODEL_Y + 66}
-            stroke={RULE}
-            strokeWidth={1}
-          />
-
-          {states.map((st, idx) => {
-            const sy = MODEL_Y + 94 + idx * 58;
-            const barW = MODEL_W - 40;
-            return (
-              <g key={st.label}>
-                <text x={MODEL_X + 20} y={sy} fontFamily={SANS} fontSize={12.5} fontWeight={500} fill={INK}>
-                  {st.label}
-                </text>
-                <text
-                  x={MODEL_X + 20}
-                  y={sy + 17}
-                  fontFamily={st.isNumeric ? MONO : SANS}
-                  fontSize={12}
-                  fill={st.alert ? HOT_DARK : GREY}
-                >
-                  {st.value}
-                </text>
-                <rect x={MODEL_X + 20} y={sy + 26} width={barW} height={5} rx={1} fill={RULE} />
-                <rect
-                  x={MODEL_X + 20}
-                  y={sy + 26}
-                  width={Math.round(barW * st.fillPct)}
-                  height={5}
-                  rx={1}
-                  fill={st.alert ? HOT : INK}
-                />
-              </g>
-            );
-          })}
-
-          <text x={MODEL_X + 20} y={MODEL_Y + MODEL_H - 18} fontFamily={SANS} fontSize={12} fill={GREY}>
-            Ready for all four agents
-          </text>
-          </g>
-        </svg>
-      </div>
-
-      {/* Mobile clean stacked layout (< md) */}
-      <ul className="divide-y divide-[#E6E8EB] md:hidden">
-        {lanes.map((row) => (
-          <li key={row.record} className="px-4 py-3.5">
-            <div className="flex items-baseline justify-between gap-2">
-              <p className="font-display text-[0.95rem] font-medium text-[#0B0E11]">
-                {row.shortRecord ?? row.record}
+        <ul className="relative flex flex-col gap-6 lg:gap-2.5">
+          {lanes.map((row, i) => (
+            <li key={row.record} className="grid gap-2 lg:grid-cols-[15rem_minmax(0,1fr)_17rem] lg:items-center lg:gap-6">
+              <div>
+                <p className="font-display text-[1.05rem] font-medium leading-6 text-[#0B0E11]">{row.shortRecord ?? row.record}</p>
+                <p className="text-[0.9rem] leading-5 text-[#5C6168]">{row.signalReadout}</p>
+              </div>
+              <div
+                ref={(el) => {
+                  cellRefs.current[i] = el;
+                }}
+                className="h-[3.75rem]"
+              />
+              <p className="text-[0.98rem] font-medium leading-6 text-[#0B0E11] opacity-[var(--found)]">
+                <span className="mr-2 text-[#C2361F] lg:hidden">{eventTime}</span>
+                {row.reading ?? row.signalReadout}
               </p>
-              <span className="font-mono text-[0.8rem] text-[#C2361F]">{row.clockStamp ?? eventTime}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="mt-10 rounded-2xl bg-white p-6 md:p-8">
+        <p className="font-display text-[1.35rem] font-medium tracking-[-0.02em] text-[#0B0E11]">One world model, {eventTime}</p>
+        <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-5 lg:grid-cols-4">
+          {modelStates.slice(0, 4).map((state) => (
+            <div key={state.label} className={`border-t-2 pt-3 ${state.alert ? "border-[#F75440]" : "border-[#0B0E11]"}`}>
+              <dt className="text-[0.92rem] text-[#5C6168]">{state.label}</dt>
+              <dd className={`mt-1 font-display text-[1.15rem] font-medium leading-6 md:text-[1.35rem] md:leading-7 ${state.alert ? "text-[#C2361F]" : "text-[#0B0E11]"}`}>{state.value}</dd>
             </div>
-            <p className="mt-1 text-[0.88rem] leading-5 text-[#5C6168]">
-              {row.signalReadout ?? row.tellsModel}
-            </p>
-          </li>
-        ))}
-        <li className="border-t-2 border-[#0B0E11] bg-[#F5F5F6] px-4 py-4">
-          <p className="font-display text-[0.98rem] font-medium text-[#0B0E11]">One world model</p>
-          <p className="mt-1 text-[0.85rem] leading-5 text-[#5C6168]">
-            <span className="font-mono tabular-nums text-[#0B0E11]">{eventTime}</span> plant state:{" "}
-            {states.map((s) => s.label.toLowerCase()).join(", ")} linked
-          </p>
-        </li>
-      </ul>
+          ))}
+        </dl>
+        <p className="mt-6 text-[0.9rem] text-[#5C6168]">Illustrative trace. All four agents read the same state.</p>
+      </div>
     </div>
   );
 }

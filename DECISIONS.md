@@ -1204,3 +1204,5 @@ The owner's likes and dislikes are listed in `docs/design/QUALITY_BAR.md` under 
 - The opening and the results figures are the shared site components. The one-off wipe and drift effects are removed.
 
 **Trade-offs:** The pages are longer to scroll. The card's figures are made up and need an engineer's check.
+
+- The records figure is now time-aligned strips that slide into place, and the action card chart is redrawn with a scale, the limit zone and named outcomes.

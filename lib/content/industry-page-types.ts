@@ -31,6 +31,8 @@ export type IndustryRecordRow = {
   clockStamp?: string;
   /** Short readout (~4-6 words) shown beside the aligned signal strip. */
   signalReadout?: string;
+  /** What this record shows at the shared moment, in a few plain words. */
+  reading?: string;
   /** Desktop lane drawing. Defaults to the automotive lane order when omitted. */
   laneMotif?: "trace" | "samples" | "runs" | "orders" | "energy";
   /** Short mark drawn on the lane (trace excursion or flagged sample). */

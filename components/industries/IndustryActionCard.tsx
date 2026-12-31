@@ -25,75 +25,150 @@ export function IndustryActionCard({ card }: { card: IndustryActionCardData }) {
     const { past, leave, change, limit, limitLabel, times, unit } = card;
     const all = [...past, ...leave, ...change, limit];
     const span = Math.max(...all) - Math.min(...all);
-    const lo = Math.min(...all) - span * 0.14;
-    const hi = Math.max(...all) + span * 0.14;
+    // Round steps for the scale.
+    const raw = span / 3;
+    const power = 10 ** Math.floor(Math.log10(raw));
+    const gap = ([1, 2, 2.5, 5, 10].find((m) => m * power >= raw) ?? 10) * power;
+    const lo = Math.floor((Math.min(...all) - span * 0.06) / gap) * gap;
+    const hi = Math.ceil((Math.max(...all) + span * 0.06) / gap) * gap;
     const wide = w >= 520;
-    const right = wide ? 104 : 84;
+    const left = wide ? 52 : 40;
+    const right = wide ? 112 : 78;
+    const top = 34;
+    const bottom = h - 30;
     const steps = past.length - 1 + leave.length;
-    const X = (i: number) => (i / steps) * (w - right);
-    const Y = (v: number) => 8 + (1 - (v - lo) / (hi - lo)) * (h - 40);
+    const X = (i: number) => left + (i / steps) * (w - left - right);
+    const Y = (v: number) => bottom - ((v - lo) / (hi - lo)) * (bottom - top);
     const now = past.length - 1;
-    const show = (v: number) => `${v.toLocaleString("en-GB")}${unit}`;
+    const show = (v: number) => v.toLocaleString("en-GB", { maximumFractionDigits: 2 });
+    const family = getComputedStyle(ctx.canvas).fontFamily;
+    const font = (size: number) => (ctx.font = `500 ${size}px ${family}`);
+    const end = w - right;
+
+    /** A smooth line through the readings that never overshoots them. */
+    const path = (points: readonly (readonly [number, number])[], move = true) => {
+      if (move) ctx.moveTo(...(points[0] as [number, number]));
+      // Monotone cubic: the slope at each reading is the harmonic mean of its neighbours.
+      const rise = points.slice(1).map(([x, y], i) => (y - points[i][1]) / (x - points[i][0]));
+      const slope = points.map((_, i) => {
+        const [a, b] = [rise[i - 1] ?? rise[0], rise[i] ?? rise[rise.length - 1]];
+        return a * b <= 0 ? 0 : (2 * a * b) / (a + b);
+      });
+      for (let i = 1; i < points.length; i += 1) {
+        const [ax, ay] = points[i - 1];
+        const [bx, by] = points[i];
+        const d = (bx - ax) / 3;
+        ctx.bezierCurveTo(ax + d, ay + slope[i - 1] * d, bx - d, by - slope[i] * d, bx, by);
+      }
+    };
     const line = (points: readonly (readonly [number, number])[], colour: string, width: number) => {
       ctx.strokeStyle = colour;
       ctx.lineWidth = width;
-      ctx.lineJoin = "round";
+      ctx.lineCap = "round";
       ctx.beginPath();
-      points.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+      path(points);
       ctx.stroke();
     };
-    ctx.font = `500 ${wide ? 13 : 12}px ${getComputedStyle(ctx.canvas).fontFamily}`;
+    const pill = (text: string, x: number, y: number, fill: string, colour: string, align: "left" | "center" = "left") => {
+      const width = ctx.measureText(text).width + 16;
+      const x0 = align === "center" ? x - width / 2 : x;
+      ctx.fillStyle = fill;
+      ctx.beginPath();
+      ctx.roundRect(x0, y - 11, width, 22, 11);
+      ctx.fill();
+      ctx.fillStyle = colour;
+      ctx.textAlign = "left";
+      ctx.fillText(text, x0 + 8, y + 1);
+    };
     ctx.textBaseline = "middle";
 
-    ctx.setLineDash([5, 5]);
-    line([[0, Y(limit)], [w - right, Y(limit)]], "rgba(11,14,17,0.55)", 1.25);
+    // Past the limit is where nobody wants to be.
+    const above = limit > past[0];
+    ctx.fillStyle = "rgba(247,84,64,0.07)";
+    ctx.fillRect(left, above ? top : Y(limit), end - left, above ? Y(limit) - top : bottom - Y(limit));
+
+    font(12);
+    for (let v = lo; v <= hi + gap / 2; v += gap) {
+      ctx.fillStyle = "#E6E8EB";
+      ctx.fillRect(left, Math.round(Y(v)), end - left, 1);
+      ctx.fillStyle = "#5C6168";
+      ctx.textAlign = "right";
+      ctx.fillText(show(v), left - 9, Y(v));
+    }
+    ctx.textAlign = "left";
+    ctx.setLineDash([6, 5]);
+    ctx.strokeStyle = "#C2361F";
+    ctx.lineWidth = 1.25;
+    ctx.beginPath();
+    ctx.moveTo(left, Y(limit));
+    ctx.lineTo(end, Y(limit));
+    ctx.stroke();
     ctx.setLineDash([]);
+
+    const nowX = X(now);
     ctx.fillStyle = INK;
-    ctx.fillText(`${limitLabel} ${show(limit)}`, 0, Y(limit) - 11);
+    ctx.fillRect(Math.round(nowX), top - 6, 1, bottom - top + 6);
+    // Named after the now line so the line never runs through the words.
+    const named = `${limitLabel} ${show(limit)}${unit}`;
+    const namedY = wide ? Y(limit) + (above ? -12 : 13) : above ? top + 12 : bottom - 12;
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillRect(left + 4, namedY - 8, ctx.measureText(named).width + 8, 16);
+    ctx.fillStyle = "#C2361F";
+    ctx.fillText(named, left + 8, namedY);
+    pill(`Now ${times[1]}`, nowX, top - 17, INK, "#FFFFFF", "center");
 
-    line(past.map((v, i) => [X(i), Y(v)] as const), INK, 1.75);
+    ctx.fillStyle = "#5C6168";
+    ctx.textAlign = "left";
+    ctx.fillText(times[0], left, h - 11);
+    ctx.textAlign = "right";
+    ctx.fillText(times[2], end, h - 11);
+    ctx.textAlign = "left";
 
-    // The two futures fan out from now, each with the spread the model expects.
+    line(past.map((v, i) => [X(i), Y(v)] as const), INK, 2.5);
+
+    const toPoints = (values: readonly number[]) => [past[now], ...values].map((v, i) => [X(now + i), Y(v)] as const);
+    const kept = toPoints(leave);
+    const eased = toPoints(change);
     ctx.save();
     ctx.beginPath();
-    ctx.rect(0, 0, lerp(X(now), w, clamp(p)), h);
+    ctx.rect(nowX, 0, lerp(0, end - nowX + 8, clamp(p)), h);
     ctx.clip();
-    const ends: [string, string, number][] = [];
-    const future = (values: readonly number[], colour: string, band: string, name: string) => {
-      const points = [past[now], ...values].map((v, i) => [X(now + i), v, (i / values.length) * span * 0.1] as const);
-      ctx.fillStyle = band;
-      ctx.beginPath();
-      points.forEach(([x, v, s], i) => (i ? ctx.lineTo(x, Y(v + s)) : ctx.moveTo(x, Y(v + s))));
-      [...points].reverse().forEach(([x, v, s]) => ctx.lineTo(x, Y(v - s)));
-      ctx.fill();
-      line(points.map(([x, v]) => [x, Y(v)] as const), colour, colour === HOT ? 2.5 : 1.75);
-      const end = values[values.length - 1];
-      ends.push([name, colour === HOT ? "#C2361F" : INK, end]);
-    };
-    future(leave, INK, "rgba(11,14,17,0.12)", "Leave it");
-    future(change, HOT, "rgba(247,84,64,0.28)", "With change");
+    ctx.setLineDash([2, 6]);
+    line(kept, INK, 2.25);
+    ctx.setLineDash([]);
+    line(eased, HOT, 3.5);
     ctx.restore();
 
-    // The outcomes are named once the futures have arrived.
-    ctx.globalAlpha = clamp((p - 0.6) / 0.3);
-    for (const [name, colour, end] of ends) {
-      ctx.fillStyle = colour;
-      ctx.fillText(name, w - right + 10, Y(end) - 8);
-      ctx.fillText(show(end), w - right + 10, Y(end) + 9);
+    // Each future is named where it ends.
+    ctx.globalAlpha = clamp((p - 0.75) / 0.25);
+    const ends = [
+      { at: kept[kept.length - 1], value: leave[leave.length - 1], name: "Leave it", dot: INK, fill: "#E9EAEC", text: INK },
+      { at: eased[eased.length - 1], value: change[change.length - 1], name: wide ? "With change" : "Change", dot: HOT, fill: HOT, text: "#FFFFFF" },
+    ];
+    for (const e of ends) {
+      ctx.fillStyle = "#FFFFFF";
+      ctx.beginPath();
+      ctx.arc(e.at[0], e.at[1], 7, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = e.dot;
+      ctx.beginPath();
+      ctx.arc(e.at[0], e.at[1], 4.5, 0, Math.PI * 2);
+      ctx.fill();
+      font(wide ? 13 : 12);
+      pill(`${show(e.value)}${unit}`, end + 12, e.at[1], e.fill, e.text);
+      font(12);
+      ctx.fillStyle = e.dot === HOT ? "#C2361F" : "#5C6168";
+      ctx.fillText(e.name, end + 14, e.at[1] - 21);
     }
     ctx.globalAlpha = 1;
-
-    line([[X(now), Y(past[now])], [X(now), h - 24]], "rgba(11,14,17,0.25)", 1);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.beginPath();
+    ctx.arc(nowX, Y(past[now]), 7, 0, Math.PI * 2);
+    ctx.fill();
     ctx.fillStyle = INK;
     ctx.beginPath();
-    ctx.arc(X(now), Y(past[now]), 4.5, 0, Math.PI * 2);
+    ctx.arc(nowX, Y(past[now]), 4.5, 0, Math.PI * 2);
     ctx.fill();
-    times.forEach((t, i) => {
-      ctx.textAlign = i === 0 ? "left" : "center";
-      ctx.fillStyle = i === 1 ? INK : "#5C6168";
-      ctx.fillText(t, [0, X(now), w - right][i] - (i === 2 ? 16 : 0), h - 9);
-    });
-    ctx.textAlign = "left";
   });
 
   const life = [
@@ -112,9 +187,9 @@ export function IndustryActionCard({ card }: { card: IndustryActionCardData }) {
 
         <article className="mt-10 overflow-hidden rounded-[22px] border border-[#E6E8EB] md:mt-14">
           <div className="grid lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
-            <div className="flex min-w-0 flex-col bg-[#F6F6F7] p-5 md:p-8">
+            <div className="flex min-w-0 flex-col border-b border-[#E6E8EB] p-5 md:p-8 lg:border-b-0 lg:border-r">
               <p className="font-display text-[1.05rem] font-medium text-on-surface">{card.chartTitle}</p>
-              <div ref={trackRef} className="relative mt-5 min-h-[300px] flex-1">
+              <div ref={trackRef} className="relative mt-5 min-h-[320px] flex-1">
                 <canvas ref={canvasRef} className="font-display absolute inset-0 h-full w-full" role="img" aria-label={card.chartAlt} />
               </div>
             </div>
