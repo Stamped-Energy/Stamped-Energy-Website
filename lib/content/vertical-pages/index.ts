@@ -13,4 +13,5 @@ export {
   cementIndustryPage as cementPage,
   pharmaIndustryPage as pharmaPage,
   chemicalsIndustryPage as chemicalPage,
+  plasticsIndustryPage as plasticsPage,
 } from "../industry-pages";

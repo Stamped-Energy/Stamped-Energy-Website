@@ -347,7 +347,7 @@ export const chemicalsIndustryPage: IndustryPageData = {
       id: "other",
       question: "Which other industries does Stamped cover?",
       answer:
-        "Besides chemicals, Stamped pages cover auto components, steel, cement and pharma. Each starts the same way: a site survey on your floor and a written read-out from records you already keep.",
+        "Besides chemicals, Stamped pages cover auto components, steel, cement, pharma and plastics moulding. Each starts the same way: a site survey on your floor and a written read-out from records you already keep.",
     },
     {
       id: "utilities",

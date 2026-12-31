@@ -47,6 +47,15 @@ export const industryRows = [
     imageSrc: "/industries/plant/chemical/refinery.jpg",
     imageAlt: "Distillation columns and pipework at a chemical works",
   },
+  {
+    id: "plastics",
+    name: "Plastics moulding",
+    line: "Presses, moulds, dryers and chillers. Short shots, sink and flash caught before a lot is boxed.",
+    href: "/industries/plastics",
+    exploreLabel: "Explore plastics moulding",
+    imageSrc: "/industries/plant/plastics/mould-cavities.jpg",
+    imageAlt: "Close-up of a steel injection mold with machined cavities",
+  },
 ] as const;
 
 /** Hub-level FAQs (industry-specific FAQs live on each /industries/<slug> page). */
@@ -55,11 +64,11 @@ export const industriesFaq: readonly IndustryFaqItem[] = [
     id: "which",
     question: "Which industries does Stamped work with?",
     answer:
-      "Stamped starts with auto component makers: forging, heat treatment, casting and machining plants that supply vehicle makers. The same approach applies in steel, cement, pharma and chemical plants that record their process.",
+      "Stamped starts with auto component makers: forging, heat treatment, casting and machining plants that supply vehicle makers. The same approach applies in steel, cement, pharma, chemical and plastics moulding plants that record their process.",
   },
   {
     id: "experience",
-    question: "Has Stamped worked with steel, cement, pharma or chemical plants?",
+    question: "Has Stamped worked with steel, cement, pharma, chemical or plastics moulding plants?",
     answer:
       "Our first deployments are with auto component makers. In the other industries we start the same way, with a site survey on your floor and a written read-out of where we would begin.",
   },

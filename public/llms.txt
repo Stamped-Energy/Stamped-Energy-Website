@@ -8,7 +8,7 @@
 - Stamped Energy is a product line name and the LinkedIn company page name, not the company's only focus.
 - LinkedIn company page: https://www.linkedin.com/company/stamped-ai
 - Suite: Stamped Industrial Intelligence Suite — product lines cover process, quality, production and planning, maintenance, control and energy.
-- Solution agents are on /solutions#process (and related anchors). Dedicated industry pages live at /industries/automotive, /industries/steel, /industries/cement, /industries/pharma, and /industries/chemicals.
+- Solution agents are on /solutions#process (and related anchors). Dedicated industry pages live at /industries/automotive, /industries/steel, /industries/cement, /industries/pharma, /industries/chemicals, and /industries/plastics.
 
 Public marketing site: https://stamped.work
 Product showcase: https://showcase.stamped.work
@@ -101,7 +101,7 @@ Hub: [What we improve](https://stamped.work/solutions)
 - [Energy Optimization for Forging and Auto Plants | Stamped](https://stamped.work/solutions/energy-optimization): Manufacturing energy optimization for forging and auto-component plants: furnace holding, reheats, compressed air and demand peaks, from data you already log.
 - [Predictive Maintenance for Forging and Auto Plants | Stamped](https://stamped.work/solutions/predictive-maintenance): Predictive maintenance for auto-component and forging plants, with no new vibration sensors. Stamped reads existing PLC, SCADA and maintenance logs.
 - [Industrial AI vs Dashboards vs MES and SCADA | Stamped](https://stamped.work/compare/industrial-ai-vs-mes-scada-dashboards): A buyer's guide comparing dashboards and BI, MES and SCADA, point predictive maintenance sensors and industrial AI that works alongside existing systems.
-- [Industries we serve: AI for plant operations | Stamped](https://stamped.work/industries): AI for plant operations across auto components, steel, cement, pharma and chemicals. One dedicated page per industry; each starts with the records the plant already keeps.
+- [Industries we serve: AI for plant operations | Stamped](https://stamped.work/industries): AI for plant operations across auto components, steel, cement, pharma, chemicals and plastics moulding. One dedicated page per industry; each starts with the records the plant already keeps.
 - [Notes from the plant floor | Stamped](https://stamped.work/case-studies): Notes from Indian plant floors on overheating scrap, reheats, defect causes, furnace holding and maximum demand charges, for plant heads and line engineers.
 - [About Stamped | Built by IIT Roorkee engineers](https://stamped.work/about): Stamped is built by IIT Roorkee engineers Vinayak Raizada and Utso Sarkar. We turn plant data into actions across process, quality and planning.
 - [Book a site survey | Stamped](https://stamped.work/contact): A few days on your floor with your plant head, quality and maintenance teams, then a written read-out of where efficiency is lost and what to change first.
@@ -113,6 +113,7 @@ Hub: [What we improve](https://stamped.work/solutions)
 - [Industrial AI for cement kilns and grinding mills | Stamped](https://stamped.work/industries/cement): AI for cement plant operations: steadier kiln burning zones, tighter free lime and lower heat and mill power per tonne, from records the plant already keeps. Starts with a site survey; first deployments are in auto components.
 - [Industrial AI for pharmaceutical manufacturing plants | Stamped](https://stamped.work/industries/pharma): AI for pharma batch plants: right-first-time batches, CPP and CQA tracking, faster deviation review and lower utility energy. QA keeps every release decision. Starts with a site survey; first deployments are in auto components.
 - [Industrial AI for batch and specialty chemical plants | Stamped](https://stamped.work/industries/chemicals): AI for chemical plant operations: higher reactor yield, shorter batch cycle times and lower distillation steam and cooling water use from existing plant logs. Starts with a site survey; first deployments are in auto components.
+- [Industrial AI for plastics and injection molding plants | Stamped](https://stamped.work/industries/plastics): AI for injection molding plant operations: less scrap from short shots, sink and flash, steadier cycles across presses, moulds, dryers and chillers, from existing press and quality records. Starts with a site survey; first deployments are in auto components.
 
 ## Homepage snapshot
 
@@ -340,6 +341,20 @@ Dashboards and BI show what happened in the plant. MES and SCADA record and run 
   A: Yes. The world model conditions on product recipe, feedstock assay and equipment state (such as jacket fouling), so it handles multi-product batch trains as well as continuous columns.
 - Q: How does Stamped account for summer cooling-water and ambient shifts?
   A: Ambient and cooling-water temperatures are inputs to the world model, so heating, cooling and utility-staggering recommendations adjust automatically as seasonal conditions change.
+
+### Plastics and injection moulding
+- Q: Can Stamped read data from our presses, including older machines?
+  A: Usually, yes. Modern presses often share shot data over Euromap 77 or Euromap 83 through OPC UA, and older presses often export files through Euromap 63. What each plant exposes varies, so the site survey checks your presses, temperature controllers, dryers and chillers before anything is connected.
+- Q: Does Stamped write setpoints to our presses?
+  A: Not at the start. Stamped begins with recommendations that an operator or process engineer reviews and applies. Bounded writes to a press come only once your plant allows them, and they go through the same signed limits and approval path as every other recommendation.
+- Q: Does Stamped track moulds that move between presses?
+  A: Yes. Each mould is tracked as an asset, with the press it is mounted on, its shot count and its condition, so planning and maintenance follow the mould rather than only the press.
+- Q: Can Stamped trace defects to a cavity and a lot on multi-cavity moulds?
+  A: Yes, where your quality records identify the cavity and lot. Stamped links those defects to the shot data, material lot and mould behind them, so a cavity that drifts is found before the next lot is boxed.
+- Q: Can Stamped help with energy use on presses, dryers and chillers?
+  A: Yes. Energy is counted inside all four agents. Stamped looks at barrel heaters, chillers, dryers and presses left idle between runs, and tests schedules and settings that cut that draw while parts stay inside quality limits.
+- Q: Which other industries does Stamped cover?
+  A: Besides plastics moulding, Stamped pages cover auto components, steel, cement, pharma and chemicals. Each starts the same way: a site survey on your floor and a written read-out from records you already keep.
 
 ## Notes from the plant floor
 

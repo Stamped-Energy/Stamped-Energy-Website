@@ -76,7 +76,7 @@ function pushAboutTheNameSection(lines: string[], siteUrl: string): void {
   lines.push(
     `- Suite: ${STAMPED_SUITE_NAME} — product lines cover process, quality, production and planning, maintenance, control and energy.`,
   );
-  lines.push("- Solution agents are on /solutions#process (and related anchors). Dedicated industry pages live at /industries/automotive, /industries/steel, /industries/cement, /industries/pharma, and /industries/chemicals.");
+  lines.push("- Solution agents are on /solutions#process (and related anchors). Dedicated industry pages live at /industries/automotive, /industries/steel, /industries/cement, /industries/pharma, /industries/chemicals, and /industries/plastics.");
   pushBlank(lines);
 }
 

@@ -128,6 +128,7 @@ export const organizationSchema: WithContext<Organization> = {
     "Cement manufacturing",
     "Pharmaceutical manufacturing",
     "Chemical manufacturing",
+    "Plastics injection molding",
   ],
   sameAs: [
     ...(COMPANY_LINKEDIN_URL ? [COMPANY_LINKEDIN_URL] : []),

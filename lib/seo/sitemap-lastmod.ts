@@ -18,6 +18,7 @@ export const STATIC_PAGE_LAST_MODIFIED_FALLBACK: Record<string, string> = {
   "/industries/cement": "2026-12-30",
   "/industries/pharma": "2026-12-30",
   "/industries/chemicals": "2026-12-30",
+  "/industries/plastics": "2026-12-31",
 };
 
 const PAGE_SEO_SOURCE = "lib/seo/pages.ts";
@@ -36,6 +37,7 @@ const STATIC_PAGE_SOURCES: Record<string, string[]> = {
   "/industries/cement": ["app/industries/[slug]/page.tsx", "lib/content/industry-pages/cement.ts", PAGE_SEO_SOURCE],
   "/industries/pharma": ["app/industries/[slug]/page.tsx", "lib/content/industry-pages/pharma.ts", PAGE_SEO_SOURCE],
   "/industries/chemicals": ["app/industries/[slug]/page.tsx", "lib/content/industry-pages/chemicals.ts", PAGE_SEO_SOURCE],
+  "/industries/plastics": ["app/industries/[slug]/page.tsx", "lib/content/industry-pages/plastics.ts", PAGE_SEO_SOURCE],
   "/solutions/scrap-and-downtime": ["app/solutions/scrap-and-downtime/page.tsx", "lib/content/buyer-pages.ts", PAGE_SEO_SOURCE],
   "/solutions/energy-optimization": ["app/solutions/energy-optimization/page.tsx", "lib/content/buyer-pages.ts", PAGE_SEO_SOURCE],
   "/solutions/predictive-maintenance": ["app/solutions/predictive-maintenance/page.tsx", "lib/content/buyer-pages.ts", PAGE_SEO_SOURCE],

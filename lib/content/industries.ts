@@ -194,6 +194,17 @@ export const industriesContent = {
           body: "More on-spec batches from the reactors you already have, with each batch improved phase by phase beyond your best ones and the off-spec path caught while it can still be corrected.",
           footerNote: "Batch and specialty",
         },
+        {
+          id: "plastics",
+          slug: "plastics",
+          name: "Plastics moulding",
+          href: "/industries/plastics",
+          imageSrc: "/industries/plant/plastics/mould-cavities.jpg",
+          imageAlt: "Close-up of a steel injection mold with machined cavities",
+          equipment: ["Short shots and sink", "Cycle time", "Mould changes", "Dryers and chillers"],
+          body: "Less scrap from short shots, sink and flash, with shot-by-shot drift caught while the press is still running, and mould changes, dryers and chillers planned with the presses as one plant.",
+          footerNote: "Presses, moulds and auxiliaries",
+        },
       ] satisfies IndustryHubRow[],
     },
     processes: {

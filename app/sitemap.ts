@@ -41,6 +41,7 @@ const STATIC_PRIORITIES: Record<string, number> = {
   "/industries/cement": 0.8,
   "/industries/pharma": 0.8,
   "/industries/chemicals": 0.8,
+  "/industries/plastics": 0.8,
   "/contact": 0.75,
 };
 
