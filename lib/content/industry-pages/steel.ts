@@ -121,7 +121,7 @@ export const steelIndustryPage: IndustryPageData = {
     modelStates: [
       { label: "Thermal balance", value: "Reheat soak high", fillPct: 0.84, alert: true },
       { label: "Quality margin", value: "Scale loss rising", fillPct: 0.72, alert: true },
-      { label: "Energy load", value: "Idle hold 2.1 GJ/h", isNumeric: true, fillPct: 0.61 },
+      { label: "Energy load", value: "2.1 GJ/h idling", isNumeric: true, fillPct: 0.61 },
       { label: "Schedule slack", value: "Heat 441 buffered", isNumeric: true, fillPct: 0.48 },
     ],
     rows: [

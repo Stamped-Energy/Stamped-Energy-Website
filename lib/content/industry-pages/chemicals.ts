@@ -116,9 +116,9 @@ export const chemicalsIndustryPage: IndustryPageData = {
     sheetLabels: ["Batch log", "Column DCS", "LIMS assay", "Boiler log", "CMMS", "Batch report"],
     eventTime: "11:40",
     modelStates: [
-      { label: "Thermal balance", value: "Jacket Delta-T low", fillPct: 0.81, alert: true },
+      { label: "Thermal balance", value: "Weak jacket cooling", fillPct: 0.81, alert: true },
       { label: "Quality margin", value: "Reflux still high", fillPct: 0.74, alert: true },
-      { label: "Energy load", value: "Idle hold 1.8 t/h steam", isNumeric: true, fillPct: 0.67 },
+      { label: "Energy load", value: "1.8 t/h idle steam", isNumeric: true, fillPct: 0.67 },
       { label: "Schedule slack", value: "Batch R-12 queued", isNumeric: true, fillPct: 0.49 },
     ],
     rows: [

@@ -122,9 +122,9 @@ export const automotiveIndustryPage: IndustryPageData = {
     eventTime: "11:40",
     modelStates: [
       { label: "Thermal balance", value: "Heater soak high", fillPct: 0.86, alert: true },
-      { label: "Quality margin", value: "Hardness near USL", fillPct: 0.78, alert: true },
-      { label: "Energy load", value: "Idle hold 142 kW", isNumeric: true, fillPct: 0.64 },
-      { label: "Schedule slack", value: "Order 3307 buffered", isNumeric: true, fillPct: 0.52 },
+      { label: "Quality margin", value: "Hardness below target", fillPct: 0.78, alert: true },
+      { label: "Energy load", value: "142 kW idling", isNumeric: true, fillPct: 0.64 },
+      { label: "Schedule slack", value: "Order 3307 waiting", isNumeric: true, fillPct: 0.52 },
     ],
     rows: [
       {

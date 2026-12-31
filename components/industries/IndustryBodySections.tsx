@@ -5,7 +5,7 @@ import { FloorFigures } from "@/components/v2/home/FloorFigures";
 import { DriftScene } from "@/components/v2/platform/DriftScene";
 import { RevealHeading } from "@/components/v2/shared/RevealHeading";
 import { AgentMiniChart } from "@/components/industries/AgentMiniChart";
-import { RecordsClockVisual } from "@/components/industries/RecordsClockVisual";
+import { RecordsClockVisual, type RecordsIndustry } from "@/components/industries/RecordsClockVisual";
 import { FaqSection } from "@/components/ui/FaqSection";
 import type { IndustryPageData } from "@/lib/content/industry-page-types";
 import { INDUSTRY_SLUGS, getIndustryPage } from "@/lib/content/industry-pages";
@@ -111,11 +111,11 @@ export function IndustryRecordsSection({ page }: { page: IndustryPageData }) {
   return (
     <section data-nav-theme="light" className="bg-[#F5F5F6] py-20 md:py-24">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
-        <div className="grid gap-5 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,34rem)] lg:items-end lg:gap-12">
+        <div className="grid gap-5 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,42rem)] lg:items-end lg:gap-12">
           <RevealHeading className="max-w-[16ch] font-display text-[clamp(2rem,4.4vw,3.9rem)] font-medium leading-[1.03] tracking-[-0.04em] text-[#0B0E11]">
             {page.records.heading}
           </RevealHeading>
-          <p className="max-w-[54ch] text-[1.05rem] leading-7 text-[#5C6168] lg:pb-1">
+          <p className="max-w-[64ch] text-pretty text-[1.05rem] leading-7 text-[#5C6168] lg:pb-1">
             {page.records.intro}
           </p>
         </div>
@@ -123,6 +123,7 @@ export function IndustryRecordsSection({ page }: { page: IndustryPageData }) {
         <div className="mt-10 md:mt-12">
           <RecordsClockVisual
             rows={page.records.rows}
+            industry={page.slug as RecordsIndustry}
             eventTime={page.records.eventTime}
             modelStates={page.records.modelStates}
           />
