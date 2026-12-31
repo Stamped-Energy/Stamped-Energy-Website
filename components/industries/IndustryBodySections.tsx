@@ -17,8 +17,8 @@ const DEFAULT_START_STEPS = [
     body: "We walk the lines with your process, quality and maintenance leads and map the records you already keep.",
   },
   {
-    title: "World model on your records",
-    body: "We connect your PLC, furnace, lab and meter records and check the model against how the line actually runs.",
+    title: "Plan for the world model",
+    body: "We agree with your engineers which records the pilot will use and how the model will be checked against your line.",
   },
   {
     title: "8 to 12 week paid pilot",
@@ -48,7 +48,7 @@ export function IndustryLossStages({ page }: { page: IndustryPageData }) {
         points={points}
         caughtAt={0.12}
         lead={page.loss.intro}
-        note={`One string is one ${page.loss.stringUnit ?? "part"}.`}
+        note={`Each line shows one ${page.loss.stringUnit ?? "part"}.`}
       />
       <section data-nav-theme="light" className="bg-white py-20 md:py-24">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
@@ -180,7 +180,7 @@ export function IndustryAgentsGrid({ page }: { page: IndustryPageData }) {
         </div>
 
         <p className="mt-5 text-left text-[0.9rem] text-[#5C6168] sm:text-right">
-          Energy is counted inside all four agents.
+          Each recommendation weighs energy against scrap, output and delivery dates.
         </p>
       </div>
     </section>
@@ -191,7 +191,7 @@ export function IndustryAgentsGrid({ page }: { page: IndustryPageData }) {
 export function IndustryResultsSection({ page }: { page: IndustryPageData }) {
   if (!page.results.showFloorFigures) return null;
 
-  return <FloorFigures note={page.results.forgingLineNote} />;
+  return <FloorFigures note={page.results.forgingLineNote} sourceNote={page.results.sourceNote} />;
 }
 
 /**
@@ -231,6 +231,14 @@ export function IndustryStartBand({ page }: { page: IndustryPageData }) {
             </li>
           ))}
         </ol>
+        <div className="mt-10">
+          <Link
+            href="/contact"
+            className="inline-flex border-b border-white/40 pb-0.5 font-display text-[0.95rem] font-medium text-white transition-colors hover:border-white hover:text-white md:text-[1.02rem]"
+          >
+            Book a site survey
+          </Link>
+        </div>
       </div>
     </section>
   );

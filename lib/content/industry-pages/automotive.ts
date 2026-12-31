@@ -17,30 +17,30 @@ export const automotiveIndustryPage: IndustryPageData = {
     ],
   },
   hero: {
-    title: "Auto components, forging to machining, run as one plant.",
+    title: "Less scrap across forging, heat treatment and machining.",
     lead:
-      "Stamped finds what could run better on your line and tests each change first. Built for forging, heat treatment, casting and machining.",
+      "Stamped uses the records from your forging, heat treatment, casting and machining lines to find where they lose scrap, stops and power, and tests each change before your team approves it.",
     imageSrc: "/brand/v2/press-steel-hall.jpg",
     imageAlt: "Closed-die forging press hall with heated steel under the ram",
   },
   loss: {
     heading: "Where scrap, press stops and energy waste begin",
     intro:
-      "A defect rarely starts where it is found. Heat, wear and timing drift upstream long before inspection.",
+      "Once a forging line meets its standard, its settings tend to stay put while dies wear and furnaces change from one part family to the next. Many of those losses show up only at final inspection.",
     tracks: [
       {
         label: "If nobody acts",
         stages: [
-          "Billet heating (stops hold billets hot)",
+          "Billet heating (billets overheat during stops)",
           "Closed-die forging (scale and flash climb)",
-          "Heat treatment (hardness drifts out)",
+          "Heat treatment (hardness goes out of spec)",
           "Final inspection (lot rejected, PPM climbs)",
         ],
       },
       {
         label: "Caught at the heater",
         stages: [
-          "Billet heating (setback approved)",
+          "Billet heating (heater turned down during stop)",
           "Closed-die forging (temp back in window)",
           "Heat treatment (hardness holds)",
           "Final inspection (lot clears)",
@@ -56,9 +56,9 @@ export const automotiveIndustryPage: IndustryPageData = {
         variables: "Billet exit temp, Induction soak time, Die temp, Press tonnage, Flash weight",
         chips: ["Billet temp", "Soak time", "Press tonnage", "Flash"],
         summary:
-          "Press stops overheat billets in the heater, driving scale, die wear and tonnage spikes on restart.",
+          "When the press stops and billets stay hot in the heater, scale builds up and die wear increases after restart.",
         captureShort:
-          "Tests a safe holding setback on the model and sends the operator the setting to approve.",
+          "Tests a lower holding temperature for when the press stops and sends it to the operator for approval.",
         whatGoesWrong:
           "When a forging press pauses for a die check or trim-press jam, billets left in the heater soak past their window. Overheated billets build heavy scale, speed up die wear and enter forging with coarse grain. Cold billets spike press tonnage and cause underfill.",
         howWeCapture:
@@ -89,7 +89,7 @@ export const automotiveIndustryPage: IndustryPageData = {
         variables: "Melt furnace temp, Die thermal map, Shot velocity, Intensification pressure, Cure profile",
         chips: ["Die thermal map", "Shot velocity", "Intensification", "Cure profile"],
         summary:
-          "Die temperature swings drive cold shuts and soldering, while trapped air causes porosity and cure rejects.",
+          "Swinging die temperatures cause cold shuts and die soldering, while fixed rubber cure times leave some parts under-cured and keep others in the press too long.",
         captureShort:
           "Models die thermal response and cure profiles to catch shift-start scrap before it builds.",
         whatGoesWrong:
@@ -107,11 +107,11 @@ export const automotiveIndustryPage: IndustryPageData = {
         summary:
           "Upstream hardness variation and worn dies arrive as broken inserts, chatter and bore rejections.",
         captureShort:
-          "Traces CMM rejection codes and spindle spikes back to the upstream die or furnace load.",
+          "Links CMM rejection codes and spindle spikes to likely upstream dies or furnace loads, using the traceability records your plant keeps.",
         whatGoesWrong:
           "Hardness variation from heat treatment and dimensional drift from worn forging dies arrive at CNC cells as broken inserts, chatter and bore or concentricity rejects. Because machining and forging logs sit in separate sheets, teams adjust tool offsets while the upstream cause keeps running.",
         howWeCapture:
-          "Stamped traces machining rejection codes and spindle-load spikes back to the upstream forging die, billet lot or heat-treat load that produced them, so the fix happens where the variation starts.",
+          "Stamped links machining rejection codes and spindle-load spikes to the likely upstream forging die, billet lot or heat-treat load, using the traceability records your plant keeps.",
       },
     ],
   },
@@ -124,7 +124,7 @@ export const automotiveIndustryPage: IndustryPageData = {
       { label: "Thermal balance", value: "Heater soak high", fillPct: 0.86, alert: true },
       { label: "Quality margin", value: "Hardness below target", fillPct: 0.78, alert: true },
       { label: "Energy load", value: "142 kW idling", isNumeric: true, fillPct: 0.64 },
-      { label: "Schedule slack", value: "Order 3307 waiting", isNumeric: true, fillPct: 0.52 },
+      { label: "Production plan", value: "Order 3307 waiting", isNumeric: true, fillPct: 0.52 },
     ],
     rows: [
       {
@@ -170,9 +170,9 @@ export const automotiveIndustryPage: IndustryPageData = {
     ],
   },
   agents: {
-    heading: "Four agents working on the same model",
+    heading: "Recommendations across your whole plant",
     intro:
-      "Energy is counted inside every recommendation, so a fuel saving never pushes hardness or dispatch off plan.",
+      "Energy is counted inside every recommendation, alongside hardness and dispatch dates, so your engineers can compare the tradeoffs before approving a change.",
     cells: [
       {
         id: "process",
@@ -204,7 +204,7 @@ export const automotiveIndustryPage: IndustryPageData = {
         id: "quality",
         title: "Quality",
         job: "Catches lots drifting toward scrap or OEM PPM rejections before parts leave the line.",
-        shortAction: "Flags hardness or die drift in process and traces CMM rejects to their source.",
+        shortAction: "Flags hardness or die drift in process and links CMM rejects to likely upstream causes.",
         chartConfig: {
           kind: "quality",
           data: {
@@ -216,11 +216,11 @@ export const automotiveIndustryPage: IndustryPageData = {
             lslLabel: "LSL 59.0",
             flagLabel: "Drift flagged",
             histLabel: "Lot spread",
-            annotation: "Four lots climb in a row, flagged before USL",
+            annotation: "Four lots climb in a row, flagged before the upper limit",
           },
         },
         bullets: [
-          "Tracks die-wear trends, quench cooling rates and post-heat-treat hardness against historical passing lots to flag drift while the load is still in the furnace or quench tank.",
+          "Compares furnace zone and quench records with historical passing lots to flag drifting loads, and recommends corrections for the current or next load.",
           "Traces final-inspection and machining rejection spikes back to the upstream billet heat, die cavity or furnace zone that caused them.",
         ],
       },
@@ -241,7 +241,7 @@ export const automotiveIndustryPage: IndustryPageData = {
             movedJob: "Q-142",
             otherJobs: ["Q-138", "Q-139", "Q-144", "Q-141", "Q-146"],
             peakRange: "14:00 to 17:00",
-            annotation: "Q-142 moves to sister press FP-2 and finishes before the peak tariff",
+            annotation: "Q-142 moves from FP-1 to FP-2 to stay on schedule for dispatch",
           },
         },
         bullets: [
@@ -253,7 +253,7 @@ export const automotiveIndustryPage: IndustryPageData = {
         id: "maintenance",
         title: "Maintenance",
         job: "Spots wear and utility losses early so stops land in planned windows.",
-        shortAction: "Tracks tonnage, spindle load and coil Delta-T to stage work before breakdown.",
+        shortAction: "Tracks press tonnage, spindle load and coil cooling temperature to give early warning of wear.",
         chartConfig: {
           kind: "maintenance",
           data: {
@@ -277,7 +277,7 @@ export const automotiveIndustryPage: IndustryPageData = {
   worked: {
     sectionHeading: "Tested on the model before the line changes",
     sectionIntro:
-      "Every recommendation is tested on the world model against limits the plant signs beforehand. Unsafe candidates are stopped by those limits; several pass every limit, and Stamped selects the best safe option for the shift team to approve.",
+      "Every recommendation is tested on the world model against limits the plant sets beforehand, and candidates outside those limits are set aside. Your engineers approve the recommended change before it reaches the line.",
     headline: "The forging press has stopped. The billet heater is still running at full heat.",
     tag: "Forging · Overheated billets and wasted power",
     found:
@@ -297,8 +297,8 @@ export const automotiveIndustryPage: IndustryPageData = {
     gates: [{ name: "Temperature", stops: 8 }, { name: "Scale", stops: 7 }, { name: "Heater load", stops: 4 }],
     action: "Ease the billet heater to its holding setting until the press restarts.",
     signer: "the shift lead",
-    card: {"agent":"Process agent","where":"billet heater 1","deadline":"Decide by 09:52","title":"Hold the heater at 1,180 °C until the press restarts","why":"The press is stopped for a trim-die change and six billets are still heating.","chartTitle":"Billet exit temperature, heater 1","unit":" °C","past":[1196,1199,1203,1209,1217,1226,1234],"leave":[1244,1254,1263,1270,1276,1280],"change":[1224,1208,1196,1188,1183,1180],"limit":1255,"limitLabel":"Upper limit","times":["09:40","09:50","10:02"],"metric":"Billets over limit","ifLeft":"6","withChange":"0","rows":[["Saves","About 70 kWh over this stop"],["Limits","1,150 to 1,255 °C, signed by the forge head"],["Undo","Back to full heat from the next billet"]],"approve":"Approve 1,180 °C","steps":["09:46, stop log and pyrometer","09:49, 30 fixes","Next six billets"],"chartAlt":"Billet exit temperature, heater 1. Left alone it reaches 1,280 °C; with the change it reaches 1,180 °C. Upper limit 1,255 °C."},
-    bestLabel: "Best of 11 safe",
+    card: {"agent":"Process agent","where":"billet heater 1","deadline":"Decide by 09:52","title":"Hold the heater at 1,180 °C until the press restarts","why":"The press is stopped for a trim-die change and six billets are still heating.","chartTitle":"Billet exit temperature, heater 1 (modelled)","unit":" °C","past":[1196,1199,1203,1209,1217,1226,1234],"leave":[1244,1254,1263,1270,1276,1280],"change":[1224,1208,1196,1188,1183,1180],"limit":1255,"limitLabel":"Upper limit","times":["09:40","09:50","10:02"],"metric":"Billets over limit","ifLeft":"6","withChange":"0","rows":[["Modelled saving","About 70 kWh over this stop"],["Limits","1,150 to 1,255 °C, signed by the forge head"],["Undo","Back to full heat from the next billet"]],"approve":"Approve 1,180 °C","steps":["09:46, stop log and pyrometer","09:49, 30 options tested","Next six billets"],"chartAlt":"Billet exit temperature, heater 1. Left alone it reaches 1,280 °C; with the change it reaches 1,180 °C. Upper limit 1,255 °C."},
+    bestLabel: "Best of 11 within limits",
   },
   results: {
     heading: "Seen across plants using Stamped",
@@ -312,7 +312,7 @@ export const automotiveIndustryPage: IndustryPageData = {
       id: "scrap-ppm",
       question: "How does Stamped reduce scrap and OEM PPM in forging and heat treatment plants?",
       answer:
-        "Stamped builds a world model of the forging, heating and heat-treatment stages from existing PLC, furnace, lab and inspection logs, then catches temperature, die-wear and quench drift before a lot fails. Every recommended adjustment is tested against signed limits before the team approves it.",
+        "Stamped builds a world model of the forging, heating and heat-treatment stages from existing PLC, furnace, lab and inspection logs, then flags temperature, die-wear and quench drift so your team can act while the lot may still be saved. Every recommended adjustment is tested against signed limits before the team approves it.",
     },
     {
       id: "casting",
@@ -336,17 +336,17 @@ export const automotiveIndustryPage: IndustryPageData = {
       id: "timeline",
       question: "How long does it take to see results on a forging or auto component line?",
       answer:
-        "Every engagement starts with a site survey and a written read-out on the plant's own records, followed by a paid pilot of 8 to 12 weeks, and the team sees the first tested recommendations inside that window.",
+        "We start with a site survey and a written read-out from your records, then agree a baseline before the paid pilot of 8 to 12 weeks. During the pilot, we measure the change against that baseline using your own scrap register and meters.",
     },
     {
       id: "part-numbers",
       question: "Can Stamped handle plants with hundreds of part numbers and frequent die changes?",
       answer:
-        "Yes. The world model conditions on part family, steel grade, weight and die history rather than assuming one fixed recipe, so recommendations adjust when a press or furnace changes over to the next job.",
+        "Yes. The world model takes account of the part family, steel grade, weight and die history, so its recommendations change when a press or furnace moves to the next job.",
     },
   ],
   closing: {
-    heading: "See where losses sit on your floor.",
+    heading: "See where your forging and machining plant loses time and metal.",
     ctaLabel: "Book a site survey",
   },
   exploreLabel: "Explore auto components",

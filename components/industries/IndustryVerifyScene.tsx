@@ -39,7 +39,7 @@ export function IndustryVerifyScene({ worked }: { worked: IndustryWorkedDecision
       countRef.current.textContent = String(chosen ? 1 : left);
       countRef.current.style.color = chosen ? "#F75440" : "#0B0E11";
     }
-    if (saysRef.current) saysRef.current.textContent = chosen ? "best change to sign" : left === tested ? "fixes tried on the model" : "still inside your limits";
+    if (saysRef.current) saysRef.current.textContent = chosen ? "best option for your approval" : left === tested ? "options tested on the model" : "still inside your limits";
     const slip = slipRef.current;
     if (slip) {
       const on = step(p, CHOOSE_AT, CHOOSE_AT + 0.1);
@@ -104,10 +104,13 @@ export function IndustryVerifyScene({ worked }: { worked: IndustryWorkedDecision
                   1
                 </span>
                 <p ref={saysRef} className="font-display text-[1rem] font-medium text-on-surface md:mt-1 md:text-[1.15rem]">
-                  best change to sign
+                  best option for your approval
                 </p>
               </div>
             </div>
+            <p className="mt-4 max-w-[62ch] text-[0.98rem] leading-6 text-on-surface-variant md:mt-5 md:text-[1.05rem] md:leading-7">
+              The AI proposes. Your plant&apos;s own physics decides. Your team approves each change, and the ones that prove themselves keep running inside your limits.
+            </p>
 
             <noscript>
               <div className="my-8 grid grid-cols-6 justify-items-center gap-x-3 gap-y-3 md:grid-cols-10 md:gap-x-6 md:gap-y-5" aria-hidden>
@@ -123,7 +126,7 @@ export function IndustryVerifyScene({ worked }: { worked: IndustryWorkedDecision
                 ref={canvasRef}
                 className="absolute inset-0 h-full w-full"
                 role="img"
-                aria-label={`${tested} fixes tried on the model. ${tested - passed} are stopped by signed limits, ${passed} are safe, and the best one goes to be signed.`}
+                aria-label={`${tested} options tested on the model. ${tested - passed} fall outside your limits, ${passed} stay within them, and the best one goes to your team for approval.`}
               />
             </div>
 

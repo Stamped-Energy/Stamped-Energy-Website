@@ -276,13 +276,13 @@ export function buildLlmsTxtBody(): string {
   );
   lines.push(`- Who is it for? → ${icp.seo.audienceLine}`);
   lines.push(
-    "- Does it need new hardware? → No. Stamped connects to the systems the plant already runs, so there is nothing new to install before work starts.",
+    "- Does it need new hardware? → Stamped starts from the systems and records the plant already runs, and the site survey shows whether any signal it needs is missing.",
   );
   lines.push(
     "- How are results measured? → Against the plant's own baseline, in the units the team already tracks. What the pilot should achieve is agreed in writing during the site survey, together with the price of the pilot.",
   );
   lines.push(
-    "- How does an engagement start? → A site survey of a few days on the floor, then a written read-out, then, if it makes sense, a paid pilot on one line for 8 to 12 weeks. Deployment takes under a week.",
+    "- How does an engagement start? → A site survey of a few days on the floor, then a written read-out, then, if it makes sense, a paid pilot on one line for 8 to 12 weeks.",
   );
   lines.push(`- How is it priced? → ${PRICING_ANSWER}`);
   pushBlank(lines);

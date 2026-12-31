@@ -286,14 +286,14 @@ export function IndustryActionCard({ card }: { card: IndustryActionCardData }) {
     { name: "Noticed", note: card.steps[0] },
     { name: "Tested on the model", note: card.steps[1] },
     { name: "Waiting for you", note: card.deadline },
-    { name: "Measured", note: card.steps[2] },
+    { name: "To check on the line", note: card.steps[2] },
   ];
 
   return (
     <section data-nav-theme="light" className="bg-white py-20 md:py-28">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
         <RevealHeading className="max-w-[20ch] text-balance font-display text-[clamp(2rem,4.4vw,3.9rem)] font-medium leading-[1.03] tracking-[-0.04em] text-on-surface">
-          Your team gets the whole decision on one card
+          How a decision reaches your team on one card
         </RevealHeading>
 
         <article className="mt-10 overflow-hidden rounded-[22px] border border-[#E6E8EB] md:mt-14">
@@ -324,7 +324,7 @@ export function IndustryActionCard({ card }: { card: IndustryActionCardData }) {
               <div className="mt-2 grid grid-cols-2 gap-4">
                 {[
                   { label: "If left", value: card.ifLeft, tone: "text-on-surface" },
-                  { label: "With the change", value: card.withChange, tone: "text-[#C2361F]" },
+                  { label: "With the change (modelled)", value: card.withChange, tone: "text-[#C2361F]" },
                 ].map((n) => (
                   <p key={n.label} className="text-[0.95rem] text-on-surface-variant">
                     {n.label}

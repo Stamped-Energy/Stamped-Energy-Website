@@ -12,16 +12,16 @@ export const chemicalsIndustryPage: IndustryPageData = {
     keywords: ["chemical plant AI", "batch reactor optimisation", "distillation energy savings"],
   },
   hero: {
-    title: "Every batch run closer to your best one.",
+    title: "Raise reactor yield and cut steam use per batch.",
     lead:
-      "Stamped finds what could run better across reactors, distillation columns and the utilities that feed them. Every chemical plant starts with a site survey and a written read-out on its own batch and utility logs.",
+      "Stamped recommends changes to reactions, distillation and steam use that raise yield and shorten batch cycles, and tests each one before your engineers approve it. Our first plants were auto component makers, so we begin with a site survey of your records.",
     imageSrc: "/industries/plant/chemical/refinery.jpg",
     imageAlt: "Distillation columns and pipework at a chemical plant",
   },
   loss: {
     heading: "Where reactor yield, cycle time and steam are lost",
     intro:
-      "Two batches of the same product rarely run identically. Jacket fouling and high reflux stretch cycle time and burn extra steam.",
+      "Once a recipe runs within spec, operators tend to keep the same reflux and temperature settings, even as jackets foul or cooling water warms up. The batches then take longer and burn extra steam.",
     stringUnit: "batch",
     tracks: [
       {
@@ -52,13 +52,13 @@ export const chemicalsIndustryPage: IndustryPageData = {
         variables: "Batch temp, Jacket inlet-outlet temp, Addition rate, Agitator amps, Pressure, Cycle time",
         chips: ["Batch temp", "Jacket Delta-T", "Addition rate", "Cycle time"],
         summary:
-          "Jacket fouling and summer cooling water slow heating and exotherm removal, cutting selectivity.",
+          "Jacket fouling slows heating and cooling, and warm summer cooling water makes exotherms harder to control.",
         captureShort:
           "Flags fouling or off-curve behaviour early and tests temperature and addition profiles inside safety limits.",
         whatGoesWrong:
           "Gradual jacket fouling and shifting cooling-water temperatures slow heating and exotherm removal. Temperature overshoots reduce selectivity and create side-products; conservative addition rates stretch batch cycle time.",
         howWeCapture:
-          "Stamped models reactor heat transfer and reaction trajectory from past batches, flagging fouling or off-curve behaviour early and recommending tested temperature and addition profiles inside safety limits.",
+          "Stamped models reactor heat transfer and reaction behaviour from past batches, flags fouling or off-curve behaviour early, and recommends temperature and addition profiles within your approved operating ranges. Changes outside those ranges go through your management-of-change process.",
       },
       {
         id: "distillation",
@@ -70,7 +70,7 @@ export const chemicalsIndustryPage: IndustryPageData = {
         summary:
           "Columns often run higher reflux than the current feed needs, burning steam and holding capacity.",
         captureShort:
-          "Tests cut-point and reflux adjustments that hold purity on less steam.",
+          "Tests cut-point and reflux changes aimed at using less steam within purity limits.",
         whatGoesWrong:
           "To avoid off-spec cuts or re-distillation, columns are often run at higher reflux ratios and reboiler steam rates than needed for the current feed composition, wasting steam and cooling water while extending distillation hours.",
         howWeCapture:
@@ -84,9 +84,9 @@ export const chemicalsIndustryPage: IndustryPageData = {
         variables: "Conversion checks, Isolation yield, Mother-liquor assay, Rework counts, Solvent recovery",
         chips: ["Conversion", "Isolation yield", "Mother liquor", "Rework"],
         summary:
-          "Late cut-points and cold crystallisers leave product in mother liquor and force solvent rework.",
+          "Late cut-points and crystallisers held too warm leave product in mother liquor and add solvent recovery.",
         captureShort:
-          "Links reactor curves to isolation yield so cut-points stay inside signed purity limits.",
+          "Links reactor records to isolation yield and recommends cut-points that keep purity within your signed limits.",
         whatGoesWrong:
           "When reaction conversion or crystalliser temperature drifts, product stays in mother liquor. Teams recover it with extra solvent cycles that burn steam and stretch the batch slot.",
         howWeCapture:
@@ -100,13 +100,13 @@ export const chemicalsIndustryPage: IndustryPageData = {
         variables: "Boiler steam-to-fuel ratio, Header pressure, Cooling-water supply temp, Chiller load, Vacuum pump kW",
         chips: ["Steam/fuel", "Header P", "CW supply", "Chiller load"],
         summary:
-          "Reactors calling for steam or brine together drop header pressure and slow every batch on the floor.",
+          "Several reactors drawing steam or chilled brine together can strain the boilers and chillers and slow the batches that depend on them.",
         captureShort:
-          "Smooths simultaneous steam and cooling spikes so boilers and chillers run steadier.",
+          "Recommends staggered reactor starts to reduce steam and cooling peaks on boilers and chillers.",
         whatGoesWrong:
           "Multiple batch reactors calling for steam or chilled brine at the same time create header pressure drops and utility peaks that slow every batch on the floor.",
         howWeCapture:
-          "Stamped models utility demand alongside the batch schedule, smoothing simultaneous steam and cooling spikes so boilers and chillers run steadier and batch cycle times stay predictable.",
+          "Stamped models utility demand alongside the batch schedule, recommending staggered reactor starts so boilers and chillers run steadier and batch cycle times stay predictable.",
       },
     ],
   },
@@ -119,7 +119,7 @@ export const chemicalsIndustryPage: IndustryPageData = {
       { label: "Thermal balance", value: "Weak jacket cooling", fillPct: 0.81, alert: true },
       { label: "Quality margin", value: "Reflux still high", fillPct: 0.74, alert: true },
       { label: "Energy load", value: "1.8 t/h idle steam", isNumeric: true, fillPct: 0.67 },
-      { label: "Schedule slack", value: "Batch R-12 queued", isNumeric: true, fillPct: 0.49 },
+      { label: "Production plan", value: "Batch R-12 queued", isNumeric: true, fillPct: 0.49 },
     ],
     rows: [
       {
@@ -175,14 +175,14 @@ export const chemicalsIndustryPage: IndustryPageData = {
     ],
   },
   agents: {
-    heading: "Four agents working on the same model",
+    heading: "Recommendations across your whole plant",
     intro: "Steam, cooling water and power are counted inside every recommendation alongside yield, purity and cycle time.",
     cells: [
       {
         id: "process",
         title: "Process",
         job: "Brings every batch closer to the plant's best runs and cuts reboiler steam waste.",
-        shortAction: "Tests jacket profiles and reflux targets that hold purity on less steam.",
+        shortAction: "Tests jacket and reflux settings for lower steam use within the plant's purity limits.",
         chartConfig: {
           kind: "process",
           data: {
@@ -221,7 +221,7 @@ export const chemicalsIndustryPage: IndustryPageData = {
             lslLabel: "LSL 0.2",
             flagLabel: "Drift flagged",
             histLabel: "Cut spread",
-            annotation: "Four cuts climb in a row, flagged before USL",
+            annotation: "Four overhead samples rise in a row, flagged before the upper limit",
           },
         },
         bullets: [
@@ -246,7 +246,7 @@ export const chemicalsIndustryPage: IndustryPageData = {
             movedJob: "R-12",
             otherJobs: ["R-09", "R-10", "R-13", "R-11", "R-14"],
             peakRange: "14:00 to 17:00",
-            annotation: "R-12 moves to sister reactor and finishes before the peak tariff",
+            annotation: "R-12 moves to another compatible reactor and keeps its distillation slot",
           },
         },
         bullets: [
@@ -258,7 +258,7 @@ export const chemicalsIndustryPage: IndustryPageData = {
         id: "maintenance",
         title: "Maintenance",
         job: "Spots jacket fouling, exchanger scaling and rotating-equipment wear before they stretch cycle times.",
-        shortAction: "Tracks jacket fouling and pump amps into planned campaign windows.",
+        shortAction: "Tracks jacket fouling and pump current so cleaning fits a planned campaign window.",
         chartConfig: {
           kind: "maintenance",
           data: {
@@ -282,7 +282,7 @@ export const chemicalsIndustryPage: IndustryPageData = {
   worked: {
     sectionHeading: "Tested on the model before the line changes",
     sectionIntro:
-      "Every recommendation is tested on the world model against signed process, purity and safety limits. Unsafe candidates are stopped; several safe options clear every limit, and Stamped selects the best safe one for approval.",
+      "Every recommendation is tested on the world model against the process, purity and safety limits the plant sets beforehand, and candidates outside those limits are set aside. Your engineers approve the recommended change.",
     headline: "Feed purity is higher on this batch. The distillation column is still on the high reflux ratio from the last lot.",
     tag: "Distillation, Excess reboiler steam and longer batch time",
     found:
@@ -292,7 +292,7 @@ export const chemicalsIndustryPage: IndustryPageData = {
     capture:
       "The process engineer approves. Reflux ratio and reboiler steam step down to the tested profile while overhead temperature and purity margins are monitored. Safety, pressure and purity limits stay with the plant.",
     limits: [
-      "Predicted overhead purity stays inside customer spec",
+      "Modelled overhead purity stays inside customer spec",
       "Column pressure drop stays below flooding limit",
       "Reboiler temperature stays below thermal-degradation limit",
     ],
@@ -302,19 +302,20 @@ export const chemicalsIndustryPage: IndustryPageData = {
     gates: [{ name: "Purity", stops: 7 }, { name: "Flooding", stops: 6 }, { name: "Degradation", stops: 4 }],
     action: "Step reflux and reboiler steam down to the tested profile.",
     signer: "the process engineer",
-    card: {"agent":"Process agent","where":"distillation column 1","deadline":"Decide by 16:40","title":"Lower the reflux ratio from 3.2 to 2.7","why":"This batch has fewer light impurities, and the column is still set for the last lot.","chartTitle":"Reboiler steam","unit":" t/h","past":[4.18,4.21,4.19,4.2,4.22,4.2,4.2],"leave":[4.21,4.19,4.2,4.21,4.2,4.2],"change":[3.98,3.8,3.69,3.63,3.61,3.6],"times":["15:30","16:30","18:00"],"metric":"Batch time","ifLeft":"6 h 40","withChange":"6 h 15","rows":[["Purity","99.3% with the change, above the 99% customer spec"],["Limits","Purity 99.0% or above, pressure below flooding"],["Undo","Return to 3.2 at any time"]],"approve":"Approve 2.7","steps":["16:12, in-process sample","16:25, 30 fixes","Next three samples"],"chartAlt":"Reboiler steam. Left alone it stays at 4.2 t/h; with the change it falls to 3.6 t/h."},
-    bestLabel: "Best of 13 safe",
+    card: {"agent":"Process agent","where":"distillation column 1","deadline":"Decide by 16:40","title":"Lower the reflux ratio from 3.2 to 2.7","why":"This batch has fewer light impurities, and the column is still set for the last lot.","chartTitle":"Reboiler steam (modelled)","unit":" t/h","past":[4.18,4.21,4.19,4.2,4.22,4.2,4.2],"leave":[4.21,4.19,4.2,4.21,4.2,4.2],"change":[3.98,3.8,3.69,3.63,3.61,3.6],"times":["15:30","16:30","18:00"],"metric":"Batch time","ifLeft":"6 h 40","withChange":"6 h 15","rows":[["Purity","99.3% with the change, above the 99% customer spec"],["Limits","Purity 99.0% or above, pressure below flooding"],["Undo","Return to 3.2 at any time"]],"approve":"Approve 2.7","steps":["16:12, in-process sample","16:25, 30 options tested","Next three samples"],"chartAlt":"Reboiler steam. Left alone it stays at 4.2 t/h; with the change it falls to 3.6 t/h."},
+    bestLabel: "Best of 13 within limits",
   },
   results: {
     heading: "Seen across plants using Stamped",
     showFloorFigures: true,
+    sourceNote: "These results come from the auto component plants where Stamped started. A site survey and paid pilot in your chemical plant measure the change against your own baseline.",
     scrapGridCaption: "100 batches that used to be off-spec. The orange ones are now good.",
     energyNote: "Less steam is held while batches wait on the next unit.",
     howWeStart:
       "Every engagement starts with a site survey and a written read-out from existing DCS and lab records. Paid pilots run 8 to 12 weeks on one reactor-and-column train.",
     startSteps: [
       { title: "Site survey on your floor", body: "Process engineers map reactor, column and utility records with Stamped." },
-      { title: "World model on your records", body: "We connect DCS, LIMS and boiler logs and check the model against how the train actually runs." },
+      { title: "Plan for the world model", body: "We agree with your engineers which DCS, LIMS and boiler records the pilot will use and how the model will be checked against your train." },
       { title: "8 to 12 week paid pilot", body: "One reactor-and-column train before plant-wide rollout." },
     ],
   },
@@ -329,13 +330,13 @@ export const chemicalsIndustryPage: IndustryPageData = {
       id: "deployed",
       question: "Has Stamped deployed in chemical plants yet?",
       answer:
-        "Stamped's first deployments are with auto component makers. In chemical plants we start with a site survey on your floor and a written read-out on your own batch and utility logs before any paid pilot begins.",
+        "No. Stamped has not yet deployed in a chemical plant, and its first deployments are with auto component makers. In chemical plants we start with a site survey on your floor and a written read-out on your own batch and utility logs before any paid pilot begins.",
     },
     {
       id: "multi-product",
       question: "Does Stamped work for multi-product batch reactors as well as continuous distillation?",
       answer:
-        "Yes. The world model conditions on product recipe, feedstock assay and equipment state such as jacket fouling, so it handles multi-product batch trains as well as continuous columns.",
+        "Yes. The world model takes into account the product recipe, feedstock analysis and equipment condition, such as jacket fouling, for both multi-product batch reactors and continuous columns.",
     },
     {
       id: "ambient",
@@ -345,9 +346,9 @@ export const chemicalsIndustryPage: IndustryPageData = {
     },
     {
       id: "other",
-      question: "Which other industries does Stamped cover?",
+      question: "How will we know whether the pilot improved yield or saved steam?",
       answer:
-        "Besides chemicals, Stamped pages cover auto components, steel, cement, pharma and plastics moulding. Each starts the same way: a site survey on your floor and a written read-out from records you already keep.",
+        "Before the paid pilot starts, we agree a baseline with your team using your batch records, lab results and steam meters, and at the end we compare the later batches with that baseline.",
     },
     {
       id: "utilities",
@@ -357,7 +358,7 @@ export const chemicalsIndustryPage: IndustryPageData = {
     },
   ],
   closing: {
-    heading: "See where yield, cycle time and steam are lost on your train.",
+    heading: "See where your reactors and columns lose yield and steam.",
     ctaLabel: "Book a site survey",
   },
   exploreLabel: "Explore chemicals",

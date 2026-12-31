@@ -90,7 +90,7 @@ const STILLS = [0.135, 0.335, 0.535, 0.735, 1] as const;
 const tint = (t: number) => `rgb(${[11, 14, 17].map((v, k) => Math.round(lerp(v, [247, 84, 64][k], clamp(t)))).join(",")})`;
 
 /** The same figures as five finished pictures, for readers without JavaScript. */
-function Stills({ note }: { note?: string }) {
+function Stills({ note, sourceNote }: { note?: string; sourceNote?: string }) {
   return (
     <section id="results" data-nav-theme="light" className="scroll-mt-20 bg-white py-20">
       <ul className="mx-auto grid max-w-[1400px] gap-12 px-5 sm:px-6 md:grid-cols-2 lg:px-10">
@@ -112,12 +112,13 @@ function Stills({ note }: { note?: string }) {
         ))}
       </ul>
       <p className="mx-auto mt-8 max-w-[1400px] px-5 text-[0.95rem] text-on-surface-variant sm:px-6 lg:px-10">{source}</p>
+      {sourceNote ? <p className="mx-auto mt-2 max-w-[1400px] px-5 text-[0.95rem] text-on-surface-variant sm:px-6 lg:px-10">{sourceNote}</p> : null}
     </section>
   );
 }
 
 /** The approved figures. The same hundred marks rearrange into what each figure is about, and its share changes. */
-export function FloorFigures({ note }: { note?: string } = {}) {
+export function FloorFigures({ note, sourceNote }: { note?: string; sourceNote?: string } = {}) {
   const trackRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const bigRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -193,7 +194,7 @@ export function FloorFigures({ note }: { note?: string } = {}) {
   return (
     <>
     <noscript>
-      <Stills note={note} />
+      <Stills note={note} sourceNote={sourceNote} />
     </noscript>
     <section ref={trackRef} id="results" data-nav-theme="light" className="relative min-h-[370svh] scroll-mt-0 bg-white md:min-h-[430svh] motion-reduce:min-h-[330svh]! [@media(scripting:none)]:hidden">
       <div className="sticky top-0 h-[100dvh] min-h-[600px] overflow-hidden pb-6 pt-20 md:min-h-[640px] md:pb-10 md:pt-28">
@@ -246,7 +247,10 @@ export function FloorFigures({ note }: { note?: string } = {}) {
             ))}
           </ul>
           <div className="mt-3 flex shrink-0 items-center justify-between gap-4">
-            <p className="text-[0.95rem] text-on-surface-variant">{source}</p>
+            <div>
+              <p className="text-[0.95rem] text-on-surface-variant">{source}</p>
+              {sourceNote ? <p className="mt-1 max-w-[62ch] text-[0.85rem] leading-5 text-on-surface-variant">{sourceNote}</p> : null}
+            </div>
             <Link href="/contact" className="ml-auto whitespace-nowrap border-b border-on-surface/30 pb-0.5 font-display text-[0.95rem] font-medium text-on-surface transition-colors hover:border-primary hover:text-primary md:text-[1.02rem]">
               Book a site survey
             </Link>

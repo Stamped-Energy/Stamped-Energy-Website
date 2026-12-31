@@ -228,6 +228,8 @@ export type IndustryPageData = {
     heading: string;
     showFloorFigures: boolean;
     forgingLineNote?: string;
+    /** Attribution under the shared results line, shown only on industry pages. */
+    sourceNote?: string;
     /** Caption under the 100-square scrap grid. Defaults to the automotive parts wording. */
     scrapGridCaption?: string;
     /** Industry wording for the energy-cost note, replacing the shared homepage note. */

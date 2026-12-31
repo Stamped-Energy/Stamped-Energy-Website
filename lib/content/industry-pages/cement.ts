@@ -12,14 +12,14 @@ export const cementIndustryPage: IndustryPageData = {
     keywords: ["cement kiln AI", "cement plant optimisation India", "free lime kiln control"],
   },
   hero: {
-    title: "A steadier kiln and mill show up in every tonne.",
+    title: "Cut fuel and power use from kiln to finish mill.",
     lead:
-      "Stamped finds what could run better on the kiln, the cooler and the grinding mills. Every cement engagement opens with a site survey and a written read-out from the kiln and mill records you already keep.",
+      "Stamped recommends kiln, cooler and grinding changes that save heat and mill power while holding cement quality, and tests each one before your operators approve it. Our first plants were auto component makers, so we begin with a site survey of your records.",
     imageSrc: "/industries/plant/cement/whr-pipes.jpg",
     imageAlt: "Cement plant preheater towers and conveyor galleries",
   },
   loss: {
-    heading: "Where thermal energy, clinker quality and mill power drift",
+    heading: "Where kiln heat, clinker quality and mill power are lost",
     intro:
       "Small swings in raw-meal chemistry or coal quality push operators to over-burn. Harder clinker then raises finish-mill kWh per tonne.",
     stringUnit: "tonne",
@@ -28,13 +28,13 @@ export const cementIndustryPage: IndustryPageData = {
         label: "If nobody acts",
         stages: [
           "Preheater and precalciner (raw meal / fuel swing)",
-          "Rotary kiln burning zone (over-burning to protect free lime)",
+          "Rotary kiln burning zone (extra fuel fired to keep free lime low)",
           "Clinker cooler (harder clinker, secondary air swings)",
           "Finish grinding mill (higher kWh/t and lower mill tph)",
         ],
       },
       {
-        label: "Caught at the kiln",
+        label: "Caught at the preheater",
         stages: [
           "Preheater and precalciner (calciner fuel trimmed early)",
           "Rotary kiln burning zone (steady torque and free lime)",
@@ -52,7 +52,7 @@ export const cementIndustryPage: IndustryPageData = {
         variables: "LSF, Silica and alumina moduli, Preheater cyclone temps, Precalciner O2 and fuel split",
         chips: ["LSF", "Cyclone temps", "Calciner O2", "Fuel split"],
         summary:
-          "Raw-meal and fuel swings disturb calcination before material enters the kiln, carrying heat out the stack.",
+          "Changes in raw meal and fuel upset calcination in the preheater, and extra heat escapes up the stack.",
         captureShort:
           "Tests early calciner and ID-fan adjustments inside safe CO and draft limits.",
         whatGoesWrong:
@@ -62,7 +62,7 @@ export const cementIndustryPage: IndustryPageData = {
       },
       {
         id: "kiln",
-        title: "Rotary kiln burning zone and clinker cooler",
+        title: "Rotary kiln burning zone",
         visualSrc: "/brand/v2/plant/assembly/rotary-kiln-1.webp",
         visualAlt: "Isometric drawing of a rotary kiln drum on its supports",
         variables:
@@ -71,11 +71,11 @@ export const cementIndustryPage: IndustryPageData = {
         summary:
           "When torque or free lime drifts, operators add fuel. Over-burning raises kcal per kg and hardens clinker.",
         captureShort:
-          "Links DCS trends with hourly free-lime labs to recommend tested fuel and cooler steps.",
+          "Links DCS trends with hourly free-lime tests to recommend tested fuel and kiln feed changes.",
         whatGoesWrong:
           "When kiln torque or free lime starts to drift, operators naturally add fuel to stay safe. That over-burning raises kcal per kg clinker, stresses refractory coating and produces dense, hard-to-grind clinker.",
         howWeCapture:
-          "Stamped links DCS trends with hourly free-lime lab results to catch burning-zone drift earlier, recommending tested fuel, feed and cooler-grate adjustments that hold free lime in band without over-burning.",
+          "Stamped links DCS trends with hourly free-lime lab results to catch burning-zone drift earlier, recommending fuel, feed and cooler-grate adjustments aimed at keeping free lime in band with less fuel.",
       },
       {
         id: "mill",
@@ -87,7 +87,7 @@ export const cementIndustryPage: IndustryPageData = {
         summary:
           "Harder clinker and conservative separator settings raise circulating load and power per tonne.",
         captureShort:
-          "Tests feed and separator targets that hit Blaine at lower kWh per tonne.",
+          "Tests feed and separator settings that reach the required cement fineness (Blaine) using less power per tonne.",
         whatGoesWrong:
           "Harder clinker from kiln swings, worn grinding elements or conservative separator settings cause high circulating load, over-grinding beyond target Blaine and high power per tonne.",
         howWeCapture:
@@ -101,11 +101,11 @@ export const cementIndustryPage: IndustryPageData = {
         variables: "Grate speed, Under-grate pressure, Secondary air temp, Clinker exit temp, Cooler fan power",
         chips: ["Grate speed", "Secondary air", "Exit temp", "Fan kW"],
         summary:
-          "Uneven cooler beds swing secondary air into the kiln and waste fan power on over-cooled clinker.",
+          "Uneven cooler beds lower secondary air temperature and leave fans running harder than the clinker bed needs.",
         captureShort:
-          "Tests grate and fan steps that hold secondary air steady without over-cooling.",
+          "Tests grate and fan steps that hold secondary air steady without running the fans harder than needed.",
         whatGoesWrong:
-          "When clinker size or kiln discharge rate shifts, cooler beds run uneven. Secondary air temperature swings disturb the burning zone while fans waste power cooling clinker below what the mill needs.",
+          "When clinker size or kiln discharge rate shifts, cooler beds run unevenly. Air breaks through thin areas, secondary air temperature swings disturb the burning zone, and fans can use more power than needed.",
         howWeCapture:
           "Stamped models cooler heat recovery against kiln discharge and grate speed, recommending tested grate and under-grate fan adjustments that keep secondary air steady for the kiln.",
       },
@@ -118,9 +118,9 @@ export const cementIndustryPage: IndustryPageData = {
     eventTime: "11:40",
     modelStates: [
       { label: "Thermal balance", value: "Burning zone hot", fillPct: 0.88, alert: true },
-      { label: "Quality margin", value: "Free lime too low", fillPct: 0.76, alert: true },
+      { label: "Quality margin", value: "Free lime rising", fillPct: 0.76, alert: true },
       { label: "Energy load", value: "Extra 42 kcal/kg", isNumeric: true, fillPct: 0.63 },
-      { label: "Schedule slack", value: "Mill campaign held", isNumeric: true, fillPct: 0.5 },
+      { label: "Production plan", value: "Mill campaign held", isNumeric: true, fillPct: 0.5 },
     ],
     rows: [
       {
@@ -176,7 +176,7 @@ export const cementIndustryPage: IndustryPageData = {
     ],
   },
   agents: {
-    heading: "Four agents working on the same model",
+    heading: "Recommendations across your whole plant",
     intro: "Thermal and electrical energy are counted inside all four agents alongside clinker quality and kiln availability.",
     cells: [
       {
@@ -203,14 +203,14 @@ export const cementIndustryPage: IndustryPageData = {
         },
         bullets: [
           "Recommends tested fuel-split, kiln-feed and cooler-grate adjustments when coal quality or raw-meal burnability shifts.",
-          "Tunes separator speed and mill feed targets inside vibration and differential-pressure limits to stop over-grinding.",
+          "Recommends separator speed and mill feed targets inside vibration and differential-pressure limits to reduce over-grinding.",
         ],
       },
       {
         id: "quality",
         title: "Quality",
         job: "Holds clinker free lime and cement fineness inside target bands with less over-burning.",
-        shortAction: "Predicts free-lime drift between lab samples from kiln torque and zone trends.",
+        shortAction: "Flags free-lime drift between lab samples from kiln torque and zone trends.",
         chartConfig: {
           kind: "quality",
           data: {
@@ -222,7 +222,7 @@ export const cementIndustryPage: IndustryPageData = {
             lslLabel: "LSL 0.70",
             flagLabel: "Drift flagged",
             histLabel: "Sample spread",
-            annotation: "Four samples climb in a row, flagged before USL",
+            annotation: "Four free-lime samples rise in a row, flagged before the upper limit",
           },
         },
         bullets: [
@@ -234,7 +234,7 @@ export const cementIndustryPage: IndustryPageData = {
         id: "planning",
         title: "Planning",
         job: "Aligns kiln runs, grinding campaigns, silo stocks and power tariffs.",
-        shortAction: "Shifts high-kWh grinding into off-peak windows while keeping dispatch silos full.",
+        shortAction: "Recommends grinding schedules that use off-peak windows while keeping enough cement in dispatch silos.",
         chartConfig: {
           kind: "planning",
           data: {
@@ -247,7 +247,7 @@ export const cementIndustryPage: IndustryPageData = {
             movedJob: "C-208",
             otherJobs: ["C-204", "C-205", "C-209", "C-206", "C-211"],
             peakRange: "14:00 to 17:00",
-            annotation: "C-208 moves to Mill-B and finishes before the peak tariff",
+            annotation: "C-208 finishes on Mill-B during off-peak hours, keeping the dispatch silo supplied",
           },
         },
         bullets: [
@@ -259,7 +259,7 @@ export const cementIndustryPage: IndustryPageData = {
         id: "maintenance",
         title: "Maintenance",
         job: "Flags developing kiln, cooler, fan and mill faults before a costly kiln stoppage.",
-        shortAction: "Tracks shell hot spots, ID-fan vibration and VRM pressure into planned stops.",
+        shortAction: "Tracks kiln shell hot spots, ID-fan vibration and vertical mill pressure so repairs can be scheduled for a planned stop.",
         chartConfig: {
           kind: "maintenance",
           data: {
@@ -283,7 +283,7 @@ export const cementIndustryPage: IndustryPageData = {
   worked: {
     sectionHeading: "Tested on the model before the line changes",
     sectionIntro:
-      "Candidate kiln and mill adjustments are tested on the world model against signed process and safety limits. Several safe options clear every limit, and Stamped presents the best safe one for approval.",
+      "Candidate kiln and mill adjustments are tested on the world model against the process and safety limits the plant sets beforehand, and candidates outside those limits are set aside. Your operators approve the recommended change.",
     headline: "Clinker free lime is staying well below the upper band. Kiln firing is still set for the last wet-coal shift.",
     tag: "Rotary kiln, Over-burning and extra heat per kg clinker",
     found:
@@ -293,8 +293,8 @@ export const cementIndustryPage: IndustryPageData = {
     capture:
       "The CCR operator approves. Kiln main-burner fuel trims inside the tested step while cooler grate speed holds secondary air steady. Free-lime, CO and kiln-torque limits stay with the plant.",
     limits: [
-      "Predicted free lime stays inside target band",
-      "Back-end CO stays below trip limit",
+      "Modelled free lime stays inside target band",
+      "Back-end CO stays below the plant's operating alarm limit",
       "Kiln torque and burning-zone temperature stay inside stable coating envelope",
     ],
     tested: 30,
@@ -303,19 +303,20 @@ export const cementIndustryPage: IndustryPageData = {
     gates: [{ name: "Free lime", stops: 8 }, { name: "Kiln CO", stops: 7 }, { name: "Coating", stops: 4 }],
     action: "Trim kiln main-burner fuel by the tested step.",
     signer: "the control room operator",
-    card: {"agent":"Process agent","where":"rotary kiln","deadline":"Decide by 07:30","title":"Trim main-burner fuel by 0.2 t/h","why":"Coal is dry again after a wet shift, and the kiln is still fired for wet coal.","chartTitle":"Clinker free lime","unit":"%","past":[1.3,1.2,1.1,1,0.9,0.82,0.74],"leave":[0.68,0.63,0.6,0.57,0.55,0.54],"change":[0.78,0.88,0.99,1.07,1.12,1.14],"limit":0.8,"limitLabel":"Lower target","times":["04:00","07:00","10:00"],"metric":"Heat, kcal/kg","ifLeft":"748","withChange":"734","rows":[["At risk","Hard clinker and more mill power next shift"],["Limits","Free lime 0.8 to 1.5%, CO below trip"],["Undo","Restore the fuel rate at any time"]],"approve":"Approve the trim","steps":["06:40, lab sample and torque","06:55, 30 fixes","Next three lab samples"],"chartAlt":"Clinker free lime. Left alone it reaches 0.54%; with the change it reaches 1.14%. Lower target 0.8%."},
-    bestLabel: "Best of 11 safe",
+    card: {"agent":"Process agent","where":"rotary kiln","deadline":"Decide by 07:30","title":"Trim main-burner fuel by 0.2 t/h","why":"Coal is dry again after a wet shift, and the kiln is still fired for wet coal.","chartTitle":"Clinker free lime (modelled)","unit":"%","past":[1.3,1.2,1.1,1,0.9,0.82,0.74],"leave":[0.68,0.63,0.6,0.57,0.55,0.54],"change":[0.78,0.88,0.99,1.07,1.12,1.14],"limit":0.8,"limitLabel":"Lower target","times":["04:00","07:00","10:00"],"metric":"Heat, kcal/kg","ifLeft":"748","withChange":"734","rows":[["At risk","Hard clinker and more mill power next shift"],["Limits","Free lime 0.8 to 1.5%, CO below the operating alarm"],["Undo","Restore the fuel rate at any time"]],"approve":"Approve the trim","steps":["06:40, lab sample and torque","06:55, 30 options tested","Next three lab samples"],"chartAlt":"Clinker free lime. Left alone it reaches 0.54%; with the change it reaches 1.14%. Lower target 0.8%."},
+    bestLabel: "Best of 11 within limits",
   },
   results: {
     heading: "Seen across plants using Stamped",
     showFloorFigures: true,
+    sourceNote: "These results come from the auto component plants where Stamped started. A site survey and paid pilot in your cement plant measure the change against your own baseline.",
     scrapGridCaption: "100 tonnes that used to be off-spec. The orange ones are now good.",
     energyNote: "Less fuel is burned while the kiln waits on the mills.",
     howWeStart:
       "Every engagement starts with a site survey and a written read-out from the records the plant already keeps. Paid pilots run 8 to 12 weeks on one kiln line or grinding circuit.",
     startSteps: [
       { title: "Site survey on your floor", body: "CCR and process engineers map kiln, cooler and mill records with Stamped." },
-      { title: "World model on your records", body: "We connect DCS, XRF and fuel logs and check the model against how the line actually runs." },
+      { title: "Plan for the world model", body: "We agree with your engineers which DCS, XRF and fuel records the pilot will use and how the model will be checked against your kiln and mills." },
       { title: "8 to 12 week paid pilot", body: "One kiln line or grinding circuit before plant-wide rollout." },
     ],
   },
@@ -330,7 +331,7 @@ export const cementIndustryPage: IndustryPageData = {
       id: "deployed",
       question: "Has Stamped deployed in cement plants yet?",
       answer:
-        "Stamped's first deployments are in auto component plants. In cement we begin with a site survey on your floor and a written read-out built from your own DCS and quality lab logs before any paid pilot begins.",
+        "No. Stamped has not yet deployed in a cement plant, and its first deployments are in auto component plants. In cement we begin with a site survey on your floor and a written read-out built from your own DCS and quality lab logs before any paid pilot begins.",
     },
     {
       id: "vrm-ball",
@@ -346,9 +347,9 @@ export const cementIndustryPage: IndustryPageData = {
     },
     {
       id: "other",
-      question: "Which other industries does Stamped cover?",
+      question: "What happens if Stamped recommends a change our CCR operator disagrees with?",
       answer:
-        "Besides cement, Stamped pages cover auto components, steel, pharma, chemicals and plastics moulding. Each starts the same way: a site survey on your floor and a written read-out from records you already keep.",
+        "The operator can decline the recommendation. Every recommendation comes with the DCS trends and lab results behind it, so the operator can check the reasoning before deciding.",
     },
     {
       id: "finish-mill",
@@ -358,7 +359,7 @@ export const cementIndustryPage: IndustryPageData = {
     },
   ],
   closing: {
-    heading: "See where heat and mill power are lost on your line.",
+    heading: "See where your cement plant loses heat and mill power.",
     ctaLabel: "Book a site survey",
   },
   exploreLabel: "Explore cement",
