@@ -14,7 +14,7 @@ export const pharmaIndustryPage: IndustryPageData = {
   hero: {
     title: "Fewer held batches, with QA keeping every release.",
     lead:
-      "Stamped flags drying and compression problems before a batch is held, and recommends changes within your validated limits for your team to approve, while QA keeps every release decision. Our first plants were auto component makers, so we start with a site survey of your batch records.",
+      "Stamped flags drying and compression problems before a batch is held, and recommends changes within your validated limits for your team to approve, while QA keeps every release decision.",
     imageSrc: "/industries/plant/pharma/filling-line-warm.jpg",
     imageAlt: "Vial filling line in a pharmaceutical manufacturing hall",
   },
@@ -310,7 +310,6 @@ export const pharmaIndustryPage: IndustryPageData = {
   results: {
     heading: "Seen across plants using Stamped",
     showFloorFigures: true,
-    sourceNote: "These results come from the auto component plants where Stamped started. A site survey and paid pilot in your pharma plant measure the change against your own baseline.",
     scrapGridCaption: "100 batches that used to be rejected. The orange ones are now good.",
     energyNote: "Less heating and cooling is held while batches wait.",
     howWeStart:
@@ -333,12 +332,6 @@ export const pharmaIndustryPage: IndustryPageData = {
       question: "Does Stamped modify our validated PLC, SCADA or eBMR systems?",
       answer:
         "No. Stamped reads from existing historians, eBMR, LIMS and BMS records and gives your team recommendations with the records behind them. Before the pilot, your QA team assesses Stamped under your computerised-system procedures, and any change to a validated system goes through your own change control.",
-    },
-    {
-      id: "deployed",
-      question: "Has Stamped deployed in pharmaceutical plants yet?",
-      answer:
-        "No. Stamped has not yet deployed in a pharmaceutical plant, and its first deployments are with auto component makers. In pharma we begin with a site survey on your floor and a written read-out on your own batch and utility logs before any paid pilot begins.",
     },
     {
       id: "hvac",

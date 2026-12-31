@@ -14,7 +14,7 @@ export const steelIndustryPage: IndustryPageData = {
   hero: {
     title: "Save power and steel from melt shop to rolling mill.",
     lead:
-      "Stamped recommends changes that cut power per tonne, alloy use and rolling losses from the melt shop to the mill, and tests each one before your engineers approve it. Our first plants were auto component makers, so in steel we begin with a site survey of your records.",
+      "Stamped recommends changes that cut power per tonne, alloy use and rolling losses from the melt shop to the mill, and tests each one before your engineers approve it.",
     imageSrc: "/brand/v2/story-hot-bar.jpg",
     imageAlt: "Glowing heated steel bar moving along a roller line out of a reheating furnace",
   },
@@ -312,7 +312,6 @@ export const steelIndustryPage: IndustryPageData = {
   results: {
     heading: "Seen across plants using Stamped",
     showFloorFigures: true,
-    sourceNote: "These results come from the auto component plants where Stamped started. A site survey and paid pilot in your steel plant measure the change against your own baseline.",
     scrapGridCaption: "100 billets that used to be scrapped. The orange ones are now good.",
     energyNote: "Less fuel is burned on billets that are still waiting.",
     howWeStart:
@@ -324,12 +323,6 @@ export const steelIndustryPage: IndustryPageData = {
     ],
   },
   faq: [
-    {
-      id: "deployed",
-      question: "Has Stamped deployed in steel plants yet?",
-      answer:
-        "No. Stamped has not yet deployed in a steel plant, and its first deployments are with auto component makers. In steel plants we start with a site survey on your floor and a written read-out showing where losses sit in your own melt-shop and rolling records before any paid pilot begins.",
-    },
     {
       id: "eaf-induction",
       question: "Does Stamped work with both induction furnaces and electric arc furnaces?",

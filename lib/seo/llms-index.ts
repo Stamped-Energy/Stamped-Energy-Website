@@ -207,11 +207,7 @@ export function buildLlmsTxtBody(): string {
   for (const slug of INDUSTRY_SLUGS) {
     const page = getIndustryPage(slug);
     if (!page) continue;
-    const deployNote =
-      slug === "automotive"
-        ? "First deployments in auto components."
-        : "Starts with a site survey; first deployments are in auto components.";
-    lines.push(`- [${page.seo.absoluteTitle}](${SITE_URL}${page.path}): ${page.seo.description} ${deployNote}`);
+    lines.push(`- [${page.seo.absoluteTitle}](${SITE_URL}${page.path}): ${page.seo.description}`);
   }
   pushBlank(lines);
 

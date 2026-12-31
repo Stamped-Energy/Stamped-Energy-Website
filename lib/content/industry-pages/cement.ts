@@ -14,7 +14,7 @@ export const cementIndustryPage: IndustryPageData = {
   hero: {
     title: "Cut fuel and power use from kiln to finish mill.",
     lead:
-      "Stamped recommends kiln, cooler and grinding changes that save heat and mill power while holding cement quality, and tests each one before your operators approve it. Our first plants were auto component makers, so we begin with a site survey of your records.",
+      "Stamped recommends kiln, cooler and grinding changes that save heat and mill power while holding cement quality, and tests each one before your operators approve it.",
     imageSrc: "/industries/plant/cement/whr-pipes.jpg",
     imageAlt: "Cement plant preheater towers and conveyor galleries",
   },
@@ -309,7 +309,6 @@ export const cementIndustryPage: IndustryPageData = {
   results: {
     heading: "Seen across plants using Stamped",
     showFloorFigures: true,
-    sourceNote: "These results come from the auto component plants where Stamped started. A site survey and paid pilot in your cement plant measure the change against your own baseline.",
     scrapGridCaption: "100 tonnes that used to be off-spec. The orange ones are now good.",
     energyNote: "Less fuel is burned while the kiln waits on the mills.",
     howWeStart:
@@ -326,12 +325,6 @@ export const cementIndustryPage: IndustryPageData = {
       question: "Does Stamped replace our kiln DCS or existing APC system?",
       answer:
         "No. Stamped works alongside the DCS and any control loops already running in the central control room, reading historian and lab records and sending tested recommendations to your operators, who decide.",
-    },
-    {
-      id: "deployed",
-      question: "Has Stamped deployed in cement plants yet?",
-      answer:
-        "No. Stamped has not yet deployed in a cement plant, and its first deployments are in auto component plants. In cement we begin with a site survey on your floor and a written read-out built from your own DCS and quality lab logs before any paid pilot begins.",
     },
     {
       id: "vrm-ball",

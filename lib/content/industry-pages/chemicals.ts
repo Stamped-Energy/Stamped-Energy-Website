@@ -14,7 +14,7 @@ export const chemicalsIndustryPage: IndustryPageData = {
   hero: {
     title: "Raise reactor yield and cut steam use per batch.",
     lead:
-      "Stamped recommends changes to reactions, distillation and steam use that raise yield and shorten batch cycles, and tests each one before your engineers approve it. Our first plants were auto component makers, so we begin with a site survey of your records.",
+      "Stamped recommends changes to reactions, distillation and steam use that raise yield and shorten batch cycles, and tests each one before your engineers approve it.",
     imageSrc: "/industries/plant/chemical/refinery.jpg",
     imageAlt: "Distillation columns and pipework at a chemical plant",
   },
@@ -308,7 +308,6 @@ export const chemicalsIndustryPage: IndustryPageData = {
   results: {
     heading: "Seen across plants using Stamped",
     showFloorFigures: true,
-    sourceNote: "These results come from the auto component plants where Stamped started. A site survey and paid pilot in your chemical plant measure the change against your own baseline.",
     scrapGridCaption: "100 batches that used to be off-spec. The orange ones are now good.",
     energyNote: "Less steam is held while batches wait on the next unit.",
     howWeStart:
@@ -325,12 +324,6 @@ export const chemicalsIndustryPage: IndustryPageData = {
       question: "Does Stamped replace our DCS, PLC or safety instrumented system?",
       answer:
         "No. Stamped works alongside your existing DCS, PLC and SIS, reading historian and lab records and sending tested recommendations to your engineers and operators, who decide. Safety interlocks stay with your plant's own safety systems.",
-    },
-    {
-      id: "deployed",
-      question: "Has Stamped deployed in chemical plants yet?",
-      answer:
-        "No. Stamped has not yet deployed in a chemical plant, and its first deployments are with auto component makers. In chemical plants we start with a site survey on your floor and a written read-out on your own batch and utility logs before any paid pilot begins.",
     },
     {
       id: "multi-product",

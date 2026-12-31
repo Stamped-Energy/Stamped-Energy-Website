@@ -216,7 +216,7 @@ export function IndustryAgentsGrid({ page }: { page: IndustryPageData }) {
 export function IndustryResultsSection({ page }: { page: IndustryPageData }) {
   if (!page.results.showFloorFigures) return null;
 
-  return <FloorFigures note={page.results.forgingLineNote} sourceNote={page.results.sourceNote} />;
+  return <FloorFigures note={page.results.forgingLineNote} />;
 }
 
 /**

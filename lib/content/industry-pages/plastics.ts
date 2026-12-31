@@ -13,7 +13,7 @@ export const plasticsIndustryPage: IndustryPageData = {
   },
   hero: {
     title: "Fewer short shots, sink and flash, mould after mould.",
-    lead: "Stamped uses your moulding machine, mould and quality records to spot short shots, sink marks and flash early, and tests each correction before your operator approves it. Our first plants were auto component makers, so we begin with a site survey.",
+    lead: "Stamped uses your moulding machine, mould and quality records to spot short shots, sink marks and flash early, and tests each correction before your operator approves it.",
     imageSrc: "/industries/plant/plastics/mould-cavities.jpg",
     imageAlt: "Close-up of a steel injection mold with machined cavities",
   },
@@ -308,7 +308,6 @@ export const plasticsIndustryPage: IndustryPageData = {
   results: {
     heading: "Seen across plants using Stamped",
     showFloorFigures: true,
-    sourceNote: "These results come from the auto component plants where Stamped started. A site survey and paid pilot in your moulding plant measure the change against your own baseline.",
     scrapGridCaption: "100 moulded parts that used to be scrapped. The orange ones are now\u00a0good.",
     energyNote: "Less power goes to heaters, dryers and chillers while moulding machines wait.",
     howWeStart:
@@ -320,12 +319,6 @@ export const plasticsIndustryPage: IndustryPageData = {
     ],
   },
   faq: [
-    {
-      id: "deployed",
-      question: "Has Stamped deployed in injection moulding plants yet?",
-      answer:
-        "We haven't deployed Stamped in an injection moulding plant yet. Our first plants were auto component makers, and work in a moulding plant starts with a site survey and a written read‑out showing where scrap, waiting time and energy are lost in that plant's own records.",
-    },
     {
       id: "data",
       question: "Which moulding machines and plant systems can Stamped read data from?",
