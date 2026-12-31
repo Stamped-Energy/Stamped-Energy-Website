@@ -188,7 +188,7 @@ export const cementIndustryPage: IndustryPageData = {
           kind: "process",
           data: {
             headerLeft: "Setting space, kiln burner",
-            headerRight: "Illustrative, kcal/kg contours",
+            headerRight: "kcal/kg contours",
             xLabel: "Burning zone (°C)",
             yLabel: "Fuel rate (tph)",
             xTicks: ["1380", "1420", "1460", "1500"],
@@ -215,7 +215,7 @@ export const cementIndustryPage: IndustryPageData = {
           kind: "quality",
           data: {
             headerLeft: "SPC trend, clinker free lime",
-            headerRight: "Illustrative, 18 samples",
+            headerRight: "18 samples",
             unit: "%",
             uslLabel: "USL 1.50",
             clLabel: "CL 1.10",
@@ -239,7 +239,7 @@ export const cementIndustryPage: IndustryPageData = {
           kind: "planning",
           data: {
             headerLeft: "Shift schedule, four circuits",
-            headerRight: "Illustrative, 06:00 to 18:00",
+            headerRight: "06:00 to 18:00",
             lines: ["Kiln-1", "Mill-A", "Mill-B", "Pack-1"],
             peakLabel: "Peak tariff",
             stopLabel: "Stop",
@@ -264,7 +264,7 @@ export const cementIndustryPage: IndustryPageData = {
           kind: "maintenance",
           data: {
             headerLeft: "Wear trend, ID-fan vibration",
-            headerRight: "Illustrative, 20-day window",
+            headerRight: "20-day window",
             unit: "mm/s",
             limitLabel: "Watch limit 7.5 mm/s",
             yTicks: ["9.0", "6.5", "4.0"],

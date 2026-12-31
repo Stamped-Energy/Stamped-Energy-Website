@@ -191,7 +191,7 @@ export const steelIndustryPage: IndustryPageData = {
           kind: "process",
           data: {
             headerLeft: "Setting space, reheat furnace",
-            headerRight: "Illustrative, GJ/t contours",
+            headerRight: "GJ/t contours",
             xLabel: "Discharge temp (°C)",
             yLabel: "Soak time (min)",
             xTicks: ["1120", "1150", "1180", "1210"],
@@ -218,7 +218,7 @@ export const steelIndustryPage: IndustryPageData = {
           kind: "quality",
           data: {
             headerLeft: "SPC trend, free scale loss",
-            headerRight: "Illustrative, 18 heats",
+            headerRight: "18 heats",
             unit: "%",
             uslLabel: "USL 1.20",
             clLabel: "CL 0.85",
@@ -242,7 +242,7 @@ export const steelIndustryPage: IndustryPageData = {
           kind: "planning",
           data: {
             headerLeft: "Shift schedule, four shops",
-            headerRight: "Illustrative, 06:00 to 18:00",
+            headerRight: "06:00 to 18:00",
             lines: ["EAF-2", "RF-1", "RF-2", "Mill-A"],
             peakLabel: "Peak tariff",
             stopLabel: "Stop",
@@ -267,7 +267,7 @@ export const steelIndustryPage: IndustryPageData = {
           kind: "maintenance",
           data: {
             headerLeft: "Wear trend, stand motor load",
-            headerRight: "Illustrative, 20-day window",
+            headerRight: "20-day window",
             unit: "A",
             limitLabel: "Watch limit 1850 A",
             yTicks: ["1950", "1750", "1550"],

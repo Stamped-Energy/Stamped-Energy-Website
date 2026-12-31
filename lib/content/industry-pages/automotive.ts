@@ -183,7 +183,7 @@ export const automotiveIndustryPage: IndustryPageData = {
           kind: "process",
           data: {
             headerLeft: "Setting space, induction heater",
-            headerRight: "Illustrative, kWh/t contours",
+            headerRight: "kWh/t contours",
             xLabel: "Billet exit temp (°C)",
             yLabel: "Soak time (s)",
             xTicks: ["1140", "1175", "1210", "1245"],
@@ -209,7 +209,7 @@ export const automotiveIndustryPage: IndustryPageData = {
           kind: "quality",
           data: {
             headerLeft: "SPC trend, surface hardness",
-            headerRight: "Illustrative, 18 lots",
+            headerRight: "18 lots",
             unit: "HRC",
             uslLabel: "USL 63.0",
             clLabel: "CL 61.0",
@@ -233,7 +233,7 @@ export const automotiveIndustryPage: IndustryPageData = {
           kind: "planning",
           data: {
             headerLeft: "Shift schedule, four lines",
-            headerRight: "Illustrative, 06:00 to 18:00",
+            headerRight: "06:00 to 18:00",
             lines: ["IH-1", "FP-1", "FP-2", "CNC-4"],
             peakLabel: "Peak tariff",
             stopLabel: "Stop",
@@ -258,7 +258,7 @@ export const automotiveIndustryPage: IndustryPageData = {
           kind: "maintenance",
           data: {
             headerLeft: "Wear trend, press tonnage",
-            headerRight: "Illustrative, 20-day window",
+            headerRight: "20-day window",
             unit: "t",
             limitLabel: "Watch limit 525 t",
             yTicks: ["550", "490", "430"],

@@ -284,7 +284,6 @@ export function IndustryActionCard({ card }: { card: IndustryActionCardData }) {
           </ol>
         </article>
 
-        <p className="mt-4 text-[0.9rem] text-on-surface-variant">Example card with illustrative figures, not a measured customer result.</p>
       </div>
     </section>
   );

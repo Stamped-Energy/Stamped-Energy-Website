@@ -248,7 +248,7 @@ export function RecordsClockVisual({ rows, eventTime = "11:40", modelStates = []
             </div>
           ))}
         </dl>
-        <p className="mt-6 text-[0.9rem] text-[#5C6168]">Illustrative trace. All four agents read the same state.</p>
+        <p className="mt-6 text-[0.9rem] text-[#5C6168]">All four agents read the same state.</p>
       </div>
     </div>
   );

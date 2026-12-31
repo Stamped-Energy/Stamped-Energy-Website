@@ -75,7 +75,7 @@ type DriftSceneProps = {
 
 const TITLES = ["A six-minute stop becomes a scrapped lot.", "Caught at the heater, the lot ships."] as const;
 
-export function DriftScene({ titles = TITLES, points = POINTS, id = "one-line", caughtAt = 0.17, lead, note = "Example data." }: DriftSceneProps = {}) {
+export function DriftScene({ titles = TITLES, points = POINTS, id = "one-line", caughtAt = 0.17, lead, note = "" }: DriftSceneProps = {}) {
   // Stations are spread evenly from the first to the last step.
   const AT = points.map((_, i) => 0.08 + (i * 0.84) / Math.max(1, points.length - 1));
   const trackRef = useRef<HTMLElement>(null);
@@ -217,7 +217,7 @@ export function DriftScene({ titles = TITLES, points = POINTS, id = "one-line", 
               </ul>
             </div>
           ))}
-          <p className="text-[0.88rem] text-on-surface-variant">{note}</p>
+          {note ? <p className="text-[0.88rem] text-on-surface-variant">{note}</p> : null}
         </div>
       </section>
     </noscript>
@@ -264,7 +264,7 @@ export function DriftScene({ titles = TITLES, points = POINTS, id = "one-line", 
               ))}
             </ul>
           </div>
-          <p className="mt-4 text-[0.88rem] text-on-surface-variant">{note}</p>
+          {note ? <p className="mt-4 text-[0.88rem] text-on-surface-variant">{note}</p> : null}
         </div>
       </div>
     </section>

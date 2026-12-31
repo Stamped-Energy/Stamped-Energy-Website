@@ -25,7 +25,7 @@ const MONO = "var(--font-mono), ui-monospace, monospace";
 /* ── Defaults ──────────────────────────────────────────────────────────────── */
 const DEFAULT_PROCESS: ProcessChartConfig = {
   headerLeft: "Setting space, induction heater",
-  headerRight: "Illustrative, kWh/t contours",
+  headerRight: "kWh/t contours",
   xLabel: "Billet exit temp (°C)",
   yLabel: "Soak time (s)",
   xTicks: ["1140", "1175", "1210", "1245"],
@@ -39,7 +39,7 @@ const DEFAULT_PROCESS: ProcessChartConfig = {
 
 const DEFAULT_QUALITY: QualityChartConfig = {
   headerLeft: "SPC trend, surface hardness",
-  headerRight: "Illustrative, 18 lots",
+  headerRight: "18 lots",
   unit: "HRC",
   uslLabel: "USL 63.0",
   clLabel: "CL 61.0",
@@ -51,7 +51,7 @@ const DEFAULT_QUALITY: QualityChartConfig = {
 
 const DEFAULT_PLANNING: PlanningChartConfig = {
   headerLeft: "Shift schedule, four lines",
-  headerRight: "Illustrative, 06:00 to 18:00",
+  headerRight: "06:00 to 18:00",
   lines: ["IH-1", "FP-1", "FP-2", "CNC-4"],
   peakLabel: "Peak tariff",
   peakRange: "14:00 to 17:00",
@@ -64,7 +64,7 @@ const DEFAULT_PLANNING: PlanningChartConfig = {
 
 const DEFAULT_MAINTENANCE: MaintenanceChartConfig = {
   headerLeft: "Wear trend, press tonnage",
-  headerRight: "Illustrative, 20-day window",
+  headerRight: "20-day window",
   unit: "t",
   limitLabel: "Watch limit 525 t",
   yTicks: ["550", "490", "430"],

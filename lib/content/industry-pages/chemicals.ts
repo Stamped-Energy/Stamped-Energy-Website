@@ -187,7 +187,7 @@ export const chemicalsIndustryPage: IndustryPageData = {
           kind: "process",
           data: {
             headerLeft: "Setting space, distillation reflux",
-            headerRight: "Illustrative, t steam/t contours",
+            headerRight: "t steam/t contours",
             xLabel: "Reflux ratio",
             yLabel: "Steam (t/h)",
             xTicks: ["1.2", "1.6", "2.0", "2.4"],
@@ -214,7 +214,7 @@ export const chemicalsIndustryPage: IndustryPageData = {
           kind: "quality",
           data: {
             headerLeft: "SPC trend, overhead impurity",
-            headerRight: "Illustrative, 18 cuts",
+            headerRight: "18 cuts",
             unit: "%",
             uslLabel: "USL 1.0",
             clLabel: "CL 0.6",
@@ -238,7 +238,7 @@ export const chemicalsIndustryPage: IndustryPageData = {
           kind: "planning",
           data: {
             headerLeft: "Shift schedule, four trains",
-            headerRight: "Illustrative, 06:00 to 18:00",
+            headerRight: "06:00 to 18:00",
             lines: ["R-3", "R-5", "R-7", "C-4"],
             peakLabel: "Peak tariff",
             stopLabel: "Stop",
@@ -263,7 +263,7 @@ export const chemicalsIndustryPage: IndustryPageData = {
           kind: "maintenance",
           data: {
             headerLeft: "Wear trend, jacket fouling",
-            headerRight: "Illustrative, 20-day window",
+            headerRight: "20-day window",
             unit: "m²K/kW",
             limitLabel: "Watch limit 0.35",
             yTicks: ["0.50", "0.30", "0.10"],

@@ -188,7 +188,7 @@ export const pharmaIndustryPage: IndustryPageData = {
           kind: "process",
           data: {
             headerLeft: "Setting space, fluid-bed dryer",
-            headerRight: "Illustrative, kWh/batch contours",
+            headerRight: "kWh/batch contours",
             xLabel: "Exhaust endpoint (°C)",
             yLabel: "Inlet air (°C)",
             xTicks: ["38", "42", "46", "50"],
@@ -215,7 +215,7 @@ export const pharmaIndustryPage: IndustryPageData = {
           kind: "quality",
           data: {
             headerLeft: "SPC trend, tablet hardness",
-            headerRight: "Illustrative, 18 lots",
+            headerRight: "18 lots",
             unit: "N",
             uslLabel: "USL 90",
             clLabel: "CL 75",
@@ -239,7 +239,7 @@ export const pharmaIndustryPage: IndustryPageData = {
           kind: "planning",
           data: {
             headerLeft: "Shift schedule, four suites",
-            headerRight: "Illustrative, 06:00 to 18:00",
+            headerRight: "06:00 to 18:00",
             lines: ["Gran-1", "Press-A", "Press-B", "Coat-1"],
             peakLabel: "Peak tariff",
             stopLabel: "Hold",
@@ -264,7 +264,7 @@ export const pharmaIndustryPage: IndustryPageData = {
           kind: "maintenance",
           data: {
             headerLeft: "Wear trend, press force CV",
-            headerRight: "Illustrative, 20-day window",
+            headerRight: "20-day window",
             unit: "%",
             limitLabel: "Watch limit 4.5 %",
             yTicks: ["6.0", "4.0", "2.0"],

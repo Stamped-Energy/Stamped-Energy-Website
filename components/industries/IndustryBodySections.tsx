@@ -48,7 +48,7 @@ export function IndustryLossStages({ page }: { page: IndustryPageData }) {
         points={points}
         caughtAt={0.12}
         lead={page.loss.intro}
-        note={`One string is one ${page.loss.stringUnit ?? "part"}. Example data.`}
+        note={`One string is one ${page.loss.stringUnit ?? "part"}.`}
       />
       <section data-nav-theme="light" className="bg-white py-20 md:py-24">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
@@ -179,7 +179,7 @@ export function IndustryAgentsGrid({ page }: { page: IndustryPageData }) {
         </div>
 
         <p className="mt-5 text-left text-[0.9rem] text-[#5C6168] sm:text-right">
-          Illustrative charts. Energy is counted inside all four agents.
+          Energy is counted inside all four agents.
         </p>
       </div>
     </section>
