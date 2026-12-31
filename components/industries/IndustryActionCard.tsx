@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 
 import { usePlantCanvas } from "@/components/v2/plant/usePlantCanvas";
 import { RevealHeading } from "@/components/v2/shared/RevealHeading";
@@ -15,26 +15,74 @@ const HOT = "#F75440";
  * One decision as the plant team sees it: what happens if it is left, what happens with the change,
  * and everything needed to sign it. The two futures draw out as the card scrolls in.
  */
-/** The same chart, finished, for readers without JavaScript. */
+function scaleOf(card: IndustryActionCardData, w = 700) {
+  const { past, leave, change, limit } = card;
+  const all = [...past, ...leave, ...change, ...(limit === undefined ? [] : [limit])];
+  const min = Math.min(...all);
+  const max = Math.max(...all);
+  const span = max - min || 1;
+  // Keep the bounds close to the readings; put rounded ticks inside them.
+  const lo = min - span * (w < 520 ? 0.12 : 0.1);
+  const hi = max + span * (w < 520 ? 0.12 : 0.1);
+  const raw = span / 3;
+  const power = 10 ** Math.floor(Math.log10(raw));
+  const gap = ([1, 2, 2.5, 5, 10].find((m) => m * power >= raw) ?? 10) * power;
+  const ticks: number[] = [];
+  for (let v = Math.ceil(lo / gap) * gap; v <= hi + gap * 1e-6; v += gap) ticks.push(Number(v.toFixed(8)));
+  return { lo, hi, ticks };
+}
+
+/** The same chart, finished, for readers without JavaScript. Labels stay HTML at a fixed readable size. */
 function Still({ card }: { card: IndustryActionCardData }) {
   const { past, leave, change, limit, limitLabel, times, unit } = card;
-  const all = [...past, ...leave, ...change, ...(limit === undefined ? [] : [limit])];
-  const [lo, hi] = [Math.min(...all), Math.max(...all)];
+  const { lo, hi, ticks } = scaleOf(card);
   const now = past.length - 1;
-  const Y = (v: number) => 270 - ((v - lo) / (hi - lo || 1)) * 240;
-  const line = (values: readonly number[], from: number) => values.map((v, i) => `${i ? "L" : "M"}${((from + i) / (now + leave.length)) * 600} ${Y(v)}`).join("");
-  const show = (v: number) => `${v.toLocaleString("en-GB", { maximumFractionDigits: 2 })}${unit}`;
+  const steps = now + leave.length;
+  const X = (i: number) => (i / steps) * 1000;
+  const Y = (v: number) => (1 - (v - lo) / (hi - lo)) * 300;
+  const line = (values: readonly number[], from: number) =>
+    values.map((v, i) => (i ? "L" : "M") + X(from + i).toFixed(2) + " " + Y(v).toFixed(2)).join("");
+  const show = (v: number) => v.toLocaleString("en-GB", { maximumFractionDigits: 2 });
+  const above = limit !== undefined && limit > past[0];
   return (
     <figure className="absolute inset-0 flex flex-col">
-      <svg viewBox="0 0 600 300" preserveAspectRatio="none" className="min-h-0 w-full flex-1 overflow-visible" role="img" aria-label={card.chartAlt}>
-        {limit === undefined ? null : <path d={`M0 ${Y(limit)}H600`} stroke="#C2361F" strokeDasharray="6 5" />}
-        <path d={line(past, 0)} fill="none" stroke="#0B0E11" strokeWidth="2.5" />
-        <path d={line([past[now], ...leave], now)} fill="none" stroke="#0B0E11" strokeWidth="2.25" strokeDasharray="3 6" />
-        <path d={line([past[now], ...change], now)} fill="none" stroke="#F75440" strokeWidth="3.5" />
-      </svg>
-      <figcaption className="mt-3 text-[0.9rem] leading-6 text-on-surface-variant">
-        {times[0]} to {times[2]}. Dotted, leave it: {show(leave[leave.length - 1])}. Orange, with the change: {show(change[change.length - 1])}.
-        {limit === undefined ? null : ` Dashed, ${limitLabel?.toLowerCase()}: ${show(limit)}.`}
+      <div className="relative ml-12 mr-2 mt-7 flex-1">
+        {ticks.map((v) => (
+          <div key={v} className="absolute inset-x-0 border-t border-[#E6E6E6]" style={{ top: Y(v) / 3 + "%" }} aria-hidden>
+            <span className="absolute right-full mr-2 -translate-y-1/2 font-mono text-[12px] leading-none text-[#5C6168]">{show(v)}</span>
+          </div>
+        ))}
+        <svg viewBox="0 0 1000 300" preserveAspectRatio="none" className="absolute inset-0 h-full w-full overflow-visible" role="img" aria-label={card.chartAlt}>
+          {limit === undefined ? null : (
+            <>
+              <rect x="0" y={above ? 0 : Y(limit)} width="1000" height={above ? Y(limit) : 300 - Y(limit)} fill="rgba(247,84,64,0.07)" />
+              <line x1="0" x2="1000" y1={Y(limit)} y2={Y(limit)} stroke="#C2361F" strokeDasharray="6 5" vectorEffect="non-scaling-stroke" />
+            </>
+          )}
+          <line x1={X(now)} x2={X(now)} y1="0" y2="300" stroke={INK} vectorEffect="non-scaling-stroke" />
+          <path d={line(past, 0)} fill="none" stroke={INK} strokeWidth="2.5" vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
+          <path d={line([past[now], ...leave], now)} fill="none" stroke={INK} strokeWidth="2.25" strokeDasharray="3 6" vectorEffect="non-scaling-stroke" />
+          <path d={line([past[now], ...change], now)} fill="none" stroke={HOT} strokeWidth="3.5" vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
+        </svg>
+        {limit === undefined ? null : (
+          <span
+            className="absolute left-2 bg-[#FEF2F0] px-1 text-[12px] leading-5 text-[#C2361F]"
+            style={above ? { bottom: 100 - Y(limit) / 3 + "%", marginBottom: 4 } : { top: Y(limit) / 3 + "%", marginTop: 4 }}
+          >
+            {limitLabel} <span className="font-mono">{show(limit)}{unit}</span>
+          </span>
+        )}
+        <span className="absolute -top-6 -translate-x-1/2 rounded-full bg-[#0B0E11] px-2 py-0.5 font-mono text-[12px] leading-4 text-white" style={{ left: X(now) / 10 + "%" }}>
+          Now {times[1]}
+        </span>
+      </div>
+      <div className="ml-12 mr-2 mt-2 flex justify-between font-mono text-[12px] text-[#5C6168]" aria-hidden>
+        <span>{times[0]}</span>
+        <span>{times[2]}</span>
+      </div>
+      <figcaption className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-[0.9rem] leading-6 text-on-surface-variant">
+        <span><span aria-hidden className="mr-2 inline-block w-4 border-t-2 border-dotted border-[#0B0E11] align-middle" />Leave it: <span className="font-mono text-[12px]">{show(leave[leave.length - 1])}{unit}</span></span>
+        <span className="text-[#C2361F]"><span aria-hidden className="mr-2 inline-block w-4 border-t-[3px] border-[#F75440] align-middle" />With change: <span className="font-mono text-[12px]">{show(change[change.length - 1])}{unit}</span></span>
       </figcaption>
     </figure>
   );
@@ -43,31 +91,34 @@ function Still({ card }: { card: IndustryActionCardData }) {
 export function IndustryActionCard({ card }: { card: IndustryActionCardData }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const el = canvasRef.current;
+    if (!el) return;
+    const mono = getComputedStyle(el).getPropertyValue("--font-mono").trim();
+    if (mono) void document.fonts.load("500 12px " + mono);
+  }, []);
   const progress = useTrack(trackRef, undefined, { start: "top 85%", end: "center 55%", restAt: 1 });
 
   usePlantCanvas(canvasRef, (ctx, w, h) => {
     const p = progress.current;
     const { past, leave, change, limit, limitLabel, times, unit } = card;
-    const all = [...past, ...leave, ...change, ...(limit === undefined ? [] : [limit])];
-    const span = Math.max(...all) - Math.min(...all);
-    // Round steps for the scale.
-    const raw = span / 3;
-    const power = 10 ** Math.floor(Math.log10(raw));
-    const gap = ([1, 2, 2.5, 5, 10].find((m) => m * power >= raw) ?? 10) * power;
-    const lo = Math.floor((Math.min(...all) - span * 0.06) / gap) * gap;
-    const hi = Math.ceil((Math.max(...all) + span * 0.06) / gap) * gap;
+    const { lo, hi, ticks } = scaleOf(card, w);
     const wide = w >= 520;
-    const left = wide ? 52 : 40;
-    const right = wide ? 112 : 78;
+    const left = wide ? 62 : 50;
+    const cs = getComputedStyle(ctx.canvas);
+    const sans = cs.getPropertyValue("--font-sans").trim() || cs.fontFamily;
+    const mono = cs.getPropertyValue("--font-mono").trim() || "monospace";
+    const show = (v: number) => v.toLocaleString("en-GB", { maximumFractionDigits: 2 });
+    ctx.font = "500 " + (wide ? 13 : 12) + "px " + mono;
+    const endWidth = Math.max(...[leave[leave.length - 1], change[change.length - 1]].map((v) => ctx.measureText(show(v) + unit).width)) + 12;
+    const right = Math.max(wide ? 112 : 82, endWidth + 14);
     const top = 34;
     const bottom = h - 30;
     const steps = past.length - 1 + leave.length;
     const X = (i: number) => left + (i / steps) * (w - left - right);
     const Y = (v: number) => bottom - ((v - lo) / (hi - lo)) * (bottom - top);
     const now = past.length - 1;
-    const show = (v: number) => v.toLocaleString("en-GB", { maximumFractionDigits: 2 });
-    const family = getComputedStyle(ctx.canvas).fontFamily;
-    const font = (size: number) => (ctx.font = `500 ${size}px ${family}`);
+    const font = (size: number, data = true) => (ctx.font = "500 " + size + "px " + (data ? mono : sans));
     const end = w - right;
 
     /** A smooth line through the readings that never overshoots them. */
@@ -115,7 +166,7 @@ export function IndustryActionCard({ card }: { card: IndustryActionCardData }) {
     }
 
     font(12);
-    for (let v = lo; v <= hi + gap / 2; v += gap) {
+    for (const v of ticks) {
       ctx.fillStyle = "#E6E8EB";
       ctx.fillRect(left, Math.round(Y(v)), end - left, 1);
       ctx.fillStyle = "#5C6168";
@@ -138,15 +189,18 @@ export function IndustryActionCard({ card }: { card: IndustryActionCardData }) {
     ctx.fillStyle = INK;
     ctx.fillRect(Math.round(nowX), top - 6, 1, bottom - top + 6);
     if (limit !== undefined) {
-      // Named after the now line so the line never runs through the words.
-      const named = `${limitLabel} ${show(limit)}${unit}`;
-      const namedY = wide ? Y(limit) + (above ? -12 : 13) : above ? top + 12 : bottom - 12;
-      ctx.fillStyle = "#FFFFFF";
-      ctx.fillRect(left + 4, namedY - 8, ctx.measureText(named).width + 8, 16);
+      // The name sits beside its own dashed line, where the past readings are furthest from it.
+      const named = limitLabel + " " + show(limit) + unit;
+      font(12, false);
+      const namedY = Y(limit) + (above ? -13 : 14);
+      ctx.fillStyle = "#FEF2F0";
+      ctx.fillRect(left + 4, namedY - 9, ctx.measureText(named).width + 8, 18);
       ctx.fillStyle = "#C2361F";
+      ctx.textAlign = "left";
       ctx.fillText(named, left + 8, namedY);
     }
-    pill(`Now ${times[1]}`, nowX, top - 17, INK, "#FFFFFF", "center");
+    font(12);
+    pill("Now " + times[1], nowX, top - 17, INK, "#FFFFFF", "center");
 
     ctx.fillStyle = "#5C6168";
     ctx.textAlign = "left";
@@ -170,13 +224,24 @@ export function IndustryActionCard({ card }: { card: IndustryActionCardData }) {
     line(eased, HOT, 3.5);
     ctx.restore();
 
-    // Each future is named where it ends.
+    // Each future is named where it ends. When the two ends are close, put one name above and the other below.
     ctx.globalAlpha = clamp((p - 0.75) / 0.25);
     const ends = [
-      { at: kept[kept.length - 1], value: leave[leave.length - 1], name: "Leave it", dot: INK, fill: "#E9EAEC", text: INK },
-      { at: eased[eased.length - 1], value: change[change.length - 1], name: wide ? "With change" : "Change", dot: HOT, fill: HOT, text: "#FFFFFF" },
+      { at: kept[kept.length - 1], value: leave[leave.length - 1], name: "Leave it", dot: INK, text: INK },
+      { at: eased[eased.length - 1], value: change[change.length - 1], name: wide ? "With change" : "Change", dot: HOT, text: "#C2361F" },
     ];
-    for (const e of ends) {
+    const upperFirst = ends[0].at[1] <= ends[1].at[1];
+    const upper = upperFirst ? 0 : 1;
+    const lower = 1 - upper;
+    const labels = ends.map((e) => e.at[1]);
+    const separation = 46;
+    if (labels[lower] - labels[upper] < separation) {
+      const mid = (labels[0] + labels[1]) / 2;
+      const centre = Math.max(top + 44, Math.min(bottom - 24, mid));
+      labels[upper] = centre - separation / 2;
+      labels[lower] = centre + separation / 2;
+    }
+    ends.forEach((e, i) => {
       ctx.fillStyle = "#FFFFFF";
       ctx.beginPath();
       ctx.arc(e.at[0], e.at[1], 7, 0, Math.PI * 2);
@@ -186,11 +251,13 @@ export function IndustryActionCard({ card }: { card: IndustryActionCardData }) {
       ctx.arc(e.at[0], e.at[1], 4.5, 0, Math.PI * 2);
       ctx.fill();
       font(wide ? 13 : 12);
-      pill(`${show(e.value)}${unit}`, end + 12, e.at[1], e.fill, e.text);
-      font(12);
+      ctx.textAlign = "left";
+      ctx.fillStyle = e.text;
+      ctx.fillText(show(e.value) + unit, end + 14, labels[i]);
+      font(12, false);
       ctx.fillStyle = e.dot === HOT ? "#C2361F" : "#5C6168";
-      ctx.fillText(e.name, end + 14, e.at[1] - 21);
-    }
+      ctx.fillText(e.name, end + 14, labels[i] - 17);
+    });
     ctx.globalAlpha = 1;
     ctx.fillStyle = "#FFFFFF";
     ctx.beginPath();
@@ -262,14 +329,13 @@ export function IndustryActionCard({ card }: { card: IndustryActionCardData }) {
                 ))}
               </dl>
 
-              <div className="mt-auto flex flex-wrap items-baseline justify-between gap-3 pt-6 text-[0.95rem]">
-                <span className="text-on-surface-variant">Operator sign-off</span>
-                <span className="font-display font-medium text-on-surface">
-                  {card.approve} <span className="mx-1.5 text-[#D6D8DC]">/</span>
-                  <span className="font-normal text-on-surface-variant">Change the value</span>
-                  <span className="mx-1.5 text-[#D6D8DC]">/</span>
-                  <span className="font-normal text-on-surface-variant">Decline</span>
-                </span>
+              <div className="mt-auto flex flex-wrap items-baseline gap-x-3 gap-y-1 pt-6 text-[0.95rem] leading-6">
+                <span className="w-full text-on-surface-variant">Operator sign-off</span>
+                <span className="font-medium text-on-surface">{card.approve}</span>
+                <span aria-hidden className="text-[#767676]">/</span>
+                <span className="whitespace-nowrap text-on-surface-variant">Change the value</span>
+                <span aria-hidden className="text-[#767676]">/</span>
+                <span className="text-on-surface-variant">Decline</span>
               </div>
             </div>
           </div>
