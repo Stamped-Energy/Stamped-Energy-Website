@@ -43,15 +43,15 @@ function Still({ caughtAt, stations }: { caughtAt: number | null; stations: read
   ).join("");
   const id = caughtAt === null ? "outside-loose" : "outside-caught";
   return (
-    <svg viewBox="0 0 1000 240" className="mt-3 h-auto w-full" aria-hidden>
+    <svg viewBox="0 0 1000 240" preserveAspectRatio="none" className="mt-3 h-[180px] w-full sm:h-auto" aria-hidden>
       <clipPath id={id}>
         <rect x="0" y="0" width="1000" height={Y(-LIMIT)} />
         <rect x="0" y={Y(LIMIT)} width="1000" height={240 - Y(LIMIT)} />
       </clipPath>
       <rect x="0" y={Y(-LIMIT)} width="1000" height={Y(LIMIT) - Y(-LIMIT)} fill="#F6F6F7" />
       <path d={`M0 ${Y(-LIMIT)}H1000M0 ${Y(LIMIT)}H1000`} stroke="#0B0E11" strokeOpacity="0.5" strokeDasharray="5 6" />
-      <path d={paths} fill="none" stroke="#0B0E11" strokeOpacity="0.72" />
-      <path d={paths} fill="none" stroke="#F75440" strokeWidth="1.6" clipPath={`url(#${id})`} />
+      <path d={paths} fill="none" stroke="#0B0E11" strokeOpacity="0.72" vectorEffect="non-scaling-stroke" />
+      <path d={paths} fill="none" stroke="#F75440" strokeWidth="1.6" vectorEffect="non-scaling-stroke" clipPath={`url(#${id})`} />
       {stations.map((x) => (
         <path key={x} d={`M${x * 1000} 8V232`} stroke="#0B0E11" strokeOpacity="0.5" />
       ))}
@@ -91,24 +91,25 @@ export function DriftScene({ titles = TITLES, points = POINTS, id = "one-line", 
       el.style.opacity = on.toFixed(3);
       el.style.transform = `translate3d(0, ${((i === 0 ? -1 : 1) * (1 - on) * 22).toFixed(1)}px, 0)`;
     });
-    const head = p < 0.56 ? step(p, 0, 0.46) * 1.05 : step(p, 0.6, 0.94) * 1.05;
     pointRefs.current.forEach((el, i) => {
       if (!el) return;
-      const lit = clamp((head - AT[i] + 0.06) / 0.08);
+      const advance = Math.min(1, step(p, 0.52, 0.94) * 1.05);
+      const lit = p < 0.52 ? clamp((step(p, 0, 0.46) * 1.05 - AT[i] + 0.06) / 0.08) : 1;
+      const changed = p < 0.52 ? 0 : p >= 0.94 ? 1 : advance >= AT[i] ? 1 : 0;
       el.style.setProperty("--lit", lit.toFixed(3));
-      el.style.setProperty("--swap", (p < 0.56 ? 0 : 1).toString());
+      el.style.setProperty("--swap", changed.toFixed(3));
     });
   }, { restSteps: STILLS });
 
   usePlantCanvas(canvasRef, (ctx, w, h, seconds) => {
     const position = progress.current;
-    const drawPass = (p: number, opacity: number, overlay = false) => {
+    const drawPass = (p: number, opacity: number, overlay = false, wipe?: number) => {
 
     const wide = w >= 700;
     const L = wide ? w : h;
     const S = wide ? h : w * 0.34;
     const second = p >= 0.56;
-    const head = Math.min(1, second ? step(p, 0.6, 0.94) * 1.05 : step(p, 0, 0.46) * 1.05);
+    const head = wipe ?? Math.min(1, second ? step(p, 0.6, 0.94) * 1.05 : step(p, 0, 0.46) * 1.05);
     const fade = opacity;
     // `x` runs along the line, `y` across it from -1 to 1. On a phone the line runs downwards.
     const at = (x: number, y: number): [number, number] => (wide ? [x * L, S * (0.5 + y * 0.48)] : [S * (0.5 + y * 0.48), x * L]);
@@ -199,17 +200,20 @@ export function DriftScene({ titles = TITLES, points = POINTS, id = "one-line", 
     };
     if (position >= 0.52 && position < 0.94) {
       // The corrected pass wipes across the first one, with no empty band between them.
-      const next = Math.max(position, 0.56);
-      const advance = position < 0.56 ? 0 : Math.min(1, step(next, 0.6, 0.94) * 1.05);
       const wide = w >= 700;
-      ctx.save();
-      ctx.beginPath();
-      if (wide) ctx.rect(advance * w, 0, (1 - advance) * w, h);
-      else ctx.rect(0, advance * h, w, (1 - advance) * h);
-      ctx.clip();
-      drawPass(0.46, 1);
-      ctx.restore();
-      if (position >= 0.52) drawPass(next, 1, true);
+      const advance = Math.min(1, step(position, 0.52, 0.94) * 1.05);
+      for (const incoming of [false, true]) {
+        ctx.save();
+        ctx.beginPath();
+        const from = incoming ? 0 : advance;
+        const to = incoming ? advance : 1;
+        if (wide) ctx.rect(from * w, 0, (to - from) * w, h);
+        else ctx.rect(0, from * h, w, (to - from) * h);
+        ctx.clip();
+        if (incoming) drawPass(Math.max(position, 0.56), 1, true, advance);
+        else drawPass(0.46, 1);
+        ctx.restore();
+      }
     } else {
       drawPass(position, 1);
     }
