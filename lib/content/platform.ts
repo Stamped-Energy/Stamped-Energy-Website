@@ -12,9 +12,9 @@ import type {
 export const platformContent = {
   hero: {
     eyebrow: "How it works",
-    title: "How Stamped turns your plant's records into changes that work.",
+    title: "From plant records to tested changes.",
     description:
-      "Stamped reads what your SCADA, MES, ERP, meters and quality registers already record, builds one world model of your plant from it, and tests every change inside your limits before your team approves it.",
+      "Stamped reads what your SCADA, MES, meters and quality registers already record, builds one world model of your plant, and tests each change inside your limits before your team approves it.",
     primaryCta: { label: "Book a site survey", href: "/contact" } satisfies CtaLink,
     secondaryCta: { label: "What we improve", href: "/solutions" } satisfies CtaLink,
   },
