@@ -5,20 +5,23 @@ import { excerptToMetaDescription } from "@/lib/seo/meta-description";
 const MAX_BLOG_META_TITLE = 60;
 
 export const BLOG_POST_SEO_ABSOLUTE_TITLE: Record<string, string> = {
-  "forging-line-overheating-scrap": "Forging scrap from overheating, cut by 54% | Stamped",
-  "faridabad-precision-plant-floor-lessons": "Furnace holding and demand charges in plants | Stamped",
+  "forging-line-overheating-scrap": "Forging Overheating Scrap, Cut by About 54% | Stamped",
+  "faridabad-precision-plant-floor-lessons": "Heat Treatment Furnace Holding and Demand Charges | Stamped",
 };
 
 /** Metadata-only meta descriptions (visible excerpt / card copy unchanged). */
 export const BLOG_POST_SEO_META_DESCRIPTION: Record<string, string> = {
   "forging-line-overheating-scrap":
-    "How one forging line cut billet overheating scrap by about 54%: catching hot spells with model predictive control, fewer reheats, and defects traced to causes.",
+    "How one forging line cut billet overheating scrap by about 54%, by catching hot spells, cutting reheats, and tracing defects back to their process causes.",
   "faridabad-precision-plant-floor-lessons":
-    "What a furnace held hot over an empty weekend costs, how a crowded shift start raises the maximum demand charge, and five checks for a plant to run this week.",
+    "What a heat-treatment furnace held hot over an empty weekend costs, and how a crowded shift start raises maximum demand charges in an Indian plant.",
 };
 
 /** Fallback sitemap lastmod when metadata overrides change (ISO date, UTC). */
-export const BLOG_POST_SITEMAP_LASTMOD: Record<string, string> = {};
+export const BLOG_POST_SITEMAP_LASTMOD: Record<string, string> = {
+  "forging-line-overheating-scrap": "2027-01-01",
+  "faridabad-precision-plant-floor-lessons": "2027-01-01",
+};
 
 export function resolveBlogPostSitemapLastModified(slug: string, updatedAt: string | null | undefined): Date {
   const parsedDb = updatedAt ? new Date(updatedAt) : new Date();
