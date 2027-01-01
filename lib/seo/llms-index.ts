@@ -8,7 +8,7 @@ import { solutionsContent } from "@/lib/content/solutions";
 import { v2HomeContent } from "@/lib/content/v2-home";
 import { INDUSTRY_SLUGS, getIndustryPage } from "@/lib/content/industry-pages";
 import { formatLlmsProductsSection, STAMPED_SUITE_NAME } from "@/lib/seo/brand";
-import { COMPANY_LINKEDIN_URL, SEO_KEYWORDS, SHOWCASE_URL } from "@/lib/seo/constants";
+import { COMPANY_LINKEDIN_URL, SEO_KEYWORDS } from "@/lib/seo/constants";
 import { BLOG_POST_SEO_META_DESCRIPTION } from "@/lib/seo/blog-post-titles";
 import { PAGE_SEO, type PageSeoConfig } from "@/lib/seo/pages";
 
@@ -123,7 +123,6 @@ export function buildLlmsTxtBody(): string {
   pushBlank(lines);
   pushAboutTheNameSection(lines, SITE_URL);
   lines.push(`Public marketing site: ${SITE_URL}`);
-  lines.push(`Product showcase: ${SHOWCASE_URL}`);
   lines.push(`Contact: contact@stamped.work`);
   lines.push(`Sitemap: ${SITE_URL}/sitemap.xml`);
   lines.push(`Extended index: ${SITE_URL}/llms-full.txt`);
@@ -333,7 +332,7 @@ export function buildLlmsTxtBody(): string {
   lines.push("## Crawling");
   pushBlank(lines);
   lines.push(
-    "All public pages are open to search and AI crawlers. Admin CMS (`/blog/admin`), API routes (`/api/`), and build assets (`/_next/`) are disallowed in robots.txt.",
+    "All public pages are open to search and AI crawlers. Admin CMS (`/blog/admin`), API routes (`/api/`), and Next.js data routes (`/_next/data/`) are disallowed in robots.txt. Render assets under `/_next/static/` and `/_next/image` stay crawlable.",
   );
   pushBlank(lines);
 
@@ -345,7 +344,7 @@ export async function buildLlmsFullTxtBody(): Promise<string> {
   const { listPublishedPostsForSitemap } = await import("@/lib/blog/posts");
   const { listPublishedCaseStudiesForSitemap } = await import("@/lib/case-studies/studies");
   const { safeDbQuery } = await import("@/lib/db/safe-query");
-  const { SHOWCASE_URL, SITE_URL } = await import("@/lib/seo/constants");
+  const { SITE_URL } = await import("@/lib/seo/constants");
 
   const lines: string[] = [];
 
@@ -359,7 +358,6 @@ export async function buildLlmsFullTxtBody(): Promise<string> {
   pushBlank(lines);
   pushAboutTheNameSection(lines, SITE_URL);
   lines.push(`Site: ${SITE_URL}`);
-  lines.push(`Product showcase: ${SHOWCASE_URL}`);
   lines.push(`Category: ${icp.seo.categoryLabel}`);
   lines.push(`Audience: ${icp.seo.audienceLine}`);
   lines.push(icp.seo.notA);
