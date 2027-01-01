@@ -18,6 +18,17 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      // Baseline security headers on every response. No CSP here: the pages inline their styles and
+      // Next.js hydration scripts, and Vercel Analytics posts to its own endpoint.
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
+        ],
+      },
       // The plant scenes use many small pictures. A return visit within a day does not ask for them again.
       { source: "/brand/v2/:kind(plant|scenes)/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }] },
       // A copy put up for opinions stays out of search results.
@@ -53,12 +64,14 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       // One Agents page and one Industries page (ADR-052). Old addresses land on the matching section.
-      { source: "/solutions/:area(process|quality|planning|maintenance)", destination: "/solutions#:area", permanent: true },
-      { source: "/solutions/load-energy", destination: "/solutions#process", permanent: true },
-      { source: "/solutions/energy", destination: "/solutions#process", permanent: true },
+      { source: "/solutions/:area(process|quality|planning)", destination: "/solutions#:area", permanent: true },
+      { source: "/solutions/maintenance", destination: "/solutions/predictive-maintenance", permanent: true },
+      // Energy and maintenance now have their own buyer pages (PR #51).
+      { source: "/solutions/load-energy", destination: "/solutions/energy-optimization", permanent: true },
+      { source: "/solutions/energy", destination: "/solutions/energy-optimization", permanent: true },
       { source: "/solutions/control", destination: "/solutions#process", permanent: true },
       { source: "/solutions/production", destination: "/solutions#planning", permanent: true },
-      { source: "/solutions/equipment-intelligence", destination: "/solutions#maintenance", permanent: true },
+      { source: "/solutions/equipment-intelligence", destination: "/solutions/predictive-maintenance", permanent: true },
       { source: "/industries/auto-components", destination: "/industries/automotive", permanent: true },
       { source: "/industries/chemical", destination: "/industries/chemicals", permanent: true },
       // Legacy blog slugs → the published posts (one hop, no chains).

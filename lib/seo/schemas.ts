@@ -15,7 +15,6 @@ import {
   CONTENT_UPDATED,
   DEFAULT_OG_IMAGE,
   ORGANIZATION_ID,
-  SHOWCASE_URL,
   SITE_URL,
   WEBSITE_ID,
 } from "@/lib/seo/constants";
@@ -129,11 +128,14 @@ export const organizationSchema: WithContext<Organization> = {
     "Pharmaceutical manufacturing",
     "Chemical manufacturing",
     "Plastics injection molding",
+    "AI for plant operations",
+    "Industrial AI companies in India",
+    "Scrap reduction in manufacturing",
+    "Process drift detection",
+    "SCADA MES ERP integration",
+    "Digital twin manufacturing",
   ],
-  sameAs: [
-    ...(COMPANY_LINKEDIN_URL ? [COMPANY_LINKEDIN_URL] : []),
-    SHOWCASE_URL,
-  ],
+  sameAs: [...(COMPANY_LINKEDIN_URL ? [COMPANY_LINKEDIN_URL] : [])],
   subjectOf: {
     "@type": "NewsArticle",
     headline: "IIT Roorkee's Stamped wants to help factories reduce scrap and electricity bills using AI",

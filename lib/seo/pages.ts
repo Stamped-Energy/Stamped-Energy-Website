@@ -12,7 +12,7 @@ export type PageSeoConfig = {
 const HOW_IT_WORKS_SEO = {
   absoluteTitle: "AI Alongside Existing SCADA, MES and ERP | Stamped",
   description:
-    "AI for plant operations that works alongside existing SCADA, MES and ERP, without new sensors. Stamped recommends and your team decides.",
+    "Industrial AI that works alongside existing SCADA, MES and ERP, without new sensors. It reads the records your plant already keeps. Your team decides.",
   path: "/platform",
   keywords: [
     "AI for plant operations",
@@ -28,9 +28,9 @@ const HOW_IT_WORKS_SEO = {
 
 export const PAGE_SEO = {
   home: {
-    absoluteTitle: "Stamped | Industrial AI from monitoring to improving",
+    absoluteTitle: "Stamped | Industrial AI for Plant Operations in India",
     description:
-      "Stamped models your processes and equipment from the data you already log, finds where output, quality and energy are lost, and recommends the fix.",
+      "Stamped is industrial AI for plant operations in India. It reads SCADA, MES, ERP and quality records a plant already keeps and recommends the fix.",
     path: "/",
     keywords: [
       "AI for plant operations",
@@ -49,9 +49,9 @@ export const PAGE_SEO = {
   /** @deprecated Use PAGE_SEO.platform. Kept for transitional imports. */
   howItWorks: HOW_IT_WORKS_SEO,
   solutions: {
-    absoluteTitle: "AI agents for manufacturing plants | Stamped",
+    absoluteTitle: "AI Agents for Process, Quality and Maintenance | Stamped",
     description:
-      "Four AI agents for process, quality, planning and maintenance. Each tries its fix on a model of your plant first, inside limits your team sets.",
+      "Four AI agents for process, quality, planning and maintenance in manufacturing plants. Each tests a change on a model of the plant before the line changes.",
     path: "/solutions",
     keywords: [
       "process optimisation manufacturing",
@@ -64,37 +64,37 @@ export const PAGE_SEO = {
     ],
   },
   about: {
-    absoluteTitle: "About Stamped | Built by IIT Roorkee engineers",
+    absoluteTitle: "About Stamped | Industrial AI Built at IIT Roorkee",
     description:
-      "Stamped is built by IIT Roorkee engineers Vinayak Raizada and Utso Sarkar. We turn plant data into actions across process, quality and planning.",
+      "Stamped is industrial AI for plant operations, built by IIT Roorkee engineers Vinayak Raizada and Utso Sarkar for Indian forging and auto-component plants.",
     path: "/about",
     keywords: ["Stamped founders", "IIT Roorkee manufacturing software", "AI for plant operations"],
   },
   blog: {
-    absoluteTitle: "Notes from the plant floor | Stamped",
+    absoluteTitle: "Plant Floor Notes on Forging Scrap and Energy | Stamped",
     description:
-      "Notes from Indian plant floors on overheating scrap, reheats, defect causes, furnace holding and maximum demand charges, for plant heads and line engineers.",
+      "Field notes from Indian plant floors on forging overheating scrap, furnace holding and maximum demand charges, for plant heads and line engineers.",
     path: "/case-studies",
     keywords: ["manufacturing operational efficiency India", "reduce rejection manufacturing", "plant floor notes"],
   },
   caseStudies: {
-    absoluteTitle: "Notes from the plant floor | Stamped",
+    absoluteTitle: "Plant Floor Notes on Forging Scrap and Energy | Stamped",
     description:
-      "Notes from Indian plant floors on overheating scrap, reheats, defect causes, furnace holding and maximum demand charges, for plant heads and line engineers.",
+      "Field notes from Indian plant floors on forging overheating scrap, furnace holding and maximum demand charges, for plant heads and line engineers.",
     path: "/case-studies",
     keywords: ["manufacturing operational efficiency India", "reduce rejection manufacturing", "plant floor notes"],
   },
   contact: {
-    absoluteTitle: "Book a site survey | Stamped",
+    absoluteTitle: "Book a Site Survey for Your Manufacturing Plant | Stamped",
     description:
-      "A few days on your floor with your plant head, quality and maintenance teams, then a written read-out of where efficiency is lost and what to change first.",
+      "Book a site survey with Stamped. A few days on your floor with plant, quality and maintenance teams, then a written read-out of what to change first.",
     path: "/contact",
     keywords: ["book a site survey", "manufacturing efficiency survey India", "AI for plant operations"],
   },
   industries: {
     absoluteTitle: "Industries we serve: AI for plant operations | Stamped",
     description:
-      "AI for plant operations across auto components, steel, cement, pharma, chemicals and plastics moulding. One dedicated page per industry; each starts with the records the plant already keeps.",
+      "AI for plant operations across auto components, steel, cement, pharma, chemicals and plastics moulding, with one dedicated page per industry.",
     path: "/industries",
     keywords: [
       "industrial AI companies in India",
@@ -108,7 +108,7 @@ export const PAGE_SEO = {
   solutionsScrapAndDowntime: {
     absoluteTitle: "AI to Reduce Scrap and Downtime in Indian Plants | Stamped",
     description:
-      "AI for industrial plants in India that finds where scrap and downtime start, using the SCADA, MES, ERP and quality data you already record.",
+      "AI for Indian manufacturing plants that finds where scrap and downtime start, using the SCADA, MES, ERP and quality data the plant already records.",
     path: "/solutions/scrap-and-downtime",
     keywords: [
       "reduce scrap manufacturing India",

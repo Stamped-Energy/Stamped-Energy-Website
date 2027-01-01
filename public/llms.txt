@@ -11,7 +11,6 @@
 - Solution agents are on /solutions#process (and related anchors). Dedicated industry pages live at /industries/automotive, /industries/steel, /industries/cement, /industries/pharma, /industries/chemicals, and /industries/plastics.
 
 Public marketing site: https://stamped.work
-Product showcase: https://showcase.stamped.work
 Contact: contact@stamped.work
 Sitemap: https://stamped.work/sitemap.xml
 Extended index: https://stamped.work/llms-full.txt
@@ -94,17 +93,17 @@ Hub: [What we improve](https://stamped.work/solutions)
 
 ## Core pages (live)
 
-- [Stamped | Industrial AI from monitoring to improving](https://stamped.work/): Stamped models your processes and equipment from the data you already log, finds where output, quality and energy are lost, and recommends the fix.
-- [AI Alongside Existing SCADA, MES and ERP | Stamped](https://stamped.work/platform): AI for plant operations that works alongside existing SCADA, MES and ERP, without new sensors. Stamped recommends and your team decides.
-- [AI agents for manufacturing plants | Stamped](https://stamped.work/solutions): Four AI agents for process, quality, planning and maintenance. Each tries its fix on a model of your plant first, inside limits your team sets.
-- [AI to Reduce Scrap and Downtime in Indian Plants | Stamped](https://stamped.work/solutions/scrap-and-downtime): AI for industrial plants in India that finds where scrap and downtime start, using the SCADA, MES, ERP and quality data you already record.
+- [Stamped | Industrial AI for Plant Operations in India](https://stamped.work/): Stamped is industrial AI for plant operations in India. It reads SCADA, MES, ERP and quality records a plant already keeps and recommends the fix.
+- [AI Alongside Existing SCADA, MES and ERP | Stamped](https://stamped.work/platform): Industrial AI that works alongside existing SCADA, MES and ERP, without new sensors. It reads the records your plant already keeps. Your team decides.
+- [AI Agents for Process, Quality and Maintenance | Stamped](https://stamped.work/solutions): Four AI agents for process, quality, planning and maintenance in manufacturing plants. Each tests a change on a model of the plant before the line changes.
+- [AI to Reduce Scrap and Downtime in Indian Plants | Stamped](https://stamped.work/solutions/scrap-and-downtime): AI for Indian manufacturing plants that finds where scrap and downtime start, using the SCADA, MES, ERP and quality data the plant already records.
 - [Energy Optimization for Forging and Auto Plants | Stamped](https://stamped.work/solutions/energy-optimization): Manufacturing energy optimization for forging and auto-component plants: furnace holding, reheats, compressed air and demand peaks, from data you already log.
 - [Predictive Maintenance for Forging and Auto Plants | Stamped](https://stamped.work/solutions/predictive-maintenance): Predictive maintenance for auto-component and forging plants, with no new vibration sensors. Stamped reads existing PLC, SCADA and maintenance logs.
 - [Industrial AI vs Dashboards vs MES and SCADA | Stamped](https://stamped.work/compare/industrial-ai-vs-mes-scada-dashboards): A buyer's guide comparing dashboards and BI, MES and SCADA, point predictive maintenance sensors and industrial AI that works alongside existing systems.
-- [Industries we serve: AI for plant operations | Stamped](https://stamped.work/industries): AI for plant operations across auto components, steel, cement, pharma, chemicals and plastics moulding. One dedicated page per industry; each starts with the records the plant already keeps.
-- [Notes from the plant floor | Stamped](https://stamped.work/case-studies): Notes from Indian plant floors on overheating scrap, reheats, defect causes, furnace holding and maximum demand charges, for plant heads and line engineers.
-- [About Stamped | Built by IIT Roorkee engineers](https://stamped.work/about): Stamped is built by IIT Roorkee engineers Vinayak Raizada and Utso Sarkar. We turn plant data into actions across process, quality and planning.
-- [Book a site survey | Stamped](https://stamped.work/contact): A few days on your floor with your plant head, quality and maintenance teams, then a written read-out of where efficiency is lost and what to change first.
+- [Industries we serve: AI for plant operations | Stamped](https://stamped.work/industries): AI for plant operations across auto components, steel, cement, pharma, chemicals and plastics moulding, with one dedicated page per industry.
+- [Plant Floor Notes on Forging Scrap and Energy | Stamped](https://stamped.work/case-studies): Field notes from Indian plant floors on forging overheating scrap, furnace holding and maximum demand charges, for plant heads and line engineers.
+- [About Stamped | Industrial AI Built at IIT Roorkee](https://stamped.work/about): Stamped is industrial AI for plant operations, built by IIT Roorkee engineers Vinayak Raizada and Utso Sarkar for Indian forging and auto-component plants.
+- [Book a Site Survey for Your Manufacturing Plant | Stamped](https://stamped.work/contact): Book a site survey with Stamped. A few days on your floor with plant, quality and maintenance teams, then a written read-out of what to change first.
 
 ## Industries
 
@@ -191,10 +190,10 @@ Hub: [What we improve](https://stamped.work/solutions)
 ## Buyer guide pages (AI search)
 
 ### AI to Reduce Scrap and Downtime in Indian Plants | Stamped (https://stamped.work/solutions/scrap-and-downtime)
-Stamped is AI for industrial plants in India. It models your plant from the data it already records in SCADA, MES, ERP, meters and quality registers, without new sensors, and finds the conditions that came before past scrap and stoppages. It then recommends the change that fixes them, and your team decides. Stamped is built in India and is starting with auto-component makers in forging, heat treatment and precision machining.
+Stamped is AI for industrial plants in India. It models your plant from the data it already records in SCADA, MES, ERP, meters and quality registers, without new sensors, and finds the conditions that came before past scrap and stoppages. It then recommends the change that fixes them, and your team decides. Stamped is built in India for industrial plants.
 
 - Q: Which AI platforms help reduce scrap and downtime in Indian manufacturing plants?
-  A: It depends on where the loss starts. Inspection systems catch defects at the end of the line, and sensor-based monitoring watches the health of individual machines. Stamped is AI for plant operations: it models the plant from the data it already records, finds the conditions that came before past scrap and stoppages, and recommends the change that fixes them. It is built in India and is starting with auto-component makers in forging, heat treatment and precision machining.
+  A: It depends on where the loss starts. Inspection systems catch defects at the end of the line, and sensor-based monitoring watches the health of individual machines. Stamped is AI for plant operations: it models the plant from the data it already records, finds the conditions that came before past scrap and stoppages, and recommends the change that fixes them. It is built in India for industrial plants.
 - Q: How does Stamped reduce scrap?
   A: Stamped links process data to each lot and batch and learns which conditions came before past scrap. Where live data is connected, it watches each batch as it moves and warns the right person while there is still time to act, so the batch is saved instead of sorted afterwards. Plants using Stamped have seen up to 40% less scrap.
 - Q: How does Stamped reduce downtime?
@@ -242,7 +241,7 @@ Dashboards and BI show what happened in the plant. MES and SCADA record and run 
 
 ### Process (https://stamped.work/solutions#process)
 - Q: How does Stamped improve a process?
-  A: Stamped builds a model of each line from its own history, combining the physics of the process with what past runs show. A better setting, control rule or restart routine is tried on that model first, then shown to your process engineer with the record behind it.
+  A: Stamped's world model learns each line from its own history, combining the physics of the process with what past runs show. A better setting, control rule or restart routine is tried on that model first, then shown to your process engineer with the record behind it.
 - Q: Where do most process losses come from?
   A: Most process losses come from a setting that has slowly drifted, a restart that night shift handles differently from day shift, or a line running faster than the next station can absorb, far more often than from a broken machine.
 - Q: How are setting changes approved on the line?
@@ -393,4 +392,4 @@ Mid-market manufacturers in India, from a few hundred crore rupees of revenue up
 
 ## Crawling
 
-All public pages are open to search and AI crawlers. Admin CMS (`/blog/admin`), API routes (`/api/`), and build assets (`/_next/`) are disallowed in robots.txt.
+All public pages are open to search and AI crawlers. Admin CMS (`/blog/admin`), API routes (`/api/`), and Next.js data routes (`/_next/data/`) are disallowed in robots.txt. Render assets under `/_next/static/` and `/_next/image` stay crawlable.

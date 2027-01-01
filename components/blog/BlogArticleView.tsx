@@ -51,7 +51,7 @@ export function BlogArticleView({ post, related }: BlogArticleViewProps) {
         {post.coverImage ? (
           <div className={`${WRAP} mt-12 md:mt-16`}>
             <ScrollParallax yFrom={-6} yTo={6} scaleFrom={1.14} scaleTo={1.14} className="relative aspect-[4/3] w-full rounded-[20px] bg-secondary md:aspect-[21/9] md:rounded-[24px]">
-              <ContentImage src={post.coverImage} alt="" fill priority className="object-cover" sizes="(min-width: 1400px) 1320px, 100vw" />
+              <ContentImage src={post.coverImage} alt={post.title} fill priority className="object-cover" sizes="(min-width: 1400px) 1320px, 100vw" />
             </ScrollParallax>
           </div>
         ) : null}
