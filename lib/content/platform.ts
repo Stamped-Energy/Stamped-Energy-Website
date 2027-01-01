@@ -12,9 +12,9 @@ import type {
 export const platformContent = {
   hero: {
     eyebrow: "How it works",
-    title: "AI for plant operations that works alongside existing SCADA, MES and ERP.",
+    title: "How Stamped turns your plant's records into changes that work.",
     description:
-      "Stamped builds models of your plant from the data it already records in SCADA, MES, ERP, meters and quality registers, without new sensors or a hardware retrofit. It finds where efficiency is lost across process, quality, planning and maintenance, and recommends actions your team can take. Stamped recommends and your team decides.",
+      "Stamped reads what your SCADA, MES, ERP, meters and quality registers already record, builds one world model of your plant from it, and tests every change inside your limits before your team approves it.",
     primaryCta: { label: "Book a site survey", href: "/contact" } satisfies CtaLink,
     secondaryCta: { label: "What we improve", href: "/solutions" } satisfies CtaLink,
   },

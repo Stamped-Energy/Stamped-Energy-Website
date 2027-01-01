@@ -750,7 +750,7 @@ Dashboards and BI show what happened in the plant. MES and SCADA record and run 
 | Hardware needed | None beyond existing systems | Depends on the installation | Sensors fitted to each machine | None to start; no new sensors |
 | Cross-department view | Depends on how reports are built | Focused on production records and control | Focused on machine health | Process, quality, planning and maintenance on one timeline, with energy counted in each |
 | What the team gets | Charts and reports | Records, tracking and control | Alerts on machine condition | Ranked actions with an owner and the reason, checked against your baseline afterwards |
-| Time to value | Once data is connected and reports are built | Depends on the rollout | After sensors are fitted and baselined | Site survey of a few days, deployment in under a week, pilot on one line for 8 to 12 weeks |
+| Time to value | Once data is connected and reports are built | Depends on the rollout | After sensors are fitted and baselined | Every plant starts with a site survey and a written read-out. Deployment starts in under a week, and a paid pilot on one line runs for 8 to 12 weeks. |
 | Best for | Reporting and review meetings | Running and recording production | Health of critical machines | Plants that want actions from the data they already record |
 
 #### How to evaluate
@@ -780,7 +780,7 @@ A: Not always. Point predictive maintenance sensors are fitted to specific machi
 
 **Q: How long does it take to see value from Stamped?**
 
-A: It starts with a site survey: a few days on your floor and a written read-out of where efficiency is lost and what to change first. Deployment takes under a week, because Stamped reads the records your plant already keeps. A paid pilot on one line then runs for 8 to 12 weeks, and results are measured against your own baseline.
+A: Every plant starts with a site survey and a written read-out. Deployment starts in under a week, and a paid pilot on one line runs for 8 to 12 weeks. Results are measured against your own baseline.
 
 #### Closing call to action
 

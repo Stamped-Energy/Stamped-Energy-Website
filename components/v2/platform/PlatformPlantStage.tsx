@@ -164,9 +164,9 @@ export function PlatformPlantStage() {
     const low = wide ? clamp((840 - h) / 90) * (1 - away) : 0;
     const reach = (z: number) => (wide ? z : Math.max(1.08, z * 0.94));
     const view: AnatomyView = {
-      scale: base * mix(reach(from.zoom), reach(to.zoom)) * (1 - lift) * (1 - low * 0.18),
+      scale: base * mix(reach(from.zoom), reach(to.zoom)) * (1 - lift) * (1 - low * 0.18) * (1 + (wide ? 0.04 : 0.08) * (1 - away)),
       cx: wide ? lerp(w * (0.6 + low * 0.07), w * 0.68, away) : w * 0.5,
-      cy: wide ? lerp(h * (0.7 + low * 0.09), h * 0.55, away) : lerp(h * 0.79, h * 0.41, away) + Math.sin(k * Math.PI) * (a ? h * 0.1 : 0),
+      cy: wide ? lerp(h * (0.68 + low * 0.09), h * 0.55, away) : lerp(h * 0.69, h * 0.41, away) + Math.sin(k * Math.PI) * (a ? h * 0.1 : 0),
       focus: [mix(from.focus[0], to.focus[0]), mix(from.focus[1], to.focus[1]), mix(from.focus[2], to.focus[2])],
     };
     const lit = (id: MachineId) => (from.hot.includes(id) ? 1 - k : 0) + (to.hot.includes(id) ? k : 0);
@@ -228,11 +228,11 @@ export function PlatformPlantStage() {
             <RevealHeading
               as="h1"
               immediate
-              className="max-w-[22ch] text-balance font-display text-[clamp(2.2rem,5.4vw,4.8rem)] font-medium leading-[1.02] tracking-[-0.042em] text-on-surface"
+              className="max-w-[25ch] text-balance font-display text-[clamp(1.875rem,4.6vw,4.4rem)] font-medium leading-[1.02] tracking-[-0.042em] text-on-surface"
             >
               {platformContent.hero.title}
             </RevealHeading>
-            <p style={{ ["--enter-delay" as string]: "0.5s" }} className="v2-enter mt-5 max-w-[42ch] text-[1.02rem] leading-7 text-on-surface-variant md:text-[1.08rem] md:leading-8">
+            <p style={{ ["--enter-delay" as string]: "0.5s" }} className="v2-enter mt-4 max-w-[48ch] text-pretty xl:max-w-[40ch] text-[1rem] leading-6 text-on-surface-variant md:mt-5 md:text-[1.05rem] md:leading-7">
               {platformContent.hero.description}
             </p>
           </div>
